@@ -8,7 +8,11 @@ const translations = {
     start:"開始地点", random:"ランダムに選ぶ", startButton:"次へ",
     intro:"まずは共通設定を決めよう。", easy:"EASY", normal:"NORMAL", hard:"HARD",
     rankingEmpty:"ランキング機能は今後追加します。", recordsEmpty:"旅行記録はまだありません。",
-    chooseLocation:"駅・港・空港からの指定は、交通データ実装時に追加します。",
+    chooseLocation:"開始地点はランダム、または駅・港・空港から選べます。",
+    manualStart:"自分で選ぶ", startMethod:"開始地点の決め方", transportType:"交通機関", station:"駅", port:"港", airport:"空港",
+    region:"地方", prefecture:"都道府県", place:"場所", selectRegion:"地方を選択", selectPrefecture:"都道府県を選択",
+    selectPlace:"場所を選択", placeDataPending:"駅・港・空港の一覧は、交通データの実装時に追加します。",
+    locationStep:"開始地点の選択", backStep:"戻る", nextStep:"次へ", randomStart:"ランダムに決定",
     step1:"1. 共通設定", step2:"2. モード設定", step3:"3. 最終確認",
     modeSettings:"モード別設定", flagType:"チャレンジ形式", singleFlag:"単発フラッグ", continuousFlag:"連続フラッグ",
     days:"旅行日数", daysUnit:"日間", freeNote:"フリーモードでは目的地や日数を設定せず、自由に旅行できます。",
@@ -30,7 +34,11 @@ const translations = {
     start:"Starting Location", random:"Choose randomly", startButton:"Next",
     intro:"Set the common travel conditions first.", easy:"EASY", normal:"NORMAL", hard:"HARD",
     rankingEmpty:"Rankings will be added in a future update.", recordsEmpty:"There are no travel records yet.",
-    chooseLocation:"Selecting a station, port or airport will be added with transport data.",
+    chooseLocation:"Choose a random starting point or select a station, port or airport.",
+    manualStart:"Choose manually", startMethod:"Starting Location Method", transportType:"Transport Type", station:"Station", port:"Port", airport:"Airport",
+    region:"Region", prefecture:"Prefecture", place:"Location", selectRegion:"Select a region", selectPrefecture:"Select a prefecture",
+    selectPlace:"Select a location", placeDataPending:"Station, port and airport lists will be connected when transport data is added.",
+    locationStep:"Choose Starting Location", backStep:"Back", nextStep:"Next", randomStart:"Choose randomly",
     step1:"1. Common Settings", step2:"2. Mode Settings", step3:"3. Final Confirmation",
     modeSettings:"Mode Settings", flagType:"Challenge Type", singleFlag:"Single Flag", continuousFlag:"Continuous Flags",
     days:"Trip Duration", daysUnit:"days", freeNote:"Free Travel has no destination or day limit.",
@@ -86,47 +94,139 @@ function goHome() {
 const modeNames = () => ({ free:t("free"), flag:t("flag"), score:t("score") });
 const moneyOptions = [20000,50000,100000,500000,1000000];
 
+const regions = [
+  { name:"北海道", prefectures:["北海道"] },
+  { name:"東北", prefectures:["青森県","岩手県","宮城県","秋田県","山形県","福島県"] },
+  { name:"関東", prefectures:["茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県"] },
+  { name:"中部", prefectures:["新潟県","富山県","石川県","福井県","山梨県","長野県","岐阜県","静岡県","愛知県"] },
+  { name:"近畿", prefectures:["三重県","滋賀県","京都府","大阪府","兵庫県","奈良県","和歌山県"] },
+  { name:"中国", prefectures:["鳥取県","島根県","岡山県","広島県","山口県"] },
+  { name:"四国", prefectures:["徳島県","香川県","愛媛県","高知県"] },
+  { name:"九州", prefectures:["福岡県","佐賀県","長崎県","熊本県","大分県","宮崎県","鹿児島県"] },
+  { name:"沖縄", prefectures:["沖縄県"] }
+];
+
 function renderCommonSettings() {
   showSubScreen(`
     <div class="setup-progress">${t("step1")}</div>
     <h1>${t("setup")}</h1>
     <div class="panel setup-panel">
       <p class="muted">${t("intro")}</p>
-      <label class="form-row">
-        <span>${t("difficulty")}</span>
+      <label class="form-row"><span>${t("difficulty")}</span>
         <select id="difficulty">
           <option value="easy" ${state.settings.difficulty==="easy"?"selected":""}>EASY</option>
           <option value="normal" ${state.settings.difficulty==="normal"?"selected":""}>NORMAL</option>
           <option value="hard" ${state.settings.difficulty==="hard"?"selected":""}>HARD</option>
         </select>
       </label>
-      <label class="form-row">
-        <span>${t("money")}</span>
+      <label class="form-row"><span>${t("money")}</span>
         <select id="starting-money">${moneyOptions.map(amount=>`<option value="${amount}" ${state.settings.money===amount?"selected":""}>¥${amount.toLocaleString()}</option>`).join("")}</select>
       </label>
-      <label class="form-row">
-        <span>${t("start")}</span>
+      <label class="form-row"><span>${t("startMethod")}</span>
         <select id="start-location">
-          <option value="random" selected>${t("random")}</option>
-          <option value="choose" disabled>${state.language==="ja"?"駅・港・空港から選ぶ（今後追加）":"Choose station/port/airport (coming soon)"}</option>
+          <option value="random" ${state.settings.start==="random"?"selected":""}>${t("randomStart")}</option>
+          <option value="manual" ${state.settings.start==="manual"?"selected":""}>${t("manualStart")}</option>
         </select>
-        <span class="muted">${t("chooseLocation")}</span>
       </label>
       <div class="setup-actions"><button class="action-button" id="common-next" type="button">${t("startButton")}</button></div>
     </div>
   `);
-  $("#difficulty").addEventListener("change", (event) => {
-    state.settings.difficulty = event.target.value;
-  });
-  $("#starting-money").addEventListener("change", (event) => {
-    state.settings.money = Number(event.target.value);
-  });
-  $("#start-location").addEventListener("change", (event) => state.settings.start = event.target.value);
   $("#common-next").addEventListener("click", () => {
-    const moneyInput=$("#starting-money");
-    state.settings.money=Number(moneyInput.value);
+    state.settings.money=Number($("#starting-money").value);
     state.settings.difficulty=$("#difficulty").value;
     state.settings.start=$("#start-location").value;
+    if(state.settings.start==="manual") renderLocationType();
+    else renderModeSettings();
+  });
+}
+
+function renderLocationType() {
+  showSubScreen(`
+    <div class="setup-progress">${t("locationStep")} · 1/4</div>
+    <h1>${t("transportType")}</h1>
+    <div class="panel setup-panel">
+      <label class="form-row"><span>${t("transportType")}</span>
+        <select id="transport-type">
+          <option value="station">${t("station")}</option>
+          <option value="port">${t("port")}</option>
+          <option value="airport">${t("airport")}</option>
+        </select>
+      </label>
+      <div class="setup-actions">
+        <button class="text-button" id="location-back" type="button">${t("backStep")}</button>
+        <button class="action-button" id="location-next" type="button">${t("nextStep")}</button>
+      </div>
+    </div>
+  `);
+  $("#location-back").addEventListener("click",renderCommonSettings);
+  $("#location-next").addEventListener("click",()=>{
+    state.settings.transportType=$("#transport-type").value;
+    renderLocationRegion();
+  });
+}
+
+function renderLocationRegion() {
+  showSubScreen(`
+    <div class="setup-progress">${t("locationStep")} · 2/4</div>
+    <h1>${t("region")}</h1>
+    <div class="panel setup-panel">
+      <label class="form-row"><span>${t("region")}</span>
+        <select id="location-region">${regions.map((region,index)=>`<option value="${index}">${region.name}</option>`).join("")}</select>
+      </label>
+      <div class="setup-actions">
+        <button class="text-button" id="location-back" type="button">${t("backStep")}</button>
+        <button class="action-button" id="location-next" type="button">${t("nextStep")}</button>
+      </div>
+    </div>
+  `);
+  $("#location-back").addEventListener("click",renderLocationType);
+  $("#location-next").addEventListener("click",()=>{
+    state.settings.regionIndex=Number($("#location-region").value);
+    renderLocationPrefecture();
+  });
+}
+
+function renderLocationPrefecture() {
+  const region=regions[state.settings.regionIndex ?? 0];
+  showSubScreen(`
+    <div class="setup-progress">${t("locationStep")} · 3/4</div>
+    <h1>${t("prefecture")}</h1>
+    <div class="panel setup-panel">
+      <label class="form-row"><span>${t("prefecture")}</span>
+        <select id="location-prefecture">${region.prefectures.map((prefecture,index)=>`<option value="${index}">${prefecture}</option>`).join("")}</select>
+      </label>
+      <div class="setup-actions">
+        <button class="text-button" id="location-back" type="button">${t("backStep")}</button>
+        <button class="action-button" id="location-next" type="button">${t("nextStep")}</button>
+      </div>
+    </div>
+  `);
+  $("#location-back").addEventListener("click",renderLocationRegion);
+  $("#location-next").addEventListener("click",()=>{
+    state.settings.prefectureIndex=Number($("#location-prefecture").value);
+    renderLocationPlace();
+  });
+}
+
+function renderLocationPlace() {
+  const region=regions[state.settings.regionIndex ?? 0];
+  const prefecture=region.prefectures[state.settings.prefectureIndex ?? 0];
+  const type=t(state.settings.transportType || "station");
+  showSubScreen(`
+    <div class="setup-progress">${t("locationStep")} · 4/4</div>
+    <h1>${t("selectPlace")}</h1>
+    <div class="panel setup-panel">
+      <p><strong>${prefecture}</strong> · ${type}</p>
+      <p class="muted">${t("placeDataPending")}</p>
+      <div class="setup-actions">
+        <button class="text-button" id="location-back" type="button">${t("backStep")}</button>
+        <button class="action-button" id="location-random" type="button">${t("randomStart")}</button>
+      </div>
+    </div>
+  `);
+  $("#location-back").addEventListener("click",renderLocationPrefecture);
+  $("#location-random").addEventListener("click",()=>{
+    state.settings.start="random";
     renderModeSettings();
   });
 }
@@ -179,7 +279,7 @@ function renderConfirmation() {
     [t("selectedMode"),modeNames()[state.mode]],
     [t("selectedDifficulty"),s.difficulty.toUpperCase()],
     [t("selectedMoney"),s.money.toLocaleString()+" "+t("yen")],
-    [t("selectedStart"),t("random")]
+    [t("selectedStart"),s.start==="random"?t("randomStart"):t("manualStart")+"（"+regions[s.regionIndex ?? 0].prefectures[s.prefectureIndex ?? 0]+"・"+t(s.transportType || "station")+"）"]
   ];
   if(state.mode==="flag") rows.push([t("selectedFlag"),s.flagType==="single"?t("singleFlag"):t("continuousFlag")]);
   if(state.mode==="score") rows.push([t("selectedDays"),s.days+" "+t("daysUnit")]);
