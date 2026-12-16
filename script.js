@@ -561,7 +561,7 @@ function attachMapZoom(container,map) {
     const px=current[0]+w*cx,py=current[1]+h*cy;
     current=[px-nw*cx,py-nh*cy,nw,nh];apply();
   };
-  container.querySelectorAll("[data-zoom]").forEach(button=>button.addEventListener("click",()=>{
+  (container.closest(".prefecture-map-wrap")||container).querySelectorAll("[data-zoom]").forEach(button=>button.addEventListener("click",()=>{
     const action=button.dataset.zoom;
     if(action==="reset"){current=base.slice();apply();}
     else zoom(action==="in"?.75:1.33);
@@ -653,43 +653,22 @@ function visitPlace(index) {
 
 /* Prefecture detail screen backed by the national SVG boundary data */
 function renderPrefectureMap(prefecture) {
-  const nodes=transportNodes.filter(node=>node.prefecture===prefecture);
-  const nodeHtml=nodes.map(node=>{
-    const kind=node.type==="station"?"rail":node.type==="airport"?"air":node.type==="destination"?"destination":"sea";
-    const icon=node.type==="station"?"train":node.type==="airport"?"plane":node.type==="destination"?"landmark":"ship";
-    const typeLabel=node.type==="station"?"駅":node.type==="airport"?"空港":node.type==="destination"?"観光拠点":"港";
-    return '<button class="prefecture-node" data-node-id="'+node.id+'" data-kind="'+kind+'">'+gameIcon(icon,20)+'<span><strong>'+node.name+'</strong><small>'+typeLabel+' · '+node.city+'</small></span></button>';
-  }).join("");
-  const nodeSection=nodes.length
-    ? '<div class="prefecture-node-list">'+nodeHtml+'</div>'
-    : '<div class="map-empty">この都道府県の交通拠点データは、今後追加します。</div>';
   renderGameFrame(prefecture,
     '<button class="game-quiet-button" id="map-back-national">'+gameIcon("back",16)+' 全国マップへ戻る</button>'+
-    '<p class="game-lead">選択した都道府県</p>'+
-    '<div class="prefecture-map-wrap prefecture-map-wrap--detail"><div class="prefecture-map prefecture-map--detail" id="selected-prefecture-map">地図を読み込み中…</div></div>'+
-    '<h2 class="prefecture-section-title">交通拠点</h2>'+
-    '<p class="muted">登録済みの駅・港・空港</p>'+nodeSection+
-    '<div class="game-panel map-node-detail" id="map-node-detail" hidden></div>');
+    '<p class="game-lead">地図上の地点を選択してください。拡大・縮小にも対応しています。</p>'+
+    '<div class="prefecture-map-wrap prefecture-map-wrap--detail start-detail-map"><div class="map-zoom-controls"><button type="button" data-zoom="in">＋</button><button type="button" data-zoom="out">−</button><button type="button" data-zoom="reset">リセット</button></div><div class="prefecture-map prefecture-map--detail" id="selected-prefecture-map">地図を読み込み中…</div></div>'+
+    '<div class="game-panel map-node-detail" id="map-node-detail"><p class="muted">地図上の点を押すと地点の詳細が表示されます。</p></div>');
   $("#map-back-national").addEventListener("click",renderNationMap);
-  loadPrefectureSvg("selected-prefecture-map",prefecture);
-  document.querySelectorAll("[data-node-id]").forEach(button=>button.addEventListener("click",()=>{
-    document.querySelectorAll("[data-node-id]").forEach(node=>node.classList.remove("chosen"));
-    button.classList.add("chosen");
-    const node=transportNodes.find(item=>item.id===button.dataset.nodeId);
-    if(!node) return;
-    const detail=$("#map-node-detail");
+  loadPrefectureSvg("selected-prefecture-map",prefecture,null,{showNodes:true,zoom:true,onNodeSelect:node=>{
     const typeLabel=node.type==="station"?"駅":node.type==="airport"?"空港":node.type==="destination"?"観光拠点":"港";
-    detail.hidden=false;
-    detail.innerHTML='<span class="route-type">'+typeLabel+'</span><h2>'+node.name+'</h2><p>'+node.prefecture+' '+node.city+'</p><p class="muted">'+node.operator+'</p><p class="muted">接続：'+node.lines.join("・")+'</p>'+
-      (["station","destination"].includes(node.type)?'<button class="game-main-button" id="set-current-station">この場所を現在地にする</button>':'<p class="muted">空港・港からの移動機能は順次追加します。</p>');
-    const setButton=$("#set-current-station");
-    if(setButton) setButton.addEventListener("click",()=>{
-      demoGame.station={name:node.name,prefecture:node.prefecture,city:node.city,region:node.region,type:"交通拠点"};
+    const detail=$("#map-node-detail");
+    detail.innerHTML='<span class="route-type">'+typeLabel+'</span><h2>'+node.name+'</h2><p>'+node.prefecture+' '+node.city+'</p><p class="muted">'+(node.operator||"")+'</p><p class="muted">接続：'+(node.lines||[]).join("・")+'</p><button class="game-main-button" id="set-current-station">ここに決定</button>';
+    $("#set-current-station").addEventListener("click",()=>{
+      demoGame.station={name:node.name,prefecture:node.prefecture,city:node.city,region:node.region,type:typeLabel};
       renderStationScreen();
     });
-  }));
+  }});
 }
-
 
 /* Save the active trip when the page is backgrounded or closed */
 window.addEventListener("pagehide", saveCurrentTrip);
