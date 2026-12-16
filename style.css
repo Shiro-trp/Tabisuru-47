@@ -205,6 +205,7 @@ button { color: inherit; }
 .prefecture-map [data-prefecture]:hover,.prefecture-map [data-prefecture]:focus{fill:#e4bd88;outline:none}
 .prefecture-map [data-prefecture].is-selected{fill:#d48b36;stroke:#8e5c28;stroke-width:1.8}
 .prefecture-map [data-prefecture].is-muted{opacity:.16;cursor:default}
+.prefecture-map [data-prefecture].is-hidden{display:none!important}
 .prefecture-map-wrap--detail{max-width:850px}
 .prefecture-map--detail svg{max-height:360px}
 .prefecture-map--detail [data-prefecture]{cursor:default}
@@ -238,7 +239,7 @@ button { color: inherit; }
 .sub-content:has(#start-prefecture-map){width:min(100%,1000px)}
 .prefecture-map-wrap:not(.prefecture-map-wrap--detail){max-width:none;padding:8px}
 .prefecture-map svg.is-national-view{max-height:none}
-.prefecture-map-wrap--detail{max-width:420px;padding:8px}
+.prefecture-map-wrap--detail{max-width:1100px;padding:8px}
 .transport-map-marker circle{stroke-width:1.2}
 .transport-map-marker text{font-size:10px;stroke-width:2px}
 
@@ -254,13 +255,13 @@ button { color: inherit; }
 .selected-prefecture-confirm{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:850px;margin:12px auto;padding:14px 16px;background:#fff8ed;border:1px solid #d48b36;border-radius:8px}
 .selected-prefecture-confirm strong{font-size:16px}
 .selected-prefecture-confirm .action-button{white-space:nowrap}
-.start-detail-map{max-width:850px}
-.start-detail-map .prefecture-map--detail svg{display:block;width:100%;height:auto;max-height:68svh;touch-action:none;cursor:grab}
+.start-detail-map{max-width:1100px}
+.start-detail-map .prefecture-map--detail svg{display:block;width:100%;height:auto;max-height:78svh;touch-action:none;cursor:grab}
 .start-detail-map .prefecture-map--detail svg:active{cursor:grabbing}
 .start-detail-map .transport-map-marker{cursor:pointer;pointer-events:all;outline:none}
-.start-detail-map .transport-map-marker circle{r:2.2px;stroke-width:1.2}
+.start-detail-map .transport-map-marker circle{r:4.8px;stroke-width:1.5}
 .start-detail-map .transport-map-marker.is-chosen circle{fill:#e58a24;stroke:#75410d;stroke-width:2.4}
-.start-detail-map .transport-map-marker.is-interactive:hover circle{r:4px}
+.start-detail-map .transport-map-marker.is-interactive:hover circle{r:6.2px}
 #start-node-detail{max-width:850px;margin:14px auto}
 #start-node-detail:empty{display:none}
 @media(max-width:600px){
@@ -268,7 +269,7 @@ button { color: inherit; }
  .prefecture-map--national{min-height:49svh}
  .prefecture-map--national svg{height:49svh}
  .selected-prefecture-confirm{align-items:stretch;flex-direction:column}
- .start-detail-map .prefecture-map--detail svg{max-height:62svh}
+ .start-detail-map .prefecture-map--detail svg{max-height:72svh}
 }
 
 /* Touch gestures: one finger pans, two fingers pinch-zoom. */
