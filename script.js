@@ -299,19 +299,23 @@ function renderConfirmation() {
 }
 
 function renderGamePlaceholder() {
-  showSubScreen(`
-    <div class="setup-progress">${t("gamePreparing")}</div>
-    <h1>${modeNames()[state.mode]}</h1>
-    <div class="panel setup-panel">
-      <p>${t("gamePreparingNote")}</p>
-      <dl class="confirmation-list">
-        <div><dt>${t("selectedDifficulty")}</dt><dd>${state.settings.difficulty.toUpperCase()}</dd></div>
-        <div><dt>${t("selectedMoney")}</dt><dd>${state.settings.money.toLocaleString()} ${t("yen")}</dd></div>
-      </dl>
-      <button class="action-button" id="game-home" type="button">${t("returnTitle")}</button>
-    </div>
-  `);
-  $("#game-home").addEventListener("click",goHome);
+  demoGame.money = state.settings.money;
+  demoGame.stamina = 100;
+  demoGame.fullness = 10;
+  demoGame.minutes = 6 * 60;
+  demoGame.mode = state.mode;
+  demoGame.difficulty = state.settings.difficulty;
+  if (state.settings.start === "manual") {
+    const region = regions[state.settings.regionIndex ?? 0];
+    const prefecture = region?.prefectures[state.settings.prefectureIndex ?? 0] || "新潟県";
+    demoGame.station.prefecture = prefecture;
+    demoGame.station.region = region?.name || "中部";
+    demoGame.station.name = prefecture === "新潟県" ? "長岡駅（デモ）" : prefecture + "の主要駅（デモ）";
+    demoGame.station.city = prefecture === "新潟県" ? "長岡市" : prefecture.replace(/[都道府県]/g,"") + "市";
+  } else {
+    demoGame.station = { name:"長岡駅（デモ）", prefecture:"新潟県", city:"長岡市", region:"中部", type:"地方都市の主要駅" };
+  }
+  renderStationScreen();
 }
 
 function openMode(mode) {
@@ -438,15 +442,16 @@ function renderMissionPanel() {
   $("#mission-map").addEventListener("click",renderNationMap);
 }
 function renderTimetable() {
-  const rows=demoRoutes.map((r,i)=>'<article class="route-card"><div class="route-card-head"><div><span class="route-type">'+r.service+'</span><h2>'+r.name+'</h2><p>'+r.destination+'</p></div><div class="next-time"><strong>'+r.next+'分後</strong><span>次の便</span></div></div><div class="route-meta"><span>約'+r.interval+'分に1本</span><span>次の出発 '+formatClock(demoGame.minutes+r.next)+'</span></div><button class="route-select" data-route="'+i+'">この路線を確認</button></article>').join("");
+  const rows=demoRoutes.map((r,i)=>{const wait=r.interval-(demoGame.minutes%r.interval);return '<article class="route-card"><div class="route-card-head"><div><span class="route-type">'+r.service+'</span><h2>'+r.name+'</h2><p>'+r.destination+'</p></div><div class="next-time"><strong>'+wait+'分後</strong><span>次の便</span></div></div><div class="route-meta"><span>約'+r.interval+'分に1本</span><span>次の出発 '+formatClock(demoGame.minutes+wait)+'</span></div><button class="route-select" data-route="'+i+'">この路線を確認</button></article>';}).join("");
   renderGameFrame("時刻表",'<p class="game-lead">'+demoGame.station.name+'に接続する交通機関</p><div class="demo-note">画面構成確認用のサンプル時刻表です。実際の運行ダイヤではありません。</div><div class="route-list">'+rows+'</div>');
   document.querySelectorAll("[data-route]").forEach(button=>button.addEventListener("click",()=>renderRouteDetail(Number(button.dataset.route))));
 }
 function formatClock(total) { const h=Math.floor(total/60)%24,m=total%60; return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0"); }
 function renderRouteDetail(index) {
   const r=demoRoutes[index];
-  renderGameFrame(r.name,'<div class="game-panel"><span class="route-type">'+r.service+'</span><h2>'+r.destination+'</h2><p>運行間隔：約'+r.interval+'分に1本</p><p>次の出発：'+formatClock(demoGame.minutes+r.next)+'</p><p class="muted">この路線の実際の便・運賃データは今後追加します。</p><button class="game-main-button" id="demo-ride">次の便に乗る（デモ）</button></div>');
-  $("#demo-ride").addEventListener("click",()=>{advanceGame(r.next+35);demoGame.stamina=Math.max(0,demoGame.stamina-4);renderStationScreen();});
+  const wait=r.interval-(demoGame.minutes%r.interval);
+  renderGameFrame(r.name,'<div class="game-panel"><span class="route-type">'+r.service+'</span><h2>'+r.destination+'</h2><p>運行間隔：約'+r.interval+'分に1本</p><p>次の出発：'+formatClock(demoGame.minutes+wait)+'</p><p class="muted">この路線の実際の便・運賃データは今後追加します。</p><button class="game-main-button" id="demo-ride">次の便に乗る（デモ）</button></div>');
+  $("#demo-ride").addEventListener("click",()=>{advanceGame(wait+35);demoGame.stamina=Math.max(0,demoGame.stamina-4);renderStationScreen();});
 }
 const demoRegions = [
   ["北海道","北海道"],["東北","青森・岩手・宮城・秋田・山形・福島"],["関東","茨城・栃木・群馬・埼玉・千葉・東京・神奈川"],
