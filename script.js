@@ -148,9 +148,9 @@ function renderStartLocationSelection() {
     '</div>'
   );
   $("#start-location-back").addEventListener("click",renderCommonSettings);
-  $("#start-location-random").addEventListener("click",()=>{
-    if(!transportNodes.length){alert("交通拠点データを読み込み中です。少し待ってからもう一度お試しください。");return;}
-    const candidates=transportNodes.filter(node=>["station","port","airport"].includes(node.type));
+  $("#start-location-random").addEventListener("click",async()=>{
+    const loadedNodes=await transportNodesReady;
+    const candidates=loadedNodes.filter(node=>["station","port","airport"].includes(node.type));
     if(!candidates.length){alert("ランダムに選べる交通拠点がありません。");return;}
     state.settings.startNode=candidates[Math.floor(Math.random()*candidates.length)];
     state.settings.start="random";
@@ -322,13 +322,19 @@ applyLanguage();
 
 
 let transportNodes = [];
-fetch("data/transport-nodes.json")
+const transportNodesReady = fetch("data/transport-nodes.json")
   .then(response => {
     if (!response.ok) throw new Error("交通データを読み込めませんでした");
     return response.json();
   })
-  .then(data => { transportNodes = Array.isArray(data.nodes) ? data.nodes : []; })
-  .catch(error => console.warn("交通データ:", error.message));
+  .then(data => {
+    transportNodes = Array.isArray(data.nodes) ? data.nodes : [];
+    return transportNodes;
+  })
+  .catch(error => {
+    console.warn("交通データ:", error.message);
+    return [];
+  });
 
 /* Playable station/town prototype */
 const demoGame = {
