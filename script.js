@@ -501,7 +501,7 @@ function loadPrefectureSvg(containerId, selectedPrefecture=null, onSelect=null) 
           ].join(" "));
         }
       }
-      addTransportMarkers(map,selectedPrefecture);
+      transportNodesReady.then(()=>addTransportMarkers(map,selectedPrefecture));
     })
     .catch(error=>{container.textContent=error.message;});
 }
