@@ -357,3 +357,133 @@ $("#language-select").addEventListener("change",event=>{
 
 setSeasonalBackground();
 applyLanguage();
+
+
+/* Playable station/town prototype */
+const demoGame = {
+  station: { name:"長岡駅", prefecture:"新潟県", city:"長岡市", region:"中部", type:"地方都市の主要駅" },
+  money: 100000, stamina: 100, fullness: 10, minutes: 6 * 60,
+  selectedRegion: "中部",
+  mission: "新潟県内の観光地を1か所訪問する"
+};
+const demoRoutes = [
+  { name:"上越新幹線", destination:"東京・新潟方面", interval:30, next:18, service:"新幹線" },
+  { name:"信越本線", destination:"新潟・直江津方面", interval:30, next:12, service:"在来線" },
+  { name:"上越線", destination:"越後湯沢・水上方面", interval:60, next:42, service:"在来線" },
+  { name:"路線バス", destination:"長岡市内", interval:20, next:7, service:"バス" }
+];
+const demoPlaces = [
+  {name:"長岡城跡・長岡駅周辺", category:"観光地", icon:"landmark", description:"駅周辺で歴史に触れられるスポット。", cost:0, duration:30, stamina:5, score:35},
+  {name:"新潟県立近代美術館", category:"観光地", icon:"palette", description:"新潟ゆかりの作品などを楽しめる美術館。", cost:430, duration:60, stamina:10, score:70},
+  {name:"地元の食堂", category:"飲食店", icon:"utensils", description:"新潟のご当地料理を楽しめる食堂。", cost:1200, duration:45, stamina:-5, score:0},
+  {name:"駅前ビジネスホテル", category:"宿泊施設", icon:"bed", description:"旅の拠点となる宿泊施設。", cost:6500, duration:60, stamina:-20, score:0},
+  {name:"駅ビル・お土産店", category:"商業施設", icon:"shopping-bag", description:"地元のお土産や日用品を購入できる。", cost:0, duration:20, stamina:0, score:0},
+  {name:"観光案内所", category:"その他", icon:"info", description:"周辺の観光情報を確認できる。", cost:0, duration:10, stamina:0, score:0}
+];
+const iconPaths = {
+  map:'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15m6-12v15"/>',
+  train:'<rect x="5" y="2" width="14" height="16" rx="4"/><path d="M8 22h8m-4-4v4M8 7h8M8 13h.01M16 13h.01M7 18l-2 3m12-3 2 3"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  building:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 21v-4h6v4M8 7h2m4 0h2M8 11h2m4 0h2"/>',
+  landmark:'<path d="m3 10 9-7 9 7M4 10h16M5 10v10m4-10v10m6-10v10m4-10v10M3 20h18"/>',
+  palette:'<circle cx="12" cy="12" r="9"/><path d="M8 13h.01M11 8h.01M16 10h.01M15 16c-3 1-4-2-2-3 2-1 5 2 2 3z"/>',
+  utensils:'<path d="M7 3v7m-3-7v4a3 3 0 0 0 6 0V3m-3 7v11m10-18v18m0-18c4 3 4 8 0 10"/>',
+  bed:'<path d="M3 18v-8m0 5h18v3M3 15V7m0 4h18v4M7 11V8h5v3m2 0V8h5v3"/>',
+  shopping:'<path d="M4 8h16l-1 13H5L4 8zM9 8V6a3 3 0 0 1 6 0v2"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9h.01"/>',
+  plane:'<path d="m2 16 20-6-20-6 5 6-5 6zm5-6 3 0m4 4 2 4"/>',
+  ship:'<path d="M3 17h18l-3 4H6l-3-4zm9-14v14m0-14 6 5h-6M4 14l8 3 8-3"/>',
+  bus:'<rect x="4" y="3" width="16" height="16" rx="3"/><path d="M7 7h10M7 12h.01M17 12h.01M7 19v2m10-2v2"/>',
+  wallet:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 8h18m-5 6h.01"/>',
+  heart:'<path d="M20.8 8.8c0 5-8.8 11-8.8 11s-8.8-6-8.8-11A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.8 2.8z"/>',
+  meal:'<path d="M4 3v8m4-8v8M4 7h4m-2 4v10m9-18v18m0-18c4 3 4 8 0 10"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  back:'<path d="m15 18-6-6 6-6M9 12h12"/>'
+};
+function gameIcon(name, size=22) {
+  return '<svg class="game-icon" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(iconPaths[name]||iconPaths.info)+'</svg>';
+}
+function gameTime() {
+  const h=Math.floor(demoGame.minutes/60)%24, m=demoGame.minutes%60;
+  return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");
+}
+function advanceGame(minutes) {
+  demoGame.minutes+=minutes;
+  demoGame.fullness=Math.max(0,demoGame.fullness-Math.floor(minutes/180));
+}
+function renderGamePlaceholder() { renderStationScreen(); }
+function renderGameFrame(title, body, backLabel="駅に戻る", backAction=renderStationScreen) {
+  showSubScreen('<div class="game-topbar"><div><span class="game-eyebrow">TABISURU 47 · '+title+'</span><h1>'+title+'</h1></div><div class="game-clock">'+gameIcon("clock",17)+' '+gameTime()+'</div></div>'+body+'<div class="game-footer"><button class="game-quiet-button" id="game-back">'+gameIcon("back",17)+backLabel+'</button></div>');
+  const back=$("#game-back"); if(back) back.addEventListener("click",backAction);
+}
+function renderStatusBar() {
+  return '<div class="travel-status"><div><span>所持金</span><strong>¥'+demoGame.money.toLocaleString("ja-JP")+'</strong></div><div><span>体力</span><strong>'+gameIcon("heart",15)+' '+demoGame.stamina+'/100</strong></div><div><span>満腹度</span><strong>'+gameIcon("meal",15)+' '+demoGame.fullness+'/10</strong></div></div>';
+}
+function renderStationScreen() {
+  const s=demoGame.station;
+  showSubScreen(
+    '<div class="station-hero"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+s.prefecture+'</span><h1>'+s.name+'</h1><p>'+s.city+' · '+s.type+'</p><div class="station-time">'+gameIcon("clock",18)+' '+gameTime()+'</div></div></div>'+
+    renderStatusBar()+
+    '<div class="station-next"><div><span class="game-eyebrow">NEXT DEPARTURE</span><strong>次の列車・バス</strong><p>接続する路線の運行状況を確認できます。</p></div><button class="game-outline-button" id="open-timetable">時刻表を見る</button></div>'+
+    '<div class="game-action-grid"><button class="game-action-card" id="open-map">'+gameIcon("map",27)+'<strong>マップ</strong><span>全国・地方の交通網</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",27)+'<strong>街へ行く</strong><span>'+s.city+'を観光する</span></button><button class="game-action-card" id="open-timetable2">'+gameIcon("train",27)+'<strong>時刻表</strong><span>次の便・運行間隔</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",27)+'<strong>ミッション</strong><span>現在の目的を確認</span></button></div>'
+  );
+  $("#open-timetable").addEventListener("click",renderTimetable);
+  $("#open-timetable2").addEventListener("click",renderTimetable);
+  $("#open-map").addEventListener("click",renderNationMap);
+  $("#go-town").addEventListener("click",renderTownScreen);
+  $("#open-mission").addEventListener("click",()=>renderMissionPanel());
+}
+function renderMissionPanel() {
+  renderGameFrame("ミッション",'<div class="game-panel mission-panel"><span class="mission-tag">進行中</span><h2>'+gameIcon("target",22)+' '+demoGame.mission+'</h2><p>対象エリア：新潟県</p><p class="muted">対象の観光地を訪問すると達成できます。</p><button class="game-main-button" id="mission-map">対象エリアをマップで確認</button></div>');
+  $("#mission-map").addEventListener("click",renderNationMap);
+}
+function renderTimetable() {
+  const rows=demoRoutes.map((r,i)=>'<article class="route-card"><div class="route-card-head"><div><span class="route-type">'+r.service+'</span><h2>'+r.name+'</h2><p>'+r.destination+'</p></div><div class="next-time"><strong>'+r.next+'分後</strong><span>次の便</span></div></div><div class="route-meta"><span>約'+r.interval+'分に1本</span><span>次の出発 '+formatClock(demoGame.minutes+r.next)+'</span></div><button class="route-select" data-route="'+i+'">この路線を確認</button></article>').join("");
+  renderGameFrame("時刻表",'<p class="game-lead">'+demoGame.station.name+'に接続する交通機関</p><div class="demo-note">画面構成確認用のサンプル時刻表です。実際の運行ダイヤではありません。</div><div class="route-list">'+rows+'</div>');
+  document.querySelectorAll("[data-route]").forEach(button=>button.addEventListener("click",()=>renderRouteDetail(Number(button.dataset.route))));
+}
+function formatClock(total) { const h=Math.floor(total/60)%24,m=total%60; return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0"); }
+function renderRouteDetail(index) {
+  const r=demoRoutes[index];
+  renderGameFrame(r.name,'<div class="game-panel"><span class="route-type">'+r.service+'</span><h2>'+r.destination+'</h2><p>運行間隔：約'+r.interval+'分に1本</p><p>次の出発：'+formatClock(demoGame.minutes+r.next)+'</p><p class="muted">この路線の実際の便・運賃データは今後追加します。</p><button class="game-main-button" id="demo-ride">次の便に乗る（デモ）</button></div>');
+  $("#demo-ride").addEventListener("click",()=>{advanceGame(r.next+35);demoGame.stamina=Math.max(0,demoGame.stamina-4);renderStationScreen();});
+}
+const demoRegions = [
+  ["北海道","北海道"],["東北","青森・岩手・宮城・秋田・山形・福島"],["関東","茨城・栃木・群馬・埼玉・千葉・東京・神奈川"],
+  ["中部","新潟・富山・石川・福井・山梨・長野・岐阜・静岡・愛知"],["近畿","三重・滋賀・京都・大阪・兵庫・奈良・和歌山"],
+  ["中国","鳥取・島根・岡山・広島・山口"],["四国","徳島・香川・愛媛・高知"],["九州","福岡・佐賀・長崎・熊本・大分・宮崎・鹿児島"],["沖縄","沖縄"]
+];
+function renderNationMap() {
+  const cards=demoRegions.map(([name,prefs])=>'<button class="region-card '+(name===demoGame.selectedRegion?'is-current':'')+'" data-region="'+name+'"><strong>'+name+'</strong><span>'+prefs+'</span></button>').join("");
+  renderGameFrame("全国マップ",'<p class="game-lead">確認したい地方を選択してください。</p><div class="map-legend"><span><i class="legend-dot current"></i>現在地</span><span><i class="legend-dot mission"></i>ミッション</span><span><i class="legend-dot selected"></i>選択中</span></div><div class="region-grid">'+cards+'</div>');
+  document.querySelectorAll("[data-region]").forEach(button=>button.addEventListener("click",()=>{demoGame.selectedRegion=button.dataset.region;renderRegionMap(button.dataset.region);}));
+}
+function renderRegionMap(region) {
+  const isChubu=region==="中部";
+  const nodes=isChubu?[
+    ["長岡駅","station","current"],["新潟駅","station","mission"],["越後湯沢駅","station","normal"],["新潟空港","plane","normal"],["新潟港","ship","normal"],["弥彦","landmark","mission"]
+  ]:[
+    [region+"の主要駅","station","normal"],[region+"の空港","plane","normal"],[region+"の港","ship","normal"],["ミッション対象地","landmark","mission"]
+  ];
+  const nodeHtml=nodes.map(([name,ic,status])=>'<button class="map-node '+status+'" data-node="'+name+'">'+gameIcon(ic,20)+'<span>'+name+'</span></button>').join("");
+  renderGameFrame(region+"地方マップ",'<p class="game-lead">交通拠点・目的地の表示イメージ</p><div class="demo-note">現在はサンプル地点です。全国の駅・港・空港データは順次登録します。</div><div class="regional-map"><div class="map-water"></div><div class="map-land"></div><div class="map-routes"></div><div class="map-nodes">'+nodeHtml+'</div></div><div class="map-filter"><strong>表示する交通機関</strong><label><input type="checkbox" checked> 鉄道</label><label><input type="checkbox" checked> バス</label><label><input type="checkbox" checked> 船</label><label><input type="checkbox" checked> 飛行機</label></div>');
+  document.querySelectorAll("[data-node]").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll("[data-node]").forEach(n=>n.classList.remove("chosen"));button.classList.add("chosen");}));
+}
+function renderTownScreen() {
+  const categories=["すべて","観光地","飲食店","宿泊施設","商業施設","その他"];
+  const tabs=categories.map((c,i)=>'<button class="town-tab '+(i===0?'active':'')+'" data-category="'+c+'">'+c+'</button>').join("");
+  const cards=demoPlaces.map((p,i)=>'<article class="place-card" data-place-category="'+p.category+'"><div class="place-icon">'+gameIcon(p.icon,24)+'</div><div class="place-info"><span class="place-category">'+p.category+'</span><h3>'+p.name+'</h3><p>'+p.description+'</p><div class="place-meta"><span>'+ (p.cost? "目安 ¥"+p.cost.toLocaleString("ja-JP"):"無料") +'</span><span>'+p.duration+'分</span></div></div><button class="place-action" data-visit="'+i+'">行く</button></article>').join("");
+  showSubScreen('<div class="town-hero"><span class="game-eyebrow">CITY AREA</span><h1>'+demoGame.station.city+'</h1><p>'+demoGame.station.prefecture+' · 街の施設を選んで行動</p></div>'+renderStatusBar()+'<div class="town-heading"><h2>街を散策する</h2><button class="game-outline-button" id="town-to-station">駅へ戻る</button></div><div class="town-tabs">'+tabs+'</div><div class="place-list">'+cards+'</div>');
+  $("#town-to-station").addEventListener("click",renderStationScreen);
+  document.querySelectorAll("[data-category]").forEach(tab=>tab.addEventListener("click",()=>{document.querySelectorAll(".town-tab").forEach(x=>x.classList.remove("active"));tab.classList.add("active");document.querySelectorAll(".place-card").forEach(card=>card.hidden=tab.dataset.category!=="すべて"&&card.dataset.placeCategory!==tab.dataset.category);}));
+  document.querySelectorAll("[data-visit]").forEach(button=>button.addEventListener("click",()=>visitPlace(Number(button.dataset.visit))));
+}
+function visitPlace(index) {
+  const p=demoPlaces[index];
+  const canPay=demoGame.money>=p.cost;
+  const message=canPay?'<p>'+p.description+'</p><p>所要時間：約'+p.duration+'分 ／ '+(p.cost?'料金 ¥'+p.cost.toLocaleString("ja-JP"):"無料")+'</p><button class="game-main-button" id="confirm-visit">行動する</button>':'<p>所持金が足りません。</p>';
+  showSubScreen('<div class="game-topbar"><div><span class="game-eyebrow">'+p.category+'</span><h1>'+p.name+'</h1></div></div><div class="game-panel place-detail">'+gameIcon(p.icon,34)+message+'</div><button class="game-quiet-button" id="place-back">街に戻る</button>');
+  $("#place-back").addEventListener("click",renderTownScreen);
+  const action=$("#confirm-visit");
+  if(action) action.addEventListener("click",()=>{demoGame.money-=p.cost;advanceGame(p.duration);demoGame.stamina=Math.max(0,Math.min(100,demoGame.stamina-p.stamina));if(p.score)demoGame.mission="達成済み：新潟県内の観光地を訪問";renderTownScreen();});
+}
