@@ -18,12 +18,16 @@ button { color: inherit; }
   min-height: 100svh; padding: clamp(24px, 5vw, 64px);
   background: linear-gradient(155deg, #d8e4e4 0%, #f1e5d2 48%, #c6d0c9 100%);
 }
-.scenery { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(180deg, #b8d0d5 0%, #e7dfcc 58%, #a9b9a9 100%); }
-.scenery::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,.16), transparent 65%), linear-gradient(0deg, rgba(28,49,57,.12), transparent 40%); }
-.scenery-sun { position: absolute; width: 18vw; height: 18vw; min-width: 110px; min-height: 110px; border-radius: 50%; background: rgba(255,245,218,.8); top: 13%; right: 19%; filter: blur(1px); }
-.scenery-mountains { position: absolute; inset: 30% -10% 0; background: #718b87; clip-path: polygon(0 48%, 17% 12%, 30% 44%, 48% 0, 66% 45%, 81% 17%, 100% 55%, 100% 100%, 0 100%); opacity: .72; }
-.scenery-hills { position: absolute; inset: 53% -5% -8%; background: linear-gradient(160deg, #82998a, #526f68); clip-path: polygon(0 20%, 25% 0, 46% 24%, 68% 5%, 100% 25%, 100% 100%, 0 100%); }
-.scenery-rail { position: absolute; left: -5%; right: -5%; bottom: 12%; height: 4px; background: rgba(43,57,58,.72); transform: rotate(-4deg); box-shadow: 0 9px 0 rgba(43,57,58,.35); }
+.scenery {
+  position: absolute; inset: 0; z-index: -1; overflow: hidden;
+  background-color: #d8e4e4; background-position: center; background-size: cover;
+}
+.scenery::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(255,255,255,.18), rgba(255,255,255,.02) 70%),
+              linear-gradient(0deg, rgba(28,49,57,.18), transparent 42%);
+}
+.scenery-sun, .scenery-mountains, .scenery-hills, .scenery-rail { display: none; }
 .title-copy { position: relative; width: min(100%, 560px); margin: 0 0 20px auto; text-align: right; }
 .title-kicker { margin: 0 0 10px; font-size: clamp(11px, 1.4vw, 15px); letter-spacing: .18em; }
 .game-title { display: flex; justify-content: flex-end; align-items: center; gap: .12em; margin: 0; font-size: clamp(56px, 9vw, 108px); line-height: 1; font-weight: 500; letter-spacing: .08em; text-shadow: 0 2px 18px rgba(255,255,255,.35); }
