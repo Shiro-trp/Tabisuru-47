@@ -205,7 +205,7 @@ button { color: inherit; }
 .prefecture-map [data-prefecture]:hover,.prefecture-map [data-prefecture]:focus{fill:#e4bd88;outline:none}
 .prefecture-map [data-prefecture].is-selected{fill:#d48b36;stroke:#8e5c28;stroke-width:1.8}
 .prefecture-map [data-prefecture].is-muted{opacity:.16;cursor:default}
-.prefecture-map-wrap--detail{max-width:380px}
+.prefecture-map-wrap--detail{max-width:850px}
 .prefecture-map--detail svg{max-height:360px}
 .prefecture-map--detail [data-prefecture]{cursor:default}
 .map-source-note{max-width:650px;margin:8px auto;color:#718087;font-size:11px;line-height:1.6}
@@ -255,7 +255,7 @@ button { color: inherit; }
 .selected-prefecture-confirm strong{font-size:16px}
 .selected-prefecture-confirm .action-button{white-space:nowrap}
 .start-detail-map{max-width:850px}
-.start-detail-map .prefecture-map--detail svg{width:100%;height:48svh;max-height:520px;touch-action:none;cursor:grab}
+.start-detail-map .prefecture-map--detail svg{display:block;width:100%;height:auto;max-height:68svh;touch-action:none;cursor:grab}
 .start-detail-map .prefecture-map--detail svg:active{cursor:grabbing}
 .start-detail-map .transport-map-marker{cursor:pointer;pointer-events:all;outline:none}
 .start-detail-map .transport-map-marker circle{r:2.2px;stroke-width:1.2}
@@ -268,7 +268,7 @@ button { color: inherit; }
  .prefecture-map--national{min-height:49svh}
  .prefecture-map--national svg{height:49svh}
  .selected-prefecture-confirm{align-items:stretch;flex-direction:column}
- .start-detail-map .prefecture-map--detail svg{height:42svh}
+ .start-detail-map .prefecture-map--detail svg{max-height:62svh}
 }
 
 /* Touch gestures: one finger pans, two fingers pinch-zoom. */
