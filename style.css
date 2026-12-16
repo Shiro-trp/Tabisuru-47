@@ -277,3 +277,51 @@ button { color: inherit; }
 .start-detail-map .prefecture-map--detail svg{touch-action:pan-y; -webkit-user-select:none; user-select:none}
 
 .transport-map-marker-link{stroke:#53666b;stroke-width:1;stroke-opacity:.65;vector-effect:non-scaling-stroke;pointer-events:none}
+
+
+/* Map display and interaction fixes */
+.sub-content:has(#national-prefecture-map),
+.sub-content:has(#start-prefecture-map) {
+  width: min(100%, 1240px);
+}
+.sub-content:has(#selected-prefecture-map),
+.sub-content:has(#start-selected-prefecture-map) {
+  width: min(100%, 1180px);
+}
+.sub-content:has(#national-prefecture-map) .prefecture-map-wrap {
+  max-width: none;
+  padding: 10px;
+}
+#national-prefecture-map {
+  width: 100%;
+  min-height: 68svh;
+}
+#national-prefecture-map svg {
+  display: block;
+  width: 100%;
+  height: 68svh;
+  max-height: none;
+  touch-action: none;
+  cursor: grab;
+}
+#national-prefecture-map svg:active { cursor: grabbing; }
+#selected-prefecture-map,
+#start-selected-prefecture-map {
+  width: 100%;
+  min-height: 0;
+}
+#selected-prefecture-map svg,
+#start-selected-prefecture-map svg {
+  display: block;
+  width: 100%;
+  height: min(66svh, 680px);
+  max-height: none;
+  touch-action: pan-y;
+  cursor: default;
+}
+@media (max-width: 600px) {
+  #national-prefecture-map { min-height: 60svh; }
+  #national-prefecture-map svg { height: 60svh; }
+  #selected-prefecture-map svg,
+  #start-selected-prefecture-map svg { height: 56svh; }
+}
