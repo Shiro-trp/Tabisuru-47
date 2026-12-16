@@ -259,9 +259,9 @@ button { color: inherit; }
 .start-detail-map .prefecture-map--detail svg{display:block;width:100%;height:auto;max-height:78svh;touch-action:pan-y;cursor:default}
 .start-detail-map .prefecture-map--detail svg:active{cursor:default}
 .start-detail-map .transport-map-marker{cursor:pointer;pointer-events:all;outline:none}
-.start-detail-map .transport-map-marker circle{r:4.8px;stroke-width:1.5}
+.start-detail-map .transport-map-marker circle{stroke-width:1.5}
 .start-detail-map .transport-map-marker.is-chosen circle{fill:#e58a24;stroke:#75410d;stroke-width:2.4}
-.start-detail-map .transport-map-marker.is-interactive:hover circle{r:6.2px}
+.start-detail-map .transport-map-marker.is-interactive:hover circle{stroke-width:2.2}
 #start-node-detail{max-width:850px;margin:14px auto}
 #start-node-detail:empty{display:none}
 @media(max-width:600px){
