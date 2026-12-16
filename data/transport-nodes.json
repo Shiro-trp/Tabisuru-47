@@ -1564,6 +1564,1595 @@
       "lat": 38.167,
       "lon": 140.396,
       "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "mito-sta",
+      "name": "水戸駅",
+      "type": "station",
+      "prefecture": "茨城県",
+      "city": "水戸市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "常磐線",
+        "水郡線"
+      ],
+      "lat": 36.371,
+      "lon": 140.477
+    },
+    {
+      "id": "tsukuba-sta",
+      "name": "つくば駅",
+      "type": "station",
+      "prefecture": "茨城県",
+      "city": "つくば市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "つくばエクスプレス"
+      ],
+      "lat": 36.083,
+      "lon": 140.113
+    },
+    {
+      "id": "utsunomiya-sta",
+      "name": "宇都宮駅",
+      "type": "station",
+      "prefecture": "栃木県",
+      "city": "宇都宮市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "東北新幹線",
+        "東北本線",
+        "日光線"
+      ],
+      "lat": 36.559,
+      "lon": 139.898
+    },
+    {
+      "id": "nikko-sta",
+      "name": "日光駅",
+      "type": "station",
+      "prefecture": "栃木県",
+      "city": "日光市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "日光線"
+      ],
+      "lat": 36.748,
+      "lon": 139.62
+    },
+    {
+      "id": "maebashi-sta",
+      "name": "前橋駅",
+      "type": "station",
+      "prefecture": "群馬県",
+      "city": "前橋市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "両毛線"
+      ],
+      "lat": 36.383,
+      "lon": 139.073
+    },
+    {
+      "id": "takasaki-sta",
+      "name": "高崎駅",
+      "type": "station",
+      "prefecture": "群馬県",
+      "city": "高崎市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "上越",
+        "北陸新幹線",
+        "高崎線"
+      ],
+      "lat": 36.322,
+      "lon": 139.013
+    },
+    {
+      "id": "omiya-sta",
+      "name": "大宮駅",
+      "type": "station",
+      "prefecture": "埼玉県",
+      "city": "さいたま市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "東北",
+        "上越",
+        "北陸新幹線"
+      ],
+      "lat": 35.906,
+      "lon": 139.624
+    },
+    {
+      "id": "kawagoe-sta",
+      "name": "川越駅",
+      "type": "station",
+      "prefecture": "埼玉県",
+      "city": "川越市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "川越線",
+        "東武東上線"
+      ],
+      "lat": 35.907,
+      "lon": 139.482
+    },
+    {
+      "id": "chiba-sta",
+      "name": "千葉駅",
+      "type": "station",
+      "prefecture": "千葉県",
+      "city": "千葉市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "総武線",
+        "外房線",
+        "内房線"
+      ],
+      "lat": 35.613,
+      "lon": 140.113
+    },
+    {
+      "id": "narita-sta",
+      "name": "成田駅",
+      "type": "station",
+      "prefecture": "千葉県",
+      "city": "成田市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "成田線",
+        "京成線"
+      ],
+      "lat": 35.777,
+      "lon": 140.313
+    },
+    {
+      "id": "tokyo-sta",
+      "name": "東京駅",
+      "type": "station",
+      "prefecture": "東京都",
+      "city": "千代田区",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "新幹線各線",
+        "山手線",
+        "中央線"
+      ],
+      "lat": 35.681,
+      "lon": 139.767
+    },
+    {
+      "id": "shinjuku-sta",
+      "name": "新宿駅",
+      "type": "station",
+      "prefecture": "東京都",
+      "city": "新宿区",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "山手線",
+        "中央線",
+        "私鉄各線"
+      ],
+      "lat": 35.69,
+      "lon": 139.7
+    },
+    {
+      "id": "shibuya-sta",
+      "name": "渋谷駅",
+      "type": "station",
+      "prefecture": "東京都",
+      "city": "渋谷区",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "山手線",
+        "埼京線",
+        "東急線"
+      ],
+      "lat": 35.659,
+      "lon": 139.701
+    },
+    {
+      "id": "shinagawa-sta",
+      "name": "品川駅",
+      "type": "station",
+      "prefecture": "東京都",
+      "city": "港区",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "東海道新幹線",
+        "東海道線"
+      ],
+      "lat": 35.628,
+      "lon": 139.739
+    },
+    {
+      "id": "hachioji-sta",
+      "name": "八王子駅",
+      "type": "station",
+      "prefecture": "東京都",
+      "city": "八王子市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "中央線",
+        "横浜線"
+      ],
+      "lat": 35.656,
+      "lon": 139.338
+    },
+    {
+      "id": "yokohama-sta",
+      "name": "横浜駅",
+      "type": "station",
+      "prefecture": "神奈川県",
+      "city": "横浜市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "東海道線",
+        "横須賀線"
+      ],
+      "lat": 35.466,
+      "lon": 139.622
+    },
+    {
+      "id": "odawara-sta",
+      "name": "小田原駅",
+      "type": "station",
+      "prefecture": "神奈川県",
+      "city": "小田原市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "東海道新幹線",
+        "東海道線"
+      ],
+      "lat": 35.256,
+      "lon": 139.155
+    },
+    {
+      "id": "kofu-sta",
+      "name": "甲府駅",
+      "type": "station",
+      "prefecture": "山梨県",
+      "city": "甲府市",
+      "region": "中部",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "中央本線",
+        "身延線"
+      ],
+      "lat": 35.667,
+      "lon": 138.569
+    },
+    {
+      "id": "matsumoto-sta",
+      "name": "松本駅",
+      "type": "station",
+      "prefecture": "長野県",
+      "city": "松本市",
+      "region": "中部",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "篠ノ井線",
+        "大糸線"
+      ],
+      "lat": 36.23,
+      "lon": 137.964
+    },
+    {
+      "id": "nagano-sta",
+      "name": "長野駅",
+      "type": "station",
+      "prefecture": "長野県",
+      "city": "長野市",
+      "region": "中部",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "北陸新幹線",
+        "信越本線"
+      ],
+      "lat": 36.643,
+      "lon": 138.188
+    },
+    {
+      "id": "karuizawa-sta",
+      "name": "軽井沢駅",
+      "type": "station",
+      "prefecture": "長野県",
+      "city": "軽井沢町",
+      "region": "中部",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "北陸新幹線"
+      ],
+      "lat": 36.342,
+      "lon": 138.635
+    },
+    {
+      "id": "gifu-sta",
+      "name": "岐阜駅",
+      "type": "station",
+      "prefecture": "岐阜県",
+      "city": "岐阜市",
+      "region": "中部",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "東海道本線",
+        "高山本線"
+      ],
+      "lat": 35.409,
+      "lon": 136.756
+    },
+    {
+      "id": "takayama-sta",
+      "name": "高山駅",
+      "type": "station",
+      "prefecture": "岐阜県",
+      "city": "高山市",
+      "region": "中部",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "高山本線"
+      ],
+      "lat": 36.142,
+      "lon": 137.252
+    },
+    {
+      "id": "shizuoka-sta",
+      "name": "静岡駅",
+      "type": "station",
+      "prefecture": "静岡県",
+      "city": "静岡市",
+      "region": "中部",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "東海道新幹線",
+        "東海道本線"
+      ],
+      "lat": 34.971,
+      "lon": 138.389
+    },
+    {
+      "id": "hamamatsu-sta",
+      "name": "浜松駅",
+      "type": "station",
+      "prefecture": "静岡県",
+      "city": "浜松市",
+      "region": "中部",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "東海道新幹線",
+        "東海道本線"
+      ],
+      "lat": 34.703,
+      "lon": 137.734
+    },
+    {
+      "id": "nagoya-sta",
+      "name": "名古屋駅",
+      "type": "station",
+      "prefecture": "愛知県",
+      "city": "名古屋市",
+      "region": "中部",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "東海道新幹線",
+        "東海道本線",
+        "中央本線"
+      ],
+      "lat": 35.17,
+      "lon": 136.882
+    },
+    {
+      "id": "toyohashi-sta",
+      "name": "豊橋駅",
+      "type": "station",
+      "prefecture": "愛知県",
+      "city": "豊橋市",
+      "region": "中部",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "東海道新幹線",
+        "飯田線"
+      ],
+      "lat": 34.762,
+      "lon": 137.382
+    },
+    {
+      "id": "tsu-sta",
+      "name": "津駅",
+      "type": "station",
+      "prefecture": "三重県",
+      "city": "津市",
+      "region": "近畿",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "紀勢本線",
+        "近鉄線"
+      ],
+      "lat": 34.734,
+      "lon": 136.51
+    },
+    {
+      "id": "ise-sta",
+      "name": "伊勢市駅",
+      "type": "station",
+      "prefecture": "三重県",
+      "city": "伊勢市",
+      "region": "近畿",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "参宮線",
+        "近鉄線"
+      ],
+      "lat": 34.489,
+      "lon": 136.709
+    },
+    {
+      "id": "otsu-sta",
+      "name": "大津駅",
+      "type": "station",
+      "prefecture": "滋賀県",
+      "city": "大津市",
+      "region": "近畿",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "琵琶湖線"
+      ],
+      "lat": 35.003,
+      "lon": 135.864
+    },
+    {
+      "id": "kyoto-sta",
+      "name": "京都駅",
+      "type": "station",
+      "prefecture": "京都府",
+      "city": "京都市",
+      "region": "近畿",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "東海道新幹線",
+        "東海道本線"
+      ],
+      "lat": 34.985,
+      "lon": 135.758
+    },
+    {
+      "id": "osaka-sta",
+      "name": "大阪駅",
+      "type": "station",
+      "prefecture": "大阪府",
+      "city": "大阪市",
+      "region": "近畿",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "東海道",
+        "山陽本線",
+        "大阪環状線"
+      ],
+      "lat": 34.702,
+      "lon": 135.496
+    },
+    {
+      "id": "shin-osaka-sta",
+      "name": "新大阪駅",
+      "type": "station",
+      "prefecture": "大阪府",
+      "city": "大阪市",
+      "region": "近畿",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "東海道",
+        "山陽新幹線"
+      ],
+      "lat": 34.734,
+      "lon": 135.501
+    },
+    {
+      "id": "nara-sta",
+      "name": "奈良駅",
+      "type": "station",
+      "prefecture": "奈良県",
+      "city": "奈良市",
+      "region": "近畿",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "大和路線",
+        "奈良線"
+      ],
+      "lat": 34.681,
+      "lon": 135.818
+    },
+    {
+      "id": "wakayama-sta",
+      "name": "和歌山駅",
+      "type": "station",
+      "prefecture": "和歌山県",
+      "city": "和歌山市",
+      "region": "近畿",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "阪和線",
+        "紀勢本線"
+      ],
+      "lat": 34.233,
+      "lon": 135.191
+    },
+    {
+      "id": "kobe-sta",
+      "name": "神戸駅",
+      "type": "station",
+      "prefecture": "兵庫県",
+      "city": "神戸市",
+      "region": "近畿",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "東海道",
+        "山陽本線"
+      ],
+      "lat": 34.679,
+      "lon": 135.178
+    },
+    {
+      "id": "himeji-sta",
+      "name": "姫路駅",
+      "type": "station",
+      "prefecture": "兵庫県",
+      "city": "姫路市",
+      "region": "近畿",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "山陽新幹線",
+        "山陽本線"
+      ],
+      "lat": 34.827,
+      "lon": 134.69
+    },
+    {
+      "id": "toyooka-sta",
+      "name": "豊岡駅",
+      "type": "station",
+      "prefecture": "兵庫県",
+      "city": "豊岡市",
+      "region": "近畿",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "山陰本線"
+      ],
+      "lat": 35.544,
+      "lon": 134.813
+    },
+    {
+      "id": "tottori-sta",
+      "name": "鳥取駅",
+      "type": "station",
+      "prefecture": "鳥取県",
+      "city": "鳥取市",
+      "region": "中国",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "山陰本線"
+      ],
+      "lat": 35.494,
+      "lon": 134.226
+    },
+    {
+      "id": "yonago-sta",
+      "name": "米子駅",
+      "type": "station",
+      "prefecture": "鳥取県",
+      "city": "米子市",
+      "region": "中国",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "山陰本線",
+        "境線"
+      ],
+      "lat": 35.423,
+      "lon": 133.336
+    },
+    {
+      "id": "matsue-sta",
+      "name": "松江駅",
+      "type": "station",
+      "prefecture": "島根県",
+      "city": "松江市",
+      "region": "中国",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "山陰本線"
+      ],
+      "lat": 35.464,
+      "lon": 133.064
+    },
+    {
+      "id": "izumoshi-sta",
+      "name": "出雲市駅",
+      "type": "station",
+      "prefecture": "島根県",
+      "city": "出雲市",
+      "region": "中国",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "山陰本線"
+      ],
+      "lat": 35.36,
+      "lon": 132.757
+    },
+    {
+      "id": "okayama-sta",
+      "name": "岡山駅",
+      "type": "station",
+      "prefecture": "岡山県",
+      "city": "岡山市",
+      "region": "中国",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "山陽新幹線",
+        "山陽本線"
+      ],
+      "lat": 34.666,
+      "lon": 133.918
+    },
+    {
+      "id": "kurashiki-sta",
+      "name": "倉敷駅",
+      "type": "station",
+      "prefecture": "岡山県",
+      "city": "倉敷市",
+      "region": "中国",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "山陽本線",
+        "伯備線"
+      ],
+      "lat": 34.601,
+      "lon": 133.765
+    },
+    {
+      "id": "hiroshima-sta",
+      "name": "広島駅",
+      "type": "station",
+      "prefecture": "広島県",
+      "city": "広島市",
+      "region": "中国",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "山陽新幹線",
+        "山陽本線"
+      ],
+      "lat": 34.397,
+      "lon": 132.475
+    },
+    {
+      "id": "fukuyama-sta",
+      "name": "福山駅",
+      "type": "station",
+      "prefecture": "広島県",
+      "city": "福山市",
+      "region": "中国",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "山陽新幹線",
+        "山陽本線"
+      ],
+      "lat": 34.489,
+      "lon": 133.362
+    },
+    {
+      "id": "shimonoseki-sta",
+      "name": "下関駅",
+      "type": "station",
+      "prefecture": "山口県",
+      "city": "下関市",
+      "region": "中国",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "山陽本線",
+        "山陰本線"
+      ],
+      "lat": 34.006,
+      "lon": 130.924
+    },
+    {
+      "id": "shin-yamaguchi-sta",
+      "name": "新山口駅",
+      "type": "station",
+      "prefecture": "山口県",
+      "city": "山口市",
+      "region": "中国",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "山陽新幹線",
+        "山口線"
+      ],
+      "lat": 34.095,
+      "lon": 131.396
+    },
+    {
+      "id": "tokushima-sta",
+      "name": "徳島駅",
+      "type": "station",
+      "prefecture": "徳島県",
+      "city": "徳島市",
+      "region": "四国",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "高徳線",
+        "牟岐線",
+        "徳島線"
+      ],
+      "lat": 34.074,
+      "lon": 134.551
+    },
+    {
+      "id": "takamatsu-sta",
+      "name": "高松駅",
+      "type": "station",
+      "prefecture": "香川県",
+      "city": "高松市",
+      "region": "四国",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "予讃線",
+        "高徳線",
+        "瀬戸大橋線"
+      ],
+      "lat": 34.351,
+      "lon": 134.046
+    },
+    {
+      "id": "marugame-sta",
+      "name": "丸亀駅",
+      "type": "station",
+      "prefecture": "香川県",
+      "city": "丸亀市",
+      "region": "四国",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "予讃線"
+      ],
+      "lat": 34.292,
+      "lon": 133.798
+    },
+    {
+      "id": "matsuyama-sta",
+      "name": "松山駅",
+      "type": "station",
+      "prefecture": "愛媛県",
+      "city": "松山市",
+      "region": "四国",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "予讃線"
+      ],
+      "lat": 33.84,
+      "lon": 132.766
+    },
+    {
+      "id": "uwajima-sta",
+      "name": "宇和島駅",
+      "type": "station",
+      "prefecture": "愛媛県",
+      "city": "宇和島市",
+      "region": "四国",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "予讃線",
+        "予土線"
+      ],
+      "lat": 33.226,
+      "lon": 132.568
+    },
+    {
+      "id": "kochi-sta",
+      "name": "高知駅",
+      "type": "station",
+      "prefecture": "高知県",
+      "city": "高知市",
+      "region": "四国",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "土讃線"
+      ],
+      "lat": 33.567,
+      "lon": 133.543
+    },
+    {
+      "id": "hakata-sta",
+      "name": "博多駅",
+      "type": "station",
+      "prefecture": "福岡県",
+      "city": "福岡市",
+      "region": "九州",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "山陽",
+        "九州新幹線",
+        "鹿児島本線"
+      ],
+      "lat": 33.59,
+      "lon": 130.42
+    },
+    {
+      "id": "kokura-sta",
+      "name": "小倉駅",
+      "type": "station",
+      "prefecture": "福岡県",
+      "city": "北九州市",
+      "region": "九州",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "山陽新幹線",
+        "鹿児島本線",
+        "日豊本線"
+      ],
+      "lat": 33.886,
+      "lon": 130.883
+    },
+    {
+      "id": "kurume-sta",
+      "name": "久留米駅",
+      "type": "station",
+      "prefecture": "福岡県",
+      "city": "久留米市",
+      "region": "九州",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "九州新幹線",
+        "鹿児島本線"
+      ],
+      "lat": 33.319,
+      "lon": 130.501
+    },
+    {
+      "id": "saga-sta",
+      "name": "佐賀駅",
+      "type": "station",
+      "prefecture": "佐賀県",
+      "city": "佐賀市",
+      "region": "九州",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "長崎本線"
+      ],
+      "lat": 33.264,
+      "lon": 130.298
+    },
+    {
+      "id": "nagasaki-sta",
+      "name": "長崎駅",
+      "type": "station",
+      "prefecture": "長崎県",
+      "city": "長崎市",
+      "region": "九州",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "西九州新幹線",
+        "長崎本線"
+      ],
+      "lat": 32.752,
+      "lon": 129.87
+    },
+    {
+      "id": "sasebo-sta",
+      "name": "佐世保駅",
+      "type": "station",
+      "prefecture": "長崎県",
+      "city": "佐世保市",
+      "region": "九州",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "佐世保線"
+      ],
+      "lat": 33.163,
+      "lon": 129.726
+    },
+    {
+      "id": "kumamoto-sta",
+      "name": "熊本駅",
+      "type": "station",
+      "prefecture": "熊本県",
+      "city": "熊本市",
+      "region": "九州",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "九州新幹線",
+        "鹿児島本線",
+        "豊肥本線"
+      ],
+      "lat": 32.789,
+      "lon": 130.688
+    },
+    {
+      "id": "aso-sta",
+      "name": "阿蘇駅",
+      "type": "station",
+      "prefecture": "熊本県",
+      "city": "阿蘇市",
+      "region": "九州",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "豊肥本線"
+      ],
+      "lat": 32.938,
+      "lon": 131.075
+    },
+    {
+      "id": "oita-sta",
+      "name": "大分駅",
+      "type": "station",
+      "prefecture": "大分県",
+      "city": "大分市",
+      "region": "九州",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "日豊本線",
+        "久大本線"
+      ],
+      "lat": 33.234,
+      "lon": 131.607
+    },
+    {
+      "id": "beppu-sta",
+      "name": "別府駅",
+      "type": "station",
+      "prefecture": "大分県",
+      "city": "別府市",
+      "region": "九州",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "日豊本線"
+      ],
+      "lat": 33.279,
+      "lon": 131.501
+    },
+    {
+      "id": "miyazaki-sta",
+      "name": "宮崎駅",
+      "type": "station",
+      "prefecture": "宮崎県",
+      "city": "宮崎市",
+      "region": "九州",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "日豊本線",
+        "日南線"
+      ],
+      "lat": 31.911,
+      "lon": 131.423
+    },
+    {
+      "id": "kagoshima-chuo-sta",
+      "name": "鹿児島中央駅",
+      "type": "station",
+      "prefecture": "鹿児島県",
+      "city": "鹿児島市",
+      "region": "九州",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "九州新幹線",
+        "鹿児島本線"
+      ],
+      "lat": 31.584,
+      "lon": 130.541
+    },
+    {
+      "id": "ibusuki-sta",
+      "name": "指宿駅",
+      "type": "station",
+      "prefecture": "鹿児島県",
+      "city": "指宿市",
+      "region": "九州",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "指宿枕崎線"
+      ],
+      "lat": 31.232,
+      "lon": 130.642
+    },
+    {
+      "id": "naha-monorail-airport-sta",
+      "name": "那覇空港駅",
+      "type": "station",
+      "prefecture": "沖縄県",
+      "city": "那覇市",
+      "region": "沖縄",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "沖縄都市モノレール"
+      ],
+      "lat": 26.207,
+      "lon": 127.646
+    },
+    {
+      "id": "naha-kencho-sta",
+      "name": "県庁前駅",
+      "type": "station",
+      "prefecture": "沖縄県",
+      "city": "那覇市",
+      "region": "沖縄",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "沖縄都市モノレール"
+      ],
+      "lat": 26.213,
+      "lon": 127.68
+    },
+    {
+      "id": "narita-airport",
+      "name": "成田空港",
+      "type": "airport",
+      "prefecture": "千葉県",
+      "city": "成田市",
+      "region": "関東",
+      "operator": "空港",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 35.772,
+      "lon": 140.392
+    },
+    {
+      "id": "haneda-airport",
+      "name": "羽田空港",
+      "type": "airport",
+      "prefecture": "東京都",
+      "city": "大田区",
+      "region": "関東",
+      "operator": "空港",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 35.549,
+      "lon": 139.779
+    },
+    {
+      "id": "yokohama-port",
+      "name": "横浜港",
+      "type": "port",
+      "prefecture": "神奈川県",
+      "city": "横浜市",
+      "region": "関東",
+      "operator": "観光・港湾施設",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 35.455,
+      "lon": 139.646
+    },
+    {
+      "id": "nikko-area",
+      "name": "日光・中禅寺湖",
+      "type": "destination",
+      "prefecture": "栃木県",
+      "city": "日光市",
+      "region": "関東",
+      "operator": "観光・港湾施設",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 36.739,
+      "lon": 139.503
+    },
+    {
+      "id": "hakone-area",
+      "name": "箱根",
+      "type": "destination",
+      "prefecture": "神奈川県",
+      "city": "箱根町",
+      "region": "関東",
+      "operator": "観光・港湾施設",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 35.232,
+      "lon": 139.106
+    },
+    {
+      "id": "shizuoka-airport",
+      "name": "富士山静岡空港",
+      "type": "airport",
+      "prefecture": "静岡県",
+      "city": "牧之原市",
+      "region": "中部",
+      "operator": "空港",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 34.796,
+      "lon": 138.187
+    },
+    {
+      "id": "chubu-airport",
+      "name": "中部国際空港",
+      "type": "airport",
+      "prefecture": "愛知県",
+      "city": "常滑市",
+      "region": "中部",
+      "operator": "空港",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 34.858,
+      "lon": 136.805
+    },
+    {
+      "id": "fuji-area",
+      "name": "富士山",
+      "type": "destination",
+      "prefecture": "山梨県",
+      "city": "富士吉田市",
+      "region": "中部",
+      "operator": "観光・港湾施設",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 35.36,
+      "lon": 138.727
+    },
+    {
+      "id": "shirakawa-area",
+      "name": "白川郷",
+      "type": "destination",
+      "prefecture": "岐阜県",
+      "city": "白川村",
+      "region": "中部",
+      "operator": "観光・港湾施設",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 36.257,
+      "lon": 136.906
+    },
+    {
+      "id": "kansai-airport",
+      "name": "関西国際空港",
+      "type": "airport",
+      "prefecture": "大阪府",
+      "city": "泉佐野市",
+      "region": "近畿",
+      "operator": "空港",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 34.434,
+      "lon": 135.244
+    },
+    {
+      "id": "osaka-port",
+      "name": "大阪港",
+      "type": "port",
+      "prefecture": "大阪府",
+      "city": "大阪市",
+      "region": "近畿",
+      "operator": "観光・港湾施設",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 34.654,
+      "lon": 135.43
+    },
+    {
+      "id": "koyasan-area",
+      "name": "高野山",
+      "type": "destination",
+      "prefecture": "和歌山県",
+      "city": "高野町",
+      "region": "近畿",
+      "operator": "観光・港湾施設",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 34.213,
+      "lon": 135.588
+    },
+    {
+      "id": "amanohashidate-area",
+      "name": "天橋立",
+      "type": "destination",
+      "prefecture": "京都府",
+      "city": "宮津市",
+      "region": "近畿",
+      "operator": "観光・港湾施設",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 35.568,
+      "lon": 135.195
+    },
+    {
+      "id": "kumano-area",
+      "name": "熊野古道",
+      "type": "destination",
+      "prefecture": "和歌山県",
+      "city": "田辺市",
+      "region": "近畿",
+      "operator": "観光・港湾施設",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 33.84,
+      "lon": 135.77
+    },
+    {
+      "id": "izumo-airport",
+      "name": "出雲縁結び空港",
+      "type": "airport",
+      "prefecture": "島根県",
+      "city": "出雲市",
+      "region": "中国",
+      "operator": "空港",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 35.413,
+      "lon": 132.89
+    },
+    {
+      "id": "hiroshima-airport",
+      "name": "広島空港",
+      "type": "airport",
+      "prefecture": "広島県",
+      "city": "三原市",
+      "region": "中国",
+      "operator": "空港",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 34.436,
+      "lon": 132.919
+    },
+    {
+      "id": "shimonoseki-port",
+      "name": "下関港",
+      "type": "port",
+      "prefecture": "山口県",
+      "city": "下関市",
+      "region": "中国",
+      "operator": "観光・港湾施設",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 33.958,
+      "lon": 130.945
+    },
+    {
+      "id": "izumo-taisha-area",
+      "name": "出雲大社",
+      "type": "destination",
+      "prefecture": "島根県",
+      "city": "出雲市",
+      "region": "中国",
+      "operator": "観光・港湾施設",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 35.402,
+      "lon": 132.685
+    },
+    {
+      "id": "tottori-sand-area",
+      "name": "鳥取砂丘",
+      "type": "destination",
+      "prefecture": "鳥取県",
+      "city": "鳥取市",
+      "region": "中国",
+      "operator": "観光・港湾施設",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 35.54,
+      "lon": 134.238
+    },
+    {
+      "id": "miyajima-area",
+      "name": "宮島",
+      "type": "destination",
+      "prefecture": "広島県",
+      "city": "廿日市市",
+      "region": "中国",
+      "operator": "観光・港湾施設",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 34.296,
+      "lon": 132.319
+    },
+    {
+      "id": "takamatsu-airport",
+      "name": "高松空港",
+      "type": "airport",
+      "prefecture": "香川県",
+      "city": "高松市",
+      "region": "四国",
+      "operator": "空港",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 34.214,
+      "lon": 134.016
+    },
+    {
+      "id": "matsuyama-airport",
+      "name": "松山空港",
+      "type": "airport",
+      "prefecture": "愛媛県",
+      "city": "松山市",
+      "region": "四国",
+      "operator": "空港",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 33.827,
+      "lon": 132.7
+    },
+    {
+      "id": "takamatsu-port",
+      "name": "高松港",
+      "type": "port",
+      "prefecture": "香川県",
+      "city": "高松市",
+      "region": "四国",
+      "operator": "観光・港湾施設",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 34.352,
+      "lon": 134.05
+    },
+    {
+      "id": "konpira-area",
+      "name": "金刀比羅宮",
+      "type": "destination",
+      "prefecture": "香川県",
+      "city": "琴平町",
+      "region": "四国",
+      "operator": "観光・港湾施設",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 34.185,
+      "lon": 133.808
+    },
+    {
+      "id": "shimanto-area",
+      "name": "四万十川",
+      "type": "destination",
+      "prefecture": "高知県",
+      "city": "四万十市",
+      "region": "四国",
+      "operator": "観光・港湾施設",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 33.01,
+      "lon": 132.934
+    },
+    {
+      "id": "fukuoka-airport",
+      "name": "福岡空港",
+      "type": "airport",
+      "prefecture": "福岡県",
+      "city": "福岡市",
+      "region": "九州",
+      "operator": "空港",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 33.585,
+      "lon": 130.451
+    },
+    {
+      "id": "kumamoto-airport",
+      "name": "阿蘇くまもと空港",
+      "type": "airport",
+      "prefecture": "熊本県",
+      "city": "益城町",
+      "region": "九州",
+      "operator": "空港",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 32.837,
+      "lon": 130.855
+    },
+    {
+      "id": "miyazaki-airport",
+      "name": "宮崎ブーゲンビリア空港",
+      "type": "airport",
+      "prefecture": "宮崎県",
+      "city": "宮崎市",
+      "region": "九州",
+      "operator": "空港",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 31.877,
+      "lon": 131.449
+    },
+    {
+      "id": "kagoshima-airport",
+      "name": "鹿児島空港",
+      "type": "airport",
+      "prefecture": "鹿児島県",
+      "city": "霧島市",
+      "region": "九州",
+      "operator": "空港",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 31.803,
+      "lon": 130.719
+    },
+    {
+      "id": "hakata-port",
+      "name": "博多港",
+      "type": "port",
+      "prefecture": "福岡県",
+      "city": "福岡市",
+      "region": "九州",
+      "operator": "観光・港湾施設",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 33.606,
+      "lon": 130.398
+    },
+    {
+      "id": "kagoshima-port",
+      "name": "鹿児島港",
+      "type": "port",
+      "prefecture": "鹿児島県",
+      "city": "鹿児島市",
+      "region": "九州",
+      "operator": "観光・港湾施設",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 31.59,
+      "lon": 130.568
+    },
+    {
+      "id": "yufuin-area",
+      "name": "由布院",
+      "type": "destination",
+      "prefecture": "大分県",
+      "city": "由布市",
+      "region": "九州",
+      "operator": "観光・港湾施設",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 33.265,
+      "lon": 131.355
+    },
+    {
+      "id": "takachiho-area",
+      "name": "高千穂峡",
+      "type": "destination",
+      "prefecture": "宮崎県",
+      "city": "高千穂町",
+      "region": "九州",
+      "operator": "観光・港湾施設",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 32.711,
+      "lon": 131.307
+    },
+    {
+      "id": "yakushima-area",
+      "name": "屋久島",
+      "type": "destination",
+      "prefecture": "鹿児島県",
+      "city": "屋久島町",
+      "region": "九州",
+      "operator": "観光・港湾施設",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 30.358,
+      "lon": 130.523
+    },
+    {
+      "id": "sakurai-area",
+      "name": "桜島",
+      "type": "destination",
+      "prefecture": "鹿児島県",
+      "city": "鹿児島市",
+      "region": "九州",
+      "operator": "観光・港湾施設",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 31.58,
+      "lon": 130.657
+    },
+    {
+      "id": "naha-airport",
+      "name": "那覇空港",
+      "type": "airport",
+      "prefecture": "沖縄県",
+      "city": "那覇市",
+      "region": "沖縄",
+      "operator": "空港",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 26.195,
+      "lon": 127.646
+    },
+    {
+      "id": "naha-port",
+      "name": "那覇港",
+      "type": "port",
+      "prefecture": "沖縄県",
+      "city": "那覇市",
+      "region": "沖縄",
+      "operator": "観光・港湾施設",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 26.222,
+      "lon": 127.673
+    },
+    {
+      "id": "churaumi-area",
+      "name": "沖縄美ら海水族館",
+      "type": "destination",
+      "prefecture": "沖縄県",
+      "city": "本部町",
+      "region": "沖縄",
+      "operator": "観光・港湾施設",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 26.694,
+      "lon": 127.878
+    },
+    {
+      "id": "ishigaki-area",
+      "name": "石垣島",
+      "type": "destination",
+      "prefecture": "沖縄県",
+      "city": "石垣市",
+      "region": "沖縄",
+      "operator": "観光・港湾施設",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 24.406,
+      "lon": 124.176
+    },
+    {
+      "id": "miyakojima-area",
+      "name": "宮古島",
+      "type": "destination",
+      "prefecture": "沖縄県",
+      "city": "宮古島市",
+      "region": "沖縄",
+      "operator": "観光・港湾施設",
+      "lines": [
+        "観光・交通アクセス"
+      ],
+      "lat": 24.805,
+      "lon": 125.282
     }
   ],
   "routes": [
@@ -2332,6 +3921,619 @@
       "stops": [
         "akita-sta",
         "akita-port"
+      ]
+    },
+    {
+      "id": "kanto-tohoku-shinkansen",
+      "name": "東北新幹線（関東）",
+      "type": "shinkansen",
+      "stops": [
+        "tokyo-sta",
+        "omiya-sta",
+        "utsunomiya-sta",
+        "fukushima-sta"
+      ]
+    },
+    {
+      "id": "joetsu-shinkansen-kanto",
+      "name": "上越・北陸新幹線（関東）",
+      "type": "shinkansen",
+      "stops": [
+        "tokyo-sta",
+        "omiya-sta",
+        "takasaki-sta",
+        "karuizawa-sta",
+        "nagano-sta"
+      ]
+    },
+    {
+      "id": "tokaido-shinkansen-central",
+      "name": "東海道新幹線（中部）",
+      "type": "shinkansen",
+      "stops": [
+        "tokyo-sta",
+        "shinagawa-sta",
+        "odawara-sta",
+        "shizuoka-sta",
+        "hamamatsu-sta",
+        "toyohashi-sta",
+        "nagoya-sta"
+      ]
+    },
+    {
+      "id": "yamanote",
+      "name": "山手線（主要駅）",
+      "type": "rail",
+      "stops": [
+        "tokyo-sta",
+        "shinjuku-sta",
+        "shibuya-sta",
+        "shinagawa-sta"
+      ]
+    },
+    {
+      "id": "chuo-kanto",
+      "name": "中央本線（関東・中部）",
+      "type": "rail",
+      "stops": [
+        "tokyo-sta",
+        "shinjuku-sta",
+        "hachioji-sta",
+        "kofu-sta",
+        "matsumoto-sta"
+      ]
+    },
+    {
+      "id": "joban-kanto",
+      "name": "常磐線（関東）",
+      "type": "rail",
+      "stops": [
+        "tokyo-sta",
+        "mito-sta"
+      ]
+    },
+    {
+      "id": "tsukuba-express",
+      "name": "つくばエクスプレス",
+      "type": "rail",
+      "stops": [
+        "tokyo-sta",
+        "tsukuba-sta"
+      ]
+    },
+    {
+      "id": "takasaki-line",
+      "name": "高崎線",
+      "type": "rail",
+      "stops": [
+        "omiya-sta",
+        "takasaki-sta"
+      ]
+    },
+    {
+      "id": "sobu-line",
+      "name": "総武線",
+      "type": "rail",
+      "stops": [
+        "tokyo-sta",
+        "chiba-sta"
+      ]
+    },
+    {
+      "id": "narita-access",
+      "name": "成田空港アクセス",
+      "type": "rail",
+      "stops": [
+        "tokyo-sta",
+        "narita-sta",
+        "narita-airport"
+      ]
+    },
+    {
+      "id": "haneda-access",
+      "name": "羽田空港アクセス",
+      "type": "rail",
+      "stops": [
+        "shinagawa-sta",
+        "haneda-airport"
+      ]
+    },
+    {
+      "id": "tokaido-line-kanto",
+      "name": "東海道線（関東）",
+      "type": "rail",
+      "stops": [
+        "tokyo-sta",
+        "yokohama-sta",
+        "odawara-sta"
+      ]
+    },
+    {
+      "id": "nikko-access",
+      "name": "日光アクセス",
+      "type": "bus",
+      "stops": [
+        "utsunomiya-sta",
+        "nikko-sta",
+        "nikko-area"
+      ]
+    },
+    {
+      "id": "hakone-access",
+      "name": "箱根アクセス",
+      "type": "bus",
+      "stops": [
+        "odawara-sta",
+        "hakone-area"
+      ]
+    },
+    {
+      "id": "tokaido-central-local",
+      "name": "東海道本線（中部）",
+      "type": "rail",
+      "stops": [
+        "shizuoka-sta",
+        "hamamatsu-sta",
+        "toyohashi-sta",
+        "nagoya-sta",
+        "gifu-sta"
+      ]
+    },
+    {
+      "id": "takayama-line",
+      "name": "高山本線",
+      "type": "rail",
+      "stops": [
+        "gifu-sta",
+        "takayama-sta"
+      ]
+    },
+    {
+      "id": "shinano-line",
+      "name": "篠ノ井線",
+      "type": "rail",
+      "stops": [
+        "matsumoto-sta",
+        "nagano-sta"
+      ]
+    },
+    {
+      "id": "fuji-bus",
+      "name": "富士山アクセスバス",
+      "type": "bus",
+      "stops": [
+        "kofu-sta",
+        "fuji-area"
+      ]
+    },
+    {
+      "id": "shirakawa-bus",
+      "name": "白川郷アクセスバス",
+      "type": "bus",
+      "stops": [
+        "takayama-sta",
+        "shirakawa-area"
+      ]
+    },
+    {
+      "id": "chubu-airport-access",
+      "name": "中部国際空港アクセス",
+      "type": "rail",
+      "stops": [
+        "nagoya-sta",
+        "chubu-airport"
+      ]
+    },
+    {
+      "id": "kinki-shinkansen",
+      "name": "東海道・山陽新幹線（近畿）",
+      "type": "shinkansen",
+      "stops": [
+        "nagoya-sta",
+        "kyoto-sta",
+        "shin-osaka-sta",
+        "himeji-sta",
+        "okayama-sta"
+      ]
+    },
+    {
+      "id": "kansai-mainline",
+      "name": "東海道・山陽本線（近畿）",
+      "type": "rail",
+      "stops": [
+        "kyoto-sta",
+        "otsu-sta",
+        "osaka-sta",
+        "kobe-sta",
+        "himeji-sta"
+      ]
+    },
+    {
+      "id": "sanyo-shinkansen",
+      "name": "山陽新幹線",
+      "type": "shinkansen",
+      "stops": [
+        "shin-osaka-sta",
+        "himeji-sta",
+        "okayama-sta",
+        "fukuyama-sta",
+        "hiroshima-sta",
+        "shin-yamaguchi-sta"
+      ]
+    },
+    {
+      "id": "ise-access",
+      "name": "伊勢方面アクセス",
+      "type": "rail",
+      "stops": [
+        "nagoya-sta",
+        "tsu-sta",
+        "ise-sta"
+      ]
+    },
+    {
+      "id": "nara-access",
+      "name": "奈良方面アクセス",
+      "type": "rail",
+      "stops": [
+        "kyoto-sta",
+        "nara-sta"
+      ]
+    },
+    {
+      "id": "kansai-airport-access",
+      "name": "関西空港アクセス",
+      "type": "rail",
+      "stops": [
+        "osaka-sta",
+        "kansai-airport"
+      ]
+    },
+    {
+      "id": "koyasan-bus",
+      "name": "高野山アクセスバス",
+      "type": "bus",
+      "stops": [
+        "osaka-sta",
+        "koyasan-area"
+      ]
+    },
+    {
+      "id": "amanohashidate-access",
+      "name": "天橋立方面",
+      "type": "rail",
+      "stops": [
+        "kyoto-sta",
+        "amanohashidate-area"
+      ]
+    },
+    {
+      "id": "kumano-bus",
+      "name": "熊野古道アクセスバス",
+      "type": "bus",
+      "stops": [
+        "wakayama-sta",
+        "kumano-area"
+      ]
+    },
+    {
+      "id": "sanin-line",
+      "name": "山陰本線（主要駅）",
+      "type": "rail",
+      "stops": [
+        "kyoto-sta",
+        "toyooka-sta",
+        "tottori-sta",
+        "yonago-sta",
+        "matsue-sta",
+        "izumoshi-sta"
+      ]
+    },
+    {
+      "id": "sanyo-line",
+      "name": "山陽本線（主要駅）",
+      "type": "rail",
+      "stops": [
+        "himeji-sta",
+        "okayama-sta",
+        "kurashiki-sta",
+        "hiroshima-sta",
+        "shin-yamaguchi-sta",
+        "shimonoseki-sta"
+      ]
+    },
+    {
+      "id": "hakubi-line",
+      "name": "伯備線",
+      "type": "rail",
+      "stops": [
+        "kurashiki-sta",
+        "yonago-sta"
+      ]
+    },
+    {
+      "id": "izumo-bus",
+      "name": "出雲大社アクセスバス",
+      "type": "bus",
+      "stops": [
+        "izumoshi-sta",
+        "izumo-taisha-area"
+      ]
+    },
+    {
+      "id": "tottori-bus",
+      "name": "鳥取砂丘アクセスバス",
+      "type": "bus",
+      "stops": [
+        "tottori-sta",
+        "tottori-sand-area"
+      ]
+    },
+    {
+      "id": "miyajima-ferry",
+      "name": "宮島航路",
+      "type": "ferry",
+      "stops": [
+        "hiroshima-sta",
+        "miyajima-area"
+      ]
+    },
+    {
+      "id": "seto-ohashi",
+      "name": "瀬戸大橋線",
+      "type": "rail",
+      "stops": [
+        "okayama-sta",
+        "takamatsu-sta"
+      ]
+    },
+    {
+      "id": "kotoku-line",
+      "name": "高徳線",
+      "type": "rail",
+      "stops": [
+        "takamatsu-sta",
+        "tokushima-sta"
+      ]
+    },
+    {
+      "id": "yosan-line",
+      "name": "予讃線（主要駅）",
+      "type": "rail",
+      "stops": [
+        "takamatsu-sta",
+        "marugame-sta",
+        "matsuyama-sta",
+        "uwajima-sta"
+      ]
+    },
+    {
+      "id": "dosan-line",
+      "name": "土讃線",
+      "type": "rail",
+      "stops": [
+        "takamatsu-sta",
+        "kochi-sta"
+      ]
+    },
+    {
+      "id": "shikoku-airport-bus",
+      "name": "四国空港連絡バス",
+      "type": "bus",
+      "stops": [
+        "takamatsu-sta",
+        "takamatsu-airport",
+        "matsuyama-sta",
+        "matsuyama-airport"
+      ]
+    },
+    {
+      "id": "konpira-bus",
+      "name": "金刀比羅宮アクセス",
+      "type": "bus",
+      "stops": [
+        "takamatsu-sta",
+        "konpira-area"
+      ]
+    },
+    {
+      "id": "shimanto-bus",
+      "name": "四万十川アクセス",
+      "type": "bus",
+      "stops": [
+        "uwajima-sta",
+        "shimanto-area"
+      ]
+    },
+    {
+      "id": "kyushu-shinkansen",
+      "name": "九州新幹線",
+      "type": "shinkansen",
+      "stops": [
+        "hakata-sta",
+        "kurume-sta",
+        "kumamoto-sta",
+        "kagoshima-chuo-sta"
+      ]
+    },
+    {
+      "id": "nishi-kyushu-shinkansen",
+      "name": "西九州新幹線・連絡",
+      "type": "shinkansen",
+      "stops": [
+        "saga-sta",
+        "nagasaki-sta"
+      ]
+    },
+    {
+      "id": "kagoshima-mainline",
+      "name": "鹿児島本線（主要駅）",
+      "type": "rail",
+      "stops": [
+        "kokura-sta",
+        "hakata-sta",
+        "kurume-sta",
+        "kumamoto-sta",
+        "kagoshima-chuo-sta"
+      ]
+    },
+    {
+      "id": "nippo-line",
+      "name": "日豊本線（主要駅）",
+      "type": "rail",
+      "stops": [
+        "kokura-sta",
+        "oita-sta",
+        "beppu-sta",
+        "miyazaki-sta",
+        "kagoshima-chuo-sta"
+      ]
+    },
+    {
+      "id": "hohi-line",
+      "name": "豊肥本線",
+      "type": "rail",
+      "stops": [
+        "kumamoto-sta",
+        "aso-sta",
+        "oita-sta"
+      ]
+    },
+    {
+      "id": "nagasaki-line",
+      "name": "長崎本線",
+      "type": "rail",
+      "stops": [
+        "hakata-sta",
+        "saga-sta",
+        "nagasaki-sta"
+      ]
+    },
+    {
+      "id": "sasebo-line",
+      "name": "佐世保線",
+      "type": "rail",
+      "stops": [
+        "saga-sta",
+        "sasebo-sta"
+      ]
+    },
+    {
+      "id": "fukuoka-airport-access",
+      "name": "福岡空港アクセス",
+      "type": "rail",
+      "stops": [
+        "hakata-sta",
+        "fukuoka-airport"
+      ]
+    },
+    {
+      "id": "kumamoto-airport-bus",
+      "name": "熊本空港連絡バス",
+      "type": "bus",
+      "stops": [
+        "kumamoto-sta",
+        "kumamoto-airport"
+      ]
+    },
+    {
+      "id": "miyazaki-airport-access",
+      "name": "宮崎空港アクセス",
+      "type": "rail",
+      "stops": [
+        "miyazaki-sta",
+        "miyazaki-airport"
+      ]
+    },
+    {
+      "id": "kagoshima-airport-bus",
+      "name": "鹿児島空港連絡バス",
+      "type": "bus",
+      "stops": [
+        "kagoshima-chuo-sta",
+        "kagoshima-airport"
+      ]
+    },
+    {
+      "id": "yufuin-access",
+      "name": "由布院アクセス",
+      "type": "rail",
+      "stops": [
+        "oita-sta",
+        "beppu-sta",
+        "yufuin-area"
+      ]
+    },
+    {
+      "id": "takachiho-bus",
+      "name": "高千穂アクセスバス",
+      "type": "bus",
+      "stops": [
+        "aso-sta",
+        "takachiho-area"
+      ]
+    },
+    {
+      "id": "yakushima-ferry",
+      "name": "屋久島航路",
+      "type": "ferry",
+      "stops": [
+        "kagoshima-port",
+        "yakushima-area"
+      ]
+    },
+    {
+      "id": "sakurajima-ferry",
+      "name": "桜島フェリー",
+      "type": "ferry",
+      "stops": [
+        "kagoshima-port",
+        "sakurai-area"
+      ]
+    },
+    {
+      "id": "naha-monorail",
+      "name": "沖縄都市モノレール",
+      "type": "rail",
+      "stops": [
+        "naha-monorail-airport-sta",
+        "naha-kencho-sta"
+      ]
+    },
+    {
+      "id": "naha-port-bus",
+      "name": "那覇港アクセス",
+      "type": "bus",
+      "stops": [
+        "naha-kencho-sta",
+        "naha-port"
+      ]
+    },
+    {
+      "id": "okinawa-tour-bus",
+      "name": "沖縄本島観光バス",
+      "type": "bus",
+      "stops": [
+        "naha-airport",
+        "churaumi-area"
+      ]
+    },
+    {
+      "id": "ishigaki-flight",
+      "name": "石垣島方面航空路線",
+      "type": "flight",
+      "stops": [
+        "naha-airport",
+        "ishigaki-area"
+      ]
+    },
+    {
+      "id": "miyako-flight",
+      "name": "宮古島方面航空路線",
+      "type": "flight",
+      "stops": [
+        "naha-airport",
+        "miyakojima-area"
       ]
     }
   ],
