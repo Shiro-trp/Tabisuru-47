@@ -487,3 +487,18 @@ function visitPlace(index) {
   const action=$("#confirm-visit");
   if(action) action.addEventListener("click",()=>{demoGame.money-=p.cost;advanceGame(p.duration);demoGame.stamina=Math.max(0,Math.min(100,demoGame.stamina-p.stamina));if(p.score)demoGame.mission="達成済み：新潟県内の観光地を訪問";renderTownScreen();});
 }
+
+
+/* Functional transport visibility filters on the regional map */
+function renderRegionMap(region) {
+  const isChubu=region==="中部";
+  const nodes=isChubu?[
+    ["長岡駅","station","current","rail"],["新潟駅","station","mission","rail"],["越後湯沢駅","station","normal","rail"],["新潟空港","plane","normal","air"],["新潟港","ship","normal","sea"],["弥彦","landmark","mission","bus"]
+  ]:[
+    [region+"の主要駅","station","normal","rail"],[region+"の空港","plane","normal","air"],[region+"の港","ship","normal","sea"],["ミッション対象地","landmark","mission","bus"]
+  ];
+  const nodeHtml=nodes.map(([name,ic,status,kind])=>'<button class="map-node '+status+'" data-node="'+name+'" data-kind="'+kind+'">'+gameIcon(ic,20)+'<span>'+name+'</span></button>').join("");
+  renderGameFrame(region+"地方マップ",'<p class="game-lead">交通拠点・目的地の表示イメージ</p><div class="demo-note">現在はサンプル地点です。全国の駅・港・空港データは順次登録します。</div><div class="regional-map"><div class="map-water"></div><div class="map-land"></div><div class="map-routes"></div><div class="map-nodes">'+nodeHtml+'</div></div><div class="map-filter"><strong>表示する交通機関</strong><label><input type="checkbox" data-map-filter="rail" checked> 鉄道</label><label><input type="checkbox" data-map-filter="bus" checked> バス</label><label><input type="checkbox" data-map-filter="sea" checked> 船</label><label><input type="checkbox" data-map-filter="air" checked> 飛行機</label></div>');
+  document.querySelectorAll("[data-node]").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll("[data-node]").forEach(n=>n.classList.remove("chosen"));button.classList.add("chosen");}));
+  document.querySelectorAll("[data-map-filter]").forEach(input=>input.addEventListener("change",()=>{const kind=input.dataset.mapFilter;document.querySelectorAll('[data-kind="'+kind+'"]').forEach(node=>node.hidden=!input.checked);}));
+}
