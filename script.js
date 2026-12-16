@@ -140,17 +140,20 @@ function renderCommonSettings() {
   });
 }
 
+let selectedStartPrefecture = null;
+
 function renderStartLocationSelection() {
+  selectedStartPrefecture = null;
   showSubScreen(
     '<div class="setup-progress">2. 開始地点の選択</div>'+
     '<h1>開始地点を選ぶ</h1>'+
-    '<p class="muted">全国マップから都道府県を選び、登録されている駅・港・空港から開始地点を決めます。</p>'+
-    '<div class="map-legend"><span><i class="legend-dot selected"></i>選択できる都道府県</span></div>'+
-    '<div class="prefecture-map-wrap"><div class="prefecture-map" id="start-prefecture-map">地図を読み込み中…</div></div>'+
-    '<p class="map-source-note">地点データは順次追加します。ランダム選択も現在登録されている交通拠点が対象です。</p>'+
+    '<p class="muted">地図を拡大・縮小し、都道府県を選択してください。</p>'+
+    '<div class="prefecture-map-wrap start-national-wrap"><div class="map-zoom-controls"><button type="button" data-zoom="in" aria-label="拡大">＋</button><button type="button" data-zoom="out" aria-label="縮小">−</button><button type="button" data-zoom="reset">リセット</button></div><div class="prefecture-map prefecture-map--national" id="start-prefecture-map">地図を読み込み中…</div></div>'+
+    '<div class="selected-prefecture-confirm" id="selected-prefecture-confirm" hidden><strong id="selected-prefecture-name"></strong><button class="action-button" id="confirm-prefecture" type="button">この都道府県から選ぶ</button></div>'+
+    '<p class="map-source-note">都道府県を選択するとオレンジ色で表示されます。</p>'+
     '<div class="setup-actions start-location-actions">'+
       '<button class="text-button" id="start-location-back" type="button">戻る</button>'+
-      '<button class="action-button" id="start-location-random" type="button">登録地点からランダム</button>'+
+      '<button class="action-button" id="start-location-random" type="button">ランダムに決める</button>'+
     '</div>'
   );
   $("#start-location-back").addEventListener("click",renderCommonSettings);
@@ -162,35 +165,48 @@ function renderStartLocationSelection() {
     state.settings.start="random";
     renderModeSettings();
   });
-  loadPrefectureSvg("start-prefecture-map",null,(prefecture)=>renderStartPrefecturePlaces(prefecture));
+  $("#confirm-prefecture").addEventListener("click",()=>{
+    if(selectedStartPrefecture) renderStartPrefecturePlaces(selectedStartPrefecture);
+  });
+  loadPrefectureSvg("start-prefecture-map",null,(prefecture,region,path)=>{
+    selectedStartPrefecture=prefecture;
+    const map=$("#start-prefecture-map svg");
+    map.querySelectorAll("[data-prefecture]").forEach(item=>item.classList.toggle("is-selected",item.dataset.prefecture===prefecture));
+    $("#selected-prefecture-name").textContent=prefecture+"から開始地点を選択";
+    $("#selected-prefecture-confirm").hidden=false;
+  },{showNodes:false,zoom:true});
 }
 
 function renderStartPrefecturePlaces(prefecture) {
-  const nodes=transportNodes.filter(node=>node.prefecture===prefecture);
-  const typeLabel=node=>node.type==="station"?"駅":node.type==="airport"?"空港":node.type==="destination"?"観光拠点":"港";
-  const icon=node=>node.type==="station"?"train":node.type==="airport"?"plane":node.type==="destination"?"landmark":"ship";
-  const list=nodes.length
-    ? '<div class="prefecture-node-list">'+nodes.map(node=>
-        '<button class="prefecture-node start-place-option" data-start-node="'+node.id+'">'+gameIcon(icon(node),20)+'<span><strong>'+node.name+'</strong><small>'+typeLabel(node)+' · '+node.city+'</small></span></button>'
-      ).join("")+'</div>'
-    : '<div class="map-empty">'+prefecture+'の交通拠点はまだ登録されていません。別の都道府県を選択してください。</div>';
   showSubScreen(
     '<div class="setup-progress">2. 開始地点の選択</div>'+
-    '<h1>'+prefecture+'</h1>'+
-    '<p class="muted">開始地点にする交通拠点を選択してください。</p>'+
-    '<div class="prefecture-map-wrap prefecture-map-wrap--detail"><div class="prefecture-map prefecture-map--detail" id="start-selected-prefecture-map">地図を読み込み中…</div></div>'+
-    '<h2 class="prefecture-section-title">交通拠点</h2>'+list+
-    '<div class="setup-actions"><button class="text-button" id="start-prefecture-back" type="button">全国マップへ戻る</button></div>'
+    '<h1>'+prefecture+'の交通拠点</h1>'+
+    '<p class="muted">地図を拡大・縮小できます。地点のマーカーを選択してください。</p>'+
+    '<div class="prefecture-map-wrap prefecture-map-wrap--detail start-detail-map"><div class="map-zoom-controls"><button type="button" data-zoom="in" aria-label="拡大">＋</button><button type="button" data-zoom="out" aria-label="縮小">−</button><button type="button" data-zoom="reset">リセット</button></div><div class="prefecture-map prefecture-map--detail" id="start-selected-prefecture-map">地図を読み込み中…</div></div>'+
+    '<div class="game-panel map-node-detail" id="start-node-detail"><p class="muted">地図上の点を押すと地点の詳細が表示されます。</p></div>'+
+    '<div class="setup-actions"><button class="text-button" id="start-prefecture-back" type="button">全国マップへ戻る</button><button class="action-button" id="start-location-random-prefecture" type="button">この県からランダム</button></div>'
   );
   $("#start-prefecture-back").addEventListener("click",renderStartLocationSelection);
-  loadPrefectureSvg("start-selected-prefecture-map",prefecture);
-  document.querySelectorAll("[data-start-node]").forEach(button=>button.addEventListener("click",()=>{
-    const node=transportNodes.find(item=>item.id===button.dataset.startNode);
-    if(!node)return;
-    state.settings.startNode=node;
-    state.settings.start="manual";
-    renderModeSettings();
-  }));
+  $("#start-location-random-prefecture").addEventListener("click",()=>{
+    const candidates=transportNodes.filter(node=>node.prefecture===prefecture&&["station","port","airport","destination"].includes(node.type));
+    if(!candidates.length){alert(prefecture+"には登録地点がありません。");return;}
+    chooseStartNode(candidates[Math.floor(Math.random()*candidates.length)]);
+  });
+  loadPrefectureSvg("start-selected-prefecture-map",prefecture,null,{showNodes:true,zoom:true,onNodeSelect:node=>showStartNodeDetail(node)});
+}
+
+function showStartNodeDetail(node) {
+  const typeLabel=node.type==="station"?"駅":node.type==="airport"?"空港":node.type==="destination"?"観光拠点":"港";
+  const detail=$("#start-node-detail");
+  if(!detail)return;
+  detail.innerHTML='<span class="route-type">'+typeLabel+'</span><h2>'+node.name+'</h2><p>'+node.prefecture+' '+node.city+'</p><p class="muted">'+(node.operator||"")+'</p><p class="muted">接続：'+(node.lines||[]).join("・")+'</p><button class="game-main-button" id="confirm-start-node">ここに決定</button>';
+  $("#confirm-start-node").addEventListener("click",()=>chooseStartNode(node));
+}
+
+function chooseStartNode(node) {
+  state.settings.startNode=node;
+  state.settings.start="manual";
+  renderModeSettings();
 }
 
 function renderModeSettings() {
@@ -498,103 +514,112 @@ const demoRegions = [
   ["北陸","新潟・富山・石川・福井"],["中部","山梨・長野・岐阜・静岡・愛知"],["近畿","三重・滋賀・京都・大阪・兵庫・奈良・和歌山"],
   ["中国","鳥取・島根・岡山・広島・山口"],["四国","徳島・香川・愛媛・高知"],["九州","福岡・佐賀・長崎・熊本・大分・宮崎・鹿児島"],["沖縄","沖縄"]
 ];
-function addTransportMarkers(map, selectedPrefecture=null) {
+function addTransportMarkers(map, selectedPrefecture=null, onNodeSelect=null) {
   const ns="http://www.w3.org/2000/svg";
   const markerGroup=document.createElementNS(ns,"g");
   markerGroup.setAttribute("class","transport-map-markers");
   const viewBox=map.viewBox.baseVal;
-  const renderedWidth=map.getBoundingClientRect().width;
+  const renderedWidth=map.getBoundingClientRect().width||map.parentElement?.clientWidth||600;
   const scale=renderedWidth/Math.max(viewBox.width,1);
-  const markerRadius=2.6/Math.max(scale,0.01);
-  const labelSize=10/Math.max(scale,0.01);
-  const nodes=transportNodes.filter(node=>
-    Number.isFinite(node.lat)&&Number.isFinite(node.lon)&&
-    (!selectedPrefecture||node.prefecture===selectedPrefecture)
-  );
+  const markerRadius=selectedPrefecture?Math.max(3.8/Math.max(scale,.01),2.2):0;
+  const nodes=transportNodes.filter(node=>Number.isFinite(node.lat)&&Number.isFinite(node.lon)&&(!selectedPrefecture||node.prefecture===selectedPrefecture));
   nodes.forEach(node=>{
-    const prefecturePath=map.querySelector('[data-prefecture="'+node.prefecture+'"]');
-    if(!prefecturePath)return;
-    const minLon=Number(prefecturePath.dataset.minLon);
-    const maxLon=Number(prefecturePath.dataset.maxLon);
-    const minLat=Number(prefecturePath.dataset.minLat);
-    const maxLat=Number(prefecturePath.dataset.maxLat);
+    const path=map.querySelector('[data-prefecture="'+node.prefecture+'"]');
+    if(!path)return;
+    const minLon=Number(path.dataset.minLon),maxLon=Number(path.dataset.maxLon),minLat=Number(path.dataset.minLat),maxLat=Number(path.dataset.maxLat);
     if(![minLon,maxLon,minLat,maxLat].every(Number.isFinite)||maxLon===minLon||maxLat===minLat)return;
-    const bounds=prefecturePath.getBBox();
+    const bounds=path.getBBox();
     const x=bounds.x+(node.lon-minLon)/(maxLon-minLon)*bounds.width;
     const y=bounds.y+(maxLat-node.lat)/(maxLat-minLat)*bounds.height;
     const marker=document.createElementNS(ns,"g");
     marker.setAttribute("class","transport-map-marker marker-"+node.type);
     marker.setAttribute("transform","translate("+x+" "+y+")");
+    marker.setAttribute("role","button");
+    marker.setAttribute("tabindex","0");
     marker.setAttribute("aria-label",node.name);
-    const circle=document.createElementNS(ns,"circle");
-    circle.setAttribute("r",markerRadius);
-    marker.appendChild(circle);
-    if(selectedPrefecture){
-      const label=document.createElementNS(ns,"text");
-      label.setAttribute("x",String(markerRadius+3/Math.max(scale,0.01)));
-      label.setAttribute("y",String(3/Math.max(scale,0.01)));
-      label.setAttribute("font-size",String(labelSize));
-      label.textContent=node.name;
-      marker.appendChild(label);
+    const circle=document.createElementNS(ns,"circle");circle.setAttribute("r",markerRadius);marker.appendChild(circle);
+    const title=document.createElementNS(ns,"title");title.textContent=node.name;marker.appendChild(title);
+    if(onNodeSelect){
+      marker.classList.add("is-interactive");
+      const activate=()=>{map.querySelectorAll(".transport-map-marker").forEach(m=>m.classList.remove("is-chosen"));marker.classList.add("is-chosen");onNodeSelect(node);};
+      marker.addEventListener("click",activate);
+      marker.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();activate();}});
     }
-    const title=document.createElementNS(ns,"title");
-    title.textContent=node.name;
-    marker.appendChild(title);
     markerGroup.appendChild(marker);
   });
   map.appendChild(markerGroup);
 }
-function loadPrefectureSvg(containerId, selectedPrefecture=null, onSelect=null) {
+
+function attachMapZoom(container,map) {
+  if(!container||!map)return;
+  const initial=(map.getAttribute("viewBox")||"0 0 1000 700").split(/\s+/).map(Number);
+  const base=initial.length===4?initial:[0,0,1000,700];
+  let current=base.slice();
+  const apply=()=>map.setAttribute("viewBox",current.join(" "));
+  const zoom=(factor,cx=.5,cy=.5)=>{
+    const w=current[2],h=current[3],nw=Math.max(base[2]*.18,Math.min(base[2]*3,w*factor)),nh=nw*base[3]/base[2];
+    const px=current[0]+w*cx,py=current[1]+h*cy;
+    current=[px-nw*cx,py-nh*cy,nw,nh];apply();
+  };
+  container.querySelectorAll("[data-zoom]").forEach(button=>button.addEventListener("click",()=>{
+    const action=button.dataset.zoom;
+    if(action==="reset"){current=base.slice();apply();}
+    else zoom(action==="in"?.75:1.33);
+  }));
+  map.addEventListener("wheel",event=>{event.preventDefault();const rect=map.getBoundingClientRect();zoom(event.deltaY<0?.85:1.18,(event.clientX-rect.left)/rect.width,(event.clientY-rect.top)/rect.height);},{passive:false});
+  let drag=null;
+  map.addEventListener("pointerdown",event=>{if(event.target.closest(".transport-map-marker"))return;drag={x:event.clientX,y:event.clientY,view:current.slice()};map.setPointerCapture(event.pointerId);});
+  map.addEventListener("pointermove",event=>{if(!drag)return;const rect=map.getBoundingClientRect();const dx=(event.clientX-drag.x)/rect.width*current[2],dy=(event.clientY-drag.y)/rect.height*current[3];current=[drag.view[0]-dx,drag.view[1]-dy,drag.view[2],drag.view[3]];apply();});
+  map.addEventListener("pointerup",()=>drag=null);map.addEventListener("pointercancel",()=>drag=null);
+}
+
+function loadPrefectureSvg(containerId, selectedPrefecture=null, onSelect=null, options={}) {
   const container=document.getElementById(containerId);
-  if(!container) return;
+  if(!container)return;
   fetch("assets/maps/japan-prefectures.svg")
-    .then(response=>{if(!response.ok) throw new Error("地図データを読み込めませんでした");return response.text();})
+    .then(response=>{if(!response.ok)throw new Error("地図データを読み込めませんでした");return response.text();})
     .then(svg=>{
       container.innerHTML=svg;
       const map=container.querySelector("svg");
-      if(!map) throw new Error("SVG地図が見つかりません");
+      if(!map)throw new Error("SVG地図が見つかりません");
+      map.setAttribute("preserveAspectRatio","xMidYMid meet");
       map.querySelectorAll("[data-prefecture]").forEach(path=>{
         const name=path.dataset.prefecture;
-        if(selectedPrefecture){
-          path.classList.toggle("is-selected",name===selectedPrefecture);
-          path.classList.toggle("is-muted",name!==selectedPrefecture);
-        }
-        if(onSelect) path.addEventListener("click",()=>onSelect(name,path.dataset.region));
+        if(selectedPrefecture){path.classList.toggle("is-selected",name===selectedPrefecture);path.classList.toggle("is-muted",name!==selectedPrefecture);}
+        if(onSelect)path.addEventListener("click",()=>onSelect(name,path.dataset.region,path));
       });
       if(selectedPrefecture){
-        const focusPath=map.querySelector('[data-prefecture="'+selectedPrefecture+'"]');
-        if(focusPath){
-          const box=focusPath.getBBox();
-          const padding=Math.max(box.width,box.height)*0.09;
-          map.setAttribute("viewBox",[
-            box.x-padding,box.y-padding,
-            box.width+padding*2,box.height+padding*2
-          ].join(" "));
-        }
+        const focus=map.querySelector('[data-prefecture="'+selectedPrefecture+'"]');
+        if(focus){const box=focus.getBBox(),padding=Math.max(box.width,box.height)*.13;map.setAttribute("viewBox",[box.x-padding,box.y-padding,box.width+padding*2,box.height+padding*2].join(" "));}
       }else{
-        const shapeGroup=map.querySelector(".prefecture-shapes");
-        if(shapeGroup){
-          const box=shapeGroup.getBBox();
-          const padding=Math.max(box.width,box.height)*0.035;
-          map.setAttribute("viewBox",[
-            box.x-padding,box.y-padding,
-            box.width+padding*2,box.height+padding*2
-          ].join(" "));
-        }
+        const group=map.querySelector(".prefecture-shapes");
+        if(group){const box=group.getBBox(),padding=Math.max(box.width,box.height)*.025;map.setAttribute("viewBox",[box.x-padding,box.y-padding,box.width+padding*2,box.height+padding*2].join(" "));}
       }
       map.classList.toggle("is-national-view",!selectedPrefecture);
-      transportNodesReady.then(()=>addTransportMarkers(map,selectedPrefecture));
+      if(options.showNodes&&selectedPrefecture){
+        transportNodesReady.then(()=>addTransportMarkers(map,selectedPrefecture,options.onNodeSelect));
+      }
+      if(options.zoom)attachMapZoom(container,map);
     })
     .catch(error=>{container.textContent=error.message;});
 }
+
 function renderNationMap() {
   renderGameFrame("全国マップ",
-    '<p class="game-lead">地図上の都道府県を選択してください。</p>'+
-    '<div class="map-legend"><span><i class="legend-dot current"></i>現在地</span><span><i class="legend-dot mission"></i>目的地</span><span><i class="legend-dot selected"></i>選択中</span></div>'+
-    '<div class="prefecture-map-wrap"><div class="prefecture-map" id="national-prefecture-map" aria-label="日本全国の都道府県地図">地図を読み込み中…</div></div>'+
-    '<p class="map-source-note">都道府県の形状データをもとにした地図です。離島を含むため、全国表示では一部の島が小さく見えます。</p>');
-  loadPrefectureSvg("national-prefecture-map",null,(prefecture,region)=>renderPrefectureMap(prefecture));
+    '<p class="game-lead">地図を拡大・縮小して都道府県を選択してください。</p>'+
+    '<div class="prefecture-map-wrap"><div class="map-zoom-controls"><button type="button" data-zoom="in">＋</button><button type="button" data-zoom="out">−</button><button type="button" data-zoom="reset">リセット</button></div><div class="prefecture-map prefecture-map--national" id="national-prefecture-map" aria-label="日本全国の都道府県地図">地図を読み込み中…</div></div>'+
+    '<div class="map-node-detail" id="national-prefecture-selection" hidden></div>');
+  let selected=null;
+  loadPrefectureSvg("national-prefecture-map",null,(prefecture,region)=>{
+    selected=prefecture;
+    const map=$("#national-prefecture-map svg");
+    map.querySelectorAll("[data-prefecture]").forEach(path=>path.classList.toggle("is-selected",path.dataset.prefecture===prefecture));
+    const panel=$("#national-prefecture-selection");panel.hidden=false;
+    panel.innerHTML='<strong>'+prefecture+'</strong><button class="game-main-button" id="open-selected-prefecture">この都道府県を見る</button>';
+    $("#open-selected-prefecture").addEventListener("click",()=>renderPrefectureMap(selected));
+  },{zoom:true});
 }
+
 function renderRegionMap(region) {
   const isChubu=region==="中部";
   const nodes=isChubu?[
