@@ -182,7 +182,7 @@ function renderStartPrefecturePlaces(prefecture) {
     '<div class="setup-progress">2. 開始地点の選択</div>'+
     '<h1>'+prefecture+'の交通拠点</h1>'+
     '<p class="muted">地図を拡大・縮小できます。地点のマーカーを選択してください。</p>'+
-    '<div class="prefecture-map-wrap prefecture-map-wrap--detail start-detail-map"><div class="prefecture-map prefecture-map--detail id="start-selected-prefecture-map">地図を読み込み中…</div></div>'+
+    '<div class="prefecture-map-wrap prefecture-map-wrap--detail start-detail-map"><div class="prefecture-map prefecture-map--detail" id="start-selected-prefecture-map">地図を読み込み中…</div></div>'+
     '<div class="game-panel map-node-detail" id="start-node-detail"><p class="muted">地図上の点を押すと地点の詳細が表示されます。</p></div>'+
     '<div class="setup-actions"><button class="text-button" id="start-prefecture-back" type="button">全国マップへ戻る</button><button class="action-button" id="start-location-random-prefecture" type="button">この県からランダム</button></div>'
   );
@@ -590,14 +590,14 @@ function addTransportMarkers(map, selectedPrefecture=null, onNodeSelect=null) {
 
 function attachMapZoom(container,map) {
   if(!container||!map)return;
-  const initial=(map.getAttribute("viewBox")||"0 0 1000 700").split(/\\s+/).map(Number);
+  const initial=(map.getAttribute("viewBox")||"0 0 1000 700").trim().split(/\s+/).map(Number);
   const base=initial.length===4?initial:[0,0,1000,700];
   let current=base.slice();
   const pointers=new Map();
   let panStart=null,pinchStart=null;
   const apply=()=>map.setAttribute("viewBox",current.join(" "));
   const zoom=(factor,cx=.5,cy=.5)=>{
-    const w=current[2],h=current[3],nw=Math.max(base[2]*.6,Math.min(base[2]*3,w*factor)),nh=nw*base[3]/base[2];
+    const w=current[2],h=current[3],nw=Math.max(base[2]*.28,Math.min(base[2]*6,w*factor)),nh=nw*base[3]/base[2];
     const px=current[0]+w*cx,py=current[1]+h*cy;
     current=[px-nw*cx,py-nh*cy,nw,nh];apply();
   };
@@ -631,7 +631,7 @@ function attachMapZoom(container,map) {
     if(pointers.size>=2&&pinchStart){
       const pts=[...pointers.values()].slice(0,2),center={x:(pts[0].x+pts[1].x)/2,y:(pts[0].y+pts[1].y)/2};
       const ratio=pinchStart.distance/Math.max(distance(pts[0],pts[1]),1);
-      const w=Math.max(base[2]*.6,Math.min(base[2]*3,pinchStart.view[2]*ratio));
+      const w=Math.max(base[2]*.28,Math.min(base[2]*6,pinchStart.view[2]*ratio));
       const h=w*base[3]/base[2];
       const startX=(pinchStart.center.x-pinchStart.rect.left)/pinchStart.rect.width;
       const startY=(pinchStart.center.y-pinchStart.rect.top)/pinchStart.rect.height;
@@ -739,7 +739,7 @@ function renderPrefectureMap(prefecture) {
   renderGameFrame(prefecture,
     '<button class="game-quiet-button" id="map-back-national">'+gameIcon("back",16)+' 全国マップへ戻る</button>'+
     '<p class="game-lead">地図上の地点を選択してください。拡大・縮小にも対応しています。</p>'+
-    '<div class="prefecture-map-wrap prefecture-map-wrap--detail start-detail-map"><div class="prefecture-map prefecture-map--detail id="selected-prefecture-map">地図を読み込み中…</div></div>'+
+    '<div class="prefecture-map-wrap prefecture-map-wrap--detail start-detail-map"><div class="prefecture-map prefecture-map--detail" id="selected-prefecture-map">地図を読み込み中…</div></div>'+
     '<div class="game-panel map-node-detail" id="map-node-detail"><p class="muted">地図上の点を押すと地点の詳細が表示されます。</p></div>');
   $("#map-back-national").addEventListener("click",renderNationMap);
   loadPrefectureSvg("selected-prefecture-map",prefecture,null,{showNodes:true,onNodeSelect:node=>{
