@@ -12,7 +12,7 @@ const translations = {
     manualStart:"自分で選ぶ", startMethod:"開始地点の決め方", transportType:"交通機関", station:"駅", port:"港", airport:"空港",
     region:"地方", prefecture:"都道府県", place:"場所", selectRegion:"地方を選択", selectPrefecture:"都道府県を選択",
     selectPlace:"場所を選択", placeDataPending:"駅・港・空港の一覧は、交通データの実装時に追加します。",
-    locationStep:"開始地点の選択", backStep:"戻る", nextStep:"次へ", randomStart:"ランダムに決定",
+    locationStep:"開始地点の選択", backStep:"戻る", nextStep:"次へ", randomStart:"ランダムに決定", useLocationConditions:"この条件で進む", locationPending:"場所の一覧は未実装のため、選択条件のみ保存します。",
     step1:"1. 共通設定", step2:"2. モード設定", step3:"3. 最終確認",
     modeSettings:"モード別設定", flagType:"チャレンジ形式", singleFlag:"単発フラッグ", continuousFlag:"連続フラッグ",
     days:"旅行日数", daysUnit:"日間", freeNote:"フリーモードでは目的地や日数を設定せず、自由に旅行できます。",
@@ -38,7 +38,7 @@ const translations = {
     manualStart:"Choose manually", startMethod:"Starting Location Method", transportType:"Transport Type", station:"Station", port:"Port", airport:"Airport",
     region:"Region", prefecture:"Prefecture", place:"Location", selectRegion:"Select a region", selectPrefecture:"Select a prefecture",
     selectPlace:"Select a location", placeDataPending:"Station, port and airport lists will be connected when transport data is added.",
-    locationStep:"Choose Starting Location", backStep:"Back", nextStep:"Next", randomStart:"Choose randomly",
+    locationStep:"Choose Starting Location", backStep:"Back", nextStep:"Next", randomStart:"Choose randomly", useLocationConditions:"Continue with these filters", locationPending:"The location list is not available yet; only these filters will be saved for now.",
     step1:"1. Common Settings", step2:"2. Mode Settings", step3:"3. Final Confirmation",
     modeSettings:"Mode Settings", flagType:"Challenge Type", singleFlag:"Single Flag", continuousFlag:"Continuous Flags",
     days:"Trip Duration", daysUnit:"days", freeNote:"Free Travel has no destination or day limit.",
@@ -279,7 +279,7 @@ function renderConfirmation() {
     [t("selectedMode"),modeNames()[state.mode]],
     [t("selectedDifficulty"),s.difficulty.toUpperCase()],
     [t("selectedMoney"),s.money.toLocaleString()+" "+t("yen")],
-    [t("selectedStart"),s.start==="random"?t("randomStart"):t("manualStart")+"（"+regions[s.regionIndex ?? 0].prefectures[s.prefectureIndex ?? 0]+"・"+t(s.transportType || "station")+"）"]
+    [t("selectedStart"),s.start==="random"?t("randomStart"):t("manualStart")+"（"+regions[s.regionIndex ?? 0].prefectures[s.prefectureIndex ?? 0]+"・"+t(s.transportType || "station")+"／"+t("placeDataPending")+"）"]
   ];
   if(state.mode==="flag") rows.push([t("selectedFlag"),s.flagType==="single"?t("singleFlag"):t("continuousFlag")]);
   if(state.mode==="score") rows.push([t("selectedDays"),s.days+" "+t("daysUnit")]);
