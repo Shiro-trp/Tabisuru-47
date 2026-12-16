@@ -241,3 +241,32 @@ button { color: inherit; }
 .prefecture-map-wrap--detail{max-width:420px;padding:8px}
 .transport-map-marker circle{stroke-width:1.2}
 .transport-map-marker text{font-size:10px;stroke-width:2px}
+
+
+/* Revised two-stage map selection */
+.start-national-wrap{max-width:1100px;min-height:62svh;padding:8px 12px;display:flex;flex-direction:column}
+.prefecture-map--national{flex:1;min-height:56svh;display:flex;align-items:center;justify-content:center}
+.prefecture-map--national svg{width:100%;height:56svh;max-height:none;touch-action:none;cursor:grab}
+.prefecture-map--national svg:active{cursor:grabbing}
+.start-national-wrap .prefecture-map--national [data-prefecture]{cursor:pointer}
+.map-zoom-controls{display:flex;justify-content:flex-end;gap:6px;margin:0 0 8px}
+.map-zoom-controls button{min-width:38px;padding:7px 11px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;font-size:14px}
+.selected-prefecture-confirm{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:850px;margin:12px auto;padding:14px 16px;background:#fff8ed;border:1px solid #d48b36;border-radius:8px}
+.selected-prefecture-confirm strong{font-size:16px}
+.selected-prefecture-confirm .action-button{white-space:nowrap}
+.start-detail-map{max-width:850px}
+.start-detail-map .prefecture-map--detail svg{width:100%;height:48svh;max-height:520px;touch-action:none;cursor:grab}
+.start-detail-map .prefecture-map--detail svg:active{cursor:grabbing}
+.start-detail-map .transport-map-marker{cursor:pointer;pointer-events:all;outline:none}
+.start-detail-map .transport-map-marker circle{r:4px;stroke-width:1.4}
+.start-detail-map .transport-map-marker.is-chosen circle{fill:#e58a24;stroke:#75410d;stroke-width:2.4}
+.start-detail-map .transport-map-marker.is-interactive:hover circle{r:6px}
+#start-node-detail{max-width:850px;margin:14px auto}
+#start-node-detail:empty{display:none}
+@media(max-width:600px){
+ .start-national-wrap{min-height:55svh;padding:5px}
+ .prefecture-map--national{min-height:49svh}
+ .prefecture-map--national svg{height:49svh}
+ .selected-prefecture-confirm{align-items:stretch;flex-direction:column}
+ .start-detail-map .prefecture-map--detail svg{height:42svh}
+}
