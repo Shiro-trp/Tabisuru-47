@@ -215,3 +215,10 @@ button { color: inherit; }
 .prefecture-node.chosen{border-color:#bd8b4d;background:#fff8ed}
 .prefecture-node span{display:grid;gap:3px}
 .prefecture-node small{color:#718087;font-size:11px}
+
+
+/* Starting location selection flow */
+.start-location-actions{display:flex;gap:12px;align-items:center;margin:18px 0 28px}
+.start-location-actions .action-button{flex:1}
+.start-place-option{min-height:64px}
+.start-place-option:active{background:#fff8ed}
