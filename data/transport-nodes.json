@@ -3657,6 +3657,346 @@
       ],
       "lat": 36.3604,
       "lon": 140.304
+    },
+    {
+      "id": "kawasaki-sta",
+      "name": "川崎駅",
+      "type": "station",
+      "prefecture": "神奈川県",
+      "city": "川崎市",
+      "region": "関東",
+      "operator": "JR東日本・京急",
+      "lines": [
+        "東海道線",
+        "京浜東北線",
+        "南武線"
+      ],
+      "lat": 35.5313,
+      "lon": 139.6972
+    },
+    {
+      "id": "yokosuka-sta",
+      "name": "横須賀駅",
+      "type": "station",
+      "prefecture": "神奈川県",
+      "city": "横須賀市",
+      "region": "関東",
+      "operator": "JR東日本・京急",
+      "lines": [
+        "横須賀線"
+      ],
+      "lat": 35.2845,
+      "lon": 139.6548
+    },
+    {
+      "id": "ofuna-sta",
+      "name": "大船駅",
+      "type": "station",
+      "prefecture": "神奈川県",
+      "city": "鎌倉市",
+      "region": "関東",
+      "operator": "JR東日本・湘南モノレール",
+      "lines": [
+        "東海道線",
+        "横須賀線",
+        "根岸線"
+      ],
+      "lat": 35.3542,
+      "lon": 139.5314
+    },
+    {
+      "id": "kamakura-sta",
+      "name": "鎌倉駅",
+      "type": "station",
+      "prefecture": "神奈川県",
+      "city": "鎌倉市",
+      "region": "関東",
+      "operator": "JR東日本・江ノ島電鉄",
+      "lines": [
+        "横須賀線",
+        "江ノ島電鉄"
+      ],
+      "lat": 35.3192,
+      "lon": 139.5503
+    },
+    {
+      "id": "fujisawa-sta",
+      "name": "藤沢駅",
+      "type": "station",
+      "prefecture": "神奈川県",
+      "city": "藤沢市",
+      "region": "関東",
+      "operator": "JR東日本・小田急・江ノ島電鉄",
+      "lines": [
+        "東海道線",
+        "小田急江ノ島線",
+        "江ノ島電鉄"
+      ],
+      "lat": 35.3388,
+      "lon": 139.4875
+    },
+    {
+      "id": "enoshima-area",
+      "name": "江の島",
+      "type": "destination",
+      "prefecture": "神奈川県",
+      "city": "藤沢市",
+      "region": "関東",
+      "operator": "観光地",
+      "lines": [
+        "江ノ島電鉄・小田急線・徒歩"
+      ],
+      "lat": 35.2993,
+      "lon": 139.4801
+    },
+    {
+      "id": "shibukawa-sta",
+      "name": "渋川駅",
+      "type": "station",
+      "prefecture": "群馬県",
+      "city": "渋川市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [],
+      "lat": 36.4895,
+      "lon": 139.0008
+    },
+    {
+      "id": "minakami-sta",
+      "name": "水上駅",
+      "type": "station",
+      "prefecture": "群馬県",
+      "city": "みなかみ町",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [],
+      "lat": 36.777,
+      "lon": 138.969
+    },
+    {
+      "id": "naganohara-kusatsuguchi-sta",
+      "name": "長野原草津口駅",
+      "type": "station",
+      "prefecture": "群馬県",
+      "city": "長野原町",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [],
+      "lat": 36.545,
+      "lon": 138.647
+    },
+    {
+      "id": "kusatsu-area",
+      "name": "草津温泉",
+      "type": "destination",
+      "prefecture": "群馬県",
+      "city": "草津町",
+      "region": "関東",
+      "operator": "観光地・温泉",
+      "lines": [
+        "路線バス"
+      ],
+      "lat": 36.622,
+      "lon": 138.596
+    },
+    {
+      "id": "kinugawa-onsen-sta",
+      "name": "鬼怒川温泉駅",
+      "type": "station",
+      "prefecture": "栃木県",
+      "city": "日光市",
+      "region": "関東",
+      "operator": "東武鉄道",
+      "lines": [
+        "東武鬼怒川線"
+      ],
+      "lat": 36.824,
+      "lon": 139.715
+    },
+    {
+      "id": "nasushiobara-sta",
+      "name": "那須塩原駅",
+      "type": "station",
+      "prefecture": "栃木県",
+      "city": "那須塩原市",
+      "region": "関東",
+      "operator": "JR東日本",
+      "lines": [
+        "東北新幹線",
+        "東北本線"
+      ],
+      "lat": 36.931,
+      "lon": 140.021
+    },
+    {
+      "id": "kuroiso-sta",
+      "name": "黒磯駅",
+      "type": "station",
+      "prefecture": "栃木県",
+      "city": "那須塩原市",
+      "region": "関東",
+      "operator": "JR東日本",
+      "lines": [
+        "東北本線"
+      ],
+      "lat": 36.97,
+      "lon": 140.058
+    },
+    {
+      "id": "nasukarasuyama-sta",
+      "name": "烏山駅",
+      "type": "station",
+      "prefecture": "栃木県",
+      "city": "那須烏山市",
+      "region": "関東",
+      "operator": "JR東日本",
+      "lines": [
+        "烏山線"
+      ],
+      "lat": 36.655,
+      "lon": 140.152
+    },
+    {
+      "id": "ashio-area",
+      "name": "足尾",
+      "type": "destination",
+      "prefecture": "栃木県",
+      "city": "日光市",
+      "region": "関東",
+      "operator": "観光地",
+      "lines": [
+        "わたらせ渓谷鐵道"
+      ],
+      "lat": 36.638,
+      "lon": 139.447
+    },
+    {
+      "id": "joshu-tomioka-sta",
+      "name": "上州富岡駅",
+      "type": "station",
+      "prefecture": "群馬県",
+      "city": "富岡市",
+      "region": "関東",
+      "operator": "上信電鉄",
+      "lines": [
+        "上信線"
+      ],
+      "lat": 36.259,
+      "lon": 138.889
+    },
+    {
+      "id": "shimonita-sta",
+      "name": "下仁田駅",
+      "type": "station",
+      "prefecture": "群馬県",
+      "city": "下仁田町",
+      "region": "関東",
+      "operator": "上信電鉄",
+      "lines": [
+        "上信線"
+      ],
+      "lat": 36.212,
+      "lon": 138.789
+    },
+    {
+      "id": "annaka-sta",
+      "name": "安中駅",
+      "type": "station",
+      "prefecture": "群馬県",
+      "city": "安中市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [],
+      "lat": 36.33,
+      "lon": 138.887
+    },
+    {
+      "id": "yokokawa-sta",
+      "name": "横川駅",
+      "type": "station",
+      "prefecture": "群馬県",
+      "city": "安中市",
+      "region": "関東",
+      "operator": "JR東日本",
+      "lines": [
+        "信越本線"
+      ],
+      "lat": 36.336,
+      "lon": 138.75
+    },
+    {
+      "id": "toride-sta",
+      "name": "取手駅",
+      "type": "station",
+      "prefecture": "茨城県",
+      "city": "取手市",
+      "region": "関東",
+      "operator": "JR東日本・関東鉄道",
+      "lines": [
+        "常磐線",
+        "常総線"
+      ],
+      "lat": 35.896,
+      "lon": 140.063
+    },
+    {
+      "id": "nagareyama-otakanomori-sta",
+      "name": "流山おおたかの森駅",
+      "type": "station",
+      "prefecture": "千葉県",
+      "city": "流山市",
+      "region": "関東",
+      "operator": "東武鉄道・首都圏新都市鉄道",
+      "lines": [
+        "東武アーバンパークライン",
+        "つくばエクスプレス"
+      ],
+      "lat": 35.872,
+      "lon": 139.925
+    },
+    {
+      "id": "kashiwa-sta",
+      "name": "柏駅",
+      "type": "station",
+      "prefecture": "千葉県",
+      "city": "柏市",
+      "region": "関東",
+      "operator": "JR東日本・東武鉄道",
+      "lines": [
+        "常磐線",
+        "東武アーバンパークライン"
+      ],
+      "lat": 35.862,
+      "lon": 139.971
+    },
+    {
+      "id": "abiko-sta",
+      "name": "我孫子駅",
+      "type": "station",
+      "prefecture": "千葉県",
+      "city": "我孫子市",
+      "region": "関東",
+      "operator": "JR東日本",
+      "lines": [
+        "常磐線",
+        "成田線"
+      ],
+      "lat": 35.872,
+      "lon": 140.01
+    },
+    {
+      "id": "kururi-sta",
+      "name": "久留里駅",
+      "type": "station",
+      "prefecture": "千葉県",
+      "city": "君津市",
+      "region": "関東",
+      "operator": "JR東日本",
+      "lines": [
+        "久留里線"
+      ],
+      "lat": 35.292,
+      "lon": 140.073
     }
   ],
   "routes": [
@@ -4499,6 +4839,9 @@
         "tokyo-sta",
         "ueno-sta",
         "kitasenju-sta",
+        "kashiwa-sta",
+        "abiko-sta",
+        "toride-sta",
         "tsuchiura-sta",
         "mito-sta",
         "hitachi-sta"
@@ -4511,6 +4854,7 @@
       "stops": [
         "akihabara-sta",
         "kitasenju-sta",
+        "nagareyama-otakanomori-sta",
         "moriya-sta",
         "tsukuba-sta"
       ]
@@ -4559,7 +4903,11 @@
       "type": "rail",
       "stops": [
         "tokyo-sta",
+        "shinagawa-sta",
+        "kawasaki-sta",
         "yokohama-sta",
+        "ofuna-sta",
+        "fujisawa-sta",
         "odawara-sta"
       ]
     },
@@ -5137,7 +5485,9 @@
       "type": "rail",
       "stops": [
         "omiya-sta",
-        "kasukabe-sta"
+        "kasukabe-sta",
+        "nagareyama-otakanomori-sta",
+        "kashiwa-sta"
       ]
     },
     {
@@ -5209,6 +5559,150 @@
       "stops": [
         "ueno-sta",
         "asakusa-sta"
+      ]
+    },
+    {
+      "id": "yokosuka-line",
+      "name": "横須賀線",
+      "type": "rail",
+      "stops": [
+        "tokyo-sta",
+        "shinagawa-sta",
+        "yokohama-sta",
+        "ofuna-sta",
+        "kamakura-sta",
+        "yokosuka-sta"
+      ]
+    },
+    {
+      "id": "enoden",
+      "name": "江ノ島電鉄",
+      "type": "rail",
+      "stops": [
+        "kamakura-sta",
+        "enoshima-area",
+        "fujisawa-sta"
+      ]
+    },
+    {
+      "id": "joetsu-line",
+      "name": "上越線",
+      "type": "rail",
+      "stops": [
+        "nagaoka-sta",
+        "koide-sta",
+        "echigoyuzawa-sta",
+        "minakami-sta",
+        "shibukawa-sta",
+        "takasaki-sta"
+      ]
+    },
+    {
+      "id": "agatsuma-line",
+      "name": "吾妻線",
+      "type": "rail",
+      "stops": [
+        "takasaki-sta",
+        "shibukawa-sta",
+        "naganohara-kusatsuguchi-sta"
+      ]
+    },
+    {
+      "id": "kusatsu-bus",
+      "name": "長野原草津口駅〜草津温泉バス",
+      "type": "bus",
+      "stops": [
+        "naganohara-kusatsuguchi-sta",
+        "kusatsu-area"
+      ]
+    },
+    {
+      "id": "tobu-kinugawa-aizu",
+      "name": "東武鬼怒川線・野岩鉄道・会津鉄道線",
+      "type": "rail",
+      "stops": [
+        "nikko-sta",
+        "kinugawa-onsen-sta",
+        "aizuwakamatsu-sta"
+      ]
+    },
+    {
+      "id": "tohoku-mainline-kanto",
+      "name": "東北本線（栃木県）",
+      "type": "rail",
+      "stops": [
+        "utsunomiya-sta",
+        "nasushiobara-sta",
+        "kuroiso-sta"
+      ]
+    },
+    {
+      "id": "tohoku-shinkansen-kanto",
+      "name": "東北新幹線（関東・栃木）",
+      "type": "shinkansen",
+      "stops": [
+        "tokyo-sta",
+        "omiya-sta",
+        "oyama-sta",
+        "utsunomiya-sta",
+        "nasushiobara-sta",
+        "fukushima-sta"
+      ]
+    },
+    {
+      "id": "karasuyama-line",
+      "name": "烏山線",
+      "type": "rail",
+      "stops": [
+        "utsunomiya-sta",
+        "nasukarasuyama-sta"
+      ]
+    },
+    {
+      "id": "ashio-railway",
+      "name": "わたらせ渓谷鐵道",
+      "type": "rail",
+      "stops": [
+        "kiryu-sta",
+        "ashio-area"
+      ]
+    },
+    {
+      "id": "shinetsu-line-kanto",
+      "name": "信越本線（群馬県）",
+      "type": "rail",
+      "stops": [
+        "takasaki-sta",
+        "annaka-sta",
+        "yokokawa-sta"
+      ]
+    },
+    {
+      "id": "karuizawa-bus",
+      "name": "横川駅〜軽井沢バス",
+      "type": "bus",
+      "stops": [
+        "yokokawa-sta",
+        "karuizawa-sta"
+      ]
+    },
+    {
+      "id": "joshin-line",
+      "name": "上信電鉄",
+      "type": "rail",
+      "stops": [
+        "takasaki-sta",
+        "joshu-tomioka-sta",
+        "shimonita-sta"
+      ]
+    },
+    {
+      "id": "kururi-line",
+      "name": "久留里線",
+      "type": "rail",
+      "stops": [
+        "kisarazu-sta",
+        "kururi-sta"
       ]
     }
   ],
