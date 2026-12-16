@@ -3997,6 +3997,20 @@
       ],
       "lat": 35.292,
       "lon": 140.073
+    },
+    {
+      "id": "nagareyama-sta",
+      "name": "流山駅",
+      "type": "station",
+      "prefecture": "千葉県",
+      "city": "流山市",
+      "region": "関東",
+      "operator": "流鉄",
+      "lines": [
+        "流鉄流山線"
+      ],
+      "lat": 35.8569,
+      "lon": 139.9025
     }
   ],
   "routes": [
@@ -5703,6 +5717,15 @@
       "stops": [
         "kisarazu-sta",
         "kururi-sta"
+      ]
+    },
+    {
+      "id": "nagareyama-access-bus",
+      "name": "流山おおたかの森駅〜流山駅バス",
+      "type": "bus",
+      "stops": [
+        "nagareyama-otakanomori-sta",
+        "nagareyama-sta"
       ]
     }
   ],
