@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "note": "新潟県・北海道のゲーム用交通拠点・接続データ。実際の時刻・運賃・運行状況を示すものではない。",
+  "note": "新潟県・北海道・東北地方のゲーム用交通拠点・接続データ。実際の時刻・運賃・運行状況を示すものではない。",
   "nodes": [
     {
       "id": "niigata-sta",
@@ -950,6 +950,620 @@
       "lat": 42.017,
       "lon": 143.246,
       "source": "https://www.jrhokkaido.co.jp/"
+    },
+    {
+      "id": "aomori-sta",
+      "name": "青森駅",
+      "type": "station",
+      "prefecture": "青森県",
+      "city": "青森市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "奥羽本線",
+        "津軽線",
+        "青い森鉄道"
+      ],
+      "lat": 40.829,
+      "lon": 140.734,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "shin-aomori-sta",
+      "name": "新青森駅",
+      "type": "station",
+      "prefecture": "青森県",
+      "city": "青森市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "東北新幹線",
+        "北海道新幹線",
+        "奥羽本線"
+      ],
+      "lat": 40.827,
+      "lon": 140.694,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "hirosaki-sta",
+      "name": "弘前駅",
+      "type": "station",
+      "prefecture": "青森県",
+      "city": "弘前市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "奥羽本線",
+        "弘南鉄道"
+      ],
+      "lat": 40.599,
+      "lon": 140.485,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "hachinohe-sta",
+      "name": "八戸駅",
+      "type": "station",
+      "prefecture": "青森県",
+      "city": "八戸市",
+      "region": "東北",
+      "operator": "JR東日本・青い森鉄道",
+      "lines": [
+        "東北新幹線",
+        "青い森鉄道"
+      ],
+      "lat": 40.509,
+      "lon": 141.431,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "noheji-sta",
+      "name": "野辺地駅",
+      "type": "station",
+      "prefecture": "青森県",
+      "city": "野辺地町",
+      "region": "東北",
+      "operator": "青い森鉄道",
+      "lines": [
+        "青い森鉄道",
+        "大湊線"
+      ],
+      "lat": 40.864,
+      "lon": 141.128,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "aomori-port",
+      "name": "青森港",
+      "type": "port",
+      "prefecture": "青森県",
+      "city": "青森市",
+      "region": "東北",
+      "operator": "津軽海峡フェリー",
+      "lines": [
+        "函館〜青森航路"
+      ],
+      "lat": 40.836,
+      "lon": 140.741,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "oma-port",
+      "name": "大間港",
+      "type": "port",
+      "prefecture": "青森県",
+      "city": "大間町",
+      "region": "東北",
+      "operator": "津軽海峡フェリー",
+      "lines": [
+        "室蘭〜大間航路"
+      ],
+      "lat": 41.526,
+      "lon": 140.908,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "hachinohe-port",
+      "name": "八戸港",
+      "type": "port",
+      "prefecture": "青森県",
+      "city": "八戸市",
+      "region": "東北",
+      "operator": "川崎近海汽船",
+      "lines": [
+        "苫小牧〜八戸航路"
+      ],
+      "lat": 40.535,
+      "lon": 141.535,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "aomori-airport",
+      "name": "青森空港",
+      "type": "airport",
+      "prefecture": "青森県",
+      "city": "青森市",
+      "region": "東北",
+      "operator": "青森空港",
+      "lines": [
+        "空路",
+        "青森駅連絡バス"
+      ],
+      "lat": 40.734,
+      "lon": 140.69,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "iwate-morioka-sta",
+      "name": "盛岡駅",
+      "type": "station",
+      "prefecture": "岩手県",
+      "city": "盛岡市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "東北新幹線",
+        "秋田新幹線",
+        "東北本線",
+        "田沢湖線"
+      ],
+      "lat": 39.701,
+      "lon": 141.137,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "ichinoseki-sta",
+      "name": "一ノ関駅",
+      "type": "station",
+      "prefecture": "岩手県",
+      "city": "一関市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "東北新幹線",
+        "東北本線",
+        "大船渡線"
+      ],
+      "lat": 38.927,
+      "lon": 141.138,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "hanamaki-sta",
+      "name": "花巻駅",
+      "type": "station",
+      "prefecture": "岩手県",
+      "city": "花巻市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "東北本線",
+        "釜石線"
+      ],
+      "lat": 39.393,
+      "lon": 141.111,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "miyako-sta",
+      "name": "宮古駅",
+      "type": "station",
+      "prefecture": "岩手県",
+      "city": "宮古市",
+      "region": "東北",
+      "operator": "三陸鉄道",
+      "lines": [
+        "山田線",
+        "三陸鉄道リアス線"
+      ],
+      "lat": 39.639,
+      "lon": 141.946,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "kamaishi-sta",
+      "name": "釜石駅",
+      "type": "station",
+      "prefecture": "岩手県",
+      "city": "釜石市",
+      "region": "東北",
+      "operator": "JR東日本・三陸鉄道",
+      "lines": [
+        "釜石線",
+        "三陸鉄道リアス線"
+      ],
+      "lat": 39.275,
+      "lon": 141.885,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "hanamaki-airport",
+      "name": "いわて花巻空港",
+      "type": "airport",
+      "prefecture": "岩手県",
+      "city": "花巻市",
+      "region": "東北",
+      "operator": "いわて花巻空港",
+      "lines": [
+        "空路",
+        "花巻駅連絡バス"
+      ],
+      "lat": 39.428,
+      "lon": 141.135,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "sendai-sta",
+      "name": "仙台駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "仙台市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "東北新幹線",
+        "東北本線",
+        "仙山線",
+        "仙石線",
+        "常磐線"
+      ],
+      "lat": 38.26,
+      "lon": 140.882,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "ishinomaki-sta",
+      "name": "石巻駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "石巻市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "仙石線",
+        "石巻線"
+      ],
+      "lat": 38.435,
+      "lon": 141.303,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "furukawa-sta",
+      "name": "古川駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "大崎市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "東北新幹線",
+        "陸羽東線"
+      ],
+      "lat": 38.571,
+      "lon": 140.967,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "sendai-port",
+      "name": "仙台塩釜港",
+      "type": "port",
+      "prefecture": "宮城県",
+      "city": "仙台市・塩竈市",
+      "region": "東北",
+      "operator": "太平洋フェリー",
+      "lines": [
+        "仙台〜苫小牧航路"
+      ],
+      "lat": 38.32,
+      "lon": 141.05,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "sendai-airport",
+      "name": "仙台空港",
+      "type": "airport",
+      "prefecture": "宮城県",
+      "city": "名取市",
+      "region": "東北",
+      "operator": "仙台空港",
+      "lines": [
+        "空路",
+        "仙台空港アクセス線"
+      ],
+      "lat": 38.139,
+      "lon": 140.917,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "akita-sta",
+      "name": "秋田駅",
+      "type": "station",
+      "prefecture": "秋田県",
+      "city": "秋田市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "秋田新幹線",
+        "奥羽本線",
+        "羽越本線"
+      ],
+      "lat": 39.716,
+      "lon": 140.129,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "omagari-sta",
+      "name": "大曲駅",
+      "type": "station",
+      "prefecture": "秋田県",
+      "city": "大仙市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "秋田新幹線",
+        "奥羽本線",
+        "田沢湖線"
+      ],
+      "lat": 39.462,
+      "lon": 140.479,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "yokote-sta",
+      "name": "横手駅",
+      "type": "station",
+      "prefecture": "秋田県",
+      "city": "横手市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "奥羽本線",
+        "北上線"
+      ],
+      "lat": 39.311,
+      "lon": 140.563,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "akita-port",
+      "name": "秋田港",
+      "type": "port",
+      "prefecture": "秋田県",
+      "city": "秋田市",
+      "region": "東北",
+      "operator": "新日本海フェリー",
+      "lines": [
+        "小樽〜秋田航路"
+      ],
+      "lat": 39.765,
+      "lon": 140.055,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "akita-airport",
+      "name": "秋田空港",
+      "type": "airport",
+      "prefecture": "秋田県",
+      "city": "秋田市",
+      "region": "東北",
+      "operator": "秋田空港",
+      "lines": [
+        "空路",
+        "秋田駅連絡バス"
+      ],
+      "lat": 39.615,
+      "lon": 140.218,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "yamagata-sta",
+      "name": "山形駅",
+      "type": "station",
+      "prefecture": "山形県",
+      "city": "山形市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "山形新幹線",
+        "奥羽本線",
+        "左沢線"
+      ],
+      "lat": 38.248,
+      "lon": 140.327,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "shinjo-sta",
+      "name": "新庄駅",
+      "type": "station",
+      "prefecture": "山形県",
+      "city": "新庄市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "山形新幹線",
+        "奥羽本線",
+        "陸羽東線",
+        "陸羽西線"
+      ],
+      "lat": 38.764,
+      "lon": 140.301,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "sakata-sta",
+      "name": "酒田駅",
+      "type": "station",
+      "prefecture": "山形県",
+      "city": "酒田市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "羽越本線"
+      ],
+      "lat": 38.92,
+      "lon": 139.845,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "tsuruoka-sta",
+      "name": "鶴岡駅",
+      "type": "station",
+      "prefecture": "山形県",
+      "city": "鶴岡市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "羽越本線"
+      ],
+      "lat": 38.74,
+      "lon": 139.839,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "yamagata-airport",
+      "name": "山形空港",
+      "type": "airport",
+      "prefecture": "山形県",
+      "city": "東根市",
+      "region": "東北",
+      "operator": "山形空港",
+      "lines": [
+        "空路",
+        "山形駅連絡バス"
+      ],
+      "lat": 38.411,
+      "lon": 140.371,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "fukushima-sta",
+      "name": "福島駅",
+      "type": "station",
+      "prefecture": "福島県",
+      "city": "福島市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "東北新幹線",
+        "東北本線",
+        "奥羽本線"
+      ],
+      "lat": 37.754,
+      "lon": 140.46,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "koriyama-sta",
+      "name": "郡山駅",
+      "type": "station",
+      "prefecture": "福島県",
+      "city": "郡山市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "東北新幹線",
+        "東北本線",
+        "磐越東線",
+        "磐越西線"
+      ],
+      "lat": 37.399,
+      "lon": 140.389,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "aizuwakamatsu-sta",
+      "name": "会津若松駅",
+      "type": "station",
+      "prefecture": "福島県",
+      "city": "会津若松市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "磐越西線",
+        "只見線"
+      ],
+      "lat": 37.508,
+      "lon": 139.93,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "iwaki-sta",
+      "name": "いわき駅",
+      "type": "station",
+      "prefecture": "福島県",
+      "city": "いわき市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "常磐線",
+        "磐越東線"
+      ],
+      "lat": 37.058,
+      "lon": 140.892,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "fukushima-airport",
+      "name": "福島空港",
+      "type": "airport",
+      "prefecture": "福島県",
+      "city": "須賀川市・玉川村",
+      "region": "東北",
+      "operator": "福島空港",
+      "lines": [
+        "空路",
+        "郡山駅連絡バス"
+      ],
+      "lat": 37.227,
+      "lon": 140.431,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "towada-area",
+      "name": "十和田湖",
+      "type": "destination",
+      "prefecture": "青森県",
+      "city": "十和田市",
+      "region": "東北",
+      "operator": "観光エリア",
+      "lines": [
+        "青森・八戸方面からバス"
+      ],
+      "lat": 40.438,
+      "lon": 140.899,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "matsushima-area",
+      "name": "松島",
+      "type": "destination",
+      "prefecture": "宮城県",
+      "city": "松島町",
+      "region": "東北",
+      "operator": "観光エリア",
+      "lines": [
+        "仙台駅方面から鉄道"
+      ],
+      "lat": 38.37,
+      "lon": 141.067,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "zao-area",
+      "name": "蔵王温泉",
+      "type": "destination",
+      "prefecture": "山形県",
+      "city": "山形市",
+      "region": "東北",
+      "operator": "観光エリア",
+      "lines": [
+        "山形駅連絡バス"
+      ],
+      "lat": 38.167,
+      "lon": 140.396,
+      "source": "https://www.jreast.co.jp/"
     }
   ],
   "routes": [
@@ -1379,7 +1993,7 @@
       "type": "ferry",
       "stops": [
         "otaru-port",
-        "秋田港方面"
+        "akita-port"
       ]
     },
     {
@@ -1388,7 +2002,7 @@
       "type": "ferry",
       "stops": [
         "hakodate-port",
-        "青森港方面"
+        "aomori-port"
       ]
     },
     {
@@ -1397,7 +2011,7 @@
       "type": "ferry",
       "stops": [
         "muroran-port",
-        "大間港方面"
+        "oma-port"
       ]
     },
     {
@@ -1406,7 +2020,291 @@
       "type": "ferry",
       "stops": [
         "tomakomai-port",
-        "八戸港方面"
+        "hachinohe-port"
+      ]
+    },
+    {
+      "id": "tohoku-shinkansen",
+      "name": "東北新幹線",
+      "type": "shinkansen",
+      "stops": [
+        "shin-aomori-sta",
+        "hachinohe-sta",
+        "iwate-morioka-sta",
+        "ichinoseki-sta",
+        "furukawa-sta",
+        "sendai-sta",
+        "fukushima-sta",
+        "koriyama-sta"
+      ]
+    },
+    {
+      "id": "akita-shinkansen",
+      "name": "秋田新幹線",
+      "type": "shinkansen",
+      "stops": [
+        "iwate-morioka-sta",
+        "omagari-sta",
+        "akita-sta"
+      ]
+    },
+    {
+      "id": "yamagata-shinkansen",
+      "name": "山形新幹線",
+      "type": "shinkansen",
+      "stops": [
+        "fukushima-sta",
+        "yamagata-sta",
+        "shinjo-sta"
+      ]
+    },
+    {
+      "id": "tohoku-mainline",
+      "name": "東北本線",
+      "type": "rail",
+      "stops": [
+        "aomori-sta",
+        "shin-aomori-sta",
+        "hachinohe-sta",
+        "iwate-morioka-sta",
+        "hanamaki-sta",
+        "ichinoseki-sta",
+        "furukawa-sta",
+        "sendai-sta",
+        "fukushima-sta",
+        "koriyama-sta"
+      ]
+    },
+    {
+      "id": "ou-mainline",
+      "name": "奥羽本線",
+      "type": "rail",
+      "stops": [
+        "aomori-sta",
+        "shin-aomori-sta",
+        "hirosaki-sta",
+        "akita-sta",
+        "omagari-sta",
+        "yokote-sta",
+        "shinjo-sta",
+        "yamagata-sta",
+        "fukushima-sta"
+      ]
+    },
+    {
+      "id": "hachinohe-line",
+      "name": "八戸線",
+      "type": "rail",
+      "stops": [
+        "hachinohe-sta",
+        "hachinohe-port"
+      ]
+    },
+    {
+      "id": "ominato-line",
+      "name": "大湊線",
+      "type": "rail",
+      "stops": [
+        "noheji-sta"
+      ]
+    },
+    {
+      "id": "gono-line",
+      "name": "五能線",
+      "type": "rail",
+      "stops": [
+        "hirosaki-sta"
+      ]
+    },
+    {
+      "id": "yamada-line",
+      "name": "山田線",
+      "type": "rail",
+      "stops": [
+        "iwate-morioka-sta",
+        "miyako-sta"
+      ]
+    },
+    {
+      "id": "kamaishi-line",
+      "name": "釜石線",
+      "type": "rail",
+      "stops": [
+        "hanamaki-sta",
+        "kamaishi-sta"
+      ]
+    },
+    {
+      "id": "sanriku-rail",
+      "name": "三陸鉄道リアス線",
+      "type": "rail",
+      "stops": [
+        "miyako-sta",
+        "kamaishi-sta"
+      ]
+    },
+    {
+      "id": "senseki-line",
+      "name": "仙石線",
+      "type": "rail",
+      "stops": [
+        "sendai-sta",
+        "matsushima-area",
+        "ishinomaki-sta"
+      ]
+    },
+    {
+      "id": "ishinomaki-line",
+      "name": "石巻線",
+      "type": "rail",
+      "stops": [
+        "ishinomaki-sta"
+      ]
+    },
+    {
+      "id": "rikuu-east",
+      "name": "陸羽東線",
+      "type": "rail",
+      "stops": [
+        "furukawa-sta",
+        "shinjo-sta"
+      ]
+    },
+    {
+      "id": "rikuu-west",
+      "name": "陸羽西線",
+      "type": "rail",
+      "stops": [
+        "shinjo-sta",
+        "sakata-sta"
+      ]
+    },
+    {
+      "id": "uetsu-tohoku",
+      "name": "羽越本線（東北方面）",
+      "type": "rail",
+      "stops": [
+        "akita-sta",
+        "sakata-sta",
+        "tsuruoka-sta"
+      ]
+    },
+    {
+      "id": "banetsu-west",
+      "name": "磐越西線",
+      "type": "rail",
+      "stops": [
+        "koriyama-sta",
+        "aizuwakamatsu-sta"
+      ]
+    },
+    {
+      "id": "banetsu-east",
+      "name": "磐越東線",
+      "type": "rail",
+      "stops": [
+        "koriyama-sta",
+        "iwaki-sta"
+      ]
+    },
+    {
+      "id": "joban-line",
+      "name": "常磐線",
+      "type": "rail",
+      "stops": [
+        "sendai-sta",
+        "iwaki-sta"
+      ]
+    },
+    {
+      "id": "sendai-airport-line",
+      "name": "仙台空港アクセス線",
+      "type": "rail",
+      "stops": [
+        "sendai-sta",
+        "sendai-airport"
+      ]
+    },
+    {
+      "id": "aomori-airport-bus",
+      "name": "青森駅〜青森空港バス",
+      "type": "bus",
+      "stops": [
+        "aomori-sta",
+        "aomori-airport"
+      ]
+    },
+    {
+      "id": "hanamaki-airport-bus",
+      "name": "花巻駅〜いわて花巻空港バス",
+      "type": "bus",
+      "stops": [
+        "hanamaki-sta",
+        "hanamaki-airport"
+      ]
+    },
+    {
+      "id": "akita-airport-bus",
+      "name": "秋田駅〜秋田空港バス",
+      "type": "bus",
+      "stops": [
+        "akita-sta",
+        "akita-airport"
+      ]
+    },
+    {
+      "id": "yamagata-airport-bus",
+      "name": "山形駅〜山形空港バス",
+      "type": "bus",
+      "stops": [
+        "yamagata-sta",
+        "yamagata-airport"
+      ]
+    },
+    {
+      "id": "fukushima-airport-bus",
+      "name": "郡山駅〜福島空港バス",
+      "type": "bus",
+      "stops": [
+        "koriyama-sta",
+        "fukushima-airport"
+      ]
+    },
+    {
+      "id": "sendai-port-bus",
+      "name": "仙台駅〜仙台塩釜港バス",
+      "type": "bus",
+      "stops": [
+        "sendai-sta",
+        "sendai-port"
+      ]
+    },
+    {
+      "id": "towada-bus",
+      "name": "青森・八戸方面〜十和田湖バス",
+      "type": "bus",
+      "stops": [
+        "aomori-sta",
+        "towada-area",
+        "hachinohe-sta"
+      ]
+    },
+    {
+      "id": "zao-bus",
+      "name": "山形駅〜蔵王温泉バス",
+      "type": "bus",
+      "stops": [
+        "yamagata-sta",
+        "zao-area"
+      ]
+    },
+    {
+      "id": "sendai-tomakomai-ferry",
+      "name": "仙台〜苫小牧航路",
+      "type": "ferry",
+      "stops": [
+        "sendai-port",
+        "tomakomai-port"
       ]
     }
   ],
