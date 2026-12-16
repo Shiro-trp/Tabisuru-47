@@ -597,3 +597,25 @@ function renderPrefectureMap(prefecture) {
     });
   }));
 }
+
+
+/* Prevent accidental browser-back navigation */
+(function setupBackNavigationGuard() {
+  history.pushState({ tabisuruGuard: true }, "", location.href);
+
+  window.addEventListener("popstate", () => {
+    if (!subScreen.hidden) {
+      const returnToTitle = window.confirm("タイトル画面に戻りますか？\n入力中・進行中の内容は保存されていない場合があります。");
+      if (returnToTitle) {
+        goHome();
+      }
+      history.pushState({ tabisuruGuard: true }, "", location.href);
+      return;
+    }
+
+    const leavePage = window.confirm("「旅する47」を終了してページを離れますか？");
+    if (!leavePage) {
+      history.pushState({ tabisuruGuard: true }, "", location.href);
+    }
+  });
+})();
