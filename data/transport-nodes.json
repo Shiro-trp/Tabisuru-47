@@ -16,7 +16,9 @@
         "白新線",
         "越後線"
       ],
-      "source": "https://timetables.jreast.co.jp/timetable/list1137.html"
+      "source": "https://timetables.jreast.co.jp/timetable/list1137.html",
+      "lat": 37.912027,
+      "lon": 139.061883
     },
     {
       "id": "nagaoka-sta",
@@ -30,7 +32,9 @@
         "上越新幹線",
         "信越本線"
       ],
-      "source": "https://www.jreast.co.jp/"
+      "source": "https://www.jreast.co.jp/",
+      "lat": 37.447787,
+      "lon": 138.853927
     },
     {
       "id": "echigoyuzawa-sta",
@@ -44,7 +48,9 @@
         "上越新幹線",
         "上越線"
       ],
-      "source": "https://www.jreast.co.jp/"
+      "source": "https://www.jreast.co.jp/",
+      "lat": 36.93611,
+      "lon": 138.809891
     },
     {
       "id": "tsubamesanjo-sta",
@@ -58,7 +64,9 @@
         "上越新幹線",
         "弥彦線"
       ],
-      "source": "https://www.jreast.co.jp/"
+      "source": "https://www.jreast.co.jp/",
+      "lat": 37.647752,
+      "lon": 138.93873
     },
     {
       "id": "urasa-sta",
@@ -71,7 +79,9 @@
       "lines": [
         "上越新幹線"
       ],
-      "source": "https://www.jreast.co.jp/"
+      "source": "https://www.jreast.co.jp/",
+      "lat": 37.167591,
+      "lon": 138.922703
     },
     {
       "id": "joetsumyoko-sta",
@@ -85,7 +95,9 @@
         "北陸新幹線",
         "妙高はねうまライン"
       ],
-      "source": "https://www.niigata-tetsudo.jp/station/"
+      "source": "https://www.niigata-tetsudo.jp/station/",
+      "lat": 37.081813,
+      "lon": 138.249476
     },
     {
       "id": "niitsu-sta",
@@ -100,7 +112,9 @@
         "羽越本線",
         "磐越西線"
       ],
-      "source": "https://www.niigata-tetsudo.jp/station/"
+      "source": "https://www.niigata-tetsudo.jp/station/",
+      "lat": 37.8003,
+      "lon": 139.1226
     },
     {
       "id": "murakami-sta",
@@ -113,7 +127,9 @@
       "lines": [
         "羽越本線"
       ],
-      "source": "https://www.niigata-tetsudo.jp/station/"
+      "source": "https://www.niigata-tetsudo.jp/station/",
+      "lat": 38.217,
+      "lon": 139.48
     },
     {
       "id": "niigata-airport",
@@ -127,7 +143,9 @@
         "空路",
         "空港リムジンバス"
       ],
-      "source": "https://www.niigata-airport.gr.jp/access/"
+      "source": "https://www.niigata-airport.gr.jp/access/",
+      "lat": 37.955,
+      "lon": 139.113
     },
     {
       "id": "niigata-port",
@@ -140,7 +158,9 @@
       "lines": [
         "新潟〜両津航路"
       ],
-      "source": "https://www.sadokisen.co.jp/access-map/"
+      "source": "https://www.sadokisen.co.jp/access-map/",
+      "lat": 37.9298,
+      "lon": 139.0622
     },
     {
       "id": "ryotsu-port",
@@ -153,7 +173,9 @@
       "lines": [
         "新潟〜両津航路"
       ],
-      "source": "https://www.sadokisen.co.jp/access-map/"
+      "source": "https://www.sadokisen.co.jp/access-map/",
+      "lat": 38.0816,
+      "lon": 138.4382
     },
     {
       "id": "naoetsu-port",
@@ -166,7 +188,9 @@
       "lines": [
         "直江津〜小木航路"
       ],
-      "source": "https://www.sadokisen.co.jp/access-map/"
+      "source": "https://www.sadokisen.co.jp/access-map/",
+      "lat": 37.1825,
+      "lon": 138.2508
     },
     {
       "id": "ogi-port",
@@ -179,7 +203,10 @@
       "lines": [
         "直江津〜小木航路"
       ],
-      "source": "https://www.sadokisen.co.jp/access-map/"
+      "source": "https://www.sadokisen.co.jp/access-map/",
+      "lat": 37.8162,
+      "lon": 138.2824
     }
-  ]
+  ],
+  "coordinateNote": "緯度・経度は地図上の位置表示用。駅・港の代表地点を示す概略座標で、測量精度や敷地境界を示すものではありません。"
 }
