@@ -98,7 +98,8 @@ const regions = [
   { name:"北海道", prefectures:["北海道"] },
   { name:"東北", prefectures:["青森県","岩手県","宮城県","秋田県","山形県","福島県"] },
   { name:"関東", prefectures:["茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県"] },
-  { name:"中部", prefectures:["新潟県","富山県","石川県","福井県","山梨県","長野県","岐阜県","静岡県","愛知県"] },
+  { name:"北陸", prefectures:["新潟県","富山県","石川県","福井県"] },
+  { name:"中部", prefectures:["山梨県","長野県","岐阜県","静岡県","愛知県"] },
   { name:"近畿", prefectures:["三重県","滋賀県","京都府","大阪府","兵庫県","奈良県","和歌山県"] },
   { name:"中国", prefectures:["鳥取県","島根県","岡山県","広島県","山口県"] },
   { name:"四国", prefectures:["徳島県","香川県","愛媛県","高知県"] },
@@ -313,7 +314,7 @@ function renderGamePlaceholder() {
     demoGame.station.name = prefecture === "新潟県" ? "長岡駅（デモ）" : prefecture + "の主要駅（デモ）";
     demoGame.station.city = prefecture === "新潟県" ? "長岡市" : prefecture.replace(/[都道府県]/g,"") + "市";
   } else {
-    demoGame.station = { name:"長岡駅（デモ）", prefecture:"新潟県", city:"長岡市", region:"中部", type:"地方都市の主要駅" };
+    demoGame.station = { name:"長岡駅（デモ）", prefecture:"新潟県", city:"長岡市", region:"北陸", type:"地方都市の主要駅" };
   }
   renderStationScreen();
 }
@@ -363,11 +364,20 @@ setSeasonalBackground();
 applyLanguage();
 
 
+let transportNodes = [];
+fetch("data/transport-nodes.json")
+  .then(response => {
+    if (!response.ok) throw new Error("交通データを読み込めませんでした");
+    return response.json();
+  })
+  .then(data => { transportNodes = Array.isArray(data.nodes) ? data.nodes : []; })
+  .catch(error => console.warn("交通データ:", error.message));
+
 /* Playable station/town prototype */
 const demoGame = {
   station: { name:"長岡駅", prefecture:"新潟県", city:"長岡市", region:"中部", type:"地方都市の主要駅" },
   money: 100000, stamina: 100, fullness: 10, minutes: 6 * 60,
-  selectedRegion: "中部",
+  selectedRegion: "北陸",
   mission: "新潟県内の観光地を1か所訪問する"
 };
 const demoRoutes = [
@@ -455,7 +465,7 @@ function renderRouteDetail(index) {
 }
 const demoRegions = [
   ["北海道","北海道"],["東北","青森・岩手・宮城・秋田・山形・福島"],["関東","茨城・栃木・群馬・埼玉・千葉・東京・神奈川"],
-  ["中部","新潟・富山・石川・福井・山梨・長野・岐阜・静岡・愛知"],["近畿","三重・滋賀・京都・大阪・兵庫・奈良・和歌山"],
+  ["北陸","新潟・富山・石川・福井"],["中部","山梨・長野・岐阜・静岡・愛知"],["近畿","三重・滋賀・京都・大阪・兵庫・奈良・和歌山"],
   ["中国","鳥取・島根・岡山・広島・山口"],["四国","徳島・香川・愛媛・高知"],["九州","福岡・佐賀・長崎・熊本・大分・宮崎・鹿児島"],["沖縄","沖縄"]
 ];
 function renderNationMap() {
@@ -496,14 +506,40 @@ function visitPlace(index) {
 
 /* Functional transport visibility filters on the regional map */
 function renderRegionMap(region) {
-  const isChubu=region==="中部";
-  const nodes=isChubu?[
-    ["長岡駅","station","current","rail"],["新潟駅","station","mission","rail"],["越後湯沢駅","station","normal","rail"],["新潟空港","plane","normal","air"],["新潟港","ship","normal","sea"],["弥彦","landmark","mission","bus"]
-  ]:[
-    [region+"の主要駅","station","normal","rail"],[region+"の空港","plane","normal","air"],[region+"の港","ship","normal","sea"],["ミッション対象地","landmark","mission","bus"]
-  ];
-  const nodeHtml=nodes.map(([name,ic,status,kind])=>'<button class="map-node '+status+'" data-node="'+name+'" data-kind="'+kind+'">'+gameIcon(ic,20)+'<span>'+name+'</span></button>').join("");
-  renderGameFrame(region+"地方マップ",'<p class="game-lead">交通拠点・目的地の表示イメージ</p><div class="demo-note">現在はサンプル地点です。全国の駅・港・空港データは順次登録します。</div><div class="regional-map"><div class="map-water"></div><div class="map-land"></div><div class="map-routes"></div><div class="map-nodes">'+nodeHtml+'</div></div><div class="map-filter"><strong>表示する交通機関</strong><label><input type="checkbox" data-map-filter="rail" checked> 鉄道</label><label><input type="checkbox" data-map-filter="bus" checked> バス</label><label><input type="checkbox" data-map-filter="sea" checked> 船</label><label><input type="checkbox" data-map-filter="air" checked> 飛行機</label></div>');
-  document.querySelectorAll("[data-node]").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll("[data-node]").forEach(n=>n.classList.remove("chosen"));button.classList.add("chosen");}));
-  document.querySelectorAll("[data-map-filter]").forEach(input=>input.addEventListener("change",()=>{const kind=input.dataset.mapFilter;document.querySelectorAll('[data-kind="'+kind+'"]').forEach(node=>node.hidden=!input.checked);}));
+  const nodes=transportNodes.filter(node=>node.region===region);
+  const nodeHtml=nodes.map(node=>{
+    const kind=node.type==="station"?"rail":node.type==="airport"?"air":"sea";
+    const icon=node.type==="station"?"train":node.type==="airport"?"plane":"ship";
+    const status=node.id==="nagaoka-sta"?"current":"normal";
+    return '<button class="map-node '+status+'" data-node-id="'+node.id+'" data-kind="'+kind+'">'+gameIcon(icon,19)+'<span>'+node.name+'</span></button>';
+  }).join("");
+  const empty=nodes.length
+    ? ""
+    : '<div class="map-empty">この地方の交通拠点データは、今後追加します。</div>';
+  renderGameFrame(region+"地方マップ",
+    '<p class="game-lead">登録済みの駅・空港・港</p>'+
+    '<div class="demo-note">現在は新潟県の主要交通拠点を先行登録しています。時刻表・運賃は別途整備します。</div>'+
+    '<div class="regional-map"><div class="map-water"></div><div class="map-land"></div><div class="map-routes"></div><div class="map-nodes">'+nodeHtml+empty+'</div></div>'+
+    '<div class="map-filter"><strong>表示する交通機関</strong><label><input type="checkbox" data-map-filter="rail" checked> 鉄道</label><label><input type="checkbox" data-map-filter="bus" checked> バス</label><label><input type="checkbox" data-map-filter="sea" checked> 船</label><label><input type="checkbox" data-map-filter="air" checked> 飛行機</label></div>'+
+    '<div class="game-panel map-node-detail" id="map-node-detail" hidden></div>');
+  document.querySelectorAll("[data-node-id]").forEach(button=>button.addEventListener("click",()=>{
+    document.querySelectorAll("[data-node-id]").forEach(node=>node.classList.remove("chosen"));
+    button.classList.add("chosen");
+    const node=transportNodes.find(item=>item.id===button.dataset.nodeId);
+    if(!node) return;
+    const detail=$("#map-node-detail");
+    const typeLabel=node.type==="station"?"駅":node.type==="airport"?"空港":"港";
+    detail.hidden=false;
+    detail.innerHTML='<span class="route-type">'+typeLabel+'</span><h2>'+node.name+'</h2><p>'+node.prefecture+' '+node.city+'</p><p class="muted">'+node.operator+'</p><p class="muted">接続：'+node.lines.join("・")+'</p>'+
+      (node.type==="station"?'<button class="game-main-button" id="set-current-station">この駅を現在地にする</button>':'<p class="muted">空港・港からの移動機能は順次追加します。</p>');
+    const setButton=$("#set-current-station");
+    if(setButton) setButton.addEventListener("click",()=>{
+      demoGame.station={name:node.name,prefecture:node.prefecture,city:node.city,region:node.region,type:"交通拠点"};
+      renderStationScreen();
+    });
+  }));
+  document.querySelectorAll("[data-map-filter]").forEach(input=>input.addEventListener("change",()=>{
+    const kind=input.dataset.mapFilter;
+    document.querySelectorAll('[data-kind="'+kind+'"]').forEach(node=>node.hidden=!input.checked);
+  }));
 }
