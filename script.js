@@ -635,7 +635,7 @@ function loadPrefectureSvg(containerId, selectedPrefecture=null, onSelect=null, 
       });
       if(selectedPrefecture){
         const focus=map.querySelector('[data-prefecture="'+selectedPrefecture+'"]');
-        if(focus){const box=focus.getBBox(),padding=Math.max(box.width,box.height)*.13;map.setAttribute("viewBox",[box.x-padding,box.y-padding,box.width+padding*2,box.height+padding*2].join(" "));}
+        if(focus){const box=focus.getBBox(),padX=Math.max(box.width*.035,1),padY=Math.max(box.height*.035,1);map.setAttribute("viewBox",[box.x-padX,box.y-padY,box.width+padX*2,box.height+padY*2].join(" "));}
       }else{
         const group=map.querySelector(".prefecture-shapes");
         if(group){const box=group.getBBox(),padding=Math.max(box.width,box.height)*.025;map.setAttribute("viewBox",[box.x-padding,box.y-padding,box.width+padding*2,box.height+padding*2].join(" "));}
