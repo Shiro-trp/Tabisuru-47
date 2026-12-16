@@ -156,7 +156,7 @@ function renderStartLocationSelection() {
   $("#start-location-back").addEventListener("click",renderCommonSettings);
   $("#start-location-random").addEventListener("click",async()=>{
     const loadedNodes=await transportNodesReady;
-    const candidates=loadedNodes.filter(node=>["station","port","airport"].includes(node.type));
+    const candidates=loadedNodes.filter(node=>["station","port","airport","destination"].includes(node.type));
     if(!candidates.length){alert("ランダムに選べる交通拠点がありません。");return;}
     state.settings.startNode=candidates[Math.floor(Math.random()*candidates.length)];
     state.settings.start="random";
@@ -167,8 +167,8 @@ function renderStartLocationSelection() {
 
 function renderStartPrefecturePlaces(prefecture) {
   const nodes=transportNodes.filter(node=>node.prefecture===prefecture);
-  const typeLabel=node=>node.type==="station"?"駅":node.type==="airport"?"空港":"港";
-  const icon=node=>node.type==="station"?"train":node.type==="airport"?"plane":"ship";
+  const typeLabel=node=>node.type==="station"?"駅":node.type==="airport"?"空港":node.type==="destination"?"観光拠点":"港";
+  const icon=node=>node.type==="station"?"train":node.type==="airport"?"plane":node.type==="destination"?"landmark":"ship";
   const list=nodes.length
     ? '<div class="prefecture-node-list">'+nodes.map(node=>
         '<button class="prefecture-node start-place-option" data-start-node="'+node.id+'">'+gameIcon(icon(node),20)+'<span><strong>'+node.name+'</strong><small>'+typeLabel(node)+' · '+node.city+'</small></span></button>'
@@ -630,9 +630,9 @@ function visitPlace(index) {
 function renderPrefectureMap(prefecture) {
   const nodes=transportNodes.filter(node=>node.prefecture===prefecture);
   const nodeHtml=nodes.map(node=>{
-    const kind=node.type==="station"?"rail":node.type==="airport"?"air":"sea";
-    const icon=node.type==="station"?"train":node.type==="airport"?"plane":"ship";
-    const typeLabel=node.type==="station"?"駅":node.type==="airport"?"空港":"港";
+    const kind=node.type==="station"?"rail":node.type==="airport"?"air":node.type==="destination"?"destination":"sea";
+    const icon=node.type==="station"?"train":node.type==="airport"?"plane":node.type==="destination"?"landmark":"ship";
+    const typeLabel=node.type==="station"?"駅":node.type==="airport"?"空港":node.type==="destination"?"観光拠点":"港";
     return '<button class="prefecture-node" data-node-id="'+node.id+'" data-kind="'+kind+'">'+gameIcon(icon,20)+'<span><strong>'+node.name+'</strong><small>'+typeLabel+' · '+node.city+'</small></span></button>';
   }).join("");
   const nodeSection=nodes.length
@@ -653,10 +653,10 @@ function renderPrefectureMap(prefecture) {
     const node=transportNodes.find(item=>item.id===button.dataset.nodeId);
     if(!node) return;
     const detail=$("#map-node-detail");
-    const typeLabel=node.type==="station"?"駅":node.type==="airport"?"空港":"港";
+    const typeLabel=node.type==="station"?"駅":node.type==="airport"?"空港":node.type==="destination"?"観光拠点":"港";
     detail.hidden=false;
     detail.innerHTML='<span class="route-type">'+typeLabel+'</span><h2>'+node.name+'</h2><p>'+node.prefecture+' '+node.city+'</p><p class="muted">'+node.operator+'</p><p class="muted">接続：'+node.lines.join("・")+'</p>'+
-      (node.type==="station"?'<button class="game-main-button" id="set-current-station">この駅を現在地にする</button>':'<p class="muted">空港・港からの移動機能は順次追加します。</p>');
+      (["station","destination"].includes(node.type)?'<button class="game-main-button" id="set-current-station">この場所を現在地にする</button>':'<p class="muted">空港・港からの移動機能は順次追加します。</p>');
     const setButton=$("#set-current-station");
     if(setButton) setButton.addEventListener("click",()=>{
       demoGame.station={name:node.name,prefecture:node.prefecture,city:node.city,region:node.region,type:"交通拠点"};
