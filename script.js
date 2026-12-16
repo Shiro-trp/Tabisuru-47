@@ -321,7 +321,7 @@ function openMode(mode) {
 }
 
 function setSeasonalBackground() {
-  const images=["backgrounds/spring.png","backgrounds/summer.png","backgrounds/autumn.png","backgrounds/winter.png"];
+  const images=["assets/backgrounds/spring.jpg","assets/backgrounds/summer.jpg","assets/backgrounds/autumn.jpg","assets/backgrounds/winter.jpg"];
   const scenery=$(".scenery");
   const previous=localStorage.getItem("tabisuru-last-background");
   let selected=images[Math.floor(Math.random()*images.length)];
@@ -329,7 +329,9 @@ function setSeasonalBackground() {
     const alternatives=images.filter(image=>image!==previous);
     selected=alternatives[Math.floor(Math.random()*alternatives.length)];
   }
-  scenery.style.backgroundImage=`linear-gradient(90deg, rgba(255,255,255,.18), rgba(255,255,255,.02) 70%), linear-gradient(0deg, rgba(28,49,57,.18), transparent 42%), url("${selected}")`;
+  scenery.style.backgroundImage=`url("${selected}")`;
+  scenery.style.backgroundPosition="center";
+  scenery.style.backgroundSize="cover";
   localStorage.setItem("tabisuru-last-background",selected);
 }
 
