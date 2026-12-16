@@ -231,3 +231,13 @@ button { color: inherit; }
 .transport-map-marker.marker-airport circle{fill:#83c6e8;stroke:#245b79}
 .transport-map-marker.marker-port circle{fill:#8bc6b2;stroke:#285d4d}
 .transport-map-marker text{font-size:7px;font-weight:600;fill:#263f48;paint-order:stroke;stroke:#fff;stroke-width:2.4px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+
+
+/* Map sizing and screen-sized transport markers */
+.sub-content:has(#national-prefecture-map),
+.sub-content:has(#start-prefecture-map){width:min(100%,1000px)}
+.prefecture-map-wrap:not(.prefecture-map-wrap--detail){max-width:none;padding:8px}
+.prefecture-map svg.is-national-view{max-height:none}
+.prefecture-map-wrap--detail{max-width:420px;padding:8px}
+.transport-map-marker circle{stroke-width:1.2}
+.transport-map-marker text{font-size:10px;stroke-width:2px}
