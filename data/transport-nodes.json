@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "note": "初期登録データ。駅・港・空港の名称と接続情報の確認用。時刻・運賃・全施設網羅を意味しない。",
+  "nodes": [
+    {
+      "id": "niigata-sta",
+      "name": "新潟駅",
+      "type": "station",
+      "prefecture": "新潟県",
+      "city": "新潟市",
+      "region": "北陸",
+      "operator": "JR東日本",
+      "lines": [
+        "上越新幹線",
+        "信越本線",
+        "白新線",
+        "越後線"
+      ],
+      "source": "https://timetables.jreast.co.jp/timetable/list1137.html"
+    },
+    {
+      "id": "nagaoka-sta",
+      "name": "長岡駅",
+      "type": "station",
+      "prefecture": "新潟県",
+      "city": "長岡市",
+      "region": "北陸",
+      "operator": "JR東日本",
+      "lines": [
+        "上越新幹線",
+        "信越本線"
+      ],
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "echigoyuzawa-sta",
+      "name": "越後湯沢駅",
+      "type": "station",
+      "prefecture": "新潟県",
+      "city": "湯沢町",
+      "region": "北陸",
+      "operator": "JR東日本",
+      "lines": [
+        "上越新幹線",
+        "上越線"
+      ],
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "tsubamesanjo-sta",
+      "name": "燕三条駅",
+      "type": "station",
+      "prefecture": "新潟県",
+      "city": "三条市・燕市",
+      "region": "北陸",
+      "operator": "JR東日本",
+      "lines": [
+        "上越新幹線",
+        "弥彦線"
+      ],
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "urasa-sta",
+      "name": "浦佐駅",
+      "type": "station",
+      "prefecture": "新潟県",
+      "city": "南魚沼市",
+      "region": "北陸",
+      "operator": "JR東日本",
+      "lines": [
+        "上越新幹線"
+      ],
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "joetsumyoko-sta",
+      "name": "上越妙高駅",
+      "type": "station",
+      "prefecture": "新潟県",
+      "city": "上越市",
+      "region": "北陸",
+      "operator": "JR東日本・えちごトキめき鉄道",
+      "lines": [
+        "北陸新幹線",
+        "妙高はねうまライン"
+      ],
+      "source": "https://www.niigata-tetsudo.jp/station/"
+    },
+    {
+      "id": "niitsu-sta",
+      "name": "新津駅",
+      "type": "station",
+      "prefecture": "新潟県",
+      "city": "新潟市秋葉区",
+      "region": "北陸",
+      "operator": "JR東日本",
+      "lines": [
+        "信越本線",
+        "羽越本線",
+        "磐越西線"
+      ],
+      "source": "https://www.niigata-tetsudo.jp/station/"
+    },
+    {
+      "id": "murakami-sta",
+      "name": "村上駅",
+      "type": "station",
+      "prefecture": "新潟県",
+      "city": "村上市",
+      "region": "北陸",
+      "operator": "JR東日本",
+      "lines": [
+        "羽越本線"
+      ],
+      "source": "https://www.niigata-tetsudo.jp/station/"
+    },
+    {
+      "id": "niigata-airport",
+      "name": "新潟空港",
+      "type": "airport",
+      "prefecture": "新潟県",
+      "city": "新潟市東区",
+      "region": "北陸",
+      "operator": "新潟空港",
+      "lines": [
+        "空路",
+        "空港リムジンバス"
+      ],
+      "source": "https://www.niigata-airport.gr.jp/access/"
+    },
+    {
+      "id": "niigata-port",
+      "name": "新潟港",
+      "type": "port",
+      "prefecture": "新潟県",
+      "city": "新潟市中央区",
+      "region": "北陸",
+      "operator": "佐渡汽船",
+      "lines": [
+        "新潟〜両津航路"
+      ],
+      "source": "https://www.sadokisen.co.jp/access-map/"
+    },
+    {
+      "id": "ryotsu-port",
+      "name": "両津港",
+      "type": "port",
+      "prefecture": "新潟県",
+      "city": "佐渡市",
+      "region": "北陸",
+      "operator": "佐渡汽船",
+      "lines": [
+        "新潟〜両津航路"
+      ],
+      "source": "https://www.sadokisen.co.jp/access-map/"
+    },
+    {
+      "id": "naoetsu-port",
+      "name": "直江津港",
+      "type": "port",
+      "prefecture": "新潟県",
+      "city": "上越市",
+      "region": "北陸",
+      "operator": "佐渡汽船",
+      "lines": [
+        "直江津〜小木航路"
+      ],
+      "source": "https://www.sadokisen.co.jp/access-map/"
+    },
+    {
+      "id": "ogi-port",
+      "name": "小木港",
+      "type": "port",
+      "prefecture": "新潟県",
+      "city": "佐渡市",
+      "region": "北陸",
+      "operator": "佐渡汽船",
+      "lines": [
+        "直江津〜小木航路"
+      ],
+      "source": "https://www.sadokisen.co.jp/access-map/"
+    }
+  ]
+}
