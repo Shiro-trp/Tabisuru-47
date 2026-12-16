@@ -552,9 +552,11 @@ function addTransportMarkers(map, selectedPrefecture=null, onNodeSelect=null) {
 
 function attachMapZoom(container,map) {
   if(!container||!map)return;
-  const initial=(map.getAttribute("viewBox")||"0 0 1000 700").split(/\s+/).map(Number);
+  const initial=(map.getAttribute("viewBox")||"0 0 1000 700").split(/\\s+/).map(Number);
   const base=initial.length===4?initial:[0,0,1000,700];
   let current=base.slice();
+  const pointers=new Map();
+  let panStart=null,pinchStart=null;
   const apply=()=>map.setAttribute("viewBox",current.join(" "));
   const zoom=(factor,cx=.5,cy=.5)=>{
     const w=current[2],h=current[3],nw=Math.max(base[2]*.18,Math.min(base[2]*3,w*factor)),nh=nw*base[3]/base[2];
@@ -567,12 +569,55 @@ function attachMapZoom(container,map) {
     else zoom(action==="in"?.75:1.33);
   }));
   map.addEventListener("wheel",event=>{event.preventDefault();const rect=map.getBoundingClientRect();zoom(event.deltaY<0?.85:1.18,(event.clientX-rect.left)/rect.width,(event.clientY-rect.top)/rect.height);},{passive:false});
-  let drag=null;
-  map.addEventListener("pointerdown",event=>{if(event.target.closest(".transport-map-marker"))return;drag={x:event.clientX,y:event.clientY,view:current.slice()};map.setPointerCapture(event.pointerId);});
-  map.addEventListener("pointermove",event=>{if(!drag)return;const rect=map.getBoundingClientRect();const dx=(event.clientX-drag.x)/rect.width*current[2],dy=(event.clientY-drag.y)/rect.height*current[3];current=[drag.view[0]-dx,drag.view[1]-dy,drag.view[2],drag.view[3]];apply();});
-  map.addEventListener("pointerup",()=>drag=null);map.addEventListener("pointercancel",()=>drag=null);
+  const point=(event)=>({x:event.clientX,y:event.clientY});
+  const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  map.addEventListener("pointerdown",event=>{
+    if(event.target.closest(".transport-map-marker"))return;
+    pointers.set(event.pointerId,point(event));
+    try{map.setPointerCapture(event.pointerId);}catch(_){}
+    if(pointers.size===1){
+      panStart={point:point(event),view:current.slice()};
+      pinchStart=null;
+    }else if(pointers.size===2){
+      const pts=[...pointers.values()],rect=map.getBoundingClientRect();
+      pinchStart={distance:Math.max(distance(pts[0],pts[1]),1),view:current.slice(),
+        center:{x:(pts[0].x+pts[1].x)/2,y:(pts[0].y+pts[1].y)/2},
+        rect,panX:current[0],panY:current[1]};
+      panStart=null;
+    }
+  });
+  map.addEventListener("pointermove",event=>{
+    if(!pointers.has(event.pointerId))return;
+    pointers.set(event.pointerId,point(event));
+    const rect=map.getBoundingClientRect();
+    if(pointers.size>=2&&pinchStart){
+      const pts=[...pointers.values()].slice(0,2),center={x:(pts[0].x+pts[1].x)/2,y:(pts[0].y+pts[1].y)/2};
+      const ratio=pinchStart.distance/Math.max(distance(pts[0],pts[1]),1);
+      const w=Math.max(base[2]*.18,Math.min(base[2]*3,pinchStart.view[2]*ratio));
+      const h=w*base[3]/base[2];
+      const startX=(pinchStart.center.x-pinchStart.rect.left)/pinchStart.rect.width;
+      const startY=(pinchStart.center.y-pinchStart.rect.top)/pinchStart.rect.height;
+      const nowX=(center.x-rect.left)/rect.width,nowY=(center.y-rect.top)/rect.height;
+      const anchorX=pinchStart.view[0]+pinchStart.view[2]*startX;
+      const anchorY=pinchStart.view[1]+pinchStart.view[3]*startY;
+      current=[anchorX-w*nowX,anchorY-h*nowY,w,h];apply();
+    }else if(pointers.size===1&&panStart){
+      const dx=(event.clientX-panStart.point.x)/rect.width*panStart.view[2];
+      const dy=(event.clientY-panStart.point.y)/rect.height*panStart.view[3];
+      current=[panStart.view[0]-dx,panStart.view[1]-dy,panStart.view[2],panStart.view[3]];apply();
+    }
+  });
+  const endPointer=event=>{
+    pointers.delete(event.pointerId);
+    if(pointers.size===1){
+      const remaining=[...pointers.entries()][0];
+      panStart={point:remaining[1],view:current.slice()};pinchStart=null;
+    }else{panStart=null;pinchStart=null;}
+  };
+  map.addEventListener("pointerup",endPointer);
+  map.addEventListener("pointercancel",endPointer);
+  map.addEventListener("lostpointercapture",endPointer);
 }
-
 function loadPrefectureSvg(containerId, selectedPrefecture=null, onSelect=null, options={}) {
   const container=document.getElementById(containerId);
   if(!container)return;
