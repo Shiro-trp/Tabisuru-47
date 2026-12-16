@@ -3256,6 +3256,407 @@
       ],
       "lat": 36.239,
       "lon": 136.125
+    },
+    {
+      "id": "ueno-sta",
+      "name": "上野駅",
+      "type": "station",
+      "prefecture": "東京都",
+      "city": "台東区",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "山手線",
+        "京浜東北線",
+        "常磐線",
+        "東北本線",
+        "上野東京ライン"
+      ],
+      "lat": 35.7138,
+      "lon": 139.7773
+    },
+    {
+      "id": "asakusa-sta",
+      "name": "浅草駅",
+      "type": "station",
+      "prefecture": "東京都",
+      "city": "台東区",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "東京メトロ銀座線",
+        "都営浅草線",
+        "東武スカイツリーライン",
+        "つくばエクスプレス"
+      ],
+      "lat": 35.7118,
+      "lon": 139.7967
+    },
+    {
+      "id": "akihabara-sta",
+      "name": "秋葉原駅",
+      "type": "station",
+      "prefecture": "東京都",
+      "city": "千代田区",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "山手線",
+        "京浜東北線",
+        "総武線",
+        "つくばエクスプレス"
+      ],
+      "lat": 35.6984,
+      "lon": 139.7731
+    },
+    {
+      "id": "kitasenju-sta",
+      "name": "北千住駅",
+      "type": "station",
+      "prefecture": "東京都",
+      "city": "足立区",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "常磐線",
+        "東京メトロ千代田線",
+        "東京メトロ日比谷線",
+        "東武スカイツリーライン",
+        "つくばエクスプレス"
+      ],
+      "lat": 35.7498,
+      "lon": 139.805
+    },
+    {
+      "id": "ikebukuro-sta",
+      "name": "池袋駅",
+      "type": "station",
+      "prefecture": "東京都",
+      "city": "豊島区",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "山手線",
+        "埼京線",
+        "湘南新宿ライン",
+        "西武池袋線",
+        "東武東上線"
+      ],
+      "lat": 35.7295,
+      "lon": 139.7109
+    },
+    {
+      "id": "kumagaya-sta",
+      "name": "熊谷駅",
+      "type": "station",
+      "prefecture": "埼玉県",
+      "city": "熊谷市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "上越・北陸新幹線",
+        "高崎線",
+        "秩父鉄道"
+      ],
+      "lat": 36.1393,
+      "lon": 139.3907
+    },
+    {
+      "id": "kasukabe-sta",
+      "name": "春日部駅",
+      "type": "station",
+      "prefecture": "埼玉県",
+      "city": "春日部市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "東武スカイツリーライン",
+        "東武アーバンパークライン"
+      ],
+      "lat": 35.9798,
+      "lon": 139.7521
+    },
+    {
+      "id": "nagatoro-sta",
+      "name": "長瀞駅",
+      "type": "station",
+      "prefecture": "埼玉県",
+      "city": "長瀞町",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "秩父鉄道"
+      ],
+      "lat": 36.0945,
+      "lon": 139.1144
+    },
+    {
+      "id": "chichibu-sta",
+      "name": "西武秩父駅",
+      "type": "station",
+      "prefecture": "埼玉県",
+      "city": "秩父市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "西武秩父線"
+      ],
+      "lat": 35.9902,
+      "lon": 139.0842
+    },
+    {
+      "id": "hanno-sta",
+      "name": "飯能駅",
+      "type": "station",
+      "prefecture": "埼玉県",
+      "city": "飯能市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "西武池袋線",
+        "西武秩父線"
+      ],
+      "lat": 35.8515,
+      "lon": 139.3197
+    },
+    {
+      "id": "moriya-sta",
+      "name": "守谷駅",
+      "type": "station",
+      "prefecture": "茨城県",
+      "city": "守谷市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "つくばエクスプレス",
+        "関東鉄道常総線"
+      ],
+      "lat": 35.9518,
+      "lon": 139.9914
+    },
+    {
+      "id": "tsuchiura-sta",
+      "name": "土浦駅",
+      "type": "station",
+      "prefecture": "茨城県",
+      "city": "土浦市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "常磐線"
+      ],
+      "lat": 36.078,
+      "lon": 140.2061
+    },
+    {
+      "id": "hitachi-sta",
+      "name": "日立駅",
+      "type": "station",
+      "prefecture": "茨城県",
+      "city": "日立市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "常磐線"
+      ],
+      "lat": 36.5907,
+      "lon": 140.6527
+    },
+    {
+      "id": "oyama-sta",
+      "name": "小山駅",
+      "type": "station",
+      "prefecture": "栃木県",
+      "city": "小山市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "東北新幹線",
+        "東北本線",
+        "両毛線",
+        "水戸線"
+      ],
+      "lat": 36.3147,
+      "lon": 139.8067
+    },
+    {
+      "id": "tochigi-sta",
+      "name": "栃木駅",
+      "type": "station",
+      "prefecture": "栃木県",
+      "city": "栃木市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "両毛線",
+        "東武日光線"
+      ],
+      "lat": 36.3729,
+      "lon": 139.7307
+    },
+    {
+      "id": "ashikaga-sta",
+      "name": "足利駅",
+      "type": "station",
+      "prefecture": "栃木県",
+      "city": "足利市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "両毛線"
+      ],
+      "lat": 36.3317,
+      "lon": 139.456
+    },
+    {
+      "id": "sano-sta",
+      "name": "佐野駅",
+      "type": "station",
+      "prefecture": "栃木県",
+      "city": "佐野市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "両毛線",
+        "東武佐野線"
+      ],
+      "lat": 36.3168,
+      "lon": 139.5783
+    },
+    {
+      "id": "isesaki-sta",
+      "name": "伊勢崎駅",
+      "type": "station",
+      "prefecture": "群馬県",
+      "city": "伊勢崎市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "両毛線",
+        "東武伊勢崎線"
+      ],
+      "lat": 36.3275,
+      "lon": 139.194
+    },
+    {
+      "id": "kiryu-sta",
+      "name": "桐生駅",
+      "type": "station",
+      "prefecture": "群馬県",
+      "city": "桐生市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "両毛線",
+        "わたらせ渓谷鐵道"
+      ],
+      "lat": 36.411,
+      "lon": 139.333
+    },
+    {
+      "id": "tatebayashi-sta",
+      "name": "館林駅",
+      "type": "station",
+      "prefecture": "群馬県",
+      "city": "館林市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "東武伊勢崎線",
+        "東武佐野線",
+        "東武小泉線"
+      ],
+      "lat": 36.2448,
+      "lon": 139.532
+    },
+    {
+      "id": "katsuura-sta",
+      "name": "勝浦駅",
+      "type": "station",
+      "prefecture": "千葉県",
+      "city": "勝浦市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "外房線"
+      ],
+      "lat": 35.152,
+      "lon": 140.315
+    },
+    {
+      "id": "kisarazu-sta",
+      "name": "木更津駅",
+      "type": "station",
+      "prefecture": "千葉県",
+      "city": "木更津市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "内房線",
+        "久留里線"
+      ],
+      "lat": 35.3813,
+      "lon": 139.925
+    },
+    {
+      "id": "tateyama-sta",
+      "name": "館山駅",
+      "type": "station",
+      "prefecture": "千葉県",
+      "city": "館山市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "内房線"
+      ],
+      "lat": 34.996,
+      "lon": 139.869
+    },
+    {
+      "id": "awa-kamogawa-sta",
+      "name": "安房鴨川駅",
+      "type": "station",
+      "prefecture": "千葉県",
+      "city": "鴨川市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "外房線",
+        "内房線"
+      ],
+      "lat": 35.1075,
+      "lon": 140.103
+    },
+    {
+      "id": "shimodate-sta",
+      "name": "下館駅",
+      "type": "station",
+      "prefecture": "茨城県",
+      "city": "筑西市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "水戸線",
+        "関東鉄道常総線",
+        "真岡鐵道"
+      ],
+      "lat": 36.3073,
+      "lon": 139.979
+    },
+    {
+      "id": "tomobe-sta",
+      "name": "友部駅",
+      "type": "station",
+      "prefecture": "茨城県",
+      "city": "笠間市",
+      "region": "関東",
+      "operator": "各鉄道事業者",
+      "lines": [
+        "常磐線",
+        "水戸線"
+      ],
+      "lat": 36.3604,
+      "lon": 140.304
     }
   ],
   "routes": [
@@ -4033,6 +4434,7 @@
       "stops": [
         "tokyo-sta",
         "omiya-sta",
+        "oyama-sta",
         "utsunomiya-sta",
         "fukushima-sta"
       ]
@@ -4044,6 +4446,7 @@
       "stops": [
         "tokyo-sta",
         "omiya-sta",
+        "kumagaya-sta",
         "takasaki-sta",
         "karuizawa-sta",
         "nagano-sta"
@@ -4069,6 +4472,8 @@
       "type": "rail",
       "stops": [
         "tokyo-sta",
+        "ueno-sta",
+        "akihabara-sta",
         "shinjuku-sta",
         "shibuya-sta",
         "shinagawa-sta"
@@ -4092,7 +4497,11 @@
       "type": "rail",
       "stops": [
         "tokyo-sta",
-        "mito-sta"
+        "ueno-sta",
+        "kitasenju-sta",
+        "tsuchiura-sta",
+        "mito-sta",
+        "hitachi-sta"
       ]
     },
     {
@@ -4100,7 +4509,9 @@
       "name": "つくばエクスプレス",
       "type": "rail",
       "stops": [
-        "tokyo-sta",
+        "akihabara-sta",
+        "kitasenju-sta",
+        "moriya-sta",
         "tsukuba-sta"
       ]
     },
@@ -4110,6 +4521,7 @@
       "type": "rail",
       "stops": [
         "omiya-sta",
+        "kumagaya-sta",
         "takasaki-sta"
       ]
     },
@@ -4680,6 +5092,123 @@
       "stops": [
         "fukui-sta",
         "echizen-area"
+      ]
+    },
+    {
+      "id": "utsunomiya-line-kanto",
+      "name": "宇都宮線（関東）",
+      "type": "rail",
+      "stops": [
+        "tokyo-sta",
+        "omiya-sta",
+        "oyama-sta",
+        "utsunomiya-sta"
+      ]
+    },
+    {
+      "id": "ryomo-line",
+      "name": "両毛線",
+      "type": "rail",
+      "stops": [
+        "oyama-sta",
+        "tochigi-sta",
+        "sano-sta",
+        "ashikaga-sta",
+        "kiryu-sta",
+        "isesaki-sta",
+        "maebashi-sta"
+      ]
+    },
+    {
+      "id": "tobu-isesaki",
+      "name": "東武スカイツリーライン・伊勢崎線",
+      "type": "rail",
+      "stops": [
+        "asakusa-sta",
+        "kitasenju-sta",
+        "kasukabe-sta",
+        "tatebayashi-sta",
+        "isesaki-sta"
+      ]
+    },
+    {
+      "id": "tobu-noda",
+      "name": "東武アーバンパークライン",
+      "type": "rail",
+      "stops": [
+        "omiya-sta",
+        "kasukabe-sta"
+      ]
+    },
+    {
+      "id": "seibu-chichibu",
+      "name": "西武池袋線・秩父線",
+      "type": "rail",
+      "stops": [
+        "ikebukuro-sta",
+        "hanno-sta",
+        "chichibu-sta"
+      ]
+    },
+    {
+      "id": "chichibu-railway",
+      "name": "秩父鉄道",
+      "type": "rail",
+      "stops": [
+        "kumagaya-sta",
+        "nagatoro-sta",
+        "chichibu-sta"
+      ]
+    },
+    {
+      "id": "tobu-nikko-kanto",
+      "name": "東武日光線",
+      "type": "rail",
+      "stops": [
+        "kasukabe-sta",
+        "tochigi-sta",
+        "nikko-sta"
+      ]
+    },
+    {
+      "id": "mito-line",
+      "name": "水戸線",
+      "type": "rail",
+      "stops": [
+        "oyama-sta",
+        "shimodate-sta",
+        "tomobe-sta",
+        "mito-sta"
+      ]
+    },
+    {
+      "id": "sotobo-line",
+      "name": "外房線",
+      "type": "rail",
+      "stops": [
+        "chiba-sta",
+        "katsuura-sta",
+        "awa-kamogawa-sta"
+      ]
+    },
+    {
+      "id": "uchibo-line",
+      "name": "内房線",
+      "type": "rail",
+      "stops": [
+        "chiba-sta",
+        "kisarazu-sta",
+        "tateyama-sta",
+        "awa-kamogawa-sta"
+      ]
+    },
+    {
+      "id": "ginza-line-east",
+      "name": "東京メトロ銀座線（東部）",
+      "type": "rail",
+      "stops": [
+        "ueno-sta",
+        "asakusa-sta"
       ]
     }
   ],
