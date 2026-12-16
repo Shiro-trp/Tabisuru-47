@@ -123,113 +123,68 @@ function renderCommonSettings() {
       <label class="form-row"><span>${t("money")}</span>
         <select id="starting-money">${moneyOptions.map(amount=>`<option value="${amount}" ${state.settings.money===amount?"selected":""}>¥${amount.toLocaleString()}</option>`).join("")}</select>
       </label>
-      <label class="form-row"><span>${t("startMethod")}</span>
-        <select id="start-location">
-          <option value="random" ${state.settings.start==="random"?"selected":""}>${t("randomStart")}</option>
-          <option value="manual" ${state.settings.start==="manual"?"selected":""}>${t("manualStart")}</option>
-        </select>
-      </label>
       <div class="setup-actions"><button class="action-button" id="common-next" type="button">${t("startButton")}</button></div>
     </div>
   `);
   $("#common-next").addEventListener("click", () => {
     state.settings.money=Number($("#starting-money").value);
     state.settings.difficulty=$("#difficulty").value;
-    state.settings.start=$("#start-location").value;
-    if(state.settings.start==="manual") renderLocationType();
-    else renderModeSettings();
+    state.settings.startNode=null;
+    renderStartLocationSelection();
   });
 }
 
-function renderLocationType() {
-  showSubScreen(`
-    <div class="setup-progress">${t("locationStep")} · 1/4</div>
-    <h1>${t("transportType")}</h1>
-    <div class="panel setup-panel">
-      <label class="form-row"><span>${t("transportType")}</span>
-        <select id="transport-type">
-          <option value="station">${t("station")}</option>
-          <option value="port">${t("port")}</option>
-          <option value="airport">${t("airport")}</option>
-        </select>
-      </label>
-      <div class="setup-actions">
-        <button class="text-button" id="location-back" type="button">${t("backStep")}</button>
-        <button class="action-button" id="location-next" type="button">${t("nextStep")}</button>
-      </div>
-    </div>
-  `);
-  $("#location-back").addEventListener("click",renderCommonSettings);
-  $("#location-next").addEventListener("click",()=>{
-    state.settings.transportType=$("#transport-type").value;
-    renderLocationRegion();
-  });
-}
-
-function renderLocationRegion() {
-  showSubScreen(`
-    <div class="setup-progress">${t("locationStep")} · 2/4</div>
-    <h1>${t("region")}</h1>
-    <div class="panel setup-panel">
-      <label class="form-row"><span>${t("region")}</span>
-        <select id="location-region">${regions.map((region,index)=>`<option value="${index}">${region.name}</option>`).join("")}</select>
-      </label>
-      <div class="setup-actions">
-        <button class="text-button" id="location-back" type="button">${t("backStep")}</button>
-        <button class="action-button" id="location-next" type="button">${t("nextStep")}</button>
-      </div>
-    </div>
-  `);
-  $("#location-back").addEventListener("click",renderLocationType);
-  $("#location-next").addEventListener("click",()=>{
-    state.settings.regionIndex=Number($("#location-region").value);
-    renderLocationPrefecture();
-  });
-}
-
-function renderLocationPrefecture() {
-  const region=regions[state.settings.regionIndex ?? 0];
-  showSubScreen(`
-    <div class="setup-progress">${t("locationStep")} · 3/4</div>
-    <h1>${t("prefecture")}</h1>
-    <div class="panel setup-panel">
-      <label class="form-row"><span>${t("prefecture")}</span>
-        <select id="location-prefecture">${region.prefectures.map((prefecture,index)=>`<option value="${index}">${prefecture}</option>`).join("")}</select>
-      </label>
-      <div class="setup-actions">
-        <button class="text-button" id="location-back" type="button">${t("backStep")}</button>
-        <button class="action-button" id="location-next" type="button">${t("nextStep")}</button>
-      </div>
-    </div>
-  `);
-  $("#location-back").addEventListener("click",renderLocationRegion);
-  $("#location-next").addEventListener("click",()=>{
-    state.settings.prefectureIndex=Number($("#location-prefecture").value);
-    renderLocationPlace();
-  });
-}
-
-function renderLocationPlace() {
-  const region=regions[state.settings.regionIndex ?? 0];
-  const prefecture=region.prefectures[state.settings.prefectureIndex ?? 0];
-  const type=t(state.settings.transportType || "station");
-  showSubScreen(`
-    <div class="setup-progress">${t("locationStep")} · 4/4</div>
-    <h1>${t("selectPlace")}</h1>
-    <div class="panel setup-panel">
-      <p><strong>${prefecture}</strong> · ${type}</p>
-      <p class="muted">${t("placeDataPending")}</p>
-      <div class="setup-actions">
-        <button class="text-button" id="location-back" type="button">${t("backStep")}</button>
-        <button class="action-button" id="location-random" type="button">${t("randomStart")}</button>
-      </div>
-    </div>
-  `);
-  $("#location-back").addEventListener("click",renderLocationPrefecture);
-  $("#location-random").addEventListener("click",()=>{
+function renderStartLocationSelection() {
+  showSubScreen(
+    '<div class="setup-progress">2. 開始地点の選択</div>'+
+    '<h1>開始地点を選ぶ</h1>'+
+    '<p class="muted">全国マップから都道府県を選び、登録されている駅・港・空港から開始地点を決めます。</p>'+
+    '<div class="map-legend"><span><i class="legend-dot selected"></i>選択できる都道府県</span></div>'+
+    '<div class="prefecture-map-wrap"><div class="prefecture-map" id="start-prefecture-map">地図を読み込み中…</div></div>'+
+    '<p class="map-source-note">地点データは順次追加します。現在は登録済みの交通拠点のみ選択できます。</p>'+
+    '<div class="setup-actions start-location-actions">'+
+      '<button class="text-button" id="start-location-back" type="button">戻る</button>'+
+      '<button class="action-button" id="start-location-random" type="button">ランダムに決める</button>'+
+    '</div>'
+  );
+  $("#start-location-back").addEventListener("click",renderCommonSettings);
+  $("#start-location-random").addEventListener("click",()=>{
+    if(!transportNodes.length){alert("交通拠点データを読み込み中です。少し待ってからもう一度お試しください。");return;}
+    const candidates=transportNodes.filter(node=>["station","port","airport"].includes(node.type));
+    if(!candidates.length){alert("ランダムに選べる交通拠点がありません。");return;}
+    state.settings.startNode=candidates[Math.floor(Math.random()*candidates.length)];
     state.settings.start="random";
     renderModeSettings();
   });
+  loadPrefectureSvg("start-prefecture-map",null,(prefecture)=>renderStartPrefecturePlaces(prefecture));
+}
+
+function renderStartPrefecturePlaces(prefecture) {
+  const nodes=transportNodes.filter(node=>node.prefecture===prefecture);
+  const typeLabel=node=>node.type==="station"?"駅":node.type==="airport"?"空港":"港";
+  const icon=node=>node.type==="station"?"train":node.type==="airport"?"plane":"ship";
+  const list=nodes.length
+    ? '<div class="prefecture-node-list">'+nodes.map(node=>
+        '<button class="prefecture-node start-place-option" data-start-node="'+node.id+'">'+gameIcon(icon(node),20)+'<span><strong>'+node.name+'</strong><small>'+typeLabel(node)+' · '+node.city+'</small></span></button>'
+      ).join("")+'</div>'
+    : '<div class="map-empty">'+prefecture+'の交通拠点はまだ登録されていません。別の都道府県を選択してください。</div>';
+  showSubScreen(
+    '<div class="setup-progress">2. 開始地点の選択</div>'+
+    '<h1>'+prefecture+'</h1>'+
+    '<p class="muted">開始地点にする交通拠点を選択してください。</p>'+
+    '<div class="prefecture-map-wrap prefecture-map-wrap--detail"><div class="prefecture-map prefecture-map--detail" id="start-selected-prefecture-map">地図を読み込み中…</div></div>'+
+    '<h2 class="prefecture-section-title">交通拠点</h2>'+list+
+    '<div class="setup-actions"><button class="text-button" id="start-prefecture-back" type="button">全国マップへ戻る</button></div>'
+  );
+  $("#start-prefecture-back").addEventListener("click",renderStartLocationSelection);
+  loadPrefectureSvg("start-selected-prefecture-map",prefecture);
+  document.querySelectorAll("[data-start-node]").forEach(button=>button.addEventListener("click",()=>{
+    const node=transportNodes.find(item=>item.id===button.dataset.startNode);
+    if(!node)return;
+    state.settings.startNode=node;
+    state.settings.start="manual";
+    renderModeSettings();
+  }));
 }
 
 function renderModeSettings() {
@@ -266,7 +221,7 @@ function renderModeSettings() {
       </div>
     </div>
   `);
-  $("#mode-back").addEventListener("click",renderCommonSettings);
+  $("#mode-back").addEventListener("click",renderStartLocationSelection);
   $("#mode-next").addEventListener("click",()=>{
     if(mode==="flag") state.settings.flagType=$("#flag-type").value;
     if(mode==="score") state.settings.days=Number($("#trip-days").value);
@@ -280,7 +235,7 @@ function renderConfirmation() {
     [t("selectedMode"),modeNames()[state.mode]],
     [t("selectedDifficulty"),s.difficulty.toUpperCase()],
     [t("selectedMoney"),s.money.toLocaleString()+" "+t("yen")],
-    [t("selectedStart"),s.start==="random"?t("randomStart"):t("manualStart")+"（"+regions[s.regionIndex ?? 0].prefectures[s.prefectureIndex ?? 0]+"・"+t(s.transportType || "station")+"／"+t("placeDataPending")+"）"]
+    [t("selectedStart"),s.startNode?s.startNode.name+"（"+s.startNode.prefecture+"・"+(s.startNode.type==="station"?"駅":s.startNode.type==="airport"?"空港":"港")+"）":"未選択"]
   ];
   if(state.mode==="flag") rows.push([t("selectedFlag"),s.flagType==="single"?t("singleFlag"):t("continuousFlag")]);
   if(state.mode==="score") rows.push([t("selectedDays"),s.days+" "+t("daysUnit")]);
@@ -306,13 +261,15 @@ function renderGamePlaceholder() {
   demoGame.minutes = 6 * 60;
   demoGame.mode = state.mode;
   demoGame.difficulty = state.settings.difficulty;
-  if (state.settings.start === "manual") {
-    const region = regions[state.settings.regionIndex ?? 0];
-    const prefecture = region?.prefectures[state.settings.prefectureIndex ?? 0] || "新潟県";
-    demoGame.station.prefecture = prefecture;
-    demoGame.station.region = region?.name || "中部";
-    demoGame.station.name = prefecture === "新潟県" ? "長岡駅（デモ）" : prefecture + "の主要駅（デモ）";
-    demoGame.station.city = prefecture === "新潟県" ? "長岡市" : prefecture.replace(/[都道府県]/g,"") + "市";
+  const selectedStart=state.settings.startNode;
+  if(selectedStart){
+    demoGame.station={
+      name:selectedStart.name,
+      prefecture:selectedStart.prefecture,
+      city:selectedStart.city,
+      region:selectedStart.region,
+      type:selectedStart.type==="station"?"駅":selectedStart.type==="airport"?"空港":"港"
+    };
   } else {
     demoGame.station = { name:"長岡駅（デモ）", prefecture:"新潟県", city:"長岡市", region:"北陸", type:"地方都市の主要駅" };
   }
@@ -321,7 +278,7 @@ function renderGamePlaceholder() {
 
 function openMode(mode) {
   state.mode=mode;
-  state.settings={difficulty:"normal",money:100000,start:"random",flagType:"single",days:5};
+  state.settings={difficulty:"normal",money:100000,start:"random",startNode:null,flagType:"single",days:5};
   renderCommonSettings();
 }
 
