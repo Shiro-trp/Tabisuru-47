@@ -19,7 +19,7 @@ button { color: inherit; }
   background: linear-gradient(155deg, #d8e4e4 0%, #f1e5d2 48%, #c6d0c9 100%);
 }
 .scenery {
-  position: absolute; inset: 0; z-index: -1; overflow: hidden;
+  position: absolute; inset: 0; z-index: 0; overflow: hidden;
   background-color: #d8e4e4; background-position: center; background-size: cover;
 }
 .scenery::after {
@@ -28,22 +28,22 @@ button { color: inherit; }
               linear-gradient(0deg, rgba(28,49,57,.18), transparent 42%);
 }
 .scenery-sun, .scenery-mountains, .scenery-hills, .scenery-rail { display: none; }
-.title-copy { position: relative; width: fit-content; max-width: 100%; margin: 0 0 20px auto; padding: 18px 22px; text-align: right; background: rgba(255,255,255,.78); border: 1px solid rgba(255,255,255,.88); box-shadow: 0 4px 22px rgba(25,42,48,.10); }
+.title-copy { position: relative; z-index: 1; width: fit-content; max-width: 100%; margin: 0 0 20px auto; padding: 18px 22px; text-align: right; background: rgba(255,255,255,.78); border: 1px solid rgba(255,255,255,.88); box-shadow: 0 4px 22px rgba(25,42,48,.10); }
 .title-kicker { margin: 0 0 10px; font-size: clamp(11px, 1.4vw, 15px); letter-spacing: .18em; }
 .game-title { display: flex; justify-content: flex-end; align-items: center; gap: .12em; margin: 0; font-size: clamp(56px, 9vw, 108px); line-height: 1; font-weight: 500; letter-spacing: .08em; text-shadow: 0 1px 2px rgba(255,255,255,.55); }
 .game-title span { writing-mode: vertical-rl; }
 .game-title strong { font-family: Georgia, serif; font-weight: 400; font-size: 1.12em; letter-spacing: -.06em; }
 .title-english { margin: 11px 4px 0 0; font: 500 11px/1.2 Georgia, serif; letter-spacing: .38em; color: #40535d; }
-.main-menu { display: flex; flex-direction: column; gap: 6px; width: min(100%, 285px); margin-left: 2%; }
+.main-menu { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 6px; width: min(100%, 285px); margin-left: 2%; }
 .menu-button {
   width: 100%; min-height: 39px; padding: 8px 14px; border: 1px solid rgba(255,255,255,.85);
   border-radius: 2px; background: rgba(255,255,255,.88); color: #203746; text-align: left;
   font-size: 14px; letter-spacing: .06em; cursor: pointer; transition: background .18s, transform .18s;
 }
 .menu-button:hover, .menu-button:focus-visible { background: rgba(255,255,255,.96); transform: translateX(2px); outline: 2px solid rgba(180,111,67,.55); outline-offset: 2px; }
-.settings-button { position: absolute; top: 18px; left: 18px; }
+.settings-button { position: absolute; z-index: 2; top: 18px; left: 18px; }
 .icon-button { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: rgba(255,255,255,.72); font: 21px/1 sans-serif; cursor: pointer; }
-.title-footer { position: absolute; right: 22px; bottom: 17px; margin: 0; font: 9px Georgia, serif; letter-spacing: .2em; opacity: .72; }
+.title-footer { position: absolute; z-index: 1; right: 22px; bottom: 17px; margin: 0; font: 9px Georgia, serif; letter-spacing: .2em; opacity: .72; }
 .sub-screen { min-height: 100svh; padding: 18px clamp(16px, 4vw, 52px) 48px; background: #f2f0e9; }
 .sub-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
 .text-button { border: 0; background: transparent; cursor: pointer; padding: 7px 0; font-size: 14px; }
