@@ -4,7 +4,7 @@ const translations = {
     score:"スコアアタック", ranking:"ランキング", records:"旅行記録", resume:"つづきから",
     back:"← タイトルへ戻る", settings:"設定", sound:"サウンド", bgm:"BGM音量",
     se:"効果音音量", language:"言語", "audio-note":"音源・効果音は今後追加予定です。",
-    setup:"旅行の準備", difficulty:"難易度", money:"初期所持金（円）",
+    setup:"旅行の準備", difficulty:"難易度", money:"初期所持金",
     start:"開始地点", random:"ランダムに選ぶ", startButton:"次へ",
     intro:"まずは共通設定を決めよう。", easy:"EASY", normal:"NORMAL", hard:"HARD",
     rankingEmpty:"ランキング機能は今後追加します。", recordsEmpty:"旅行記録はまだありません。",
@@ -26,7 +26,7 @@ const translations = {
     score:"Score Attack", ranking:"Rankings", records:"Travel Records", resume:"Continue",
     back:"← Back to Title", settings:"Settings", sound:"Sound", bgm:"BGM Volume",
     se:"Sound Effects", language:"Language", "audio-note":"Music and sound effects will be added later.",
-    setup:"Trip Preparation", difficulty:"Difficulty", money:"Starting Money (JPY)",
+    setup:"Trip Preparation", difficulty:"Difficulty", money:"Starting Money",
     start:"Starting Location", random:"Choose randomly", startButton:"Next",
     intro:"Set the common travel conditions first.", easy:"EASY", normal:"NORMAL", hard:"HARD",
     rankingEmpty:"Rankings will be added in a future update.", recordsEmpty:"There are no travel records yet.",
@@ -84,7 +84,7 @@ function goHome() {
 }
 
 const modeNames = () => ({ free:t("free"), flag:t("flag"), score:t("score") });
-const moneyByDifficulty = { easy:300000, normal:100000, hard:30000 };
+const moneyOptions = [20000,50000,100000,500000,1000000];
 
 function renderCommonSettings() {
   showSubScreen(`
@@ -102,7 +102,7 @@ function renderCommonSettings() {
       </label>
       <label class="form-row">
         <span>${t("money")}</span>
-        <input id="starting-money" type="number" min="0" max="999999999" step="1000" value="${state.settings.money}">
+        <select id="starting-money">${moneyOptions.map(amount=>`<option value="${amount}" ${state.settings.money===amount?"selected":""}>¥${amount.toLocaleString()}</option>`).join("")}</select>
       </label>
       <label class="form-row">
         <span>${t("start")}</span>
@@ -117,20 +117,13 @@ function renderCommonSettings() {
   `);
   $("#difficulty").addEventListener("change", (event) => {
     state.settings.difficulty = event.target.value;
-    state.settings.money = moneyByDifficulty[event.target.value];
-    $("#starting-money").value = state.settings.money;
   });
-  $("#starting-money").addEventListener("input", (event) => {
-    state.settings.money = Math.max(0, Number(event.target.value) || 0);
+  $("#starting-money").addEventListener("change", (event) => {
+    state.settings.money = Number(event.target.value);
   });
   $("#start-location").addEventListener("change", (event) => state.settings.start = event.target.value);
   $("#common-next").addEventListener("click", () => {
     const moneyInput=$("#starting-money");
-    if (!moneyInput.value || Number(moneyInput.value)<0) {
-      moneyInput.setCustomValidity(state.language==="ja"?"0以上の金額を入力してください。":"Enter an amount of 0 or more.");
-      moneyInput.reportValidity();
-      return;
-    }
     state.settings.money=Number(moneyInput.value);
     state.settings.difficulty=$("#difficulty").value;
     state.settings.start=$("#start-location").value;
