@@ -109,6 +109,19 @@ function openMode(mode) {
   });
 }
 
+function setSeasonalBackground() {
+  const images = [
+    "background/spring.png",
+    "background/summer.png",
+    "background/autumn.png",
+    "background/winter.png"
+  ];
+  const scenery = $(".scenery");
+  const selected = images[Math.floor(Math.random() * images.length)];
+  scenery.style.backgroundImage =
+    `linear-gradient(90deg, rgba(255,255,255,.18), rgba(255,255,255,.02) 70%), linear-gradient(0deg, rgba(28,49,57,.18), transparent 42%), url("${selected}")`;
+}
+
 document.querySelectorAll("[data-mode]").forEach((button) => {
   button.addEventListener("click", () => openMode(button.dataset.mode));
 });
@@ -142,4 +155,5 @@ $("#language-select").addEventListener("change", (event) => {
   applyLanguage();
 });
 
+setSeasonalBackground();
 applyLanguage();
