@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "note": "初期登録データ。駅・港・空港の名称と接続情報の確認用。時刻・運賃・全施設網羅を意味しない。",
+  "version": 2,
+  "note": "新潟県のゲーム用交通拠点・接続データ。周辺駅の機能を主要拠点に集約し、中間駅は省略。県外方面は接続先地域のデータ追加時に接続する。実際の時刻・運賃・運行状況を示すものではない。",
   "nodes": [
     {
       "id": "niigata-sta",
@@ -13,91 +13,11 @@
       "lines": [
         "上越新幹線",
         "信越本線",
-        "白新線",
-        "越後線"
+        "白新線"
       ],
-      "source": "https://timetables.jreast.co.jp/timetable/list1137.html",
       "lat": 37.912027,
-      "lon": 139.061883
-    },
-    {
-      "id": "nagaoka-sta",
-      "name": "長岡駅",
-      "type": "station",
-      "prefecture": "新潟県",
-      "city": "長岡市",
-      "region": "北陸",
-      "operator": "JR東日本",
-      "lines": [
-        "上越新幹線",
-        "信越本線"
-      ],
-      "source": "https://www.jreast.co.jp/",
-      "lat": 37.447787,
-      "lon": 138.853927
-    },
-    {
-      "id": "echigoyuzawa-sta",
-      "name": "越後湯沢駅",
-      "type": "station",
-      "prefecture": "新潟県",
-      "city": "湯沢町",
-      "region": "北陸",
-      "operator": "JR東日本",
-      "lines": [
-        "上越新幹線",
-        "上越線"
-      ],
-      "source": "https://www.jreast.co.jp/",
-      "lat": 36.93611,
-      "lon": 138.809891
-    },
-    {
-      "id": "tsubamesanjo-sta",
-      "name": "燕三条駅",
-      "type": "station",
-      "prefecture": "新潟県",
-      "city": "三条市・燕市",
-      "region": "北陸",
-      "operator": "JR東日本",
-      "lines": [
-        "上越新幹線",
-        "弥彦線"
-      ],
-      "source": "https://www.jreast.co.jp/",
-      "lat": 37.647752,
-      "lon": 138.93873
-    },
-    {
-      "id": "urasa-sta",
-      "name": "浦佐駅",
-      "type": "station",
-      "prefecture": "新潟県",
-      "city": "南魚沼市",
-      "region": "北陸",
-      "operator": "JR東日本",
-      "lines": [
-        "上越新幹線"
-      ],
-      "source": "https://www.jreast.co.jp/",
-      "lat": 37.167591,
-      "lon": 138.922703
-    },
-    {
-      "id": "joetsumyoko-sta",
-      "name": "上越妙高駅",
-      "type": "station",
-      "prefecture": "新潟県",
-      "city": "上越市",
-      "region": "北陸",
-      "operator": "JR東日本・えちごトキめき鉄道",
-      "lines": [
-        "北陸新幹線",
-        "妙高はねうまライン"
-      ],
-      "source": "https://www.niigata-tetsudo.jp/station/",
-      "lat": 37.081813,
-      "lon": 138.249476
+      "lon": 139.061883,
+      "source": "https://www.jreast.co.jp/"
     },
     {
       "id": "niitsu-sta",
@@ -112,9 +32,25 @@
         "羽越本線",
         "磐越西線"
       ],
-      "source": "https://www.niigata-tetsudo.jp/station/",
       "lat": 37.8003,
-      "lon": 139.1226
+      "lon": 139.1226,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "shibata-sta",
+      "name": "新発田駅",
+      "type": "station",
+      "prefecture": "新潟県",
+      "city": "新発田市",
+      "region": "北陸",
+      "operator": "JR東日本",
+      "lines": [
+        "白新線",
+        "羽越本線"
+      ],
+      "lat": 37.944,
+      "lon": 139.329,
+      "source": "https://www.jreast.co.jp/"
     },
     {
       "id": "murakami-sta",
@@ -125,11 +61,222 @@
       "region": "北陸",
       "operator": "JR東日本",
       "lines": [
-        "羽越本線"
+        "羽越本線",
+        "米坂線（ゲーム内接続）"
       ],
-      "source": "https://www.niigata-tetsudo.jp/station/",
       "lat": 38.217,
-      "lon": 139.48
+      "lon": 139.48,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "higashisanjo-sta",
+      "name": "東三条駅",
+      "type": "station",
+      "prefecture": "新潟県",
+      "city": "三条市",
+      "region": "北陸",
+      "operator": "JR東日本",
+      "lines": [
+        "信越本線",
+        "弥彦線"
+      ],
+      "lat": 37.627,
+      "lon": 138.966,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "tsubamesanjo-sta",
+      "name": "燕三条駅",
+      "type": "station",
+      "prefecture": "新潟県",
+      "city": "三条市・燕市",
+      "region": "北陸",
+      "operator": "JR東日本",
+      "lines": [
+        "上越新幹線",
+        "弥彦線"
+      ],
+      "lat": 37.647752,
+      "lon": 138.93873,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "yahiko-sta",
+      "name": "弥彦駅",
+      "type": "station",
+      "prefecture": "新潟県",
+      "city": "弥彦村",
+      "region": "北陸",
+      "operator": "JR東日本",
+      "lines": [
+        "弥彦線"
+      ],
+      "lat": 37.706,
+      "lon": 138.828,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "nagaoka-sta",
+      "name": "長岡駅",
+      "type": "station",
+      "prefecture": "新潟県",
+      "city": "長岡市",
+      "region": "北陸",
+      "operator": "JR東日本",
+      "lines": [
+        "上越新幹線",
+        "信越本線",
+        "上越線",
+        "飯山線（ゲーム内接続）"
+      ],
+      "lat": 37.447787,
+      "lon": 138.853927,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "kashiwazaki-sta",
+      "name": "柏崎駅",
+      "type": "station",
+      "prefecture": "新潟県",
+      "city": "柏崎市",
+      "region": "北陸",
+      "operator": "JR東日本",
+      "lines": [
+        "信越本線"
+      ],
+      "lat": 37.363,
+      "lon": 138.556,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "koide-sta",
+      "name": "小出駅",
+      "type": "station",
+      "prefecture": "新潟県",
+      "city": "魚沼市",
+      "region": "北陸",
+      "operator": "JR東日本",
+      "lines": [
+        "上越線",
+        "只見線"
+      ],
+      "lat": 37.237,
+      "lon": 138.961,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "echigoyuzawa-sta",
+      "name": "越後湯沢駅",
+      "type": "station",
+      "prefecture": "新潟県",
+      "city": "湯沢町",
+      "region": "北陸",
+      "operator": "JR東日本・北越急行",
+      "lines": [
+        "上越新幹線",
+        "上越線",
+        "北越急行ほくほく線"
+      ],
+      "lat": 36.93611,
+      "lon": 138.809891,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "tokamachi-sta",
+      "name": "十日町駅",
+      "type": "station",
+      "prefecture": "新潟県",
+      "city": "十日町市",
+      "region": "北陸",
+      "operator": "JR東日本・北越急行",
+      "lines": [
+        "飯山線",
+        "北越急行ほくほく線"
+      ],
+      "lat": 37.127,
+      "lon": 138.756,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "naoetsu-sta",
+      "name": "直江津駅",
+      "type": "station",
+      "prefecture": "新潟県",
+      "city": "上越市",
+      "region": "北陸",
+      "operator": "JR東日本・えちごトキめき鉄道・北越急行",
+      "lines": [
+        "信越本線",
+        "妙高はねうまライン",
+        "日本海ひすいライン",
+        "北越急行ほくほく線"
+      ],
+      "lat": 37.171,
+      "lon": 138.242,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "joetsumyoko-sta",
+      "name": "上越妙高駅",
+      "type": "station",
+      "prefecture": "新潟県",
+      "city": "上越市",
+      "region": "北陸",
+      "operator": "JR東日本・えちごトキめき鉄道",
+      "lines": [
+        "北陸新幹線",
+        "妙高はねうまライン"
+      ],
+      "lat": 37.081813,
+      "lon": 138.249476,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "myokokogen-sta",
+      "name": "妙高高原駅",
+      "type": "station",
+      "prefecture": "新潟県",
+      "city": "妙高市",
+      "region": "北陸",
+      "operator": "えちごトキめき鉄道",
+      "lines": [
+        "妙高はねうまライン"
+      ],
+      "lat": 36.871,
+      "lon": 138.205,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "itoigawa-sta",
+      "name": "糸魚川駅",
+      "type": "station",
+      "prefecture": "新潟県",
+      "city": "糸魚川市",
+      "region": "北陸",
+      "operator": "JR西日本・えちごトキめき鉄道",
+      "lines": [
+        "北陸新幹線",
+        "日本海ひすいライン"
+      ],
+      "lat": 37.044,
+      "lon": 137.862,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "sado-area",
+      "name": "佐渡",
+      "type": "destination",
+      "prefecture": "新潟県",
+      "city": "佐渡市",
+      "region": "北陸",
+      "operator": "観光エリア",
+      "lines": [
+        "両津港連絡バス",
+        "小木港連絡バス"
+      ],
+      "lat": 38,
+      "lon": 138.37,
+      "source": "https://www.jreast.co.jp/"
     },
     {
       "id": "niigata-airport",
@@ -141,11 +288,11 @@
       "operator": "新潟空港",
       "lines": [
         "空路",
-        "空港リムジンバス"
+        "新潟駅連絡バス"
       ],
-      "source": "https://www.niigata-airport.gr.jp/access/",
       "lat": 37.955,
-      "lon": 139.113
+      "lon": 139.113,
+      "source": "https://www.jreast.co.jp/"
     },
     {
       "id": "niigata-port",
@@ -156,11 +303,12 @@
       "region": "北陸",
       "operator": "佐渡汽船",
       "lines": [
-        "新潟〜両津航路"
+        "新潟〜両津航路",
+        "新潟駅連絡バス"
       ],
-      "source": "https://www.sadokisen.co.jp/access-map/",
       "lat": 37.9298,
-      "lon": 139.0622
+      "lon": 139.0622,
+      "source": "https://www.jreast.co.jp/"
     },
     {
       "id": "ryotsu-port",
@@ -171,26 +319,12 @@
       "region": "北陸",
       "operator": "佐渡汽船",
       "lines": [
-        "新潟〜両津航路"
+        "新潟〜両津航路",
+        "佐渡連絡バス"
       ],
-      "source": "https://www.sadokisen.co.jp/access-map/",
       "lat": 38.0816,
-      "lon": 138.4382
-    },
-    {
-      "id": "naoetsu-port",
-      "name": "直江津港",
-      "type": "port",
-      "prefecture": "新潟県",
-      "city": "上越市",
-      "region": "北陸",
-      "operator": "佐渡汽船",
-      "lines": [
-        "直江津〜小木航路"
-      ],
-      "source": "https://www.sadokisen.co.jp/access-map/",
-      "lat": 37.1825,
-      "lon": 138.2508
+      "lon": 138.4382,
+      "source": "https://www.jreast.co.jp/"
     },
     {
       "id": "ogi-port",
@@ -201,12 +335,234 @@
       "region": "北陸",
       "operator": "佐渡汽船",
       "lines": [
-        "直江津〜小木航路"
+        "直江津〜小木航路",
+        "佐渡連絡バス"
       ],
-      "source": "https://www.sadokisen.co.jp/access-map/",
       "lat": 37.8162,
-      "lon": 138.2824
+      "lon": 138.2824,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "naoetsu-port",
+      "name": "直江津港",
+      "type": "port",
+      "prefecture": "新潟県",
+      "city": "上越市",
+      "region": "北陸",
+      "operator": "佐渡汽船",
+      "lines": [
+        "直江津〜小木航路",
+        "直江津駅連絡バス"
+      ],
+      "lat": 37.1825,
+      "lon": 138.2508,
+      "source": "https://www.jreast.co.jp/"
     }
   ],
-  "coordinateNote": "緯度・経度は地図上の位置表示用。駅・港の代表地点を示す概略座標で、測量精度や敷地境界を示すものではありません。"
+  "routes": [
+    {
+      "id": "shinetsu",
+      "name": "信越本線",
+      "type": "rail",
+      "stops": [
+        "niigata-sta",
+        "niitsu-sta",
+        "higashisanjo-sta",
+        "nagaoka-sta",
+        "kashiwazaki-sta",
+        "naoetsu-sta"
+      ]
+    },
+    {
+      "id": "hakushin",
+      "name": "白新線",
+      "type": "rail",
+      "stops": [
+        "niigata-sta",
+        "shibata-sta"
+      ]
+    },
+    {
+      "id": "uetsu",
+      "name": "羽越本線",
+      "type": "rail",
+      "stops": [
+        "niitsu-sta",
+        "shibata-sta",
+        "murakami-sta",
+        "山形県方面"
+      ]
+    },
+    {
+      "id": "yonesaka",
+      "name": "米坂線（ゲーム内接続）",
+      "type": "rail",
+      "stops": [
+        "murakami-sta",
+        "米沢方面"
+      ]
+    },
+    {
+      "id": "banetsusai",
+      "name": "磐越西線",
+      "type": "rail",
+      "stops": [
+        "niitsu-sta",
+        "福島県方面"
+      ]
+    },
+    {
+      "id": "yahiko",
+      "name": "弥彦線",
+      "type": "rail",
+      "stops": [
+        "higashisanjo-sta",
+        "tsubamesanjo-sta",
+        "yahiko-sta"
+      ]
+    },
+    {
+      "id": "joetsu",
+      "name": "上越線",
+      "type": "rail",
+      "stops": [
+        "nagaoka-sta",
+        "koide-sta",
+        "echigoyuzawa-sta",
+        "群馬県方面"
+      ]
+    },
+    {
+      "id": "tadami",
+      "name": "只見線",
+      "type": "rail",
+      "stops": [
+        "koide-sta",
+        "福島県方面"
+      ]
+    },
+    {
+      "id": "iiyama",
+      "name": "飯山線（ゲーム内接続）",
+      "type": "rail",
+      "stops": [
+        "nagaoka-sta",
+        "tokamachi-sta",
+        "長野県方面"
+      ]
+    },
+    {
+      "id": "myoko-haneuma",
+      "name": "妙高はねうまライン",
+      "type": "rail",
+      "stops": [
+        "naoetsu-sta",
+        "joetsumyoko-sta",
+        "myokokogen-sta",
+        "長野県方面"
+      ]
+    },
+    {
+      "id": "nihonkai-hisui",
+      "name": "日本海ひすいライン",
+      "type": "rail",
+      "stops": [
+        "naoetsu-sta",
+        "itoigawa-sta",
+        "富山県方面"
+      ]
+    },
+    {
+      "id": "hokuhoku",
+      "name": "北越急行ほくほく線",
+      "type": "rail",
+      "stops": [
+        "naoetsu-sta",
+        "tokamachi-sta",
+        "echigoyuzawa-sta"
+      ]
+    },
+    {
+      "id": "joetsu-shinkansen",
+      "name": "上越新幹線",
+      "type": "shinkansen",
+      "stops": [
+        "niigata-sta",
+        "tsubamesanjo-sta",
+        "nagaoka-sta",
+        "echigoyuzawa-sta",
+        "群馬県方面"
+      ]
+    },
+    {
+      "id": "niigata-airport-bus",
+      "name": "新潟駅〜新潟空港バス",
+      "type": "bus",
+      "stops": [
+        "niigata-sta",
+        "niigata-airport"
+      ]
+    },
+    {
+      "id": "niigata-port-bus",
+      "name": "新潟駅〜新潟港バス",
+      "type": "bus",
+      "stops": [
+        "niigata-sta",
+        "niigata-port"
+      ]
+    },
+    {
+      "id": "naoetsu-port-bus",
+      "name": "直江津駅〜直江津港バス",
+      "type": "bus",
+      "stops": [
+        "naoetsu-sta",
+        "naoetsu-port"
+      ]
+    },
+    {
+      "id": "ryotsu-sado-bus",
+      "name": "両津港〜佐渡観光エリアバス",
+      "type": "bus",
+      "stops": [
+        "ryotsu-port",
+        "sado-area"
+      ]
+    },
+    {
+      "id": "ogi-sado-bus",
+      "name": "小木港〜佐渡観光エリアバス",
+      "type": "bus",
+      "stops": [
+        "ogi-port",
+        "sado-area"
+      ]
+    },
+    {
+      "id": "niigata-ryotsu-ferry",
+      "name": "新潟〜両津航路",
+      "type": "ferry",
+      "stops": [
+        "niigata-port",
+        "ryotsu-port"
+      ]
+    },
+    {
+      "id": "naoetsu-ogi-ferry",
+      "name": "直江津〜小木航路",
+      "type": "ferry",
+      "stops": [
+        "naoetsu-port",
+        "ogi-port"
+      ]
+    }
+  ],
+  "coordinateNote": "緯度・経度は地図表示用の概略座標。観光拠点「佐渡」は島内の代表位置。",
+  "designRules": [
+    "周辺駅の機能を主要駅に集約する。",
+    "中間駅を省略し、必要な乗換拠点のみ登録する。",
+    "県外方面は方面名の接続先として表現し、該当地域のデータ追加時に連結する。",
+    "同じ駅・港・空港は重複登録せず、複数路線を紐づける。"
+  ]
 }
