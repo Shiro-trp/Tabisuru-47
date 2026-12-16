@@ -83,3 +83,24 @@ button { color: inherit; }
   .title-footer { right: 12px; bottom: 10px; font-size: 7px; }
   .settings-button { top: 13px; left: 13px; }
 }
+
+/* Setup flow */
+.setup-progress {
+  display: inline-block; margin: 0 0 12px; padding: 6px 11px;
+  border: 1px solid var(--line); color: #536671; background: rgba(255,255,255,.72);
+  font-size: 12px; letter-spacing: .06em;
+}
+.setup-panel { max-width: 620px; }
+.setup-actions { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-top:24px; }
+.confirmation-list { margin: 8px 0 0; }
+.confirmation-list > div {
+  display:grid; grid-template-columns:minmax(110px, .8fr) 1.2fr; gap:14px;
+  padding:12px 0; border-bottom:1px solid var(--line);
+}
+.confirmation-list dt { color:#65737a; font-size:13px; }
+.confirmation-list dd { margin:0; font-weight:600; overflow-wrap:anywhere; }
+@media (max-width:560px) {
+  .setup-actions { align-items:stretch; flex-direction:column-reverse; }
+  .setup-actions .action-button { width:100%; }
+  .confirmation-list > div { grid-template-columns:1fr; gap:4px; }
+}
