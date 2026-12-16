@@ -258,9 +258,9 @@ button { color: inherit; }
 .start-detail-map .prefecture-map--detail svg{width:100%;height:48svh;max-height:520px;touch-action:none;cursor:grab}
 .start-detail-map .prefecture-map--detail svg:active{cursor:grabbing}
 .start-detail-map .transport-map-marker{cursor:pointer;pointer-events:all;outline:none}
-.start-detail-map .transport-map-marker circle{r:4px;stroke-width:1.4}
+.start-detail-map .transport-map-marker circle{r:2.2px;stroke-width:1.2}
 .start-detail-map .transport-map-marker.is-chosen circle{fill:#e58a24;stroke:#75410d;stroke-width:2.4}
-.start-detail-map .transport-map-marker.is-interactive:hover circle{r:6px}
+.start-detail-map .transport-map-marker.is-interactive:hover circle{r:4px}
 #start-node-detail{max-width:850px;margin:14px auto}
 #start-node-detail:empty{display:none}
 @media(max-width:600px){
@@ -270,3 +270,7 @@ button { color: inherit; }
  .selected-prefecture-confirm{align-items:stretch;flex-direction:column}
  .start-detail-map .prefecture-map--detail svg{height:42svh}
 }
+
+/* Touch gestures: one finger pans, two fingers pinch-zoom. */
+.prefecture-map--national svg,
+.start-detail-map .prefecture-map--detail svg{touch-action:none; -webkit-user-select:none; user-select:none}
