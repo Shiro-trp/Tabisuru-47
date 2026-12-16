@@ -53,6 +53,9 @@ const translations = {
   }
 };
 
+let tripInProgress = false;
+const SAVE_KEY = "tabisuru-current-trip-v1";
+
 const state = {
   language: localStorage.getItem("tabisuru-language") || "ja",
   mode: null,
@@ -81,10 +84,13 @@ function showSubScreen(content) {
   titleScreen.hidden = true;
   subScreen.hidden = false;
   subContent.innerHTML = content;
+  if (tripInProgress) saveCurrentTrip();
   window.scrollTo(0, 0);
 }
 
 function goHome() {
+  if (tripInProgress) saveCurrentTrip();
+  tripInProgress = false;
   subScreen.hidden = true;
   titleScreen.hidden = false;
   state.mode = null;
@@ -255,6 +261,7 @@ function renderConfirmation() {
 }
 
 function renderGamePlaceholder() {
+  tripInProgress = true;
   demoGame.money = state.settings.money;
   demoGame.stamina = 100;
   demoGame.fullness = 10;
@@ -301,6 +308,7 @@ document.querySelectorAll("[data-mode]").forEach(button=>button.addEventListener
 $("#ranking-open").addEventListener("click",()=>showSubScreen(`<h1>${t("ranking")}</h1><div class="panel"><p>${t("rankingEmpty")}</p></div>`));
 $("#records-open").addEventListener("click",()=>showSubScreen(`<h1>${t("records")}</h1><div class="panel"><p>${t("recordsEmpty")}</p></div>`));
 $("#back-home").addEventListener("click",goHome);
+$("#resume-button").addEventListener("click",resumeSavedTrip);
 $("#settings-open").addEventListener("click",()=>settingsDialog.showModal());
 
 ["bgm","se"].forEach(key=>{
@@ -319,6 +327,7 @@ $("#language-select").addEventListener("change",event=>{
 
 setSeasonalBackground();
 applyLanguage();
+updateResumeButton();
 
 
 let transportNodes = [];
@@ -343,6 +352,56 @@ const demoGame = {
   selectedRegion: "北陸",
   mission: "新潟県内の観光地を1か所訪問する"
 };
+
+function saveCurrentTrip() {
+  if (!tripInProgress) return;
+  try {
+    const payload = {
+      version: 1,
+      savedAt: new Date().toISOString(),
+      mode: state.mode,
+      settings: state.settings,
+      game: demoGame
+    };
+    localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
+    updateResumeButton();
+  } catch (error) {
+    console.warn("旅行データを保存できませんでした:", error);
+  }
+}
+
+function readSavedTrip() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return null;
+    const saved = JSON.parse(raw);
+    if (!saved || saved.version !== 1 || !saved.game || !saved.game.station) return null;
+    return saved;
+  } catch (error) {
+    console.warn("保存データを読み込めませんでした:", error);
+    return null;
+  }
+}
+
+function updateResumeButton() {
+  const button = $("#resume-button");
+  if (button) button.hidden = !readSavedTrip();
+}
+
+function resumeSavedTrip() {
+  const saved = readSavedTrip();
+  if (!saved) {
+    alert("再開できる旅行データがありません。");
+    updateResumeButton();
+    return;
+  }
+  state.mode = saved.mode || "free";
+  state.settings = saved.settings || state.settings;
+  Object.assign(demoGame, saved.game);
+  tripInProgress = true;
+  renderStationScreen();
+}
+
 const demoRoutes = [
   { name:"上越新幹線", destination:"東京・新潟方面", interval:30, next:18, service:"新幹線" },
   { name:"信越本線", destination:"新潟・直江津方面", interval:30, next:12, service:"在来線" },
