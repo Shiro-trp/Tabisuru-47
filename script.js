@@ -519,10 +519,13 @@ function addTransportMarkers(map, selectedPrefecture=null, onNodeSelect=null) {
   const markerGroup=document.createElementNS(ns,"g");
   markerGroup.setAttribute("class","transport-map-markers");
   const viewBox=map.viewBox.baseVal;
-  const renderedWidth=map.getBoundingClientRect().width||map.parentElement?.clientWidth||600;
-  const scale=renderedWidth/Math.max(viewBox.width,1);
-  const markerRadius=selectedPrefecture?4.5/Math.max(scale,.01):0;
+  const rect=map.getBoundingClientRect();
+  const scale=Math.max(.001,Math.min(rect.width/Math.max(viewBox.width,1),rect.height/Math.max(viewBox.height,1)));
+  const markerRadius=4.1/scale;
+  const minGap=10.5;
+  const maxShift=12;
   const nodes=transportNodes.filter(node=>Number.isFinite(node.lat)&&Number.isFinite(node.lon)&&(!selectedPrefecture||node.prefecture===selectedPrefecture));
+  const points=[];
   nodes.forEach(node=>{
     const path=map.querySelector('[data-prefecture="'+node.prefecture+'"]');
     if(!path)return;
@@ -531,9 +534,44 @@ function addTransportMarkers(map, selectedPrefecture=null, onNodeSelect=null) {
     const bounds=path.getBBox();
     const x=bounds.x+(node.lon-minLon)/(maxLon-minLon)*bounds.width;
     const y=bounds.y+(maxLat-node.lat)/(maxLat-minLat)*bounds.height;
+    points.push({node,x,y,baseX:x*scale,baseY:y*scale,px:x*scale,py:y*scale});
+  });
+
+  // Move only overlapping markers, keeping every adjustment close to its true map position.
+  for(let pass=0;pass<36;pass++){
+    const forces=points.map(()=>({x:0,y:0}));
+    for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++){
+      const a=points[i],b=points[j],dx=b.px-a.px,dy=b.py-a.py;
+      let distance=Math.hypot(dx,dy);
+      if(distance>=minGap)continue;
+      if(distance<.01){distance=.01;}
+      const angle=distance===.01?((i*37+j*19)%360)*Math.PI/180:0;
+      const ux=distance===.01?Math.cos(angle):dx/distance;
+      const uy=distance===.01?Math.sin(angle):dy/distance;
+      const push=(minGap-distance)*.24;
+      forces[i].x-=ux*push;forces[i].y-=uy*push;
+      forces[j].x+=ux*push;forces[j].y+=uy*push;
+    }
+    points.forEach((point,index)=>{
+      let x=point.px+forces[index].x,y=point.py+forces[index].y;
+      const dx=x-point.baseX,dy=y-point.baseY,length=Math.hypot(dx,dy);
+      if(length>maxShift){x=point.baseX+dx/length*maxShift;y=point.baseY+dy/length*maxShift;}
+      point.px=x;point.py=y;
+    });
+  }
+
+  points.forEach(({node,x,y,px,py,baseX,baseY})=>{
+    const adjustedX=px/scale,adjustedY=py/scale;
+    if(Math.hypot(px-baseX,py-baseY)>3){
+      const connector=document.createElementNS(ns,"line");
+      connector.setAttribute("x1",x);connector.setAttribute("y1",y);
+      connector.setAttribute("x2",adjustedX);connector.setAttribute("y2",adjustedY);
+      connector.setAttribute("class","transport-map-marker-link");
+      markerGroup.appendChild(connector);
+    }
     const marker=document.createElementNS(ns,"g");
     marker.setAttribute("class","transport-map-marker marker-"+node.type);
-    marker.setAttribute("transform","translate("+x+" "+y+")");
+    marker.setAttribute("transform","translate("+adjustedX+" "+adjustedY+")");
     marker.setAttribute("role","button");
     marker.setAttribute("tabindex","0");
     marker.setAttribute("aria-label",node.name);
