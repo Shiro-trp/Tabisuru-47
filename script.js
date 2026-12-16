@@ -375,7 +375,7 @@ fetch("data/transport-nodes.json")
 
 /* Playable station/town prototype */
 const demoGame = {
-  station: { name:"長岡駅", prefecture:"新潟県", city:"長岡市", region:"中部", type:"地方都市の主要駅" },
+  station: { name:"長岡駅", prefecture:"新潟県", city:"長岡市", region:"北陸", type:"地方都市の主要駅" },
   money: 100000, stamina: 100, fullness: 10, minutes: 6 * 60,
   selectedRegion: "北陸",
   mission: "新潟県内の観光地を1か所訪問する"
@@ -468,10 +468,33 @@ const demoRegions = [
   ["北陸","新潟・富山・石川・福井"],["中部","山梨・長野・岐阜・静岡・愛知"],["近畿","三重・滋賀・京都・大阪・兵庫・奈良・和歌山"],
   ["中国","鳥取・島根・岡山・広島・山口"],["四国","徳島・香川・愛媛・高知"],["九州","福岡・佐賀・長崎・熊本・大分・宮崎・鹿児島"],["沖縄","沖縄"]
 ];
+function loadPrefectureSvg(containerId, selectedPrefecture=null, onSelect=null) {
+  const container=document.getElementById(containerId);
+  if(!container) return;
+  fetch("assets/maps/japan-prefectures.svg")
+    .then(response=>{if(!response.ok) throw new Error("地図データを読み込めませんでした");return response.text();})
+    .then(svg=>{
+      container.innerHTML=svg;
+      const map=container.querySelector("svg");
+      if(!map) throw new Error("SVG地図が見つかりません");
+      map.querySelectorAll("[data-prefecture]").forEach(path=>{
+        const name=path.dataset.prefecture;
+        if(selectedPrefecture){
+          path.classList.toggle("is-selected",name===selectedPrefecture);
+          path.classList.toggle("is-muted",name!==selectedPrefecture);
+        }
+        if(onSelect) path.addEventListener("click",()=>onSelect(name,path.dataset.region));
+      });
+    })
+    .catch(error=>{container.textContent=error.message;});
+}
 function renderNationMap() {
-  const cards=demoRegions.map(([name,prefs])=>'<button class="region-card '+(name===demoGame.selectedRegion?'is-current':'')+'" data-region="'+name+'"><strong>'+name+'</strong><span>'+prefs+'</span></button>').join("");
-  renderGameFrame("全国マップ",'<p class="game-lead">確認したい地方を選択してください。</p><div class="map-legend"><span><i class="legend-dot current"></i>現在地</span><span><i class="legend-dot mission"></i>ミッション</span><span><i class="legend-dot selected"></i>選択中</span></div><div class="region-grid">'+cards+'</div>');
-  document.querySelectorAll("[data-region]").forEach(button=>button.addEventListener("click",()=>{demoGame.selectedRegion=button.dataset.region;renderRegionMap(button.dataset.region);}));
+  renderGameFrame("全国マップ",
+    '<p class="game-lead">地図上の都道府県を選択してください。</p>'+
+    '<div class="map-legend"><span><i class="legend-dot current"></i>現在地</span><span><i class="legend-dot mission"></i>目的地</span><span><i class="legend-dot selected"></i>選択中</span></div>'+
+    '<div class="prefecture-map-wrap"><div class="prefecture-map" id="national-prefecture-map" aria-label="日本全国の都道府県地図">地図を読み込み中…</div></div>'+
+    '<p class="map-source-note">都道府県の形状データをもとにした地図です。離島を含むため、全国表示では一部の島が小さく見えます。</p>');
+  loadPrefectureSvg("national-prefecture-map",null,(prefecture,region)=>renderPrefectureMap(prefecture));
 }
 function renderRegionMap(region) {
   const isChubu=region==="中部";
@@ -504,24 +527,27 @@ function visitPlace(index) {
 }
 
 
-/* Functional transport visibility filters on the regional map */
-function renderRegionMap(region) {
-  const nodes=transportNodes.filter(node=>node.region===region);
+/* Prefecture detail screen backed by the national SVG boundary data */
+function renderPrefectureMap(prefecture) {
+  const nodes=transportNodes.filter(node=>node.prefecture===prefecture);
   const nodeHtml=nodes.map(node=>{
     const kind=node.type==="station"?"rail":node.type==="airport"?"air":"sea";
     const icon=node.type==="station"?"train":node.type==="airport"?"plane":"ship";
-    const status=node.id==="nagaoka-sta"?"current":"normal";
-    return '<button class="map-node '+status+'" data-node-id="'+node.id+'" data-kind="'+kind+'">'+gameIcon(icon,19)+'<span>'+node.name+'</span></button>';
+    const typeLabel=node.type==="station"?"駅":node.type==="airport"?"空港":"港";
+    return '<button class="prefecture-node" data-node-id="'+node.id+'" data-kind="'+kind+'">'+gameIcon(icon,20)+'<span><strong>'+node.name+'</strong><small>'+typeLabel+' · '+node.city+'</small></span></button>';
   }).join("");
-  const empty=nodes.length
-    ? ""
-    : '<div class="map-empty">この地方の交通拠点データは、今後追加します。</div>';
-  renderGameFrame(region+"地方マップ",
-    '<p class="game-lead">登録済みの駅・空港・港</p>'+
-    '<div class="demo-note">現在は新潟県の主要交通拠点を先行登録しています。時刻表・運賃は別途整備します。</div>'+
-    '<div class="regional-map"><div class="map-water"></div><div class="map-land"></div><div class="map-routes"></div><div class="map-nodes">'+nodeHtml+empty+'</div></div>'+
-    '<div class="map-filter"><strong>表示する交通機関</strong><label><input type="checkbox" data-map-filter="rail" checked> 鉄道</label><label><input type="checkbox" data-map-filter="bus" checked> バス</label><label><input type="checkbox" data-map-filter="sea" checked> 船</label><label><input type="checkbox" data-map-filter="air" checked> 飛行機</label></div>'+
+  const nodeSection=nodes.length
+    ? '<div class="prefecture-node-list">'+nodeHtml+'</div>'
+    : '<div class="map-empty">この都道府県の交通拠点データは、今後追加します。</div>';
+  renderGameFrame(prefecture,
+    '<button class="game-quiet-button" id="map-back-national">'+gameIcon("back",16)+' 全国マップへ戻る</button>'+
+    '<p class="game-lead">選択した都道府県</p>'+
+    '<div class="prefecture-map-wrap prefecture-map-wrap--detail"><div class="prefecture-map prefecture-map--detail" id="selected-prefecture-map">地図を読み込み中…</div></div>'+
+    '<h2 class="prefecture-section-title">交通拠点</h2>'+
+    '<p class="muted">登録済みの駅・港・空港</p>'+nodeSection+
     '<div class="game-panel map-node-detail" id="map-node-detail" hidden></div>');
+  $("#map-back-national").addEventListener("click",renderNationMap);
+  loadPrefectureSvg("selected-prefecture-map",prefecture);
   document.querySelectorAll("[data-node-id]").forEach(button=>button.addEventListener("click",()=>{
     document.querySelectorAll("[data-node-id]").forEach(node=>node.classList.remove("chosen"));
     button.classList.add("chosen");
@@ -537,9 +563,5 @@ function renderRegionMap(region) {
       demoGame.station={name:node.name,prefecture:node.prefecture,city:node.city,region:node.region,type:"交通拠点"};
       renderStationScreen();
     });
-  }));
-  document.querySelectorAll("[data-map-filter]").forEach(input=>input.addEventListener("change",()=>{
-    const kind=input.dataset.mapFilter;
-    document.querySelectorAll('[data-kind="'+kind+'"]').forEach(node=>node.hidden=!input.checked);
   }));
 }
