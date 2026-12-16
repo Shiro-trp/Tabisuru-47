@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4b">
+  <meta name="description" content="旅する47 - 日本全国ひとり旅シミュレーション">
+  <title>旅する47 | TABISURU 47</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app-shell">
+    <section class="title-screen" id="title-screen" aria-label="タイトル画面">
+      <div class="scenery" aria-hidden="true">
+        <div class="scenery-sun"></div>
+        <div class="scenery-mountains"></div>
+        <div class="scenery-hills"></div>
+        <div class="scenery-rail"></div>
+      </div>
+      <button class="icon-button settings-button" id="settings-open" type="button" aria-label="設定">
+        <span aria-hidden="true">⚙</span>
+      </button>
+      <div class="title-copy">
+        <p class="title-kicker" data-i18n="kicker">日本全国ひとり旅シミュレーション</p>
+        <h1 class="game-title"><span>旅する</span><strong>47</strong></h1>
+        <p class="title-english">TABISURU 47</p>
+      </div>
+      <nav class="main-menu" aria-label="メインメニュー">
+        <button class="menu-button" data-mode="free" type="button" data-i18n="free">フリーモード</button>
+        <button class="menu-button" data-mode="flag" type="button" data-i18n="flag">フラッグモード</button>
+        <button class="menu-button" data-mode="score" type="button" data-i18n="score">スコアアタック</button>
+        <button class="menu-button" id="ranking-open" type="button" data-i18n="ranking">ランキング</button>
+        <button class="menu-button" id="records-open" type="button" data-i18n="records">旅行記録</button>
+        <button class="menu-button resume-button" id="resume-button" type="button" hidden data-i18n="resume">つづきから</button>
+      </nav>
+      <p class="title-footer">A JOURNEY THROUGH 47 PREFECTURES</p>
+    </section>
+
+    <section class="sub-screen" id="sub-screen" hidden>
+      <header class="sub-header">
+        <button class="text-button" id="back-home" type="button" data-i18n="back">← タイトルへ戻る</button>
+        <span class="sub-brand">旅する47</span>
+      </header>
+      <div class="sub-content" id="sub-content"></div>
+    </section>
+
+    <dialog class="settings-dialog" id="settings-dialog">
+      <form method="dialog">
+        <div class="dialog-heading">
+          <h2 data-i18n="settings">設定</h2>
+          <button class="icon-button close-button" aria-label="閉じる">×</button>
+        </div>
+        <section class="setting-group">
+          <h3 data-i18n="sound">サウンド</h3>
+          <label class="setting-row">
+            <span data-i18n="bgm">BGM音量</span>
+            <input id="bgm-volume" type="range" min="0" max="100" value="70">
+            <output id="bgm-value">70%</output>
+          </label>
+          <label class="setting-row">
+            <span data-i18n="se">効果音音量</span>
+            <input id="se-volume" type="range" min="0" max="100" value="70">
+            <output id="se-value">70%</output>
+          </label>
+          <p class="setting-note" data-i18n="audio-note">音源・効果音は今後追加予定です。</p>
+        </section>
+        <section class="setting-group">
+          <h3 data-i18n="language">言語</h3>
+          <select id="language-select" aria-label="Language">
+            <option value="ja">日本語</option>
+            <option value="en">English</option>
+          </select>
+        </section>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>
