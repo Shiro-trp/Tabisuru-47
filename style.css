@@ -187,3 +187,11 @@ button { color: inherit; }
  .regional-map{min-height:290px}.place-card{grid-template-columns:36px minmax(0,1fr) auto;gap:8px;padding:10px}
  .place-icon{width:36px;height:36px}.place-action{padding:8px}
 }
+
+
+/* Transport data map details */
+.map-node[hidden]{display:none}
+.map-empty{align-self:center;max-width:240px;padding:14px;background:rgba(255,255,255,.88);border:1px solid #fff;color:#607078;font-size:12px;line-height:1.7;text-align:center}
+.map-node-detail{margin-top:12px}
+.map-node-detail h2{margin:5px 0;font-size:20px}
+.map-node-detail p{margin:5px 0;font-size:13px}
