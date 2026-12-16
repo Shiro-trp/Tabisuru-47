@@ -111,10 +111,10 @@ function openMode(mode) {
 
 function setSeasonalBackground() {
   const images = [
-    "background/spring.png",
-    "background/summer.png",
-    "background/autumn.png",
-    "background/winter.png"
+    "backgrounds/spring.png",
+    "backgrounds/summer.png",
+    "backgrounds/autumn.png",
+    "backgrounds/winter.png"
   ];
   const scenery = $(".scenery");
   const selected = images[Math.floor(Math.random() * images.length)];
