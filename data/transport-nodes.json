@@ -1046,7 +1046,7 @@
       ],
       "lat": 40.836,
       "lon": 140.741,
-      "source": "https://www.jreast.co.jp/"
+      "source": "https://www.tsugarukaikyo.co.jp/"
     },
     {
       "id": "oma-port",
@@ -1061,7 +1061,7 @@
       ],
       "lat": 41.526,
       "lon": 140.908,
-      "source": "https://www.jreast.co.jp/"
+      "source": "https://www.tsugarukaikyo.co.jp/"
     },
     {
       "id": "hachinohe-port",
@@ -1076,7 +1076,7 @@
       ],
       "lat": 40.535,
       "lon": 141.535,
-      "source": "https://www.jreast.co.jp/"
+      "source": "https://www.silverferry.jp/"
     },
     {
       "id": "aomori-airport",
@@ -1092,7 +1092,7 @@
       ],
       "lat": 40.734,
       "lon": 140.69,
-      "source": "https://www.jreast.co.jp/"
+      "source": "https://www.aomori-airport.co.jp/"
     },
     {
       "id": "iwate-morioka-sta",
@@ -1191,7 +1191,7 @@
       ],
       "lat": 39.428,
       "lon": 141.135,
-      "source": "https://www.jreast.co.jp/"
+      "source": "https://www.hna-airport.co.jp/"
     },
     {
       "id": "sendai-sta",
@@ -1257,7 +1257,7 @@
       ],
       "lat": 38.32,
       "lon": 141.05,
-      "source": "https://www.jreast.co.jp/"
+      "source": "https://www.taiheiyo-ferry.co.jp/"
     },
     {
       "id": "sendai-airport",
@@ -1273,7 +1273,7 @@
       ],
       "lat": 38.139,
       "lon": 140.917,
-      "source": "https://www.jreast.co.jp/"
+      "source": "https://www.sendai-airport.co.jp/"
     },
     {
       "id": "akita-sta",
@@ -1338,7 +1338,7 @@
       ],
       "lat": 39.765,
       "lon": 140.055,
-      "source": "https://www.jreast.co.jp/"
+      "source": "https://www.snf.jp/"
     },
     {
       "id": "akita-airport",
@@ -1354,7 +1354,7 @@
       ],
       "lat": 39.615,
       "lon": 140.218,
-      "source": "https://www.jreast.co.jp/"
+      "source": "https://www.akita-airport.com/"
     },
     {
       "id": "yamagata-sta",
@@ -1435,7 +1435,7 @@
       ],
       "lat": 38.411,
       "lon": 140.371,
-      "source": "https://www.jreast.co.jp/"
+      "source": "https://www.yamagata-airport.co.jp/"
     },
     {
       "id": "fukushima-sta",
@@ -1518,7 +1518,7 @@
       ],
       "lat": 37.227,
       "lon": 140.431,
-      "source": "https://www.jreast.co.jp/"
+      "source": "https://www.fks-ab.co.jp/"
     },
     {
       "id": "towada-area",
@@ -2305,6 +2305,33 @@
       "stops": [
         "sendai-port",
         "tomakomai-port"
+      ]
+    },
+    {
+      "id": "aomori-port-bus",
+      "name": "青森駅〜青森港バス",
+      "type": "bus",
+      "stops": [
+        "aomori-sta",
+        "aomori-port"
+      ]
+    },
+    {
+      "id": "hachinohe-port-bus",
+      "name": "八戸駅〜八戸港バス",
+      "type": "bus",
+      "stops": [
+        "hachinohe-sta",
+        "hachinohe-port"
+      ]
+    },
+    {
+      "id": "akita-port-bus",
+      "name": "秋田駅〜秋田港バス",
+      "type": "bus",
+      "stops": [
+        "akita-sta",
+        "akita-port"
       ]
     }
   ],
