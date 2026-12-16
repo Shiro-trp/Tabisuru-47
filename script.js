@@ -431,6 +431,48 @@ const demoRegions = [
   ["北陸","新潟・富山・石川・福井"],["中部","山梨・長野・岐阜・静岡・愛知"],["近畿","三重・滋賀・京都・大阪・兵庫・奈良・和歌山"],
   ["中国","鳥取・島根・岡山・広島・山口"],["四国","徳島・香川・愛媛・高知"],["九州","福岡・佐賀・長崎・熊本・大分・宮崎・鹿児島"],["沖縄","沖縄"]
 ];
+function addTransportMarkers(map, selectedPrefecture=null) {
+  const ns="http://www.w3.org/2000/svg";
+  const markerGroup=document.createElementNS(ns,"g");
+  markerGroup.setAttribute("class","transport-map-markers");
+  const nodes=transportNodes.filter(node=>
+    Number.isFinite(node.lat)&&Number.isFinite(node.lon)&&
+    (!selectedPrefecture||node.prefecture===selectedPrefecture)
+  );
+  nodes.forEach(node=>{
+    const prefecturePath=map.querySelector('[data-prefecture="'+node.prefecture+'"]');
+    if(!prefecturePath)return;
+    const minLon=Number(prefecturePath.dataset.minLon);
+    const maxLon=Number(prefecturePath.dataset.maxLon);
+    const minLat=Number(prefecturePath.dataset.minLat);
+    const maxLat=Number(prefecturePath.dataset.maxLat);
+    if(![minLon,maxLon,minLat,maxLat].every(Number.isFinite)||maxLon===minLon||maxLat===minLat)return;
+    const bounds=prefecturePath.getBBox();
+    const x=bounds.x+(node.lon-minLon)/(maxLon-minLon)*bounds.width;
+    const y=bounds.y+(maxLat-node.lat)/(maxLat-minLat)*bounds.height;
+    const marker=document.createElementNS(ns,"g");
+    marker.setAttribute("class","transport-map-marker marker-"+node.type);
+    marker.setAttribute("transform","translate("+x+" "+y+")");
+    marker.setAttribute("aria-label",node.name);
+    marker.setAttribute("pointer-events","none");
+    const circle=document.createElementNS(ns,"circle");
+    circle.setAttribute("r",selectedPrefecture?5.2:3.4);
+    marker.appendChild(circle);
+    if(selectedPrefecture){
+      const label=document.createElementNS(ns,"text");
+      label.setAttribute("x","8");
+      label.setAttribute("y","4");
+      label.textContent=node.name;
+      marker.appendChild(label);
+    }
+    const title=document.createElementNS(ns,"title");
+    title.textContent=node.name;
+    marker.appendChild(title);
+    markerGroup.appendChild(marker);
+  });
+  map.appendChild(markerGroup);
+}
+
 function loadPrefectureSvg(containerId, selectedPrefecture=null, onSelect=null) {
   const container=document.getElementById(containerId);
   if(!container) return;
@@ -459,6 +501,7 @@ function loadPrefectureSvg(containerId, selectedPrefecture=null, onSelect=null) 
           ].join(" "));
         }
       }
+      addTransportMarkers(map,selectedPrefecture);
     })
     .catch(error=>{container.textContent=error.message;});
 }
