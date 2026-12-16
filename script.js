@@ -485,6 +485,17 @@ function loadPrefectureSvg(containerId, selectedPrefecture=null, onSelect=null) 
         }
         if(onSelect) path.addEventListener("click",()=>onSelect(name,path.dataset.region));
       });
+      if(selectedPrefecture){
+        const focusPath=map.querySelector('[data-prefecture="'+selectedPrefecture+'"]');
+        if(focusPath){
+          const box=focusPath.getBBox();
+          const padding=Math.max(box.width,box.height)*0.09;
+          map.setAttribute("viewBox",[
+            box.x-padding,box.y-padding,
+            box.width+padding*2,box.height+padding*2
+          ].join(" "));
+        }
+      }
     })
     .catch(error=>{container.textContent=error.message;});
 }
