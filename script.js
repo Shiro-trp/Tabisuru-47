@@ -521,7 +521,7 @@ function addTransportMarkers(map, selectedPrefecture=null, onNodeSelect=null) {
   const viewBox=map.viewBox.baseVal;
   const renderedWidth=map.getBoundingClientRect().width||map.parentElement?.clientWidth||600;
   const scale=renderedWidth/Math.max(viewBox.width,1);
-  const markerRadius=selectedPrefecture?Math.max(3.8/Math.max(scale,.01),2.2):0;
+  const markerRadius=selectedPrefecture?4.5/Math.max(scale,.01):0;
   const nodes=transportNodes.filter(node=>Number.isFinite(node.lat)&&Number.isFinite(node.lon)&&(!selectedPrefecture||node.prefecture===selectedPrefecture));
   nodes.forEach(node=>{
     const path=map.querySelector('[data-prefecture="'+node.prefecture+'"]');
