@@ -195,3 +195,23 @@ button { color: inherit; }
 .map-node-detail{margin-top:12px}
 .map-node-detail h2{margin:5px 0;font-size:20px}
 .map-node-detail p{margin:5px 0;font-size:13px}
+
+
+/* Geographic national prefecture map */
+.prefecture-map-wrap{width:100%;max-width:650px;margin:16px auto 10px;padding:12px;background:#e8eff0;border:1px solid var(--line);overflow:hidden}
+.prefecture-map{width:100%;line-height:0}
+.prefecture-map svg{display:block;width:100%;height:auto;max-height:78svh}
+.prefecture-map [data-prefecture]{fill:#d6dfd9;stroke:#71827d;stroke-width:1.05;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .15s,opacity .15s}
+.prefecture-map [data-prefecture]:hover,.prefecture-map [data-prefecture]:focus{fill:#e4bd88;outline:none}
+.prefecture-map [data-prefecture].is-selected{fill:#d48b36;stroke:#8e5c28;stroke-width:1.8}
+.prefecture-map [data-prefecture].is-muted{opacity:.16;cursor:default}
+.prefecture-map-wrap--detail{max-width:380px}
+.prefecture-map--detail svg{max-height:360px}
+.prefecture-map--detail [data-prefecture]{cursor:default}
+.map-source-note{max-width:650px;margin:8px auto;color:#718087;font-size:11px;line-height:1.6}
+.prefecture-section-title{margin:22px 0 4px;font-size:19px;font-weight:600}
+.prefecture-node-list{display:grid;gap:8px;margin-top:12px}
+.prefecture-node{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1px solid var(--line);background:#fff;text-align:left;cursor:pointer}
+.prefecture-node.chosen{border-color:#bd8b4d;background:#fff8ed}
+.prefecture-node span{display:grid;gap:3px}
+.prefecture-node small{color:#718087;font-size:11px}
