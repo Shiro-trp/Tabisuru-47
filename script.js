@@ -182,7 +182,7 @@ function renderStartPrefecturePlaces(prefecture) {
     '<div class="setup-progress">2. 開始地点の選択</div>'+
     '<h1>'+prefecture+'の交通拠点</h1>'+
     '<p class="muted">地図を拡大・縮小できます。地点のマーカーを選択してください。</p>'+
-    '<div class="prefecture-map-wrap prefecture-map-wrap--detail start-detail-map"><div class="map-zoom-controls"><button type="button" data-zoom="in" aria-label="拡大">＋</button><button type="button" data-zoom="out" aria-label="縮小">−</button><button type="button" data-zoom="reset">リセット</button></div><div class="prefecture-map prefecture-map--detail" id="start-selected-prefecture-map">地図を読み込み中…</div></div>'+
+    '<div class="prefecture-map-wrap prefecture-map-wrap--detail start-detail-map"><div class="prefecture-map prefecture-map--detail id="start-selected-prefecture-map">地図を読み込み中…</div></div>'+
     '<div class="game-panel map-node-detail" id="start-node-detail"><p class="muted">地図上の点を押すと地点の詳細が表示されます。</p></div>'+
     '<div class="setup-actions"><button class="text-button" id="start-prefecture-back" type="button">全国マップへ戻る</button><button class="action-button" id="start-location-random-prefecture" type="button">この県からランダム</button></div>'
   );
@@ -192,7 +192,7 @@ function renderStartPrefecturePlaces(prefecture) {
     if(!candidates.length){alert(prefecture+"には登録地点がありません。");return;}
     chooseStartNode(candidates[Math.floor(Math.random()*candidates.length)]);
   });
-  loadPrefectureSvg("start-selected-prefecture-map",prefecture,null,{showNodes:true,zoom:true,onNodeSelect:node=>showStartNodeDetail(node)});
+  loadPrefectureSvg("start-selected-prefecture-map",prefecture,null,{showNodes:true,onNodeSelect:node=>showStartNodeDetail(node)});
 }
 
 function showStartNodeDetail(node) {
@@ -701,10 +701,10 @@ function renderPrefectureMap(prefecture) {
   renderGameFrame(prefecture,
     '<button class="game-quiet-button" id="map-back-national">'+gameIcon("back",16)+' 全国マップへ戻る</button>'+
     '<p class="game-lead">地図上の地点を選択してください。拡大・縮小にも対応しています。</p>'+
-    '<div class="prefecture-map-wrap prefecture-map-wrap--detail start-detail-map"><div class="map-zoom-controls"><button type="button" data-zoom="in">＋</button><button type="button" data-zoom="out">−</button><button type="button" data-zoom="reset">リセット</button></div><div class="prefecture-map prefecture-map--detail" id="selected-prefecture-map">地図を読み込み中…</div></div>'+
+    '<div class="prefecture-map-wrap prefecture-map-wrap--detail start-detail-map"><div class="prefecture-map prefecture-map--detail id="selected-prefecture-map">地図を読み込み中…</div></div>'+
     '<div class="game-panel map-node-detail" id="map-node-detail"><p class="muted">地図上の点を押すと地点の詳細が表示されます。</p></div>');
   $("#map-back-national").addEventListener("click",renderNationMap);
-  loadPrefectureSvg("selected-prefecture-map",prefecture,null,{showNodes:true,zoom:true,onNodeSelect:node=>{
+  loadPrefectureSvg("selected-prefecture-map",prefecture,null,{showNodes:true,onNodeSelect:node=>{
     const typeLabel=node.type==="station"?"駅":node.type==="airport"?"空港":node.type==="destination"?"観光拠点":"港";
     const detail=$("#map-node-detail");
     detail.innerHTML='<span class="route-type">'+typeLabel+'</span><h2>'+node.name+'</h2><p>'+node.prefecture+' '+node.city+'</p><p class="muted">'+(node.operator||"")+'</p><p class="muted">接続：'+(node.lines||[]).join("・")+'</p><button class="game-main-button" id="set-current-station">ここに決定</button>';
