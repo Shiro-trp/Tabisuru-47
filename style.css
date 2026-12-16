@@ -222,3 +222,12 @@ button { color: inherit; }
 .start-location-actions .action-button{flex:1}
 .start-place-option{min-height:64px}
 .start-place-option:active{background:#fff8ed}
+
+
+/* Transport locations displayed on prefecture maps */
+.transport-map-markers{pointer-events:none}
+.transport-map-marker circle{fill:#fff;stroke:#263f48;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.transport-map-marker.marker-station circle{fill:#f5c45d;stroke:#72531b}
+.transport-map-marker.marker-airport circle{fill:#83c6e8;stroke:#245b79}
+.transport-map-marker.marker-port circle{fill:#8bc6b2;stroke:#285d4d}
+.transport-map-marker text{font-size:7px;font-weight:600;fill:#263f48;paint-order:stroke;stroke:#fff;stroke-width:2.4px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
