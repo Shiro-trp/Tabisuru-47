@@ -257,7 +257,15 @@ function renderConfirmation() {
     </div>
   `);
   $("#confirm-back").addEventListener("click",renderModeSettings);
-  $("#begin-trip").addEventListener("click",renderGamePlaceholder);
+  $("#begin-trip").addEventListener("click",()=>{
+    const previousSave=readSavedTrip();
+    if(previousSave && !tripInProgress){
+      const savedDate=previousSave.savedAt?new Date(previousSave.savedAt).toLocaleString("ja-JP"):"日時不明";
+      const overwrite=window.confirm("前回の旅行データ（"+savedDate+"）があります。\n新しい旅行を始めると、前回のセーブデータは上書きされます。\n新しい旅行を始めますか？");
+      if(!overwrite)return;
+    }
+    renderGamePlaceholder();
+  });
 }
 
 function renderGamePlaceholder() {
@@ -658,13 +666,19 @@ function renderPrefectureMap(prefecture) {
 }
 
 
+/* Save the active trip when the page is backgrounded or closed */
+window.addEventListener("pagehide", saveCurrentTrip);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") saveCurrentTrip();
+});
+
 /* Prevent accidental browser-back navigation */
 (function setupBackNavigationGuard() {
   history.pushState({ tabisuruGuard: true }, "", location.href);
 
   window.addEventListener("popstate", () => {
     if (!subScreen.hidden) {
-      const returnToTitle = window.confirm("タイトル画面に戻りますか？\n入力中・進行中の内容は保存されていない場合があります。");
+      const returnToTitle = window.confirm("タイトル画面に戻りますか？\n現在の旅行データは自動保存されます。");
       if (returnToTitle) {
         goHome();
       }
