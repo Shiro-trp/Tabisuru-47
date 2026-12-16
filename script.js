@@ -630,12 +630,12 @@ function loadPrefectureSvg(containerId, selectedPrefecture=null, onSelect=null, 
       map.setAttribute("preserveAspectRatio","xMidYMid meet");
       map.querySelectorAll("[data-prefecture]").forEach(path=>{
         const name=path.dataset.prefecture;
-        if(selectedPrefecture){path.classList.toggle("is-selected",name===selectedPrefecture);path.classList.toggle("is-muted",name!==selectedPrefecture);}
+        if(selectedPrefecture){path.classList.toggle("is-selected",name===selectedPrefecture);path.classList.toggle("is-muted",false);path.classList.toggle("is-hidden",name!==selectedPrefecture);}
         if(onSelect)path.addEventListener("click",()=>onSelect(name,path.dataset.region,path));
       });
       if(selectedPrefecture){
         const focus=map.querySelector('[data-prefecture="'+selectedPrefecture+'"]');
-        if(focus){const box=focus.getBBox(),padX=Math.max(box.width*.035,1),padY=Math.max(box.height*.035,1);map.setAttribute("viewBox",[box.x-padX,box.y-padY,box.width+padX*2,box.height+padY*2].join(" "));}
+        if(focus){const box=focus.getBBox(),padX=Math.max(box.width*.015,.5),padY=Math.max(box.height*.015,.5);map.setAttribute("viewBox",[box.x-padX,box.y-padY,box.width+padX*2,box.height+padY*2].join(" "));}
       }else{
         const group=map.querySelector(".prefecture-shapes");
         if(group){const box=group.getBBox(),padding=Math.max(box.width,box.height)*.025;map.setAttribute("viewBox",[box.x-padding,box.y-padding,box.width+padding*2,box.height+padding*2].join(" "));}
