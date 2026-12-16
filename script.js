@@ -559,7 +559,7 @@ function attachMapZoom(container,map) {
   let panStart=null,pinchStart=null;
   const apply=()=>map.setAttribute("viewBox",current.join(" "));
   const zoom=(factor,cx=.5,cy=.5)=>{
-    const w=current[2],h=current[3],nw=Math.max(base[2]*.18,Math.min(base[2]*3,w*factor)),nh=nw*base[3]/base[2];
+    const w=current[2],h=current[3],nw=Math.max(base[2]*.6,Math.min(base[2]*3,w*factor)),nh=nw*base[3]/base[2];
     const px=current[0]+w*cx,py=current[1]+h*cy;
     current=[px-nw*cx,py-nh*cy,nw,nh];apply();
   };
@@ -593,7 +593,7 @@ function attachMapZoom(container,map) {
     if(pointers.size>=2&&pinchStart){
       const pts=[...pointers.values()].slice(0,2),center={x:(pts[0].x+pts[1].x)/2,y:(pts[0].y+pts[1].y)/2};
       const ratio=pinchStart.distance/Math.max(distance(pts[0],pts[1]),1);
-      const w=Math.max(base[2]*.18,Math.min(base[2]*3,pinchStart.view[2]*ratio));
+      const w=Math.max(base[2]*.6,Math.min(base[2]*3,pinchStart.view[2]*ratio));
       const h=w*base[3]/base[2];
       const startX=(pinchStart.center.x-pinchStart.rect.left)/pinchStart.rect.width;
       const startY=(pinchStart.center.y-pinchStart.rect.top)/pinchStart.rect.height;
