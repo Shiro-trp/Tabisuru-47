@@ -435,6 +435,11 @@ function addTransportMarkers(map, selectedPrefecture=null) {
   const ns="http://www.w3.org/2000/svg";
   const markerGroup=document.createElementNS(ns,"g");
   markerGroup.setAttribute("class","transport-map-markers");
+  const viewBox=map.viewBox.baseVal;
+  const renderedWidth=map.getBoundingClientRect().width;
+  const scale=renderedWidth/Math.max(viewBox.width,1);
+  const markerRadius=2.6/Math.max(scale,0.01);
+  const labelSize=10/Math.max(scale,0.01);
   const nodes=transportNodes.filter(node=>
     Number.isFinite(node.lat)&&Number.isFinite(node.lon)&&
     (!selectedPrefecture||node.prefecture===selectedPrefecture)
@@ -454,14 +459,14 @@ function addTransportMarkers(map, selectedPrefecture=null) {
     marker.setAttribute("class","transport-map-marker marker-"+node.type);
     marker.setAttribute("transform","translate("+x+" "+y+")");
     marker.setAttribute("aria-label",node.name);
-    marker.setAttribute("pointer-events","none");
     const circle=document.createElementNS(ns,"circle");
-    circle.setAttribute("r",selectedPrefecture?5.2:3.4);
+    circle.setAttribute("r",markerRadius);
     marker.appendChild(circle);
     if(selectedPrefecture){
       const label=document.createElementNS(ns,"text");
-      label.setAttribute("x","8");
-      label.setAttribute("y","4");
+      label.setAttribute("x",String(markerRadius+3/Math.max(scale,0.01)));
+      label.setAttribute("y",String(3/Math.max(scale,0.01)));
+      label.setAttribute("font-size",String(labelSize));
       label.textContent=node.name;
       marker.appendChild(label);
     }
@@ -472,7 +477,6 @@ function addTransportMarkers(map, selectedPrefecture=null) {
   });
   map.appendChild(markerGroup);
 }
-
 function loadPrefectureSvg(containerId, selectedPrefecture=null, onSelect=null) {
   const container=document.getElementById(containerId);
   if(!container) return;
@@ -500,7 +504,18 @@ function loadPrefectureSvg(containerId, selectedPrefecture=null, onSelect=null) 
             box.width+padding*2,box.height+padding*2
           ].join(" "));
         }
+      }else{
+        const shapeGroup=map.querySelector(".prefecture-shapes");
+        if(shapeGroup){
+          const box=shapeGroup.getBBox();
+          const padding=Math.max(box.width,box.height)*0.035;
+          map.setAttribute("viewBox",[
+            box.x-padding,box.y-padding,
+            box.width+padding*2,box.height+padding*2
+          ].join(" "));
+        }
       }
+      map.classList.toggle("is-national-view",!selectedPrefecture);
       transportNodesReady.then(()=>addTransportMarkers(map,selectedPrefecture));
     })
     .catch(error=>{container.textContent=error.message;});
