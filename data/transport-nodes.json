@@ -3153,6 +3153,109 @@
       ],
       "lat": 24.805,
       "lon": 125.282
+    },
+    {
+      "id": "toyama-sta",
+      "name": "富山駅",
+      "type": "station",
+      "prefecture": "富山県",
+      "city": "富山市",
+      "region": "北陸",
+      "operator": "JR西日本・あいの風とやま鉄道",
+      "lines": [
+        "北陸新幹線",
+        "あいの風とやま鉄道"
+      ],
+      "lat": 36.701,
+      "lon": 137.213
+    },
+    {
+      "id": "kanazawa-sta",
+      "name": "金沢駅",
+      "type": "station",
+      "prefecture": "石川県",
+      "city": "金沢市",
+      "region": "北陸",
+      "operator": "JR西日本・IRいしかわ鉄道",
+      "lines": [
+        "北陸新幹線",
+        "IRいしかわ鉄道"
+      ],
+      "lat": 36.578,
+      "lon": 136.648
+    },
+    {
+      "id": "komatsu-sta",
+      "name": "小松駅",
+      "type": "station",
+      "prefecture": "石川県",
+      "city": "小松市",
+      "region": "北陸",
+      "operator": "IRいしかわ鉄道",
+      "lines": [
+        "IRいしかわ鉄道"
+      ],
+      "lat": 36.402,
+      "lon": 136.452
+    },
+    {
+      "id": "fukui-sta",
+      "name": "福井駅",
+      "type": "station",
+      "prefecture": "福井県",
+      "city": "福井市",
+      "region": "北陸",
+      "operator": "JR西日本・ハピラインふくい",
+      "lines": [
+        "北陸新幹線",
+        "ハピラインふくい"
+      ],
+      "lat": 36.062,
+      "lon": 136.223
+    },
+    {
+      "id": "tsuruga-sta",
+      "name": "敦賀駅",
+      "type": "station",
+      "prefecture": "福井県",
+      "city": "敦賀市",
+      "region": "北陸",
+      "operator": "JR西日本・ハピラインふくい",
+      "lines": [
+        "北陸新幹線",
+        "北陸本線"
+      ],
+      "lat": 35.645,
+      "lon": 136.076
+    },
+    {
+      "id": "komatsu-airport",
+      "name": "小松空港",
+      "type": "airport",
+      "prefecture": "石川県",
+      "city": "小松市",
+      "region": "北陸",
+      "operator": "小松空港",
+      "lines": [
+        "空路",
+        "金沢・小松駅連絡バス"
+      ],
+      "lat": 36.394,
+      "lon": 136.407
+    },
+    {
+      "id": "echizen-area",
+      "name": "東尋坊・三国",
+      "type": "destination",
+      "prefecture": "福井県",
+      "city": "坂井市",
+      "region": "北陸",
+      "operator": "観光エリア",
+      "lines": [
+        "福井駅方面からバス"
+      ],
+      "lat": 36.239,
+      "lon": 136.125
     }
   ],
   "routes": [
@@ -4534,6 +4637,49 @@
       "stops": [
         "naha-airport",
         "miyakojima-area"
+      ]
+    },
+    {
+      "id": "hokuriku-shinkansen-central",
+      "name": "北陸新幹線（北陸方面）",
+      "type": "shinkansen",
+      "stops": [
+        "nagano-sta",
+        "toyama-sta",
+        "kanazawa-sta",
+        "fukui-sta",
+        "tsuruga-sta"
+      ]
+    },
+    {
+      "id": "hokuriku-local",
+      "name": "北陸本線・並行在来線（ゲーム内接続）",
+      "type": "rail",
+      "stops": [
+        "tsuruga-sta",
+        "fukui-sta",
+        "kanazawa-sta",
+        "komatsu-sta",
+        "toyama-sta"
+      ]
+    },
+    {
+      "id": "komatsu-airport-bus",
+      "name": "小松空港連絡バス",
+      "type": "bus",
+      "stops": [
+        "kanazawa-sta",
+        "komatsu-sta",
+        "komatsu-airport"
+      ]
+    },
+    {
+      "id": "echizen-bus",
+      "name": "福井駅〜東尋坊方面バス",
+      "type": "bus",
+      "stops": [
+        "fukui-sta",
+        "echizen-area"
       ]
     }
   ],
