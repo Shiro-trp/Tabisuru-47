@@ -141,10 +141,10 @@ function renderStartLocationSelection() {
     '<p class="muted">全国マップから都道府県を選び、登録されている駅・港・空港から開始地点を決めます。</p>'+
     '<div class="map-legend"><span><i class="legend-dot selected"></i>選択できる都道府県</span></div>'+
     '<div class="prefecture-map-wrap"><div class="prefecture-map" id="start-prefecture-map">地図を読み込み中…</div></div>'+
-    '<p class="map-source-note">地点データは順次追加します。現在は登録済みの交通拠点のみ選択できます。</p>'+
+    '<p class="map-source-note">地点データは順次追加します。ランダム選択も現在登録されている交通拠点が対象です。</p>'+
     '<div class="setup-actions start-location-actions">'+
       '<button class="text-button" id="start-location-back" type="button">戻る</button>'+
-      '<button class="action-button" id="start-location-random" type="button">ランダムに決める</button>'+
+      '<button class="action-button" id="start-location-random" type="button">登録地点からランダム</button>'+
     '</div>'
   );
   $("#start-location-back").addEventListener("click",renderCommonSettings);
