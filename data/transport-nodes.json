@@ -4111,6 +4111,68 @@
       "lat": 37.3332,
       "lon": 139.8592,
       "source": "https://www.tif.ne.jp/"
+    },
+    {
+      "id": "ominato-sta",
+      "name": "大湊駅",
+      "type": "station",
+      "prefecture": "青森県",
+      "city": "むつ市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "大湊線"
+      ],
+      "lat": 41.2553,
+      "lon": 141.1348,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "goshogawara-sta",
+      "name": "五所川原駅",
+      "type": "station",
+      "prefecture": "青森県",
+      "city": "五所川原市",
+      "region": "東北",
+      "operator": "JR東日本・津軽鉄道",
+      "lines": [
+        "五能線",
+        "津軽鉄道"
+      ],
+      "lat": 40.8082,
+      "lon": 140.4462,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "kawabe-sta",
+      "name": "川部駅",
+      "type": "station",
+      "prefecture": "青森県",
+      "city": "田舎館村",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "奥羽本線",
+        "五能線"
+      ],
+      "lat": 40.6503,
+      "lon": 140.5715,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "onagawa-sta",
+      "name": "女川駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "女川町",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "石巻線"
+      ],
+      "lat": 38.4445,
+      "lon": 141.4448,
+      "source": "https://www.jreast.co.jp/"
     }
   ],
   "routes": [
@@ -4656,7 +4718,7 @@
       "type": "rail",
       "stops": [
         "hachinohe-sta",
-        "hachinohe-port"
+        "kuji-sta"
       ]
     },
     {
@@ -4664,7 +4726,8 @@
       "name": "大湊線",
       "type": "rail",
       "stops": [
-        "noheji-sta"
+        "noheji-sta",
+        "ominato-sta"
       ]
     },
     {
@@ -4672,7 +4735,8 @@
       "name": "五能線",
       "type": "rail",
       "stops": [
-        "hirosaki-sta"
+        "kawabe-sta",
+        "goshogawara-sta"
       ]
     },
     {
@@ -4718,7 +4782,8 @@
       "name": "石巻線",
       "type": "rail",
       "stops": [
-        "ishinomaki-sta"
+        "ishinomaki-sta",
+        "onagawa-sta"
       ]
     },
     {
