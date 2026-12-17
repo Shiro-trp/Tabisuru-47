@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "note": "全国の交通拠点・観光拠点データ。実際の時刻・運賃・運行状況を示すものではない。路線・事業者は現行の営業路線を基本とし、ゲーム用に主要拠点駅を抜粋。",
+  "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。実際の時刻・運賃・運行状況を示すものではない。",
   "nodes": [
     {
       "id": "niigata-sta",
@@ -291,7 +291,25 @@
       ],
       "lat": 38,
       "lon": 138.37,
-      "source": "https://www.jreast.co.jp/"
+      "source": "https://www.jreast.co.jp/",
+      "spots": [
+        {
+          "name": "佐渡金山",
+          "access": "島内路線バス・車"
+        },
+        {
+          "name": "トキの森公園",
+          "access": "島内路線バス・車"
+        },
+        {
+          "name": "尖閣湾",
+          "access": "島内路線バス・車"
+        },
+        {
+          "name": "宿根木の町並み",
+          "access": "島内路線バス・車"
+        }
+      ]
     },
     {
       "id": "niigata-airport",
@@ -919,7 +937,25 @@
       ],
       "lat": 45.522,
       "lon": 141.936,
-      "source": "https://www.jrhokkaido.co.jp/"
+      "source": "https://www.jrhokkaido.co.jp/",
+      "spots": [
+        {
+          "name": "宗谷岬",
+          "access": "稚内駅から路線バス"
+        },
+        {
+          "name": "宗谷丘陵",
+          "access": "路線バス・車"
+        },
+        {
+          "name": "ノシャップ岬",
+          "access": "市内路線バス"
+        },
+        {
+          "name": "稚内公園",
+          "access": "市内交通・徒歩"
+        }
+      ]
     },
     {
       "id": "rishiri-area",
@@ -934,7 +970,25 @@
       ],
       "lat": 45.18,
       "lon": 141.23,
-      "source": "https://www.jrhokkaido.co.jp/"
+      "source": "https://www.jrhokkaido.co.jp/",
+      "spots": [
+        {
+          "name": "利尻山",
+          "access": "登山口まで島内交通"
+        },
+        {
+          "name": "姫沼",
+          "access": "島内路線バス・車"
+        },
+        {
+          "name": "オタトマリ沼",
+          "access": "島内路線バス・車"
+        },
+        {
+          "name": "仙法志御崎公園",
+          "access": "島内路線バス・車"
+        }
+      ]
     },
     {
       "id": "shiretoko-misaki",
@@ -949,7 +1003,25 @@
       ],
       "lat": 44.34,
       "lon": 145.33,
-      "source": "https://www.jrhokkaido.co.jp/"
+      "source": "https://www.jrhokkaido.co.jp/",
+      "spots": [
+        {
+          "name": "知床五湖",
+          "access": "ウトロから路線バス・車"
+        },
+        {
+          "name": "オシンコシンの滝",
+          "access": "路線バス・車"
+        },
+        {
+          "name": "知床自然センター",
+          "access": "ウトロから路線バス・車"
+        },
+        {
+          "name": "ウトロ温泉街",
+          "access": "徒歩・路線バス"
+        }
+      ]
     },
     {
       "id": "erimo-misaki",
@@ -964,7 +1036,21 @@
       ],
       "lat": 42.017,
       "lon": 143.246,
-      "source": "https://www.jrhokkaido.co.jp/"
+      "source": "https://www.jrhokkaido.co.jp/",
+      "spots": [
+        {
+          "name": "襟裳岬",
+          "access": "路線バス・車"
+        },
+        {
+          "name": "風の館",
+          "access": "襟裳岬周辺・徒歩"
+        },
+        {
+          "name": "百人浜",
+          "access": "路線バス・車"
+        }
+      ]
     },
     {
       "id": "aomori-sta",
@@ -1484,7 +1570,25 @@
       ],
       "lat": 40.438,
       "lon": 140.899,
-      "source": "https://www.jreast.co.jp/"
+      "source": "https://www.jreast.co.jp/",
+      "spots": [
+        {
+          "name": "十和田湖・休屋",
+          "access": "路線バス"
+        },
+        {
+          "name": "奥入瀬渓流",
+          "access": "路線バス・車"
+        },
+        {
+          "name": "銚子大滝",
+          "access": "路線バス・車"
+        },
+        {
+          "name": "十和田神社",
+          "access": "休屋から徒歩"
+        }
+      ]
     },
     {
       "id": "zao-area",
@@ -1499,7 +1603,25 @@
       ],
       "lat": 38.167,
       "lon": 140.396,
-      "source": "https://www.jreast.co.jp/"
+      "source": "https://www.jreast.co.jp/",
+      "spots": [
+        {
+          "name": "蔵王温泉街",
+          "access": "山形駅から路線バス"
+        },
+        {
+          "name": "蔵王ロープウェイ",
+          "access": "温泉街から徒歩・送迎"
+        },
+        {
+          "name": "蔵王樹氷高原",
+          "access": "ロープウェイ"
+        },
+        {
+          "name": "蔵王温泉大露天風呂",
+          "access": "温泉街から徒歩・送迎"
+        }
+      ]
     },
     {
       "id": "mito-sta",
@@ -2106,7 +2228,21 @@
         "山陰本線"
       ],
       "lat": 35.494,
-      "lon": 134.226
+      "lon": 134.226,
+      "nearbyPlaces": [
+        {
+          "name": "鳥取砂丘",
+          "access": "駅から路線バス"
+        },
+        {
+          "name": "砂の美術館",
+          "access": "鳥取砂丘方面の路線バス"
+        },
+        {
+          "name": "鳥取城跡・久松公園",
+          "access": "市内路線バス・徒歩"
+        }
+      ]
     },
     {
       "id": "yonago-sta",
@@ -2158,6 +2294,20 @@
       "walkAreas": [
         "出雲市街",
         "出雲そば"
+      ],
+      "nearbyPlaces": [
+        {
+          "name": "出雲大社",
+          "access": "一畑電車・路線バス"
+        },
+        {
+          "name": "稲佐の浜",
+          "access": "路線バス・徒歩"
+        },
+        {
+          "name": "島根県立古代出雲歴史博物館",
+          "access": "出雲大社周辺・徒歩"
+        }
       ]
     },
     {
@@ -2602,7 +2752,25 @@
         "観光・交通アクセス"
       ],
       "lat": 36.739,
-      "lon": 139.503
+      "lon": 139.503,
+      "spots": [
+        {
+          "name": "日光東照宮",
+          "access": "日光駅から路線バス"
+        },
+        {
+          "name": "輪王寺・二荒山神社",
+          "access": "東照宮周辺・徒歩"
+        },
+        {
+          "name": "華厳の滝",
+          "access": "中禅寺温泉方面の路線バス"
+        },
+        {
+          "name": "中禅寺湖",
+          "access": "路線バス"
+        }
+      ]
     },
     {
       "id": "hakone-area",
@@ -2616,7 +2784,25 @@
         "観光・交通アクセス"
       ],
       "lat": 35.232,
-      "lon": 139.106
+      "lon": 139.106,
+      "spots": [
+        {
+          "name": "箱根湯本",
+          "access": "小田原駅から鉄道"
+        },
+        {
+          "name": "彫刻の森美術館",
+          "access": "箱根登山電車"
+        },
+        {
+          "name": "大涌谷",
+          "access": "箱根ロープウェイ"
+        },
+        {
+          "name": "芦ノ湖・箱根神社",
+          "access": "路線バス・遊覧船"
+        }
+      ]
     },
     {
       "id": "chubu-airport",
@@ -2646,7 +2832,25 @@
         "観光・交通アクセス"
       ],
       "lat": 35.36,
-      "lon": 138.727
+      "lon": 138.727,
+      "spots": [
+        {
+          "name": "河口湖",
+          "access": "富士急行線・路線バス"
+        },
+        {
+          "name": "新倉山浅間公園",
+          "access": "富士急行線・徒歩"
+        },
+        {
+          "name": "富士急ハイランド",
+          "access": "富士急行線"
+        },
+        {
+          "name": "富士山五合目",
+          "access": "登山バス（季節運行）"
+        }
+      ]
     },
     {
       "id": "shirakawa-area",
@@ -2660,7 +2864,21 @@
         "観光・交通アクセス"
       ],
       "lat": 36.257,
-      "lon": 136.906
+      "lon": 136.906,
+      "spots": [
+        {
+          "name": "白川郷合掌造り集落",
+          "access": "高速バス・路線バス"
+        },
+        {
+          "name": "和田家",
+          "access": "集落内徒歩"
+        },
+        {
+          "name": "荻町城跡展望台",
+          "access": "集落内徒歩・シャトル"
+        }
+      ]
     },
     {
       "id": "kansai-airport",
@@ -2702,7 +2920,25 @@
         "観光・交通アクセス"
       ],
       "lat": 34.213,
-      "lon": 135.588
+      "lon": 135.588,
+      "spots": [
+        {
+          "name": "金剛峯寺",
+          "access": "高野山内バス・徒歩"
+        },
+        {
+          "name": "壇上伽藍",
+          "access": "高野山内バス・徒歩"
+        },
+        {
+          "name": "奥之院",
+          "access": "高野山内バス・徒歩"
+        },
+        {
+          "name": "大門",
+          "access": "高野山内バス・徒歩"
+        }
+      ]
     },
     {
       "id": "amanohashidate-area",
@@ -2716,7 +2952,25 @@
         "観光・交通アクセス"
       ],
       "lat": 35.568,
-      "lon": 135.195
+      "lon": 135.195,
+      "spots": [
+        {
+          "name": "天橋立",
+          "access": "天橋立駅から徒歩"
+        },
+        {
+          "name": "天橋立ビューランド",
+          "access": "天橋立駅から徒歩"
+        },
+        {
+          "name": "傘松公園",
+          "access": "路線バス・ケーブルカー"
+        },
+        {
+          "name": "智恩寺",
+          "access": "天橋立駅から徒歩"
+        }
+      ]
     },
     {
       "id": "kumano-area",
@@ -2730,7 +2984,25 @@
         "観光・交通アクセス"
       ],
       "lat": 33.84,
-      "lon": 135.77
+      "lon": 135.77,
+      "spots": [
+        {
+          "name": "熊野本宮大社",
+          "access": "路線バス・車"
+        },
+        {
+          "name": "熊野速玉大社",
+          "access": "新宮駅から徒歩・路線バス"
+        },
+        {
+          "name": "熊野那智大社・那智の滝",
+          "access": "路線バス・徒歩"
+        },
+        {
+          "name": "大門坂",
+          "access": "路線バス・徒歩"
+        }
+      ]
     },
     {
       "id": "izumo-airport",
@@ -2775,34 +3047,6 @@
       "lon": 130.945
     },
     {
-      "id": "izumo-taisha-area",
-      "name": "出雲大社",
-      "type": "destination",
-      "prefecture": "島根県",
-      "city": "出雲市",
-      "region": "中国",
-      "operator": "観光・港湾施設",
-      "lines": [
-        "観光・交通アクセス"
-      ],
-      "lat": 35.402,
-      "lon": 132.685
-    },
-    {
-      "id": "tottori-sand-area",
-      "name": "鳥取砂丘",
-      "type": "destination",
-      "prefecture": "鳥取県",
-      "city": "鳥取市",
-      "region": "中国",
-      "operator": "観光・港湾施設",
-      "lines": [
-        "観光・交通アクセス"
-      ],
-      "lat": 35.54,
-      "lon": 134.238
-    },
-    {
       "id": "miyajima-area",
       "name": "宮島",
       "type": "destination",
@@ -2814,7 +3058,25 @@
         "観光・交通アクセス"
       ],
       "lat": 34.296,
-      "lon": 132.319
+      "lon": 132.319,
+      "spots": [
+        {
+          "name": "厳島神社",
+          "access": "宮島桟橋から徒歩"
+        },
+        {
+          "name": "大聖院",
+          "access": "宮島桟橋から徒歩"
+        },
+        {
+          "name": "弥山・獅子岩",
+          "access": "登山・宮島ロープウェー"
+        },
+        {
+          "name": "表参道商店街",
+          "access": "宮島桟橋から徒歩"
+        }
+      ]
     },
     {
       "id": "takamatsu-airport",
@@ -2870,21 +3132,25 @@
         "観光・交通アクセス"
       ],
       "lat": 34.185,
-      "lon": 133.808
-    },
-    {
-      "id": "shimanto-area",
-      "name": "四万十川",
-      "type": "destination",
-      "prefecture": "高知県",
-      "city": "四万十市",
-      "region": "四国",
-      "operator": "観光・港湾施設",
-      "lines": [
-        "観光・交通アクセス"
-      ],
-      "lat": 33.01,
-      "lon": 132.934
+      "lon": 133.808,
+      "spots": [
+        {
+          "name": "金刀比羅宮",
+          "access": "琴平駅から徒歩"
+        },
+        {
+          "name": "旧金毘羅大芝居（金丸座）",
+          "access": "徒歩"
+        },
+        {
+          "name": "琴平の門前町",
+          "access": "徒歩"
+        },
+        {
+          "name": "奥社",
+          "access": "徒歩・登山道"
+        }
+      ]
     },
     {
       "id": "fukuoka-airport",
@@ -2983,7 +3249,25 @@
         "観光・交通アクセス"
       ],
       "lat": 33.265,
-      "lon": 131.355
+      "lon": 131.355,
+      "spots": [
+        {
+          "name": "金鱗湖",
+          "access": "由布院駅から徒歩"
+        },
+        {
+          "name": "湯の坪街道",
+          "access": "由布院駅から徒歩"
+        },
+        {
+          "name": "由布岳",
+          "access": "路線バス・車"
+        },
+        {
+          "name": "由布院温泉街",
+          "access": "徒歩"
+        }
+      ]
     },
     {
       "id": "takachiho-area",
@@ -2997,7 +3281,25 @@
         "観光・交通アクセス"
       ],
       "lat": 32.711,
-      "lon": 131.307
+      "lon": 131.307,
+      "spots": [
+        {
+          "name": "高千穂峡",
+          "access": "高千穂バスセンターから徒歩・路線バス"
+        },
+        {
+          "name": "天岩戸神社",
+          "access": "路線バス・車"
+        },
+        {
+          "name": "天安河原",
+          "access": "天岩戸神社から徒歩"
+        },
+        {
+          "name": "高千穂神社",
+          "access": "市街地から徒歩"
+        }
+      ]
     },
     {
       "id": "yakushima-area",
@@ -3011,7 +3313,25 @@
         "観光・交通アクセス"
       ],
       "lat": 30.358,
-      "lon": 130.523
+      "lon": 130.523,
+      "spots": [
+        {
+          "name": "白谷雲水峡",
+          "access": "島内路線バス・車"
+        },
+        {
+          "name": "縄文杉",
+          "access": "登山バス・登山道"
+        },
+        {
+          "name": "大川の滝",
+          "access": "島内路線バス・車"
+        },
+        {
+          "name": "千尋の滝",
+          "access": "島内路線バス・車"
+        }
+      ]
     },
     {
       "id": "sakurai-area",
@@ -3025,7 +3345,25 @@
         "観光・交通アクセス"
       ],
       "lat": 31.58,
-      "lon": 130.657
+      "lon": 130.657,
+      "spots": [
+        {
+          "name": "桜島フェリーターミナル",
+          "access": "鹿児島港からフェリー"
+        },
+        {
+          "name": "湯之平展望所",
+          "access": "島内路線バス・車"
+        },
+        {
+          "name": "有村溶岩展望所",
+          "access": "島内路線バス・車"
+        },
+        {
+          "name": "桜島ビジターセンター",
+          "access": "フェリーターミナルから徒歩"
+        }
+      ]
     },
     {
       "id": "naha-airport",
@@ -3073,7 +3411,25 @@
         "観光・交通アクセス"
       ],
       "lat": 24.406,
-      "lon": 124.176
+      "lon": 124.176,
+      "spots": [
+        {
+          "name": "川平湾",
+          "access": "島内路線バス・車"
+        },
+        {
+          "name": "玉取崎展望台",
+          "access": "島内路線バス・車"
+        },
+        {
+          "name": "バンナ公園",
+          "access": "路線バス・車"
+        },
+        {
+          "name": "石垣市街・ユーグレナモール",
+          "access": "徒歩"
+        }
+      ]
     },
     {
       "id": "miyakojima-area",
@@ -3087,7 +3443,25 @@
         "観光・交通アクセス"
       ],
       "lat": 24.805,
-      "lon": 125.282
+      "lon": 125.282,
+      "spots": [
+        {
+          "name": "与那覇前浜ビーチ",
+          "access": "島内路線バス・車"
+        },
+        {
+          "name": "伊良部大橋",
+          "access": "路線バス・車"
+        },
+        {
+          "name": "砂山ビーチ",
+          "access": "路線バス・車"
+        },
+        {
+          "name": "東平安名崎",
+          "access": "島内路線バス・車"
+        }
+      ]
     },
     {
       "id": "toyama-sta",
@@ -3192,7 +3566,25 @@
         "福井駅方面からバス"
       ],
       "lat": 36.239,
-      "lon": 136.125
+      "lon": 136.125,
+      "spots": [
+        {
+          "name": "東尋坊",
+          "access": "三国港駅からバス・徒歩"
+        },
+        {
+          "name": "三国湊の町並み",
+          "access": "えちぜん鉄道・徒歩"
+        },
+        {
+          "name": "雄島",
+          "access": "路線バス・徒歩"
+        },
+        {
+          "name": "越前松島水族館",
+          "access": "路線バス・徒歩"
+        }
+      ]
     },
     {
       "id": "ueno-sta",
@@ -3720,7 +4112,25 @@
         "路線バス"
       ],
       "lat": 36.622,
-      "lon": 138.596
+      "lon": 138.596,
+      "spots": [
+        {
+          "name": "湯畑",
+          "access": "草津温泉バスターミナルから徒歩"
+        },
+        {
+          "name": "西の河原公園",
+          "access": "徒歩"
+        },
+        {
+          "name": "熱乃湯",
+          "access": "徒歩"
+        },
+        {
+          "name": "草津温泉大滝乃湯",
+          "access": "徒歩・送迎"
+        }
+      ]
     },
     {
       "id": "kinugawa-onsen-sta",
@@ -3791,7 +4201,25 @@
         "わたらせ渓谷鐵道"
       ],
       "lat": 36.638,
-      "lon": 139.447
+      "lon": 139.447,
+      "spots": [
+        {
+          "name": "足尾銅山観光",
+          "access": "わたらせ渓谷鐵道・徒歩"
+        },
+        {
+          "name": "足尾の町並み",
+          "access": "徒歩"
+        },
+        {
+          "name": "通洞駅周辺",
+          "access": "わたらせ渓谷鐵道"
+        },
+        {
+          "name": "渡良瀬川沿い",
+          "access": "徒歩"
+        }
+      ]
     },
     {
       "id": "joshu-tomioka-sta",
@@ -4051,7 +4479,25 @@
       ],
       "lat": 38.5729,
       "lon": 140.5292,
-      "source": "https://www.yamagata-kankou.com/"
+      "source": "https://www.yamagata-kankou.com/",
+      "spots": [
+        {
+          "name": "銀山温泉街",
+          "access": "大石田駅から路線バス"
+        },
+        {
+          "name": "白銀の滝",
+          "access": "温泉街から徒歩"
+        },
+        {
+          "name": "銀山川沿いの景観",
+          "access": "徒歩"
+        },
+        {
+          "name": "共同浴場しろがね湯",
+          "access": "徒歩"
+        }
+      ]
     },
     {
       "id": "shin-shirakawa-sta",
@@ -4097,7 +4543,25 @@
       ],
       "lat": 37.3332,
       "lon": 139.8592,
-      "source": "https://www.tif.ne.jp/"
+      "source": "https://www.tif.ne.jp/",
+      "spots": [
+        {
+          "name": "大内宿の町並み",
+          "access": "会津若松駅方面からバス"
+        },
+        {
+          "name": "大内宿町並み展示館",
+          "access": "徒歩"
+        },
+        {
+          "name": "高倉神社",
+          "access": "徒歩"
+        },
+        {
+          "name": "見晴台",
+          "access": "徒歩"
+        }
+      ]
     },
     {
       "id": "ominato-sta",
@@ -4207,7 +4671,25 @@
       ],
       "lat": 36.575,
       "lon": 137.6,
-      "source": "https://www.alpen-route.com/"
+      "source": "https://www.alpen-route.com/",
+      "spots": [
+        {
+          "name": "室堂",
+          "access": "立山駅からケーブルカー・高原バス"
+        },
+        {
+          "name": "黒部ダム",
+          "access": "立山黒部アルペンルート"
+        },
+        {
+          "name": "大観峰",
+          "access": "立山黒部アルペンルート"
+        },
+        {
+          "name": "みくりが池",
+          "access": "室堂から徒歩"
+        }
+      ]
     },
     {
       "id": "tsubata-sta",
@@ -4444,7 +4926,25 @@
       ],
       "lat": 36.248,
       "lon": 137.637,
-      "source": "https://www.kamikochi.or.jp/"
+      "source": "https://www.kamikochi.or.jp/",
+      "spots": [
+        {
+          "name": "河童橋",
+          "access": "上高地バスターミナルから徒歩"
+        },
+        {
+          "name": "大正池",
+          "access": "徒歩・路線バス"
+        },
+        {
+          "name": "明神池",
+          "access": "徒歩"
+        },
+        {
+          "name": "田代池",
+          "access": "徒歩"
+        }
+      ]
     },
     {
       "id": "ogaki-sta",
@@ -4510,7 +5010,21 @@
       ],
       "lat": 35.49,
       "lon": 137.5,
-      "source": "https://railway.jr-central.co.jp/"
+      "source": "https://railway.jr-central.co.jp/",
+      "nearbyPlaces": [
+        {
+          "name": "馬籠宿",
+          "access": "駅から路線バス"
+        },
+        {
+          "name": "苗木城跡",
+          "access": "路線バス・車"
+        },
+        {
+          "name": "中津川宿・中山道",
+          "access": "市街地から徒歩"
+        }
+      ]
     },
     {
       "id": "atami-sta",
@@ -4639,7 +5153,25 @@
       ],
       "lat": 36.815,
       "lon": 137.584,
-      "source": "https://www.kurobe-unazuki.jp/"
+      "source": "https://www.kurobe-unazuki.jp/",
+      "spots": [
+        {
+          "name": "宇奈月温泉街",
+          "access": "宇奈月温泉駅から徒歩"
+        },
+        {
+          "name": "黒部峡谷鉄道",
+          "access": "宇奈月駅から乗車"
+        },
+        {
+          "name": "宇奈月ダム",
+          "access": "徒歩・遊歩道"
+        },
+        {
+          "name": "セレネ美術館",
+          "access": "温泉街から徒歩"
+        }
+      ]
     },
     {
       "id": "yudanaka-sta",
@@ -4654,22 +5186,21 @@
       ],
       "lat": 36.7444,
       "lon": 138.4145,
-      "source": "https://www.nagaden-net.co.jp/"
-    },
-    {
-      "id": "jigokudani-area",
-      "name": "地獄谷野猿公苑",
-      "type": "destination",
-      "prefecture": "長野県",
-      "city": "山ノ内町",
-      "region": "甲信",
-      "operator": "観光地",
-      "lines": [
-        "湯田中駅からバス・徒歩"
-      ],
-      "lat": 36.7321,
-      "lon": 138.4625,
-      "source": "https://jigokudani-yaenkoen.co.jp/"
+      "source": "https://www.nagaden-net.co.jp/",
+      "nearbyPlaces": [
+        {
+          "name": "地獄谷野猿公苑",
+          "access": "路線バス＋徒歩"
+        },
+        {
+          "name": "渋温泉",
+          "access": "路線バス・徒歩"
+        },
+        {
+          "name": "湯田中渋温泉郷",
+          "access": "徒歩・路線バス"
+        }
+      ]
     },
     {
       "id": "togakushi-area",
@@ -4684,22 +5215,25 @@
       ],
       "lat": 36.7428,
       "lon": 138.0855,
-      "source": "https://www.togakushi-jinja.jp/"
-    },
-    {
-      "id": "magome-area",
-      "name": "馬籠宿",
-      "type": "destination",
-      "prefecture": "岐阜県",
-      "city": "中津川市",
-      "region": "東海",
-      "operator": "観光地",
-      "lines": [
-        "中津川駅からバス"
-      ],
-      "lat": 35.5264,
-      "lon": 137.5682,
-      "source": "https://www.kankou-gifu.jp/"
+      "source": "https://www.togakushi-jinja.jp/",
+      "spots": [
+        {
+          "name": "戸隠神社奥社",
+          "access": "長野駅から路線バス・徒歩"
+        },
+        {
+          "name": "戸隠神社中社",
+          "access": "路線バス・徒歩"
+        },
+        {
+          "name": "戸隠そばの店",
+          "access": "徒歩・路線バス"
+        },
+        {
+          "name": "鏡池",
+          "access": "路線バス・徒歩"
+        }
+      ]
     },
     {
       "id": "shin-hotaka-area",
@@ -4714,7 +5248,21 @@
       ],
       "lat": 36.2895,
       "lon": 137.5873,
-      "source": "https://shinhotaka-ropeway.jp/"
+      "source": "https://shinhotaka-ropeway.jp/",
+      "spots": [
+        {
+          "name": "新穂高ロープウェイ",
+          "access": "高山駅から路線バス"
+        },
+        {
+          "name": "奥飛騨温泉郷",
+          "access": "路線バス・車"
+        },
+        {
+          "name": "北アルプスの山岳景観",
+          "access": "ロープウェイ・登山道"
+        }
+      ]
     },
     {
       "id": "fuji-sta",
@@ -4749,22 +5297,21 @@
       "walkAreas": [
         "富士山本宮浅間大社",
         "富士宮市街"
-      ]
-    },
-    {
-      "id": "shiraito-falls-area",
-      "name": "白糸の滝",
-      "type": "destination",
-      "prefecture": "静岡県",
-      "city": "富士宮市",
-      "region": "東海",
-      "operator": "観光地",
-      "lines": [
-        "富士宮駅から路線バス"
       ],
-      "lat": 35.3121,
-      "lon": 138.5881,
-      "source": "https://www.city.fujinomiya.lg.jp/"
+      "nearbyPlaces": [
+        {
+          "name": "白糸の滝",
+          "access": "駅から路線バス"
+        },
+        {
+          "name": "田貫湖",
+          "access": "路線バス・車"
+        },
+        {
+          "name": "富士山本宮浅間大社",
+          "access": "駅から徒歩"
+        }
+      ]
     },
     {
       "id": "shuzenji-sta",
@@ -7109,12 +7656,27 @@
       "lat": 26.59126,
       "lon": 127.97655,
       "source": "https://www.city.nago.okinawa.jp/about/access/",
-      "walkAreas": [
-        "名護市街・名護城公園",
-        "沖縄美ら海水族館",
-        "備瀬のフクギ並木",
-        "今帰仁城跡",
-        "古宇利島"
+      "spots": [
+        {
+          "name": "沖縄美ら海水族館",
+          "access": "名護から路線バス"
+        },
+        {
+          "name": "備瀬のフクギ並木",
+          "access": "本部方面の路線バス"
+        },
+        {
+          "name": "今帰仁城跡",
+          "access": "路線バス・車"
+        },
+        {
+          "name": "古宇利島",
+          "access": "路線バス・車"
+        },
+        {
+          "name": "名護市街・名護城公園",
+          "access": "徒歩・市内交通"
+        }
       ]
     },
     {
@@ -7326,9 +7888,19 @@
       "lat": 32.9844139,
       "lon": 132.9439889,
       "source": "https://github.com/Seo-4d696b75/station_database",
-      "walkAreas": [
-        "四万十市街",
-        "四万十川・佐田沈下橋（バス・レンタサイクル）"
+      "nearbyPlaces": [
+        {
+          "name": "四万十川",
+          "access": "市内路線バス・レンタサイクル"
+        },
+        {
+          "name": "佐田沈下橋",
+          "access": "路線バス・レンタサイクル・車"
+        },
+        {
+          "name": "四万十川学遊館",
+          "access": "市内交通・車"
+        }
       ]
     },
     {
@@ -7386,9 +7958,15 @@
       "lat": 35.53444,
       "lon": 135.199975,
       "source": "https://github.com/Seo-4d696b75/station_database",
-      "walkAreas": [
-        "宮津市街",
-        "天橋立方面アクセス"
+      "nearbyPlaces": [
+        {
+          "name": "天橋立",
+          "access": "京都丹後鉄道で天橋立駅へ／路線バス"
+        },
+        {
+          "name": "宮津市街・宮津港",
+          "access": "駅から徒歩"
+        }
       ]
     },
     {
@@ -7444,8 +8022,19 @@
       "lat": 31.8184243,
       "lon": 130.8369114,
       "source": "https://github.com/Seo-4d696b75/station_database",
-      "walkAreas": [
-        "霧島温泉郷方面アクセス"
+      "nearbyPlaces": [
+        {
+          "name": "霧島神宮",
+          "access": "駅から路線バス"
+        },
+        {
+          "name": "霧島温泉郷",
+          "access": "駅から路線バス・車"
+        },
+        {
+          "name": "霧島神話の里公園",
+          "access": "周辺路線バス・車"
+        }
       ]
     },
     {
@@ -7461,22 +8050,25 @@
       ],
       "lat": 35.109,
       "lon": 132.442,
-      "source": "https://www.ginzan-wm.jp/"
-    },
-    {
-      "id": "kirishima-jingu-area",
-      "name": "霧島神宮",
-      "type": "destination",
-      "prefecture": "鹿児島県",
-      "city": "霧島市",
-      "region": "九州",
-      "operator": "観光エリア",
-      "lines": [
-        "霧島神宮駅から路線バス"
-      ],
-      "lat": 31.859785,
-      "lon": 130.874191,
-      "source": "https://kirishimajingu.or.jp/"
+      "source": "https://www.ginzan-wm.jp/",
+      "spots": [
+        {
+          "name": "石見銀山遺跡",
+          "access": "大田市駅・仁万駅から路線バス"
+        },
+        {
+          "name": "大森の町並み",
+          "access": "徒歩"
+        },
+        {
+          "name": "龍源寺間歩",
+          "access": "徒歩・路線バス"
+        },
+        {
+          "name": "石見銀山世界遺産センター",
+          "access": "路線バス"
+        }
+      ]
     },
     {
       "id": "tokuyama-sta",
@@ -9224,24 +9816,6 @@
       ]
     },
     {
-      "id": "izumo-bus",
-      "name": "出雲大社アクセスバス",
-      "type": "bus",
-      "stops": [
-        "izumoshi-sta",
-        "izumo-taisha-area"
-      ]
-    },
-    {
-      "id": "tottori-bus",
-      "name": "鳥取砂丘アクセスバス",
-      "type": "bus",
-      "stops": [
-        "tottori-sta",
-        "tottori-sand-area"
-      ]
-    },
-    {
       "id": "miyajima-ferry",
       "name": "宮島航路",
       "type": "ferry",
@@ -9320,15 +9894,6 @@
       "stops": [
         "takamatsu-sta",
         "konpira-area"
-      ]
-    },
-    {
-      "id": "shimanto-bus",
-      "name": "四万十川アクセス",
-      "type": "bus",
-      "stops": [
-        "uwajima-sta",
-        "shimanto-area"
       ]
     },
     {
@@ -10021,30 +10586,12 @@
       ]
     },
     {
-      "id": "jigokudani-access",
-      "name": "地獄谷野猿公苑アクセス",
-      "type": "bus",
-      "stops": [
-        "yudanaka-sta",
-        "jigokudani-area"
-      ]
-    },
-    {
       "id": "togakushi-access",
       "name": "戸隠神社アクセスバス",
       "type": "bus",
       "stops": [
         "nagano-sta",
         "togakushi-area"
-      ]
-    },
-    {
-      "id": "magome-access",
-      "name": "馬籠宿アクセスバス",
-      "type": "bus",
-      "stops": [
-        "nakatsugawa-sta",
-        "magome-area"
       ]
     },
     {
@@ -10064,15 +10611,6 @@
         "fuji-sta",
         "fujinomiya-sta",
         "rail-1140220"
-      ]
-    },
-    {
-      "id": "shiraito-falls-access",
-      "name": "白糸の滝アクセスバス",
-      "type": "bus",
-      "stops": [
-        "fujinomiya-sta",
-        "shiraito-falls-area"
       ]
     },
     {
@@ -10451,15 +10989,6 @@
       "stops": [
         "rail-1161514",
         "miyazu-sta"
-      ]
-    },
-    {
-      "id": "kirishima-jingu-access",
-      "name": "霧島神宮駅〜霧島神宮アクセス",
-      "type": "bus",
-      "stops": [
-        "kirishima-jingu-sta",
-        "kirishima-jingu-area"
       ]
     },
     {
