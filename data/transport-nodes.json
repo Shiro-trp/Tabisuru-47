@@ -4798,7 +4798,9 @@
         "nagaoka-sta",
         "koide-sta",
         "echigoyuzawa-sta",
-        "群馬県方面"
+        "minakami-sta",
+        "shibukawa-sta",
+        "takasaki-sta"
       ]
     },
     {
@@ -4828,7 +4830,7 @@
         "naoetsu-sta",
         "joetsumyoko-sta",
         "myokokogen-sta",
-        "長野県方面"
+        "nagano-sta"
       ]
     },
     {
@@ -4838,7 +4840,7 @@
       "stops": [
         "naoetsu-sta",
         "itoigawa-sta",
-        "富山県方面"
+        "toyama-sta"
       ]
     },
     {
@@ -4860,7 +4862,7 @@
         "tsubamesanjo-sta",
         "nagaoka-sta",
         "echigoyuzawa-sta",
-        "群馬県方面"
+        "takasaki-sta"
       ]
     },
     {
