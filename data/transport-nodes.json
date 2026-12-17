@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "note": "新潟県・北海道・東北地方のゲーム用交通拠点・接続データ。実際の時刻・運賃・運行状況を示すものではない。",
+  "note": "新潟県・北海道・東北地方のゲーム用交通拠点・接続データ。実際の時刻・運賃・運行状況を示すものではない。 全国の途中駅を含む拠点拡充。駅名・位置情報の補助出典：station_database（CC BY 4.0）。",
   "nodes": [
     {
       "id": "niigata-sta",
@@ -1952,7 +1952,10 @@
         "近鉄線"
       ],
       "lat": 34.489,
-      "lon": 136.709
+      "lon": 136.709,
+      "walkAreas": [
+        "伊勢神宮外宮・伊勢市街"
+      ]
     },
     {
       "id": "otsu-sta",
@@ -2027,7 +2030,10 @@
         "奈良線"
       ],
       "lat": 34.681,
-      "lon": 135.818
+      "lon": 135.818,
+      "walkAreas": [
+        "奈良公園・東大寺・ならまち"
+      ]
     },
     {
       "id": "wakayama-sta",
@@ -4815,6 +4821,3433 @@
       "walkAreas": [
         "修善寺温泉街"
       ]
+    },
+    {
+      "id": "rail-1111539",
+      "name": "問寒別駅",
+      "type": "station",
+      "prefecture": "北海道",
+      "city": "天塩郡幌延町",
+      "region": "北海道",
+      "operator": "JR北海道",
+      "lines": [
+        "JR宗谷本線"
+      ],
+      "lat": 44.91233,
+      "lon": 142.025562,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1111618",
+      "name": "白滝駅",
+      "type": "station",
+      "prefecture": "北海道",
+      "city": "紋別郡遠軽町",
+      "region": "北海道",
+      "operator": "JR北海道",
+      "lines": [
+        "JR石北本線"
+      ],
+      "lat": 43.884435,
+      "lon": 143.180795,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1120425",
+      "name": "風合瀬駅",
+      "type": "station",
+      "prefecture": "青森県",
+      "city": "西津軽郡深浦町",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "JR五能線"
+      ],
+      "lat": 40.731826,
+      "lon": 139.99432,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1120253",
+      "name": "津軽湯の沢駅",
+      "type": "station",
+      "prefecture": "青森県",
+      "city": "平川市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "JR奥羽本線(新庄～青森)"
+      ],
+      "lat": 40.441879,
+      "lon": 140.632055,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1121011",
+      "name": "ゆだ高原駅",
+      "type": "station",
+      "prefecture": "岩手県",
+      "city": "和賀郡西和賀町",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "JR北上線"
+      ],
+      "lat": 39.301074,
+      "lon": 140.737205,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-9920833",
+      "name": "田野畑駅",
+      "type": "station",
+      "prefecture": "岩手県",
+      "city": "下閉伊郡田野畑村",
+      "region": "東北",
+      "operator": "鉄道事業者",
+      "lines": [
+        "三陸鉄道リアス線"
+      ],
+      "lat": 39.934276,
+      "lon": 141.933847,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1120914",
+      "name": "遠野駅",
+      "type": "station",
+      "prefecture": "岩手県",
+      "city": "遠野市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "JR釜石線(銀河ドリームライン釜石線)"
+      ],
+      "lat": 39.332529,
+      "lon": 141.53072,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1120619",
+      "name": "宿戸駅",
+      "type": "station",
+      "prefecture": "岩手県",
+      "city": "九戸郡洋野町",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "JR八戸線"
+      ],
+      "lat": 40.366129,
+      "lon": 141.746683,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1121310",
+      "name": "川内（岩手）駅",
+      "type": "station",
+      "prefecture": "岩手県",
+      "city": "宮古市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "JR山田線"
+      ],
+      "lat": 39.640744,
+      "lon": 141.597548,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-9920802",
+      "name": "陸前赤崎駅",
+      "type": "station",
+      "prefecture": "岩手県",
+      "city": "大船渡市",
+      "region": "東北",
+      "operator": "鉄道事業者",
+      "lines": [
+        "三陸鉄道リアス線"
+      ],
+      "lat": 39.068623,
+      "lon": 141.741086,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1123165",
+      "name": "有壁駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "栗原市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "JR東北本線(黒磯～利府・盛岡)"
+      ],
+      "lat": 38.867371,
+      "lon": 141.120994,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1123024",
+      "name": "山下（宮城）駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "亘理郡山元町",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "JR常磐線(いわき～仙台)"
+      ],
+      "lat": 37.966472,
+      "lon": 140.888993,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1123160",
+      "name": "新田（宮城）駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "登米市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "JR東北本線(黒磯～利府・盛岡)"
+      ],
+      "lat": 38.711475,
+      "lon": 141.119428,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1123135",
+      "name": "船岡（宮城）駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "柴田郡柴田町",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "JR東北本線(黒磯～利府・盛岡)"
+      ],
+      "lat": 38.059298,
+      "lon": 140.767366,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1121444",
+      "name": "小砂川駅",
+      "type": "station",
+      "prefecture": "秋田県",
+      "city": "にかほ市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "JR羽越本線"
+      ],
+      "lat": 39.137507,
+      "lon": 139.885692,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1120241",
+      "name": "東能代駅",
+      "type": "station",
+      "prefecture": "秋田県",
+      "city": "能代市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "JR奥羽本線(新庄～青森)"
+      ],
+      "lat": 40.191579,
+      "lon": 140.065746,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1121450",
+      "name": "羽後本荘駅",
+      "type": "station",
+      "prefecture": "秋田県",
+      "city": "由利本荘市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "JR羽越本線"
+      ],
+      "lat": 39.386877,
+      "lon": 140.057632,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1120208",
+      "name": "院内駅",
+      "type": "station",
+      "prefecture": "秋田県",
+      "city": "湯沢市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "JR奥羽本線(新庄～青森)"
+      ],
+      "lat": 39.049706,
+      "lon": 140.4138,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1121454",
+      "name": "岩城みなと駅",
+      "type": "station",
+      "prefecture": "秋田県",
+      "city": "由利本荘市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "JR羽越本線"
+      ],
+      "lat": 39.545487,
+      "lon": 140.055122,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1121915",
+      "name": "小国駅",
+      "type": "station",
+      "prefecture": "山形県",
+      "city": "西置賜郡小国町",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "JR米坂線"
+      ],
+      "lat": 38.061422,
+      "lon": 139.750167,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1121425",
+      "name": "あつみ温泉駅",
+      "type": "station",
+      "prefecture": "山形県",
+      "city": "鶴岡市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "JR羽越本線"
+      ],
+      "lat": 38.624217,
+      "lon": 139.587955,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1120206",
+      "name": "大滝駅",
+      "type": "station",
+      "prefecture": "山形県",
+      "city": "最上郡真室川町",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "JR奥羽本線(新庄～青森)"
+      ],
+      "lat": 38.971485,
+      "lon": 140.320199,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1122118",
+      "name": "赤倉温泉駅",
+      "type": "station",
+      "prefecture": "山形県",
+      "city": "最上郡最上町",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "JR陸羽東線(奥の細道湯けむりライン)"
+      ],
+      "lat": 38.730535,
+      "lon": 140.553647,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1121612",
+      "name": "赤湯駅",
+      "type": "station",
+      "prefecture": "山形県",
+      "city": "南陽市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "JR奥羽本線(山形線)(福島～新庄)"
+      ],
+      "lat": 38.047081,
+      "lon": 140.148978,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1122728",
+      "name": "只見駅",
+      "type": "station",
+      "prefecture": "福島県",
+      "city": "南会津郡只見町",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "JR只見線"
+      ],
+      "lat": 37.350239,
+      "lon": 139.314783,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-9921621",
+      "name": "会津高原尾瀬口駅",
+      "type": "station",
+      "prefecture": "福島県",
+      "city": "南会津郡南会津町",
+      "region": "東北",
+      "operator": "鉄道事業者",
+      "lines": [
+        "会津鉄道"
+      ],
+      "lat": 37.090026,
+      "lon": 139.705153,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1123011",
+      "name": "大野駅",
+      "type": "station",
+      "prefecture": "福島県",
+      "city": "双葉郡大熊町",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "JR常磐線(いわき～仙台)"
+      ],
+      "lat": 37.409367,
+      "lon": 140.984163,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1122613",
+      "name": "徳沢駅",
+      "type": "station",
+      "prefecture": "福島県",
+      "city": "耶麻郡西会津町",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "JR磐越西線(森と水とロマンの鉄道)"
+      ],
+      "lat": 37.666876,
+      "lon": 139.602879,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1123016",
+      "name": "磐城太田駅",
+      "type": "station",
+      "prefecture": "福島県",
+      "city": "南相馬市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "JR常磐線(いわき～仙台)"
+      ],
+      "lat": 37.605114,
+      "lon": 140.991407,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1122714",
+      "name": "滝谷（福島）駅",
+      "type": "station",
+      "prefecture": "福島県",
+      "city": "河沼郡柳津町",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "JR只見線"
+      ],
+      "lat": 37.494315,
+      "lon": 139.69799,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1122929",
+      "name": "大津港駅",
+      "type": "station",
+      "prefecture": "茨城県",
+      "city": "北茨城市",
+      "region": "関東",
+      "operator": "JR東日本",
+      "lines": [
+        "JR常磐線(取手～いわき)"
+      ],
+      "lat": 36.846085,
+      "lon": 140.778001,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1133911",
+      "name": "羽黒（茨城）駅",
+      "type": "station",
+      "prefecture": "茨城県",
+      "city": "桜川市",
+      "region": "関東",
+      "operator": "JR東日本",
+      "lines": [
+        "JR水戸線"
+      ],
+      "lat": 36.355292,
+      "lon": 140.142947,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-2100307",
+      "name": "柳生駅",
+      "type": "station",
+      "prefecture": "埼玉県",
+      "city": "北埼玉郡北川辺町",
+      "region": "関東",
+      "operator": "鉄道事業者",
+      "lines": [
+        "東武日光線"
+      ],
+      "lat": 36.206756,
+      "lon": 139.659645,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-9930908",
+      "name": "八潮駅",
+      "type": "station",
+      "prefecture": "埼玉県",
+      "city": "八潮市",
+      "region": "関東",
+      "operator": "鉄道事業者",
+      "lines": [
+        "つくばエクスプレス"
+      ],
+      "lat": 35.807905,
+      "lon": 139.845017,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1132321",
+      "name": "神保原駅",
+      "type": "station",
+      "prefecture": "埼玉県",
+      "city": "児玉郡上里町",
+      "region": "関東",
+      "operator": "JR東日本",
+      "lines": [
+        "JR高崎線"
+      ],
+      "lat": 36.25359,
+      "lon": 139.149172,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1132412",
+      "name": "八積駅",
+      "type": "station",
+      "prefecture": "千葉県",
+      "city": "長生郡長生村",
+      "region": "関東",
+      "operator": "JR東日本",
+      "lines": [
+        "JR外房線"
+      ],
+      "lat": 35.403971,
+      "lon": 140.345367,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1131113",
+      "name": "相模湖駅",
+      "type": "station",
+      "prefecture": "神奈川県",
+      "city": "相模原市",
+      "region": "関東",
+      "operator": "JR東日本",
+      "lines": [
+        "JR中央本線(東京～塩尻)"
+      ],
+      "lat": 35.617335,
+      "lon": 139.1885,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1130120",
+      "name": "湯河原駅",
+      "type": "station",
+      "prefecture": "神奈川県",
+      "city": "足柄下郡湯河原町",
+      "region": "関東",
+      "operator": "JR東日本",
+      "lines": [
+        "JR東海道本線(東京～熱海)"
+      ],
+      "lat": 35.146178,
+      "lon": 139.102142,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1141636",
+      "name": "猪谷駅",
+      "type": "station",
+      "prefecture": "富山県",
+      "city": "富山市",
+      "region": "北陸",
+      "operator": "JR東海",
+      "lines": [
+        "JR高山本線"
+      ],
+      "lat": 36.471625,
+      "lon": 137.237975,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-9942514",
+      "name": "滑川駅",
+      "type": "station",
+      "prefecture": "富山県",
+      "city": "滑川市",
+      "region": "北陸",
+      "operator": "JR西日本",
+      "lines": [
+        "JR北陸本線(富山～直江津)"
+      ],
+      "lat": 36.769318,
+      "lon": 137.348666,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-9942520",
+      "name": "入善駅",
+      "type": "station",
+      "prefecture": "富山県",
+      "city": "下新川郡入善町",
+      "region": "北陸",
+      "operator": "JR西日本",
+      "lines": [
+        "JR北陸本線(富山～直江津)"
+      ],
+      "lat": 36.941296,
+      "lon": 137.499,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-9942516",
+      "name": "魚津駅",
+      "type": "station",
+      "prefecture": "富山県",
+      "city": "魚津市",
+      "region": "北陸",
+      "operator": "JR西日本",
+      "lines": [
+        "JR北陸本線(富山～直江津)"
+      ],
+      "lat": 36.82642,
+      "lon": 137.405693,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1141911",
+      "name": "南羽咋駅",
+      "type": "station",
+      "prefecture": "石川県",
+      "city": "羽咋市",
+      "region": "北陸",
+      "operator": "JR西日本",
+      "lines": [
+        "JR七尾線"
+      ],
+      "lat": 36.870324,
+      "lon": 136.774631,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-9941807",
+      "name": "穴水駅",
+      "type": "station",
+      "prefecture": "石川県",
+      "city": "鳳珠郡穴水町",
+      "region": "北陸",
+      "operator": "鉄道事業者",
+      "lines": [
+        "のと鉄道七尾線"
+      ],
+      "lat": 37.228015,
+      "lon": 136.904592,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1141511",
+      "name": "新疋田駅",
+      "type": "station",
+      "prefecture": "福井県",
+      "city": "敦賀市",
+      "region": "北陸",
+      "operator": "JR西日本",
+      "lines": [
+        "JR北陸本線(米原～敦賀)"
+      ],
+      "lat": 35.594239,
+      "lon": 136.100558,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1140220",
+      "name": "下部温泉駅",
+      "type": "station",
+      "prefecture": "山梨県",
+      "city": "南巨摩郡身延町",
+      "region": "甲信",
+      "operator": "JR東海",
+      "lines": [
+        "JR身延線"
+      ],
+      "lat": 35.425751,
+      "lon": 138.472359,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1131139",
+      "name": "小淵沢駅",
+      "type": "station",
+      "prefecture": "山梨県",
+      "city": "北杜市",
+      "region": "甲信",
+      "operator": "JR東日本",
+      "lines": [
+        "JR中央本線(東京～塩尻)"
+      ],
+      "lat": 35.863808,
+      "lon": 138.316351,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1140212",
+      "name": "十島駅",
+      "type": "station",
+      "prefecture": "山梨県",
+      "city": "南巨摩郡南部町",
+      "region": "甲信",
+      "operator": "JR東海",
+      "lines": [
+        "JR身延線"
+      ],
+      "lat": 35.230153,
+      "lon": 138.515802,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1131129",
+      "name": "石和温泉駅",
+      "type": "station",
+      "prefecture": "山梨県",
+      "city": "笛吹市",
+      "region": "甲信",
+      "operator": "JR東日本",
+      "lines": [
+        "JR中央本線(東京～塩尻)"
+      ],
+      "lat": 35.657603,
+      "lon": 138.634577,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1131115",
+      "name": "上野原駅",
+      "type": "station",
+      "prefecture": "山梨県",
+      "city": "上野原市",
+      "region": "甲信",
+      "operator": "JR東日本",
+      "lines": [
+        "JR中央本線(東京～塩尻)"
+      ],
+      "lat": 35.618747,
+      "lon": 139.115787,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1141123",
+      "name": "田立駅",
+      "type": "station",
+      "prefecture": "長野県",
+      "city": "木曽郡南木曽町",
+      "region": "甲信",
+      "operator": "JR東海",
+      "lines": [
+        "JR中央本線(名古屋～塩尻)"
+      ],
+      "lat": 35.588281,
+      "lon": 137.54893,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1140716",
+      "name": "平滝駅",
+      "type": "station",
+      "prefecture": "長野県",
+      "city": "下水内郡栄村",
+      "region": "甲信",
+      "operator": "JR東日本",
+      "lines": [
+        "JR飯山線"
+      ],
+      "lat": 36.986041,
+      "lon": 138.533723,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1141131",
+      "name": "木曽福島駅",
+      "type": "station",
+      "prefecture": "長野県",
+      "city": "木曽郡木曽町",
+      "region": "甲信",
+      "operator": "JR東海",
+      "lines": [
+        "JR中央本線(名古屋～塩尻)"
+      ],
+      "lat": 35.843669,
+      "lon": 137.69343,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1141210",
+      "name": "聖高原駅",
+      "type": "station",
+      "prefecture": "長野県",
+      "city": "東筑摩郡麻績村",
+      "region": "甲信",
+      "operator": "JR東日本",
+      "lines": [
+        "JR篠ノ井線"
+      ],
+      "lat": 36.455069,
+      "lon": 138.047603,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1131140",
+      "name": "信濃境駅",
+      "type": "station",
+      "prefecture": "長野県",
+      "city": "諏訪郡富士見町",
+      "region": "甲信",
+      "operator": "JR東日本",
+      "lines": [
+        "JR中央本線(東京～塩尻)"
+      ],
+      "lat": 35.884952,
+      "lon": 138.275419,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1141635",
+      "name": "杉原駅",
+      "type": "station",
+      "prefecture": "岐阜県",
+      "city": "飛騨市",
+      "region": "東海",
+      "operator": "JR東海",
+      "lines": [
+        "JR高山本線"
+      ],
+      "lat": 36.415806,
+      "lon": 137.192102,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1141115",
+      "name": "瑞浪駅",
+      "type": "station",
+      "prefecture": "岐阜県",
+      "city": "瑞浪市",
+      "region": "東海",
+      "operator": "JR東海",
+      "lines": [
+        "JR中央本線(名古屋～塩尻)"
+      ],
+      "lat": 35.369081,
+      "lon": 137.252017,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1141613",
+      "name": "白川口駅",
+      "type": "station",
+      "prefecture": "岐阜県",
+      "city": "加茂郡白川町",
+      "region": "東海",
+      "operator": "JR東海",
+      "lines": [
+        "JR高山本線"
+      ],
+      "lat": 35.579345,
+      "lon": 137.184824,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1141631",
+      "name": "飛騨細江駅",
+      "type": "station",
+      "prefecture": "岐阜県",
+      "city": "飛騨市",
+      "region": "東海",
+      "operator": "JR東海",
+      "lines": [
+        "JR高山本線"
+      ],
+      "lat": 36.260926,
+      "lon": 137.146029,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1141622",
+      "name": "飛騨小坂駅",
+      "type": "station",
+      "prefecture": "岐阜県",
+      "city": "下呂市",
+      "region": "東海",
+      "operator": "JR東海",
+      "lines": [
+        "JR高山本線"
+      ],
+      "lat": 35.950749,
+      "lon": 137.257084,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1141112",
+      "name": "古虎渓駅",
+      "type": "station",
+      "prefecture": "岐阜県",
+      "city": "多治見市",
+      "region": "東海",
+      "operator": "JR東海",
+      "lines": [
+        "JR中央本線(名古屋～塩尻)"
+      ],
+      "lat": 35.302955,
+      "lon": 137.101011,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1150208",
+      "name": "新所原駅",
+      "type": "station",
+      "prefecture": "静岡県",
+      "city": "湖西市",
+      "region": "東海",
+      "operator": "JR東海",
+      "lines": [
+        "JR東海道本線(浜松～岐阜)"
+      ],
+      "lat": 34.723205,
+      "lon": 137.484399,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1150124",
+      "name": "六合駅",
+      "type": "station",
+      "prefecture": "静岡県",
+      "city": "島田市",
+      "region": "東海",
+      "operator": "JR東海",
+      "lines": [
+        "JR東海道本線(熱海～浜松)"
+      ],
+      "lat": 34.836436,
+      "lon": 138.203502,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1150135",
+      "name": "御厨（静岡）駅",
+      "type": "station",
+      "prefecture": "静岡県",
+      "city": "磐田市",
+      "region": "東海",
+      "operator": "JR東海",
+      "lines": [
+        "JR東海道本線(熱海～浜松)"
+      ],
+      "lat": 34.718447,
+      "lon": 137.885343,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1150221",
+      "name": "安城駅",
+      "type": "station",
+      "prefecture": "愛知県",
+      "city": "安城市",
+      "region": "東海",
+      "operator": "JR東海",
+      "lines": [
+        "JR東海道本線(浜松～岐阜)"
+      ],
+      "lat": 34.959986,
+      "lon": 137.08716,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1141111",
+      "name": "定光寺駅",
+      "type": "station",
+      "prefecture": "愛知県",
+      "city": "春日井市",
+      "region": "東海",
+      "operator": "JR東海",
+      "lines": [
+        "JR中央本線(名古屋～塩尻)"
+      ],
+      "lat": 35.278015,
+      "lon": 137.080981,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1150238",
+      "name": "木曽川駅",
+      "type": "station",
+      "prefecture": "愛知県",
+      "city": "一宮市",
+      "region": "東海",
+      "operator": "JR東海",
+      "lines": [
+        "JR東海道本線(浜松～岐阜)"
+      ],
+      "lat": 35.349319,
+      "lon": 136.780726,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1150229",
+      "name": "笠寺駅",
+      "type": "station",
+      "prefecture": "愛知県",
+      "city": "名古屋市",
+      "region": "東海",
+      "operator": "JR東海",
+      "lines": [
+        "JR東海道本線(浜松～岐阜)"
+      ],
+      "lat": 35.095113,
+      "lon": 136.926321,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1150216",
+      "name": "三河塩津駅",
+      "type": "station",
+      "prefecture": "愛知県",
+      "city": "蒲郡市",
+      "region": "東海",
+      "operator": "JR東海",
+      "lines": [
+        "JR東海道本線(浜松～岐阜)"
+      ],
+      "lat": 34.825295,
+      "lon": 137.201261,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1141110",
+      "name": "高蔵寺駅",
+      "type": "station",
+      "prefecture": "愛知県",
+      "city": "春日井市",
+      "region": "東海",
+      "operator": "JR東海",
+      "lines": [
+        "JR中央本線(名古屋～塩尻)"
+      ],
+      "lat": 35.26434,
+      "lon": 137.043766,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1150226",
+      "name": "大府駅",
+      "type": "station",
+      "prefecture": "愛知県",
+      "city": "大府市",
+      "region": "東海",
+      "operator": "JR東海",
+      "lines": [
+        "JR東海道本線(浜松～岐阜)"
+      ],
+      "lat": 35.008665,
+      "lon": 136.961727,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1141107",
+      "name": "勝川駅",
+      "type": "station",
+      "prefecture": "愛知県",
+      "city": "春日井市",
+      "region": "東海",
+      "operator": "JR東海",
+      "lines": [
+        "JR中央本線(名古屋～塩尻)"
+      ],
+      "lat": 35.22982,
+      "lon": 136.956285,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1141510",
+      "name": "近江塩津駅",
+      "type": "station",
+      "prefecture": "滋賀県",
+      "city": "長浜市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR北陸本線(米原～敦賀)"
+      ],
+      "lat": 35.53978,
+      "lon": 136.151236,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1160105",
+      "name": "稲枝駅",
+      "type": "station",
+      "prefecture": "滋賀県",
+      "city": "彦根市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR東海道本線(琵琶湖線)(米原～京都)"
+      ],
+      "lat": 35.203312,
+      "lon": 136.194469,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1150309",
+      "name": "柏原（滋賀）駅",
+      "type": "station",
+      "prefecture": "滋賀県",
+      "city": "米原市",
+      "region": "近畿",
+      "operator": "JR東海",
+      "lines": [
+        "JR東海道本線(岐阜～美濃赤坂・米原)"
+      ],
+      "lat": 35.344593,
+      "lon": 136.402767,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1160109",
+      "name": "篠原（滋賀）駅",
+      "type": "station",
+      "prefecture": "滋賀県",
+      "city": "近江八幡市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR東海道本線(琵琶湖線)(米原～京都)"
+      ],
+      "lat": 35.099203,
+      "lon": 136.071679,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1141505",
+      "name": "虎姫駅",
+      "type": "station",
+      "prefecture": "滋賀県",
+      "city": "長浜市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR北陸本線(米原～敦賀)"
+      ],
+      "lat": 35.424539,
+      "lon": 136.257385,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-100215",
+      "name": "米原駅",
+      "type": "station",
+      "prefecture": "滋賀県",
+      "city": "米原市",
+      "region": "近畿",
+      "operator": "JR東海",
+      "lines": [
+        "東海道新幹線",
+        "JR東海道本線(岐阜～美濃赤坂・米原)",
+        "JR東海道本線(琵琶湖線)(米原～京都)"
+      ],
+      "lat": 35.314657,
+      "lon": 136.289992,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1151111",
+      "name": "草津（滋賀）駅",
+      "type": "station",
+      "prefecture": "滋賀県",
+      "city": "草津市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR東海道本線(琵琶湖線)(米原～京都)"
+      ],
+      "lat": 35.022913,
+      "lon": 135.962744,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1160107",
+      "name": "安土駅",
+      "type": "station",
+      "prefecture": "滋賀県",
+      "city": "近江八幡市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR東海道本線(琵琶湖線)(米原～京都)"
+      ],
+      "lat": 35.142465,
+      "lon": 136.1335,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161506",
+      "name": "下山（京都）駅",
+      "type": "station",
+      "prefecture": "京都府",
+      "city": "船井郡京丹波町",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陰本線(園部～豊岡)"
+      ],
+      "lat": 35.21226,
+      "lon": 135.422673,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161517",
+      "name": "上夜久野駅",
+      "type": "station",
+      "prefecture": "京都府",
+      "city": "福知山市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陰本線(園部～豊岡)"
+      ],
+      "lat": 35.34182,
+      "lon": 134.931718,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161513",
+      "name": "石原（京都）駅",
+      "type": "station",
+      "prefecture": "京都府",
+      "city": "福知山市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陰本線(園部～豊岡)"
+      ],
+      "lat": 35.300904,
+      "lon": 135.180241,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161412",
+      "name": "千代川駅",
+      "type": "station",
+      "prefecture": "京都府",
+      "city": "亀岡市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陰本線(嵯峨野線)(京都～園部)"
+      ],
+      "lat": 35.048597,
+      "lon": 135.548293,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161510",
+      "name": "山家駅",
+      "type": "station",
+      "prefecture": "京都府",
+      "city": "綾部市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陰本線(園部～豊岡)"
+      ],
+      "lat": 35.29379,
+      "lon": 135.318618,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1160205",
+      "name": "山崎（京都）駅",
+      "type": "station",
+      "prefecture": "京都府",
+      "city": "乙訓郡大山崎町",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR東海道本線(京都線)(京都～大阪)"
+      ],
+      "lat": 34.892257,
+      "lon": 135.679124,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161502",
+      "name": "船岡（京都）駅",
+      "type": "station",
+      "prefecture": "京都府",
+      "city": "南丹市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陰本線(園部～豊岡)"
+      ],
+      "lat": 35.133463,
+      "lon": 135.491848,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161515",
+      "name": "上川口駅",
+      "type": "station",
+      "prefecture": "京都府",
+      "city": "福知山市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陰本線(園部～豊岡)"
+      ],
+      "lat": 35.329504,
+      "lon": 135.073284,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161514",
+      "name": "福知山駅",
+      "type": "station",
+      "prefecture": "京都府",
+      "city": "福知山市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陰本線(園部～豊岡)"
+      ],
+      "lat": 35.296143,
+      "lon": 135.118564,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1160119",
+      "name": "山科駅",
+      "type": "station",
+      "prefecture": "京都府",
+      "city": "京都市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR東海道本線(琵琶湖線)(米原～京都)"
+      ],
+      "lat": 34.992636,
+      "lon": 135.816647,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1160217",
+      "name": "JR総持寺駅",
+      "type": "station",
+      "prefecture": "大阪府",
+      "city": "茨木市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR東海道本線(京都線)(京都～大阪)"
+      ],
+      "lat": 34.828611,
+      "lon": 135.577778,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1162626",
+      "name": "日根野駅",
+      "type": "station",
+      "prefecture": "大阪府",
+      "city": "泉佐野市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR関西空港線"
+      ],
+      "lat": 34.39075,
+      "lon": 135.331309,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1160215",
+      "name": "島本駅",
+      "type": "station",
+      "prefecture": "大阪府",
+      "city": "三島郡島本町",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR東海道本線(京都線)(京都～大阪)"
+      ],
+      "lat": 34.881337,
+      "lon": 135.663385,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1160210",
+      "name": "岸辺駅",
+      "type": "station",
+      "prefecture": "大阪府",
+      "city": "吹田市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR東海道本線(京都線)(京都～大阪)"
+      ],
+      "lat": 34.776812,
+      "lon": 135.541613,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1162802",
+      "name": "りんくうタウン駅",
+      "type": "station",
+      "prefecture": "大阪府",
+      "city": "泉佐野市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR関西空港線"
+      ],
+      "lat": 34.410308,
+      "lon": 135.300117,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1160302",
+      "name": "塚本駅",
+      "type": "station",
+      "prefecture": "大阪府",
+      "city": "大阪市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR東海道本線(神戸線)(大阪～神戸)"
+      ],
+      "lat": 34.71271,
+      "lon": 135.468843,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161614",
+      "name": "居組駅",
+      "type": "station",
+      "prefecture": "兵庫県",
+      "city": "美方郡新温泉町",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陰本線(豊岡～米子)"
+      ],
+      "lat": 35.606982,
+      "lon": 134.393736,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1160909",
+      "name": "上郡駅",
+      "type": "station",
+      "prefecture": "兵庫県",
+      "city": "赤穂郡上郡町",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陽本線(姫路～岡山)"
+      ],
+      "lat": 34.865845,
+      "lon": 134.354081,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1160303",
+      "name": "尼崎（JR）駅",
+      "type": "station",
+      "prefecture": "兵庫県",
+      "city": "尼崎市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR東海道本線(神戸線)(大阪～神戸)"
+      ],
+      "lat": 34.731791,
+      "lon": 135.431685,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161518",
+      "name": "梁瀬駅",
+      "type": "station",
+      "prefecture": "兵庫県",
+      "city": "朝来市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陰本線(園部～豊岡)"
+      ],
+      "lat": 35.322796,
+      "lon": 134.880682,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1160813",
+      "name": "魚住駅",
+      "type": "station",
+      "prefecture": "兵庫県",
+      "city": "明石市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陽本線(神戸線)(神戸～姫路)"
+      ],
+      "lat": 34.696401,
+      "lon": 134.906028,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161608",
+      "name": "香住駅",
+      "type": "station",
+      "prefecture": "兵庫県",
+      "city": "美方郡香美町",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陰本線(豊岡～米子)"
+      ],
+      "lat": 35.635344,
+      "lon": 134.62359,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161603",
+      "name": "城崎温泉駅",
+      "type": "station",
+      "prefecture": "兵庫県",
+      "city": "豊岡市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陰本線(豊岡～米子)"
+      ],
+      "lat": 35.623764,
+      "lon": 134.813437,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-100305",
+      "name": "相生（兵庫）駅",
+      "type": "station",
+      "prefecture": "兵庫県",
+      "city": "相生市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陽本線(姫路～岡山)"
+      ],
+      "lat": 34.818052,
+      "lon": 134.47341,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1160822",
+      "name": "須磨海浜公園駅",
+      "type": "station",
+      "prefecture": "兵庫県",
+      "city": "神戸市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陽本線(神戸線)(神戸～姫路)"
+      ],
+      "lat": 34.647185,
+      "lon": 135.126677,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161521",
+      "name": "八鹿駅",
+      "type": "station",
+      "prefecture": "兵庫県",
+      "city": "養父市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陰本線(園部～豊岡)"
+      ],
+      "lat": 35.414287,
+      "lon": 134.781403,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161630",
+      "name": "由良駅",
+      "type": "station",
+      "prefecture": "鳥取県",
+      "city": "東伯郡北栄町",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陰本線(豊岡～米子)"
+      ],
+      "lat": 35.490236,
+      "lon": 133.754367,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1170322",
+      "name": "上石見駅",
+      "type": "station",
+      "prefecture": "鳥取県",
+      "city": "日野郡日南町",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR伯備線"
+      ],
+      "lat": 35.112622,
+      "lon": 133.351273,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161625",
+      "name": "青谷駅",
+      "type": "station",
+      "prefecture": "鳥取県",
+      "city": "鳥取市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陰本線(豊岡～米子)"
+      ],
+      "lat": 35.516228,
+      "lon": 133.995782,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1170328",
+      "name": "江尾駅",
+      "type": "station",
+      "prefecture": "鳥取県",
+      "city": "日野郡江府町",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR伯備線"
+      ],
+      "lat": 35.283043,
+      "lon": 133.484837,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161636",
+      "name": "御来屋駅",
+      "type": "station",
+      "prefecture": "鳥取県",
+      "city": "西伯郡大山町",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陰本線(豊岡～米子)"
+      ],
+      "lat": 35.512234,
+      "lon": 133.502858,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161620",
+      "name": "湖山駅",
+      "type": "station",
+      "prefecture": "鳥取県",
+      "city": "鳥取市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陰本線(豊岡～米子)"
+      ],
+      "lat": 35.513455,
+      "lon": 134.186232,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1170124",
+      "name": "仁万駅",
+      "type": "station",
+      "prefecture": "島根県",
+      "city": "大田市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陰本線(米子～益田)"
+      ],
+      "lat": 35.150972,
+      "lon": 132.403511,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1170102",
+      "name": "安来駅",
+      "type": "station",
+      "prefecture": "島根県",
+      "city": "安来市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陰本線(米子～益田)"
+      ],
+      "lat": 35.427995,
+      "lon": 133.259279,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1170118",
+      "name": "田儀駅",
+      "type": "station",
+      "prefecture": "島根県",
+      "city": "出雲市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陰本線(米子～益田)"
+      ],
+      "lat": 35.275256,
+      "lon": 132.590152,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1170108",
+      "name": "玉造温泉駅",
+      "type": "station",
+      "prefecture": "島根県",
+      "city": "松江市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陰本線(米子～益田)"
+      ],
+      "lat": 35.430891,
+      "lon": 133.011825,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1170121",
+      "name": "大田市駅",
+      "type": "station",
+      "prefecture": "島根県",
+      "city": "大田市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陰本線(米子～益田)"
+      ],
+      "lat": 35.200864,
+      "lon": 132.499343,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1170321",
+      "name": "新郷（岡山）駅",
+      "type": "station",
+      "prefecture": "岡山県",
+      "city": "新見市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR伯備線"
+      ],
+      "lat": 35.082087,
+      "lon": 133.367786,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1160910",
+      "name": "三石駅",
+      "type": "station",
+      "prefecture": "岡山県",
+      "city": "備前市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陽本線(姫路～岡山)"
+      ],
+      "lat": 34.804507,
+      "lon": 134.275416,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1170314",
+      "name": "備中川面駅",
+      "type": "station",
+      "prefecture": "岡山県",
+      "city": "高梁市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR伯備線"
+      ],
+      "lat": 34.850129,
+      "lon": 133.588543,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161011",
+      "name": "笠岡駅",
+      "type": "station",
+      "prefecture": "岡山県",
+      "city": "笠岡市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陽本線(岡山～三原)"
+      ],
+      "lat": 34.504913,
+      "lon": 133.504705,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1160914",
+      "name": "万富駅",
+      "type": "station",
+      "prefecture": "岡山県",
+      "city": "岡山市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陽本線(姫路～岡山)"
+      ],
+      "lat": 34.758256,
+      "lon": 134.080609,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1163425",
+      "name": "新見駅",
+      "type": "station",
+      "prefecture": "岡山県",
+      "city": "新見市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR伯備線"
+      ],
+      "lat": 34.987232,
+      "lon": 133.45674,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1170310",
+      "name": "美袋駅",
+      "type": "station",
+      "prefecture": "岡山県",
+      "city": "総社市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR伯備線"
+      ],
+      "lat": 34.719797,
+      "lon": 133.654388,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1170307",
+      "name": "総社駅",
+      "type": "station",
+      "prefecture": "岡山県",
+      "city": "総社市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR伯備線"
+      ],
+      "lat": 34.673534,
+      "lon": 133.738007,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161131",
+      "name": "寺家駅",
+      "type": "station",
+      "prefecture": "広島県",
+      "city": "東広島市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陽本線(三原～岩国)"
+      ],
+      "lat": 34.439246,
+      "lon": 132.722714,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161019",
+      "name": "糸崎駅",
+      "type": "station",
+      "prefecture": "広島県",
+      "city": "三原市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陽本線(岡山～三原)"
+      ],
+      "lat": 34.392429,
+      "lon": 133.104317,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161017",
+      "name": "東尾道駅",
+      "type": "station",
+      "prefecture": "広島県",
+      "city": "尾道市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陽本線(岡山～三原)"
+      ],
+      "lat": 34.434937,
+      "lon": 133.233168,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161127",
+      "name": "大竹（広島）駅",
+      "type": "station",
+      "prefecture": "広島県",
+      "city": "大竹市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陽本線(三原～岩国)"
+      ],
+      "lat": 34.217565,
+      "lon": 132.223479,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161109",
+      "name": "瀬野駅",
+      "type": "station",
+      "prefecture": "広島県",
+      "city": "広島市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陽本線(三原～岩国)"
+      ],
+      "lat": 34.421994,
+      "lon": 132.59674,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161119",
+      "name": "五日市駅",
+      "type": "station",
+      "prefecture": "広島県",
+      "city": "広島市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陽本線(三原～岩国)"
+      ],
+      "lat": 34.366798,
+      "lon": 132.367717,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161128",
+      "name": "岩国駅",
+      "type": "station",
+      "prefecture": "山口県",
+      "city": "岩国市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陽本線(三原～岩国)",
+        "JR山陽本線(岩国～門司)"
+      ],
+      "lat": 34.171828,
+      "lon": 132.225631,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161215",
+      "name": "櫛ヶ浜駅",
+      "type": "station",
+      "prefecture": "山口県",
+      "city": "周南市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陽本線(岩国～門司)"
+      ],
+      "lat": 34.031002,
+      "lon": 131.829079,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161208",
+      "name": "柳井港駅",
+      "type": "station",
+      "prefecture": "山口県",
+      "city": "柳井市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陽本線(岩国～門司)"
+      ],
+      "lat": 33.958357,
+      "lon": 132.134333,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-100316",
+      "name": "厚狭駅",
+      "type": "station",
+      "prefecture": "山口県",
+      "city": "山陽小野田市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陽本線(岩国～門司)"
+      ],
+      "lat": 34.053361,
+      "lon": 131.159965,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161220",
+      "name": "富海駅",
+      "type": "station",
+      "prefecture": "山口県",
+      "city": "防府市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陽本線(岩国～門司)"
+      ],
+      "lat": 34.048507,
+      "lon": 131.639029,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161211",
+      "name": "岩田駅",
+      "type": "station",
+      "prefecture": "山口県",
+      "city": "光市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陽本線(岩国～門司)"
+      ],
+      "lat": 33.981624,
+      "lon": 131.995285,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1161205",
+      "name": "由宇駅",
+      "type": "station",
+      "prefecture": "山口県",
+      "city": "岩国市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陽本線(岩国～門司)"
+      ],
+      "lat": 34.043279,
+      "lon": 132.213621,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1180116",
+      "name": "大歩危駅",
+      "type": "station",
+      "prefecture": "徳島県",
+      "city": "三好市",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "JR土讃線"
+      ],
+      "lat": 33.8765,
+      "lon": 133.767348,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1180110",
+      "name": "佃駅",
+      "type": "station",
+      "prefecture": "徳島県",
+      "city": "三好市",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "JR土讃線"
+      ],
+      "lat": 34.032439,
+      "lon": 133.857677,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1180221",
+      "name": "阿波大宮駅",
+      "type": "station",
+      "prefecture": "徳島県",
+      "city": "板野郡板野町",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "JR高徳線"
+      ],
+      "lat": 34.178751,
+      "lon": 134.448641,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1180225",
+      "name": "池谷駅",
+      "type": "station",
+      "prefecture": "徳島県",
+      "city": "鳴門市",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "JR高徳線"
+      ],
+      "lat": 34.152783,
+      "lon": 134.529097,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1180114",
+      "name": "阿波川口駅",
+      "type": "station",
+      "prefecture": "徳島県",
+      "city": "三好市",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "JR土讃線"
+      ],
+      "lat": 33.963649,
+      "lon": 133.754634,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1180111",
+      "name": "阿波池田駅",
+      "type": "station",
+      "prefecture": "徳島県",
+      "city": "三好市",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "JR土讃線"
+      ],
+      "lat": 34.026891,
+      "lon": 133.804669,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1180222",
+      "name": "板野駅",
+      "type": "station",
+      "prefecture": "徳島県",
+      "city": "板野郡板野町",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "JR高徳線"
+      ],
+      "lat": 34.141971,
+      "lon": 134.465512,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1180220",
+      "name": "讃岐相生駅",
+      "type": "station",
+      "prefecture": "香川県",
+      "city": "東かがわ市",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "JR高徳線"
+      ],
+      "lat": 34.211977,
+      "lon": 134.424537,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1180621",
+      "name": "観音寺（香川）駅",
+      "type": "station",
+      "prefecture": "香川県",
+      "city": "観音寺市",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "JR予讃線"
+      ],
+      "lat": 34.124508,
+      "lon": 133.655687,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1180214",
+      "name": "讃岐津田駅",
+      "type": "station",
+      "prefecture": "香川県",
+      "city": "さぬき市",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "JR高徳線"
+      ],
+      "lat": 34.288253,
+      "lon": 134.248335,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1180624",
+      "name": "川之江駅",
+      "type": "station",
+      "prefecture": "愛媛県",
+      "city": "四国中央市",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "JR予讃線"
+      ],
+      "lat": 34.014903,
+      "lon": 133.57617,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1180633",
+      "name": "伊予西条駅",
+      "type": "station",
+      "prefecture": "愛媛県",
+      "city": "西条市",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "JR予讃線"
+      ],
+      "lat": 33.912584,
+      "lon": 133.188275,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1180644",
+      "name": "波方駅",
+      "type": "station",
+      "prefecture": "愛媛県",
+      "city": "今治市",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "JR予讃線"
+      ],
+      "lat": 34.095217,
+      "lon": 132.942771,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1180629",
+      "name": "関川駅",
+      "type": "station",
+      "prefecture": "愛媛県",
+      "city": "四国中央市",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "JR予讃線"
+      ],
+      "lat": 33.955791,
+      "lon": 133.392692,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1180649",
+      "name": "大浦駅",
+      "type": "station",
+      "prefecture": "愛媛県",
+      "city": "松山市",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "JR予讃線"
+      ],
+      "lat": 34.000005,
+      "lon": 132.775597,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1180640",
+      "name": "伊予桜井駅",
+      "type": "station",
+      "prefecture": "愛媛県",
+      "city": "今治市",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "JR予讃線"
+      ],
+      "lat": 34.011923,
+      "lon": 133.035522,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1180156",
+      "name": "土佐久礼駅",
+      "type": "station",
+      "prefecture": "高知県",
+      "city": "高岡郡中土佐町",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "JR土讃線"
+      ],
+      "lat": 33.328972,
+      "lon": 133.226483,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1180117",
+      "name": "土佐岩原駅",
+      "type": "station",
+      "prefecture": "高知県",
+      "city": "長岡郡大豊町",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "JR土讃線"
+      ],
+      "lat": 33.822582,
+      "lon": 133.788154,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1180161",
+      "name": "小村神社前駅",
+      "type": "station",
+      "prefecture": "高知県",
+      "city": "高岡郡日高村",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "JR土讃線"
+      ],
+      "lat": 33.539988,
+      "lon": 133.392866,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1180124",
+      "name": "繁藤駅",
+      "type": "station",
+      "prefecture": "高知県",
+      "city": "香美市",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "JR土讃線"
+      ],
+      "lat": 33.680389,
+      "lon": 133.690186,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1180150",
+      "name": "吾桑駅",
+      "type": "station",
+      "prefecture": "高知県",
+      "city": "須崎市",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "JR土讃線"
+      ],
+      "lat": 33.43027,
+      "lon": 133.295588,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1180136",
+      "name": "円行寺口駅",
+      "type": "station",
+      "prefecture": "高知県",
+      "city": "高知市",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "JR土讃線"
+      ],
+      "lat": 33.565816,
+      "lon": 133.520791,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190621",
+      "name": "吉富（福岡）駅",
+      "type": "station",
+      "prefecture": "福岡県",
+      "city": "築上郡吉富町",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR日豊本線(門司港～佐伯)"
+      ],
+      "lat": 33.604465,
+      "lon": 131.174012,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190328",
+      "name": "大牟田駅",
+      "type": "station",
+      "prefecture": "福岡県",
+      "city": "大牟田市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR鹿児島本線(博多～八代)"
+      ],
+      "lat": 33.029754,
+      "lon": 130.443784,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190218",
+      "name": "教育大前駅",
+      "type": "station",
+      "prefecture": "福岡県",
+      "city": "宗像市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR鹿児島本線(下関・門司港～博多)"
+      ],
+      "lat": 33.808215,
+      "lon": 130.590256,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190616",
+      "name": "築城駅",
+      "type": "station",
+      "prefecture": "福岡県",
+      "city": "築上郡築上町",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR日豊本線(門司港～佐伯)"
+      ],
+      "lat": 33.673119,
+      "lon": 131.038069,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190202",
+      "name": "門司港駅",
+      "type": "station",
+      "prefecture": "福岡県",
+      "city": "北九州市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR鹿児島本線(下関・門司港～博多)"
+      ],
+      "lat": 33.945138,
+      "lon": 130.961549,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1191809",
+      "name": "有田駅",
+      "type": "station",
+      "prefecture": "佐賀県",
+      "city": "西松浦郡有田町",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR佐世保線"
+      ],
+      "lat": 33.183779,
+      "lon": 129.881787,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190520",
+      "name": "肥前大浦駅",
+      "type": "station",
+      "prefecture": "佐賀県",
+      "city": "藤津郡太良町",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR長崎本線(鳥栖～長崎)"
+      ],
+      "lat": 32.975043,
+      "lon": 130.207159,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190313",
+      "name": "基山駅",
+      "type": "station",
+      "prefecture": "佐賀県",
+      "city": "三養基郡基山町",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR鹿児島本線(博多～八代)"
+      ],
+      "lat": 33.420945,
+      "lon": 130.532365,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-101201",
+      "name": "武雄温泉駅",
+      "type": "station",
+      "prefecture": "佐賀県",
+      "city": "武雄市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR佐世保線"
+      ],
+      "lat": 33.196151,
+      "lon": 130.022322,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190504",
+      "name": "吉野ヶ里公園駅",
+      "type": "station",
+      "prefecture": "佐賀県",
+      "city": "神埼郡吉野ヶ里町",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR長崎本線(鳥栖～長崎)"
+      ],
+      "lat": 33.324917,
+      "lon": 130.399553,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190512",
+      "name": "江北（佐賀）駅",
+      "type": "station",
+      "prefecture": "佐賀県",
+      "city": "杵島郡江北町",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR佐世保線"
+      ],
+      "lat": 33.21919,
+      "lon": 130.160858,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190516",
+      "name": "肥前浜駅",
+      "type": "station",
+      "prefecture": "佐賀県",
+      "city": "鹿島市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR長崎本線(鳥栖～長崎)"
+      ],
+      "lat": 33.095103,
+      "lon": 130.117079,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190523",
+      "name": "湯江駅",
+      "type": "station",
+      "prefecture": "長崎県",
+      "city": "諫早市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR長崎本線(鳥栖～長崎)"
+      ],
+      "lat": 32.904811,
+      "lon": 130.140614,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-101204",
+      "name": "諫早駅",
+      "type": "station",
+      "prefecture": "長崎県",
+      "city": "諫早市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR長崎本線(鳥栖～長崎)"
+      ],
+      "lat": 32.851018,
+      "lon": 130.041596,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1191810",
+      "name": "三河内駅",
+      "type": "station",
+      "prefecture": "長崎県",
+      "city": "佐世保市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR佐世保線"
+      ],
+      "lat": 33.150268,
+      "lon": 129.82919,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190534",
+      "name": "大草駅",
+      "type": "station",
+      "prefecture": "長崎県",
+      "city": "諫早市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR長崎本線(鳥栖～長崎)"
+      ],
+      "lat": 32.860232,
+      "lon": 129.938972,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190537",
+      "name": "高田（長崎）駅",
+      "type": "station",
+      "prefecture": "長崎県",
+      "city": "西彼杵郡長与町",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR長崎本線(鳥栖～長崎)"
+      ],
+      "lat": 32.819475,
+      "lon": 129.869457,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190531",
+      "name": "肥前古賀駅",
+      "type": "station",
+      "prefecture": "長崎県",
+      "city": "長崎市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR長崎本線(鳥栖～長崎)"
+      ],
+      "lat": 32.798463,
+      "lon": 129.951571,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1191811",
+      "name": "早岐駅",
+      "type": "station",
+      "prefecture": "長崎県",
+      "city": "佐世保市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR佐世保線"
+      ],
+      "lat": 33.134155,
+      "lon": 129.79929,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190349",
+      "name": "八代駅",
+      "type": "station",
+      "prefecture": "熊本県",
+      "city": "八代市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR鹿児島本線(博多～八代)"
+      ],
+      "lat": 32.503805,
+      "lon": 130.621609,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190329",
+      "name": "荒尾（熊本）駅",
+      "type": "station",
+      "prefecture": "熊本県",
+      "city": "荒尾市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR鹿児島本線(博多～八代)"
+      ],
+      "lat": 32.994682,
+      "lon": 130.434717,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1192322",
+      "name": "滝水駅",
+      "type": "station",
+      "prefecture": "熊本県",
+      "city": "阿蘇市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR豊肥本線(阿蘇高原線)"
+      ],
+      "lat": 32.933342,
+      "lon": 131.24263,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190334",
+      "name": "肥後伊倉駅",
+      "type": "station",
+      "prefecture": "熊本県",
+      "city": "玉名市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR鹿児島本線(博多～八代)"
+      ],
+      "lat": 32.913233,
+      "lon": 130.586803,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190344",
+      "name": "松橋駅",
+      "type": "station",
+      "prefecture": "熊本県",
+      "city": "宇城市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR鹿児島本線(博多～八代)"
+      ],
+      "lat": 32.652324,
+      "lon": 130.670588,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190339",
+      "name": "崇城大学前駅",
+      "type": "station",
+      "prefecture": "熊本県",
+      "city": "熊本市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR鹿児島本線(博多～八代)"
+      ],
+      "lat": 32.83102,
+      "lon": 130.694895,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190706",
+      "name": "宗太郎駅",
+      "type": "station",
+      "prefecture": "大分県",
+      "city": "佐伯市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR日豊本線(佐伯～鹿児島中央)"
+      ],
+      "lat": 32.78628,
+      "lon": 131.706735,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190626",
+      "name": "豊前善光寺駅",
+      "type": "station",
+      "prefecture": "大分県",
+      "city": "宇佐市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR日豊本線(門司港～佐伯)"
+      ],
+      "lat": 33.566479,
+      "lon": 131.322776,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1192323",
+      "name": "豊後荻駅",
+      "type": "station",
+      "prefecture": "大分県",
+      "city": "竹田市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR豊肥本線(阿蘇高原線)"
+      ],
+      "lat": 32.926889,
+      "lon": 131.297657,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190657",
+      "name": "浅海井駅",
+      "type": "station",
+      "prefecture": "大分県",
+      "city": "佐伯市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR日豊本線(門司港～佐伯)"
+      ],
+      "lat": 33.043539,
+      "lon": 131.919236,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1192329",
+      "name": "三重町駅",
+      "type": "station",
+      "prefecture": "大分県",
+      "city": "豊後大野市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR豊肥本線(阿蘇高原線)"
+      ],
+      "lat": 32.983616,
+      "lon": 131.584389,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190632",
+      "name": "中山香駅",
+      "type": "station",
+      "prefecture": "大分県",
+      "city": "杵築市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR日豊本線(門司港～佐伯)"
+      ],
+      "lat": 33.448636,
+      "lon": 131.505721,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190717",
+      "name": "財光寺駅",
+      "type": "station",
+      "prefecture": "宮崎県",
+      "city": "日向市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR日豊本線(佐伯～鹿児島中央)"
+      ],
+      "lat": 32.405654,
+      "lon": 131.627602,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190740",
+      "name": "西都城駅",
+      "type": "station",
+      "prefecture": "宮崎県",
+      "city": "都城市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR日豊本線(佐伯～鹿児島中央)"
+      ],
+      "lat": 31.723381,
+      "lon": 131.057027,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190707",
+      "name": "市棚駅",
+      "type": "station",
+      "prefecture": "宮崎県",
+      "city": "延岡市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR日豊本線(佐伯～鹿児島中央)"
+      ],
+      "lat": 32.728336,
+      "lon": 131.710255,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190723",
+      "name": "高鍋駅",
+      "type": "station",
+      "prefecture": "宮崎県",
+      "city": "児湯郡高鍋町",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR日豊本線(佐伯～鹿児島中央)"
+      ],
+      "lat": 32.122866,
+      "lon": 131.533927,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190735",
+      "name": "青井岳駅",
+      "type": "station",
+      "prefecture": "宮崎県",
+      "city": "都城市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR日豊本線(佐伯～鹿児島中央)"
+      ],
+      "lat": 31.827922,
+      "lon": 131.218153,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190402",
+      "name": "隈之城駅",
+      "type": "station",
+      "prefecture": "鹿児島県",
+      "city": "薩摩川内市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR鹿児島本線(川内～鹿児島)"
+      ],
+      "lat": 31.79255,
+      "lon": 130.307092,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190742",
+      "name": "財部駅",
+      "type": "station",
+      "prefecture": "鹿児島県",
+      "city": "曽於市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR日豊本線(佐伯～鹿児島中央)"
+      ],
+      "lat": 31.728796,
+      "lon": 130.991374,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1190406",
+      "name": "湯之元駅",
+      "type": "station",
+      "prefecture": "鹿児島県",
+      "city": "日置市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "JR鹿児島本線(川内～鹿児島)"
+      ],
+      "lat": 31.673961,
+      "lon": 130.336753,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1150808",
+      "name": "桑名駅",
+      "type": "station",
+      "prefecture": "三重県",
+      "city": "桑名市",
+      "region": "近畿",
+      "operator": "JR東海",
+      "lines": [
+        "JR関西本線(名古屋～亀山)",
+        "近鉄名古屋線",
+        "養老鉄道養老線"
+      ],
+      "lat": 35.06747,
+      "lon": 136.683832,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1150812",
+      "name": "四日市駅",
+      "type": "station",
+      "prefecture": "三重県",
+      "city": "四日市",
+      "region": "近畿",
+      "operator": "JR東海",
+      "lines": [
+        "JR関西本線(名古屋～亀山)"
+      ],
+      "lat": 34.962721,
+      "lon": 136.630168,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1150818",
+      "name": "亀山（三重）駅",
+      "type": "station",
+      "prefecture": "三重県",
+      "city": "亀山市",
+      "region": "近畿",
+      "operator": "JR東海",
+      "lines": [
+        "JR関西本線(名古屋～亀山)",
+        "JR関西本線(亀山～加茂)",
+        "JR紀勢本線"
+      ],
+      "lat": 34.850103,
+      "lon": 136.450451,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1151008",
+      "name": "松阪駅",
+      "type": "station",
+      "prefecture": "三重県",
+      "city": "松阪市",
+      "region": "近畿",
+      "operator": "JR東海",
+      "lines": [
+        "JR紀勢本線",
+        "JR名松線",
+        "近鉄山田線"
+      ],
+      "lat": 34.577053,
+      "lon": 136.535801,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1151211",
+      "name": "鳥羽駅",
+      "type": "station",
+      "prefecture": "三重県",
+      "city": "鳥羽市",
+      "region": "近畿",
+      "operator": "JR東海",
+      "lines": [
+        "JR参宮線",
+        "近鉄鳥羽線",
+        "近鉄志摩線"
+      ],
+      "lat": 34.486516,
+      "lon": 136.84279,
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "鳥羽水族館・ミキモト真珠島"
+      ]
+    },
+    {
+      "id": "rail-1151021",
+      "name": "紀伊長島駅",
+      "type": "station",
+      "prefecture": "三重県",
+      "city": "北牟婁郡紀北町",
+      "region": "近畿",
+      "operator": "JR東海",
+      "lines": [
+        "JR紀勢本線"
+      ],
+      "lat": 34.20937,
+      "lon": 136.339968,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1151034",
+      "name": "熊野市駅",
+      "type": "station",
+      "prefecture": "三重県",
+      "city": "熊野市",
+      "region": "近畿",
+      "operator": "JR東海",
+      "lines": [
+        "JR紀勢本線"
+      ],
+      "lat": 33.889656,
+      "lon": 136.098745,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1150907",
+      "name": "伊賀上野駅",
+      "type": "station",
+      "prefecture": "三重県",
+      "city": "伊賀市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR関西本線(亀山～加茂)",
+        "伊賀鉄道伊賀線"
+      ],
+      "lat": 34.789143,
+      "lon": 136.122907,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-9953104",
+      "name": "上野市駅",
+      "type": "station",
+      "prefecture": "三重県",
+      "city": "伊賀市",
+      "region": "近畿",
+      "operator": "鉄道事業者",
+      "lines": [
+        "伊賀鉄道伊賀線"
+      ],
+      "lat": 34.767654,
+      "lon": 136.129419,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1160708",
+      "name": "王寺駅",
+      "type": "station",
+      "prefecture": "奈良県",
+      "city": "北葛城郡王寺町",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR関西本線(大和路線)(加茂～ＪＲ難波)",
+        "JR和歌山線",
+        "近鉄生駒線"
+      ],
+      "lat": 34.597448,
+      "lon": 135.704005,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1160707",
+      "name": "法隆寺駅",
+      "type": "station",
+      "prefecture": "奈良県",
+      "city": "生駒郡斑鳩町",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR関西本線(大和路線)(加茂～ＪＲ難波)"
+      ],
+      "lat": 34.601377,
+      "lon": 135.738604,
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "法隆寺・斑鳩の里"
+      ]
+    },
+    {
+      "id": "rail-1163705",
+      "name": "天理駅",
+      "type": "station",
+      "prefecture": "奈良県",
+      "city": "天理市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR桜井線",
+        "近鉄天理線"
+      ],
+      "lat": 34.60113,
+      "lon": 135.830283,
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "天理市街・石上神宮"
+      ]
+    },
+    {
+      "id": "rail-1163710",
+      "name": "桜井（奈良）駅",
+      "type": "station",
+      "prefecture": "奈良県",
+      "city": "桜井市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR桜井線",
+        "近鉄大阪線"
+      ],
+      "lat": 34.513143,
+      "lon": 135.846527,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-3100217",
+      "name": "橿原神宮前駅",
+      "type": "station",
+      "prefecture": "奈良県",
+      "city": "橿原市",
+      "region": "近畿",
+      "operator": "鉄道事業者",
+      "lines": [
+        "近鉄橿原線",
+        "近鉄南大阪線",
+        "近鉄吉野線"
+      ],
+      "lat": 34.483987,
+      "lon": 135.79434,
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "橿原神宮・今井町"
+      ]
+    },
+    {
+      "id": "rail-3100201",
+      "name": "大和西大寺駅",
+      "type": "station",
+      "prefecture": "奈良県",
+      "city": "奈良市",
+      "region": "近畿",
+      "operator": "鉄道事業者",
+      "lines": [
+        "近鉄橿原線",
+        "近鉄奈良線",
+        "近鉄京都線"
+      ],
+      "lat": 34.69358,
+      "lon": 135.783169,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1163611",
+      "name": "吉野口駅",
+      "type": "station",
+      "prefecture": "奈良県",
+      "city": "御所市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR和歌山線",
+        "近鉄吉野線"
+      ],
+      "lat": 34.420704,
+      "lon": 135.750343,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1163613",
+      "name": "五条（奈良）駅",
+      "type": "station",
+      "prefecture": "奈良県",
+      "city": "五條市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR和歌山線"
+      ],
+      "lat": 34.355727,
+      "lon": 135.698679,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1163617",
+      "name": "橋本（和歌山）駅",
+      "type": "station",
+      "prefecture": "和歌山県",
+      "city": "橋本市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR和歌山線",
+        "南海高野線(りんかんサンライン)"
+      ],
+      "lat": 34.318158,
+      "lon": 135.614767,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1163938",
+      "name": "御坊駅",
+      "type": "station",
+      "prefecture": "和歌山県",
+      "city": "御坊市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR紀勢本線(きのくに線)(新宮～和歌山)",
+        "紀州鉄道"
+      ],
+      "lat": 33.907842,
+      "lon": 135.158773,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1163929",
+      "name": "紀伊田辺駅",
+      "type": "station",
+      "prefecture": "和歌山県",
+      "city": "田辺市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR紀勢本線(きのくに線)(新宮～和歌山)"
+      ],
+      "lat": 33.733619,
+      "lon": 135.383581,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1163926",
+      "name": "白浜駅",
+      "type": "station",
+      "prefecture": "和歌山県",
+      "city": "西牟婁郡白浜町",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR紀勢本線(きのくに線)(新宮～和歌山)"
+      ],
+      "lat": 33.676259,
+      "lon": 135.3874,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1163907",
+      "name": "紀伊勝浦駅",
+      "type": "station",
+      "prefecture": "和歌山県",
+      "city": "東牟婁郡那智勝浦町",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR紀勢本線(きのくに線)(新宮～和歌山)"
+      ],
+      "lat": 33.628133,
+      "lon": 135.941811,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1151041",
+      "name": "新宮駅",
+      "type": "station",
+      "prefecture": "和歌山県",
+      "city": "新宮市",
+      "region": "近畿",
+      "operator": "JR東海",
+      "lines": [
+        "JR紀勢本線",
+        "JR紀勢本線(きのくに線)(新宮～和歌山)"
+      ],
+      "lat": 33.725119,
+      "lon": 135.994099,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-3200742",
+      "name": "極楽橋駅",
+      "type": "station",
+      "prefecture": "和歌山県",
+      "city": "伊都郡高野町",
+      "region": "近畿",
+      "operator": "鉄道事業者",
+      "lines": [
+        "南海高野線(りんかんサンライン)",
+        "南海高野山ケーブル"
+      ],
+      "lat": 34.23435,
+      "lon": 135.582078,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1142210",
+      "name": "小浜駅",
+      "type": "station",
+      "prefecture": "福井県",
+      "city": "小浜市",
+      "region": "北陸",
+      "operator": "JR西日本",
+      "lines": [
+        "JR小浜線"
+      ],
+      "lat": 35.491643,
+      "lon": 135.745672,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1142205",
+      "name": "若狭高浜駅",
+      "type": "station",
+      "prefecture": "福井県",
+      "city": "大飯郡高浜町",
+      "region": "北陸",
+      "operator": "JR西日本",
+      "lines": [
+        "JR小浜線"
+      ],
+      "lat": 35.486423,
+      "lon": 135.547588,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-9941923",
+      "name": "勝山駅",
+      "type": "station",
+      "prefecture": "福井県",
+      "city": "勝山市",
+      "region": "北陸",
+      "operator": "鉄道事業者",
+      "lines": [
+        "えちぜん鉄道勝山永平寺線"
+      ],
+      "lat": 36.056362,
+      "lon": 136.492079,
+      "source": "https://github.com/Seo-4d696b75/station_database"
     }
   ],
   "routes": [
@@ -4848,6 +8281,7 @@
         "niitsu-sta",
         "shibata-sta",
         "murakami-sta",
+        "rail-1121425",
         "tsuruoka-sta",
         "sakata-sta"
       ]
@@ -4858,6 +8292,7 @@
       "type": "rail",
       "stops": [
         "murakami-sta",
+        "rail-1121915",
         "yonezawa-sta"
       ]
     },
@@ -4867,6 +8302,7 @@
       "type": "rail",
       "stops": [
         "niitsu-sta",
+        "rail-1122613",
         "aizuwakamatsu-sta",
         "koriyama-sta"
       ]
@@ -4900,6 +8336,8 @@
       "type": "rail",
       "stops": [
         "koide-sta",
+        "rail-1122728",
+        "rail-1122714",
         "aizuwakamatsu-sta"
       ]
     },
@@ -4909,6 +8347,7 @@
       "type": "rail",
       "stops": [
         "tokamachi-sta",
+        "rail-1140716",
         "iiyama-sta",
         "nagano-sta"
       ]
@@ -5090,6 +8529,7 @@
       "stops": [
         "asahikawa-sta",
         "nayoro-sta",
+        "rail-1111539",
         "wakkanai-sta"
       ]
     },
@@ -5099,6 +8539,7 @@
       "type": "rail",
       "stops": [
         "asahikawa-sta",
+        "rail-1111618",
         "engaru-sta",
         "kitami-sta",
         "abashiri-sta"
@@ -5330,8 +8771,11 @@
         "hanamaki-sta",
         "kitakami-sta",
         "ichinoseki-sta",
+        "rail-1123165",
+        "rail-1123160",
         "furukawa-sta",
         "sendai-sta",
+        "rail-1123135",
         "shiroishi-sta",
         "fukushima-sta",
         "koriyama-sta",
@@ -5346,12 +8790,17 @@
         "aomori-sta",
         "shin-aomori-sta",
         "hirosaki-sta",
+        "rail-1120253",
         "odate-sta",
+        "rail-1120241",
         "akita-sta",
         "omagari-sta",
         "yokote-sta",
+        "rail-1120208",
+        "rail-1120206",
         "shinjo-sta",
         "yamagata-sta",
+        "rail-1121612",
         "yonezawa-sta",
         "fukushima-sta"
       ]
@@ -5362,6 +8811,7 @@
       "type": "rail",
       "stops": [
         "hachinohe-sta",
+        "rail-1120619",
         "kuji-sta"
       ]
     },
@@ -5380,7 +8830,8 @@
       "type": "rail",
       "stops": [
         "kawabe-sta",
-        "goshogawara-sta"
+        "goshogawara-sta",
+        "rail-1120425"
       ]
     },
     {
@@ -5389,6 +8840,7 @@
       "type": "rail",
       "stops": [
         "iwate-morioka-sta",
+        "rail-1121310",
         "miyako-sta"
       ]
     },
@@ -5398,6 +8850,7 @@
       "type": "rail",
       "stops": [
         "hanamaki-sta",
+        "rail-1120914",
         "kamaishi-sta"
       ]
     },
@@ -5407,8 +8860,10 @@
       "type": "rail",
       "stops": [
         "kuji-sta",
+        "rail-9920833",
         "miyako-sta",
-        "kamaishi-sta"
+        "kamaishi-sta",
+        "rail-9920802"
       ]
     },
     {
@@ -5437,6 +8892,7 @@
       "stops": [
         "furukawa-sta",
         "naruko-onsen-sta",
+        "rail-1122118",
         "shinjo-sta"
       ]
     },
@@ -5455,6 +8911,9 @@
       "type": "rail",
       "stops": [
         "akita-sta",
+        "rail-1121454",
+        "rail-1121450",
+        "rail-1121444",
         "sakata-sta",
         "tsuruoka-sta"
       ]
@@ -5483,8 +8942,12 @@
       "type": "rail",
       "stops": [
         "sendai-sta",
+        "rail-1123024",
         "soma-sta",
-        "iwaki-sta"
+        "rail-1123016",
+        "rail-1123011",
+        "iwaki-sta",
+        "rail-1122929"
       ]
     },
     {
@@ -5632,8 +9095,13 @@
         "tokyo-sta",
         "shinjuku-sta",
         "hachioji-sta",
+        "rail-1131113",
+        "rail-1131115",
         "otsuki-sta",
+        "rail-1131129",
         "kofu-sta",
+        "rail-1131139",
+        "rail-1131140",
         "shiojiri-sta",
         "matsumoto-sta"
       ]
@@ -5661,6 +9129,7 @@
       "stops": [
         "akihabara-sta",
         "kitasenju-sta",
+        "rail-9930908",
         "nagareyama-otakanomori-sta",
         "moriya-sta",
         "tsukuba-sta"
@@ -5673,6 +9142,7 @@
       "stops": [
         "omiya-sta",
         "kumagaya-sta",
+        "rail-1132321",
         "takasaki-sta"
       ]
     },
@@ -5742,16 +9212,27 @@
       "name": "東海道本線（中部）",
       "type": "rail",
       "stops": [
+        "rail-1130120",
         "atami-sta",
         "mishima-sta",
         "shizuoka-sta",
         "shimizu-sta",
+        "rail-1150124",
         "kakegawa-sta",
+        "rail-1150135",
         "hamamatsu-sta",
+        "rail-1150208",
         "toyohashi-sta",
+        "rail-1150216",
+        "rail-1150221",
+        "rail-1150226",
+        "rail-1150229",
         "nagoya-sta",
+        "rail-1150238",
         "gifu-sta",
-        "ogaki-sta"
+        "ogaki-sta",
+        "rail-1150309",
+        "rail-100215"
       ]
     },
     {
@@ -5761,8 +9242,13 @@
       "stops": [
         "gifu-sta",
         "mino-ota-sta",
+        "rail-1141613",
         "gero-sta",
-        "takayama-sta"
+        "rail-1141622",
+        "takayama-sta",
+        "rail-1141631",
+        "rail-1141635",
+        "rail-1141636"
       ]
     },
     {
@@ -5772,6 +9258,7 @@
       "stops": [
         "matsumoto-sta",
         "shiojiri-sta",
+        "rail-1141210",
         "nagano-sta"
       ]
     },
@@ -5820,9 +9307,22 @@
       "type": "rail",
       "stops": [
         "kyoto-sta",
+        "rail-1160119",
+        "rail-1160105",
+        "rail-1160109",
+        "rail-1151111",
+        "rail-1160107",
         "otsu-sta",
+        "rail-1160205",
+        "rail-1160215",
+        "rail-1160217",
+        "rail-1160210",
         "osaka-sta",
+        "rail-1160302",
+        "rail-1160303",
         "kobe-sta",
+        "rail-1160822",
+        "rail-1160813",
         "himeji-sta"
       ]
     },
@@ -5864,6 +9364,8 @@
       "type": "rail",
       "stops": [
         "osaka-sta",
+        "rail-1162626",
+        "rail-1162802",
         "kansai-airport"
       ]
     },
@@ -5900,11 +9402,33 @@
       "type": "rail",
       "stops": [
         "kyoto-sta",
+        "rail-1161412",
+        "rail-1161502",
+        "rail-1161506",
+        "rail-1161510",
+        "rail-1161513",
+        "rail-1161514",
+        "rail-1161515",
+        "rail-1161517",
+        "rail-1161518",
+        "rail-1161521",
         "toyooka-sta",
+        "rail-1161603",
+        "rail-1161608",
+        "rail-1161614",
         "tottori-sta",
+        "rail-1161620",
+        "rail-1161625",
+        "rail-1161630",
+        "rail-1161636",
         "yonago-sta",
+        "rail-1170102",
         "matsue-sta",
-        "izumoshi-sta"
+        "rail-1170108",
+        "izumoshi-sta",
+        "rail-1170118",
+        "rail-1170121",
+        "rail-1170124"
       ]
     },
     {
@@ -5913,10 +9437,28 @@
       "type": "rail",
       "stops": [
         "himeji-sta",
+        "rail-100305",
+        "rail-1160909",
+        "rail-1160910",
+        "rail-1160914",
         "okayama-sta",
         "kurashiki-sta",
+        "rail-1161011",
+        "rail-1161017",
+        "rail-1161019",
+        "rail-1161131",
+        "rail-1161109",
         "hiroshima-sta",
+        "rail-1161119",
+        "rail-1161127",
+        "rail-1161128",
+        "rail-1161205",
+        "rail-1161208",
+        "rail-1161211",
+        "rail-1161215",
+        "rail-1161220",
         "shin-yamaguchi-sta",
+        "rail-100316",
         "shimonoseki-sta"
       ]
     },
@@ -5926,6 +9468,13 @@
       "type": "rail",
       "stops": [
         "kurashiki-sta",
+        "rail-1170307",
+        "rail-1170310",
+        "rail-1170314",
+        "rail-1163425",
+        "rail-1170321",
+        "rail-1170322",
+        "rail-1170328",
         "yonago-sta"
       ]
     },
@@ -5971,6 +9520,11 @@
       "type": "rail",
       "stops": [
         "takamatsu-sta",
+        "rail-1180214",
+        "rail-1180220",
+        "rail-1180221",
+        "rail-1180222",
+        "rail-1180225",
         "tokushima-sta"
       ]
     },
@@ -5981,6 +9535,13 @@
       "stops": [
         "takamatsu-sta",
         "marugame-sta",
+        "rail-1180621",
+        "rail-1180624",
+        "rail-1180629",
+        "rail-1180633",
+        "rail-1180640",
+        "rail-1180644",
+        "rail-1180649",
         "matsuyama-sta",
         "uwajima-sta"
       ]
@@ -5991,7 +9552,17 @@
       "type": "rail",
       "stops": [
         "takamatsu-sta",
-        "kochi-sta"
+        "rail-1180110",
+        "rail-1180111",
+        "rail-1180114",
+        "rail-1180116",
+        "rail-1180117",
+        "rail-1180124",
+        "kochi-sta",
+        "rail-1180136",
+        "rail-1180161",
+        "rail-1180150",
+        "rail-1180156"
       ]
     },
     {
@@ -6048,10 +9619,21 @@
       "name": "鹿児島本線（主要駅）",
       "type": "rail",
       "stops": [
+        "rail-1190202",
         "kokura-sta",
+        "rail-1190218",
         "hakata-sta",
+        "rail-1190313",
         "kurume-sta",
+        "rail-1190328",
+        "rail-1190329",
+        "rail-1190334",
+        "rail-1190339",
         "kumamoto-sta",
+        "rail-1190344",
+        "rail-1190349",
+        "rail-1190402",
+        "rail-1190406",
         "kagoshima-chuo-sta"
       ]
     },
@@ -6061,9 +9643,21 @@
       "type": "rail",
       "stops": [
         "kokura-sta",
+        "rail-1190616",
+        "rail-1190621",
+        "rail-1190626",
+        "rail-1190632",
+        "rail-1190657",
         "oita-sta",
         "beppu-sta",
+        "rail-1190706",
+        "rail-1190707",
+        "rail-1190717",
+        "rail-1190723",
         "miyazaki-sta",
+        "rail-1190735",
+        "rail-1190740",
+        "rail-1190742",
         "kagoshima-chuo-sta"
       ]
     },
@@ -6074,6 +9668,9 @@
       "stops": [
         "kumamoto-sta",
         "aso-sta",
+        "rail-1192322",
+        "rail-1192323",
+        "rail-1192329",
         "oita-sta"
       ]
     },
@@ -6083,7 +9680,15 @@
       "type": "rail",
       "stops": [
         "hakata-sta",
+        "rail-1190504",
         "saga-sta",
+        "rail-1190516",
+        "rail-1190520",
+        "rail-1190523",
+        "rail-101204",
+        "rail-1190534",
+        "rail-1190531",
+        "rail-1190537",
         "nagasaki-sta"
       ]
     },
@@ -6093,6 +9698,11 @@
       "type": "rail",
       "stops": [
         "saga-sta",
+        "rail-1190512",
+        "rail-101201",
+        "rail-1191809",
+        "rail-1191810",
+        "rail-1191811",
         "sasebo-sta"
       ]
     },
@@ -6238,6 +9848,9 @@
       "name": "北陸本線・並行在来線（ゲーム内接続）",
       "type": "rail",
       "stops": [
+        "rail-1141505",
+        "rail-1141510",
+        "rail-1141511",
         "tsuruga-sta",
         "fukui-sta",
         "awaraonsen-sta",
@@ -6246,7 +9859,10 @@
         "kanazawa-sta",
         "tsubata-sta",
         "takaoka-sta",
-        "toyama-sta"
+        "toyama-sta",
+        "rail-9942514",
+        "rail-9942516",
+        "rail-9942520"
       ]
     },
     {
@@ -6342,6 +9958,7 @@
       "type": "rail",
       "stops": [
         "kasukabe-sta",
+        "rail-2100307",
         "tochigi-sta",
         "nikko-sta"
       ]
@@ -6353,6 +9970,7 @@
       "stops": [
         "oyama-sta",
         "shimodate-sta",
+        "rail-1133911",
         "tomobe-sta",
         "mito-sta"
       ]
@@ -6363,6 +9981,7 @@
       "type": "rail",
       "stops": [
         "chiba-sta",
+        "rail-1132412",
         "katsuura-sta",
         "awa-kamogawa-sta"
       ]
@@ -6449,6 +10068,7 @@
       "stops": [
         "nikko-sta",
         "kinugawa-onsen-sta",
+        "rail-9921621",
         "aizuwakamatsu-sta"
       ]
     },
@@ -6536,6 +10156,7 @@
       "type": "rail",
       "stops": [
         "kitakami-sta",
+        "rail-1121011",
         "yokote-sta"
       ]
     },
@@ -6564,8 +10185,10 @@
       "stops": [
         "kanazawa-sta",
         "tsubata-sta",
+        "rail-1141911",
         "nanao-sta",
-        "wakuraonsen-sta"
+        "wakuraonsen-sta",
+        "rail-9941807"
       ]
     },
     {
@@ -6602,7 +10225,14 @@
       "type": "rail",
       "stops": [
         "nagoya-sta",
+        "rail-1141107",
+        "rail-1141110",
+        "rail-1141111",
+        "rail-1141112",
+        "rail-1141115",
         "nakatsugawa-sta",
+        "rail-1141123",
+        "rail-1141131",
         "shiojiri-sta",
         "matsumoto-sta"
       ]
@@ -6749,7 +10379,9 @@
       "type": "rail",
       "stops": [
         "fuji-sta",
-        "fujinomiya-sta"
+        "fujinomiya-sta",
+        "rail-1140212",
+        "rail-1140220"
       ]
     },
     {
@@ -6769,9 +10401,151 @@
         "mishima-sta",
         "shuzenji-sta"
       ]
+    },
+    {
+      "id": "mie-kansai-line",
+      "name": "関西本線（三重県）",
+      "type": "rail",
+      "stops": [
+        "nagoya-sta",
+        "rail-1150808",
+        "rail-1150812",
+        "rail-1150818"
+      ]
+    },
+    {
+      "id": "mie-kisei-line",
+      "name": "紀勢本線（三重県・和歌山県）",
+      "type": "rail",
+      "stops": [
+        "rail-1150818",
+        "tsu-sta",
+        "rail-1151008",
+        "rail-1151021",
+        "rail-1151034",
+        "rail-1151041"
+      ]
+    },
+    {
+      "id": "mie-sangu-line",
+      "name": "参宮線",
+      "type": "rail",
+      "stops": [
+        "rail-1151008",
+        "ise-sta",
+        "rail-1151211"
+      ]
+    },
+    {
+      "id": "mie-iga-line",
+      "name": "伊賀鉄道伊賀線",
+      "type": "rail",
+      "stops": [
+        "rail-1150907",
+        "rail-9953104"
+      ]
+    },
+    {
+      "id": "nara-yamatoji-line",
+      "name": "大和路線",
+      "type": "rail",
+      "stops": [
+        "nara-sta",
+        "rail-1160707",
+        "rail-1160708"
+      ]
+    },
+    {
+      "id": "nara-sakurai-line",
+      "name": "桜井線（万葉まほろば線）",
+      "type": "rail",
+      "stops": [
+        "nara-sta",
+        "rail-1163705",
+        "rail-1163710"
+      ]
+    },
+    {
+      "id": "nara-kashihara-line",
+      "name": "近鉄橿原線",
+      "type": "rail",
+      "stops": [
+        "rail-3100201",
+        "rail-3100217"
+      ]
+    },
+    {
+      "id": "nara-wakayama-line",
+      "name": "和歌山線",
+      "type": "rail",
+      "stops": [
+        "rail-1160708",
+        "rail-1163613",
+        "rail-1163611",
+        "rail-1163617"
+      ]
+    },
+    {
+      "id": "nara-yoshino-line",
+      "name": "近鉄吉野線",
+      "type": "rail",
+      "stops": [
+        "rail-3100217",
+        "rail-1163611"
+      ]
+    },
+    {
+      "id": "wakayama-kisei-line",
+      "name": "紀勢本線（きのくに線）",
+      "type": "rail",
+      "stops": [
+        "wakayama-sta",
+        "rail-1163938",
+        "rail-1163929",
+        "rail-1163926",
+        "rail-1163907",
+        "rail-1151041"
+      ]
+    },
+    {
+      "id": "wakayama-koya-line",
+      "name": "南海高野線",
+      "type": "rail",
+      "stops": [
+        "rail-1163617",
+        "rail-3200742"
+      ]
+    },
+    {
+      "id": "wakayama-koyasan-cable",
+      "name": "高野山ケーブル",
+      "type": "rail",
+      "stops": [
+        "rail-3200742",
+        "koyasan-area"
+      ]
+    },
+    {
+      "id": "fukui-obama-line",
+      "name": "小浜線",
+      "type": "rail",
+      "stops": [
+        "tsuruga-sta",
+        "rail-1142210",
+        "rail-1142205"
+      ]
+    },
+    {
+      "id": "fukui-katsuyama-line",
+      "name": "えちぜん鉄道勝山永平寺線",
+      "type": "rail",
+      "stops": [
+        "fukui-sta",
+        "rail-9941923"
+      ]
     }
   ],
-  "coordinateNote": "緯度・経度は地図表示用の概略座標。観光拠点は代表位置。",
+  "coordinateNote": "緯度・経度は地図表示用の概略座標。観光拠点は代表位置。 追加駅の座標はstation_databaseの駅データを参照。",
   "designRules": [
     "地点選定は大規模駅（県庁所在地駅・主要ターミナル）、ジャンクション駅、観光地の玄関口・観光拠点、重要な港、主な空港を基本とする。",
     "同一自治体内の駅は数を増やすことを目的に登録せず、乗換・路線分岐・観光アクセスなど独立した役割がある場合に限って複数登録する。",
@@ -6789,6 +10563,8 @@
     "中部地方の空港は、新潟空港・中部国際空港・小松空港の3地点に絞る。近畿地方は関西国際空港の1地点とする。",
     "駅から徒歩圏内にある観光地は独立した交通拠点として登録せず、駅ノードのwalkAreasに登録して街歩きモードで扱う（例：善光寺・河口湖畔・下呂温泉街）。",
     "駅は実在することだけを理由に登録しない。県内の代表的観光地、主要交通結節点、路線の分岐・終着、広域移動の拠点を優先し、同一地域内の役割が重なる駅は絞る。",
-    "地点枠は都道府県間で分散させ、駅数を増やすよりも、全国的・地域的に知名度の高い観光地や離れた観光エリアを優先する。"
+    "地点枠は都道府県間で分散させ、駅数を増やすよりも、全国的・地域的に知名度の高い観光地や離れた観光エリアを優先する。",
+    "全国500〜600拠点を目安とし、長距離路線ではターミナルだけでなく、途中下車の魅力がある駅・地域の中心駅も採用する。",
+    "追加駅は既存路線の近接区間へ接続し、路線の途中駅として扱う。駅徒歩圏の観光地はwalkAreasに統合する。"
   ]
 }
