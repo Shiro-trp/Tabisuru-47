@@ -8087,6 +8087,51 @@
       ],
       "lat": 33.575,
       "lon": 133.641
+    },
+    {
+      "id": "shin-tosu-sta",
+      "name": "新鳥栖駅",
+      "type": "station",
+      "prefecture": "佐賀県",
+      "city": "鳥栖市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "九州新幹線",
+        "長崎本線"
+      ],
+      "lat": 33.373,
+      "lon": 130.491
+    },
+    {
+      "id": "takeo-onsen-sta",
+      "name": "武雄温泉駅",
+      "type": "station",
+      "prefecture": "佐賀県",
+      "city": "武雄市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "西九州新幹線",
+        "佐世保線"
+      ],
+      "lat": 33.194,
+      "lon": 130.02
+    },
+    {
+      "id": "tateyama-toyama-sta",
+      "name": "立山駅",
+      "type": "station",
+      "prefecture": "富山県",
+      "city": "立山町",
+      "region": "北陸",
+      "operator": "富山地方鉄道",
+      "lines": [
+        "富山地方鉄道立山線",
+        "立山黒部アルペンルート"
+      ],
+      "lat": 36.583,
+      "lon": 137.444
     }
   ],
   "routes": [
@@ -9299,10 +9344,11 @@
     },
     {
       "id": "nishi-kyushu-shinkansen",
-      "name": "西九州新幹線・連絡",
+      "name": "西九州新幹線",
       "type": "shinkansen",
       "stops": [
-        "saga-sta",
+        "shin-tosu-sta",
+        "takeo-onsen-sta",
         "nagasaki-sta"
       ]
     },
@@ -9333,6 +9379,7 @@
       "type": "rail",
       "stops": [
         "kokura-sta",
+        "yukuhashi-sta",
         "rail-1190629",
         "oita-sta",
         "beppu-sta",
@@ -9363,6 +9410,7 @@
       "type": "rail",
       "stops": [
         "hakata-sta",
+        "tosu-sta",
         "rail-1190504",
         "saga-sta",
         "rail-1190516",
@@ -9845,7 +9893,7 @@
       "type": "rail",
       "stops": [
         "toyama-sta",
-        "tateyama-sta",
+        "tateyama-toyama-sta",
         "tateyama-area"
       ]
     },
@@ -10495,26 +10543,6 @@
       ]
     },
     {
-      "id": "fukuoka-kagoshima-branch",
-      "name": "鹿児島本線（福岡県北部）",
-      "type": "rail",
-      "stops": [
-        "kokura-sta",
-        "kurosaki-sta",
-        "orio-sta",
-        "hakata-sta"
-      ]
-    },
-    {
-      "id": "fukuoka-nippo",
-      "name": "日豊本線（福岡県）",
-      "type": "rail",
-      "stops": [
-        "kokura-sta",
-        "yukuhashi-sta"
-      ]
-    },
-    {
       "id": "fukuoka-subway-airport",
       "name": "福岡市地下鉄空港線",
       "type": "rail",
@@ -10550,6 +10578,25 @@
       "stops": [
         "yonago-sta",
         "sakaiminato-sta"
+      ]
+    },
+    {
+      "id": "osaka-loop-south",
+      "name": "大阪環状線（主要駅）",
+      "type": "rail",
+      "stops": [
+        "osaka-sta",
+        "tennoji-sta"
+      ]
+    },
+    {
+      "id": "osaka-midosuji",
+      "name": "大阪メトロ御堂筋線（主要駅）",
+      "type": "rail",
+      "stops": [
+        "osaka-sta",
+        "namba-sta",
+        "tennoji-sta"
       ]
     }
   ],
