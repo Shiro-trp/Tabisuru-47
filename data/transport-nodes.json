@@ -3899,18 +3899,6 @@
       "lon": 138.789
     },
     {
-      "id": "annaka-sta",
-      "name": "安中駅",
-      "type": "station",
-      "prefecture": "群馬県",
-      "city": "安中市",
-      "region": "関東",
-      "operator": "各鉄道事業者",
-      "lines": [],
-      "lat": 36.33,
-      "lon": 138.887
-    },
-    {
       "id": "yokokawa-sta",
       "name": "横川駅",
       "type": "station",
@@ -5878,7 +5866,6 @@
       "type": "rail",
       "stops": [
         "takasaki-sta",
-        "annaka-sta",
         "yokokawa-sta"
       ]
     },
