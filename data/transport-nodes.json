@@ -5752,21 +5752,6 @@
       "source": "https://github.com/Seo-4d696b75/station_database"
     },
     {
-      "id": "rail-1180136",
-      "name": "円行寺口駅",
-      "type": "station",
-      "prefecture": "高知県",
-      "city": "高知市",
-      "region": "四国",
-      "operator": "JR四国",
-      "lines": [
-        "JR土讃線"
-      ],
-      "lat": 33.565816,
-      "lon": 133.520791,
-      "source": "https://github.com/Seo-4d696b75/station_database"
-    },
-    {
       "id": "rail-1190328",
       "name": "大牟田駅",
       "type": "station",
@@ -6187,36 +6172,6 @@
       "source": "https://github.com/Seo-4d696b75/station_database"
     },
     {
-      "id": "rail-1190717",
-      "name": "財光寺駅",
-      "type": "station",
-      "prefecture": "宮崎県",
-      "city": "日向市",
-      "region": "九州",
-      "operator": "JR九州",
-      "lines": [
-        "JR日豊本線(佐伯～鹿児島中央)"
-      ],
-      "lat": 32.405654,
-      "lon": 131.627602,
-      "source": "https://github.com/Seo-4d696b75/station_database"
-    },
-    {
-      "id": "rail-1190740",
-      "name": "西都城駅",
-      "type": "station",
-      "prefecture": "宮崎県",
-      "city": "都城市",
-      "region": "九州",
-      "operator": "JR九州",
-      "lines": [
-        "JR日豊本線(佐伯～鹿児島中央)"
-      ],
-      "lat": 31.723381,
-      "lon": 131.057027,
-      "source": "https://github.com/Seo-4d696b75/station_database"
-    },
-    {
       "id": "rail-1190707",
       "name": "市棚駅",
       "type": "station",
@@ -6259,21 +6214,6 @@
       ],
       "lat": 31.827922,
       "lon": 131.218153,
-      "source": "https://github.com/Seo-4d696b75/station_database"
-    },
-    {
-      "id": "rail-1190402",
-      "name": "隈之城駅",
-      "type": "station",
-      "prefecture": "鹿児島県",
-      "city": "薩摩川内市",
-      "region": "九州",
-      "operator": "JR九州",
-      "lines": [
-        "JR鹿児島本線(川内～鹿児島)"
-      ],
-      "lat": 31.79255,
-      "lon": 130.307092,
       "source": "https://github.com/Seo-4d696b75/station_database"
     },
     {
@@ -7598,21 +7538,6 @@
       ]
     },
     {
-      "id": "rail-1111623",
-      "name": "遠軽駅",
-      "type": "station",
-      "prefecture": "北海道",
-      "city": "紋別郡遠軽町",
-      "region": "北海道",
-      "operator": "JR北海道",
-      "lines": [
-        "JR石北本線"
-      ],
-      "lat": 44.060278,
-      "lon": 143.520667,
-      "source": "https://github.com/Seo-4d696b75/station_database"
-    },
-    {
       "id": "rail-1123171",
       "name": "水沢駅",
       "type": "station",
@@ -7734,21 +7659,6 @@
       ],
       "lat": 34.313189,
       "lon": 133.856819,
-      "source": "https://github.com/Seo-4d696b75/station_database"
-    },
-    {
-      "id": "rail-1180611",
-      "name": "丸亀駅",
-      "type": "station",
-      "prefecture": "香川県",
-      "city": "丸亀市",
-      "region": "四国",
-      "operator": "JR四国",
-      "lines": [
-        "JR予讃線"
-      ],
-      "lat": 34.291974,
-      "lon": 133.792917,
       "source": "https://github.com/Seo-4d696b75/station_database"
     },
     {
@@ -8193,7 +8103,7 @@
       "type": "rail",
       "stops": [
         "asahikawa-sta",
-        "rail-1111623",
+        "engaru-sta",
         "kitami-sta",
         "abashiri-sta"
       ]
@@ -9052,7 +8962,7 @@
       "stops": [
         "takamatsu-sta",
         "rail-1180609",
-        "rail-1180611",
+        "marugame-sta",
         "rail-1180621",
         "rail-1180624",
         "rail-1180631",
