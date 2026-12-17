@@ -601,7 +601,7 @@ function attachMapZoom(container,map) {
   let panStart=null,pinchStart=null;
   const apply=()=>map.setAttribute("viewBox",current.join(" "));
   const zoom=(factor,cx=.5,cy=.5)=>{
-    const w=current[2],h=current[3],nw=Math.max(base[2]*.28,Math.min(base[2]*6,w*factor)),nh=nw*base[3]/base[2];
+    const w=current[2],h=current[3],nw=Math.max(base[2]*.2,Math.min(base[2]*8,w*factor)),nh=nw*base[3]/base[2];
     const px=current[0]+w*cx,py=current[1]+h*cy;
     current=[px-nw*cx,py-nh*cy,nw,nh];apply();
   };
@@ -610,7 +610,18 @@ function attachMapZoom(container,map) {
     if(action==="reset"){current=base.slice();apply();}
     else zoom(action==="in"?.75:1.33);
   }));
-  map.addEventListener("wheel",event=>{event.preventDefault();const rect=map.getBoundingClientRect();zoom(event.deltaY<0?.85:1.18,(event.clientX-rect.left)/rect.width,(event.clientY-rect.top)/rect.height);},{passive:false});
+  const wheelTarget=container.closest(".prefecture-map-wrap")||map;
+  wheelTarget.addEventListener("wheel",event=>{
+    if(event.target.closest&&event.target.closest(".map-zoom-controls"))return;
+    event.preventDefault();
+    const rect=map.getBoundingClientRect();
+    const unit=event.deltaMode===1?16:event.deltaMode===2?rect.height:1;
+    const delta=Math.max(-600,Math.min(600,event.deltaY*unit));
+    const factor=Math.exp(delta*.0012);
+    const cx=Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width));
+    const cy=Math.max(0,Math.min(1,(event.clientY-rect.top)/rect.height));
+    zoom(factor,cx,cy);
+  },{passive:false});
   const point=(event)=>({x:event.clientX,y:event.clientY});
   const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
   map.addEventListener("pointerdown",event=>{
