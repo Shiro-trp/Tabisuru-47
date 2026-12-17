@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "note": "全国の交通拠点・観光拠点データ。実際の時刻・運賃・運行状況を示すものではない。地点は地域の主要駅・下車価値・交通結節性を基準に整理。",
+  "note": "全国の交通拠点・観光拠点データ。実際の時刻・運賃・運行状況を示すものではない。路線・事業者は現行の営業路線を基本とし、ゲーム用に主要拠点駅を抜粋。",
   "nodes": [
     {
       "id": "niigata-sta",
@@ -2346,11 +2346,12 @@
       "prefecture": "福岡県",
       "city": "福岡市",
       "region": "九州",
-      "operator": "各鉄道事業者",
+      "operator": "JR九州・JR西日本・福岡市地下鉄",
       "lines": [
-        "山陽",
+        "山陽新幹線",
         "九州新幹線",
-        "鹿児島本線"
+        "鹿児島本線",
+        "福岡市地下鉄空港線"
       ],
       "lat": 33.59,
       "lon": 130.42
@@ -2362,7 +2363,7 @@
       "prefecture": "福岡県",
       "city": "北九州市",
       "region": "九州",
-      "operator": "各鉄道事業者",
+      "operator": "JR九州・JR西日本",
       "lines": [
         "山陽新幹線",
         "鹿児島本線",
@@ -2378,10 +2379,11 @@
       "prefecture": "福岡県",
       "city": "久留米市",
       "region": "九州",
-      "operator": "各鉄道事業者",
+      "operator": "JR九州",
       "lines": [
         "九州新幹線",
-        "鹿児島本線"
+        "鹿児島本線",
+        "久大本線"
       ],
       "lat": 33.319,
       "lon": 130.501
@@ -2891,9 +2893,10 @@
       "prefecture": "福岡県",
       "city": "福岡市",
       "region": "九州",
-      "operator": "空港",
+      "operator": "福岡空港",
       "lines": [
-        "観光・交通アクセス"
+        "空路",
+        "福岡市地下鉄空港線"
       ],
       "lat": 33.585,
       "lon": 130.451
@@ -3093,7 +3096,7 @@
       "prefecture": "富山県",
       "city": "富山市",
       "region": "北陸",
-      "operator": "JR西日本・あいの風とやま鉄道",
+      "operator": "あいの風とやま鉄道・JR西日本・富山地方鉄道",
       "lines": [
         "北陸新幹線",
         "あいの風とやま鉄道",
@@ -3109,7 +3112,7 @@
       "prefecture": "石川県",
       "city": "金沢市",
       "region": "北陸",
-      "operator": "JR西日本・IRいしかわ鉄道",
+      "operator": "IRいしかわ鉄道・JR西日本",
       "lines": [
         "北陸新幹線",
         "IRいしかわ鉄道"
@@ -3138,7 +3141,7 @@
       "prefecture": "福井県",
       "city": "福井市",
       "region": "北陸",
-      "operator": "JR西日本・ハピラインふくい",
+      "operator": "ハピラインふくい・JR西日本",
       "lines": [
         "北陸新幹線",
         "ハピラインふくい"
@@ -3156,7 +3159,8 @@
       "operator": "JR西日本・ハピラインふくい",
       "lines": [
         "北陸新幹線",
-        "北陸本線"
+        "北陸本線",
+        "ハピラインふくい"
       ],
       "lat": 35.645,
       "lon": 136.076
@@ -4164,7 +4168,7 @@
       "prefecture": "富山県",
       "city": "高岡市",
       "region": "北陸",
-      "operator": "JR西日本・あいの風とやま鉄道",
+      "operator": "あいの風とやま鉄道・JR西日本",
       "lines": [
         "あいの風とやま鉄道",
         "氷見線",
@@ -4258,7 +4262,7 @@
       "prefecture": "石川県",
       "city": "加賀市",
       "region": "北陸",
-      "operator": "JR西日本",
+      "operator": "IRいしかわ鉄道・JR西日本",
       "lines": [
         "北陸新幹線",
         "IRいしかわ鉄道"
@@ -4274,7 +4278,7 @@
       "prefecture": "福井県",
       "city": "あわら市",
       "region": "北陸",
-      "operator": "JR西日本",
+      "operator": "ハピラインふくい・JR西日本",
       "lines": [
         "北陸新幹線",
         "ハピラインふくい"
@@ -4972,9 +4976,9 @@
       "prefecture": "富山県",
       "city": "滑川市",
       "region": "北陸",
-      "operator": "JR西日本",
+      "operator": "あいの風とやま鉄道",
       "lines": [
-        "JR北陸本線(富山～直江津)"
+        "あいの風とやま鉄道"
       ],
       "lat": 36.769318,
       "lon": 137.348666,
@@ -4991,9 +4995,9 @@
       "prefecture": "富山県",
       "city": "下新川郡入善町",
       "region": "北陸",
-      "operator": "JR西日本",
+      "operator": "あいの風とやま鉄道",
       "lines": [
-        "JR北陸本線(富山～直江津)"
+        "あいの風とやま鉄道"
       ],
       "lat": 36.941296,
       "lon": 137.499,
@@ -5006,9 +5010,9 @@
       "prefecture": "富山県",
       "city": "魚津市",
       "region": "北陸",
-      "operator": "JR西日本",
+      "operator": "あいの風とやま鉄道",
       "lines": [
-        "JR北陸本線(富山～直江津)"
+        "あいの風とやま鉄道"
       ],
       "lat": 36.82642,
       "lon": 137.405693,
@@ -7816,6 +7820,228 @@
       "lat": 31.813726,
       "lon": 130.31213,
       "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "takefu-sta",
+      "name": "武生駅",
+      "type": "station",
+      "prefecture": "福井県",
+      "city": "越前市",
+      "region": "中国",
+      "operator": "ハピラインふくい",
+      "lines": [
+        "ハピラインふくい"
+      ],
+      "lat": 35.903,
+      "lon": 136.168
+    },
+    {
+      "id": "sabae-sta",
+      "name": "鯖江駅",
+      "type": "station",
+      "prefecture": "福井県",
+      "city": "鯖江市",
+      "region": "中国",
+      "operator": "ハピラインふくい",
+      "lines": [
+        "ハピラインふくい"
+      ],
+      "lat": 35.944,
+      "lon": 136.184
+    },
+    {
+      "id": "tenjin-sta",
+      "name": "西鉄福岡（天神）駅",
+      "type": "station",
+      "prefecture": "福岡県",
+      "city": "福岡市中央区",
+      "region": "九州",
+      "operator": "西日本鉄道・福岡市地下鉄",
+      "lines": [
+        "西鉄天神大牟田線",
+        "福岡市地下鉄空港線・七隈線"
+      ],
+      "lat": 33.5902,
+      "lon": 130.3995
+    },
+    {
+      "id": "kurosaki-sta",
+      "name": "黒崎駅",
+      "type": "station",
+      "prefecture": "福岡県",
+      "city": "北九州市八幡西区",
+      "region": "九州",
+      "operator": "JR九州・筑豊電気鉄道",
+      "lines": [
+        "鹿児島本線",
+        "筑豊電気鉄道"
+      ],
+      "lat": 33.866,
+      "lon": 130.766
+    },
+    {
+      "id": "orio-sta",
+      "name": "折尾駅",
+      "type": "station",
+      "prefecture": "福岡県",
+      "city": "北九州市八幡西区",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "鹿児島本線",
+        "筑豊本線",
+        "若松線"
+      ],
+      "lat": 33.864,
+      "lon": 130.712
+    },
+    {
+      "id": "nogata-sta",
+      "name": "直方駅",
+      "type": "station",
+      "prefecture": "福岡県",
+      "city": "直方市",
+      "region": "九州",
+      "operator": "JR九州・平成筑豊鉄道",
+      "lines": [
+        "筑豊本線",
+        "福北ゆたか線",
+        "平成筑豊鉄道伊田線"
+      ],
+      "lat": 33.747,
+      "lon": 130.729
+    },
+    {
+      "id": "iizuka-sta",
+      "name": "飯塚駅",
+      "type": "station",
+      "prefecture": "福岡県",
+      "city": "飯塚市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "筑豊本線"
+      ],
+      "lat": 33.641,
+      "lon": 130.686
+    },
+    {
+      "id": "yukuhashi-sta",
+      "name": "行橋駅",
+      "type": "station",
+      "prefecture": "福岡県",
+      "city": "行橋市",
+      "region": "九州",
+      "operator": "JR九州・平成筑豊鉄道",
+      "lines": [
+        "日豊本線",
+        "平成筑豊鉄道田川線"
+      ],
+      "lat": 33.728,
+      "lon": 130.97
+    },
+    {
+      "id": "chikuzenmaebaru-sta",
+      "name": "筑前前原駅",
+      "type": "station",
+      "prefecture": "福岡県",
+      "city": "糸島市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "筑肥線"
+      ],
+      "lat": 33.558,
+      "lon": 130.201
+    },
+    {
+      "id": "nishitetsu-kurume-sta",
+      "name": "西鉄久留米駅",
+      "type": "station",
+      "prefecture": "福岡県",
+      "city": "久留米市",
+      "region": "九州",
+      "operator": "西日本鉄道",
+      "lines": [
+        "西鉄天神大牟田線"
+      ],
+      "lat": 33.312,
+      "lon": 130.521
+    },
+    {
+      "id": "tennoji-sta",
+      "name": "天王寺駅",
+      "type": "station",
+      "prefecture": "大阪府",
+      "city": "大阪市天王寺区",
+      "region": "近畿",
+      "operator": "JR西日本・大阪メトロ",
+      "lines": [
+        "大阪環状線",
+        "阪和線",
+        "大和路線",
+        "大阪メトロ"
+      ],
+      "lat": 34.647,
+      "lon": 135.513
+    },
+    {
+      "id": "namba-sta",
+      "name": "なんば駅",
+      "type": "station",
+      "prefecture": "大阪府",
+      "city": "大阪市中央区",
+      "region": "近畿",
+      "operator": "南海電鉄・大阪メトロ・近鉄・阪神",
+      "lines": [
+        "南海本線",
+        "南海高野線",
+        "大阪メトロ御堂筋線・四つ橋線・千日前線"
+      ],
+      "lat": 34.666,
+      "lon": 135.501
+    },
+    {
+      "id": "sakaiminato-sta",
+      "name": "境港駅",
+      "type": "station",
+      "prefecture": "鳥取県",
+      "city": "境港市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "境線"
+      ],
+      "lat": 35.545,
+      "lon": 133.231
+    },
+    {
+      "id": "tosayamada-sta",
+      "name": "土佐山田駅",
+      "type": "station",
+      "prefecture": "高知県",
+      "city": "香美市",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "土讃線"
+      ],
+      "lat": 33.607,
+      "lon": 133.686
+    },
+    {
+      "id": "aki-sta",
+      "name": "安芸駅",
+      "type": "station",
+      "prefecture": "高知県",
+      "city": "安芸市",
+      "region": "四国",
+      "operator": "土佐くろしお鉄道",
+      "lines": [
+        "ごめん・なはり線"
+      ],
+      "lat": 33.5,
+      "lon": 133.907
     }
   ],
   "routes": [
@@ -7934,8 +8160,7 @@
       "type": "rail",
       "stops": [
         "naoetsu-sta",
-        "itoigawa-sta",
-        "toyama-sta"
+        "itoigawa-sta"
       ]
     },
     {
@@ -9121,8 +9346,9 @@
       "name": "福岡空港アクセス",
       "type": "rail",
       "stops": [
+        "fukuoka-airport",
         "hakata-sta",
-        "fukuoka-airport"
+        "tenjin-sta"
       ]
     },
     {
@@ -9251,27 +9477,6 @@
         "fukui-sta",
         "echizen-takefu-sta",
         "tsuruga-sta"
-      ]
-    },
-    {
-      "id": "hokuriku-local",
-      "name": "北陸本線・並行在来線（ゲーム内接続）",
-      "type": "rail",
-      "stops": [
-        "rail-1141510",
-        "rail-1141511",
-        "tsuruga-sta",
-        "fukui-sta",
-        "awaraonsen-sta",
-        "kagaonsen-sta",
-        "komatsu-sta",
-        "kanazawa-sta",
-        "tsubata-sta",
-        "takaoka-sta",
-        "toyama-sta",
-        "rail-9942514",
-        "rail-9942516",
-        "rail-9942520"
       ]
     },
     {
@@ -10164,16 +10369,6 @@
       ]
     },
     {
-      "id": "tosu-junction",
-      "name": "鹿児島本線・長崎本線（鳥栖接続）",
-      "type": "rail",
-      "stops": [
-        "hakata-sta",
-        "tosu-sta",
-        "saga-sta"
-      ]
-    },
-    {
       "id": "kirishima-jingu-access",
       "name": "霧島神宮駅〜霧島神宮アクセス",
       "type": "bus",
@@ -10189,6 +10384,115 @@
       "stops": [
         "rail-1170124",
         "iwami-ginzan-area"
+      ]
+    },
+    {
+      "id": "ir-ishikawa",
+      "name": "IRいしかわ鉄道線",
+      "type": "rail",
+      "stops": [
+        "tsubata-sta",
+        "kanazawa-sta",
+        "komatsu-sta",
+        "kagaonsen-sta"
+      ]
+    },
+    {
+      "id": "ainokaze-toyama",
+      "name": "あいの風とやま鉄道線",
+      "type": "rail",
+      "stops": [
+        "tsubata-sta",
+        "takaoka-sta",
+        "toyama-sta",
+        "rail-9942516",
+        "rail-9942514",
+        "rail-9942520",
+        "itoigawa-sta"
+      ]
+    },
+    {
+      "id": "hapi-line-fukui",
+      "name": "ハピラインふくい線",
+      "type": "rail",
+      "stops": [
+        "tsuruga-sta",
+        "takefu-sta",
+        "sabae-sta",
+        "fukui-sta",
+        "awaraonsen-sta",
+        "kagaonsen-sta"
+      ]
+    },
+    {
+      "id": "jr-hokuriku-mainline",
+      "name": "JR北陸本線（米原〜敦賀）",
+      "type": "rail",
+      "stops": [
+        "rail-100215",
+        "rail-1141510",
+        "rail-1141511",
+        "tsuruga-sta"
+      ]
+    },
+    {
+      "id": "nishitetsu-tenjin-omuta",
+      "name": "西鉄天神大牟田線",
+      "type": "rail",
+      "stops": [
+        "tenjin-sta",
+        "nishitetsu-kurume-sta",
+        "rail-1190328"
+      ]
+    },
+    {
+      "id": "fukuoka-chikuho",
+      "name": "筑豊本線・福北ゆたか線（主要駅）",
+      "type": "rail",
+      "stops": [
+        "orio-sta",
+        "nogata-sta",
+        "iizuka-sta"
+      ]
+    },
+    {
+      "id": "fukuoka-kagoshima-branch",
+      "name": "鹿児島本線（福岡県北部）",
+      "type": "rail",
+      "stops": [
+        "kokura-sta",
+        "kurosaki-sta",
+        "orio-sta",
+        "hakata-sta"
+      ]
+    },
+    {
+      "id": "fukuoka-nippo",
+      "name": "日豊本線（福岡県）",
+      "type": "rail",
+      "stops": [
+        "kokura-sta",
+        "yukuhashi-sta"
+      ]
+    },
+    {
+      "id": "fukuoka-chikuhi",
+      "name": "筑肥線（主要駅）",
+      "type": "rail",
+      "stops": [
+        "hakata-sta",
+        "tenjin-sta",
+        "chikuzenmaebaru-sta"
+      ]
+    },
+    {
+      "id": "gomen-nahari-line",
+      "name": "土佐くろしお鉄道ごめん・なはり線",
+      "type": "rail",
+      "stops": [
+        "kochi-sta",
+        "tosayamada-sta",
+        "aki-sta"
       ]
     }
   ],
