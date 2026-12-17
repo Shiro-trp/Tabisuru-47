@@ -4913,7 +4913,12 @@
       ],
       "lat": 38.047081,
       "lon": 140.148978,
-      "source": "https://github.com/Seo-4d696b75/station_database"
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "赤湯温泉",
+        "烏帽子山公園",
+        "南陽のワイン"
+      ]
     },
     {
       "id": "rail-1122728",
@@ -5018,7 +5023,11 @@
       ],
       "lat": 36.769318,
       "lon": 137.348666,
-      "source": "https://github.com/Seo-4d696b75/station_database"
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "ほたるいかミュージアム",
+        "滑川海岸"
+      ]
     },
     {
       "id": "rail-9942520",
@@ -5048,7 +5057,12 @@
       ],
       "lat": 36.82642,
       "lon": 137.405693,
-      "source": "https://github.com/Seo-4d696b75/station_database"
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "魚津埋没林博物館",
+        "蜃気楼展望地",
+        "魚津の海産物"
+      ]
     },
     {
       "id": "rail-1141911",
@@ -5395,7 +5409,11 @@
       ],
       "lat": 34.865845,
       "lon": 134.354081,
-      "source": "https://github.com/Seo-4d696b75/station_database"
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "智頭急行への乗換",
+        "赤穂・佐用方面の交通拠点"
+      ]
     },
     {
       "id": "rail-1160303",
@@ -5425,7 +5443,12 @@
       ],
       "lat": 35.635344,
       "lon": 134.62359,
-      "source": "https://github.com/Seo-4d696b75/station_database"
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "香住海岸",
+        "松葉ガニ・海産物",
+        "山陰海岸ジオパーク"
+      ]
     },
     {
       "id": "rail-1161603",
@@ -7419,6 +7442,405 @@
         "今帰仁城跡",
         "古宇利島"
       ]
+    },
+    {
+      "id": "rail-1122118",
+      "name": "赤倉温泉駅",
+      "type": "station",
+      "prefecture": "山形県",
+      "city": "最上郡最上町",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "JR陸羽東線(奥の細道湯けむりライン)"
+      ],
+      "lat": 38.730535,
+      "lon": 140.553647,
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "赤倉温泉街"
+      ]
+    },
+    {
+      "id": "rail-1160107",
+      "name": "安土駅",
+      "type": "station",
+      "prefecture": "滋賀県",
+      "city": "近江八幡市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR東海道本線(琵琶湖線)(米原～京都)"
+      ],
+      "lat": 35.142465,
+      "lon": 136.1335,
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "安土城跡",
+        "安土城考古博物館"
+      ]
+    },
+    {
+      "id": "rail-1170124",
+      "name": "仁万駅",
+      "type": "station",
+      "prefecture": "島根県",
+      "city": "大田市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陰本線(米子～益田)"
+      ],
+      "lat": 35.150972,
+      "lon": 132.403511,
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "石見銀山アクセス",
+        "仁摩サンドミュージアム"
+      ]
+    },
+    {
+      "id": "rail-1161208",
+      "name": "柳井港駅",
+      "type": "station",
+      "prefecture": "山口県",
+      "city": "柳井市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陽本線(岩国～門司)"
+      ],
+      "lat": 33.958357,
+      "lon": 132.134333,
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "柳井白壁の町並み",
+        "柳井港・周防大島方面フェリー"
+      ]
+    },
+    {
+      "id": "rail-1141613",
+      "name": "白川口駅",
+      "type": "station",
+      "prefecture": "岐阜県",
+      "city": "加茂郡白川町",
+      "region": "東海",
+      "operator": "JR東海",
+      "lines": [
+        "JR高山本線"
+      ],
+      "lat": 35.579345,
+      "lon": 137.184824,
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "飛騨川渓谷",
+        "白川町の茶・山里文化"
+      ]
+    },
+    {
+      "id": "rail-1161521",
+      "name": "八鹿駅",
+      "type": "station",
+      "prefecture": "兵庫県",
+      "city": "養父市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR山陰本線(園部～豊岡)"
+      ],
+      "lat": 35.414287,
+      "lon": 134.781403,
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "養父市街",
+        "但馬の玄関口"
+      ]
+    },
+    {
+      "id": "rail-1121915",
+      "name": "小国駅",
+      "type": "station",
+      "prefecture": "山形県",
+      "city": "西置賜郡小国町",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "JR米坂線"
+      ],
+      "lat": 38.061422,
+      "lon": 139.750167,
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "小国町の町並み",
+        "飯豊連峰方面の玄関口"
+      ]
+    },
+    {
+      "id": "onomichi-sta",
+      "name": "尾道駅",
+      "type": "station",
+      "prefecture": "広島県",
+      "city": "尾道市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "山陽本線"
+      ],
+      "lat": 34.4043622,
+      "lon": 133.1939548,
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "千光寺公園・千光寺山",
+        "尾道本通り商店街",
+        "尾道ラーメン"
+      ]
+    },
+    {
+      "id": "kure-sta",
+      "name": "呉駅",
+      "type": "station",
+      "prefecture": "広島県",
+      "city": "呉市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "呉線"
+      ],
+      "lat": 34.2446367,
+      "lon": 132.5575567,
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "大和ミュージアム",
+        "てつのくじら館",
+        "呉市街"
+      ]
+    },
+    {
+      "id": "hagi-sta",
+      "name": "萩駅",
+      "type": "station",
+      "prefecture": "山口県",
+      "city": "萩市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "山陰本線"
+      ],
+      "lat": 34.393845,
+      "lon": 131.40121,
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "萩城下町",
+        "松下村塾・松陰神社",
+        "萩焼"
+      ]
+    },
+    {
+      "id": "imabari-sta",
+      "name": "今治駅",
+      "type": "station",
+      "prefecture": "愛媛県",
+      "city": "今治市",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "予讃線"
+      ],
+      "lat": 34.064105,
+      "lon": 132.993845,
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "今治城",
+        "今治タオル関連施設",
+        "しまなみ海道の玄関口"
+      ]
+    },
+    {
+      "id": "iyo-ozu-sta",
+      "name": "伊予大洲駅",
+      "type": "station",
+      "prefecture": "愛媛県",
+      "city": "大洲市",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "予讃線"
+      ],
+      "lat": 33.51847,
+      "lon": 132.5449,
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "大洲城",
+        "臥龍山荘",
+        "おはなはん通り"
+      ]
+    },
+    {
+      "id": "nakamura-sta",
+      "name": "中村駅",
+      "type": "station",
+      "prefecture": "高知県",
+      "city": "四万十市",
+      "region": "四国",
+      "operator": "土佐くろしお鉄道",
+      "lines": [
+        "中村線",
+        "宿毛線"
+      ],
+      "lat": 32.9844139,
+      "lon": 132.9439889,
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "四万十市街",
+        "四万十川・佐田沈下橋（バス・レンタサイクル）"
+      ]
+    },
+    {
+      "id": "hita-sta",
+      "name": "日田駅",
+      "type": "station",
+      "prefecture": "大分県",
+      "city": "日田市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "久大本線"
+      ],
+      "lat": 33.3178592,
+      "lon": 130.9382156,
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "豆田町・天領日田の町並み",
+        "咸宜園",
+        "日田やきそば"
+      ]
+    },
+    {
+      "id": "uji-sta",
+      "name": "宇治駅",
+      "type": "station",
+      "prefecture": "京都府",
+      "city": "宇治市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "奈良線"
+      ],
+      "lat": 34.89516,
+      "lon": 135.80633,
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "平等院",
+        "宇治上神社",
+        "宇治茶の店・茶文化"
+      ]
+    },
+    {
+      "id": "miyazu-sta",
+      "name": "宮津駅",
+      "type": "station",
+      "prefecture": "京都府",
+      "city": "宮津市",
+      "region": "近畿",
+      "operator": "京都丹後鉄道",
+      "lines": [
+        "宮福線",
+        "宮津線"
+      ],
+      "lat": 35.53444,
+      "lon": 135.199975,
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "宮津市街",
+        "天橋立方面アクセス"
+      ]
+    },
+    {
+      "id": "kameoka-sta",
+      "name": "亀岡駅",
+      "type": "station",
+      "prefecture": "京都府",
+      "city": "亀岡市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "山陰本線"
+      ],
+      "lat": 35.0167186,
+      "lon": 135.5824497,
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "亀岡城下町",
+        "保津川下り乗船場"
+      ]
+    },
+    {
+      "id": "tosu-sta",
+      "name": "鳥栖駅",
+      "type": "station",
+      "prefecture": "佐賀県",
+      "city": "鳥栖市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "鹿児島本線",
+        "長崎本線"
+      ],
+      "lat": 33.3743178,
+      "lon": 130.5198628,
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "鳥栖市街",
+        "鳥栖プレミアム・アウトレット（バスアクセス）"
+      ]
+    },
+    {
+      "id": "kirishima-jingu-sta",
+      "name": "霧島神宮駅",
+      "type": "station",
+      "prefecture": "鹿児島県",
+      "city": "霧島市",
+      "region": "九州",
+      "operator": "JR九州",
+      "lines": [
+        "日豊本線"
+      ],
+      "lat": 31.8184243,
+      "lon": 130.8369114,
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "霧島温泉郷方面アクセス"
+      ]
+    },
+    {
+      "id": "iwami-ginzan-area",
+      "name": "石見銀山",
+      "type": "destination",
+      "prefecture": "島根県",
+      "city": "大田市",
+      "region": "中国",
+      "operator": "観光エリア",
+      "lines": [
+        "仁万駅・大田市駅から路線バス"
+      ],
+      "lat": 35.109,
+      "lon": 132.442,
+      "source": "https://www.ginzan-wm.jp/"
+    },
+    {
+      "id": "kirishima-jingu-area",
+      "name": "霧島神宮",
+      "type": "destination",
+      "prefecture": "鹿児島県",
+      "city": "霧島市",
+      "region": "九州",
+      "operator": "観光エリア",
+      "lines": [
+        "霧島神宮駅から路線バス"
+      ],
+      "lat": 31.859785,
+      "lon": 130.874191,
+      "source": "https://kirishimajingu.or.jp/"
     }
   ],
   "routes": [
@@ -7463,6 +7885,7 @@
       "type": "rail",
       "stops": [
         "murakami-sta",
+        "rail-1121915",
         "yonezawa-sta"
       ]
     },
@@ -8048,6 +8471,7 @@
       "stops": [
         "furukawa-sta",
         "naruko-onsen-sta",
+        "rail-1122118",
         "shinjo-sta"
       ]
     },
@@ -8346,6 +8770,7 @@
       "stops": [
         "gifu-sta",
         "mino-ota-sta",
+        "rail-1141613",
         "gero-sta",
         "takayama-sta",
         "rail-1141636"
@@ -8476,23 +8901,27 @@
       "type": "rail",
       "stops": [
         "kyoto-sta",
+        "kameoka-sta",
         "rail-1161412",
         "rail-1161514",
+        "rail-1161521",
         "toyooka-sta",
         "rail-1161603",
         "rail-1161608",
         "tottori-sta",
         "rail-1161630",
-        "kurayoshi-sta",
         "yonago-sta",
         "rail-1170102",
         "matsue-sta",
         "rail-1170108",
         "izumoshi-sta",
         "rail-1170121",
+        "rail-1170124",
+        "kurayoshi-sta",
         "gotsu-sta",
         "hamada-sta",
         "masuda-sta",
+        "hagi-sta",
         "nagatoshi-sta",
         "shimonoseki-sta"
       ]
@@ -8504,9 +8933,9 @@
       "stops": [
         "kurashiki-sta",
         "rail-1170307",
-        "bitchu-takahashi-sta",
         "rail-1163425",
-        "yonago-sta"
+        "yonago-sta",
+        "bitchu-takahashi-sta"
       ]
     },
     {
@@ -8815,8 +9244,8 @@
       "name": "沖縄都市モノレール",
       "type": "rail",
       "stops": [
-        "naha-airport",
-        "naha-kencho-sta"
+        "naha-kencho-sta",
+        "naha-airport"
       ]
     },
     {
@@ -9052,8 +9481,8 @@
       "type": "rail",
       "stops": [
         "kamakura-sta",
-        "enoshima-sta",
-        "fujisawa-sta"
+        "fujisawa-sta",
+        "enoshima-sta"
       ]
     },
     {
@@ -9590,6 +10019,7 @@
         "ogaki-sta",
         "rail-100215",
         "rail-1160102",
+        "rail-1160107",
         "rail-1151111",
         "otsu-sta",
         "rail-1160119",
@@ -9608,6 +10038,7 @@
         "hiroshima-sta",
         "rail-1161119",
         "rail-1161128",
+        "rail-1161208",
         "rail-1161215",
         "shin-yamaguchi-sta",
         "rail-100316",
@@ -9711,6 +10142,104 @@
       "stops": [
         "kagoshima-chuo-sta",
         "ibusuki-sta"
+      ]
+    },
+    {
+      "id": "kure-line-game",
+      "name": "呉線（主要駅）",
+      "type": "rail",
+      "stops": [
+        "hiroshima-sta",
+        "kure-sta"
+      ]
+    },
+    {
+      "id": "yosan-line-west",
+      "name": "予讃線（主要駅）",
+      "type": "rail",
+      "stops": [
+        "matsuyama-sta",
+        "imabari-sta",
+        "rail-1180633",
+        "iyo-ozu-sta"
+      ]
+    },
+    {
+      "id": "nakamura-line-game",
+      "name": "土佐くろしお鉄道（中村線・宿毛線）",
+      "type": "rail",
+      "stops": [
+        "kochi-sta",
+        "nakamura-sta"
+      ]
+    },
+    {
+      "id": "hita-line-game",
+      "name": "久大本線（主要駅）",
+      "type": "rail",
+      "stops": [
+        "oita-sta",
+        "yufuin-area",
+        "hita-sta",
+        "kurume-sta"
+      ]
+    },
+    {
+      "id": "uji-line-game",
+      "name": "奈良線（主要駅）",
+      "type": "rail",
+      "stops": [
+        "kyoto-sta",
+        "uji-sta",
+        "nara-sta"
+      ]
+    },
+    {
+      "id": "miyazu-line-game",
+      "name": "京都丹後鉄道（宮津方面）",
+      "type": "rail",
+      "stops": [
+        "rail-1161514",
+        "miyazu-sta"
+      ]
+    },
+    {
+      "id": "sanin-line-east",
+      "name": "山陰本線（京都北部方面）",
+      "type": "rail",
+      "stops": [
+        "kyoto-sta",
+        "kameoka-sta",
+        "rail-1161514",
+        "toyooka-sta"
+      ]
+    },
+    {
+      "id": "tosu-junction",
+      "name": "鹿児島本線・長崎本線（鳥栖接続）",
+      "type": "rail",
+      "stops": [
+        "hakata-sta",
+        "tosu-sta",
+        "saga-sta"
+      ]
+    },
+    {
+      "id": "kirishima-jingu-access",
+      "name": "霧島神宮駅〜霧島神宮アクセス",
+      "type": "bus",
+      "stops": [
+        "kirishima-jingu-sta",
+        "kirishima-jingu-area"
+      ]
+    },
+    {
+      "id": "iwami-ginzan-access",
+      "name": "石見銀山アクセスバス",
+      "type": "bus",
+      "stops": [
+        "rail-1170124",
+        "iwami-ginzan-area"
       ]
     }
   ],
