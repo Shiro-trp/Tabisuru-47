@@ -4011,6 +4011,196 @@
       ],
       "lat": 35.8569,
       "lon": 139.9025
+    },
+    {
+      "id": "kitakami-sta",
+      "name": "北上駅",
+      "type": "station",
+      "prefecture": "岩手県",
+      "city": "北上市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "東北新幹線",
+        "東北本線",
+        "北上線"
+      ],
+      "lat": 39.2815,
+      "lon": 141.1228,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "kuji-sta",
+      "name": "久慈駅",
+      "type": "station",
+      "prefecture": "岩手県",
+      "city": "久慈市",
+      "region": "東北",
+      "operator": "JR東日本・三陸鉄道",
+      "lines": [
+        "八戸線",
+        "三陸鉄道リアス線"
+      ],
+      "lat": 40.1904,
+      "lon": 141.7752,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "shiroishi-sta",
+      "name": "白石駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "白石市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "東北本線"
+      ],
+      "lat": 38.0032,
+      "lon": 140.6194,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "naruko-onsen-sta",
+      "name": "鳴子温泉駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "大崎市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "陸羽東線"
+      ],
+      "lat": 38.7441,
+      "lon": 140.7178,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "odate-sta",
+      "name": "大館駅",
+      "type": "station",
+      "prefecture": "秋田県",
+      "city": "大館市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "奥羽本線",
+        "花輪線"
+      ],
+      "lat": 40.2714,
+      "lon": 140.5578,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "kakunodate-sta",
+      "name": "角館駅",
+      "type": "station",
+      "prefecture": "秋田県",
+      "city": "仙北市",
+      "region": "東北",
+      "operator": "JR東日本・秋田内陸縦貫鉄道",
+      "lines": [
+        "秋田新幹線",
+        "田沢湖線",
+        "秋田内陸線"
+      ],
+      "lat": 39.5921,
+      "lon": 140.5691,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "tazawako-sta",
+      "name": "田沢湖駅",
+      "type": "station",
+      "prefecture": "秋田県",
+      "city": "仙北市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "秋田新幹線",
+        "田沢湖線"
+      ],
+      "lat": 39.7001,
+      "lon": 140.7228,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "yonezawa-sta",
+      "name": "米沢駅",
+      "type": "station",
+      "prefecture": "山形県",
+      "city": "米沢市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "山形新幹線",
+        "奥羽本線",
+        "米坂線"
+      ],
+      "lat": 37.9097,
+      "lon": 140.1281,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "ginzan-area",
+      "name": "銀山温泉",
+      "type": "destination",
+      "prefecture": "山形県",
+      "city": "尾花沢市",
+      "region": "東北",
+      "operator": "観光エリア",
+      "lines": [
+        "大石田駅方面からバス"
+      ],
+      "lat": 38.5729,
+      "lon": 140.5292,
+      "source": "https://www.yamagata-kankou.com/"
+    },
+    {
+      "id": "shin-shirakawa-sta",
+      "name": "新白河駅",
+      "type": "station",
+      "prefecture": "福島県",
+      "city": "西郷村",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "東北新幹線",
+        "東北本線"
+      ],
+      "lat": 37.1252,
+      "lon": 140.1885,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "soma-sta",
+      "name": "相馬駅",
+      "type": "station",
+      "prefecture": "福島県",
+      "city": "相馬市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "常磐線"
+      ],
+      "lat": 37.8007,
+      "lon": 140.9223,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "ouchijuku-area",
+      "name": "大内宿",
+      "type": "destination",
+      "prefecture": "福島県",
+      "city": "下郷町",
+      "region": "東北",
+      "operator": "観光エリア",
+      "lines": [
+        "会津若松駅方面からバス"
+      ],
+      "lat": 37.3332,
+      "lon": 139.8592,
+      "source": "https://www.tif.ne.jp/"
     }
   ],
   "routes": [
@@ -4478,11 +4668,13 @@
         "shin-aomori-sta",
         "hachinohe-sta",
         "iwate-morioka-sta",
+        "kitakami-sta",
         "ichinoseki-sta",
         "furukawa-sta",
         "sendai-sta",
         "fukushima-sta",
-        "koriyama-sta"
+        "koriyama-sta",
+        "shin-shirakawa-sta"
       ]
     },
     {
@@ -4491,6 +4683,8 @@
       "type": "shinkansen",
       "stops": [
         "iwate-morioka-sta",
+        "tazawako-sta",
+        "kakunodate-sta",
         "omagari-sta",
         "akita-sta"
       ]
@@ -4501,6 +4695,7 @@
       "type": "shinkansen",
       "stops": [
         "fukushima-sta",
+        "yonezawa-sta",
         "yamagata-sta",
         "shinjo-sta"
       ]
@@ -4511,15 +4706,18 @@
       "type": "rail",
       "stops": [
         "aomori-sta",
-        "shin-aomori-sta",
+        "noheji-sta",
         "hachinohe-sta",
         "iwate-morioka-sta",
         "hanamaki-sta",
+        "kitakami-sta",
         "ichinoseki-sta",
         "furukawa-sta",
         "sendai-sta",
+        "shiroishi-sta",
         "fukushima-sta",
-        "koriyama-sta"
+        "koriyama-sta",
+        "shin-shirakawa-sta"
       ]
     },
     {
@@ -4530,11 +4728,13 @@
         "aomori-sta",
         "shin-aomori-sta",
         "hirosaki-sta",
+        "odate-sta",
         "akita-sta",
         "omagari-sta",
         "yokote-sta",
         "shinjo-sta",
         "yamagata-sta",
+        "yonezawa-sta",
         "fukushima-sta"
       ]
     },
@@ -4586,6 +4786,7 @@
       "name": "三陸鉄道リアス線",
       "type": "rail",
       "stops": [
+        "kuji-sta",
         "miyako-sta",
         "kamaishi-sta"
       ]
@@ -4614,6 +4815,7 @@
       "type": "rail",
       "stops": [
         "furukawa-sta",
+        "naruko-onsen-sta",
         "shinjo-sta"
       ]
     },
@@ -4660,6 +4862,7 @@
       "type": "rail",
       "stops": [
         "sendai-sta",
+        "soma-sta",
         "iwaki-sta"
       ]
     },
@@ -5726,6 +5929,33 @@
       "stops": [
         "nagareyama-otakanomori-sta",
         "nagareyama-sta"
+      ]
+    },
+    {
+      "id": "kitakami-line",
+      "name": "北上線",
+      "type": "rail",
+      "stops": [
+        "kitakami-sta",
+        "yokote-sta"
+      ]
+    },
+    {
+      "id": "ginzan-bus",
+      "name": "銀山温泉アクセスバス",
+      "type": "bus",
+      "stops": [
+        "shinjo-sta",
+        "ginzan-area"
+      ]
+    },
+    {
+      "id": "ouchijuku-bus",
+      "name": "大内宿アクセスバス",
+      "type": "bus",
+      "stops": [
+        "aizuwakamatsu-sta",
+        "ouchijuku-area"
       ]
     }
   ],
