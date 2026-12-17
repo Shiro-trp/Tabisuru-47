@@ -527,8 +527,12 @@ function addTransportMarkers(map, selectedPrefecture=null, onNodeSelect=null) {
   const nodes=transportNodes.filter(node=>Number.isFinite(node.lat)&&Number.isFinite(node.lon)&&(!selectedPrefecture||node.prefecture===selectedPrefecture));
   const points=[];
   nodes.forEach(node=>{
-    const path=map.querySelector('[data-prefecture="'+node.prefecture+'"]');
-    if(!path)return;
+    const paths=[...map.querySelectorAll('[data-prefecture="'+node.prefecture+'"]')];
+    const path=paths.find(candidate=>{
+      const minLon=Number(candidate.dataset.minLon),maxLon=Number(candidate.dataset.maxLon),minLat=Number(candidate.dataset.minLat),maxLat=Number(candidate.dataset.maxLat);
+      return [minLon,maxLon,minLat,maxLat].every(Number.isFinite)&&node.lon>=minLon&&node.lon<=maxLon&&node.lat>=minLat&&node.lat<=maxLat;
+    })||paths[0];
+    if(!path||path.classList.contains("is-hidden"))return;
     const minLon=Number(path.dataset.minLon),maxLon=Number(path.dataset.maxLon),minLat=Number(path.dataset.minLat),maxLat=Number(path.dataset.maxLat);
     if(![minLon,maxLon,minLat,maxLat].every(Number.isFinite)||maxLon===minLon||maxLat===minLat)return;
     const bounds=path.getBBox();
