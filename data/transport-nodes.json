@@ -8248,6 +8248,73 @@
       "lat": 36.056362,
       "lon": 136.492079,
       "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1150104",
+      "name": "沼津駅",
+      "type": "station",
+      "prefecture": "静岡県",
+      "city": "沼津市",
+      "region": "東海",
+      "operator": "JR東海",
+      "lines": [
+        "JR東海道本線(熱海～浜松)",
+        "JR御殿場線"
+      ],
+      "lat": 35.103011,
+      "lon": 138.860104,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1160102",
+      "name": "彦根駅",
+      "type": "station",
+      "prefecture": "滋賀県",
+      "city": "彦根市",
+      "region": "近畿",
+      "operator": "JR西日本",
+      "lines": [
+        "JR東海道本線(琵琶湖線)(米原～京都)",
+        "近江鉄道本線"
+      ],
+      "lat": 35.272216,
+      "lon": 136.263347,
+      "source": "https://github.com/Seo-4d696b75/station_database",
+      "walkAreas": [
+        "彦根城・城下町"
+      ]
+    },
+    {
+      "id": "rail-1150219",
+      "name": "岡崎駅",
+      "type": "station",
+      "prefecture": "愛知県",
+      "city": "岡崎市",
+      "region": "東海",
+      "operator": "JR東海",
+      "lines": [
+        "JR東海道本線(浜松～岐阜)",
+        "愛知環状鉄道"
+      ],
+      "lat": 34.925417,
+      "lon": 137.157243,
+      "source": "https://github.com/Seo-4d696b75/station_database"
+    },
+    {
+      "id": "rail-1150224",
+      "name": "刈谷駅",
+      "type": "station",
+      "prefecture": "愛知県",
+      "city": "刈谷市",
+      "region": "東海",
+      "operator": "JR東海",
+      "lines": [
+        "JR東海道本線(浜松～岐阜)",
+        "名鉄三河線"
+      ],
+      "lat": 34.991156,
+      "lon": 137.008878,
+      "source": "https://github.com/Seo-4d696b75/station_database"
     }
   ],
   "routes": [
@@ -9175,20 +9242,6 @@
       ]
     },
     {
-      "id": "tokaido-line-kanto",
-      "name": "東海道線（関東）",
-      "type": "rail",
-      "stops": [
-        "tokyo-sta",
-        "shinagawa-sta",
-        "kawasaki-sta",
-        "yokohama-sta",
-        "ofuna-sta",
-        "fujisawa-sta",
-        "odawara-sta"
-      ]
-    },
-    {
       "id": "nikko-access",
       "name": "日光アクセス",
       "type": "bus",
@@ -9205,34 +9258,6 @@
       "stops": [
         "odawara-sta",
         "hakone-area"
-      ]
-    },
-    {
-      "id": "tokaido-central-local",
-      "name": "東海道本線（中部）",
-      "type": "rail",
-      "stops": [
-        "rail-1130120",
-        "atami-sta",
-        "mishima-sta",
-        "shizuoka-sta",
-        "shimizu-sta",
-        "rail-1150124",
-        "kakegawa-sta",
-        "rail-1150135",
-        "hamamatsu-sta",
-        "rail-1150208",
-        "toyohashi-sta",
-        "rail-1150216",
-        "rail-1150221",
-        "rail-1150226",
-        "rail-1150229",
-        "nagoya-sta",
-        "rail-1150238",
-        "gifu-sta",
-        "ogaki-sta",
-        "rail-1150309",
-        "rail-100215"
       ]
     },
     {
@@ -9299,31 +9324,6 @@
         "shin-osaka-sta",
         "himeji-sta",
         "okayama-sta"
-      ]
-    },
-    {
-      "id": "kansai-mainline",
-      "name": "東海道・山陽本線（近畿）",
-      "type": "rail",
-      "stops": [
-        "kyoto-sta",
-        "rail-1160119",
-        "rail-1160105",
-        "rail-1160109",
-        "rail-1151111",
-        "rail-1160107",
-        "otsu-sta",
-        "rail-1160205",
-        "rail-1160215",
-        "rail-1160217",
-        "rail-1160210",
-        "osaka-sta",
-        "rail-1160302",
-        "rail-1160303",
-        "kobe-sta",
-        "rail-1160822",
-        "rail-1160813",
-        "himeji-sta"
       ]
     },
     {
@@ -9429,37 +9429,6 @@
         "rail-1170118",
         "rail-1170121",
         "rail-1170124"
-      ]
-    },
-    {
-      "id": "sanyo-line",
-      "name": "山陽本線（主要駅）",
-      "type": "rail",
-      "stops": [
-        "himeji-sta",
-        "rail-100305",
-        "rail-1160909",
-        "rail-1160910",
-        "rail-1160914",
-        "okayama-sta",
-        "kurashiki-sta",
-        "rail-1161011",
-        "rail-1161017",
-        "rail-1161019",
-        "rail-1161131",
-        "rail-1161109",
-        "hiroshima-sta",
-        "rail-1161119",
-        "rail-1161127",
-        "rail-1161128",
-        "rail-1161205",
-        "rail-1161208",
-        "rail-1161211",
-        "rail-1161215",
-        "rail-1161220",
-        "shin-yamaguchi-sta",
-        "rail-100316",
-        "shimonoseki-sta"
       ]
     },
     {
@@ -10542,6 +10511,87 @@
       "stops": [
         "fukui-sta",
         "rail-9941923"
+      ]
+    },
+    {
+      "id": "tokaido-sanyo-mainline",
+      "name": "東海道・山陽本線（全線）",
+      "type": "rail",
+      "stops": [
+        "tokyo-sta",
+        "shinagawa-sta",
+        "kawasaki-sta",
+        "yokohama-sta",
+        "ofuna-sta",
+        "fujisawa-sta",
+        "odawara-sta",
+        "rail-1130120",
+        "atami-sta",
+        "mishima-sta",
+        "rail-1150104",
+        "fuji-sta",
+        "shimizu-sta",
+        "shizuoka-sta",
+        "rail-1150124",
+        "kakegawa-sta",
+        "rail-1150135",
+        "hamamatsu-sta",
+        "rail-1150208",
+        "toyohashi-sta",
+        "rail-1150216",
+        "rail-1150219",
+        "rail-1150221",
+        "rail-1150224",
+        "rail-1150226",
+        "rail-1150229",
+        "nagoya-sta",
+        "rail-1150238",
+        "gifu-sta",
+        "ogaki-sta",
+        "rail-1150309",
+        "rail-100215",
+        "rail-1160102",
+        "rail-1160105",
+        "rail-1160109",
+        "rail-1160107",
+        "rail-1151111",
+        "otsu-sta",
+        "rail-1160119",
+        "kyoto-sta",
+        "rail-1160205",
+        "rail-1160215",
+        "rail-1160217",
+        "rail-1160210",
+        "osaka-sta",
+        "rail-1160302",
+        "rail-1160303",
+        "kobe-sta",
+        "rail-1160822",
+        "rail-1160813",
+        "himeji-sta",
+        "rail-100305",
+        "rail-1160909",
+        "rail-1160910",
+        "rail-1160914",
+        "okayama-sta",
+        "kurashiki-sta",
+        "rail-1161011",
+        "rail-1161017",
+        "rail-1161019",
+        "rail-1161131",
+        "rail-1161109",
+        "hiroshima-sta",
+        "rail-1161119",
+        "rail-1161127",
+        "rail-1161128",
+        "rail-1161205",
+        "rail-1161208",
+        "rail-1161211",
+        "rail-1161215",
+        "rail-1161220",
+        "shin-yamaguchi-sta",
+        "rail-100316",
+        "shimonoseki-sta"
       ]
     }
   ],
