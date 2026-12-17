@@ -1788,7 +1788,11 @@
         "大糸線"
       ],
       "lat": 36.23,
-      "lon": 137.964
+      "lon": 137.964,
+      "walkAreas": [
+        "松本城",
+        "中町通り"
+      ]
     },
     {
       "id": "nagano-sta",
@@ -1803,7 +1807,11 @@
         "信越本線"
       ],
       "lat": 36.643,
-      "lon": 138.188
+      "lon": 138.188,
+      "walkAreas": [
+        "善光寺",
+        "長野市街"
+      ]
     },
     {
       "id": "karuizawa-sta",
@@ -1846,7 +1854,11 @@
         "高山本線"
       ],
       "lat": 36.142,
-      "lon": 137.252
+      "lon": 137.252,
+      "walkAreas": [
+        "古い町並み",
+        "高山陣屋"
+      ]
     },
     {
       "id": "shizuoka-sta",
@@ -1876,7 +1888,10 @@
         "東海道本線"
       ],
       "lat": 34.703,
-      "lon": 137.734
+      "lon": 137.734,
+      "walkAreas": [
+        "浜松城"
+      ]
     },
     {
       "id": "nagoya-sta",
@@ -4379,22 +4394,11 @@
       ],
       "lat": 35.498,
       "lon": 138.768,
-      "source": "https://www.fujikyu-railway.jp/"
-    },
-    {
-      "id": "kawaguchiko-area",
-      "name": "河口湖",
-      "type": "destination",
-      "prefecture": "山梨県",
-      "city": "富士河口湖町",
-      "region": "中部",
-      "operator": "観光エリア",
-      "lines": [
-        "河口湖駅アクセス"
-      ],
-      "lat": 35.517,
-      "lon": 138.75,
-      "source": "https://www.yamanashi-kankou.jp/"
+      "source": "https://www.fujikyu-railway.jp/",
+      "walkAreas": [
+        "河口湖畔",
+        "大石公園"
+      ]
     },
     {
       "id": "ueda-sta",
@@ -4475,21 +4479,6 @@
       "source": "https://www.kamikochi.or.jp/"
     },
     {
-      "id": "zenkoji-area",
-      "name": "善光寺",
-      "type": "destination",
-      "prefecture": "長野県",
-      "city": "長野市",
-      "region": "中部",
-      "operator": "観光エリア",
-      "lines": [
-        "長野駅からバス"
-      ],
-      "lat": 36.66,
-      "lon": 138.187,
-      "source": "https://www.zenkoji.jp/"
-    },
-    {
       "id": "ogaki-sta",
       "name": "大垣駅",
       "type": "station",
@@ -4535,7 +4524,10 @@
       ],
       "lat": 35.806,
       "lon": 137.244,
-      "source": "https://railway.jr-central.co.jp/"
+      "source": "https://railway.jr-central.co.jp/",
+      "walkAreas": [
+        "下呂温泉街"
+      ]
     },
     {
       "id": "nakatsugawa-sta",
@@ -4553,21 +4545,6 @@
       "source": "https://railway.jr-central.co.jp/"
     },
     {
-      "id": "gero-onsen-area",
-      "name": "下呂温泉",
-      "type": "destination",
-      "prefecture": "岐阜県",
-      "city": "下呂市",
-      "region": "中部",
-      "operator": "観光エリア",
-      "lines": [
-        "下呂駅アクセス"
-      ],
-      "lat": 35.807,
-      "lon": 137.244,
-      "source": "https://www.gero-spa.com/"
-    },
-    {
       "id": "atami-sta",
       "name": "熱海駅",
       "type": "station",
@@ -4581,7 +4558,11 @@
       ],
       "lat": 35.103,
       "lon": 139.077,
-      "source": "https://www.jreast.co.jp/"
+      "source": "https://www.jreast.co.jp/",
+      "walkAreas": [
+        "熱海サンビーチ",
+        "熱海銀座商店街"
+      ]
     },
     {
       "id": "mishima-sta",
@@ -4662,39 +4643,6 @@
       "source": "https://www.223-ferry.or.jp/"
     },
     {
-      "id": "mikawa-anjo-sta",
-      "name": "三河安城駅",
-      "type": "station",
-      "prefecture": "愛知県",
-      "city": "安城市",
-      "region": "中部",
-      "operator": "JR東海",
-      "lines": [
-        "東海道新幹線"
-      ],
-      "lat": 34.968,
-      "lon": 137.061,
-      "source": "https://railway.jr-central.co.jp/"
-    },
-    {
-      "id": "kanayama-sta",
-      "name": "金山駅",
-      "type": "station",
-      "prefecture": "愛知県",
-      "city": "名古屋市",
-      "region": "中部",
-      "operator": "JR東海・名古屋鉄道・名古屋市交通局",
-      "lines": [
-        "東海道本線",
-        "中央本線",
-        "名鉄名古屋本線",
-        "地下鉄"
-      ],
-      "lat": 35.143,
-      "lon": 136.901,
-      "source": "https://railway.jr-central.co.jp/"
-    },
-    {
       "id": "nagoya-port",
       "name": "名古屋港",
       "type": "port",
@@ -4724,6 +4672,149 @@
       "lat": 36.815,
       "lon": 137.584,
       "source": "https://www.kurobe-unazuki.jp/"
+    },
+    {
+      "id": "yudanaka-sta",
+      "name": "湯田中駅",
+      "type": "station",
+      "prefecture": "長野県",
+      "city": "山ノ内町",
+      "region": "甲信",
+      "operator": "長野電鉄",
+      "lines": [
+        "長野電鉄長野線"
+      ],
+      "lat": 36.7444,
+      "lon": 138.4145,
+      "source": "https://www.nagaden-net.co.jp/"
+    },
+    {
+      "id": "jigokudani-area",
+      "name": "地獄谷野猿公苑",
+      "type": "destination",
+      "prefecture": "長野県",
+      "city": "山ノ内町",
+      "region": "甲信",
+      "operator": "観光地",
+      "lines": [
+        "湯田中駅からバス・徒歩"
+      ],
+      "lat": 36.7321,
+      "lon": 138.4625,
+      "source": "https://jigokudani-yaenkoen.co.jp/"
+    },
+    {
+      "id": "togakushi-area",
+      "name": "戸隠神社",
+      "type": "destination",
+      "prefecture": "長野県",
+      "city": "長野市",
+      "region": "甲信",
+      "operator": "観光地",
+      "lines": [
+        "長野駅から路線バス"
+      ],
+      "lat": 36.7428,
+      "lon": 138.0855,
+      "source": "https://www.togakushi-jinja.jp/"
+    },
+    {
+      "id": "magome-area",
+      "name": "馬籠宿",
+      "type": "destination",
+      "prefecture": "岐阜県",
+      "city": "中津川市",
+      "region": "東海",
+      "operator": "観光地",
+      "lines": [
+        "中津川駅からバス"
+      ],
+      "lat": 35.5264,
+      "lon": 137.5682,
+      "source": "https://www.kankou-gifu.jp/"
+    },
+    {
+      "id": "shin-hotaka-area",
+      "name": "新穂高ロープウェイ",
+      "type": "destination",
+      "prefecture": "岐阜県",
+      "city": "高山市",
+      "region": "東海",
+      "operator": "観光地",
+      "lines": [
+        "高山駅から路線バス"
+      ],
+      "lat": 36.2895,
+      "lon": 137.5873,
+      "source": "https://shinhotaka-ropeway.jp/"
+    },
+    {
+      "id": "fuji-sta",
+      "name": "富士駅",
+      "type": "station",
+      "prefecture": "静岡県",
+      "city": "富士市",
+      "region": "東海",
+      "operator": "JR東海",
+      "lines": [
+        "東海道本線",
+        "身延線"
+      ],
+      "lat": 35.1517,
+      "lon": 138.6528,
+      "source": "https://railway.jr-central.co.jp/"
+    },
+    {
+      "id": "fujinomiya-sta",
+      "name": "富士宮駅",
+      "type": "station",
+      "prefecture": "静岡県",
+      "city": "富士宮市",
+      "region": "東海",
+      "operator": "JR東海",
+      "lines": [
+        "身延線"
+      ],
+      "lat": 35.2212,
+      "lon": 138.6211,
+      "source": "https://railway.jr-central.co.jp/",
+      "walkAreas": [
+        "富士山本宮浅間大社",
+        "富士宮市街"
+      ]
+    },
+    {
+      "id": "shiraito-falls-area",
+      "name": "白糸の滝",
+      "type": "destination",
+      "prefecture": "静岡県",
+      "city": "富士宮市",
+      "region": "東海",
+      "operator": "観光地",
+      "lines": [
+        "富士宮駅から路線バス"
+      ],
+      "lat": 35.3121,
+      "lon": 138.5881,
+      "source": "https://www.city.fujinomiya.lg.jp/"
+    },
+    {
+      "id": "shuzenji-sta",
+      "name": "修善寺駅",
+      "type": "station",
+      "prefecture": "静岡県",
+      "city": "伊豆市",
+      "region": "東海",
+      "operator": "伊豆箱根鉄道",
+      "lines": [
+        "駿豆線"
+      ],
+      "lat": 34.9807,
+      "lon": 138.9504,
+      "source": "https://www.izuhakone.co.jp/rail/",
+      "walkAreas": [
+        "修善寺温泉街"
+      ]
     }
   ],
   "routes": [
@@ -5517,7 +5608,6 @@
         "kakegawa-sta",
         "hamamatsu-sta",
         "toyohashi-sta",
-        "mikawa-anjo-sta",
         "nagoya-sta"
       ]
     },
@@ -6507,15 +6597,6 @@
       ]
     },
     {
-      "id": "kawaguchiko-access",
-      "name": "河口湖観光アクセス",
-      "type": "bus",
-      "stops": [
-        "kawaguchiko-sta",
-        "kawaguchiko-area"
-      ]
-    },
-    {
       "id": "chuo-tokai",
       "name": "中央本線（東海・中部）",
       "type": "rail",
@@ -6524,15 +6605,6 @@
         "nakatsugawa-sta",
         "shiojiri-sta",
         "matsumoto-sta"
-      ]
-    },
-    {
-      "id": "gero-onsen-access",
-      "name": "下呂温泉アクセス",
-      "type": "bus",
-      "stops": [
-        "gero-sta",
-        "gero-onsen-area"
       ]
     },
     {
@@ -6627,12 +6699,75 @@
       ]
     },
     {
-      "id": "zenkoji-access",
-      "name": "善光寺アクセス",
+      "id": "nagano-electric-railway",
+      "name": "長野電鉄長野線",
+      "type": "rail",
+      "stops": [
+        "nagano-sta",
+        "yudanaka-sta"
+      ]
+    },
+    {
+      "id": "jigokudani-access",
+      "name": "地獄谷野猿公苑アクセス",
+      "type": "bus",
+      "stops": [
+        "yudanaka-sta",
+        "jigokudani-area"
+      ]
+    },
+    {
+      "id": "togakushi-access",
+      "name": "戸隠神社アクセスバス",
       "type": "bus",
       "stops": [
         "nagano-sta",
-        "zenkoji-area"
+        "togakushi-area"
+      ]
+    },
+    {
+      "id": "magome-access",
+      "name": "馬籠宿アクセスバス",
+      "type": "bus",
+      "stops": [
+        "nakatsugawa-sta",
+        "magome-area"
+      ]
+    },
+    {
+      "id": "shin-hotaka-access",
+      "name": "新穂高ロープウェイアクセスバス",
+      "type": "bus",
+      "stops": [
+        "takayama-sta",
+        "shin-hotaka-area"
+      ]
+    },
+    {
+      "id": "minobu-line",
+      "name": "身延線",
+      "type": "rail",
+      "stops": [
+        "fuji-sta",
+        "fujinomiya-sta"
+      ]
+    },
+    {
+      "id": "shiraito-falls-access",
+      "name": "白糸の滝アクセスバス",
+      "type": "bus",
+      "stops": [
+        "fujinomiya-sta",
+        "shiraito-falls-area"
+      ]
+    },
+    {
+      "id": "izu-hakone-sunzu",
+      "name": "伊豆箱根鉄道駿豆線",
+      "type": "rail",
+      "stops": [
+        "mishima-sta",
+        "shuzenji-sta"
       ]
     }
   ],
@@ -6651,6 +6786,9 @@
     "廃止区間や観光アクセスなど、実際の交通網と異なる接続はゲーム内接続として扱う。",
     "東北地方の空港は、青森空港（地方空港）と仙台空港（広域的なハブ空港）の2地点に絞る。",
     "中部地方の地域ブロックは、北陸（新潟・富山・石川・福井）、甲信（山梨・長野）、東海（岐阜・静岡・愛知）に分けて管理する。",
-    "中部地方の空港は、新潟空港・中部国際空港・小松空港の3地点に絞る。近畿地方は関西国際空港の1地点とする。"
+    "中部地方の空港は、新潟空港・中部国際空港・小松空港の3地点に絞る。近畿地方は関西国際空港の1地点とする。",
+    "駅から徒歩圏内にある観光地は独立した交通拠点として登録せず、駅ノードのwalkAreasに登録して街歩きモードで扱う（例：善光寺・河口湖畔・下呂温泉街）。",
+    "駅は実在することだけを理由に登録しない。県内の代表的観光地、主要交通結節点、路線の分岐・終着、広域移動の拠点を優先し、同一地域内の役割が重なる駅は絞る。",
+    "地点枠は都道府県間で分散させ、駅数を増やすよりも、全国的・地域的に知名度の高い観光地や離れた観光エリアを優先する。"
   ]
 }
