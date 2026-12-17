@@ -7841,6 +7841,69 @@
       "lat": 31.859785,
       "lon": 130.874191,
       "source": "https://kirishimajingu.or.jp/"
+    },
+    {
+      "id": "tokuyama-sta",
+      "name": "徳山駅",
+      "type": "station",
+      "prefecture": "山口県",
+      "city": "周南市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "山陽新幹線",
+        "山陽本線"
+      ],
+      "lat": 34.05131,
+      "lon": 131.80252,
+      "source": "https://postcode.teraren.com/stations/4158",
+      "walkAreas": [
+        "周南市街",
+        "徳山動物園",
+        "徳山港・工業港の景観"
+      ]
+    },
+    {
+      "id": "mihara-sta",
+      "name": "三原駅",
+      "type": "station",
+      "prefecture": "広島県",
+      "city": "三原市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "山陽新幹線",
+        "山陽本線",
+        "呉線"
+      ],
+      "lat": 34.4006,
+      "lon": 133.08262,
+      "source": "https://www.st-station-japan.com/station/008019/",
+      "walkAreas": [
+        "三原城跡",
+        "三原港",
+        "三原のタコ料理"
+      ]
+    },
+    {
+      "id": "hofu-sta",
+      "name": "防府駅",
+      "type": "station",
+      "prefecture": "山口県",
+      "city": "防府市",
+      "region": "中国",
+      "operator": "JR西日本",
+      "lines": [
+        "山陽本線"
+      ],
+      "lat": 34.0532592,
+      "lon": 131.5691102,
+      "source": "https://mapfan.com/spots/SCH%2CJ%2CN5W",
+      "walkAreas": [
+        "防府天満宮",
+        "毛利氏庭園",
+        "防府市街"
+      ]
     }
   ],
   "routes": [
