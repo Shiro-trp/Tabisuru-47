@@ -6583,7 +6583,7 @@
     },
     {
       "id": "tsuruga-tomakomai-ferry",
-      "name": "敦賀〜苫小牧航路（途中寄港省略）",
+      "name": "敦賀〜苫小牧東港航路",
       "type": "ferry",
       "stops": [
         "tsuruga-port",
