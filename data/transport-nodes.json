@@ -9337,6 +9337,7 @@
       "type": "shinkansen",
       "stops": [
         "hakata-sta",
+        "shin-tosu-sta",
         "kurume-sta",
         "kumamoto-sta",
         "kagoshima-chuo-sta"
@@ -9347,7 +9348,6 @@
       "name": "西九州新幹線",
       "type": "shinkansen",
       "stops": [
-        "shin-tosu-sta",
         "takeo-onsen-sta",
         "nagasaki-sta"
       ]
@@ -9409,7 +9409,6 @@
       "name": "長崎本線",
       "type": "rail",
       "stops": [
-        "hakata-sta",
         "tosu-sta",
         "rail-1190504",
         "saga-sta",
