@@ -1057,7 +1057,7 @@
       "region": "東北",
       "operator": "津軽海峡フェリー",
       "lines": [
-        "室蘭〜大間航路"
+        "函館〜大間航路"
       ],
       "lat": 41.526,
       "lon": 140.908,
@@ -4617,11 +4617,11 @@
       ]
     },
     {
-      "id": "hokkaido-muroran-oma-ferry",
-      "name": "室蘭〜大間航路",
+      "id": "hokkaido-hakodate-oma-ferry",
+      "name": "函館〜大間航路",
       "type": "ferry",
       "stops": [
-        "muroran-port",
+        "hakodate-port",
         "oma-port"
       ]
     },
