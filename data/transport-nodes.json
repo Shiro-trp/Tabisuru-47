@@ -992,17 +992,17 @@
     },
     {
       "id": "shiretoko-misaki",
-      "name": "知床岬",
+      "name": "知床・ウトロ",
       "type": "destination",
       "prefecture": "北海道",
       "city": "斜里町",
       "region": "北海道",
       "operator": "観光エリア",
       "lines": [
-        "知床斜里駅〜知床岬バス"
+        "知床斜里駅〜ウトロ温泉バス"
       ],
-      "lat": 44.34,
-      "lon": 145.33,
+      "lat": 44.073,
+      "lon": 144.994,
       "source": "https://www.jrhokkaido.co.jp/",
       "spots": [
         {
@@ -9744,15 +9744,6 @@
         "rail-1162626",
         "rail-1162802",
         "kansai-airport"
-      ]
-    },
-    {
-      "id": "koyasan-bus",
-      "name": "高野山アクセスバス",
-      "type": "bus",
-      "stops": [
-        "osaka-sta",
-        "koyasan-area"
       ]
     },
     {
