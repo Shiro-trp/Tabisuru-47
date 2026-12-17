@@ -182,7 +182,7 @@ function renderStartPrefecturePlaces(prefecture) {
     '<div class="setup-progress">2. 開始地点の選択</div>'+
     '<h1>'+prefecture+'の交通拠点</h1>'+
     '<p class="muted">地図を拡大・縮小できます。地点のマーカーを選択してください。</p>'+
-    '<div class="prefecture-map-wrap prefecture-map-wrap--detail start-detail-map"><div class="prefecture-map prefecture-map--detail" id="start-selected-prefecture-map">地図を読み込み中…</div></div>'+
+    '<div class="prefecture-map-wrap prefecture-map-wrap--detail start-detail-map"><div class="tokyo-map-switch" id="start-selected-prefecture-map-tokyo-switch" hidden><span>表示範囲</span><button type="button" data-tokyo-part="mainland" class="is-active">本土</button><button type="button" data-tokyo-part="islands">島嶼部</button></div><div class="prefecture-map prefecture-map--detail" id="start-selected-prefecture-map">地図を読み込み中…</div></div>'+
     '<div class="game-panel map-node-detail" id="start-node-detail"><p class="muted">地図上の点を押すと地点の詳細が表示されます。</p></div>'+
     '<div class="setup-actions"><button class="text-button" id="start-prefecture-back" type="button">全国マップへ戻る</button><button class="action-button" id="start-location-random-prefecture" type="button">この県からランダム</button></div>'
   );
@@ -656,6 +656,35 @@ function attachMapZoom(container,map) {
   map.addEventListener("pointercancel",endPointer);
   map.addEventListener("lostpointercapture",endPointer);
 }
+function setTokyoMapPart(map,part,containerId) {
+  const paths=[...map.querySelectorAll('[data-prefecture="東京都"][data-tokyo-part]')];
+  if(!paths.length)return;
+  paths.forEach(path=>path.classList.toggle("is-hidden",path.dataset.tokyoPart!==part));
+  const visible=paths.filter(path=>path.dataset.tokyoPart===part);
+  const boxes=visible.map(path=>path.getBBox());
+  const box=boxes.reduce((result,b)=>{
+    if(!result)return {x:b.x,y:b.y,width:b.width,height:b.height};
+    const x=Math.min(result.x,b.x),y=Math.min(result.y,b.y);
+    const right=Math.max(result.x+result.width,b.x+b.width),bottom=Math.max(result.y+result.height,b.y+b.height);
+    return {x,y,width:right-x,height:bottom-y};
+  },null);
+  if(box){
+    const padX=Math.max(box.width*.10,1.2),padY=Math.max(box.height*.12,1.2);
+    map.setAttribute("viewBox",[box.x-padX,box.y-padY,box.width+padX*2,box.height+padY*2].join(" "));
+  }
+  const controls=document.getElementById(containerId+"-tokyo-switch");
+  if(controls)controls.querySelectorAll("[data-tokyo-part]").forEach(button=>button.classList.toggle("is-active",button.dataset.tokyoPart===part));
+}
+function attachTokyoMapSwitcher(containerId,map) {
+  const controls=document.getElementById(containerId+"-tokyo-switch");
+  if(!controls)return;
+  controls.hidden=false;
+  controls.querySelectorAll("[data-tokyo-part]").forEach(button=>{
+    button.addEventListener("click",()=>setTokyoMapPart(map,button.dataset.tokyoPart,containerId));
+  });
+  setTokyoMapPart(map,"mainland",containerId);
+}
+
 function loadPrefectureSvg(containerId, selectedPrefecture=null, onSelect=null, options={}) {
   const container=document.getElementById(containerId);
   if(!container)return;
@@ -674,6 +703,7 @@ function loadPrefectureSvg(containerId, selectedPrefecture=null, onSelect=null, 
       if(selectedPrefecture){
         const focus=map.querySelector('[data-prefecture="'+selectedPrefecture+'"]');
         if(focus){const box=focus.getBBox(),padX=Math.max(box.width*.015,.5),padY=Math.max(box.height*.015,.5);map.setAttribute("viewBox",[box.x-padX,box.y-padY,box.width+padX*2,box.height+padY*2].join(" "));}
+        if(selectedPrefecture==="東京都")attachTokyoMapSwitcher(containerId,map);
       }else{
         const group=map.querySelector(".prefecture-shapes");
         if(group){const box=group.getBBox(),padding=Math.max(box.width,box.height)*.025;map.setAttribute("viewBox",[box.x-padding,box.y-padding,box.width+padding*2,box.height+padding*2].join(" "));}
@@ -739,7 +769,7 @@ function renderPrefectureMap(prefecture) {
   renderGameFrame(prefecture,
     '<button class="game-quiet-button" id="map-back-national">'+gameIcon("back",16)+' 全国マップへ戻る</button>'+
     '<p class="game-lead">地図上の地点を選択してください。拡大・縮小にも対応しています。</p>'+
-    '<div class="prefecture-map-wrap prefecture-map-wrap--detail start-detail-map"><div class="prefecture-map prefecture-map--detail" id="selected-prefecture-map">地図を読み込み中…</div></div>'+
+    '<div class="prefecture-map-wrap prefecture-map-wrap--detail start-detail-map"><div class="tokyo-map-switch" id="selected-prefecture-map-tokyo-switch" hidden><span>表示範囲</span><button type="button" data-tokyo-part="mainland" class="is-active">本土</button><button type="button" data-tokyo-part="islands">島嶼部</button></div><div class="prefecture-map prefecture-map--detail" id="selected-prefecture-map">地図を読み込み中…</div></div>'+
     '<div class="game-panel map-node-detail" id="map-node-detail"><p class="muted">地図上の点を押すと地点の詳細が表示されます。</p></div>');
   $("#map-back-national").addEventListener("click",renderNationMap);
   loadPrefectureSvg("selected-prefecture-map",prefecture,null,{showNodes:true,onNodeSelect:node=>{
