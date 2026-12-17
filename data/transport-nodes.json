@@ -1178,22 +1178,6 @@
       "source": "https://www.jreast.co.jp/"
     },
     {
-      "id": "hanamaki-airport",
-      "name": "いわて花巻空港",
-      "type": "airport",
-      "prefecture": "岩手県",
-      "city": "花巻市",
-      "region": "東北",
-      "operator": "いわて花巻空港",
-      "lines": [
-        "空路",
-        "花巻駅連絡バス"
-      ],
-      "lat": 39.428,
-      "lon": 141.135,
-      "source": "https://www.hna-airport.co.jp/"
-    },
-    {
       "id": "sendai-sta",
       "name": "仙台駅",
       "type": "station",
@@ -1341,22 +1325,6 @@
       "source": "https://www.snf.jp/"
     },
     {
-      "id": "akita-airport",
-      "name": "秋田空港",
-      "type": "airport",
-      "prefecture": "秋田県",
-      "city": "秋田市",
-      "region": "東北",
-      "operator": "秋田空港",
-      "lines": [
-        "空路",
-        "秋田駅連絡バス"
-      ],
-      "lat": 39.615,
-      "lon": 140.218,
-      "source": "https://www.akita-airport.com/"
-    },
-    {
       "id": "yamagata-sta",
       "name": "山形駅",
       "type": "station",
@@ -1420,22 +1388,6 @@
       "lat": 38.74,
       "lon": 139.839,
       "source": "https://www.jreast.co.jp/"
-    },
-    {
-      "id": "yamagata-airport",
-      "name": "山形空港",
-      "type": "airport",
-      "prefecture": "山形県",
-      "city": "東根市",
-      "region": "東北",
-      "operator": "山形空港",
-      "lines": [
-        "空路",
-        "山形駅連絡バス"
-      ],
-      "lat": 38.411,
-      "lon": 140.371,
-      "source": "https://www.yamagata-airport.co.jp/"
     },
     {
       "id": "fukushima-sta",
@@ -1503,22 +1455,6 @@
       "lat": 37.058,
       "lon": 140.892,
       "source": "https://www.jreast.co.jp/"
-    },
-    {
-      "id": "fukushima-airport",
-      "name": "福島空港",
-      "type": "airport",
-      "prefecture": "福島県",
-      "city": "須賀川市・玉川村",
-      "region": "東北",
-      "operator": "福島空港",
-      "lines": [
-        "空路",
-        "郡山駅連絡バス"
-      ],
-      "lat": 37.227,
-      "lon": 140.431,
-      "source": "https://www.fks-ab.co.jp/"
     },
     {
       "id": "towada-area",
@@ -4861,42 +4797,6 @@
       ]
     },
     {
-      "id": "hanamaki-airport-bus",
-      "name": "花巻駅〜いわて花巻空港バス",
-      "type": "bus",
-      "stops": [
-        "hanamaki-sta",
-        "hanamaki-airport"
-      ]
-    },
-    {
-      "id": "akita-airport-bus",
-      "name": "秋田駅〜秋田空港バス",
-      "type": "bus",
-      "stops": [
-        "akita-sta",
-        "akita-airport"
-      ]
-    },
-    {
-      "id": "yamagata-airport-bus",
-      "name": "山形駅〜山形空港バス",
-      "type": "bus",
-      "stops": [
-        "yamagata-sta",
-        "yamagata-airport"
-      ]
-    },
-    {
-      "id": "fukushima-airport-bus",
-      "name": "郡山駅〜福島空港バス",
-      "type": "bus",
-      "stops": [
-        "koriyama-sta",
-        "fukushima-airport"
-      ]
-    },
-    {
       "id": "sendai-port-bus",
       "name": "仙台駅〜仙台塩釜港バス",
       "type": "bus",
@@ -5937,6 +5837,7 @@
     "国土数値情報のデータ基準日・更新年を確認し、廃止・新設・運行変更は事業者等の最新公式情報を優先して反映する。",
     "県外方面は方面名の接続先として表現し、該当地域のデータ追加時に連結する。",
     "同じ駅・港・空港は重複登録せず、複数路線を紐づける。",
-    "廃止区間や観光アクセスなど、実際の交通網と異なる接続はゲーム内接続として扱う。"
+    "廃止区間や観光アクセスなど、実際の交通網と異なる接続はゲーム内接続として扱う。",
+    "東北地方の空港は、青森空港（地方空港）と仙台空港（広域的なハブ空港）の2地点に絞る。"
   ]
 }
