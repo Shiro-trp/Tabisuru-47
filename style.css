@@ -333,3 +333,168 @@ button { color: inherit; }
 .tokyo-map-switch span{margin-right:4px;color:var(--muted,#718087);font-size:12px}
 .tokyo-map-switch button{padding:7px 14px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font-size:13px;cursor:pointer}
 .tokyo-map-switch button.is-active{border-color:#bd8b4d;background:#fff3df;color:#71491c;font-weight:600}
+
+
+/* Fixed viewport layout while a map is open */
+#sub-screen:has(#national-prefecture-map),
+#sub-screen:has(#selected-prefecture-map),
+#sub-screen:has(#start-prefecture-map),
+#sub-screen:has(#start-selected-prefecture-map) {
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+  height:100dvh;
+  min-height:0;
+  overflow:hidden;
+  padding:10px clamp(10px,2vw,24px);
+}
+#sub-screen:has(#national-prefecture-map) .sub-header,
+#sub-screen:has(#selected-prefecture-map) .sub-header,
+#sub-screen:has(#start-prefecture-map) .sub-header,
+#sub-screen:has(#start-selected-prefecture-map) .sub-header {
+  flex:none;
+}
+#sub-screen:has(#national-prefecture-map) .sub-content,
+#sub-screen:has(#selected-prefecture-map) .sub-content,
+#sub-screen:has(#start-prefecture-map) .sub-content,
+#sub-screen:has(#start-selected-prefecture-map) .sub-content {
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  min-height:0;
+  overflow:hidden;
+  gap:7px;
+  margin:8px auto 0;
+}
+#sub-screen:has(#national-prefecture-map) .game-topbar,
+#sub-screen:has(#selected-prefecture-map) .game-topbar {
+  flex:none;
+  margin-bottom:2px;
+  padding-bottom:7px;
+}
+#sub-screen:has(#national-prefecture-map) .game-topbar h1,
+#sub-screen:has(#selected-prefecture-map) .game-topbar h1 {
+  font-size:clamp(19px,3vw,26px);
+}
+#sub-screen:has(#national-prefecture-map) .game-footer,
+#sub-screen:has(#selected-prefecture-map) .game-footer {
+  flex:none;
+  margin-top:2px;
+  padding-top:5px;
+}
+#sub-screen:has(#national-prefecture-map) .prefecture-map-wrap,
+#sub-screen:has(#selected-prefecture-map) .prefecture-map-wrap,
+#sub-screen:has(#start-prefecture-map) .prefecture-map-wrap,
+#sub-screen:has(#start-selected-prefecture-map) .prefecture-map-wrap {
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  min-height:0;
+  margin:0;
+  padding:7px;
+  overflow:hidden;
+}
+#national-prefecture-map,
+#start-prefecture-map,
+#selected-prefecture-map,
+#start-selected-prefecture-map {
+  display:flex;
+  flex:1;
+  min-height:0;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+#national-prefecture-map svg,
+#start-prefecture-map svg,
+#selected-prefecture-map svg,
+#start-selected-prefecture-map svg {
+  display:block;
+  width:100%;
+  height:100%;
+  max-height:none;
+  touch-action:none;
+}
+#sub-screen:has(#national-prefecture-map) .map-zoom-controls,
+#sub-screen:has(#selected-prefecture-map) .map-zoom-controls,
+#sub-screen:has(#start-prefecture-map) .map-zoom-controls,
+#sub-screen:has(#start-selected-prefecture-map) .map-zoom-controls {
+  flex:none;
+  justify-content:flex-end;
+  gap:7px;
+  margin:0 0 5px;
+}
+.map-zoom-controls button {
+  min-width:42px;
+  min-height:36px;
+  border-radius:7px;
+  font-weight:600;
+  cursor:pointer;
+}
+#sub-screen:has(#national-prefecture-map) .map-node-detail,
+#sub-screen:has(#selected-prefecture-map) .map-node-detail,
+#sub-screen:has(#start-prefecture-map) .selected-prefecture-confirm,
+#sub-screen:has(#start-selected-prefecture-map) #start-node-detail {
+  flex:none;
+  max-height:18vh;
+  overflow:auto;
+  margin:0;
+}
+#sub-screen:has(#start-prefecture-map) > .sub-content > h1,
+#sub-screen:has(#start-prefecture-map) > .sub-content > .setup-progress,
+#sub-screen:has(#start-prefecture-map) > .sub-content > p,
+#sub-screen:has(#start-selected-prefecture-map) > .sub-content > h1,
+#sub-screen:has(#start-selected-prefecture-map) > .sub-content > .setup-progress,
+#sub-screen:has(#start-selected-prefecture-map) > .sub-content > p {
+  flex:none;
+  margin-top:2px;
+  margin-bottom:2px;
+}
+#sub-screen:has(#start-prefecture-map) .start-location-actions,
+#sub-screen:has(#start-selected-prefecture-map) .setup-actions {
+  flex:none;
+  margin:4px 0 0;
+}
+@media(max-width:600px) {
+  #sub-screen:has(#national-prefecture-map),
+  #sub-screen:has(#selected-prefecture-map),
+  #sub-screen:has(#start-prefecture-map),
+  #sub-screen:has(#start-selected-prefecture-map) {
+    padding:7px 8px;
+  }
+  #sub-screen:has(#national-prefecture-map) .sub-content,
+  #sub-screen:has(#selected-prefecture-map) .sub-content,
+  #sub-screen:has(#start-prefecture-map) .sub-content,
+  #sub-screen:has(#start-selected-prefecture-map) .sub-content {
+    margin-top:5px;
+    gap:5px;
+  }
+  #sub-screen:has(#national-prefecture-map) .game-topbar,
+  #sub-screen:has(#selected-prefecture-map) .game-topbar {
+    margin-bottom:0;
+    padding-bottom:5px;
+  }
+  #sub-screen:has(#national-prefecture-map) .game-topbar h1,
+  #sub-screen:has(#selected-prefecture-map) .game-topbar h1 {
+    font-size:19px;
+  }
+  #sub-screen:has(#national-prefecture-map) .game-clock,
+  #sub-screen:has(#selected-prefecture-map) .game-clock {
+    font-size:13px;
+  }
+  #sub-screen:has(#national-prefecture-map) .prefecture-map-wrap,
+  #sub-screen:has(#selected-prefecture-map) .prefecture-map-wrap,
+  #sub-screen:has(#start-prefecture-map) .prefecture-map-wrap,
+  #sub-screen:has(#start-selected-prefecture-map) .prefecture-map-wrap {
+    padding:4px;
+  }
+  #sub-screen:has(#national-prefecture-map) .map-zoom-controls button,
+  #sub-screen:has(#selected-prefecture-map) .map-zoom-controls button,
+  #sub-screen:has(#start-prefecture-map) .map-zoom-controls button,
+  #sub-screen:has(#start-selected-prefecture-map) .map-zoom-controls button {
+    min-width:38px;
+    min-height:34px;
+    padding:5px 9px;
+    font-size:12px;
+  }
+}
