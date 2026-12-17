@@ -10097,12 +10097,17 @@
         "okayama-sta",
         "kurashiki-sta",
         "rail-1161011",
+        "fukuyama-sta",
+        "onomichi-sta",
+        "mihara-sta",
         "rail-1161131",
         "hiroshima-sta",
         "rail-1161119",
         "rail-1161128",
         "rail-1161208",
         "rail-1161215",
+        "tokuyama-sta",
+        "hofu-sta",
         "shin-yamaguchi-sta",
         "rail-100316",
         "shimonoseki-sta"
@@ -10264,17 +10269,6 @@
       "stops": [
         "rail-1161514",
         "miyazu-sta"
-      ]
-    },
-    {
-      "id": "sanin-line-east",
-      "name": "山陰本線（京都北部方面）",
-      "type": "rail",
-      "stops": [
-        "kyoto-sta",
-        "kameoka-sta",
-        "rail-1161514",
-        "toyooka-sta"
       ]
     },
     {
