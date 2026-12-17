@@ -764,7 +764,7 @@ function renderTownScreen() {
   const categories=["すべて","観光地","飲食店","宿泊施設","商業施設","その他"];
   const tabs=categories.map((c,i)=>'<button class="town-tab '+(i===0?'active':'')+'" data-category="'+c+'">'+c+'</button>').join("");
   const cards=demoPlaces.map((p,i)=>'<article class="place-card" data-place-category="'+p.category+'"><div class="place-icon">'+gameIcon(p.icon,24)+'</div><div class="place-info"><span class="place-category">'+p.category+'</span><h3>'+p.name+'</h3><p>'+p.description+'</p><div class="place-meta"><span>'+ (p.cost? "目安 ¥"+p.cost.toLocaleString("ja-JP"):"無料") +'</span><span>'+p.duration+'分</span></div></div><button class="place-action" data-visit="'+i+'">行く</button></article>').join("");
-  showSubScreen('<div class="town-hero"><span class="game-eyebrow">CITY AREA</span><h1>'+demoGame.station.city+'</h1><p>'+demoGame.station.prefecture+' · 街の施設を選んで行動</p></div>'+renderStatusBar()+'<div class="town-heading"><h2>街を散策する</h2><button class="game-outline-button" id="town-to-station">駅へ戻る</button></div><div class="town-tabs">'+tabs+'</div><div class="place-list">'+cards+'</div>');
+  showSubScreen('<div class="town-hero"><span class="game-eyebrow">CITY AREA</span><h1>'+demoGame.station.city+'</h1><p>'+demoGame.station.prefecture+' · 街の施設を選んで行動</p></div>'+(demoGame.station.walkAreas&&demoGame.station.walkAreas.length?'<div class="game-panel"><h2>街歩きで楽しめるスポット</h2><p>'+demoGame.station.walkAreas.join(' ・ ')+'</p></div>':'')+renderStatusBar()+'<div class="town-heading"><h2>街を散策する</h2><button class="game-outline-button" id="town-to-station">駅へ戻る</button></div><div class="town-tabs">'+tabs+'</div><div class="place-list">'+cards+'</div>');
   $("#town-to-station").addEventListener("click",renderStationScreen);
   document.querySelectorAll("[data-category]").forEach(tab=>tab.addEventListener("click",()=>{document.querySelectorAll(".town-tab").forEach(x=>x.classList.remove("active"));tab.classList.add("active");document.querySelectorAll(".place-card").forEach(card=>card.hidden=tab.dataset.category!=="すべて"&&card.dataset.placeCategory!==tab.dataset.category);}));
   document.querySelectorAll("[data-visit]").forEach(button=>button.addEventListener("click",()=>visitPlace(Number(button.dataset.visit))));
@@ -793,7 +793,7 @@ function renderPrefectureMap(prefecture) {
     const detail=$("#map-node-detail");
     detail.innerHTML='<span class="route-type">'+typeLabel+'</span><h2>'+node.name+'</h2><p>'+node.prefecture+' '+node.city+'</p><p class="muted">'+(node.operator||"")+'</p><p class="muted">接続：'+(node.lines||[]).join("・")+'</p><button class="game-main-button" id="set-current-station">ここに決定</button>';
     $("#set-current-station").addEventListener("click",()=>{
-      demoGame.station={name:node.name,prefecture:node.prefecture,city:node.city,region:node.region,type:typeLabel};
+      demoGame.station={name:node.name,prefecture:node.prefecture,city:node.city,region:node.region,type:typeLabel,walkAreas:node.walkAreas||[]};
       renderStationScreen();
     });
   }});
