@@ -325,3 +325,11 @@ button { color: inherit; }
   #selected-prefecture-map svg,
   #start-selected-prefecture-map svg { height: 56svh; }
 }
+
+
+/* Tokyo map view: switch between the mainland and the island chain. */
+.tokyo-map-switch{display:flex;align-items:center;justify-content:flex-end;gap:7px;margin:0 0 10px;padding:2px 0}
+.tokyo-map-switch[hidden]{display:none!important}
+.tokyo-map-switch span{margin-right:4px;color:var(--muted,#718087);font-size:12px}
+.tokyo-map-switch button{padding:7px 14px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font-size:13px;cursor:pointer}
+.tokyo-map-switch button.is-active{border-color:#bd8b4d;background:#fff3df;color:#71491c;font-weight:600}
