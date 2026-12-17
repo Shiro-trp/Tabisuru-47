@@ -8042,6 +8042,51 @@
       ],
       "lat": 33.5,
       "lon": 133.907
+    },
+    {
+      "id": "kurikara-sta",
+      "name": "倶利伽羅駅",
+      "type": "station",
+      "prefecture": "石川県",
+      "city": "津幡町・小矢部市",
+      "region": "北陸",
+      "operator": "IRいしかわ鉄道・あいの風とやま鉄道",
+      "lines": [
+        "IRいしかわ鉄道",
+        "あいの風とやま鉄道"
+      ],
+      "lat": 36.677,
+      "lon": 136.79
+    },
+    {
+      "id": "meinohama-sta",
+      "name": "姪浜駅",
+      "type": "station",
+      "prefecture": "福岡県",
+      "city": "福岡市西区",
+      "region": "九州",
+      "operator": "福岡市交通局・JR九州",
+      "lines": [
+        "福岡市地下鉄空港線",
+        "筑肥線"
+      ],
+      "lat": 33.583,
+      "lon": 130.326
+    },
+    {
+      "id": "gomen-sta",
+      "name": "後免駅",
+      "type": "station",
+      "prefecture": "高知県",
+      "city": "南国市",
+      "region": "四国",
+      "operator": "JR四国・土佐くろしお鉄道",
+      "lines": [
+        "土讃線",
+        "ごめん・なはり線"
+      ],
+      "lat": 33.575,
+      "lon": 133.641
     }
   ],
   "routes": [
@@ -9207,6 +9252,7 @@
         "rail-1180111",
         "rail-1180116",
         "kochi-sta",
+        "tosayamada-sta",
         "rail-1180153",
         "rail-1180156"
       ]
@@ -9267,6 +9313,8 @@
       "stops": [
         "rail-1190202",
         "kokura-sta",
+        "kurosaki-sta",
+        "orio-sta",
         "hakata-sta",
         "rail-1190313",
         "tosu-sta",
@@ -9339,16 +9387,6 @@
         "rail-1191810",
         "rail-1191811",
         "sasebo-sta"
-      ]
-    },
-    {
-      "id": "fukuoka-airport-access",
-      "name": "福岡空港アクセス",
-      "type": "rail",
-      "stops": [
-        "fukuoka-airport",
-        "hakata-sta",
-        "tenjin-sta"
       ]
     },
     {
@@ -10391,6 +10429,7 @@
       "name": "IRいしかわ鉄道線",
       "type": "rail",
       "stops": [
+        "kurikara-sta",
         "tsubata-sta",
         "kanazawa-sta",
         "komatsu-sta",
@@ -10402,7 +10441,7 @@
       "name": "あいの風とやま鉄道線",
       "type": "rail",
       "stops": [
-        "tsubata-sta",
+        "kurikara-sta",
         "takaoka-sta",
         "toyama-sta",
         "rail-9942516",
@@ -10476,13 +10515,14 @@
       ]
     },
     {
-      "id": "fukuoka-chikuhi",
-      "name": "筑肥線（主要駅）",
+      "id": "fukuoka-subway-airport",
+      "name": "福岡市地下鉄空港線",
       "type": "rail",
       "stops": [
+        "fukuoka-airport",
         "hakata-sta",
         "tenjin-sta",
-        "chikuzenmaebaru-sta"
+        "meinohama-sta"
       ]
     },
     {
@@ -10490,9 +10530,26 @@
       "name": "土佐くろしお鉄道ごめん・なはり線",
       "type": "rail",
       "stops": [
-        "kochi-sta",
-        "tosayamada-sta",
+        "gomen-sta",
         "aki-sta"
+      ]
+    },
+    {
+      "id": "jr-chikuhi-line",
+      "name": "JR筑肥線",
+      "type": "rail",
+      "stops": [
+        "meinohama-sta",
+        "chikuzenmaebaru-sta"
+      ]
+    },
+    {
+      "id": "sakai-line",
+      "name": "境線",
+      "type": "rail",
+      "stops": [
+        "yonago-sta",
+        "sakaiminato-sta"
       ]
     }
   ],
