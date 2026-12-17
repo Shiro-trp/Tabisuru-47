@@ -8973,6 +8973,7 @@
         "rail-1161608",
         "tottori-sta",
         "rail-1161630",
+        "kurayoshi-sta",
         "yonago-sta",
         "rail-1170102",
         "matsue-sta",
@@ -8980,7 +8981,6 @@
         "izumoshi-sta",
         "rail-1170121",
         "rail-1170124",
-        "kurayoshi-sta",
         "gotsu-sta",
         "hamada-sta",
         "masuda-sta",
@@ -8996,9 +8996,9 @@
       "stops": [
         "kurashiki-sta",
         "rail-1170307",
+        "bitchu-takahashi-sta",
         "rail-1163425",
-        "yonago-sta",
-        "bitchu-takahashi-sta"
+        "yonago-sta"
       ]
     },
     {
@@ -9307,8 +9307,8 @@
       "name": "沖縄都市モノレール",
       "type": "rail",
       "stops": [
-        "naha-kencho-sta",
-        "naha-airport"
+        "naha-airport",
+        "naha-kencho-sta"
       ]
     },
     {
@@ -9544,8 +9544,8 @@
       "type": "rail",
       "stops": [
         "kamakura-sta",
-        "fujisawa-sta",
-        "enoshima-sta"
+        "enoshima-sta",
+        "fujisawa-sta"
       ]
     },
     {
