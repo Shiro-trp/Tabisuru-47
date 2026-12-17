@@ -7437,8 +7437,13 @@
       "lon": 132.22322,
       "source": "https://github.com/Seo-4d696b75/station_database",
       "walkAreas": [
-        "江津本町の町並み",
-        "有福温泉（バスアクセス）"
+        "江津本町の町並み"
+      ],
+      "nearbyPlaces": [
+        {
+          "name": "有福温泉",
+          "access": "路線バス"
+        }
       ]
     },
     {
@@ -7537,8 +7542,13 @@
       "lon": 131.1856403,
       "source": "https://github.com/Seo-4d696b75/station_database",
       "walkAreas": [
-        "仙崎・金子みすゞ記念館",
-        "長門湯本温泉（バスアクセス）"
+        "仙崎・金子みすゞ記念館"
+      ],
+      "nearbyPlaces": [
+        {
+          "name": "長門湯本温泉",
+          "access": "路線バス"
+        }
       ]
     },
     {
@@ -7556,8 +7566,13 @@
       "lon": 133.8493197,
       "source": "https://github.com/Seo-4d696b75/station_database",
       "walkAreas": [
-        "白壁土蔵群・赤瓦",
-        "三朝温泉（バスアクセス）"
+        "白壁土蔵群・赤瓦"
+      ],
+      "nearbyPlaces": [
+        {
+          "name": "三朝温泉",
+          "access": "路線バス"
+        }
       ]
     },
     {
@@ -7731,8 +7746,13 @@
       "lon": 132.403511,
       "source": "https://github.com/Seo-4d696b75/station_database",
       "walkAreas": [
-        "石見銀山アクセス",
         "仁摩サンドミュージアム"
+      ],
+      "nearbyPlaces": [
+        {
+          "name": "石見銀山アクセス",
+          "access": "路線バス"
+        }
       ]
     },
     {
@@ -8004,8 +8024,13 @@
       "lon": 130.5198628,
       "source": "https://github.com/Seo-4d696b75/station_database",
       "walkAreas": [
-        "鳥栖市街",
-        "鳥栖プレミアム・アウトレット（バスアクセス）"
+        "鳥栖市街"
+      ],
+      "nearbyPlaces": [
+        {
+          "name": "鳥栖プレミアム・アウトレット",
+          "access": "路線バス"
+        }
       ]
     },
     {
