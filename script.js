@@ -613,8 +613,9 @@ function attachMapZoom(container,map) {
   const wheelTarget=container.closest(".prefecture-map-wrap")||map;
   wheelTarget.addEventListener("wheel",event=>{
     if(event.target.closest&&event.target.closest(".map-zoom-controls"))return;
-    event.preventDefault();
     const rect=map.getBoundingClientRect();
+    if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)return;
+    event.preventDefault();
     const unit=event.deltaMode===1?16:event.deltaMode===2?rect.height:1;
     const delta=Math.max(-600,Math.min(600,event.deltaY*unit));
     const factor=Math.exp(delta*.0012);
