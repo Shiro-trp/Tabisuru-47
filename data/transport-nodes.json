@@ -4234,7 +4234,8 @@
         "niitsu-sta",
         "shibata-sta",
         "murakami-sta",
-        "山形県方面"
+        "tsuruoka-sta",
+        "sakata-sta"
       ]
     },
     {
@@ -4243,7 +4244,7 @@
       "type": "rail",
       "stops": [
         "murakami-sta",
-        "米沢方面"
+        "yonezawa-sta"
       ]
     },
     {
@@ -4252,7 +4253,8 @@
       "type": "rail",
       "stops": [
         "niitsu-sta",
-        "福島県方面"
+        "aizuwakamatsu-sta",
+        "koriyama-sta"
       ]
     },
     {
@@ -4282,7 +4284,7 @@
       "type": "rail",
       "stops": [
         "koide-sta",
-        "福島県方面"
+        "aizuwakamatsu-sta"
       ]
     },
     {
