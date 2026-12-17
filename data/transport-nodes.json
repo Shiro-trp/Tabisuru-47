@@ -4709,6 +4709,21 @@
       "lat": 35.03,
       "lon": 136.84,
       "source": "https://www.port-of-nagoya.jp/"
+    },
+    {
+      "id": "unazuki-onsen-area",
+      "name": "宇奈月温泉",
+      "type": "destination",
+      "prefecture": "富山県",
+      "city": "黒部市",
+      "region": "北陸",
+      "operator": "観光エリア",
+      "lines": [
+        "黒部宇奈月温泉駅アクセス"
+      ],
+      "lat": 36.815,
+      "lon": 137.584,
+      "source": "https://www.kurobe-unazuki.jp/"
     }
   ],
   "routes": [
