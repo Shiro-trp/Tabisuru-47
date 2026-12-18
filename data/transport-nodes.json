@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。路線は主要駅を中心にゲーム用に簡略化。実際の時刻・運賃・運行状況を示すものではない。",
+  "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。路線は主要駅を中心にゲーム用に簡略化。実際の時刻・運賃・運行状況を示すものではない。 磐越西線の主要拠点を補完し、盛岡以北の旧東北本線区間をIGRいわて銀河鉄道・青い森鉄道に分離。",
   "nodes": [
     {
       "id": "niigata-sta",
@@ -1206,7 +1206,7 @@
       "lines": [
         "東北新幹線",
         "秋田新幹線",
-        "東北本線",
+        "IGRいわて銀河鉄道",
         "田沢湖線"
       ],
       "lat": 39.701,
@@ -8170,7 +8170,7 @@
       "region": "北陸",
       "operator": "JR東日本",
       "lines": [
-        "JR磐越西線(森と水とロマンの鉄道)"
+        "磐越西線"
       ],
       "lat": 37.734373,
       "lon": 139.179785,
@@ -8753,6 +8753,52 @@
       "lat": 34.2731,
       "lon": 133.7552,
       "source": "https://www.jr-shikoku.co.jp/"
+    },
+    {
+      "id": "tsugawa-sta",
+      "name": "津川駅",
+      "type": "station",
+      "prefecture": "新潟県",
+      "city": "阿賀町",
+      "region": "北陸",
+      "operator": "JR東日本",
+      "lines": [
+        "磐越西線"
+      ],
+      "lat": 37.6811,
+      "lon": 139.4598,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "inawashiro-sta",
+      "name": "猪苗代駅",
+      "type": "station",
+      "prefecture": "福島県",
+      "city": "猪苗代町",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "磐越西線"
+      ],
+      "lat": 37.5478,
+      "lon": 140.1046,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "metoki-sta",
+      "name": "目時駅",
+      "type": "station",
+      "prefecture": "青森県",
+      "city": "三戸町",
+      "region": "東北",
+      "operator": "IGRいわて銀河鉄道・青い森鉄道",
+      "lines": [
+        "IGRいわて銀河鉄道",
+        "青い森鉄道"
+      ],
+      "lat": 40.1144,
+      "lon": 141.1744,
+      "source": "https://igr.jp/"
     }
   ],
   "routes": [
@@ -8801,7 +8847,10 @@
       "type": "rail",
       "stops": [
         "niitsu-sta",
+        "rail-1122624",
+        "tsugawa-sta",
         "aizuwakamatsu-sta",
+        "inawashiro-sta",
         "koriyama-sta"
       ],
       "speedClass": "trunk"
@@ -9302,9 +9351,6 @@
       "name": "東北本線",
       "type": "rail",
       "stops": [
-        "aomori-sta",
-        "noheji-sta",
-        "hachinohe-sta",
         "iwate-morioka-sta",
         "hanamaki-sta",
         "rail-1123171",
@@ -9455,16 +9501,6 @@
         "rail-1121450",
         "sakata-sta",
         "tsuruoka-sta"
-      ],
-      "speedClass": "trunk"
-    },
-    {
-      "id": "banetsu-west",
-      "name": "磐越西線",
-      "type": "rail",
-      "stops": [
-        "koriyama-sta",
-        "aizuwakamatsu-sta"
       ],
       "speedClass": "trunk"
     },
@@ -11931,6 +11967,28 @@
         "rail-1191809",
         "rail-1191811",
         "sasebo-sta"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "igr-galaxy",
+      "name": "IGRいわて銀河鉄道",
+      "type": "rail",
+      "stops": [
+        "iwate-morioka-sta",
+        "metoki-sta"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "aoimori-railway",
+      "name": "青い森鉄道",
+      "type": "rail",
+      "stops": [
+        "metoki-sta",
+        "hachinohe-sta",
+        "noheji-sta",
+        "aomori-sta"
       ],
       "speedClass": "trunk"
     }
