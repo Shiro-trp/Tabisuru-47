@@ -299,16 +299,21 @@ function startNodeTypeLabel(type) {
 }
 
 async function renderGamePlaceholder() {
-  const loadedNodes=await transportNodesReady;
-  let selectedStart=state.settings.startNode;
-  if(selectedStart?.id){
-    selectedStart=loadedNodes.find(node=>node.id===selectedStart.id)||selectedStart;
+  const [loadedNodes]=await Promise.all([transportNodesReady,transportServicesReady]);
+  const eligibleTypes=["station","port","airport","destination"];
+  let selectedStart=null;
+
+  // Use the exact node selected during setup; only choose randomly when random mode was requested.
+  if(state.settings.startNode?.id){
+    selectedStart=loadedNodes.find(node=>node.id===state.settings.startNode.id)||null;
   }else if(state.settings.start==="random"){
-    const candidates=loadedNodes.filter(node=>["station","port","airport","destination"].includes(node.type));
+    const candidates=loadedNodes.filter(node=>eligibleTypes.includes(node.type));
     if(candidates.length)selectedStart=candidates[Math.floor(Math.random()*candidates.length)];
   }
-  if(!selectedStart?.id){
-    alert("開始地点が選択されていません。全国マップから開始地点を選んでください。");
+
+  if(!selectedStart||!eligibleTypes.includes(selectedStart.type)){
+    alert("開始地点を読み込めませんでした。もう一度、開始地点を選択してください。");
+    state.settings.startNode=null;
     renderStartLocationSelection();
     return false;
   }
@@ -682,9 +687,20 @@ function serviceIntervalMinutes(service) {
   if(/本線|幹線|東海道|山陽|東北|上越|信越|常磐|鹿児島|日豊|予讃|函館|千歳|中央|総武/.test(text))return 60;
   return 120;
 }
+function serviceDirection(service) {
+  if(service.direction==="out"||service.direction==="back")return service.direction;
+  const first=service.stops?.[0]||"";
+  const last=service.stops?.[service.stops.length-1]||"";
+  return first.localeCompare(last,"ja")<=0?"out":"back";
+}
+function serviceDirectionLabel(service) {
+  return serviceDirection(service)==="out"?"下り・方面A":"上り・方面B";
+}
 function serviceStartOffset(service) {
-  const value=String(service.scheduleId||service.id||service.routeId||"").split("").reduce((sum,char)=>sum+char.charCodeAt(0),0);
-  return value%21;
+  // Services sharing a route and direction use the same base timetable.
+  // Do not stagger each service ID independently: that creates artificial 5–20 minute gaps.
+  const value=String(service.scheduleId||service.routeId||service.id||"")+"|"+serviceDirection(service);
+  return value.split("").reduce((sum,char)=>sum+char.charCodeAt(0),0)%3;
 }
 function getNextDeparture(service,fromIndex,nowMinutes) {
   const interval=serviceIntervalMinutes(service);
@@ -772,8 +788,9 @@ function getAvailableRouteGroups() {
     if(fromIndex<0||fromIndex>=service.stops.length-1)return;
     const route=transportRoutes.find(item=>item.id===service.routeId);
     const name=route?.name||service.name;
-    const key=serviceMode(service)+":"+name;
-    if(!groups.has(key))groups.set(key,{id:key,name,type:serviceMode(service),services:[]});
+    const direction=serviceDirection(service);
+    const key=serviceMode(service)+":"+name+":"+direction;
+    if(!groups.has(key))groups.set(key,{id:key,name,type:serviceMode(service),direction,services:[]});
     const first=getNextDeparture(service,fromIndex,demoGame.minutes);
     const second=getNextDeparture(service,fromIndex,first.departure+1);
     groups.get(key).services.push({service,fromIndex,...first},{service,fromIndex,...second});
@@ -781,8 +798,7 @@ function getAvailableRouteGroups() {
   return [...groups.values()].map(group=>{
     const seen=new Set();
     group.upcoming=group.services.filter(train=>{
-      const destinationId=train.service.stops[train.service.stops.length-1];
-      const key=train.departure+":"+destinationId;
+      const key=train.departure+":"+serviceDirection(train.service);
       if(seen.has(key))return false;
       seen.add(key);
       return true;
@@ -809,7 +825,7 @@ function renderTimetable() {
     const secondLabel=second
       ?'<div class="next-train-summary"><span>次々発</span><strong>'+formatClock(second.departure)+'</strong><span>行先：'+escapeGameText(transportNodes.find(node=>node.id===second.service.stops[second.service.stops.length-1])?.name||"行先未登録")+'</span></div>'
       :'<div class="next-train-summary"><span>次の列車</span><span>続く便の登録はありません</span></div>';
-    return '<article class="route-card"><div class="route-card-head"><div><span class="route-type">'+serviceModeLabel(group.type)+'</span><h2>'+escapeGameText(group.name)+'</h2><p>'+escapeGameText(serviceKindLabel(service.kind))+' · '+escapeGameText(service.name)+'</p></div><div class="next-time"><strong>'+formatClock(first.departure)+'</strong><span>次の発車</span></div></div><div class="route-meta"><span>行先：'+escapeGameText(finalNode?.name||"未登録")+'</span><span>待ち '+first.waitMinutes+'分</span></div><div class="route-meta"><span>乗車 '+estimate.minutes+'分</span><span>運賃目安 ¥'+estimate.fare.toLocaleString("ja-JP")+'</span></div><p class="muted">経由：'+journeyStopNames({service,fromIndex:first.fromIndex,toIndex:service.stops.length-1}).map(escapeGameText).join(" → ")+'</p><label class="route-destination-label" for="route-destination-'+index+'">降車する駅・地点</label><select class="route-destination-select" id="route-destination-'+index+'">'+destinationOptions+'</select><button class="route-select" data-route-journey="'+index+'">この地点まで乗車する</button>'+secondLabel+'</article>';
+    return '<article class="route-card"><div class="route-card-head"><div><span class="route-type">'+serviceModeLabel(group.type)+' · '+(group.direction==="out"?"下り":"上り")+'</span><h2>'+escapeGameText(group.name)+'</h2><p>'+escapeGameText(serviceKindLabel(service.kind))+' · '+escapeGameText(service.name)+'</p></div><div class="next-time"><strong>'+formatClock(first.departure)+'</strong><span>次の発車</span></div></div><div class="route-meta"><span>行先：'+escapeGameText(finalNode?.name||"未登録")+'</span><span>待ち '+first.waitMinutes+'分</span></div><div class="route-meta"><span>乗車 '+estimate.minutes+'分</span><span>運賃目安 ¥'+estimate.fare.toLocaleString("ja-JP")+'</span></div><p class="muted">経由：'+journeyStopNames({service,fromIndex:first.fromIndex,toIndex:service.stops.length-1}).map(escapeGameText).join(" → ")+'</p><label class="route-destination-label" for="route-destination-'+index+'">降車する駅・地点</label><select class="route-destination-select" id="route-destination-'+index+'">'+destinationOptions+'</select><button class="route-select" data-route-journey="'+index+'">この地点まで乗車する</button>'+secondLabel+'</article>';
   }).join("");
   const body=groups.length
     ?'<p class="game-lead">'+escapeGameText(demoGame.station.name)+'から利用できる路線</p><div class="demo-note">路線ごとに次の列車を1本表示し、その次の列車は行先と時刻のみ表示します。停車駅を選んで途中下車できます。時刻・所要時間・運賃はゲーム内の推定値です。</div><div class="route-list">'+rows+'</div>'
