@@ -1292,7 +1292,9 @@
         "仙山線",
         "仙石線",
         "常磐線",
-        "仙石東北ライン"
+        "仙石東北ライン",
+        "仙台空港アクセス線",
+        "東北本線（利府支線）"
       ],
       "lat": 38.26,
       "lon": 140.882,
@@ -9030,7 +9032,8 @@
       "lines": [
         "東北本線",
         "利府線",
-        "仙石東北ライン"
+        "仙石東北ライン",
+        "東北本線（利府支線）"
       ],
       "lat": 38.3009367,
       "lon": 140.9553267,
@@ -9082,6 +9085,83 @@
       ],
       "lat": 38.3096467,
       "lon": 141.00954,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "natori-sta",
+      "name": "名取駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "名取市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "東北本線",
+        "常磐線",
+        "仙台空港アクセス線"
+      ],
+      "lat": 38.1731,
+      "lon": 140.88275,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "morisekinoshita-sta",
+      "name": "杜せきのした駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "名取市",
+      "region": "東北",
+      "operator": "仙台空港鉄道",
+      "lines": [
+        "仙台空港アクセス線"
+      ],
+      "lat": 38.165349,
+      "lon": 140.896127,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "mitazono-sta",
+      "name": "美田園駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "名取市",
+      "region": "東北",
+      "operator": "仙台空港鉄道",
+      "lines": [
+        "仙台空港アクセス線"
+      ],
+      "lat": 38.159698,
+      "lon": 140.917281,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "shin-rifu-sta",
+      "name": "新利府駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "利府町",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "東北本線（利府支線）"
+      ],
+      "lat": 38.316996,
+      "lon": 140.97281,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "rifu-sta",
+      "name": "利府駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "利府町",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "東北本線（利府支線）"
+      ],
+      "lat": 38.329479,
+      "lon": 140.984649,
       "source": "https://www.jreast.co.jp/"
     }
   ],
@@ -9823,6 +9903,9 @@
       "type": "rail",
       "stops": [
         "sendai-sta",
+        "natori-sta",
+        "morisekinoshita-sta",
+        "mitazono-sta",
         "sendai-airport"
       ],
       "speedClass": "trunk"
@@ -12306,6 +12389,17 @@
         "ishinomaki-sta"
       ],
       "speedClass": "trunk"
+    },
+    {
+      "id": "rifu-branch",
+      "name": "東北本線（利府支線）",
+      "type": "rail",
+      "stops": [
+        "iwakiri-sta",
+        "shin-rifu-sta",
+        "rifu-sta"
+      ],
+      "speedClass": "local"
     }
   ],
   "coordinateNote": "緯度・経度は地図表示用の概略座標。観光拠点は代表位置。 追加駅の座標はstation_databaseの駅データを参照。",
