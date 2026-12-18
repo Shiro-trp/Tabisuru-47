@@ -552,7 +552,7 @@ function advanceGame(minutes) {
     demoGame.fullnessElapsedMinutes%=180;
   }
 }
-function renderGamePlaceholder() { renderStationScreen(); }
+// The full async renderGamePlaceholder above initializes the selected starting node.
 function renderGameFrame(title, body, backLabel="駅に戻る", backAction=renderStationScreen) {
   showSubScreen('<div class="game-topbar"><div><span class="game-eyebrow">TABISURU 47 · '+title+'</span><h1>'+title+'</h1></div><div class="game-clock">'+gameIcon("clock",17)+' '+gameDateLabel()+' '+gameTime()+'</div></div>'+body+'<div class="game-footer"><button class="game-quiet-button" id="game-back">'+gameIcon("back",17)+backLabel+'</button></div>');
   const back=$("#game-back"); if(back) back.addEventListener("click",backAction);
