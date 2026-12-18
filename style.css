@@ -515,3 +515,10 @@ button { color: inherit; }
 
 .town-heading-actions{display:flex;align-items:center;gap:7px}
 @media(max-width:560px){.town-heading-actions{gap:5px}.town-heading-actions .game-outline-button{padding:7px 9px;font-size:11px}}
+
+.route-line-card{display:grid;gap:12px}.route-line-card>.route-card-head{margin-bottom:0}
+.route-direction{padding:12px 0 2px;border-top:1px solid #e4e9e6}
+.route-direction-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;color:#405c50;font-size:13px}
+.route-direction-heading span{font-weight:700;color:#315b49}.route-direction-count{font-size:12px;color:#64736e;white-space:nowrap}
+.taxi-destination-card .game-main-button:disabled{opacity:.45;cursor:not-allowed}.taxi-action-card{border-color:#9bb8a7;background:#f0f6f1}
+@media(max-width:560px){.route-direction-heading{font-size:12px}.route-direction{padding-top:10px}}
