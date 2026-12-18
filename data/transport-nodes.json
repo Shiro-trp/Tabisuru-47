@@ -11308,6 +11308,94 @@
         "tsubamesanjo-sta",
         "niigata-sta"
       ]
+    },
+    {
+      "id": "tohoku-shinkansen-full",
+      "name": "東北新幹線（東京〜新青森）",
+      "type": "shinkansen",
+      "stops": [
+        "tokyo-sta",
+        "ueno-sta",
+        "omiya-sta",
+        "utsunomiya-sta",
+        "nasushiobara-sta",
+        "shin-shirakawa-sta",
+        "koriyama-sta",
+        "fukushima-sta",
+        "sendai-sta",
+        "furukawa-sta",
+        "ichinoseki-sta",
+        "kitakami-sta",
+        "iwate-morioka-sta",
+        "hachinohe-sta",
+        "shin-aomori-sta"
+      ]
+    },
+    {
+      "id": "tokaido-sanyo-shinkansen-full",
+      "name": "東海道・山陽新幹線（東京〜博多）",
+      "type": "shinkansen",
+      "stops": [
+        "tokyo-sta",
+        "ueno-sta",
+        "omiya-sta",
+        "shinagawa-sta",
+        "odawara-sta",
+        "atami-sta",
+        "mishima-sta",
+        "shizuoka-sta",
+        "kakegawa-sta",
+        "hamamatsu-sta",
+        "toyohashi-sta",
+        "nagoya-sta",
+        "kyoto-sta",
+        "shin-osaka-sta",
+        "himeji-sta",
+        "okayama-sta",
+        "fukuyama-sta",
+        "hiroshima-sta",
+        "shin-yamaguchi-sta",
+        "kokura-sta",
+        "hakata-sta"
+      ]
+    },
+    {
+      "id": "hokuriku-shinkansen-full",
+      "name": "北陸新幹線（東京〜敦賀）",
+      "type": "shinkansen",
+      "stops": [
+        "tokyo-sta",
+        "ueno-sta",
+        "omiya-sta",
+        "kumagaya-sta",
+        "takasaki-sta",
+        "karuizawa-sta",
+        "ueda-sta",
+        "nagano-sta",
+        "iiyama-sta",
+        "joetsumyoko-sta",
+        "itoigawa-sta",
+        "kurobe-unazukionsen-sta",
+        "toyama-sta",
+        "kanazawa-sta",
+        "kagaonsen-sta",
+        "awaraonsen-sta",
+        "fukui-sta",
+        "echizen-takefu-sta",
+        "tsuruga-sta"
+      ]
+    },
+    {
+      "id": "kyushu-shinkansen-full",
+      "name": "九州新幹線（博多〜鹿児島中央）",
+      "type": "shinkansen",
+      "stops": [
+        "hakata-sta",
+        "shin-tosu-sta",
+        "kurume-sta",
+        "kumamoto-sta",
+        "kagoshima-chuo-sta"
+      ]
     }
   ],
   "coordinateNote": "緯度・経度は地図表示用の概略座標。観光拠点は代表位置。 追加駅の座標はstation_databaseの駅データを参照。",
