@@ -645,172 +645,6 @@
       "direction": "back"
     },
     {
-      "id": "tohoku-shinkansen-out-local",
-      "routeId": "tohoku-shinkansen",
-      "name": "新青森駅発・新白河駅行（各駅タイプ）",
-      "kind": "shinkansen-local",
-      "stops": [
-        "shin-aomori-sta",
-        "hachinohe-sta",
-        "iwate-morioka-sta",
-        "kitakami-sta",
-        "ichinoseki-sta",
-        "furukawa-sta",
-        "sendai-sta",
-        "fukushima-sta",
-        "koriyama-sta",
-        "shin-shirakawa-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "tohoku-shinkansen-out-express",
-      "routeId": "tohoku-shinkansen",
-      "name": "新青森駅発・福島駅行（速達タイプ）",
-      "kind": "shinkansen-express",
-      "stops": [
-        "shin-aomori-sta",
-        "iwate-morioka-sta",
-        "sendai-sta",
-        "fukushima-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "tohoku-shinkansen-back-local",
-      "routeId": "tohoku-shinkansen",
-      "name": "新白河駅発・新青森駅行（各駅タイプ）",
-      "kind": "shinkansen-local",
-      "stops": [
-        "shin-shirakawa-sta",
-        "koriyama-sta",
-        "fukushima-sta",
-        "sendai-sta",
-        "furukawa-sta",
-        "ichinoseki-sta",
-        "kitakami-sta",
-        "iwate-morioka-sta",
-        "hachinohe-sta",
-        "shin-aomori-sta"
-      ],
-      "direction": "back"
-    },
-    {
-      "id": "tohoku-shinkansen-back-express",
-      "routeId": "tohoku-shinkansen",
-      "name": "福島駅発・新青森駅行（速達タイプ）",
-      "kind": "shinkansen-express",
-      "stops": [
-        "fukushima-sta",
-        "sendai-sta",
-        "iwate-morioka-sta",
-        "shin-aomori-sta"
-      ],
-      "direction": "back"
-    },
-    {
-      "id": "akita-shinkansen-out-local",
-      "routeId": "akita-shinkansen",
-      "name": "盛岡駅発・秋田駅行（各駅タイプ）",
-      "kind": "shinkansen-local",
-      "stops": [
-        "iwate-morioka-sta",
-        "tazawako-sta",
-        "kakunodate-sta",
-        "omagari-sta",
-        "akita-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "akita-shinkansen-out-express",
-      "routeId": "akita-shinkansen",
-      "name": "盛岡駅発・秋田駅行（速達タイプ）",
-      "kind": "shinkansen-express",
-      "stops": [
-        "iwate-morioka-sta",
-        "omagari-sta",
-        "akita-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "akita-shinkansen-back-local",
-      "routeId": "akita-shinkansen",
-      "name": "秋田駅発・盛岡駅行（各駅タイプ）",
-      "kind": "shinkansen-local",
-      "stops": [
-        "akita-sta",
-        "omagari-sta",
-        "kakunodate-sta",
-        "tazawako-sta",
-        "iwate-morioka-sta"
-      ],
-      "direction": "back"
-    },
-    {
-      "id": "akita-shinkansen-back-express",
-      "routeId": "akita-shinkansen",
-      "name": "秋田駅発・盛岡駅行（速達タイプ）",
-      "kind": "shinkansen-express",
-      "stops": [
-        "akita-sta",
-        "omagari-sta",
-        "iwate-morioka-sta"
-      ],
-      "direction": "back"
-    },
-    {
-      "id": "yamagata-shinkansen-out-local",
-      "routeId": "yamagata-shinkansen",
-      "name": "福島駅発・新庄駅行（各駅タイプ）",
-      "kind": "shinkansen-local",
-      "stops": [
-        "fukushima-sta",
-        "yonezawa-sta",
-        "yamagata-sta",
-        "shinjo-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "yamagata-shinkansen-out-express",
-      "routeId": "yamagata-shinkansen",
-      "name": "福島駅発・新庄駅行（速達タイプ）",
-      "kind": "shinkansen-express",
-      "stops": [
-        "fukushima-sta",
-        "yamagata-sta",
-        "shinjo-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "yamagata-shinkansen-back-local",
-      "routeId": "yamagata-shinkansen",
-      "name": "新庄駅発・福島駅行（各駅タイプ）",
-      "kind": "shinkansen-local",
-      "stops": [
-        "shinjo-sta",
-        "yamagata-sta",
-        "yonezawa-sta",
-        "fukushima-sta"
-      ],
-      "direction": "back"
-    },
-    {
-      "id": "yamagata-shinkansen-back-express",
-      "routeId": "yamagata-shinkansen",
-      "name": "新庄駅発・福島駅行（速達タイプ）",
-      "kind": "shinkansen-express",
-      "stops": [
-        "shinjo-sta",
-        "yamagata-sta",
-        "fukushima-sta"
-      ],
-      "direction": "back"
-    },
-    {
       "id": "tohoku-mainline-out-local",
       "routeId": "tohoku-mainline",
       "name": "青森駅発・新白河駅行（普通）",
@@ -1321,180 +1155,6 @@
       "direction": "back"
     },
     {
-      "id": "kanto-tohoku-shinkansen-out-local",
-      "routeId": "kanto-tohoku-shinkansen",
-      "name": "東京駅発・福島駅行（各駅タイプ）",
-      "kind": "shinkansen-local",
-      "stops": [
-        "tokyo-sta",
-        "omiya-sta",
-        "oyama-sta",
-        "utsunomiya-sta",
-        "fukushima-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "kanto-tohoku-shinkansen-out-express",
-      "routeId": "kanto-tohoku-shinkansen",
-      "name": "東京駅発・福島駅行（速達タイプ）",
-      "kind": "shinkansen-express",
-      "stops": [
-        "tokyo-sta",
-        "omiya-sta",
-        "utsunomiya-sta",
-        "fukushima-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "kanto-tohoku-shinkansen-back-local",
-      "routeId": "kanto-tohoku-shinkansen",
-      "name": "福島駅発・東京駅行（各駅タイプ）",
-      "kind": "shinkansen-local",
-      "stops": [
-        "fukushima-sta",
-        "utsunomiya-sta",
-        "oyama-sta",
-        "omiya-sta",
-        "tokyo-sta"
-      ],
-      "direction": "back"
-    },
-    {
-      "id": "kanto-tohoku-shinkansen-back-express",
-      "routeId": "kanto-tohoku-shinkansen",
-      "name": "福島駅発・東京駅行（速達タイプ）",
-      "kind": "shinkansen-express",
-      "stops": [
-        "fukushima-sta",
-        "utsunomiya-sta",
-        "omiya-sta",
-        "tokyo-sta"
-      ],
-      "direction": "back"
-    },
-    {
-      "id": "joetsu-shinkansen-kanto-out-local",
-      "routeId": "joetsu-shinkansen-kanto",
-      "name": "東京駅発・長野駅行（各駅タイプ）",
-      "kind": "shinkansen-local",
-      "stops": [
-        "tokyo-sta",
-        "omiya-sta",
-        "kumagaya-sta",
-        "takasaki-sta",
-        "karuizawa-sta",
-        "nagano-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "joetsu-shinkansen-kanto-out-express",
-      "routeId": "joetsu-shinkansen-kanto",
-      "name": "東京駅発・長野駅行（速達タイプ）",
-      "kind": "shinkansen-express",
-      "stops": [
-        "tokyo-sta",
-        "omiya-sta",
-        "takasaki-sta",
-        "nagano-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "joetsu-shinkansen-kanto-back-local",
-      "routeId": "joetsu-shinkansen-kanto",
-      "name": "長野駅発・東京駅行（各駅タイプ）",
-      "kind": "shinkansen-local",
-      "stops": [
-        "nagano-sta",
-        "karuizawa-sta",
-        "takasaki-sta",
-        "kumagaya-sta",
-        "omiya-sta",
-        "tokyo-sta"
-      ],
-      "direction": "back"
-    },
-    {
-      "id": "joetsu-shinkansen-kanto-back-express",
-      "routeId": "joetsu-shinkansen-kanto",
-      "name": "長野駅発・東京駅行（速達タイプ）",
-      "kind": "shinkansen-express",
-      "stops": [
-        "nagano-sta",
-        "takasaki-sta",
-        "omiya-sta",
-        "tokyo-sta"
-      ],
-      "direction": "back"
-    },
-    {
-      "id": "tokaido-shinkansen-central-out-local",
-      "routeId": "tokaido-shinkansen-central",
-      "name": "東京駅発・名古屋駅行（各駅タイプ）",
-      "kind": "shinkansen-local",
-      "stops": [
-        "tokyo-sta",
-        "shinagawa-sta",
-        "odawara-sta",
-        "atami-sta",
-        "mishima-sta",
-        "shizuoka-sta",
-        "kakegawa-sta",
-        "hamamatsu-sta",
-        "toyohashi-sta",
-        "nagoya-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "tokaido-shinkansen-central-out-express",
-      "routeId": "tokaido-shinkansen-central",
-      "name": "東京駅発・名古屋駅行（速達タイプ）",
-      "kind": "shinkansen-express",
-      "stops": [
-        "tokyo-sta",
-        "shinagawa-sta",
-        "shizuoka-sta",
-        "nagoya-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "tokaido-shinkansen-central-back-local",
-      "routeId": "tokaido-shinkansen-central",
-      "name": "名古屋駅発・東京駅行（各駅タイプ）",
-      "kind": "shinkansen-local",
-      "stops": [
-        "nagoya-sta",
-        "toyohashi-sta",
-        "hamamatsu-sta",
-        "kakegawa-sta",
-        "shizuoka-sta",
-        "mishima-sta",
-        "atami-sta",
-        "odawara-sta",
-        "shinagawa-sta",
-        "tokyo-sta"
-      ],
-      "direction": "back"
-    },
-    {
-      "id": "tokaido-shinkansen-central-back-express",
-      "routeId": "tokaido-shinkansen-central",
-      "name": "名古屋駅発・東京駅行（速達タイプ）",
-      "kind": "shinkansen-express",
-      "stops": [
-        "nagoya-sta",
-        "shizuoka-sta",
-        "shinagawa-sta",
-        "tokyo-sta"
-      ],
-      "direction": "back"
-    },
-    {
       "id": "yamanote-out-local",
       "routeId": "yamanote",
       "name": "東京駅発・品川駅行（普通）",
@@ -1858,116 +1518,6 @@
       "stops": [
         "chubu-airport",
         "nagoya-sta"
-      ],
-      "direction": "back"
-    },
-    {
-      "id": "kinki-shinkansen-out-local",
-      "routeId": "kinki-shinkansen",
-      "name": "名古屋駅発・岡山駅行（各駅タイプ）",
-      "kind": "shinkansen-local",
-      "stops": [
-        "nagoya-sta",
-        "kyoto-sta",
-        "shin-osaka-sta",
-        "himeji-sta",
-        "okayama-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "kinki-shinkansen-out-express",
-      "routeId": "kinki-shinkansen",
-      "name": "名古屋駅発・岡山駅行（速達タイプ）",
-      "kind": "shinkansen-express",
-      "stops": [
-        "nagoya-sta",
-        "kyoto-sta",
-        "shin-osaka-sta",
-        "okayama-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "kinki-shinkansen-back-local",
-      "routeId": "kinki-shinkansen",
-      "name": "岡山駅発・名古屋駅行（各駅タイプ）",
-      "kind": "shinkansen-local",
-      "stops": [
-        "okayama-sta",
-        "himeji-sta",
-        "shin-osaka-sta",
-        "kyoto-sta",
-        "nagoya-sta"
-      ],
-      "direction": "back"
-    },
-    {
-      "id": "kinki-shinkansen-back-express",
-      "routeId": "kinki-shinkansen",
-      "name": "岡山駅発・名古屋駅行（速達タイプ）",
-      "kind": "shinkansen-express",
-      "stops": [
-        "okayama-sta",
-        "shin-osaka-sta",
-        "kyoto-sta",
-        "nagoya-sta"
-      ],
-      "direction": "back"
-    },
-    {
-      "id": "sanyo-shinkansen-out-local",
-      "routeId": "sanyo-shinkansen",
-      "name": "新大阪駅発・新山口駅行（各駅タイプ）",
-      "kind": "shinkansen-local",
-      "stops": [
-        "shin-osaka-sta",
-        "himeji-sta",
-        "okayama-sta",
-        "fukuyama-sta",
-        "hiroshima-sta",
-        "shin-yamaguchi-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "sanyo-shinkansen-out-express",
-      "routeId": "sanyo-shinkansen",
-      "name": "新大阪駅発・新山口駅行（速達タイプ）",
-      "kind": "shinkansen-express",
-      "stops": [
-        "shin-osaka-sta",
-        "okayama-sta",
-        "hiroshima-sta",
-        "shin-yamaguchi-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "sanyo-shinkansen-back-local",
-      "routeId": "sanyo-shinkansen",
-      "name": "新山口駅発・新大阪駅行（各駅タイプ）",
-      "kind": "shinkansen-local",
-      "stops": [
-        "shin-yamaguchi-sta",
-        "hiroshima-sta",
-        "fukuyama-sta",
-        "okayama-sta",
-        "himeji-sta",
-        "shin-osaka-sta"
-      ],
-      "direction": "back"
-    },
-    {
-      "id": "sanyo-shinkansen-back-express",
-      "routeId": "sanyo-shinkansen",
-      "name": "新山口駅発・新大阪駅行（速達タイプ）",
-      "kind": "shinkansen-express",
-      "stops": [
-        "shin-yamaguchi-sta",
-        "hiroshima-sta",
-        "okayama-sta",
-        "shin-osaka-sta"
       ],
       "direction": "back"
     },
@@ -2381,80 +1931,6 @@
       "direction": "out"
     },
     {
-      "id": "kyushu-shinkansen-out-local",
-      "routeId": "kyushu-shinkansen",
-      "name": "博多駅発・鹿児島中央駅行（各駅タイプ）",
-      "kind": "shinkansen-local",
-      "stops": [
-        "hakata-sta",
-        "shin-tosu-sta",
-        "kurume-sta",
-        "kumamoto-sta",
-        "kagoshima-chuo-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "kyushu-shinkansen-out-express",
-      "routeId": "kyushu-shinkansen",
-      "name": "博多駅発・鹿児島中央駅行（速達タイプ）",
-      "kind": "shinkansen-express",
-      "stops": [
-        "hakata-sta",
-        "kumamoto-sta",
-        "kagoshima-chuo-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "kyushu-shinkansen-back-local",
-      "routeId": "kyushu-shinkansen",
-      "name": "鹿児島中央駅発・博多駅行（各駅タイプ）",
-      "kind": "shinkansen-local",
-      "stops": [
-        "kagoshima-chuo-sta",
-        "kumamoto-sta",
-        "kurume-sta",
-        "shin-tosu-sta",
-        "hakata-sta"
-      ],
-      "direction": "back"
-    },
-    {
-      "id": "kyushu-shinkansen-back-express",
-      "routeId": "kyushu-shinkansen",
-      "name": "鹿児島中央駅発・博多駅行（速達タイプ）",
-      "kind": "shinkansen-express",
-      "stops": [
-        "kagoshima-chuo-sta",
-        "kumamoto-sta",
-        "hakata-sta"
-      ],
-      "direction": "back"
-    },
-    {
-      "id": "nishi-kyushu-shinkansen-out-local",
-      "routeId": "nishi-kyushu-shinkansen",
-      "name": "武雄温泉駅発・長崎駅行（各駅タイプ）",
-      "kind": "shinkansen-local",
-      "stops": [
-        "takeo-onsen-sta",
-        "nagasaki-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "nishi-kyushu-shinkansen-back-local",
-      "routeId": "nishi-kyushu-shinkansen",
-      "name": "長崎駅発・武雄温泉駅行（各駅タイプ）",
-      "kind": "shinkansen-local",
-      "stops": [
-        "nagasaki-sta",
-        "takeo-onsen-sta"
-      ],
-      "direction": "back"
-    },
-    {
       "id": "kagoshima-mainline-out-local",
       "routeId": "kagoshima-mainline",
       "name": "門司港駅発・鹿児島中央駅行（普通）",
@@ -2792,78 +2268,6 @@
       "stops": [
         "naha-kencho-sta",
         "naha-airport"
-      ],
-      "direction": "back"
-    },
-    {
-      "id": "hokuriku-shinkansen-central-out-local",
-      "routeId": "hokuriku-shinkansen-central",
-      "name": "上田駅発・敦賀駅行（各駅タイプ）",
-      "kind": "shinkansen-local",
-      "stops": [
-        "ueda-sta",
-        "nagano-sta",
-        "iiyama-sta",
-        "itoigawa-sta",
-        "kurobe-unazukionsen-sta",
-        "toyama-sta",
-        "kanazawa-sta",
-        "kagaonsen-sta",
-        "awaraonsen-sta",
-        "fukui-sta",
-        "echizen-takefu-sta",
-        "tsuruga-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "hokuriku-shinkansen-central-out-express",
-      "routeId": "hokuriku-shinkansen-central",
-      "name": "上田駅発・敦賀駅行（速達タイプ）",
-      "kind": "shinkansen-express",
-      "stops": [
-        "ueda-sta",
-        "nagano-sta",
-        "toyama-sta",
-        "kanazawa-sta",
-        "fukui-sta",
-        "tsuruga-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "hokuriku-shinkansen-central-back-local",
-      "routeId": "hokuriku-shinkansen-central",
-      "name": "敦賀駅発・上田駅行（各駅タイプ）",
-      "kind": "shinkansen-local",
-      "stops": [
-        "tsuruga-sta",
-        "echizen-takefu-sta",
-        "fukui-sta",
-        "awaraonsen-sta",
-        "kagaonsen-sta",
-        "kanazawa-sta",
-        "toyama-sta",
-        "kurobe-unazukionsen-sta",
-        "itoigawa-sta",
-        "iiyama-sta",
-        "nagano-sta",
-        "ueda-sta"
-      ],
-      "direction": "back"
-    },
-    {
-      "id": "hokuriku-shinkansen-central-back-express",
-      "routeId": "hokuriku-shinkansen-central",
-      "name": "敦賀駅発・上田駅行（速達タイプ）",
-      "kind": "shinkansen-express",
-      "stops": [
-        "tsuruga-sta",
-        "fukui-sta",
-        "kanazawa-sta",
-        "toyama-sta",
-        "nagano-sta",
-        "ueda-sta"
       ],
       "direction": "back"
     },
@@ -3413,62 +2817,6 @@
         "kuroiso-sta",
         "nasushiobara-sta",
         "utsunomiya-sta"
-      ],
-      "direction": "back"
-    },
-    {
-      "id": "tohoku-shinkansen-kanto-out-local",
-      "routeId": "tohoku-shinkansen-kanto",
-      "name": "東京駅発・福島駅行（各駅タイプ）",
-      "kind": "shinkansen-local",
-      "stops": [
-        "tokyo-sta",
-        "omiya-sta",
-        "oyama-sta",
-        "utsunomiya-sta",
-        "nasushiobara-sta",
-        "fukushima-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "tohoku-shinkansen-kanto-out-express",
-      "routeId": "tohoku-shinkansen-kanto",
-      "name": "東京駅発・福島駅行（速達タイプ）",
-      "kind": "shinkansen-express",
-      "stops": [
-        "tokyo-sta",
-        "omiya-sta",
-        "utsunomiya-sta",
-        "fukushima-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "tohoku-shinkansen-kanto-back-local",
-      "routeId": "tohoku-shinkansen-kanto",
-      "name": "福島駅発・東京駅行（各駅タイプ）",
-      "kind": "shinkansen-local",
-      "stops": [
-        "fukushima-sta",
-        "nasushiobara-sta",
-        "utsunomiya-sta",
-        "oyama-sta",
-        "omiya-sta",
-        "tokyo-sta"
-      ],
-      "direction": "back"
-    },
-    {
-      "id": "tohoku-shinkansen-kanto-back-express",
-      "routeId": "tohoku-shinkansen-kanto",
-      "name": "福島駅発・東京駅行（速達タイプ）",
-      "kind": "shinkansen-express",
-      "stops": [
-        "fukushima-sta",
-        "utsunomiya-sta",
-        "omiya-sta",
-        "tokyo-sta"
       ],
       "direction": "back"
     },
@@ -5256,60 +4604,440 @@
       "direction": "back"
     },
     {
-      "id": "joetsu-toki-down",
-      "routeId": "joetsu-shinkansen-full",
-      "name": "東京駅発・新潟駅行（とき）",
+      "id": "hayabusa-down",
+      "routeId": "tohoku-shinkansen-full",
+      "name": "東京駅発・新青森駅行（はやぶさ）",
       "kind": "shinkansen-express",
       "stops": [
         "tokyo-sta",
         "omiya-sta",
-        "takasaki-sta",
-        "echigoyuzawa-sta",
-        "nagaoka-sta",
-        "niigata-sta"
+        "sendai-sta",
+        "iwate-morioka-sta",
+        "hachinohe-sta",
+        "shin-aomori-sta"
       ],
       "direction": "down"
     },
     {
-      "id": "joetsu-toki-up",
-      "routeId": "joetsu-shinkansen-full",
-      "name": "新潟駅発・東京駅行（とき）",
+      "id": "hayabusa-up",
+      "routeId": "tohoku-shinkansen-full",
+      "name": "新青森駅発・東京駅行（はやぶさ）",
       "kind": "shinkansen-express",
       "stops": [
-        "niigata-sta",
-        "nagaoka-sta",
-        "echigoyuzawa-sta",
-        "takasaki-sta",
+        "shin-aomori-sta",
+        "hachinohe-sta",
+        "iwate-morioka-sta",
+        "sendai-sta",
         "omiya-sta",
         "tokyo-sta"
       ],
       "direction": "up"
     },
     {
-      "id": "joetsu-tanigawa-down",
-      "routeId": "joetsu-shinkansen-full",
-      "name": "東京駅発・越後湯沢駅行（たにがわ）",
-      "kind": "shinkansen-local",
+      "id": "yamabiko-down",
+      "routeId": "tohoku-shinkansen-full",
+      "name": "東京駅発・盛岡駅行（やまびこ）",
+      "kind": "shinkansen-rapid",
       "stops": [
         "tokyo-sta",
         "omiya-sta",
-        "kumagaya-sta",
-        "takasaki-sta",
-        "echigoyuzawa-sta"
+        "utsunomiya-sta",
+        "koriyama-sta",
+        "fukushima-sta",
+        "sendai-sta",
+        "furukawa-sta",
+        "ichinoseki-sta",
+        "kitakami-sta",
+        "iwate-morioka-sta"
       ],
       "direction": "down"
     },
     {
-      "id": "joetsu-tanigawa-up",
-      "routeId": "joetsu-shinkansen-full",
-      "name": "越後湯沢駅発・東京駅行（たにがわ）",
+      "id": "yamabiko-up",
+      "routeId": "tohoku-shinkansen-full",
+      "name": "盛岡駅発・東京駅行（やまびこ）",
+      "kind": "shinkansen-rapid",
+      "stops": [
+        "iwate-morioka-sta",
+        "kitakami-sta",
+        "ichinoseki-sta",
+        "furukawa-sta",
+        "sendai-sta",
+        "fukushima-sta",
+        "koriyama-sta",
+        "utsunomiya-sta",
+        "omiya-sta",
+        "tokyo-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "nasuno-down",
+      "routeId": "tohoku-shinkansen-full",
+      "name": "東京駅発・郡山駅行（なすの）",
       "kind": "shinkansen-local",
       "stops": [
-        "echigoyuzawa-sta",
+        "tokyo-sta",
+        "omiya-sta",
+        "utsunomiya-sta",
+        "nasushiobara-sta",
+        "shin-shirakawa-sta",
+        "koriyama-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "nasuno-up",
+      "routeId": "tohoku-shinkansen-full",
+      "name": "郡山駅発・東京駅行（なすの）",
+      "kind": "shinkansen-local",
+      "stops": [
+        "koriyama-sta",
+        "shin-shirakawa-sta",
+        "nasushiobara-sta",
+        "utsunomiya-sta",
+        "omiya-sta",
+        "tokyo-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "nozomi-down",
+      "routeId": "tokaido-sanyo-shinkansen-full",
+      "name": "東京駅発・博多駅行（のぞみ）",
+      "kind": "shinkansen-express",
+      "stops": [
+        "tokyo-sta",
+        "shinagawa-sta",
+        "nagoya-sta",
+        "kyoto-sta",
+        "shin-osaka-sta",
+        "okayama-sta",
+        "hiroshima-sta",
+        "kokura-sta",
+        "hakata-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "nozomi-up",
+      "routeId": "tokaido-sanyo-shinkansen-full",
+      "name": "博多駅発・東京駅行（のぞみ）",
+      "kind": "shinkansen-express",
+      "stops": [
+        "hakata-sta",
+        "kokura-sta",
+        "hiroshima-sta",
+        "okayama-sta",
+        "shin-osaka-sta",
+        "kyoto-sta",
+        "nagoya-sta",
+        "shinagawa-sta",
+        "tokyo-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "hikari-down",
+      "routeId": "tokaido-sanyo-shinkansen-full",
+      "name": "東京駅発・新大阪駅行（ひかり）",
+      "kind": "shinkansen-rapid",
+      "stops": [
+        "tokyo-sta",
+        "shinagawa-sta",
+        "odawara-sta",
+        "shizuoka-sta",
+        "hamamatsu-sta",
+        "nagoya-sta",
+        "kyoto-sta",
+        "shin-osaka-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "hikari-up",
+      "routeId": "tokaido-sanyo-shinkansen-full",
+      "name": "新大阪駅発・東京駅行（ひかり）",
+      "kind": "shinkansen-rapid",
+      "stops": [
+        "shin-osaka-sta",
+        "kyoto-sta",
+        "nagoya-sta",
+        "hamamatsu-sta",
+        "shizuoka-sta",
+        "odawara-sta",
+        "shinagawa-sta",
+        "tokyo-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "kodama-down",
+      "routeId": "tokaido-sanyo-shinkansen-full",
+      "name": "東京駅発・名古屋駅行（こだま）",
+      "kind": "shinkansen-local",
+      "stops": [
+        "tokyo-sta",
+        "shinagawa-sta",
+        "odawara-sta",
+        "atami-sta",
+        "mishima-sta",
+        "shizuoka-sta",
+        "kakegawa-sta",
+        "hamamatsu-sta",
+        "toyohashi-sta",
+        "nagoya-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "kodama-up",
+      "routeId": "tokaido-sanyo-shinkansen-full",
+      "name": "名古屋駅発・東京駅行（こだま）",
+      "kind": "shinkansen-local",
+      "stops": [
+        "nagoya-sta",
+        "toyohashi-sta",
+        "hamamatsu-sta",
+        "kakegawa-sta",
+        "shizuoka-sta",
+        "mishima-sta",
+        "atami-sta",
+        "odawara-sta",
+        "shinagawa-sta",
+        "tokyo-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "kagayaki-down",
+      "routeId": "hokuriku-shinkansen-full",
+      "name": "東京駅発・敦賀駅行（かがやき）",
+      "kind": "shinkansen-express",
+      "stops": [
+        "tokyo-sta",
+        "ueno-sta",
+        "omiya-sta",
+        "nagano-sta",
+        "toyama-sta",
+        "kanazawa-sta",
+        "fukui-sta",
+        "tsuruga-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "kagayaki-up",
+      "routeId": "hokuriku-shinkansen-full",
+      "name": "敦賀駅発・東京駅行（かがやき）",
+      "kind": "shinkansen-express",
+      "stops": [
+        "tsuruga-sta",
+        "fukui-sta",
+        "kanazawa-sta",
+        "toyama-sta",
+        "nagano-sta",
+        "omiya-sta",
+        "ueno-sta",
+        "tokyo-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "hakutaka-down",
+      "routeId": "hokuriku-shinkansen-full",
+      "name": "東京駅発・敦賀駅行（はくたか）",
+      "kind": "shinkansen-rapid",
+      "stops": [
+        "tokyo-sta",
+        "ueno-sta",
+        "omiya-sta",
+        "takasaki-sta",
+        "karuizawa-sta",
+        "ueda-sta",
+        "nagano-sta",
+        "iiyama-sta",
+        "joetsumyoko-sta",
+        "itoigawa-sta",
+        "kurobe-unazukionsen-sta",
+        "toyama-sta",
+        "kanazawa-sta",
+        "kagaonsen-sta",
+        "awaraonsen-sta",
+        "fukui-sta",
+        "echizen-takefu-sta",
+        "tsuruga-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "hakutaka-up",
+      "routeId": "hokuriku-shinkansen-full",
+      "name": "敦賀駅発・東京駅行（はくたか）",
+      "kind": "shinkansen-rapid",
+      "stops": [
+        "tsuruga-sta",
+        "echizen-takefu-sta",
+        "fukui-sta",
+        "awaraonsen-sta",
+        "kagaonsen-sta",
+        "kanazawa-sta",
+        "toyama-sta",
+        "kurobe-unazukionsen-sta",
+        "itoigawa-sta",
+        "joetsumyoko-sta",
+        "iiyama-sta",
+        "nagano-sta",
+        "ueda-sta",
+        "karuizawa-sta",
+        "takasaki-sta",
+        "omiya-sta",
+        "ueno-sta",
+        "tokyo-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "asama-down",
+      "routeId": "hokuriku-shinkansen-full",
+      "name": "東京駅発・長野駅行（あさま）",
+      "kind": "shinkansen-local",
+      "stops": [
+        "tokyo-sta",
+        "ueno-sta",
+        "omiya-sta",
+        "kumagaya-sta",
+        "takasaki-sta",
+        "karuizawa-sta",
+        "ueda-sta",
+        "nagano-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "asama-up",
+      "routeId": "hokuriku-shinkansen-full",
+      "name": "長野駅発・東京駅行（あさま）",
+      "kind": "shinkansen-local",
+      "stops": [
+        "nagano-sta",
+        "ueda-sta",
+        "karuizawa-sta",
         "takasaki-sta",
         "kumagaya-sta",
         "omiya-sta",
+        "ueno-sta",
         "tokyo-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "tsurugi-down",
+      "routeId": "hokuriku-shinkansen-full",
+      "name": "富山駅発・敦賀駅行（つるぎ）",
+      "kind": "shinkansen-local",
+      "stops": [
+        "toyama-sta",
+        "kanazawa-sta",
+        "kagaonsen-sta",
+        "awaraonsen-sta",
+        "fukui-sta",
+        "echizen-takefu-sta",
+        "tsuruga-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "tsurugi-up",
+      "routeId": "hokuriku-shinkansen-full",
+      "name": "敦賀駅発・富山駅行（つるぎ）",
+      "kind": "shinkansen-local",
+      "stops": [
+        "tsuruga-sta",
+        "echizen-takefu-sta",
+        "fukui-sta",
+        "awaraonsen-sta",
+        "kagaonsen-sta",
+        "kanazawa-sta",
+        "toyama-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "mizuho-down",
+      "routeId": "kyushu-shinkansen-full",
+      "name": "博多駅発・鹿児島中央駅行（みずほ）",
+      "kind": "shinkansen-express",
+      "stops": [
+        "hakata-sta",
+        "kumamoto-sta",
+        "kagoshima-chuo-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "mizuho-up",
+      "routeId": "kyushu-shinkansen-full",
+      "name": "鹿児島中央駅発・博多駅行（みずほ）",
+      "kind": "shinkansen-express",
+      "stops": [
+        "kagoshima-chuo-sta",
+        "kumamoto-sta",
+        "hakata-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "sakura-down",
+      "routeId": "kyushu-shinkansen-full",
+      "name": "博多駅発・鹿児島中央駅行（さくら）",
+      "kind": "shinkansen-rapid",
+      "stops": [
+        "hakata-sta",
+        "shin-tosu-sta",
+        "kurume-sta",
+        "kumamoto-sta",
+        "kagoshima-chuo-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "sakura-up",
+      "routeId": "kyushu-shinkansen-full",
+      "name": "鹿児島中央駅発・博多駅行（さくら）",
+      "kind": "shinkansen-rapid",
+      "stops": [
+        "kagoshima-chuo-sta",
+        "kumamoto-sta",
+        "kurume-sta",
+        "shin-tosu-sta",
+        "hakata-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "tsubame-down",
+      "routeId": "kyushu-shinkansen-full",
+      "name": "博多駅発・熊本駅行（つばめ）",
+      "kind": "shinkansen-local",
+      "stops": [
+        "hakata-sta",
+        "shin-tosu-sta",
+        "kurume-sta",
+        "kumamoto-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "tsubame-up",
+      "routeId": "kyushu-shinkansen-full",
+      "name": "熊本駅発・博多駅行（つばめ）",
+      "kind": "shinkansen-local",
+      "stops": [
+        "kumamoto-sta",
+        "kurume-sta",
+        "shin-tosu-sta",
+        "hakata-sta"
       ],
       "direction": "up"
     }
