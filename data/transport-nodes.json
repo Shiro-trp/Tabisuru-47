@@ -11293,6 +11293,21 @@
         "matsuyama-sta",
         "matsuyama-airport"
       ]
+    },
+    {
+      "id": "joetsu-shinkansen-full",
+      "name": "上越新幹線（東京〜新潟）",
+      "type": "shinkansen",
+      "stops": [
+        "tokyo-sta",
+        "omiya-sta",
+        "kumagaya-sta",
+        "takasaki-sta",
+        "echigoyuzawa-sta",
+        "nagaoka-sta",
+        "tsubamesanjo-sta",
+        "niigata-sta"
+      ]
     }
   ],
   "coordinateNote": "緯度・経度は地図表示用の概略座標。観光拠点は代表位置。 追加駅の座標はstation_databaseの駅データを参照。",
