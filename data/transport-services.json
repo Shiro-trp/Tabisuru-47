@@ -1183,7 +1183,6 @@
       "name": "塩尻駅発・東京駅行（普通）",
       "kind": "local",
       "stops": [
-        "matsumoto-sta",
         "shiojiri-sta"
       ],
       "direction": "back"
@@ -2943,7 +2942,6 @@
       "name": "塩尻駅発・名古屋駅行（普通）",
       "kind": "local",
       "stops": [
-        "matsumoto-sta",
         "shiojiri-sta"
       ],
       "direction": "back"
