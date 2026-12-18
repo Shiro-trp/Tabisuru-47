@@ -569,6 +569,9 @@ function serviceMode(service) {
 function serviceModeLabel(type) {
   return ({rail:"在来線",shinkansen:"新幹線",bus:"バス",ferry:"船",flight:"飛行機"})[type]||"交通機関";
 }
+function serviceKindLabel(kind) {
+  return ({local:"普通", "short-turn":"区間運転", "shinkansen-express":"新幹線・速達", "shinkansen-rapid":"新幹線・準速達", "shinkansen-local":"新幹線・各駅", "limited-express":"特急"})[kind]||"列車";
+}
 function travelEstimate(service,fromIndex,toIndex) {
   const type=serviceMode(service),speed={rail:55,shinkansen:180,bus:28,ferry:32,flight:500}[type]||50;
   let km=0;
@@ -588,13 +591,16 @@ function getCurrentNode() {
 function getAvailableJourneys() {
   const current=getCurrentNode();
   if(!current)return [];
-  const journeys=[];
+  const journeys=[],seen=new Set();
   transportServices.forEach(service=>{
     const fromIndex=service.stops.indexOf(current.id);
     if(fromIndex<0)return;
     for(let i=fromIndex+1;i<service.stops.length;i++){
       const destination=transportNodes.find(node=>node.id===service.stops[i]);
       if(!destination)continue;
+      const key=[service.routeId,service.kind,destination.id].join(":");
+      if(seen.has(key))continue;
+      seen.add(key);
       const estimate=travelEstimate(service,fromIndex,i);
       journeys.push({service,destination,fromIndex,toIndex:i,...estimate});
     }
@@ -605,7 +611,7 @@ function renderTimetable() {
   const journeys=getAvailableJourneys();
   const rows=journeys.map((journey,index)=>{
     const {service,destination,minutes,fare,type}=journey;
-    return '<article class="route-card"><div class="route-card-head"><div><span class="route-type">'+serviceModeLabel(type)+' · '+escapeGameText(service.kind)+'</span><h2>'+escapeGameText(service.name)+'</h2><p>行き先：'+escapeGameText(destination.name)+'（'+escapeGameText(destination.prefecture)+'）</p></div><div class="next-time"><strong>'+minutes+'分</strong><span>所要時間目安</span></div></div><div class="route-meta"><span>運賃目安 ¥'+fare.toLocaleString("ja-JP")+'</span><span>出発待ち 10分</span></div><button class="route-select" data-journey="'+index+'">この拠点へ移動</button></article>';
+    return '<article class="route-card"><div class="route-card-head"><div><span class="route-type">'+serviceModeLabel(type)+' · '+serviceKindLabel(service.kind)+'</span><h2>'+escapeGameText(service.name)+'</h2><p>行き先：'+escapeGameText(destination.name)+'（'+escapeGameText(destination.prefecture)+'）</p></div><div class="next-time"><strong>'+minutes+'分</strong><span>所要時間目安</span></div></div><div class="route-meta"><span>運賃目安 ¥'+fare.toLocaleString("ja-JP")+'</span><span>出発待ち 10分</span></div><button class="route-select" data-journey="'+index+'">この拠点へ移動</button></article>';
   }).join("");
   const body=journeys.length
     ?'<p class="game-lead">'+escapeGameText(demoGame.station.name)+'から利用できる交通サービス</p><div class="demo-note">運行経路は登録済みの交通データを使用しています。出発時刻・所要時間・運賃は、現段階ではゲーム用の概算です。</div><div class="route-list">'+rows+'</div>'
