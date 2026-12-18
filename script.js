@@ -573,26 +573,47 @@ function serviceKindLabel(kind) {
   return ({local:"普通", "short-turn":"区間運転", "shinkansen-express":"新幹線・速達", "shinkansen-rapid":"新幹線・準速達", "shinkansen-local":"新幹線・各駅", "limited-express":"特急"})[kind]||"列車";
 }
 function travelEstimate(service,fromIndex,toIndex) {
-  const type=serviceMode(service),speed={rail:55,shinkansen:180,bus:28,ferry:32,flight:500}[type]||50;
   let km=0;
   for(let i=fromIndex;i<toIndex;i++){
     const a=transportNodes.find(node=>node.id===service.stops[i]);
     const b=transportNodes.find(node=>node.id===service.stops[i+1]);
-    km+=distanceKm(a,b)*({rail:1.18,shinkansen:1.12,bus:1.3,ferry:1.15,flight:1.08}[type]||1.2);
+    km+=distanceKm(a,b)*1.12;
   }
-  const minutes=Math.max(type==="flight"?45:10,Math.round(km/speed*60+(toIndex-fromIndex)*({rail:4,shinkansen:2,bus:5,ferry:5,flight:35}[type])));
+  // 距離60kmあたり約1時間を基本に、停車ごとの時間を少し加算する。
+  const minutes=Math.max(serviceMode(service)==="flight"?45:10,Math.round(km+(toIndex-fromIndex)*3));
+  const type=serviceMode(service);
   const fare=Math.max(type==="flight"?5000:type==="ferry"?500:type==="bus"?200:150,Math.round((km*({rail:18,shinkansen:24,bus:12,ferry:10,flight:35}[type]||18))/10)*10);
   return {km,minutes,fare,type};
 }
 function serviceIntervalMinutes(service) {
   const type=serviceMode(service);
-  if(type==="flight")return 180;
-  if(type==="ferry")return 180;
-  if(type==="bus")return 60;
-  if(service.kind==="limited-express")return 60;
-  if(service.kind==="short-turn")return 30;
+  const stops=(service.stops||[]).map(id=>transportNodes.find(node=>node.id===id)).filter(Boolean);
+  const text=[service.id,service.routeId,service.name].join(" ");
+
+  if(type==="flight")return 60;
+  if(type==="ferry"){
+    const totalKm=stops.slice(1).reduce((sum,node,index)=>sum+distanceKm(stops[index],node),0);
+    if(totalKm>=700)return 1440;
+    if(totalKm>=250)return 720;
+    return 360;
+  }
+  if(type==="bus"){
+    if(stops.some(node=>node.type==="airport"||node.type==="port"))return 30;
+    if(stops.some(node=>node.type==="destination")||/秘境|観光地|観光.*バス|アクセスバス/.test(text))return 120;
+    return 120;
+  }
+
   if(type==="shinkansen")return service.kind==="shinkansen-local"?60:30;
-  return 30;
+  if(/只見|飯山|大糸|木次|五能|釧網|秘境/.test(text))return 240;
+
+  const metroPrefectures=["東京都","神奈川県","埼玉県","千葉県","大阪府","京都府","兵庫県"];
+  if(stops.some(node=>metroPrefectures.includes(node.prefecture)))return 15;
+
+  const majorCityPrefectures=["北海道","宮城県","愛知県","新潟県","広島県","福岡県"];
+  if(stops.some(node=>majorCityPrefectures.includes(node.prefecture)))return 30;
+
+  if(/本線|幹線|東海道|山陽|東北|上越|信越|常磐|鹿児島|日豊|予讃|函館|千歳|中央|総武/.test(text))return 60;
+  return 120;
 }
 function serviceStartOffset(service) {
   const value=String(service.id||service.routeId||"").split("").reduce((sum,char)=>sum+char.charCodeAt(0),0);
