@@ -4,7 +4,7 @@ const translations = {
     score:"スコアアタック", ranking:"ランキング", records:"旅行記録", resume:"つづきから",
     back:"← タイトルへ戻る", settings:"設定", sound:"サウンド", bgm:"BGM音量",
     se:"効果音音量", language:"言語", "audio-note":"音源・効果音は今後追加予定です。",
-    setup:"旅行の準備", difficulty:"難易度", money:"初期所持金",
+    setup:"旅行の準備", difficulty:"難易度", startSeason:"開始する季節", spring:"春", summer:"夏", autumn:"秋", winter:"冬", money:"初期所持金",
     start:"開始地点", random:"ランダムに選ぶ", startButton:"次へ",
     intro:"まずは共通設定を決めよう。", easy:"EASY", normal:"NORMAL", hard:"HARD",
     rankingEmpty:"ランキング機能は今後追加します。", recordsEmpty:"旅行記録はまだありません。",
@@ -30,7 +30,7 @@ const translations = {
     score:"Score Attack", ranking:"Rankings", records:"Travel Records", resume:"Continue",
     back:"← Back to Title", settings:"Settings", sound:"Sound", bgm:"BGM Volume",
     se:"Sound Effects", language:"Language", "audio-note":"Music and sound effects will be added later.",
-    setup:"Trip Preparation", difficulty:"Difficulty", money:"Starting Money",
+    setup:"Trip Preparation", difficulty:"Difficulty", startSeason:"Starting Season", spring:"Spring", summer:"Summer", autumn:"Autumn", winter:"Winter", money:"Starting Money",
     start:"Starting Location", random:"Choose randomly", startButton:"Next",
     intro:"Set the common travel conditions first.", easy:"EASY", normal:"NORMAL", hard:"HARD",
     rankingEmpty:"Rankings will be added in a future update.", recordsEmpty:"There are no travel records yet.",
@@ -59,7 +59,7 @@ const SAVE_KEY = "tabisuru-current-trip-v1";
 const state = {
   language: localStorage.getItem("tabisuru-language") || "ja",
   mode: null,
-  settings: { difficulty:"normal", money:100000, start:"random", flagType:"single", days:5 }
+  settings: { difficulty:"normal", money:100000, start:"random", startSeason:"spring", flagType:"single", days:5 }
 };
 
 const $ = (selector) => document.querySelector(selector);
@@ -126,6 +126,14 @@ function renderCommonSettings() {
           <option value="hard" ${state.settings.difficulty==="hard"?"selected":""}>HARD</option>
         </select>
       </label>
+      <label class="form-row"><span>${t("startSeason")}</span>
+        <select id="start-season">
+          <option value="spring" ${state.settings.startSeason==="spring"?"selected":""}>${t("spring")}（4月1日）</option>
+          <option value="summer" ${state.settings.startSeason==="summer"?"selected":""}>${t("summer")}（7月1日）</option>
+          <option value="autumn" ${state.settings.startSeason==="autumn"?"selected":""}>${t("autumn")}（10月1日）</option>
+          <option value="winter" ${state.settings.startSeason==="winter"?"selected":""}>${t("winter")}（1月1日）</option>
+        </select>
+      </label>
       <label class="form-row"><span>${t("money")}</span>
         <select id="starting-money">${moneyOptions.map(amount=>`<option value="${amount}" ${state.settings.money===amount?"selected":""}>¥${amount.toLocaleString()}</option>`).join("")}</select>
       </label>
@@ -135,6 +143,7 @@ function renderCommonSettings() {
   $("#common-next").addEventListener("click", () => {
     state.settings.money=Number($("#starting-money").value);
     state.settings.difficulty=$("#difficulty").value;
+    state.settings.startSeason=$("#start-season").value;
     state.settings.startNode=null;
     renderStartLocationSelection();
   });
@@ -257,6 +266,7 @@ function renderConfirmation() {
     [t("selectedMode"),modeNames()[state.mode]],
     [t("selectedDifficulty"),s.difficulty.toUpperCase()],
     [t("selectedMoney"),s.money.toLocaleString()+" "+t("yen")],
+    [t("startSeason"),t(s.startSeason||"spring")+"（"+seasonStartDate(s.startSeason||"spring")+"）"],
     [t("selectedStart"),s.startNode?s.startNode.name+"（"+s.startNode.prefecture+"・"+(s.startNode.type==="station"?"駅":s.startNode.type==="airport"?"空港":"港")+"）":"未選択"]
   ];
   if(state.mode==="flag") rows.push([t("selectedFlag"),s.flagType==="single"?t("singleFlag"):t("continuousFlag")]);
@@ -290,6 +300,7 @@ function renderGamePlaceholder() {
   demoGame.stamina = 100;
   demoGame.fullness = 10;
   demoGame.minutes = 6 * 60;
+  demoGame.startDate = seasonStartDate(state.settings.startSeason||"spring");
   demoGame.mode = state.mode;
   demoGame.difficulty = state.settings.difficulty;
   const selectedStart=state.settings.startNode;
@@ -309,7 +320,7 @@ function renderGamePlaceholder() {
 
 function openMode(mode) {
   state.mode=mode;
-  state.settings={difficulty:"normal",money:100000,start:"random",startNode:null,flagType:"single",days:5};
+  state.settings={difficulty:"normal",money:100000,start:"random",startNode:null,startSeason:"spring",flagType:"single",days:5};
   renderCommonSettings();
 }
 
@@ -422,6 +433,8 @@ function resumeSavedTrip() {
   state.mode = saved.mode || "free";
   state.settings = saved.settings || state.settings;
   Object.assign(demoGame, saved.game);
+  if(!demoGame.startDate) demoGame.startDate=seasonStartDate(state.settings.startSeason||"spring");
+  if(!state.settings.startSeason) state.settings.startSeason="spring";
   tripInProgress = true;
   renderStationScreen();
 }
@@ -463,6 +476,26 @@ const iconPaths = {
 function gameIcon(name, size=22) {
   return '<svg class="game-icon" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(iconPaths[name]||iconPaths.info)+'</svg>';
 }
+const SEASON_START_DATES = { spring:"2027-04-01", summer:"2027-07-01", autumn:"2027-10-01", winter:"2027-01-01" };
+function seasonStartDate(season) { return SEASON_START_DATES[season] || SEASON_START_DATES.spring; }
+function currentGameDate() {
+  const start=demoGame.startDate||SEASON_START_DATES.spring;
+  const [year,month,day]=start.split("-").map(Number);
+  const date=new Date(Date.UTC(year,month-1,day)+Math.floor(demoGame.minutes/1440)*86400000);
+  return date;
+}
+function currentGameSeason(date=currentGameDate()) {
+  const month=date.getUTCMonth()+1;
+  if(month>=3&&month<=5)return "春";
+  if(month>=6&&month<=8)return "夏";
+  if(month>=9&&month<=11)return "秋";
+  return "冬";
+}
+function gameDateLabel() {
+  const date=currentGameDate();
+  const weekdays=["日","月","火","水","木","金","土"];
+  return date.getUTCFullYear()+"年"+(date.getUTCMonth()+1)+"月"+date.getUTCDate()+"日（"+weekdays[date.getUTCDay()]+"）・"+currentGameSeason(date);
+}
 function gameTime() {
   const h=Math.floor(demoGame.minutes/60)%24, m=demoGame.minutes%60;
   return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");
@@ -473,7 +506,7 @@ function advanceGame(minutes) {
 }
 function renderGamePlaceholder() { renderStationScreen(); }
 function renderGameFrame(title, body, backLabel="駅に戻る", backAction=renderStationScreen) {
-  showSubScreen('<div class="game-topbar"><div><span class="game-eyebrow">TABISURU 47 · '+title+'</span><h1>'+title+'</h1></div><div class="game-clock">'+gameIcon("clock",17)+' '+gameTime()+'</div></div>'+body+'<div class="game-footer"><button class="game-quiet-button" id="game-back">'+gameIcon("back",17)+backLabel+'</button></div>');
+  showSubScreen('<div class="game-topbar"><div><span class="game-eyebrow">TABISURU 47 · '+title+'</span><h1>'+title+'</h1></div><div class="game-clock">'+gameIcon("clock",17)+' '+gameDateLabel()+' '+gameTime()+'</div></div>'+body+'<div class="game-footer"><button class="game-quiet-button" id="game-back">'+gameIcon("back",17)+backLabel+'</button></div>');
   const back=$("#game-back"); if(back) back.addEventListener("click",backAction);
 }
 function renderStatusBar() {
@@ -482,7 +515,7 @@ function renderStatusBar() {
 function renderStationScreen() {
   const s=demoGame.station;
   showSubScreen(
-    '<div class="station-hero"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+s.prefecture+'</span><h1>'+s.name+'</h1><p>'+s.city+' · '+s.type+'</p><div class="station-time">'+gameIcon("clock",18)+' '+gameTime()+'</div></div></div>'+
+    '<div class="station-hero"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+s.prefecture+'</span><h1>'+s.name+'</h1><p>'+s.city+' · '+s.type+'</p><div class="station-time">'+gameIcon("clock",18)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div>'+
     renderStatusBar()+
     '<div class="station-next"><div><span class="game-eyebrow">NEXT DEPARTURE</span><strong>次の列車・バス</strong><p>接続する路線の運行状況を確認できます。</p></div><button class="game-outline-button" id="open-timetable">時刻表を見る</button></div>'+
     '<div class="game-action-grid"><button class="game-action-card" id="open-map">'+gameIcon("map",27)+'<strong>マップ</strong><span>全国・地方の交通網</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",27)+'<strong>街へ行く</strong><span>'+s.city+'を観光する</span></button><button class="game-action-card" id="open-timetable2">'+gameIcon("train",27)+'<strong>時刻表</strong><span>次の便・運行間隔</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",27)+'<strong>ミッション</strong><span>現在の目的を確認</span></button></div>'
