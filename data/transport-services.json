@@ -8039,7 +8039,7 @@
         "new-chitose-airport",
         "sendai-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8053,7 +8053,7 @@
         "sendai-airport",
         "new-chitose-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8093,7 +8093,7 @@
         "new-chitose-airport",
         "haneda-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8107,7 +8107,7 @@
         "haneda-airport",
         "new-chitose-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8147,7 +8147,7 @@
         "new-chitose-airport",
         "chubu-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8161,7 +8161,7 @@
         "chubu-airport",
         "new-chitose-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8201,7 +8201,7 @@
         "new-chitose-airport",
         "kansai-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8215,7 +8215,7 @@
         "kansai-airport",
         "new-chitose-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8255,7 +8255,7 @@
         "new-chitose-airport",
         "fukuoka-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8269,7 +8269,7 @@
         "fukuoka-airport",
         "new-chitose-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8309,7 +8309,7 @@
         "new-chitose-airport",
         "naha-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8323,7 +8323,7 @@
         "naha-airport",
         "new-chitose-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8389,7 +8389,7 @@
         "sendai-airport",
         "chubu-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8403,7 +8403,7 @@
         "chubu-airport",
         "sendai-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8443,7 +8443,7 @@
         "sendai-airport",
         "kansai-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8457,7 +8457,7 @@
         "kansai-airport",
         "sendai-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8497,7 +8497,7 @@
         "sendai-airport",
         "fukuoka-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8511,7 +8511,7 @@
         "fukuoka-airport",
         "sendai-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8551,7 +8551,7 @@
         "sendai-airport",
         "naha-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8565,7 +8565,7 @@
         "naha-airport",
         "sendai-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8631,7 +8631,7 @@
         "haneda-airport",
         "kansai-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8645,7 +8645,7 @@
         "kansai-airport",
         "haneda-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8685,7 +8685,7 @@
         "haneda-airport",
         "fukuoka-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8699,7 +8699,7 @@
         "fukuoka-airport",
         "haneda-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8765,7 +8765,7 @@
         "chubu-airport",
         "fukuoka-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8779,7 +8779,7 @@
         "fukuoka-airport",
         "chubu-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8819,7 +8819,7 @@
         "chubu-airport",
         "naha-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8833,7 +8833,7 @@
         "naha-airport",
         "chubu-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8873,7 +8873,7 @@
         "kansai-airport",
         "fukuoka-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
@@ -8887,7 +8887,7 @@
         "fukuoka-airport",
         "kansai-airport"
       ],
-      "fareMultiplier": 0.68,
+      "fareMultiplier": 0.85,
       "airline": "LCC",
       "startOffsetMinutes": 35
     },
