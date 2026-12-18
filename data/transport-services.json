@@ -9199,6 +9199,56 @@
       ],
       "airline": "大手航空",
       "fareMultiplier": 1
+    },
+    {
+      "id": "oito-east-out-local",
+      "routeId": "oito",
+      "name": "松本駅発・南小谷駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "matsumoto-sta",
+        "hotaka-sta",
+        "shinano-omachi-sta",
+        "hakuba-sta",
+        "minami-otari-sta"
+      ],
+      "direction": "out"
+    },
+    {
+      "id": "oito-east-back-local",
+      "routeId": "oito",
+      "name": "南小谷駅発・松本駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "minami-otari-sta",
+        "hakuba-sta",
+        "shinano-omachi-sta",
+        "hotaka-sta",
+        "matsumoto-sta"
+      ],
+      "direction": "back"
+    },
+    {
+      "id": "oito-west-out-local",
+      "routeId": "oito",
+      "name": "南小谷駅発・糸魚川駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "minami-otari-sta",
+        "itoigawa-sta"
+      ],
+      "direction": "out"
+    },
+    {
+      "id": "oito-west-back-local",
+      "routeId": "oito",
+      "name": "糸魚川駅発・南小谷駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "itoigawa-sta",
+        "minami-otari-sta"
+      ],
+      "direction": "back"
     }
   ]
 }
