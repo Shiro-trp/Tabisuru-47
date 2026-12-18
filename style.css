@@ -522,3 +522,5 @@ button { color: inherit; }
 .route-direction-heading span{font-weight:700;color:#315b49}.route-direction-count{font-size:12px;color:#64736e;white-space:nowrap}
 .taxi-destination-card .game-main-button:disabled{opacity:.45;cursor:not-allowed}.taxi-action-card{border-color:#9bb8a7;background:#f0f6f1}
 @media(max-width:560px){.route-direction-heading{font-size:12px}.route-direction{padding-top:10px}}
+
+.flag-target-list{display:grid;gap:8px;margin:16px 0}.flag-target-item{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.flag-target-item>span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);font-weight:700}.flag-target-item small{display:block;margin-top:3px;color:var(--muted)}.flag-target-item em{font-size:12px;font-style:normal;color:var(--muted)}.flag-target-item.is-current{border-color:var(--accent);background:var(--surface-raised)}.flag-target-item.is-current>span{background:var(--accent);color:#fff}.flag-target-item.is-complete em{color:#397653}
