@@ -283,7 +283,7 @@ function renderConfirmation() {
     </div>
   `);
   $("#confirm-back").addEventListener("click",renderModeSettings);
-  $("#begin-trip").addEventListener("click",()=>{
+  $("#begin-trip").addEventListener("click",async()=>{
     const previousSave=readSavedTrip();
     if(previousSave && !tripInProgress){
       const savedDate=previousSave.savedAt?new Date(previousSave.savedAt).toLocaleString("ja-JP"):"日時不明";
