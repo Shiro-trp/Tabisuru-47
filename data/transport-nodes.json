@@ -8799,6 +8799,53 @@
       "lat": 40.1144,
       "lon": 141.1744,
       "source": "https://igr.jp/"
+    },
+    {
+      "id": "iwate-numakunai-sta",
+      "name": "いわて沼宮内駅",
+      "type": "station",
+      "prefecture": "岩手県",
+      "city": "岩手町",
+      "region": "東北",
+      "operator": "IGRいわて銀河鉄道",
+      "lines": [
+        "IGRいわて銀河鉄道",
+        "東北新幹線"
+      ],
+      "lat": 39.9594,
+      "lon": 141.2156,
+      "source": "https://igr.jp/"
+    },
+    {
+      "id": "ninohe-sta",
+      "name": "二戸駅",
+      "type": "station",
+      "prefecture": "岩手県",
+      "city": "二戸市",
+      "region": "東北",
+      "operator": "IGRいわて銀河鉄道・JR東日本",
+      "lines": [
+        "IGRいわて銀河鉄道",
+        "東北新幹線"
+      ],
+      "lat": 40.2581,
+      "lon": 141.2867,
+      "source": "https://igr.jp/"
+    },
+    {
+      "id": "misawa-sta",
+      "name": "三沢駅",
+      "type": "station",
+      "prefecture": "青森県",
+      "city": "三沢市",
+      "region": "東北",
+      "operator": "青い森鉄道",
+      "lines": [
+        "青い森鉄道"
+      ],
+      "lat": 40.6794,
+      "lon": 141.3572,
+      "source": "https://aoimorirailway.com/"
     }
   ],
   "routes": [
