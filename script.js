@@ -584,6 +584,39 @@ function travelEstimate(service,fromIndex,toIndex) {
   const fare=Math.max(type==="flight"?5000:type==="ferry"?500:type==="bus"?200:150,Math.round((km*({rail:18,shinkansen:24,bus:12,ferry:10,flight:35}[type]||18))/10)*10);
   return {km,minutes,fare,type};
 }
+function serviceIntervalMinutes(service) {
+  const type=serviceMode(service);
+  if(type==="flight")return 180;
+  if(type==="ferry")return 180;
+  if(type==="bus")return 60;
+  if(service.kind==="limited-express")return 60;
+  if(service.kind==="short-turn")return 30;
+  if(type==="shinkansen")return service.kind==="shinkansen-local"?60:30;
+  return 30;
+}
+function serviceStartOffset(service) {
+  const value=String(service.id||service.routeId||"").split("").reduce((sum,char)=>sum+char.charCodeAt(0),0);
+  return value%21;
+}
+function getNextDeparture(service,fromIndex,nowMinutes) {
+  const interval=serviceIntervalMinutes(service);
+  const firstOriginDeparture=5*60+serviceStartOffset(service);
+  const lastOriginDeparture=22*60;
+  let offset=0;
+  if(fromIndex>0)offset=travelEstimate(service,0,fromIndex).minutes;
+  const dayStart=Math.floor(nowMinutes/1440)*1440;
+  for(let day=0;day<=1;day++){
+    const first=dayStart+day*1440+firstOriginDeparture+offset;
+    const maxIndex=Math.floor((lastOriginDeparture-firstOriginDeparture)/interval);
+    const index=Math.max(0,Math.ceil((nowMinutes-first)/interval));
+    if(index<=maxIndex){
+      const departure=first+index*interval;
+      if(departure>=nowMinutes)return {departure,waitMinutes:departure-nowMinutes,interval};
+    }
+  }
+  const nextDay=dayStart+2880+firstOriginDeparture+offset;
+  return {departure:nextDay,waitMinutes:nextDay-nowMinutes,interval};
+}
 function getCurrentNode() {
   return transportNodes.find(node=>node.id===demoGame.station.id)
     ||transportNodes.find(node=>node.name===demoGame.station.name&&node.prefecture===demoGame.station.prefecture);
@@ -595,6 +628,7 @@ function getAvailableJourneys() {
   transportServices.forEach(service=>{
     const fromIndex=service.stops.indexOf(current.id);
     if(fromIndex<0)return;
+    const departure=getNextDeparture(service,fromIndex,demoGame.minutes);
     for(let i=fromIndex+1;i<service.stops.length;i++){
       const destination=transportNodes.find(node=>node.id===service.stops[i]);
       if(!destination)continue;
@@ -602,34 +636,39 @@ function getAvailableJourneys() {
       if(seen.has(key))continue;
       seen.add(key);
       const estimate=travelEstimate(service,fromIndex,i);
-      journeys.push({service,destination,fromIndex,toIndex:i,...estimate});
+      journeys.push({service,destination,fromIndex,toIndex:i,...estimate,...departure});
     }
   });
-  return journeys.sort((a,b)=>a.minutes-b.minutes||a.destination.name.localeCompare(b.destination.name,"ja"));
+  return journeys.sort((a,b)=>(a.waitMinutes+a.minutes)-(b.waitMinutes+b.minutes)||a.destination.name.localeCompare(b.destination.name,"ja"));
+}
+function journeyStopNames(journey) {
+  return journey.service.stops.slice(journey.fromIndex,journey.toIndex+1)
+    .map(id=>transportNodes.find(node=>node.id===id)?.name||id);
 }
 function renderTimetable() {
   const journeys=getAvailableJourneys();
   const rows=journeys.map((journey,index)=>{
-    const {service,destination,minutes,fare,type}=journey;
-    return '<article class="route-card"><div class="route-card-head"><div><span class="route-type">'+serviceModeLabel(type)+' · '+serviceKindLabel(service.kind)+'</span><h2>'+escapeGameText(service.name)+'</h2><p>行き先：'+escapeGameText(destination.name)+'（'+escapeGameText(destination.prefecture)+'）</p></div><div class="next-time"><strong>'+minutes+'分</strong><span>所要時間目安</span></div></div><div class="route-meta"><span>運賃目安 ¥'+fare.toLocaleString("ja-JP")+'</span><span>出発待ち 10分</span></div><button class="route-select" data-journey="'+index+'">この拠点へ移動</button></article>';
+    const {service,destination,minutes,fare,type,waitMinutes,departure,interval}=journey;
+    return '<article class="route-card"><div class="route-card-head"><div><span class="route-type">'+serviceModeLabel(type)+' · '+serviceKindLabel(service.kind)+'</span><h2>'+escapeGameText(service.name)+'</h2><p>行き先：'+escapeGameText(destination.name)+'（'+escapeGameText(destination.prefecture)+'）</p></div><div class="next-time"><strong>'+formatClock(departure)+'</strong><span>次の発車</span></div></div><div class="route-meta"><span>待ち '+waitMinutes+'分 · 乗車 '+minutes+'分</span><span>運賃目安 ¥'+fare.toLocaleString("ja-JP")+'</span></div><p class="muted">運行間隔の目安：'+interval+'分</p><button class="route-select" data-journey="'+index+'">この拠点へ移動</button></article>';
   }).join("");
   const body=journeys.length
-    ?'<p class="game-lead">'+escapeGameText(demoGame.station.name)+'から利用できる交通サービス</p><div class="demo-note">運行経路は登録済みの交通データを使用しています。出発時刻・所要時間・運賃は、現段階ではゲーム用の概算です。</div><div class="route-list">'+rows+'</div>'
+    ?'<p class="game-lead">'+escapeGameText(demoGame.station.name)+'から利用できる交通サービス</p><div class="demo-note">停車順は登録済みデータを使用。発車時刻・所要時間・運賃は、運行間隔や距離から算出したゲーム内の推定値です。実際の時刻表ではありません。</div><div class="route-list">'+rows+'</div>'
     :'<div class="game-panel"><h2>移動できる交通機関がありません</h2><p>この拠点に接続する運行サービスがまだ登録されていません。</p></div>';
   renderGameFrame("交通機関・行き先",body);
   document.querySelectorAll("[data-journey]").forEach(button=>button.addEventListener("click",()=>confirmJourney(journeys[Number(button.dataset.journey)])));
 }
 function confirmJourney(journey) {
   if(!journey)return;
-  const {service,destination,minutes,fare,type}=journey;
-  const body='<div class="game-panel"><span class="route-type">'+serviceModeLabel(type)+' · '+escapeGameText(service.name)+'</span><h2>'+escapeGameText(demoGame.station.name)+' → '+escapeGameText(destination.name)+'</h2><p>出発待ち：約10分</p><p>乗車時間：約'+minutes+'分</p><p>運賃目安：¥'+fare.toLocaleString("ja-JP")+'</p><p class="muted">途中の登録駅を経由するルートです。所要時間・運賃はゲーム用の概算です。</p><button class="game-main-button" id="confirm-board" '+(demoGame.money<fare?'disabled':'')+'>乗車する</button></div>';
+  const {service,destination,minutes,fare,type,waitMinutes,departure}=journey;
+  const stops=journeyStopNames(journey).map(escapeGameText).join(" → ");
+  const body='<div class="game-panel"><span class="route-type">'+serviceModeLabel(type)+' · '+serviceKindLabel(service.kind)+'</span><h2>'+escapeGameText(demoGame.station.name)+' → '+escapeGameText(destination.name)+'</h2><p>次の発車：'+formatClock(departure)+'</p><p>出発まで：約'+waitMinutes+'分</p><p>乗車時間：約'+minutes+'分</p><p>到着予定：'+formatClock(departure+minutes)+'</p><p>運賃目安：¥'+fare.toLocaleString("ja-JP")+'</p><div class="route-meta"><span>経由</span><strong>'+stops+'</strong></div><p class="muted">発車時刻・所要時間・運賃はゲーム内の推定値です。</p><button class="game-main-button" id="confirm-board" '+(demoGame.money<fare?'disabled':'')+'>乗車する</button></div>';
   renderGameFrame("移動の確認",body,"時刻表へ戻る",renderTimetable);
   const button=$("#confirm-board");
   if(demoGame.money<fare){button.insertAdjacentHTML("afterend",'<p class="muted">所持金が足りません。</p>');return;}
   button.addEventListener("click",()=>{
     demoGame.money-=fare;
-    advanceGame(10+minutes);
-    demoGame.stamina=Math.max(0,demoGame.stamina- Math.max(1,Math.ceil(minutes/90)*2));
+    advanceGame(waitMinutes+minutes);
+    demoGame.stamina=Math.max(0,demoGame.stamina-Math.max(1,Math.ceil(minutes/90)*2));
     demoGame.station={
       id:destination.id,name:destination.name,prefecture:destination.prefecture,
       city:destination.city,region:destination.region,
