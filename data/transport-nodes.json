@@ -66,8 +66,7 @@
       "region": "北陸",
       "operator": "JR東日本",
       "lines": [
-        "羽越本線",
-        "米坂線（ゲーム内接続）"
+        "羽越本線"
       ],
       "lat": 38.217,
       "lon": 139.48,
@@ -255,7 +254,8 @@
       "region": "北陸",
       "operator": "えちごトキめき鉄道",
       "lines": [
-        "妙高はねうまライン"
+        "妙高はねうまライン",
+        "北しなの線"
       ],
       "lat": 36.871,
       "lon": 138.205,
@@ -1926,7 +1926,8 @@
       "operator": "各鉄道事業者",
       "lines": [
         "北陸新幹線",
-        "信越本線"
+        "信越本線",
+        "北しなの線"
       ],
       "lat": 36.643,
       "lon": 138.188,
@@ -8749,6 +8750,22 @@
       ],
       "lat": 36.583,
       "lon": 137.444
+    },
+    {
+      "id": "tadotsu-sta",
+      "name": "多度津駅",
+      "type": "station",
+      "prefecture": "香川県",
+      "city": "多度津町",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "予讃線",
+        "土讃線"
+      ],
+      "lat": 34.2731,
+      "lon": 133.7552,
+      "source": "https://www.jr-shikoku.co.jp/"
     }
   ],
   "routes": [
@@ -8786,15 +8803,6 @@
         "rail-1121425",
         "tsuruoka-sta",
         "sakata-sta"
-      ]
-    },
-    {
-      "id": "yonesaka",
-      "name": "米坂線（ゲーム内接続）",
-      "type": "rail",
-      "stops": [
-        "murakami-sta",
-        "yonezawa-sta"
       ]
     },
     {
@@ -8857,8 +8865,7 @@
       "stops": [
         "naoetsu-sta",
         "joetsumyoko-sta",
-        "myokokogen-sta",
-        "nagano-sta"
+        "myokokogen-sta"
       ]
     },
     {
@@ -9876,6 +9883,7 @@
         "takamatsu-sta",
         "rail-1180609",
         "marugame-sta",
+        "tadotsu-sta",
         "rail-1180621",
         "rail-1180624",
         "rail-1180631",
@@ -9891,7 +9899,7 @@
       "name": "土讃線",
       "type": "rail",
       "stops": [
-        "takamatsu-sta",
+        "tadotsu-sta",
         "rail-1180111",
         "rail-1180110",
         "rail-1180116",
@@ -11171,11 +11179,11 @@
     },
     {
       "id": "sanyo-kanmon-rail",
-      "name": "山陽本線（下関〜門司）",
+      "name": "山陽本線（下関〜小倉・関門トンネル）",
       "type": "rail",
       "stops": [
         "shimonoseki-sta",
-        "rail-1190202"
+        "kokura-sta"
       ]
     },
     {
@@ -11284,6 +11292,15 @@
       "stops": [
         "fukuoka-airport",
         "naha-airport"
+      ]
+    },
+    {
+      "id": "shinano-railway-hokushin",
+      "name": "しなの鉄道北しなの線",
+      "type": "rail",
+      "stops": [
+        "myokokogen-sta",
+        "nagano-sta"
       ]
     }
   ],
