@@ -5852,6 +5852,36 @@
         "rail-1160102",
         "rail-100215"
       ]
+    },
+    {
+      "id": "kagoshima-rapid-mojiko-hakata",
+      "routeId": "kagoshima-mainline",
+      "name": "門司港駅発・博多駅行（快速）",
+      "kind": "rapid",
+      "direction": "out",
+      "startOffsetMinutes": 10,
+      "stops": [
+        "rail-1190202",
+        "kokura-sta",
+        "kurosaki-sta",
+        "orio-sta",
+        "hakata-sta"
+      ]
+    },
+    {
+      "id": "kagoshima-rapid-hakata-mojiko",
+      "routeId": "kagoshima-mainline",
+      "name": "博多駅発・門司港駅行（快速）",
+      "kind": "rapid",
+      "direction": "back",
+      "startOffsetMinutes": 10,
+      "stops": [
+        "hakata-sta",
+        "orio-sta",
+        "kurosaki-sta",
+        "kokura-sta",
+        "rail-1190202"
+      ]
     }
   ]
 }
