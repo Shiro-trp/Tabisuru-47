@@ -1013,6 +1013,49 @@ function renderRegionMap(region) {
   renderGameFrame(region+"地方マップ",'<p class="game-lead">交通拠点・目的地の表示イメージ</p><div class="demo-note">現在はサンプル地点です。全国の駅・港・空港データは順次登録します。</div><div class="regional-map"><div class="map-water"></div><div class="map-land"></div><div class="map-routes"></div><div class="map-nodes">'+nodeHtml+'</div></div><div class="map-filter"><strong>表示する交通機関</strong><label><input type="checkbox" checked> 鉄道</label><label><input type="checkbox" checked> バス</label><label><input type="checkbox" checked> 船</label><label><input type="checkbox" checked> 飛行機</label></div>');
   document.querySelectorAll("[data-node]").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll("[data-node]").forEach(n=>n.classList.remove("chosen"));button.classList.add("chosen");}));
 }
+const PREFECTURAL_CAPITALS = {
+  "北海道":"札幌市","青森県":"青森市","岩手県":"盛岡市","宮城県":"仙台市","秋田県":"秋田市","山形県":"山形市","福島県":"福島市",
+  "茨城県":"水戸市","栃木県":"宇都宮市","群馬県":"前橋市","埼玉県":"さいたま市","千葉県":"千葉市","東京都":"新宿区","神奈川県":"横浜市",
+  "新潟県":"新潟市","富山県":"富山市","石川県":"金沢市","福井県":"福井市","山梨県":"甲府市","長野県":"長野市","岐阜県":"岐阜市","静岡県":"静岡市","愛知県":"名古屋市",
+  "三重県":"津市","滋賀県":"大津市","京都府":"京都市","大阪府":"大阪市","兵庫県":"神戸市","奈良県":"奈良市","和歌山県":"和歌山市",
+  "鳥取県":"鳥取市","島根県":"松江市","岡山県":"岡山市","広島県":"広島市","山口県":"山口市","徳島県":"徳島市","香川県":"高松市","愛媛県":"松山市","高知県":"高知市",
+  "福岡県":"福岡市","佐賀県":"佐賀市","長崎県":"長崎市","熊本県":"熊本市","大分県":"大分市","宮崎県":"宮崎市","鹿児島県":"鹿児島市","沖縄県":"那覇市"
+};
+const PREMIUM_INN_KEYWORDS = /箱根|熱海|伊豆|草津|有馬|城崎|別府|由布院|湯布院|登別|定山渓|洞爺|乳頭|銀山|下呂|白骨|奥飛騨|道後|指宿|霧島|宮島|軽井沢|ニセコ|石垣|宮古島/;
+function getLodgingOptionsForNode(node) {
+  const city=String(node.city||node.name||"");
+  const prefecture=String(node.prefecture||"");
+  const isCapital=!!PREFECTURAL_CAPITALS[prefecture]&&city.includes(PREFECTURAL_CAPITALS[prefecture]);
+  const isTourismHub=node.type==="destination"||(node.spots||[]).length>0||(node.nearbyPlaces||[]).length>0||(node.walkAreas||[]).length>0;
+  const isPremium=PREMIUM_INN_KEYWORDS.test(city+" "+node.name);
+  const base={
+    id:"lodging:"+node.id+":base",
+    category:"宿泊施設",
+    icon:"bed",
+    duration:0,
+    stamina:0,
+    score:0,
+    isAttraction:false,
+    lodgingType:"",
+    description:"旅の途中でゆっくり休める宿泊施設。就寝・起床時刻を設定できます。"
+  };
+  const options=[];
+  if(isTourismHub){
+    options.push({...base,name:(city||node.name)+"の旅館",lodgingType:"旅館",cost:11500,description:"地域の観光を楽しむ旅行者向けの旅館。就寝・起床時刻を設定できます。"});
+  }else if(isCapital){
+    options.push({...base,name:(city||node.name)+"のシティホテル",lodgingType:"シティホテル",cost:12500,description:"県庁所在地の中心部にあるシティホテル。就寝・起床時刻を設定できます。"});
+  }else{
+    options.push({...base,name:(city||node.name)+"のビジネスホテル",lodgingType:"ビジネスホテル",cost:6800,description:"駅や交通拠点から利用しやすい標準的なビジネスホテル。就寝・起床時刻を設定できます。"});
+  }
+  if(isCapital&&!isTourismHub){
+    options.push({...base,id:"lodging:"+node.id+":business",name:(city||node.name)+"のビジネスホテル",lodgingType:"ビジネスホテル",cost:7500,description:"出張や短期滞在にも便利なビジネスホテル。"});
+  }
+  if(isPremium){
+    options.push({...base,id:"lodging:"+node.id+":premium",name:(city||node.name)+"の高級旅館",lodgingType:"高級旅館",cost:28000,description:"温泉地や有名観光地で特別な滞在を楽しめる高級旅館。"});
+  }
+  return options;
+}
+
 function getTownPlaces() {
   const station=demoGame.station||{};
   const node=transportNodes.find(item=>item.id===station.id);
@@ -1027,7 +1070,10 @@ function getTownPlaces() {
   (source.nearbyPlaces||[]).forEach(place=>typeof place==="string"?addAttraction(place):addAttraction(place.name,place.access||""));
   if(!attractions.length)(source.walkAreas||[]).forEach(area=>addAttraction(area));
   if(!attractions.length)addAttraction((station.city||station.name||"周辺エリア")+"の街歩き");
-  return attractions.concat(demoPlaces.filter(place=>place.category!=="観光地").map((place,index)=>({...place,id:"facility:"+String(station.id||station.name)+":"+index,isAttraction:false})));
+  const facilities=demoPlaces.filter(place=>place.category!=="観光地"&&place.category!=="宿泊施設").map((place,index)=>({...place,id:"facility:"+String(station.id||station.name)+":"+index,isAttraction:false}));
+  const lodgingNode=node||station;
+  const lodging=getLodgingOptionsForNode(lodgingNode);
+  return attractions.concat(facilities,lodging);
 }
 
 function renderTownScreen() {
