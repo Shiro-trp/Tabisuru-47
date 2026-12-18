@@ -578,15 +578,8 @@ function serviceSpeedMultiplier(service) {
   if(type==="shinkansen")return 3;
   if(service.kind==="limited-express")return 1.5;
   if(["rapid","rapid-service","express"].includes(service.kind))return 1.2;
-  const localLineIds=new Set([
-    "tadami","iiyama","gono-line","yamada-line","ominato-line","hachinohe-line",
-    "rikuu-east","rikuu-west","hokkaido-soya","hokkaido-sekihoku","hokkaido-senmou",
-    "hokkaido-furano","hokkaido-hidaka","karasuyama-line","kururi-line","kisuki-line",
-    "geibi-line","inbi-line","tsuyama-line","yamaguchi-line","ashio-railway",
-    "joshin-line","nagano-electric-railway","minobu-line","mie-kisei-line","mie-sangu-line",
-    "fukui-obama-line","fukui-katsuyama-line","shinetsu-line-kanto"
-  ]);
-  return localLineIds.has(service.routeId)?0.8:1;
+  const route=transportRoutes.find(item=>item.id===service.routeId);
+  return route?.speedClass==="local"?0.8:1;
 }
 function travelEstimate(service,fromIndex,toIndex) {
   let km=0;
@@ -708,7 +701,7 @@ function renderTimetable() {
       return node?'<option value="'+(first.fromIndex+offset+1)+'">'+escapeGameText(node.name)+'</option>':"";
     }).join("");
     const secondLabel=second
-      ?'<div class="next-train-summary"><span>次の次の列車</span><strong>'+formatClock(second.departure)+'</strong><span>'+escapeGameText(second.service.name)+' · '+escapeGameText(transportNodes.find(node=>node.id===second.service.stops[second.service.stops.length-1])?.name||"行先未登録")+'</span></div>'
+      ?'<div class="next-train-summary"><span>次々発</span><strong>'+formatClock(second.departure)+'</strong><span>行先：'+escapeGameText(transportNodes.find(node=>node.id===second.service.stops[second.service.stops.length-1])?.name||"行先未登録")+'</span></div>'
       :'<div class="next-train-summary"><span>次の列車</span><span>続く便の登録はありません</span></div>';
     return '<article class="route-card"><div class="route-card-head"><div><span class="route-type">'+serviceModeLabel(group.type)+'</span><h2>'+escapeGameText(group.name)+'</h2><p>'+escapeGameText(serviceKindLabel(service.kind))+' · '+escapeGameText(service.name)+'</p></div><div class="next-time"><strong>'+formatClock(first.departure)+'</strong><span>次の発車</span></div></div><div class="route-meta"><span>行先：'+escapeGameText(finalNode?.name||"未登録")+'</span><span>待ち '+first.waitMinutes+'分</span></div><div class="route-meta"><span>乗車 '+estimate.minutes+'分</span><span>運賃目安 ¥'+estimate.fare.toLocaleString("ja-JP")+'</span></div><p class="muted">経由：'+journeyStopNames({service,fromIndex:first.fromIndex,toIndex:service.stops.length-1}).map(escapeGameText).join(" → ")+'</p><label class="route-destination-label" for="route-destination-'+index+'">降車する駅・地点</label><select class="route-destination-select" id="route-destination-'+index+'">'+destinationOptions+'</select><button class="route-select" data-route-journey="'+index+'">この地点まで乗車する</button>'+secondLabel+'</article>';
   }).join("");
