@@ -635,10 +635,10 @@ function serviceKindLabel(kind) {
 function serviceSpeedMultiplier(service) {
   const type=serviceMode(service);
   if(type==="flight")return 12;
-  if(type==="shinkansen")return 3;
-  if(service.kind==="limited-express")return 1.5;
-  if(service.kind==="new-rapid")return 1.35;
-  if(["rapid","rapid-service","express"].includes(service.kind))return 1.2;
+  if(type==="shinkansen")return 3.5;
+  if(service.kind==="limited-express")return 1.6;
+  if(service.kind==="new-rapid")return 1.4;
+  if(["rapid","rapid-service","express"].includes(service.kind))return 1.25;
   const route=transportRoutes.find(item=>item.id===service.routeId);
   return route?.speedClass==="local"?0.8:1;
 }
@@ -668,33 +668,35 @@ function serviceIntervalMinutes(service,fromIndex=0) {
   const urban=/東京都|千代田区|中央区|港区|新宿区|渋谷区|豊島区|台東区|墨田区|江東区|品川区|目黒区|大田区|世田谷区|中野区|杉並区|北区|荒川区|板橋区|練馬区|足立区|葛飾区|江戸川区|横浜市|川崎市|さいたま市|千葉市|大阪市|京都市|神戸市|名古屋市|福岡市/.test(city)||(["東京都","大阪府"].includes(prefecture)&&lineCount>=2);
   const regionalCore=/札幌市|仙台市|新潟市|長岡市|金沢市|富山市|長野市|静岡市|浜松市|岐阜市|岡山市|広島市|高松市|松山市|北九州市|熊本市|鹿児島市/.test(city);
   const junction=lineCount>=3;
+  const sparseRail=/只見|飯山|大糸|木次|五能|釧網|秘境|tadami|iiyama|ooito|kisuki|gonou|senmo/i.test(text);
+  const localRail=/磐越西線|磐越東線|飯山線|只見線|大糸線|木次線|五能線|釧網本線|山田線|大湊線|津軽線|芸備線|因美線|姫新線|吉備線/.test(text);
 
-  if(type==="flight")return 120;
+  if(type==="flight")return urban?120:240;
   if(type==="ferry"){
     const totalKm=stops.slice(1).reduce((sum,node,index)=>sum+distanceKm(stops[index],node),0);
     if(totalKm>=700)return 1440;
     if(totalKm>=250)return 720;
-    return 360;
+    return 480;
   }
   if(type==="bus"){
-    if(stops.some(node=>node.type==="airport"||node.type==="port"))return 60;
+    if(stops.some(node=>node.type==="airport"||node.type==="port"))return urban?45:90;
     if(stops.some(node=>node.type==="destination")||/秘境|観光地|観光.*バス|アクセスバス/.test(text))return 180;
     return urban?30:regionalCore?60:120;
   }
 
   if(type==="shinkansen"){
-    if(service.kind==="shinkansen-local")return urban?30:60;
-    return 20;
+    if(service.kind==="shinkansen-local")return urban?30:regionalCore?45:75;
+    return urban?15:regionalCore?30:60;
   }
   if(service.kind==="limited-express")return urban?60:regionalCore?90:120;
-  if(["new-rapid","rapid","rapid-service","express"].includes(service.kind))return urban?15:regionalCore||junction?30:60;
+  if(["new-rapid","rapid","rapid-service","express"].includes(service.kind))return urban?15:regionalCore?45:90;
 
-  if(/只見|飯山|大糸|木次|五能|釧網|秘境|tadami|iiyama|ooito|kisuki|gonou|senmo/i.test(text))return 180;
-  if(/磐越西線|磐越東線|飯山線|只見線|大糸線|木次線|五能線|釧網本線|山田線|大湊線|津軽線|芸備線|因美線|姫新線|吉備線/.test(text))return 120;
+  if(sparseRail)return 240;
+  if(localRail)return 180;
   if(urban)return 10;
-  if(regionalCore)return 30;
-  if(junction)return 45;
-  if(/本線|幹線|東海道|山陽|東北|上越|信越|常磐|鹿児島|日豊|予讃|函館|千歳|中央|総武/.test(text))return 60;
+  if(regionalCore)return 45;
+  if(junction)return 60;
+  if(/本線|幹線|東海道|山陽|東北|上越|信越|常磐|鹿児島|日豊|予讃|函館|千歳|中央|総武/.test(text))return 75;
   return 120;
 }
 function serviceDirection(service) {
