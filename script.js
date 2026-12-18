@@ -1040,15 +1040,13 @@ function getLodgingOptionsForNode(node) {
     description:"旅の途中でゆっくり休める宿泊施設。就寝・起床時刻を設定できます。"
   };
   const options=[];
-  if(isTourismHub){
-    options.push({...base,name:(city||node.name)+"の旅館",lodgingType:"旅館",cost:11500,description:"地域の観光を楽しむ旅行者向けの旅館。就寝・起床時刻を設定できます。"});
-  }else if(isCapital){
+  if(isCapital){
     options.push({...base,name:(city||node.name)+"のシティホテル",lodgingType:"シティホテル",cost:12500,description:"県庁所在地の中心部にあるシティホテル。就寝・起床時刻を設定できます。"});
+    options.push({...base,id:"lodging:"+node.id+":business",name:(city||node.name)+"のビジネスホテル",lodgingType:"ビジネスホテル",cost:7500,description:"出張や短期滞在にも便利なビジネスホテル。"});
+  }else if(isTourismHub){
+    options.push({...base,name:(city||node.name)+"の旅館",lodgingType:"旅館",cost:11500,description:"地域の観光を楽しむ旅行者向けの旅館。就寝・起床時刻を設定できます。"});
   }else{
     options.push({...base,name:(city||node.name)+"のビジネスホテル",lodgingType:"ビジネスホテル",cost:6800,description:"駅や交通拠点から利用しやすい標準的なビジネスホテル。就寝・起床時刻を設定できます。"});
-  }
-  if(isCapital&&!isTourismHub){
-    options.push({...base,id:"lodging:"+node.id+":business",name:(city||node.name)+"のビジネスホテル",lodgingType:"ビジネスホテル",cost:7500,description:"出張や短期滞在にも便利なビジネスホテル。"});
   }
   if(isPremium){
     options.push({...base,id:"lodging:"+node.id+":premium",name:(city||node.name)+"の高級旅館",lodgingType:"高級旅館",cost:28000,description:"温泉地や有名観光地で特別な滞在を楽しめる高級旅館。"});
