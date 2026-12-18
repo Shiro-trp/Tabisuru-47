@@ -1290,7 +1290,7 @@ function getTownPlaces() {
   const record=placeDataByNodeId[station.id];
   if(record){
     const attractions=(record.attractions||[]).map(place=>({
-      ...place,id:"visit:"+record.nodeId+":"+place.id,category:"観光地",icon:"landmark",
+      ...place,id:"visit:"+record.nodeId+":"+place.id,category:place.category||"観光地",icon:place.category==="食文化体験"?"utensils":"landmark",
       cost:Number(place.cost)||0,duration:Number(place.duration)||45,stamina:5,score:30,isAttraction:true
     }));
     const restaurants=(record.restaurants||[]).map(place=>({
