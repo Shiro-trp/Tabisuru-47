@@ -697,10 +697,9 @@ function serviceDirectionLabel(service) {
   return serviceDirection(service)==="out"?"下り・方面A":"上り・方面B";
 }
 function serviceStartOffset(service) {
-  // Services sharing a route and direction use the same base timetable.
-  // Do not stagger each service ID independently: that creates artificial 5–20 minute gaps.
-  const value=String(service.scheduleId||service.routeId||service.id||"")+"|"+serviceDirection(service);
-  return value.split("").reduce((sum,char)=>sum+char.charCodeAt(0),0)%3;
+  // All services on the same route use a common origin timetable.
+  // Artificial per-service offsets made hourly trains appear only minutes apart.
+  return 0;
 }
 function getNextDeparture(service,fromIndex,nowMinutes) {
   const interval=serviceIntervalMinutes(service);
