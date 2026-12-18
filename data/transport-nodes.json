@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。実際の時刻・運賃・運行状況を示すものではない。",
+  "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。路線は主要駅を中心にゲーム用に簡略化。実際の時刻・運賃・運行状況を示すものではない。",
   "nodes": [
     {
       "id": "niigata-sta",
@@ -9284,6 +9284,7 @@
         "aomori-sta",
         "shin-aomori-sta",
         "hirosaki-sta",
+        "kawabe-sta",
         "odate-sta",
         "rail-1120241",
         "akita-sta",
@@ -9676,7 +9677,10 @@
       "stops": [
         "gifu-sta",
         "mino-ota-sta",
-        "takayama-sta"
+        "gero-sta",
+        "takayama-sta",
+        "rail-1141636",
+        "toyama-sta"
       ]
     },
     {
@@ -9805,12 +9809,15 @@
         "rail-1161612",
         "tottori-sta",
         "kurayoshi-sta",
+        "rail-1161630",
         "yonago-sta",
         "rail-1170102",
         "matsue-sta",
         "rail-1170108",
+        "shinji-sta",
         "izumoshi-sta",
         "rail-1170121",
+        "rail-1170124",
         "gotsu-sta",
         "hamada-sta",
         "masuda-sta",
@@ -9857,6 +9864,7 @@
         "takamatsu-sta",
         "rail-1180214",
         "rail-1180222",
+        "rail-1180225",
         "tokushima-sta"
       ]
     },
@@ -9885,9 +9893,11 @@
       "stops": [
         "takamatsu-sta",
         "rail-1180111",
+        "rail-1180110",
         "rail-1180116",
-        "kochi-sta",
         "tosayamada-sta",
+        "gomen-sta",
+        "kochi-sta",
         "rail-1180153",
         "rail-1180156"
       ]
@@ -9946,11 +9956,17 @@
         "rail-1190313",
         "tosu-sta",
         "kurume-sta",
+        "rail-1190328",
+        "rail-1190329",
         "rail-1190333",
+        "rail-1190334",
         "kumamoto-sta",
+        "rail-1190339",
+        "rail-1190344",
         "rail-1190349",
         "rail-101010",
         "rail-101011",
+        "rail-1190406",
         "kagoshima-chuo-sta"
       ]
     },
@@ -9961,14 +9977,23 @@
       "stops": [
         "kokura-sta",
         "yukuhashi-sta",
+        "rail-1190626",
         "rail-1190629",
-        "oita-sta",
+        "rail-1190632",
         "beppu-sta",
+        "oita-sta",
+        "rail-1190657",
         "rail-1190660",
+        "rail-1190706",
         "rail-1190711",
+        "rail-1190707",
         "rail-1190716",
+        "rail-1190723",
         "miyazaki-sta",
+        "rail-1190735",
         "rail-1190739",
+        "rail-1190742",
+        "kirishima-jingu-sta",
         "kagoshima-chuo-sta"
       ]
     },
@@ -10661,6 +10686,7 @@
         "rail-1150818",
         "tsu-sta",
         "rail-1151008",
+        "rail-1151021",
         "rail-1151025",
         "rail-1151034",
         "rail-1151041"
@@ -11141,6 +11167,123 @@
         "osaka-sta",
         "namba-sta",
         "tennoji-sta"
+      ]
+    },
+    {
+      "id": "sanyo-kanmon-rail",
+      "name": "山陽本線（下関〜門司）",
+      "type": "rail",
+      "stops": [
+        "shimonoseki-sta",
+        "rail-1190202"
+      ]
+    },
+    {
+      "id": "yokohama-port-access",
+      "name": "横浜駅〜横浜港アクセス",
+      "type": "bus",
+      "stops": [
+        "yokohama-sta",
+        "yokohama-port"
+      ]
+    },
+    {
+      "id": "osaka-port-access",
+      "name": "大阪駅〜大阪港アクセス",
+      "type": "bus",
+      "stops": [
+        "osaka-sta",
+        "osaka-port"
+      ]
+    },
+    {
+      "id": "shimonoseki-port-access",
+      "name": "下関駅〜下関港アクセス",
+      "type": "bus",
+      "stops": [
+        "shimonoseki-sta",
+        "shimonoseki-port"
+      ]
+    },
+    {
+      "id": "takamatsu-port-access",
+      "name": "高松駅〜高松港アクセス",
+      "type": "bus",
+      "stops": [
+        "takamatsu-sta",
+        "takamatsu-port"
+      ]
+    },
+    {
+      "id": "hakata-port-access",
+      "name": "博多駅〜博多港アクセス",
+      "type": "bus",
+      "stops": [
+        "hakata-sta",
+        "hakata-port"
+      ]
+    },
+    {
+      "id": "izumo-airport-bus",
+      "name": "松江駅〜出雲縁結び空港バス",
+      "type": "bus",
+      "stops": [
+        "matsue-sta",
+        "izumo-airport"
+      ]
+    },
+    {
+      "id": "hiroshima-airport-bus",
+      "name": "広島駅〜広島空港リムジンバス",
+      "type": "bus",
+      "stops": [
+        "hiroshima-sta",
+        "hiroshima-airport"
+      ]
+    },
+    {
+      "id": "kagoshima-port-access",
+      "name": "鹿児島中央駅〜鹿児島港アクセス",
+      "type": "bus",
+      "stops": [
+        "kagoshima-chuo-sta",
+        "kagoshima-port"
+      ]
+    },
+    {
+      "id": "kagoshima-yakushima-ferry",
+      "name": "鹿児島〜屋久島航路",
+      "type": "ferry",
+      "stops": [
+        "kagoshima-port",
+        "yakushima-area"
+      ]
+    },
+    {
+      "id": "haneda-naha-flight",
+      "name": "羽田〜那覇航空路線",
+      "type": "flight",
+      "stops": [
+        "haneda-airport",
+        "naha-airport"
+      ]
+    },
+    {
+      "id": "kansai-naha-flight",
+      "name": "関西〜那覇航空路線",
+      "type": "flight",
+      "stops": [
+        "kansai-airport",
+        "naha-airport"
+      ]
+    },
+    {
+      "id": "fukuoka-naha-flight",
+      "name": "福岡〜那覇航空路線",
+      "type": "flight",
+      "stops": [
+        "fukuoka-airport",
+        "naha-airport"
       ]
     }
   ],
