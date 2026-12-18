@@ -394,7 +394,7 @@ updateResumeButton();
 let transportNodes = [];
 let transportRoutes = [];
 let transportServices = [];
-const transportNodesReady = fetch("data/transport-nodes.json")
+const transportNodesReady = fetch("data/transport-nodes.json?v=20261218-4")
   .then(response => {
     if (!response.ok) throw new Error("交通データを読み込めませんでした");
     return response.json();
@@ -408,7 +408,7 @@ const transportNodesReady = fetch("data/transport-nodes.json")
     console.warn("交通データ:", error.message);
     return [];
   });
-const transportServicesReady = fetch("data/transport-services.json")
+const transportServicesReady = fetch("data/transport-services.json?v=20261218-4")
   .then(response => {
     if (!response.ok) throw new Error("運行サービスデータを読み込めませんでした");
     return response.json();
@@ -738,24 +738,29 @@ function splitLongLocalService(service) {
   if(nodes.length<4||nodes.some(node=>!node))return [service];
   const distances=[0];
   for(let i=1;i<nodes.length;i++)distances[i]=distances[i-1]+distanceKm(nodes[i-1],nodes[i]);
-  if(distances[distances.length-1]<=190)return [service];
+  // Shorten local services on Shinkansen-parallel corridors so ordinary trains do not unrealistically run end-to-end.
+  const maxDirectKm=service.routeId==="joetsu"?100:190;
+  const targetSegmentKm=service.routeId==="joetsu"?65:175;
+  const minHubKm=service.routeId==="joetsu"?45:125;
+  const maxHubKm=service.routeId==="joetsu"?90:220;
+  if(distances[distances.length-1]<=maxDirectKm)return [service];
   const segments=[];
   let start=0,part=1;
   while(start<nodes.length-1){
     const remaining=distances[nodes.length-1]-distances[start];
-    if(remaining<=190)break;
+    if(remaining<=maxDirectKm)break;
     const candidates=[];
     for(let i=start+2;i<nodes.length-1;i++){
       const km=distances[i]-distances[start];
-      if(km>=125&&km<=220&&isTimetableHub(nodes[i]))candidates.push(i);
-      if(km>220)break;
+      if(km>=minHubKm&&km<=maxHubKm&&isTimetableHub(nodes[i]))candidates.push(i);
+      if(km>maxHubKm)break;
     }
     let cut;
     if(candidates.length){
-      cut=candidates.reduce((best,index)=>Math.abs((distances[index]-distances[start])-175)<Math.abs((distances[best]-distances[start])-175)?index:best,candidates[0]);
+      cut=candidates.reduce((best,index)=>Math.abs((distances[index]-distances[start])-targetSegmentKm)<Math.abs((distances[best]-distances[start])-targetSegmentKm)?index:best,candidates[0]);
     }else{
       for(let i=start+2;i<nodes.length-1;i++){
-        if(distances[i]-distances[start]>=175){cut=i;break;}
+        if(distances[i]-distances[start]>=targetSegmentKm){cut=i;break;}
       }
       if(cut===undefined)break;
     }
