@@ -5040,6 +5040,674 @@
         "hakata-sta"
       ],
       "direction": "up"
+    },
+    {
+      "id": "limited-hokuto-down",
+      "routeId": "limited-hokuto-route",
+      "name": "札幌駅発・函館駅行（北斗）",
+      "kind": "limited-express",
+      "stops": [
+        "sapporo-sta",
+        "tomakomai-sta",
+        "noboribetsu-sta",
+        "oshimambe-sta",
+        "shin-hakodate-hokuto-sta",
+        "hakodate-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "limited-hokuto-up",
+      "routeId": "limited-hokuto-route",
+      "name": "函館駅発・札幌駅行（北斗）",
+      "kind": "limited-express",
+      "stops": [
+        "hakodate-sta",
+        "shin-hakodate-hokuto-sta",
+        "oshimambe-sta",
+        "noboribetsu-sta",
+        "tomakomai-sta",
+        "sapporo-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "limited-soya-down",
+      "routeId": "limited-soya-route",
+      "name": "札幌駅発・稚内駅行（宗谷）",
+      "kind": "limited-express",
+      "stops": [
+        "sapporo-sta",
+        "asahikawa-sta",
+        "nayoro-sta",
+        "wakkanai-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "limited-soya-up",
+      "routeId": "limited-soya-route",
+      "name": "稚内駅発・札幌駅行（宗谷）",
+      "kind": "limited-express",
+      "stops": [
+        "wakkanai-sta",
+        "nayoro-sta",
+        "asahikawa-sta",
+        "sapporo-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "limited-okhotsk-down",
+      "routeId": "limited-okhotsk-route",
+      "name": "札幌駅発・網走駅行（オホーツク）",
+      "kind": "limited-express",
+      "stops": [
+        "sapporo-sta",
+        "asahikawa-sta",
+        "engaru-sta",
+        "kitami-sta",
+        "abashiri-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "limited-okhotsk-up",
+      "routeId": "limited-okhotsk-route",
+      "name": "網走駅発・札幌駅行（オホーツク）",
+      "kind": "limited-express",
+      "stops": [
+        "abashiri-sta",
+        "kitami-sta",
+        "engaru-sta",
+        "asahikawa-sta",
+        "sapporo-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "limited-kamui-down",
+      "routeId": "limited-kamui-route",
+      "name": "札幌駅発・旭川駅行（カムイ・ライラック）",
+      "kind": "limited-express",
+      "stops": [
+        "sapporo-sta",
+        "asahikawa-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "limited-kamui-up",
+      "routeId": "limited-kamui-route",
+      "name": "旭川駅発・札幌駅行（カムイ・ライラック）",
+      "kind": "limited-express",
+      "stops": [
+        "asahikawa-sta",
+        "sapporo-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "limited-azusa-down",
+      "routeId": "limited-azusa-route",
+      "name": "東京駅発・松本駅行（あずさ）",
+      "kind": "limited-express",
+      "stops": [
+        "tokyo-sta",
+        "shinjuku-sta",
+        "hachioji-sta",
+        "otsuki-sta",
+        "kofu-sta",
+        "rail-1131139",
+        "shiojiri-sta",
+        "matsumoto-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "limited-azusa-up",
+      "routeId": "limited-azusa-route",
+      "name": "松本駅発・東京駅行（あずさ）",
+      "kind": "limited-express",
+      "stops": [
+        "matsumoto-sta",
+        "shiojiri-sta",
+        "rail-1131139",
+        "kofu-sta",
+        "otsuki-sta",
+        "hachioji-sta",
+        "shinjuku-sta",
+        "tokyo-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "limited-shinano-down",
+      "routeId": "limited-shinano-route",
+      "name": "名古屋駅発・長野駅行（しなの）",
+      "kind": "limited-express",
+      "stops": [
+        "nagoya-sta",
+        "gifu-sta",
+        "nakatsugawa-sta",
+        "rail-1141131",
+        "shiojiri-sta",
+        "matsumoto-sta",
+        "nagano-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "limited-shinano-up",
+      "routeId": "limited-shinano-route",
+      "name": "長野駅発・名古屋駅行（しなの）",
+      "kind": "limited-express",
+      "stops": [
+        "nagano-sta",
+        "matsumoto-sta",
+        "shiojiri-sta",
+        "rail-1141131",
+        "nakatsugawa-sta",
+        "gifu-sta",
+        "nagoya-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "limited-hitachi-down",
+      "routeId": "limited-hitachi-route",
+      "name": "東京駅発・いわき駅行（ひたち・ときわ）",
+      "kind": "limited-express",
+      "stops": [
+        "tokyo-sta",
+        "ueno-sta",
+        "kashiwa-sta",
+        "tsuchiura-sta",
+        "mito-sta",
+        "hitachi-sta",
+        "iwaki-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "limited-hitachi-up",
+      "routeId": "limited-hitachi-route",
+      "name": "いわき駅発・東京駅行（ひたち・ときわ）",
+      "kind": "limited-express",
+      "stops": [
+        "iwaki-sta",
+        "hitachi-sta",
+        "mito-sta",
+        "tsuchiura-sta",
+        "kashiwa-sta",
+        "ueno-sta",
+        "tokyo-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "limited-inaho-down",
+      "routeId": "limited-inaho-route",
+      "name": "新潟駅発・秋田駅行（いなほ）",
+      "kind": "limited-express",
+      "stops": [
+        "niigata-sta",
+        "shibata-sta",
+        "murakami-sta",
+        "rail-1121425",
+        "tsuruoka-sta",
+        "sakata-sta",
+        "rail-1121450",
+        "akita-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "limited-inaho-up",
+      "routeId": "limited-inaho-route",
+      "name": "秋田駅発・新潟駅行（いなほ）",
+      "kind": "limited-express",
+      "stops": [
+        "akita-sta",
+        "rail-1121450",
+        "sakata-sta",
+        "tsuruoka-sta",
+        "rail-1121425",
+        "murakami-sta",
+        "shibata-sta",
+        "niigata-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "limited-shirasagi-down",
+      "routeId": "limited-shirasagi-route",
+      "name": "名古屋駅発・敦賀駅行（しらさぎ）",
+      "kind": "limited-express",
+      "stops": [
+        "nagoya-sta",
+        "gifu-sta",
+        "ogaki-sta",
+        "rail-100215",
+        "tsuruga-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "limited-shirasagi-up",
+      "routeId": "limited-shirasagi-route",
+      "name": "敦賀駅発・名古屋駅行（しらさぎ）",
+      "kind": "limited-express",
+      "stops": [
+        "tsuruga-sta",
+        "rail-100215",
+        "ogaki-sta",
+        "gifu-sta",
+        "nagoya-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "limited-thunderbird-down",
+      "routeId": "limited-thunderbird-route",
+      "name": "大阪駅発・敦賀駅行（サンダーバード）",
+      "kind": "limited-express",
+      "stops": [
+        "osaka-sta",
+        "kyoto-sta",
+        "tsuruga-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "limited-thunderbird-up",
+      "routeId": "limited-thunderbird-route",
+      "name": "敦賀駅発・大阪駅行（サンダーバード）",
+      "kind": "limited-express",
+      "stops": [
+        "tsuruga-sta",
+        "kyoto-sta",
+        "osaka-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "limited-hida-down",
+      "routeId": "limited-hida-route",
+      "name": "名古屋駅発・高山駅行（ひだ）",
+      "kind": "limited-express",
+      "stops": [
+        "nagoya-sta",
+        "gifu-sta",
+        "mino-ota-sta",
+        "gero-sta",
+        "takayama-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "limited-hida-up",
+      "routeId": "limited-hida-route",
+      "name": "高山駅発・名古屋駅行（ひだ）",
+      "kind": "limited-express",
+      "stops": [
+        "takayama-sta",
+        "gero-sta",
+        "mino-ota-sta",
+        "gifu-sta",
+        "nagoya-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "limited-nanki-down",
+      "routeId": "limited-nanki-route",
+      "name": "名古屋駅発・新宮駅行（南紀）",
+      "kind": "limited-express",
+      "stops": [
+        "nagoya-sta",
+        "tsu-sta",
+        "rail-1151008",
+        "rail-1151021",
+        "rail-1151025",
+        "rail-1151034",
+        "rail-1151041"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "limited-nanki-up",
+      "routeId": "limited-nanki-route",
+      "name": "新宮駅発・名古屋駅行（南紀）",
+      "kind": "limited-express",
+      "stops": [
+        "rail-1151041",
+        "rail-1151034",
+        "rail-1151025",
+        "rail-1151021",
+        "rail-1151008",
+        "tsu-sta",
+        "nagoya-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "limited-kuroshio-down",
+      "routeId": "limited-kuroshio-route",
+      "name": "新大阪駅発・新宮駅行（くろしお）",
+      "kind": "limited-express",
+      "stops": [
+        "shin-osaka-sta",
+        "tennoji-sta",
+        "wakayama-sta",
+        "rail-1163938",
+        "rail-1163929",
+        "rail-1163926",
+        "rail-1163907",
+        "rail-1151041"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "limited-kuroshio-up",
+      "routeId": "limited-kuroshio-route",
+      "name": "新宮駅発・新大阪駅行（くろしお）",
+      "kind": "limited-express",
+      "stops": [
+        "rail-1151041",
+        "rail-1163907",
+        "rail-1163926",
+        "rail-1163929",
+        "rail-1163938",
+        "wakayama-sta",
+        "tennoji-sta",
+        "shin-osaka-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "limited-yakumo-down",
+      "routeId": "limited-yakumo-route",
+      "name": "岡山駅発・出雲市駅行（やくも）",
+      "kind": "limited-express",
+      "stops": [
+        "okayama-sta",
+        "kurashiki-sta",
+        "rail-1170307",
+        "bitchu-takahashi-sta",
+        "rail-1163425",
+        "yonago-sta",
+        "matsue-sta",
+        "shinji-sta",
+        "izumoshi-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "limited-yakumo-up",
+      "routeId": "limited-yakumo-route",
+      "name": "出雲市駅発・岡山駅行（やくも）",
+      "kind": "limited-express",
+      "stops": [
+        "izumoshi-sta",
+        "shinji-sta",
+        "matsue-sta",
+        "yonago-sta",
+        "rail-1163425",
+        "bitchu-takahashi-sta",
+        "rail-1170307",
+        "kurashiki-sta",
+        "okayama-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "limited-superhakuto-down",
+      "routeId": "limited-superhakuto-route",
+      "name": "京都駅発・倉吉駅行（スーパーはくと）",
+      "kind": "limited-express",
+      "stops": [
+        "kyoto-sta",
+        "osaka-sta",
+        "himeji-sta",
+        "rail-1160909",
+        "tottori-sta",
+        "kurayoshi-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "limited-superhakuto-up",
+      "routeId": "limited-superhakuto-route",
+      "name": "倉吉駅発・京都駅行（スーパーはくと）",
+      "kind": "limited-express",
+      "stops": [
+        "kurayoshi-sta",
+        "tottori-sta",
+        "rail-1160909",
+        "himeji-sta",
+        "osaka-sta",
+        "kyoto-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "limited-shiokaze-down",
+      "routeId": "limited-shiokaze-route",
+      "name": "岡山駅発・松山駅行（しおかぜ）",
+      "kind": "limited-express",
+      "stops": [
+        "okayama-sta",
+        "rail-1180609",
+        "marugame-sta",
+        "tadotsu-sta",
+        "rail-1180621",
+        "rail-1180631",
+        "rail-1180633",
+        "imabari-sta",
+        "matsuyama-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "limited-shiokaze-up",
+      "routeId": "limited-shiokaze-route",
+      "name": "松山駅発・岡山駅行（しおかぜ）",
+      "kind": "limited-express",
+      "stops": [
+        "matsuyama-sta",
+        "imabari-sta",
+        "rail-1180633",
+        "rail-1180631",
+        "rail-1180621",
+        "tadotsu-sta",
+        "marugame-sta",
+        "rail-1180609",
+        "okayama-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "limited-nanpu-down",
+      "routeId": "limited-nanpu-route",
+      "name": "岡山駅発・高知駅行（南風）",
+      "kind": "limited-express",
+      "stops": [
+        "okayama-sta",
+        "rail-1180609",
+        "marugame-sta",
+        "tadotsu-sta",
+        "rail-1180111",
+        "rail-1180116",
+        "tosayamada-sta",
+        "gomen-sta",
+        "kochi-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "limited-nanpu-up",
+      "routeId": "limited-nanpu-route",
+      "name": "高知駅発・岡山駅行（南風）",
+      "kind": "limited-express",
+      "stops": [
+        "kochi-sta",
+        "gomen-sta",
+        "tosayamada-sta",
+        "rail-1180116",
+        "rail-1180111",
+        "tadotsu-sta",
+        "marugame-sta",
+        "rail-1180609",
+        "okayama-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "limited-sonic-down",
+      "routeId": "limited-sonic-route",
+      "name": "博多駅発・大分駅行（ソニック）",
+      "kind": "limited-express",
+      "stops": [
+        "hakata-sta",
+        "kokura-sta",
+        "yukuhashi-sta",
+        "beppu-sta",
+        "oita-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "limited-sonic-up",
+      "routeId": "limited-sonic-route",
+      "name": "大分駅発・博多駅行（ソニック）",
+      "kind": "limited-express",
+      "stops": [
+        "oita-sta",
+        "beppu-sta",
+        "yukuhashi-sta",
+        "kokura-sta",
+        "hakata-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "limited-nichirin-down",
+      "routeId": "limited-nichirin-route",
+      "name": "小倉駅発・宮崎駅行（にちりん）",
+      "kind": "limited-express",
+      "stops": [
+        "kokura-sta",
+        "yukuhashi-sta",
+        "beppu-sta",
+        "oita-sta",
+        "rail-1190660",
+        "rail-1190711",
+        "rail-1190716",
+        "miyazaki-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "limited-nichirin-up",
+      "routeId": "limited-nichirin-route",
+      "name": "宮崎駅発・小倉駅行（にちりん）",
+      "kind": "limited-express",
+      "stops": [
+        "miyazaki-sta",
+        "rail-1190716",
+        "rail-1190711",
+        "rail-1190660",
+        "oita-sta",
+        "beppu-sta",
+        "yukuhashi-sta",
+        "kokura-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "limited-kirishima-down",
+      "routeId": "limited-kirishima-route",
+      "name": "鹿児島中央駅発・宮崎駅行（きりしま）",
+      "kind": "limited-express",
+      "stops": [
+        "kagoshima-chuo-sta",
+        "kirishima-jingu-sta",
+        "rail-1190739",
+        "miyazaki-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "limited-kirishima-up",
+      "routeId": "limited-kirishima-route",
+      "name": "宮崎駅発・鹿児島中央駅行（きりしま）",
+      "kind": "limited-express",
+      "stops": [
+        "miyazaki-sta",
+        "rail-1190739",
+        "kirishima-jingu-sta",
+        "kagoshima-chuo-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "limited-relay-kamome-down",
+      "routeId": "limited-relay-kamome-route",
+      "name": "博多駅発・武雄温泉駅行（リレーかもめ）",
+      "kind": "limited-express",
+      "stops": [
+        "hakata-sta",
+        "tosu-sta",
+        "rail-1190512",
+        "takeo-onsen-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "limited-relay-kamome-up",
+      "routeId": "limited-relay-kamome-route",
+      "name": "武雄温泉駅発・博多駅行（リレーかもめ）",
+      "kind": "limited-express",
+      "stops": [
+        "takeo-onsen-sta",
+        "rail-1190512",
+        "tosu-sta",
+        "hakata-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "limited-midori-down",
+      "routeId": "limited-midori-route",
+      "name": "博多駅発・佐世保駅行（みどり）",
+      "kind": "limited-express",
+      "stops": [
+        "hakata-sta",
+        "tosu-sta",
+        "rail-1190512",
+        "takeo-onsen-sta",
+        "rail-1191809",
+        "rail-1191811",
+        "sasebo-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "limited-midori-up",
+      "routeId": "limited-midori-route",
+      "name": "佐世保駅発・博多駅行（みどり）",
+      "kind": "limited-express",
+      "stops": [
+        "sasebo-sta",
+        "rail-1191811",
+        "rail-1191809",
+        "takeo-onsen-sta",
+        "rail-1190512",
+        "tosu-sta",
+        "hakata-sta"
+      ],
+      "direction": "up"
     }
   ]
 }
