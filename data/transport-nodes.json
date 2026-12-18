@@ -4717,7 +4717,8 @@
       "region": "北陸",
       "operator": "JR西日本",
       "lines": [
-        "七尾線"
+        "七尾線",
+        "のと鉄道七尾線"
       ],
       "lat": 37.043,
       "lon": 136.967,
@@ -9911,17 +9912,6 @@
       ]
     },
     {
-      "id": "shikoku-airport-bus",
-      "name": "四国空港連絡バス",
-      "type": "bus",
-      "stops": [
-        "takamatsu-sta",
-        "takamatsu-airport",
-        "matsuyama-sta",
-        "matsuyama-airport"
-      ]
-    },
-    {
       "id": "konpira-bus",
       "name": "金刀比羅宮アクセス",
       "type": "bus",
@@ -10041,9 +10031,8 @@
       "name": "佐世保線",
       "type": "rail",
       "stops": [
-        "saga-sta",
         "rail-1190512",
-        "rail-101201",
+        "takeo-onsen-sta",
         "rail-1191809",
         "rail-1191810",
         "rail-1191811",
@@ -10075,16 +10064,6 @@
       "stops": [
         "kagoshima-chuo-sta",
         "kagoshima-airport"
-      ]
-    },
-    {
-      "id": "yufuin-access",
-      "name": "由布院アクセス",
-      "type": "rail",
-      "stops": [
-        "oita-sta",
-        "beppu-sta",
-        "yufuin-area"
       ]
     },
     {
@@ -10270,7 +10249,6 @@
       "name": "東武日光線",
       "type": "rail",
       "stops": [
-        "kasukabe-sta",
         "tochigi-sta",
         "nikko-sta"
       ]
@@ -10496,8 +10474,7 @@
         "tsubata-sta",
         "rail-1141911",
         "nanao-sta",
-        "wakuraonsen-sta",
-        "rail-9941807"
+        "wakuraonsen-sta"
       ]
     },
     {
@@ -11301,6 +11278,33 @@
       "stops": [
         "myokokogen-sta",
         "nagano-sta"
+      ]
+    },
+    {
+      "id": "noto-railway",
+      "name": "のと鉄道七尾線",
+      "type": "rail",
+      "stops": [
+        "nanao-sta",
+        "rail-9941807"
+      ]
+    },
+    {
+      "id": "takamatsu-airport-bus",
+      "name": "高松駅〜高松空港連絡バス",
+      "type": "bus",
+      "stops": [
+        "takamatsu-sta",
+        "takamatsu-airport"
+      ]
+    },
+    {
+      "id": "matsuyama-airport-bus",
+      "name": "松山駅〜松山空港連絡バス",
+      "type": "bus",
+      "stops": [
+        "matsuyama-sta",
+        "matsuyama-airport"
       ]
     }
   ],
