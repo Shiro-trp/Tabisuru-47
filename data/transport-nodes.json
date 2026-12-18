@@ -1291,7 +1291,8 @@
         "東北本線",
         "仙山線",
         "仙石線",
-        "常磐線"
+        "常磐線",
+        "仙石東北ライン"
       ],
       "lat": 38.26,
       "lon": 140.882,
@@ -1307,7 +1308,8 @@
       "operator": "JR東日本",
       "lines": [
         "仙石線",
-        "石巻線"
+        "石巻線",
+        "仙石東北ライン"
       ],
       "lat": 38.435,
       "lon": 141.303,
@@ -1436,7 +1438,8 @@
       "lines": [
         "山形新幹線",
         "奥羽本線",
-        "左沢線"
+        "左沢線",
+        "仙山線"
       ],
       "lat": 38.248,
       "lon": 140.327,
@@ -5358,7 +5361,7 @@
       "region": "東北",
       "operator": "JR東日本",
       "lines": [
-        "JR東北本線(黒磯～利府・盛岡)"
+        "東北本線"
       ],
       "lat": 38.059298,
       "lon": 140.767366,
@@ -8846,6 +8849,240 @@
       "lat": 40.6794,
       "lon": 141.3572,
       "source": "https://aoimorirailway.com/"
+    },
+    {
+      "id": "aoba-dori-sta",
+      "name": "あおば通駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "仙台市青葉区",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "仙石線"
+      ],
+      "lat": 38.260749,
+      "lon": 140.878514,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "tagajo-sta",
+      "name": "多賀城駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "多賀城市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "仙石線"
+      ],
+      "lat": 38.291748,
+      "lon": 141.006264,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "hon-shiogama-sta",
+      "name": "本塩釜駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "塩竈市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "仙石線"
+      ],
+      "lat": 38.317762,
+      "lon": 141.022605,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "takagimachi-sta",
+      "name": "高城町駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "松島町",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "仙石線",
+        "仙石東北ライン"
+      ],
+      "lat": 38.382664,
+      "lon": 141.073171,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "nobiru-sta",
+      "name": "野蒜駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "東松島市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "仙石線",
+        "仙石東北ライン"
+      ],
+      "lat": 38.374979,
+      "lon": 141.160203,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "yamoto-sta",
+      "name": "矢本駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "東松島市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "仙石線",
+        "仙石東北ライン"
+      ],
+      "lat": 38.420554,
+      "lon": 141.209653,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "kita-sendai-sta",
+      "name": "北仙台駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "仙台市青葉区",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "仙山線"
+      ],
+      "lat": 38.281694,
+      "lon": 140.869219,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "ayashi-sta",
+      "name": "愛子駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "仙台市青葉区",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "仙山線"
+      ],
+      "lat": 38.272645,
+      "lon": 140.761637,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "sakunami-sta",
+      "name": "作並駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "仙台市青葉区",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "仙山線"
+      ],
+      "lat": 38.317755,
+      "lon": 140.63265,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "yamadera-sta",
+      "name": "山寺駅",
+      "type": "station",
+      "prefecture": "山形県",
+      "city": "山形市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "仙山線"
+      ],
+      "lat": 38.309947,
+      "lon": 140.435145,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "higashi-sendai-sta",
+      "name": "東仙台駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "仙台市宮城野区",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "東北本線",
+        "仙石東北ライン"
+      ],
+      "lat": 38.2765573,
+      "lon": 140.9200399,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "iwakiri-sta",
+      "name": "岩切駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "仙台市宮城野区",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "東北本線",
+        "利府線",
+        "仙石東北ライン"
+      ],
+      "lat": 38.3009367,
+      "lon": 140.9553267,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "rikuzen-sanno-sta",
+      "name": "陸前山王駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "多賀城市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "東北本線",
+        "仙石東北ライン"
+      ],
+      "lat": 38.2996,
+      "lon": 140.979142,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "kokufu-tagajo-sta",
+      "name": "国府多賀城駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "多賀城市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "東北本線",
+        "仙石東北ライン"
+      ],
+      "lat": 38.300908,
+      "lon": 140.994083,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "shiogama-sta",
+      "name": "塩釜駅",
+      "type": "station",
+      "prefecture": "宮城県",
+      "city": "塩竈市",
+      "region": "東北",
+      "operator": "JR東日本",
+      "lines": [
+        "東北本線",
+        "仙石東北ライン"
+      ],
+      "lat": 38.3096467,
+      "lon": 141.00954,
+      "source": "https://www.jreast.co.jp/"
     }
   ],
   "routes": [
@@ -9502,7 +9739,14 @@
       "name": "仙石線",
       "type": "rail",
       "stops": [
+        "aoba-dori-sta",
         "sendai-sta",
+        "tagajo-sta",
+        "hon-shiogama-sta",
+        "matsushima-kaigan-sta",
+        "takagimachi-sta",
+        "nobiru-sta",
+        "yamoto-sta",
         "ishinomaki-sta"
       ],
       "speedClass": "trunk"
@@ -11170,17 +11414,6 @@
       "speedClass": "local"
     },
     {
-      "id": "matsushima-access",
-      "name": "仙石線（松島海岸方面）",
-      "type": "rail",
-      "stops": [
-        "sendai-sta",
-        "matsushima-kaigan-sta",
-        "ishinomaki-sta"
-      ],
-      "speedClass": "trunk"
-    },
-    {
       "id": "chuo-line-east",
       "name": "中央本線（東京〜松本）",
       "type": "rail",
@@ -12039,6 +12272,38 @@
         "misawa-sta",
         "noheji-sta",
         "aomori-sta"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "senzan-line",
+      "name": "仙山線",
+      "type": "rail",
+      "stops": [
+        "sendai-sta",
+        "kita-sendai-sta",
+        "ayashi-sta",
+        "sakunami-sta",
+        "yamadera-sta",
+        "yamagata-sta"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "senseki-tohoku-line",
+      "name": "仙石東北ライン",
+      "type": "rail",
+      "stops": [
+        "sendai-sta",
+        "higashi-sendai-sta",
+        "iwakiri-sta",
+        "rikuzen-sanno-sta",
+        "kokufu-tagajo-sta",
+        "shiogama-sta",
+        "takagimachi-sta",
+        "nobiru-sta",
+        "yamoto-sta",
+        "ishinomaki-sta"
       ],
       "speedClass": "trunk"
     }
