@@ -10304,19 +10304,6 @@
       ]
     },
     {
-      "id": "joetsu-line",
-      "name": "上越線",
-      "type": "rail",
-      "stops": [
-        "nagaoka-sta",
-        "koide-sta",
-        "echigoyuzawa-sta",
-        "minakami-sta",
-        "shibukawa-sta",
-        "takasaki-sta"
-      ]
-    },
-    {
       "id": "agatsuma-line",
       "name": "吾妻線",
       "type": "rail",
