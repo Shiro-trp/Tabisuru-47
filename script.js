@@ -702,7 +702,7 @@ function travelEstimate(service,fromIndex,toIndex) {
     let routeKm=0;
     for(let i=1;i<routeStops.length;i++)routeKm+=distanceKm(routeStops[i-1],routeStops[i]);
     const longDistance=routeKm>=250;
-    fare=longDistance?round100(3000+km*85):round100(700+km*28);
+    fare=longDistance?round100(2500+km*15):round100(800+km*15);
     baseFare=fare;
     fareItems=[{label:longDistance?"長距離フェリー運賃":"短距離フェリー運賃",amount:fare}];
   }else if(type==="taxi"){
@@ -710,7 +710,7 @@ function travelEstimate(service,fromIndex,toIndex) {
     baseFare=fare;
     fareItems=[{label:"タクシー運賃",amount:fare}];
   }else if(type==="flight"){
-    const standardFare=round100(10000+km*100);
+    const standardFare=round100(5000+km*18);
     const multiplierFare=Number(service.fareMultiplier)||1;
     fare=Math.max(service.kind==="lcc"?8000:12000,round100(standardFare*multiplierFare));
     baseFare=fare;
