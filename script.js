@@ -539,7 +539,13 @@ function gameTime() {
 }
 function advanceGame(minutes) {
   demoGame.minutes+=minutes;
-  demoGame.fullness=Math.max(0,demoGame.fullness-Math.floor(minutes/180));
+  // Accumulate elapsed time so hunger decreases correctly across multiple short actions.
+  demoGame.fullnessElapsedMinutes=(Number(demoGame.fullnessElapsedMinutes)||0)+minutes;
+  const hungerLoss=Math.floor(demoGame.fullnessElapsedMinutes/180);
+  if(hungerLoss>0){
+    demoGame.fullness=Math.max(0,demoGame.fullness-hungerLoss);
+    demoGame.fullnessElapsedMinutes%=180;
+  }
 }
 function renderGamePlaceholder() { renderStationScreen(); }
 function renderGameFrame(title, body, backLabel="駅に戻る", backAction=renderStationScreen) {
