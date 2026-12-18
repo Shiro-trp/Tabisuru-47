@@ -327,6 +327,9 @@ async function renderGamePlaceholder() {
   demoGame.startDate = seasonStartDate(state.settings.startSeason||"spring");
   demoGame.mode = state.mode;
   demoGame.difficulty = state.settings.difficulty;
+  demoGame.visitedPlaces = [];
+  demoGame.lastVisitedPlace = null;
+  demoGame.fullnessElapsedMinutes = 0;
   demoGame.station={
     id:selectedStart.id,
     name:selectedStart.name,
