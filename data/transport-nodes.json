@@ -6380,21 +6380,6 @@
       "source": "https://github.com/Seo-4d696b75/station_database"
     },
     {
-      "id": "rail-101201",
-      "name": "武雄温泉駅",
-      "type": "station",
-      "prefecture": "佐賀県",
-      "city": "武雄市",
-      "region": "九州",
-      "operator": "JR九州",
-      "lines": [
-        "JR佐世保線"
-      ],
-      "lat": 33.196151,
-      "lon": 130.022322,
-      "source": "https://github.com/Seo-4d696b75/station_database"
-    },
-    {
       "id": "rail-1190504",
       "name": "吉野ヶ里公園駅",
       "type": "station",
