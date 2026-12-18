@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。路線は主要駅を中心にゲーム用に簡略化。実際の時刻・運賃・運行状況を示すものではない。 磐越西線の主要拠点を補完し、盛岡以北の旧東北本線区間をIGRいわて銀河鉄道・青い森鉄道に分離。 国内ハブ空港間の幹線と地方空港から最寄りハブへの航空路線を追加。 中央本線は塩尻駅を境に中央東線・中央西線の2区間に整理。羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線は連続区間を統合し、新幹線の地域別重複ルートを全線ルートへ統一。",
+  "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。路線は主要駅を中心にゲーム用に簡略化。実際の時刻・運賃・運行状況を示すものではない。 磐越西線の主要拠点を補完し、盛岡以北の旧東北本線区間をIGRいわて銀河鉄道・青い森鉄道に分離。 国内ハブ空港間の幹線と地方空港から最寄りハブへの航空路線を追加。 中央本線は塩尻駅を境に中央東線・中央西線の2区間に整理。羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線は連続区間を統合し、新幹線の地域別重複ルートを全線ルートへ統一。 東北本線の東京〜宇都宮（宇都宮線）区間を北側の本線ルートへ接続し、紀勢本線の路線名を統一。",
   "nodes": [
     {
       "id": "niigata-sta",
@@ -9644,21 +9644,24 @@
       "name": "東北本線",
       "type": "rail",
       "stops": [
-        "iwate-morioka-sta",
-        "hanamaki-sta",
-        "rail-1123171",
-        "kitakami-sta",
-        "ichinoseki-sta",
-        "furukawa-sta",
-        "sendai-sta",
-        "rail-1123135",
-        "shiroishi-sta",
-        "fukushima-sta",
-        "koriyama-sta",
-        "shin-shirakawa-sta",
-        "kuroiso-sta",
+        "tokyo-sta",
+        "omiya-sta",
+        "oyama-sta",
+        "utsunomiya-sta",
         "nasushiobara-sta",
-        "utsunomiya-sta"
+        "kuroiso-sta",
+        "shin-shirakawa-sta",
+        "koriyama-sta",
+        "fukushima-sta",
+        "shiroishi-sta",
+        "rail-1123135",
+        "sendai-sta",
+        "furukawa-sta",
+        "ichinoseki-sta",
+        "kitakami-sta",
+        "rail-1123171",
+        "hanamaki-sta",
+        "iwate-morioka-sta"
       ],
       "speedClass": "trunk"
     },
@@ -10511,18 +10514,6 @@
       "speedClass": "trunk"
     },
     {
-      "id": "utsunomiya-line-kanto",
-      "name": "宇都宮線（関東）",
-      "type": "rail",
-      "stops": [
-        "tokyo-sta",
-        "omiya-sta",
-        "oyama-sta",
-        "utsunomiya-sta"
-      ],
-      "speedClass": "trunk"
-    },
-    {
       "id": "ryomo-line",
       "name": "両毛線",
       "type": "rail",
@@ -11008,7 +10999,7 @@
     },
     {
       "id": "mie-kisei-line",
-      "name": "紀勢本線（三重県・和歌山県）",
+      "name": "紀勢本線",
       "type": "rail",
       "stops": [
         "rail-1150818",
