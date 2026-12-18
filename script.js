@@ -673,7 +673,7 @@ function serviceIntervalMinutes(service,fromIndex=0) {
   const sparseRail=/只見|飯山|大糸|木次|五能|釧網|秘境|tadami|iiyama|ooito|kisuki|gonou|senmo/i.test(text);
   const localRail=/磐越西線|磐越東線|飯山線|只見線|大糸線|木次線|五能線|釧網本線|山田線|大湊線|津軽線|芸備線|因美線|姫新線|吉備線/.test(text);
 
-  if(type==="flight")return urban?120:240;
+  if(type==="flight")return service.kind==="lcc"?(urban?180:300):(urban?120:240);
   if(type==="lcc")return urban?180:300;
   if(type==="ferry"){
     const totalKm=stops.slice(1).reduce((sum,node,index)=>sum+distanceKm(stops[index],node),0);
