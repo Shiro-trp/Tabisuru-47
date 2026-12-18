@@ -764,26 +764,22 @@ function getAvailableRouteGroups() {
     const fromIndex=service.stops.indexOf(current.id);
     if(fromIndex<0||fromIndex>=service.stops.length-1)return;
     const route=transportRoutes.find(item=>item.id===service.routeId);
-    const key=service.routeId;
-    if(!groups.has(key))groups.set(key,{id:key,name:route?.name||service.name,type:serviceMode(service),services:[]});
+    const name=route?.name||service.name;
+    const key=serviceMode(service)+":"+name;
+    if(!groups.has(key))groups.set(key,{id:key,name,type:serviceMode(service),services:[]});
     const first=getNextDeparture(service,fromIndex,demoGame.minutes);
     const second=getNextDeparture(service,fromIndex,first.departure+1);
-    groups.get(key).services.push(
-      {service,fromIndex,...first},
-      {service,fromIndex,...second}
-    );
+    groups.get(key).services.push({service,fromIndex,...first},{service,fromIndex,...second});
   });
   return [...groups.values()].map(group=>{
     const seen=new Set();
-    group.upcoming=group.services
-      .filter(train=>{
-        const key=train.service.id+":"+train.departure;
-        if(seen.has(key))return false;
-        seen.add(key);
-        return true;
-      })
-      .sort((a,b)=>a.departure-b.departure)
-      .slice(0,2);
+    group.upcoming=group.services.filter(train=>{
+      const destinationId=train.service.stops[train.service.stops.length-1];
+      const key=train.departure+":"+destinationId;
+      if(seen.has(key))return false;
+      seen.add(key);
+      return true;
+    }).sort((a,b)=>a.departure-b.departure).slice(0,2);
     return group;
   }).filter(group=>group.upcoming.length).sort((a,b)=>a.upcoming[0].departure-b.upcoming[0].departure);
 }
@@ -1259,10 +1255,41 @@ function renderSleepResult(place,plan,recovered) {
   $("#sleep-to-town").addEventListener("click",renderTownScreen);
 }
 
+
+function renderMealScreen(place) {
+  const menu=[
+    {name:"軽食",description:"小腹を満たすサンドイッチや軽食。",cost:650,time:20,fullness:3},
+    {name:"定食",description:"主菜とご飯をしっかり楽しむ食事。",cost:1100,time:35,fullness:6},
+    {name:"ご当地メニュー",description:"地域の食材や名物料理を味わう食事。",cost:1600,time:50,fullness:8}
+  ];
+  const cards=menu.map((item,index)=>{
+    const canPay=demoGame.money>=item.cost;
+    const canEat=demoGame.fullness<10;
+    return '<article class="route-card rest-option"><div class="route-card-head"><div><span class="route-type">食事メニュー</span><h2>'+escapeGameText(item.name)+'</h2><p>'+escapeGameText(item.description)+'</p></div><div class="next-time"><strong>+'+Math.min(item.fullness,10-demoGame.fullness)+'</strong><span>満腹度</span></div></div><div class="route-meta"><span>'+item.time+'分</span><span>¥'+item.cost.toLocaleString("ja-JP")+'</span></div><button class="game-main-button" data-meal="'+index+'" '+(canPay&&canEat?'':'disabled')+'>'+(canEat?(canPay?"これを食べる":"所持金不足"):"満腹です")+'</button></article>';
+  }).join("");
+  renderGameFrame("食事",'<div class="game-panel"><p>'+escapeGameText(place.name)+'</p><p>現在の満腹度：<strong>'+demoGame.fullness+'/10</strong></p><p class="muted">メニューを選ぶと料金を支払い、食事時間が経過して満腹度が回復します。満腹度は10が上限です。</p></div><div class="route-list rest-list">'+cards+'</div>',"街に戻る",renderTownScreen);
+  document.querySelectorAll("[data-meal]").forEach(button=>button.addEventListener("click",()=>{
+    const item=menu[Number(button.dataset.meal)];
+    if(!item||demoGame.money<item.cost||demoGame.fullness>=10)return;
+    demoGame.money-=item.cost;
+    advanceGame(item.time);
+    const before=demoGame.fullness;
+    demoGame.fullness=Math.min(10,demoGame.fullness+item.fullness);
+    const recovered=demoGame.fullness-before;
+    demoGame.lastMeal={restaurant:place.name,name:item.name,minutes:item.time,cost:item.cost,recovered};
+    saveCurrentTrip();
+    renderMealResult(place,item,recovered);
+  }));
+}
+function renderMealResult(place,item,recovered) {
+  renderGameFrame("食事完了",'<div class="game-panel sleep-result"><h2>'+escapeGameText(item.name)+'</h2><p>'+escapeGameText(place.name)+'</p><p>食事時間：'+item.time+'分</p><p>料金：¥'+item.cost.toLocaleString("ja-JP")+'</p><p>満腹度回復：<strong>+'+recovered+'</strong></p>'+renderStatusBar()+'<p>現在時刻：'+gameDateLabel()+' '+gameTime()+'</p></div>',"街に戻る",renderTownScreen);
+}
+
 function visitPlace(index) {
   const place=getTownPlaces()[index];
   if(!place)return;
   if(place.category==="宿泊施設"){renderLodgingScreen(place);return;}
+  if(place.category==="飲食店"){renderMealScreen(place);return;}
   const visited=new Set(demoGame.visitedPlaces||[]);
   if(place.isAttraction&&visited.has(place.id)){renderTownScreen();return;}
   const canPay=demoGame.money>=place.cost;
