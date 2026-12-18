@@ -504,3 +504,11 @@ button { color: inherit; }
 
 /* Lodging and sleep settings */
 .sleep-panel{max-width:620px;margin:0 auto}.sleep-panel .form-row{margin:18px 0}.sleep-panel input[type="time"]{min-height:46px;font:inherit;font-size:18px}.sleep-summary{margin:16px 0;padding:13px 15px;background:#edf3ef;border-left:3px solid #668773;color:#40594a;font-size:14px;line-height:1.7}.sleep-result{max-width:620px;margin:0 auto}.sleep-result strong{color:#42634c}
+
+
+/* Rest and stamina recovery */
+.rest-list{margin-top:14px}
+.rest-option{display:grid;gap:10px}
+.rest-option .route-card-head{align-items:center}
+.rest-option .route-card-head h2{margin:5px 0}
+.rest-option .game-main-button:disabled{opacity:.45;cursor:not-allowed}
