@@ -12023,6 +12023,8 @@
       "type": "rail",
       "stops": [
         "iwate-morioka-sta",
+        "iwate-numakunai-sta",
+        "ninohe-sta",
         "metoki-sta"
       ],
       "speedClass": "trunk"
@@ -12034,6 +12036,7 @@
       "stops": [
         "metoki-sta",
         "hachinohe-sta",
+        "misawa-sta",
         "noheji-sta",
         "aomori-sta"
       ],
