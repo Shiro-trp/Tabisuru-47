@@ -8853,21 +8853,6 @@
       "source": "https://aoimorirailway.com/"
     },
     {
-      "id": "aoba-dori-sta",
-      "name": "あおば通駅",
-      "type": "station",
-      "prefecture": "宮城県",
-      "city": "仙台市青葉区",
-      "region": "東北",
-      "operator": "JR東日本",
-      "lines": [
-        "仙石線"
-      ],
-      "lat": 38.260749,
-      "lon": 140.878514,
-      "source": "https://www.jreast.co.jp/"
-    },
-    {
       "id": "tagajo-sta",
       "name": "多賀城駅",
       "type": "station",
@@ -9793,7 +9778,6 @@
       "name": "仙石線",
       "type": "rail",
       "stops": [
-        "aoba-dori-sta",
         "sendai-sta",
         "tagajo-sta",
         "hon-shiogama-sta",
