@@ -4717,7 +4717,8 @@
       "region": "北陸",
       "operator": "JR西日本",
       "lines": [
-        "七尾線"
+        "七尾線",
+        "のと鉄道七尾線"
       ],
       "lat": 37.043,
       "lon": 136.967,
@@ -11270,6 +11271,7 @@
       "name": "のと鉄道七尾線",
       "type": "rail",
       "stops": [
+        "nanao-sta",
         "wakuraonsen-sta",
         "rail-9941807"
       ]
