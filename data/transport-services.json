@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。",
+  "version": 3,
+  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。",
   "services": [
     {
       "id": "shinetsu-out-local",
@@ -6002,6 +6002,20 @@
       "stops": [
         "niigata-port",
         "ryotsu-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "07:00",
+        "12:00",
+        "16:00"
       ]
     },
     {
@@ -6013,6 +6027,20 @@
       "stops": [
         "ryotsu-port",
         "niigata-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "07:00",
+        "12:00",
+        "16:00"
       ]
     },
     {
@@ -6024,6 +6052,20 @@
       "stops": [
         "naoetsu-port",
         "ogi-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:00",
+        "12:00",
+        "16:00"
       ]
     },
     {
@@ -6035,6 +6077,20 @@
       "stops": [
         "ogi-port",
         "naoetsu-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:00",
+        "12:00",
+        "16:00"
       ]
     },
     {
@@ -6134,6 +6190,14 @@
       "stops": [
         "wakkanai-port",
         "rishiri-area"
+      ],
+      "operatingDays": [
+        1,
+        3,
+        5
+      ],
+      "departureTimes": [
+        "08:00"
       ]
     },
     {
@@ -6145,6 +6209,14 @@
       "stops": [
         "rishiri-area",
         "wakkanai-port"
+      ],
+      "operatingDays": [
+        1,
+        3,
+        5
+      ],
+      "departureTimes": [
+        "08:00"
       ]
     },
     {
@@ -6310,6 +6382,14 @@
       "stops": [
         "otaru-port",
         "akita-port"
+      ],
+      "operatingDays": [
+        1,
+        3,
+        5
+      ],
+      "departureTimes": [
+        "19:00"
       ]
     },
     {
@@ -6321,6 +6401,14 @@
       "stops": [
         "akita-port",
         "otaru-port"
+      ],
+      "operatingDays": [
+        1,
+        3,
+        5
+      ],
+      "departureTimes": [
+        "19:00"
       ]
     },
     {
@@ -6332,6 +6420,22 @@
       "stops": [
         "hakodate-port",
         "aomori-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "06:00",
+        "10:00",
+        "14:00",
+        "18:00",
+        "22:00"
       ]
     },
     {
@@ -6343,6 +6447,22 @@
       "stops": [
         "aomori-port",
         "hakodate-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "06:00",
+        "10:00",
+        "14:00",
+        "18:00",
+        "22:00"
       ]
     },
     {
@@ -6354,6 +6474,20 @@
       "stops": [
         "hakodate-port",
         "oma-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:00",
+        "12:00",
+        "16:00"
       ]
     },
     {
@@ -6365,6 +6499,20 @@
       "stops": [
         "oma-port",
         "hakodate-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:00",
+        "12:00",
+        "16:00"
       ]
     },
     {
@@ -6376,6 +6524,14 @@
       "stops": [
         "tomakomai-port",
         "hachinohe-port"
+      ],
+      "operatingDays": [
+        1,
+        3,
+        5
+      ],
+      "departureTimes": [
+        "08:00"
       ]
     },
     {
@@ -6387,6 +6543,14 @@
       "stops": [
         "hachinohe-port",
         "tomakomai-port"
+      ],
+      "operatingDays": [
+        1,
+        3,
+        5
+      ],
+      "departureTimes": [
+        "08:00"
       ]
     },
     {
@@ -6488,6 +6652,14 @@
       "stops": [
         "sendai-port",
         "tomakomai-port"
+      ],
+      "operatingDays": [
+        1,
+        3,
+        5
+      ],
+      "departureTimes": [
+        "19:00"
       ]
     },
     {
@@ -6499,6 +6671,14 @@
       "stops": [
         "tomakomai-port",
         "sendai-port"
+      ],
+      "operatingDays": [
+        1,
+        3,
+        5
+      ],
+      "departureTimes": [
+        "19:00"
       ]
     },
     {
@@ -6688,6 +6868,20 @@
       "stops": [
         "hiroshima-sta",
         "miyajima-area"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:00",
+        "12:00",
+        "16:00"
       ]
     },
     {
@@ -6699,6 +6893,20 @@
       "stops": [
         "miyajima-area",
         "hiroshima-sta"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:00",
+        "12:00",
+        "16:00"
       ]
     },
     {
@@ -6798,6 +7006,15 @@
       "stops": [
         "kagoshima-port",
         "yakushima-area"
+      ],
+      "operatingDays": [
+        1,
+        3,
+        5,
+        0
+      ],
+      "departureTimes": [
+        "08:00"
       ]
     },
     {
@@ -6809,6 +7026,15 @@
       "stops": [
         "yakushima-area",
         "kagoshima-port"
+      ],
+      "operatingDays": [
+        1,
+        3,
+        5,
+        0
+      ],
+      "departureTimes": [
+        "08:00"
       ]
     },
     {
@@ -6820,6 +7046,20 @@
       "stops": [
         "kagoshima-port",
         "sakurai-area"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:00",
+        "12:00",
+        "16:00"
       ]
     },
     {
@@ -6831,6 +7071,20 @@
       "stops": [
         "sakurai-area",
         "kagoshima-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:00",
+        "12:00",
+        "16:00"
       ]
     },
     {
@@ -6886,7 +7140,9 @@
       "stops": [
         "naha-airport",
         "ishigaki-area"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "ishigaki-flight-back",
@@ -6897,7 +7153,9 @@
       "stops": [
         "ishigaki-area",
         "naha-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "miyako-flight-out",
@@ -6908,7 +7166,9 @@
       "stops": [
         "naha-airport",
         "miyakojima-area"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "miyako-flight-back",
@@ -6919,7 +7179,9 @@
       "stops": [
         "miyakojima-area",
         "naha-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "komatsu-airport-bus-out",
@@ -7108,6 +7370,20 @@
       "stops": [
         "shimizu-port",
         "toi-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:00",
+        "12:00",
+        "16:00"
       ]
     },
     {
@@ -7119,6 +7395,20 @@
       "stops": [
         "toi-port",
         "shimizu-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:00",
+        "12:00",
+        "16:00"
       ]
     },
     {
@@ -7153,6 +7443,14 @@
         "nagoya-port",
         "sendai-port",
         "tomakomai-port"
+      ],
+      "operatingDays": [
+        1,
+        3,
+        5
+      ],
+      "departureTimes": [
+        "19:00"
       ]
     },
     {
@@ -7165,6 +7463,14 @@
         "tomakomai-port",
         "sendai-port",
         "nagoya-port"
+      ],
+      "operatingDays": [
+        1,
+        3,
+        5
+      ],
+      "departureTimes": [
+        "19:00"
       ]
     },
     {
@@ -7198,6 +7504,14 @@
       "stops": [
         "tsuruga-port",
         "tomakomai-port"
+      ],
+      "operatingDays": [
+        1,
+        3,
+        5
+      ],
+      "departureTimes": [
+        "19:00"
       ]
     },
     {
@@ -7209,6 +7523,14 @@
       "stops": [
         "tomakomai-port",
         "tsuruga-port"
+      ],
+      "operatingDays": [
+        1,
+        3,
+        5
+      ],
+      "departureTimes": [
+        "19:00"
       ]
     },
     {
@@ -7528,6 +7850,15 @@
       "stops": [
         "kagoshima-port",
         "yakushima-area"
+      ],
+      "operatingDays": [
+        1,
+        3,
+        5,
+        0
+      ],
+      "departureTimes": [
+        "08:00"
       ]
     },
     {
@@ -7539,6 +7870,15 @@
       "stops": [
         "yakushima-area",
         "kagoshima-port"
+      ],
+      "operatingDays": [
+        1,
+        3,
+        5,
+        0
+      ],
+      "departureTimes": [
+        "08:00"
       ]
     },
     {
@@ -7550,7 +7890,9 @@
       "stops": [
         "haneda-airport",
         "naha-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "haneda-naha-flight-back",
@@ -7561,7 +7903,9 @@
       "stops": [
         "naha-airport",
         "haneda-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "kansai-naha-flight-out",
@@ -7572,7 +7916,9 @@
       "stops": [
         "kansai-airport",
         "naha-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "kansai-naha-flight-back",
@@ -7583,7 +7929,9 @@
       "stops": [
         "naha-airport",
         "kansai-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "fukuoka-naha-flight-out",
@@ -7594,7 +7942,9 @@
       "stops": [
         "fukuoka-airport",
         "naha-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "fukuoka-naha-flight-back",
@@ -7605,7 +7955,9 @@
       "stops": [
         "naha-airport",
         "fukuoka-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "takamatsu-airport-bus-out",
@@ -7649,6 +8001,1086 @@
       "stops": [
         "matsuyama-airport",
         "matsuyama-sta"
+      ]
+    },
+    {
+      "id": "air-new-chitose-sendai-flight-out",
+      "routeId": "air-new-chitose-sendai-flight",
+      "name": "新千歳空港発・仙台空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "new-chitose-airport",
+        "sendai-airport"
+      ]
+    },
+    {
+      "id": "air-new-chitose-sendai-flight-back",
+      "routeId": "air-new-chitose-sendai-flight",
+      "name": "仙台空港発・新千歳空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "sendai-airport",
+        "new-chitose-airport"
+      ]
+    },
+    {
+      "id": "air-new-chitose-sendai-flight-out-lcc",
+      "routeId": "air-new-chitose-sendai-flight",
+      "name": "新千歳空港発・仙台空港行（LCC）",
+      "kind": "lcc",
+      "direction": "out",
+      "stops": [
+        "new-chitose-airport",
+        "sendai-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-new-chitose-sendai-flight-back-lcc",
+      "routeId": "air-new-chitose-sendai-flight",
+      "name": "仙台空港発・新千歳空港行（LCC）",
+      "kind": "lcc",
+      "direction": "back",
+      "stops": [
+        "sendai-airport",
+        "new-chitose-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-new-chitose-haneda-flight-out",
+      "routeId": "air-new-chitose-haneda-flight",
+      "name": "新千歳空港発・羽田空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "new-chitose-airport",
+        "haneda-airport"
+      ]
+    },
+    {
+      "id": "air-new-chitose-haneda-flight-back",
+      "routeId": "air-new-chitose-haneda-flight",
+      "name": "羽田空港発・新千歳空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "haneda-airport",
+        "new-chitose-airport"
+      ]
+    },
+    {
+      "id": "air-new-chitose-haneda-flight-out-lcc",
+      "routeId": "air-new-chitose-haneda-flight",
+      "name": "新千歳空港発・羽田空港行（LCC）",
+      "kind": "lcc",
+      "direction": "out",
+      "stops": [
+        "new-chitose-airport",
+        "haneda-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-new-chitose-haneda-flight-back-lcc",
+      "routeId": "air-new-chitose-haneda-flight",
+      "name": "羽田空港発・新千歳空港行（LCC）",
+      "kind": "lcc",
+      "direction": "back",
+      "stops": [
+        "haneda-airport",
+        "new-chitose-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-new-chitose-chubu-flight-out",
+      "routeId": "air-new-chitose-chubu-flight",
+      "name": "新千歳空港発・中部国際空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "new-chitose-airport",
+        "chubu-airport"
+      ]
+    },
+    {
+      "id": "air-new-chitose-chubu-flight-back",
+      "routeId": "air-new-chitose-chubu-flight",
+      "name": "中部国際空港発・新千歳空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "chubu-airport",
+        "new-chitose-airport"
+      ]
+    },
+    {
+      "id": "air-new-chitose-chubu-flight-out-lcc",
+      "routeId": "air-new-chitose-chubu-flight",
+      "name": "新千歳空港発・中部国際空港行（LCC）",
+      "kind": "lcc",
+      "direction": "out",
+      "stops": [
+        "new-chitose-airport",
+        "chubu-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-new-chitose-chubu-flight-back-lcc",
+      "routeId": "air-new-chitose-chubu-flight",
+      "name": "中部国際空港発・新千歳空港行（LCC）",
+      "kind": "lcc",
+      "direction": "back",
+      "stops": [
+        "chubu-airport",
+        "new-chitose-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-new-chitose-kansai-flight-out",
+      "routeId": "air-new-chitose-kansai-flight",
+      "name": "新千歳空港発・関西国際空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "new-chitose-airport",
+        "kansai-airport"
+      ]
+    },
+    {
+      "id": "air-new-chitose-kansai-flight-back",
+      "routeId": "air-new-chitose-kansai-flight",
+      "name": "関西国際空港発・新千歳空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "kansai-airport",
+        "new-chitose-airport"
+      ]
+    },
+    {
+      "id": "air-new-chitose-kansai-flight-out-lcc",
+      "routeId": "air-new-chitose-kansai-flight",
+      "name": "新千歳空港発・関西国際空港行（LCC）",
+      "kind": "lcc",
+      "direction": "out",
+      "stops": [
+        "new-chitose-airport",
+        "kansai-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-new-chitose-kansai-flight-back-lcc",
+      "routeId": "air-new-chitose-kansai-flight",
+      "name": "関西国際空港発・新千歳空港行（LCC）",
+      "kind": "lcc",
+      "direction": "back",
+      "stops": [
+        "kansai-airport",
+        "new-chitose-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-new-chitose-fukuoka-flight-out",
+      "routeId": "air-new-chitose-fukuoka-flight",
+      "name": "新千歳空港発・福岡空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "new-chitose-airport",
+        "fukuoka-airport"
+      ]
+    },
+    {
+      "id": "air-new-chitose-fukuoka-flight-back",
+      "routeId": "air-new-chitose-fukuoka-flight",
+      "name": "福岡空港発・新千歳空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "fukuoka-airport",
+        "new-chitose-airport"
+      ]
+    },
+    {
+      "id": "air-new-chitose-fukuoka-flight-out-lcc",
+      "routeId": "air-new-chitose-fukuoka-flight",
+      "name": "新千歳空港発・福岡空港行（LCC）",
+      "kind": "lcc",
+      "direction": "out",
+      "stops": [
+        "new-chitose-airport",
+        "fukuoka-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-new-chitose-fukuoka-flight-back-lcc",
+      "routeId": "air-new-chitose-fukuoka-flight",
+      "name": "福岡空港発・新千歳空港行（LCC）",
+      "kind": "lcc",
+      "direction": "back",
+      "stops": [
+        "fukuoka-airport",
+        "new-chitose-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-new-chitose-naha-flight-out",
+      "routeId": "air-new-chitose-naha-flight",
+      "name": "新千歳空港発・那覇空港（那覇空港駅）行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "new-chitose-airport",
+        "naha-airport"
+      ]
+    },
+    {
+      "id": "air-new-chitose-naha-flight-back",
+      "routeId": "air-new-chitose-naha-flight",
+      "name": "那覇空港（那覇空港駅）発・新千歳空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "naha-airport",
+        "new-chitose-airport"
+      ]
+    },
+    {
+      "id": "air-new-chitose-naha-flight-out-lcc",
+      "routeId": "air-new-chitose-naha-flight",
+      "name": "新千歳空港発・那覇空港（那覇空港駅）行（LCC）",
+      "kind": "lcc",
+      "direction": "out",
+      "stops": [
+        "new-chitose-airport",
+        "naha-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-new-chitose-naha-flight-back-lcc",
+      "routeId": "air-new-chitose-naha-flight",
+      "name": "那覇空港（那覇空港駅）発・新千歳空港行（LCC）",
+      "kind": "lcc",
+      "direction": "back",
+      "stops": [
+        "naha-airport",
+        "new-chitose-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-sendai-haneda-flight-out",
+      "routeId": "air-sendai-haneda-flight",
+      "name": "仙台空港発・羽田空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "sendai-airport",
+        "haneda-airport"
+      ]
+    },
+    {
+      "id": "air-sendai-haneda-flight-back",
+      "routeId": "air-sendai-haneda-flight",
+      "name": "羽田空港発・仙台空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "haneda-airport",
+        "sendai-airport"
+      ]
+    },
+    {
+      "id": "air-sendai-chubu-flight-out",
+      "routeId": "air-sendai-chubu-flight",
+      "name": "仙台空港発・中部国際空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "sendai-airport",
+        "chubu-airport"
+      ]
+    },
+    {
+      "id": "air-sendai-chubu-flight-back",
+      "routeId": "air-sendai-chubu-flight",
+      "name": "中部国際空港発・仙台空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "chubu-airport",
+        "sendai-airport"
+      ]
+    },
+    {
+      "id": "air-sendai-chubu-flight-out-lcc",
+      "routeId": "air-sendai-chubu-flight",
+      "name": "仙台空港発・中部国際空港行（LCC）",
+      "kind": "lcc",
+      "direction": "out",
+      "stops": [
+        "sendai-airport",
+        "chubu-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-sendai-chubu-flight-back-lcc",
+      "routeId": "air-sendai-chubu-flight",
+      "name": "中部国際空港発・仙台空港行（LCC）",
+      "kind": "lcc",
+      "direction": "back",
+      "stops": [
+        "chubu-airport",
+        "sendai-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-sendai-kansai-flight-out",
+      "routeId": "air-sendai-kansai-flight",
+      "name": "仙台空港発・関西国際空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "sendai-airport",
+        "kansai-airport"
+      ]
+    },
+    {
+      "id": "air-sendai-kansai-flight-back",
+      "routeId": "air-sendai-kansai-flight",
+      "name": "関西国際空港発・仙台空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "kansai-airport",
+        "sendai-airport"
+      ]
+    },
+    {
+      "id": "air-sendai-kansai-flight-out-lcc",
+      "routeId": "air-sendai-kansai-flight",
+      "name": "仙台空港発・関西国際空港行（LCC）",
+      "kind": "lcc",
+      "direction": "out",
+      "stops": [
+        "sendai-airport",
+        "kansai-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-sendai-kansai-flight-back-lcc",
+      "routeId": "air-sendai-kansai-flight",
+      "name": "関西国際空港発・仙台空港行（LCC）",
+      "kind": "lcc",
+      "direction": "back",
+      "stops": [
+        "kansai-airport",
+        "sendai-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-sendai-fukuoka-flight-out",
+      "routeId": "air-sendai-fukuoka-flight",
+      "name": "仙台空港発・福岡空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "sendai-airport",
+        "fukuoka-airport"
+      ]
+    },
+    {
+      "id": "air-sendai-fukuoka-flight-back",
+      "routeId": "air-sendai-fukuoka-flight",
+      "name": "福岡空港発・仙台空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "fukuoka-airport",
+        "sendai-airport"
+      ]
+    },
+    {
+      "id": "air-sendai-fukuoka-flight-out-lcc",
+      "routeId": "air-sendai-fukuoka-flight",
+      "name": "仙台空港発・福岡空港行（LCC）",
+      "kind": "lcc",
+      "direction": "out",
+      "stops": [
+        "sendai-airport",
+        "fukuoka-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-sendai-fukuoka-flight-back-lcc",
+      "routeId": "air-sendai-fukuoka-flight",
+      "name": "福岡空港発・仙台空港行（LCC）",
+      "kind": "lcc",
+      "direction": "back",
+      "stops": [
+        "fukuoka-airport",
+        "sendai-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-sendai-naha-flight-out",
+      "routeId": "air-sendai-naha-flight",
+      "name": "仙台空港発・那覇空港（那覇空港駅）行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "sendai-airport",
+        "naha-airport"
+      ]
+    },
+    {
+      "id": "air-sendai-naha-flight-back",
+      "routeId": "air-sendai-naha-flight",
+      "name": "那覇空港（那覇空港駅）発・仙台空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "naha-airport",
+        "sendai-airport"
+      ]
+    },
+    {
+      "id": "air-sendai-naha-flight-out-lcc",
+      "routeId": "air-sendai-naha-flight",
+      "name": "仙台空港発・那覇空港（那覇空港駅）行（LCC）",
+      "kind": "lcc",
+      "direction": "out",
+      "stops": [
+        "sendai-airport",
+        "naha-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-sendai-naha-flight-back-lcc",
+      "routeId": "air-sendai-naha-flight",
+      "name": "那覇空港（那覇空港駅）発・仙台空港行（LCC）",
+      "kind": "lcc",
+      "direction": "back",
+      "stops": [
+        "naha-airport",
+        "sendai-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-haneda-chubu-flight-out",
+      "routeId": "air-haneda-chubu-flight",
+      "name": "羽田空港発・中部国際空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "haneda-airport",
+        "chubu-airport"
+      ]
+    },
+    {
+      "id": "air-haneda-chubu-flight-back",
+      "routeId": "air-haneda-chubu-flight",
+      "name": "中部国際空港発・羽田空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "chubu-airport",
+        "haneda-airport"
+      ]
+    },
+    {
+      "id": "air-haneda-kansai-flight-out",
+      "routeId": "air-haneda-kansai-flight",
+      "name": "羽田空港発・関西国際空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "haneda-airport",
+        "kansai-airport"
+      ]
+    },
+    {
+      "id": "air-haneda-kansai-flight-back",
+      "routeId": "air-haneda-kansai-flight",
+      "name": "関西国際空港発・羽田空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "kansai-airport",
+        "haneda-airport"
+      ]
+    },
+    {
+      "id": "air-haneda-kansai-flight-out-lcc",
+      "routeId": "air-haneda-kansai-flight",
+      "name": "羽田空港発・関西国際空港行（LCC）",
+      "kind": "lcc",
+      "direction": "out",
+      "stops": [
+        "haneda-airport",
+        "kansai-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-haneda-kansai-flight-back-lcc",
+      "routeId": "air-haneda-kansai-flight",
+      "name": "関西国際空港発・羽田空港行（LCC）",
+      "kind": "lcc",
+      "direction": "back",
+      "stops": [
+        "kansai-airport",
+        "haneda-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-haneda-fukuoka-flight-out",
+      "routeId": "air-haneda-fukuoka-flight",
+      "name": "羽田空港発・福岡空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "haneda-airport",
+        "fukuoka-airport"
+      ]
+    },
+    {
+      "id": "air-haneda-fukuoka-flight-back",
+      "routeId": "air-haneda-fukuoka-flight",
+      "name": "福岡空港発・羽田空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "fukuoka-airport",
+        "haneda-airport"
+      ]
+    },
+    {
+      "id": "air-haneda-fukuoka-flight-out-lcc",
+      "routeId": "air-haneda-fukuoka-flight",
+      "name": "羽田空港発・福岡空港行（LCC）",
+      "kind": "lcc",
+      "direction": "out",
+      "stops": [
+        "haneda-airport",
+        "fukuoka-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-haneda-fukuoka-flight-back-lcc",
+      "routeId": "air-haneda-fukuoka-flight",
+      "name": "福岡空港発・羽田空港行（LCC）",
+      "kind": "lcc",
+      "direction": "back",
+      "stops": [
+        "fukuoka-airport",
+        "haneda-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-chubu-kansai-flight-out",
+      "routeId": "air-chubu-kansai-flight",
+      "name": "中部国際空港発・関西国際空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "chubu-airport",
+        "kansai-airport"
+      ]
+    },
+    {
+      "id": "air-chubu-kansai-flight-back",
+      "routeId": "air-chubu-kansai-flight",
+      "name": "関西国際空港発・中部国際空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "kansai-airport",
+        "chubu-airport"
+      ]
+    },
+    {
+      "id": "air-chubu-fukuoka-flight-out",
+      "routeId": "air-chubu-fukuoka-flight",
+      "name": "中部国際空港発・福岡空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "chubu-airport",
+        "fukuoka-airport"
+      ]
+    },
+    {
+      "id": "air-chubu-fukuoka-flight-back",
+      "routeId": "air-chubu-fukuoka-flight",
+      "name": "福岡空港発・中部国際空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "fukuoka-airport",
+        "chubu-airport"
+      ]
+    },
+    {
+      "id": "air-chubu-fukuoka-flight-out-lcc",
+      "routeId": "air-chubu-fukuoka-flight",
+      "name": "中部国際空港発・福岡空港行（LCC）",
+      "kind": "lcc",
+      "direction": "out",
+      "stops": [
+        "chubu-airport",
+        "fukuoka-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-chubu-fukuoka-flight-back-lcc",
+      "routeId": "air-chubu-fukuoka-flight",
+      "name": "福岡空港発・中部国際空港行（LCC）",
+      "kind": "lcc",
+      "direction": "back",
+      "stops": [
+        "fukuoka-airport",
+        "chubu-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-chubu-naha-flight-out",
+      "routeId": "air-chubu-naha-flight",
+      "name": "中部国際空港発・那覇空港（那覇空港駅）行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "chubu-airport",
+        "naha-airport"
+      ]
+    },
+    {
+      "id": "air-chubu-naha-flight-back",
+      "routeId": "air-chubu-naha-flight",
+      "name": "那覇空港（那覇空港駅）発・中部国際空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "naha-airport",
+        "chubu-airport"
+      ]
+    },
+    {
+      "id": "air-chubu-naha-flight-out-lcc",
+      "routeId": "air-chubu-naha-flight",
+      "name": "中部国際空港発・那覇空港（那覇空港駅）行（LCC）",
+      "kind": "lcc",
+      "direction": "out",
+      "stops": [
+        "chubu-airport",
+        "naha-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-chubu-naha-flight-back-lcc",
+      "routeId": "air-chubu-naha-flight",
+      "name": "那覇空港（那覇空港駅）発・中部国際空港行（LCC）",
+      "kind": "lcc",
+      "direction": "back",
+      "stops": [
+        "naha-airport",
+        "chubu-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-kansai-fukuoka-flight-out",
+      "routeId": "air-kansai-fukuoka-flight",
+      "name": "関西国際空港発・福岡空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "kansai-airport",
+        "fukuoka-airport"
+      ]
+    },
+    {
+      "id": "air-kansai-fukuoka-flight-back",
+      "routeId": "air-kansai-fukuoka-flight",
+      "name": "福岡空港発・関西国際空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "fukuoka-airport",
+        "kansai-airport"
+      ]
+    },
+    {
+      "id": "air-kansai-fukuoka-flight-out-lcc",
+      "routeId": "air-kansai-fukuoka-flight",
+      "name": "関西国際空港発・福岡空港行（LCC）",
+      "kind": "lcc",
+      "direction": "out",
+      "stops": [
+        "kansai-airport",
+        "fukuoka-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-kansai-fukuoka-flight-back-lcc",
+      "routeId": "air-kansai-fukuoka-flight",
+      "name": "福岡空港発・関西国際空港行（LCC）",
+      "kind": "lcc",
+      "direction": "back",
+      "stops": [
+        "fukuoka-airport",
+        "kansai-airport"
+      ],
+      "fareMultiplier": 0.68,
+      "airline": "LCC",
+      "startOffsetMinutes": 35
+    },
+    {
+      "id": "air-niigata-sendai-flight-out",
+      "routeId": "air-niigata-sendai-flight",
+      "name": "新潟空港発・仙台空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "niigata-airport",
+        "sendai-airport"
+      ]
+    },
+    {
+      "id": "air-niigata-sendai-flight-back",
+      "routeId": "air-niigata-sendai-flight",
+      "name": "仙台空港発・新潟空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "sendai-airport",
+        "niigata-airport"
+      ]
+    },
+    {
+      "id": "air-kushiro-new-chitose-flight-out",
+      "routeId": "air-kushiro-new-chitose-flight",
+      "name": "釧路空港発・新千歳空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "kushiro-airport",
+        "new-chitose-airport"
+      ]
+    },
+    {
+      "id": "air-kushiro-new-chitose-flight-back",
+      "routeId": "air-kushiro-new-chitose-flight",
+      "name": "新千歳空港発・釧路空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "new-chitose-airport",
+        "kushiro-airport"
+      ]
+    },
+    {
+      "id": "air-aomori-new-chitose-flight-out",
+      "routeId": "air-aomori-new-chitose-flight",
+      "name": "青森空港発・新千歳空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "aomori-airport",
+        "new-chitose-airport"
+      ]
+    },
+    {
+      "id": "air-aomori-new-chitose-flight-back",
+      "routeId": "air-aomori-new-chitose-flight",
+      "name": "新千歳空港発・青森空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "new-chitose-airport",
+        "aomori-airport"
+      ]
+    },
+    {
+      "id": "air-narita-haneda-flight-out",
+      "routeId": "air-narita-haneda-flight",
+      "name": "成田空港発・羽田空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "narita-airport",
+        "haneda-airport"
+      ]
+    },
+    {
+      "id": "air-narita-haneda-flight-back",
+      "routeId": "air-narita-haneda-flight",
+      "name": "羽田空港発・成田空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "haneda-airport",
+        "narita-airport"
+      ]
+    },
+    {
+      "id": "air-izumo-kansai-flight-out",
+      "routeId": "air-izumo-kansai-flight",
+      "name": "出雲縁結び空港発・関西国際空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "izumo-airport",
+        "kansai-airport"
+      ]
+    },
+    {
+      "id": "air-izumo-kansai-flight-back",
+      "routeId": "air-izumo-kansai-flight",
+      "name": "関西国際空港発・出雲縁結び空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "kansai-airport",
+        "izumo-airport"
+      ]
+    },
+    {
+      "id": "air-hiroshima-kansai-flight-out",
+      "routeId": "air-hiroshima-kansai-flight",
+      "name": "広島空港発・関西国際空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "hiroshima-airport",
+        "kansai-airport"
+      ]
+    },
+    {
+      "id": "air-hiroshima-kansai-flight-back",
+      "routeId": "air-hiroshima-kansai-flight",
+      "name": "関西国際空港発・広島空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "kansai-airport",
+        "hiroshima-airport"
+      ]
+    },
+    {
+      "id": "air-takamatsu-kansai-flight-out",
+      "routeId": "air-takamatsu-kansai-flight",
+      "name": "高松空港発・関西国際空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "takamatsu-airport",
+        "kansai-airport"
+      ]
+    },
+    {
+      "id": "air-takamatsu-kansai-flight-back",
+      "routeId": "air-takamatsu-kansai-flight",
+      "name": "関西国際空港発・高松空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "kansai-airport",
+        "takamatsu-airport"
+      ]
+    },
+    {
+      "id": "air-matsuyama-fukuoka-flight-out",
+      "routeId": "air-matsuyama-fukuoka-flight",
+      "name": "松山空港発・福岡空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "matsuyama-airport",
+        "fukuoka-airport"
+      ]
+    },
+    {
+      "id": "air-matsuyama-fukuoka-flight-back",
+      "routeId": "air-matsuyama-fukuoka-flight",
+      "name": "福岡空港発・松山空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "fukuoka-airport",
+        "matsuyama-airport"
+      ]
+    },
+    {
+      "id": "air-kumamoto-fukuoka-flight-out",
+      "routeId": "air-kumamoto-fukuoka-flight",
+      "name": "阿蘇くまもと空港発・福岡空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "kumamoto-airport",
+        "fukuoka-airport"
+      ]
+    },
+    {
+      "id": "air-kumamoto-fukuoka-flight-back",
+      "routeId": "air-kumamoto-fukuoka-flight",
+      "name": "福岡空港発・阿蘇くまもと空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "fukuoka-airport",
+        "kumamoto-airport"
+      ]
+    },
+    {
+      "id": "air-miyazaki-fukuoka-flight-out",
+      "routeId": "air-miyazaki-fukuoka-flight",
+      "name": "宮崎ブーゲンビリア空港発・福岡空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "miyazaki-airport",
+        "fukuoka-airport"
+      ]
+    },
+    {
+      "id": "air-miyazaki-fukuoka-flight-back",
+      "routeId": "air-miyazaki-fukuoka-flight",
+      "name": "福岡空港発・宮崎ブーゲンビリア空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "fukuoka-airport",
+        "miyazaki-airport"
+      ]
+    },
+    {
+      "id": "air-kagoshima-fukuoka-flight-out",
+      "routeId": "air-kagoshima-fukuoka-flight",
+      "name": "鹿児島空港発・福岡空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "kagoshima-airport",
+        "fukuoka-airport"
+      ]
+    },
+    {
+      "id": "air-kagoshima-fukuoka-flight-back",
+      "routeId": "air-kagoshima-fukuoka-flight",
+      "name": "福岡空港発・鹿児島空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "fukuoka-airport",
+        "kagoshima-airport"
+      ]
+    },
+    {
+      "id": "air-komatsu-chubu-flight-out",
+      "routeId": "air-komatsu-chubu-flight",
+      "name": "小松空港発・中部国際空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "komatsu-airport",
+        "chubu-airport"
+      ]
+    },
+    {
+      "id": "air-komatsu-chubu-flight-back",
+      "routeId": "air-komatsu-chubu-flight",
+      "name": "中部国際空港発・小松空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "chubu-airport",
+        "komatsu-airport"
       ]
     }
   ]
