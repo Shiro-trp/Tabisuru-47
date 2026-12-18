@@ -1183,7 +1183,15 @@
       "name": "塩尻駅発・東京駅行（普通）",
       "kind": "local",
       "stops": [
-        "shiojiri-sta"
+        "shiojiri-sta",
+        "rail-1131139",
+        "kofu-sta",
+        "rail-1131129",
+        "otsuki-sta",
+        "rail-1131113",
+        "hachioji-sta",
+        "shinjuku-sta",
+        "tokyo-sta"
       ],
       "direction": "back"
     },
@@ -1192,7 +1200,14 @@
       "routeId": "chuo-kanto",
       "name": "東京駅発・石和温泉駅行（区間運転）",
       "kind": "short-turn",
-      "stops": [],
+      "stops": [
+        "tokyo-sta",
+        "shinjuku-sta",
+        "hachioji-sta",
+        "rail-1131113",
+        "otsuki-sta",
+        "rail-1131129"
+      ],
       "direction": "out"
     },
     {
@@ -2942,7 +2957,13 @@
       "name": "塩尻駅発・名古屋駅行（普通）",
       "kind": "local",
       "stops": [
-        "shiojiri-sta"
+        "shiojiri-sta",
+        "rail-1141131",
+        "nakatsugawa-sta",
+        "rail-1141115",
+        "rail-1141110",
+        "rail-1141107",
+        "nagoya-sta"
       ],
       "direction": "back"
     },
@@ -2951,7 +2972,13 @@
       "routeId": "chuo-tokai",
       "name": "名古屋駅発・中津川駅行（区間運転）",
       "kind": "short-turn",
-      "stops": [],
+      "stops": [
+        "nagoya-sta",
+        "rail-1141107",
+        "rail-1141110",
+        "rail-1141115",
+        "nakatsugawa-sta"
+      ],
       "direction": "out"
     },
     {
