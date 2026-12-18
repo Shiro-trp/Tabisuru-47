@@ -1124,10 +1124,13 @@
     {
       "id": "sendai-airport-line-out-local",
       "routeId": "sendai-airport-line",
-      "name": "仙台駅発・仙台空港行（普通）",
+      "name": "仙台駅発・仙台空港駅行（普通）",
       "kind": "local",
       "stops": [
         "sendai-sta",
+        "natori-sta",
+        "morisekinoshita-sta",
+        "mitazono-sta",
         "sendai-airport"
       ],
       "direction": "out"
@@ -1135,10 +1138,13 @@
     {
       "id": "sendai-airport-line-back-local",
       "routeId": "sendai-airport-line",
-      "name": "仙台空港発・仙台駅行（普通）",
+      "name": "仙台空港駅発・仙台駅行（普通）",
       "kind": "local",
       "stops": [
         "sendai-airport",
+        "mitazono-sta",
+        "morisekinoshita-sta",
+        "natori-sta",
         "sendai-sta"
       ],
       "direction": "back"
@@ -5747,6 +5753,30 @@
         "iwakiri-sta",
         "higashi-sendai-sta",
         "sendai-sta"
+      ],
+      "direction": "back"
+    },
+    {
+      "id": "rifu-line-out-local",
+      "routeId": "rifu-branch",
+      "name": "岩切駅発・利府駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "iwakiri-sta",
+        "shin-rifu-sta",
+        "rifu-sta"
+      ],
+      "direction": "out"
+    },
+    {
+      "id": "rifu-line-back-local",
+      "routeId": "rifu-branch",
+      "name": "利府駅発・岩切駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "rifu-sta",
+        "shin-rifu-sta",
+        "iwakiri-sta"
       ],
       "direction": "back"
     }
