@@ -1712,7 +1712,8 @@
       "lines": [
         "上越",
         "北陸新幹線",
-        "高崎線"
+        "高崎線",
+        "両毛線"
       ],
       "lat": 36.322,
       "lon": 139.013
@@ -10678,7 +10679,8 @@
         "ashikaga-sta",
         "kiryu-sta",
         "isesaki-sta",
-        "maebashi-sta"
+        "maebashi-sta",
+        "takasaki-sta"
       ],
       "speedClass": "trunk"
     },
