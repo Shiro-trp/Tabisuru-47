@@ -896,10 +896,9 @@
     {
       "id": "senseki-line-out-local",
       "routeId": "senseki-line",
-      "name": "あおば通駅発・石巻駅行（普通）",
+      "name": "仙台駅発・石巻駅行（普通）",
       "kind": "local",
       "stops": [
-        "aoba-dori-sta",
         "sendai-sta",
         "tagajo-sta",
         "hon-shiogama-sta",
@@ -913,7 +912,7 @@
     {
       "id": "senseki-line-back-local",
       "routeId": "senseki-line",
-      "name": "石巻駅発・あおば通駅行（普通）",
+      "name": "石巻駅発・仙台駅行（普通）",
       "kind": "local",
       "stops": [
         "ishinomaki-sta",
@@ -922,8 +921,7 @@
         "matsushima-kaigan-sta",
         "hon-shiogama-sta",
         "tagajo-sta",
-        "sendai-sta",
-        "aoba-dori-sta"
+        "sendai-sta"
       ],
       "direction": "back"
     },
