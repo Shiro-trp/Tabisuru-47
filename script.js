@@ -688,7 +688,8 @@ function serviceIntervalMinutes(service) {
   return 120;
 }
 function serviceDirection(service) {
-  if(service.direction==="out"||service.direction==="back")return service.direction;
+  if(service.direction==="out"||service.direction==="down")return "out";
+  if(service.direction==="back"||service.direction==="up")return "back";
   const first=service.stops?.[0]||"";
   const last=service.stops?.[service.stops.length-1]||"";
   return first.localeCompare(last,"ja")<=0?"out":"back";
