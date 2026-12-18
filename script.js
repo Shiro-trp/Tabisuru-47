@@ -567,7 +567,7 @@ function renderStationScreen() {
     '<div class="station-hero"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+s.prefecture+'</span><h1>'+s.name+'</h1><p>'+s.city+' · '+s.type+'</p><div class="station-time">'+gameIcon("clock",18)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div>'+
     renderStatusBar()+
     '<div class="station-next"><div><span class="game-eyebrow">NEXT DEPARTURE</span><strong>次の交通機関</strong><p>鉄道・バス・フェリーの運行状況を確認できます。</p></div><button class="game-outline-button" id="open-timetable">時刻表を見る</button></div>'+
-    '<div class="game-action-grid"><button class="game-action-card" id="open-map">'+gameIcon("map",27)+'<strong>マップ</strong><span>全国・地方の交通網</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",27)+'<strong>街へ行く</strong><span>'+s.city+'を観光する</span></button><button class="game-action-card" id="open-timetable2">'+gameIcon("train",27)+'<strong>時刻表</strong><span>次の便・運行間隔</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",27)+'<strong>ミッション</strong><span>現在の目的を確認</span></button><button class="game-action-card taxi-action-card" id="call-taxi">'+gameIcon("taxi",27)+'<strong>タクシーを呼ぶ</strong><span>50km圏内の拠点へ</span></button></div>'
+    '<div class="game-action-grid"><button class="game-action-card" id="open-map">'+gameIcon("map",27)+'<strong>マップ</strong><span>全国・地方の交通網</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",27)+'<strong>街へ行く</strong><span>'+s.city+'を観光する</span></button><button class="game-action-card" id="open-timetable2">'+gameIcon("train",27)+'<strong>時刻表</strong><span>次の便・運行間隔</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",27)+'<strong>旅の記録</strong><span>これまでの旅を確認</span></button><button class="game-action-card taxi-action-card" id="call-taxi">'+gameIcon("taxi",27)+'<strong>タクシーを呼ぶ</strong><span>50km圏内の拠点へ</span></button></div>'
   );
   $("#open-timetable").addEventListener("click",()=>{Promise.all([transportNodesReady,transportServicesReady]).then(renderTimetable);});
   $("#open-timetable2").addEventListener("click",()=>{Promise.all([transportNodesReady,transportServicesReady]).then(renderTimetable);});
@@ -624,7 +624,17 @@ function renderRestResult(option,recovered,returnToTown) {
 }
 
 function renderMissionPanel() {
-  renderGameFrame("ミッション",'<div class="game-panel mission-panel"><span class="mission-tag">進行中</span><h2>'+gameIcon("target",22)+' '+demoGame.mission+'</h2><p>対象エリア：新潟県</p><p class="muted">対象の観光地を訪問すると達成できます。</p><button class="game-main-button" id="mission-map">対象エリアをマップで確認</button></div>');
+  const visitedCount=(demoGame.visitedPlaces||[]).length;
+  const elapsedDays=Math.floor(demoGame.minutes/1440)+1;
+  const isFree=state.mode==="free";
+  const modeLabel=modeNames()[state.mode]||"旅行";
+  const purpose=isFree
+    ? '<p>目的地・旅行日数の制限はありません。好きな場所へ自由に旅を続けられます。</p>'
+    : '<p class="muted">このモードの目標・達成条件は、専用ルールの実装時に表示されます。</p>';
+  const lastVisit=demoGame.lastVisitedPlace
+    ? '<p>直近の観光：<strong>'+escapeGameText(demoGame.lastVisitedPlace)+'</strong></p>'
+    : '<p class="muted">観光地への訪問記録はまだありません。</p>';
+  renderGameFrame("旅の記録",'<div class="game-panel mission-panel"><span class="mission-tag">'+escapeGameText(modeLabel)+'</span><h2>'+gameIcon("target",22)+' 旅の進行状況</h2>'+purpose+'<div class="travel-status"><div><span>旅行日数</span><strong>'+elapsedDays+'日目</strong></div><div><span>訪問した観光地</span><strong>'+visitedCount+'か所</strong></div><div><span>現在地</span><strong>'+escapeGameText(demoGame.station.name)+'</strong></div></div>'+lastVisit+'<button class="game-main-button" id="mission-map">全国マップを見る</button></div>');
   $("#mission-map").addEventListener("click",renderNationMap);
 }
 function formatClock(total) { const h=Math.floor(total/60)%24,m=total%60; return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0"); }
@@ -1420,7 +1430,6 @@ function visitPlace(index) {
     demoGame.stamina=Math.max(0,Math.min(100,demoGame.stamina-place.stamina));
     if(place.isAttraction){
       demoGame.visitedPlaces=Array.from(new Set([...(demoGame.visitedPlaces||[]),place.id]));
-      demoGame.mission="観光地を"+demoGame.visitedPlaces.length+"か所訪問済み";
       demoGame.lastVisitedPlace=place.name;
     }
     saveCurrentTrip();
