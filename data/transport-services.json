@@ -5645,6 +5645,8 @@
       "kind": "local",
       "stops": [
         "iwate-morioka-sta",
+        "iwate-numakunai-sta",
+        "ninohe-sta",
         "metoki-sta"
       ],
       "direction": "out"
@@ -5656,6 +5658,8 @@
       "kind": "local",
       "stops": [
         "metoki-sta",
+        "ninohe-sta",
+        "iwate-numakunai-sta",
         "iwate-morioka-sta"
       ],
       "direction": "back"
@@ -5668,6 +5672,7 @@
       "stops": [
         "metoki-sta",
         "hachinohe-sta",
+        "misawa-sta",
         "noheji-sta",
         "aomori-sta"
       ],
@@ -5681,6 +5686,7 @@
       "stops": [
         "aomori-sta",
         "noheji-sta",
+        "misawa-sta",
         "hachinohe-sta",
         "metoki-sta"
       ],
