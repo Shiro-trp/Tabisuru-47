@@ -1013,28 +1013,71 @@ function renderRegionMap(region) {
   renderGameFrame(region+"地方マップ",'<p class="game-lead">交通拠点・目的地の表示イメージ</p><div class="demo-note">現在はサンプル地点です。全国の駅・港・空港データは順次登録します。</div><div class="regional-map"><div class="map-water"></div><div class="map-land"></div><div class="map-routes"></div><div class="map-nodes">'+nodeHtml+'</div></div><div class="map-filter"><strong>表示する交通機関</strong><label><input type="checkbox" checked> 鉄道</label><label><input type="checkbox" checked> バス</label><label><input type="checkbox" checked> 船</label><label><input type="checkbox" checked> 飛行機</label></div>');
   document.querySelectorAll("[data-node]").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll("[data-node]").forEach(n=>n.classList.remove("chosen"));button.classList.add("chosen");}));
 }
+function getTownPlaces() {
+  const station=demoGame.station||{};
+  const node=transportNodes.find(item=>item.id===station.id);
+  const source=node||station;
+  const attractions=[];
+  const addAttraction=(name,access="")=>{
+    const cleanName=String(name||"").trim();
+    if(!cleanName||attractions.some(place=>place.name===cleanName))return;
+    attractions.push({id:"visit:"+String(station.id||station.name)+":"+cleanName,name:cleanName,category:"観光地",icon:"landmark",description:access?"周辺の観光スポット。アクセス："+access:"このエリアを散策して、地域の見どころを楽しもう。",access,cost:0,duration:45,stamina:5,score:30,isAttraction:true});
+  };
+  (source.spots||[]).forEach(spot=>typeof spot==="string"?addAttraction(spot):addAttraction(spot.name,spot.access||""));
+  (source.nearbyPlaces||[]).forEach(place=>typeof place==="string"?addAttraction(place):addAttraction(place.name,place.access||""));
+  if(!attractions.length)(source.walkAreas||[]).forEach(area=>addAttraction(area));
+  if(!attractions.length)addAttraction((station.city||station.name||"周辺エリア")+"の街歩き");
+  return attractions.concat(demoPlaces.filter(place=>place.category!=="観光地").map((place,index)=>({...place,id:"facility:"+String(station.id||station.name)+":"+index,isAttraction:false})));
+}
+
 function renderTownScreen() {
+  const places=getTownPlaces();
   const categories=["すべて","観光地","飲食店","宿泊施設","商業施設","その他"];
-  const tabs=categories.map((c,i)=>'<button class="town-tab '+(i===0?'active':'')+'" data-category="'+c+'">'+c+'</button>').join("");
-  const cards=demoPlaces.map((p,i)=>'<article class="place-card" data-place-category="'+p.category+'"><div class="place-icon">'+gameIcon(p.icon,24)+'</div><div class="place-info"><span class="place-category">'+p.category+'</span><h3>'+p.name+'</h3><p>'+p.description+'</p><div class="place-meta"><span>'+ (p.cost? "目安 ¥"+p.cost.toLocaleString("ja-JP"):"無料") +'</span><span>'+p.duration+'分</span></div></div><button class="place-action" data-visit="'+i+'">行く</button></article>').join("");
+  const tabs=categories.map((category,index)=>'<button class="town-tab '+(index===0?'active':'')+'" data-category="'+category+'">'+category+'</button>').join("");
+  const visited=new Set(demoGame.visitedPlaces||[]);
+  const cards=places.map((place,index)=>{
+    const isVisited=place.isAttraction&&visited.has(place.id);
+    return '<article class="place-card" data-place-category="'+escapeGameText(place.category)+'"><div class="place-icon">'+gameIcon(place.icon,24)+'</div><div class="place-info"><span class="place-category">'+escapeGameText(place.category)+(isVisited?' · 訪問済み':'')+'</span><h3>'+escapeGameText(place.name)+'</h3><p>'+escapeGameText(place.description)+'</p><div class="place-meta"><span>'+(place.cost?'目安 ¥'+place.cost.toLocaleString("ja-JP"):"無料")+'</span><span>'+place.duration+'分</span></div></div><button class="place-action" data-visit="'+index+'" '+(isVisited?'disabled':'')+'>'+(isVisited?'訪問済み':'行く')+'</button></article>';
+  }).join("");
   const nearby=demoGame.station.nearbyPlaces&&demoGame.station.nearbyPlaces.length?demoGame.station.nearbyPlaces:demoGame.station.spots||[];
-  const nearbyPanel=nearby.length?'<div class="game-panel"><h2>周辺スポット・アクセス</h2><ul>'+nearby.map(p=>'<li><strong>'+p.name+'</strong> <span class="muted">（'+(p.access||'アクセス情報なし')+'）</span></li>').join("")+'</ul></div>':'';
-  const walkPanel=demoGame.station.walkAreas&&demoGame.station.walkAreas.length?'<div class="game-panel"><h2>徒歩で楽しめるスポット</h2><p>'+demoGame.station.walkAreas.join(' ・ ')+'</p></div>':'';
-  showSubScreen('<div class="town-hero"><span class="game-eyebrow">CITY AREA</span><h1>'+demoGame.station.city+'</h1><p>'+demoGame.station.prefecture+' · 街の施設を選んで行動</p></div>'+walkPanel+nearbyPanel+renderStatusBar()+'<div class="town-heading"><h2>街を散策する</h2><button class="game-outline-button" id="town-to-station">駅へ戻る</button></div><div class="town-tabs">'+tabs+'</div><div class="place-list">'+cards+'</div>');
+  const nearbyPanel=nearby.length?'<div class="game-panel"><h2>周辺スポット・アクセス</h2><ul>'+nearby.map(place=>{
+    const name=typeof place==="string"?place:place.name;
+    const access=typeof place==="string"?"":place.access||"アクセス情報なし";
+    return '<li><strong>'+escapeGameText(name)+'</strong> <span class="muted">（'+escapeGameText(access)+'）</span></li>';
+  }).join("")+'</ul></div>':"";
+  const walkPanel=demoGame.station.walkAreas&&demoGame.station.walkAreas.length?'<div class="game-panel"><h2>徒歩で楽しめるスポット</h2><p>'+demoGame.station.walkAreas.map(escapeGameText).join(" ・ ")+'</p></div>':"";
+  showSubScreen('<div class="town-hero"><span class="game-eyebrow">CITY AREA</span><h1>'+escapeGameText(demoGame.station.city)+'</h1><p>'+escapeGameText(demoGame.station.prefecture)+' · 街の施設を選んで行動</p></div>'+walkPanel+nearbyPanel+renderStatusBar()+'<div class="town-heading"><h2>街を散策する</h2><button class="game-outline-button" id="town-to-station">駅へ戻る</button></div><div class="town-tabs">'+tabs+'</div><div class="place-list">'+cards+'</div>');
   $("#town-to-station").addEventListener("click",renderStationScreen);
-  document.querySelectorAll("[data-category]").forEach(tab=>tab.addEventListener("click",()=>{document.querySelectorAll(".town-tab").forEach(x=>x.classList.remove("active"));tab.classList.add("active");document.querySelectorAll(".place-card").forEach(card=>card.hidden=tab.dataset.category!=="すべて"&&card.dataset.placeCategory!==tab.dataset.category);}));
+  document.querySelectorAll("[data-category]").forEach(tab=>tab.addEventListener("click",()=>{
+    document.querySelectorAll(".town-tab").forEach(item=>item.classList.remove("active"));
+    tab.classList.add("active");
+    document.querySelectorAll(".place-card").forEach(card=>card.hidden=tab.dataset.category!=="すべて"&&card.dataset.placeCategory!==tab.dataset.category);
+  }));
   document.querySelectorAll("[data-visit]").forEach(button=>button.addEventListener("click",()=>visitPlace(Number(button.dataset.visit))));
 }
 function visitPlace(index) {
-  const p=demoPlaces[index];
-  const canPay=demoGame.money>=p.cost;
-  const message=canPay?'<p>'+p.description+'</p><p>所要時間：約'+p.duration+'分 ／ '+(p.cost?'料金 ¥'+p.cost.toLocaleString("ja-JP"):"無料")+'</p><button class="game-main-button" id="confirm-visit">行動する</button>':'<p>所持金が足りません。</p>';
-  showSubScreen('<div class="game-topbar"><div><span class="game-eyebrow">'+p.category+'</span><h1>'+p.name+'</h1></div></div><div class="game-panel place-detail">'+gameIcon(p.icon,34)+message+'</div><button class="game-quiet-button" id="place-back">街に戻る</button>');
+  const place=getTownPlaces()[index];
+  if(!place)return;
+  const visited=new Set(demoGame.visitedPlaces||[]);
+  if(place.isAttraction&&visited.has(place.id)){renderTownScreen();return;}
+  const canPay=demoGame.money>=place.cost;
+  const message=canPay?'<p>'+escapeGameText(place.description)+'</p><p>所要時間：約'+place.duration+'分 ／ '+(place.cost?'料金 ¥'+place.cost.toLocaleString("ja-JP"):"無料")+'</p><button class="game-main-button" id="confirm-visit">行動する</button>':'<p>所持金が足りません。</p>';
+  showSubScreen('<div class="game-topbar"><div><span class="game-eyebrow">'+escapeGameText(place.category)+'</span><h1>'+escapeGameText(place.name)+'</h1></div></div><div class="game-panel place-detail">'+gameIcon(place.icon,34)+message+'</div><button class="game-quiet-button" id="place-back">街に戻る</button>');
   $("#place-back").addEventListener("click",renderTownScreen);
   const action=$("#confirm-visit");
-  if(action) action.addEventListener("click",()=>{demoGame.money-=p.cost;advanceGame(p.duration);demoGame.stamina=Math.max(0,Math.min(100,demoGame.stamina-p.stamina));if(p.score)demoGame.mission="達成済み：新潟県内の観光地を訪問";renderTownScreen();});
+  if(action)action.addEventListener("click",()=>{
+    demoGame.money-=place.cost;
+    advanceGame(place.duration);
+    demoGame.stamina=Math.max(0,Math.min(100,demoGame.stamina-place.stamina));
+    if(place.isAttraction){
+      demoGame.visitedPlaces=Array.from(new Set([...(demoGame.visitedPlaces||[]),place.id]));
+      demoGame.mission="観光地を"+demoGame.visitedPlaces.length+"か所訪問済み";
+      demoGame.lastVisitedPlace=place.name;
+    }
+    saveCurrentTrip();
+    renderTownScreen();
+  });
 }
-
 
 /* Prefecture detail screen backed by the national SVG boundary data */
 function renderPrefectureMap(prefecture) {
