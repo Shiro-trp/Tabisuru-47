@@ -2209,7 +2209,7 @@
     },
     {
       "id": "utsunomiya-line-kanto-out-local",
-      "routeId": "utsunomiya-line-kanto",
+      "routeId": "tohoku-mainline",
       "name": "東京駅発・宇都宮駅行（普通）",
       "kind": "local",
       "stops": [
@@ -2222,7 +2222,7 @@
     },
     {
       "id": "utsunomiya-line-kanto-back-local",
-      "routeId": "utsunomiya-line-kanto",
+      "routeId": "tohoku-mainline",
       "name": "宇都宮駅発・東京駅行（普通）",
       "kind": "local",
       "stops": [
@@ -2235,7 +2235,7 @@
     },
     {
       "id": "utsunomiya-line-kanto-short-out",
-      "routeId": "utsunomiya-line-kanto",
+      "routeId": "tohoku-mainline",
       "name": "東京駅発・小山駅行（区間運転）",
       "kind": "short-turn",
       "stops": [
