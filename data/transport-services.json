@@ -908,10 +908,17 @@
     {
       "id": "senseki-line-out-local",
       "routeId": "senseki-line",
-      "name": "仙台駅発・石巻駅行（普通）",
+      "name": "あおば通駅発・石巻駅行（普通）",
       "kind": "local",
       "stops": [
+        "aoba-dori-sta",
         "sendai-sta",
+        "tagajo-sta",
+        "hon-shiogama-sta",
+        "matsushima-kaigan-sta",
+        "takagimachi-sta",
+        "nobiru-sta",
+        "yamoto-sta",
         "ishinomaki-sta"
       ],
       "direction": "out"
@@ -919,11 +926,18 @@
     {
       "id": "senseki-line-back-local",
       "routeId": "senseki-line",
-      "name": "石巻駅発・仙台駅行（普通）",
+      "name": "石巻駅発・あおば通駅行（普通）",
       "kind": "local",
       "stops": [
         "ishinomaki-sta",
-        "sendai-sta"
+        "yamoto-sta",
+        "nobiru-sta",
+        "takagimachi-sta",
+        "matsushima-kaigan-sta",
+        "hon-shiogama-sta",
+        "tagajo-sta",
+        "sendai-sta",
+        "aoba-dori-sta"
       ],
       "direction": "back"
     },
@@ -3790,30 +3804,6 @@
       "direction": "out"
     },
     {
-      "id": "matsushima-access-out-local",
-      "routeId": "matsushima-access",
-      "name": "仙台駅発・石巻駅行（普通）",
-      "kind": "local",
-      "stops": [
-        "sendai-sta",
-        "matsushima-kaigan-sta",
-        "ishinomaki-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "matsushima-access-back-local",
-      "routeId": "matsushima-access",
-      "name": "石巻駅発・仙台駅行（普通）",
-      "kind": "local",
-      "stops": [
-        "ishinomaki-sta",
-        "matsushima-kaigan-sta",
-        "sendai-sta"
-      ],
-      "direction": "back"
-    },
-    {
       "id": "chuo-line-east-out-local",
       "routeId": "chuo-line-east",
       "name": "東京駅発・松本駅行（普通）",
@@ -5689,6 +5679,74 @@
         "misawa-sta",
         "hachinohe-sta",
         "metoki-sta"
+      ],
+      "direction": "back"
+    },
+    {
+      "id": "senzan-line-out-local",
+      "routeId": "senzan-line",
+      "name": "仙台駅発・山形駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "sendai-sta",
+        "kita-sendai-sta",
+        "ayashi-sta",
+        "sakunami-sta",
+        "yamadera-sta",
+        "yamagata-sta"
+      ],
+      "direction": "out"
+    },
+    {
+      "id": "senzan-line-back-local",
+      "routeId": "senzan-line",
+      "name": "山形駅発・仙台駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "yamagata-sta",
+        "yamadera-sta",
+        "sakunami-sta",
+        "ayashi-sta",
+        "kita-sendai-sta",
+        "sendai-sta"
+      ],
+      "direction": "back"
+    },
+    {
+      "id": "senseki-tohoku-out-rapid",
+      "routeId": "senseki-tohoku-line",
+      "name": "仙台駅発・石巻駅行（快速）",
+      "kind": "rapid",
+      "stops": [
+        "sendai-sta",
+        "higashi-sendai-sta",
+        "iwakiri-sta",
+        "rikuzen-sanno-sta",
+        "kokufu-tagajo-sta",
+        "shiogama-sta",
+        "takagimachi-sta",
+        "nobiru-sta",
+        "yamoto-sta",
+        "ishinomaki-sta"
+      ],
+      "direction": "out"
+    },
+    {
+      "id": "senseki-tohoku-back-rapid",
+      "routeId": "senseki-tohoku-line",
+      "name": "石巻駅発・仙台駅行（快速）",
+      "kind": "rapid",
+      "stops": [
+        "ishinomaki-sta",
+        "yamoto-sta",
+        "nobiru-sta",
+        "takagimachi-sta",
+        "shiogama-sta",
+        "kokufu-tagajo-sta",
+        "rikuzen-sanno-sta",
+        "iwakiri-sta",
+        "higashi-sendai-sta",
+        "sendai-sta"
       ],
       "direction": "back"
     }
