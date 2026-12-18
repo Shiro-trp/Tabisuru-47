@@ -8914,22 +8914,6 @@
       "source": "https://www.jreast.co.jp/"
     },
     {
-      "id": "nobiru-sta",
-      "name": "野蒜駅",
-      "type": "station",
-      "prefecture": "宮城県",
-      "city": "東松島市",
-      "region": "東北",
-      "operator": "JR東日本",
-      "lines": [
-        "仙石線",
-        "仙石東北ライン"
-      ],
-      "lat": 38.374979,
-      "lon": 141.160203,
-      "source": "https://www.jreast.co.jp/"
-    },
-    {
       "id": "yamoto-sta",
       "name": "矢本駅",
       "type": "station",
@@ -8943,21 +8927,6 @@
       ],
       "lat": 38.420554,
       "lon": 141.209653,
-      "source": "https://www.jreast.co.jp/"
-    },
-    {
-      "id": "kita-sendai-sta",
-      "name": "北仙台駅",
-      "type": "station",
-      "prefecture": "宮城県",
-      "city": "仙台市青葉区",
-      "region": "東北",
-      "operator": "JR東日本",
-      "lines": [
-        "仙山線"
-      ],
-      "lat": 38.281694,
-      "lon": 140.869219,
       "source": "https://www.jreast.co.jp/"
     },
     {
@@ -9006,22 +8975,6 @@
       "source": "https://www.jreast.co.jp/"
     },
     {
-      "id": "higashi-sendai-sta",
-      "name": "東仙台駅",
-      "type": "station",
-      "prefecture": "宮城県",
-      "city": "仙台市宮城野区",
-      "region": "東北",
-      "operator": "JR東日本",
-      "lines": [
-        "東北本線",
-        "仙石東北ライン"
-      ],
-      "lat": 38.2765573,
-      "lon": 140.9200399,
-      "source": "https://www.jreast.co.jp/"
-    },
-    {
       "id": "iwakiri-sta",
       "name": "岩切駅",
       "type": "station",
@@ -9037,38 +8990,6 @@
       ],
       "lat": 38.3009367,
       "lon": 140.9553267,
-      "source": "https://www.jreast.co.jp/"
-    },
-    {
-      "id": "rikuzen-sanno-sta",
-      "name": "陸前山王駅",
-      "type": "station",
-      "prefecture": "宮城県",
-      "city": "多賀城市",
-      "region": "東北",
-      "operator": "JR東日本",
-      "lines": [
-        "東北本線",
-        "仙石東北ライン"
-      ],
-      "lat": 38.2996,
-      "lon": 140.979142,
-      "source": "https://www.jreast.co.jp/"
-    },
-    {
-      "id": "kokufu-tagajo-sta",
-      "name": "国府多賀城駅",
-      "type": "station",
-      "prefecture": "宮城県",
-      "city": "多賀城市",
-      "region": "東北",
-      "operator": "JR東日本",
-      "lines": [
-        "東北本線",
-        "仙石東北ライン"
-      ],
-      "lat": 38.300908,
-      "lon": 140.994083,
       "source": "https://www.jreast.co.jp/"
     },
     {
@@ -9102,51 +9023,6 @@
       ],
       "lat": 38.1731,
       "lon": 140.88275,
-      "source": "https://www.jreast.co.jp/"
-    },
-    {
-      "id": "morisekinoshita-sta",
-      "name": "杜せきのした駅",
-      "type": "station",
-      "prefecture": "宮城県",
-      "city": "名取市",
-      "region": "東北",
-      "operator": "仙台空港鉄道",
-      "lines": [
-        "仙台空港アクセス線"
-      ],
-      "lat": 38.165349,
-      "lon": 140.896127,
-      "source": "https://www.jreast.co.jp/"
-    },
-    {
-      "id": "mitazono-sta",
-      "name": "美田園駅",
-      "type": "station",
-      "prefecture": "宮城県",
-      "city": "名取市",
-      "region": "東北",
-      "operator": "仙台空港鉄道",
-      "lines": [
-        "仙台空港アクセス線"
-      ],
-      "lat": 38.159698,
-      "lon": 140.917281,
-      "source": "https://www.jreast.co.jp/"
-    },
-    {
-      "id": "shin-rifu-sta",
-      "name": "新利府駅",
-      "type": "station",
-      "prefecture": "宮城県",
-      "city": "利府町",
-      "region": "東北",
-      "operator": "JR東日本",
-      "lines": [
-        "東北本線（利府支線）"
-      ],
-      "lat": 38.316996,
-      "lon": 140.97281,
       "source": "https://www.jreast.co.jp/"
     },
     {
@@ -9825,7 +9701,6 @@
         "hon-shiogama-sta",
         "matsushima-kaigan-sta",
         "takagimachi-sta",
-        "nobiru-sta",
         "yamoto-sta",
         "ishinomaki-sta"
       ],
@@ -9904,8 +9779,6 @@
       "stops": [
         "sendai-sta",
         "natori-sta",
-        "morisekinoshita-sta",
-        "mitazono-sta",
         "sendai-airport"
       ],
       "speedClass": "trunk"
@@ -12364,7 +12237,6 @@
       "type": "rail",
       "stops": [
         "sendai-sta",
-        "kita-sendai-sta",
         "ayashi-sta",
         "sakunami-sta",
         "yamadera-sta",
@@ -12378,13 +12250,9 @@
       "type": "rail",
       "stops": [
         "sendai-sta",
-        "higashi-sendai-sta",
         "iwakiri-sta",
-        "rikuzen-sanno-sta",
-        "kokufu-tagajo-sta",
         "shiogama-sta",
         "takagimachi-sta",
-        "nobiru-sta",
         "yamoto-sta",
         "ishinomaki-sta"
       ],
@@ -12396,7 +12264,6 @@
       "type": "rail",
       "stops": [
         "iwakiri-sta",
-        "shin-rifu-sta",
         "rifu-sta"
       ],
       "speedClass": "local"
