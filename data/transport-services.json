@@ -10,7 +10,6 @@
       "stops": [
         "niigata-sta",
         "niitsu-sta",
-        "rail-1122624",
         "higashisanjo-sta",
         "nagaoka-sta",
         "kashiwazaki-sta",
@@ -28,7 +27,6 @@
         "kashiwazaki-sta",
         "nagaoka-sta",
         "higashisanjo-sta",
-        "rail-1122624",
         "niitsu-sta",
         "niigata-sta"
       ],
@@ -42,7 +40,6 @@
       "stops": [
         "niigata-sta",
         "niitsu-sta",
-        "rail-1122624",
         "higashisanjo-sta"
       ],
       "direction": "out"
