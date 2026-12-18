@@ -1324,7 +1324,7 @@ function getTownPlaces() {
 
 function renderTownScreen() {
   const places=getTownPlaces();
-  const categories=["すべて","観光地","飲食店","宿泊施設","商業施設","その他"];
+  const categories=["すべて","観光地","食文化体験","飲食店","宿泊施設","商業施設","その他"];
   const tabs=categories.map((category,index)=>'<button class="town-tab '+(index===0?'active':'')+'" data-category="'+category+'">'+category+'</button>').join("");
   const visited=new Set(demoGame.visitedPlaces||[]);
   const cards=places.map((place,index)=>{
