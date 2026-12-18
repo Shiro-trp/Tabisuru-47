@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。路線は主要駅を中心にゲーム用に簡略化。実際の時刻・運賃・運行状況を示すものではない。 磐越西線の主要拠点を補完し、盛岡以北の旧東北本線区間をIGRいわて銀河鉄道・青い森鉄道に分離。",
+  "version": 3,
+  "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。路線は主要駅を中心にゲーム用に簡略化。実際の時刻・運賃・運行状況を示すものではない。 磐越西線の主要拠点を補完し、盛岡以北の旧東北本線区間をIGRいわて銀河鉄道・青い森鉄道に分離。 国内ハブ空港間の幹線と地方空港から最寄りハブへの航空路線を追加。",
   "nodes": [
     {
       "id": "niigata-sta",
@@ -12284,6 +12284,306 @@
         "rifu-sta"
       ],
       "speedClass": "local"
+    },
+    {
+      "id": "air-new-chitose-sendai-flight",
+      "name": "新千歳空港〜仙台空港航空路線",
+      "type": "flight",
+      "stops": [
+        "new-chitose-airport",
+        "sendai-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-new-chitose-haneda-flight",
+      "name": "新千歳空港〜羽田空港航空路線",
+      "type": "flight",
+      "stops": [
+        "new-chitose-airport",
+        "haneda-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-new-chitose-chubu-flight",
+      "name": "新千歳空港〜中部国際空港航空路線",
+      "type": "flight",
+      "stops": [
+        "new-chitose-airport",
+        "chubu-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-new-chitose-kansai-flight",
+      "name": "新千歳空港〜関西国際空港航空路線",
+      "type": "flight",
+      "stops": [
+        "new-chitose-airport",
+        "kansai-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-new-chitose-fukuoka-flight",
+      "name": "新千歳空港〜福岡空港航空路線",
+      "type": "flight",
+      "stops": [
+        "new-chitose-airport",
+        "fukuoka-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-new-chitose-naha-flight",
+      "name": "新千歳空港〜那覇空港航空路線",
+      "type": "flight",
+      "stops": [
+        "new-chitose-airport",
+        "naha-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-sendai-haneda-flight",
+      "name": "仙台空港〜羽田空港航空路線",
+      "type": "flight",
+      "stops": [
+        "sendai-airport",
+        "haneda-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-sendai-chubu-flight",
+      "name": "仙台空港〜中部国際空港航空路線",
+      "type": "flight",
+      "stops": [
+        "sendai-airport",
+        "chubu-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-sendai-kansai-flight",
+      "name": "仙台空港〜関西国際空港航空路線",
+      "type": "flight",
+      "stops": [
+        "sendai-airport",
+        "kansai-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-sendai-fukuoka-flight",
+      "name": "仙台空港〜福岡空港航空路線",
+      "type": "flight",
+      "stops": [
+        "sendai-airport",
+        "fukuoka-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-sendai-naha-flight",
+      "name": "仙台空港〜那覇空港航空路線",
+      "type": "flight",
+      "stops": [
+        "sendai-airport",
+        "naha-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-haneda-chubu-flight",
+      "name": "羽田空港〜中部国際空港航空路線",
+      "type": "flight",
+      "stops": [
+        "haneda-airport",
+        "chubu-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-haneda-kansai-flight",
+      "name": "羽田空港〜関西国際空港航空路線",
+      "type": "flight",
+      "stops": [
+        "haneda-airport",
+        "kansai-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-haneda-fukuoka-flight",
+      "name": "羽田空港〜福岡空港航空路線",
+      "type": "flight",
+      "stops": [
+        "haneda-airport",
+        "fukuoka-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-chubu-kansai-flight",
+      "name": "中部国際空港〜関西国際空港航空路線",
+      "type": "flight",
+      "stops": [
+        "chubu-airport",
+        "kansai-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-chubu-fukuoka-flight",
+      "name": "中部国際空港〜福岡空港航空路線",
+      "type": "flight",
+      "stops": [
+        "chubu-airport",
+        "fukuoka-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-chubu-naha-flight",
+      "name": "中部国際空港〜那覇空港航空路線",
+      "type": "flight",
+      "stops": [
+        "chubu-airport",
+        "naha-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-kansai-fukuoka-flight",
+      "name": "関西国際空港〜福岡空港航空路線",
+      "type": "flight",
+      "stops": [
+        "kansai-airport",
+        "fukuoka-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-niigata-sendai-flight",
+      "name": "新潟空港〜仙台空港航空路線",
+      "type": "flight",
+      "stops": [
+        "niigata-airport",
+        "sendai-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-kushiro-new-chitose-flight",
+      "name": "釧路空港〜新千歳空港航空路線",
+      "type": "flight",
+      "stops": [
+        "kushiro-airport",
+        "new-chitose-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-aomori-new-chitose-flight",
+      "name": "青森空港〜新千歳空港航空路線",
+      "type": "flight",
+      "stops": [
+        "aomori-airport",
+        "new-chitose-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-narita-haneda-flight",
+      "name": "成田空港〜羽田空港航空路線",
+      "type": "flight",
+      "stops": [
+        "narita-airport",
+        "haneda-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-izumo-kansai-flight",
+      "name": "出雲縁結び空港〜関西国際空港航空路線",
+      "type": "flight",
+      "stops": [
+        "izumo-airport",
+        "kansai-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-hiroshima-kansai-flight",
+      "name": "広島空港〜関西国際空港航空路線",
+      "type": "flight",
+      "stops": [
+        "hiroshima-airport",
+        "kansai-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-takamatsu-kansai-flight",
+      "name": "高松空港〜関西国際空港航空路線",
+      "type": "flight",
+      "stops": [
+        "takamatsu-airport",
+        "kansai-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-matsuyama-fukuoka-flight",
+      "name": "松山空港〜福岡空港航空路線",
+      "type": "flight",
+      "stops": [
+        "matsuyama-airport",
+        "fukuoka-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-kumamoto-fukuoka-flight",
+      "name": "阿蘇くまもと空港〜福岡空港航空路線",
+      "type": "flight",
+      "stops": [
+        "kumamoto-airport",
+        "fukuoka-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-miyazaki-fukuoka-flight",
+      "name": "宮崎ブーゲンビリア空港〜福岡空港航空路線",
+      "type": "flight",
+      "stops": [
+        "miyazaki-airport",
+        "fukuoka-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-kagoshima-fukuoka-flight",
+      "name": "鹿児島空港〜福岡空港航空路線",
+      "type": "flight",
+      "stops": [
+        "kagoshima-airport",
+        "fukuoka-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-komatsu-chubu-flight",
+      "name": "小松空港〜中部国際空港航空路線",
+      "type": "flight",
+      "stops": [
+        "komatsu-airport",
+        "chubu-airport"
+      ],
+      "speedClass": "trunk"
     }
   ],
   "coordinateNote": "緯度・経度は地図表示用の概略座標。観光拠点は代表位置。 追加駅の座標はstation_databaseの駅データを参照。",
