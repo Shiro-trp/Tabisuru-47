@@ -2250,7 +2250,7 @@
     {
       "id": "ryomo-line-out-local",
       "routeId": "ryomo-line",
-      "name": "小山駅発・前橋駅行（普通）",
+      "name": "小山駅発・高崎駅行（普通）",
       "kind": "local",
       "stops": [
         "oyama-sta",
@@ -2259,16 +2259,18 @@
         "ashikaga-sta",
         "kiryu-sta",
         "isesaki-sta",
-        "maebashi-sta"
+        "maebashi-sta",
+        "takasaki-sta"
       ],
       "direction": "out"
     },
     {
       "id": "ryomo-line-back-local",
       "routeId": "ryomo-line",
-      "name": "前橋駅発・小山駅行（普通）",
+      "name": "高崎駅発・小山駅行（普通）",
       "kind": "local",
       "stops": [
+        "takasaki-sta",
         "maebashi-sta",
         "isesaki-sta",
         "kiryu-sta",
