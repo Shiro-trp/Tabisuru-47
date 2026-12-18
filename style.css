@@ -512,3 +512,6 @@ button { color: inherit; }
 .rest-option .route-card-head{align-items:center}
 .rest-option .route-card-head h2{margin:5px 0}
 .rest-option .game-main-button:disabled{opacity:.45;cursor:not-allowed}
+
+.town-heading-actions{display:flex;align-items:center;gap:7px}
+@media(max-width:560px){.town-heading-actions{gap:5px}.town-heading-actions .game-outline-button{padding:7px 9px;font-size:11px}}
