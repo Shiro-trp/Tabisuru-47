@@ -1185,19 +1185,6 @@
       "direction": "back"
     },
     {
-      "id": "yamanote-short-out",
-      "routeId": "yamanote",
-      "name": "東京駅発・新宿駅行（区間運転）",
-      "kind": "short-turn",
-      "stops": [
-        "tokyo-sta",
-        "ueno-sta",
-        "akihabara-sta",
-        "shinjuku-sta"
-      ],
-      "direction": "out"
-    },
-    {
       "id": "chuo-kanto-out-local",
       "routeId": "chuo-kanto",
       "name": "東京駅発・松本駅行（普通）",
@@ -1327,18 +1314,6 @@
         "akihabara-sta"
       ],
       "direction": "back"
-    },
-    {
-      "id": "tsukuba-express-short-out",
-      "routeId": "tsukuba-express",
-      "name": "秋葉原駅発・流山おおたかの森駅行（区間運転）",
-      "kind": "short-turn",
-      "stops": [
-        "akihabara-sta",
-        "kitasenju-sta",
-        "nagareyama-otakanomori-sta"
-      ],
-      "direction": "out"
     },
     {
       "id": "takasaki-line-out-local",
@@ -1747,18 +1722,6 @@
         "kurashiki-sta"
       ],
       "direction": "back"
-    },
-    {
-      "id": "hakubi-line-short-out",
-      "routeId": "hakubi-line",
-      "name": "倉敷駅発・備中高梁駅行（区間運転）",
-      "kind": "short-turn",
-      "stops": [
-        "kurashiki-sta",
-        "rail-1170307",
-        "bitchu-takahashi-sta"
-      ],
-      "direction": "out"
     },
     {
       "id": "seto-ohashi-out-local",
@@ -2690,49 +2653,6 @@
         "kamakura-sta"
       ],
       "direction": "back"
-    },
-    {
-      "id": "joetsu-line-out-local",
-      "routeId": "joetsu-line",
-      "name": "長岡駅発・高崎駅行（普通）",
-      "kind": "local",
-      "stops": [
-        "nagaoka-sta",
-        "koide-sta",
-        "echigoyuzawa-sta",
-        "minakami-sta",
-        "shibukawa-sta",
-        "takasaki-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "joetsu-line-back-local",
-      "routeId": "joetsu-line",
-      "name": "高崎駅発・長岡駅行（普通）",
-      "kind": "local",
-      "stops": [
-        "takasaki-sta",
-        "shibukawa-sta",
-        "minakami-sta",
-        "echigoyuzawa-sta",
-        "koide-sta",
-        "nagaoka-sta"
-      ],
-      "direction": "back"
-    },
-    {
-      "id": "joetsu-line-short-out",
-      "routeId": "joetsu-line",
-      "name": "長岡駅発・水上駅行（区間運転）",
-      "kind": "short-turn",
-      "stops": [
-        "nagaoka-sta",
-        "koide-sta",
-        "echigoyuzawa-sta",
-        "minakami-sta"
-      ],
-      "direction": "out"
     },
     {
       "id": "agatsuma-line-out-local",
@@ -4200,18 +4120,6 @@
       "direction": "back"
     },
     {
-      "id": "ir-ishikawa-short-out",
-      "routeId": "ir-ishikawa",
-      "name": "倶利伽羅駅発・金沢駅行（区間運転）",
-      "kind": "short-turn",
-      "stops": [
-        "kurikara-sta",
-        "tsubata-sta",
-        "kanazawa-sta"
-      ],
-      "direction": "out"
-    },
-    {
       "id": "ainokaze-toyama-out-local",
       "routeId": "ainokaze-toyama",
       "name": "倶利伽羅駅発・糸魚川駅行（普通）",
@@ -4410,18 +4318,6 @@
         "fukuoka-airport"
       ],
       "direction": "back"
-    },
-    {
-      "id": "fukuoka-subway-airport-short-out",
-      "routeId": "fukuoka-subway-airport",
-      "name": "福岡空港発・西鉄福岡（天神）駅行（区間運転）",
-      "kind": "short-turn",
-      "stops": [
-        "fukuoka-airport",
-        "hakata-sta",
-        "tenjin-sta"
-      ],
-      "direction": "out"
     },
     {
       "id": "gomen-nahari-line-out-local",
