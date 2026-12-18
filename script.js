@@ -728,7 +728,9 @@ function getCurrentNode() {
 function isTimetableHub(node) {
   if(!node)return false;
   const capital=PREFECTURAL_CAPITALS[node.prefecture];
-  const isCapital=!!capital&&String(node.city||"").includes(capital);
+  const capitalName=capital?capital.replace(/[市区町村]$/,""):"";
+  const stationName=String(node.name||"").replace(/駅$/,"");
+  const isCapital=!!capital&&String(node.city||"").includes(capital)&&stationName.includes(capitalName);
   return isCapital||(node.lines||[]).length>=2;
 }
 function splitLongLocalService(service) {
