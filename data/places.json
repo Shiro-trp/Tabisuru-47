@@ -1590,26 +1590,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-11pb36k",
-          "name": "函館市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-gvsuu4",
-          "name": "北海道の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1foii0i",
           "name": "函館市の自然・景観スポット",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -1618,6 +1598,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1fbn5q0",
+          "name": "五稜郭",
+          "category": "観光地",
+          "access": "函館駅から路線バス・市電",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "foodexp-135xjza",
+          "name": "函館朝市の海鮮丼",
+          "category": "食文化体験",
+          "access": "函館朝市・函館駅前",
+          "description": "函館朝市の海鮮丼を地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -1744,16 +1746,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-k5k9fz",
-          "name": "長万部町の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-18a11pc",
           "name": "北海道の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -1772,6 +1764,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-u1s6sj",
+          "name": "洞爺湖温泉",
+          "category": "観光地",
+          "access": "洞爺駅方面から路線バス（長万部駅経由の広域拠点）",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -1799,16 +1802,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-z7fski",
-          "name": "ニセコ町の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-16a88mq",
           "name": "北海道の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -1827,6 +1820,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-13pr5bs",
+          "name": "ニセコスキー場",
+          "category": "観光地",
+          "access": "ニセコ駅周辺・スキー場シャトル等",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -1854,26 +1858,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-zn3qo3",
-          "name": "小樽市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-1juyg64",
-          "name": "北海道の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1yrlib5",
           "name": "小樽市の自然・景観スポット",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -1882,6 +1866,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-h46dkn",
+          "name": "小樽運河",
+          "category": "観光地",
+          "access": "小樽駅から徒歩",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "foodexp-qnulty",
+          "name": "小樽寿司",
+          "category": "食文化体験",
+          "access": "小樽市内の寿司店",
+          "description": "小樽寿司を地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -1908,36 +1914,6 @@
       "areaType": "urban",
       "targetCount": 10,
       "attractions": [
-        {
-          "id": "auto-66zued",
-          "name": "札幌市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-1ptustp",
-          "name": "北海道の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-7ylon",
-          "name": "札幌市の自然・景観スポット",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "周辺の公園や景観を楽しむ散策候補。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
         {
           "id": "auto-1cv17bi",
           "name": "札幌市の地域文化スポット",
@@ -1967,6 +1943,39 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1kzdtod",
+          "name": "さっぽろテレビ塔",
+          "category": "観光地",
+          "access": "札幌市中心部・大通公園から徒歩",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-1fc2c1w",
+          "name": "ススキノ繁華街",
+          "category": "観光地",
+          "access": "札幌市中心部・地下鉄すすきの駅周辺",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "foodexp-1hnijnd",
+          "name": "札幌味噌ラーメン",
+          "category": "食文化体験",
+          "access": "札幌市内のラーメン店",
+          "description": "札幌味噌ラーメンを地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -2008,16 +2017,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-c58p58",
-          "name": "登別市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1pky8d3",
           "name": "北海道の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -2036,6 +2035,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-17l43j2",
+          "name": "登別温泉",
+          "category": "観光地",
+          "access": "登別駅から路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -2492,26 +2502,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-z8cj2r",
-          "name": "釧路市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-1oa2aqy",
-          "name": "北海道の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1lrzou9",
           "name": "釧路市の自然・景観スポット",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -2520,6 +2510,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-d820l0",
+          "name": "阿寒湖",
+          "category": "観光地",
+          "access": "釧路駅から都市間バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-cbh8fj",
+          "name": "釧路湿原",
+          "category": "観光地",
+          "access": "釧路駅からJR・観光列車・バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -2657,16 +2669,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-j58r8q",
-          "name": "旭川市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1inb86j",
           "name": "北海道の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -2715,6 +2717,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-ysdyia",
+          "name": "旭山動物園",
+          "category": "観光地",
+          "access": "旭川駅から路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -2811,16 +2824,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-1euos6u",
-          "name": "稚内市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1vj9ed6",
           "name": "北海道の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -2839,6 +2842,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1896w0d",
+          "name": "ノシャップ岬",
+          "category": "観光地",
+          "access": "稚内駅から路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -2976,16 +2990,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-1ofj0ep",
-          "name": "網走市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-uggqgs",
           "name": "北海道の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -3004,6 +3008,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1l473nt",
+          "name": "博物館 網走監獄",
+          "category": "観光地",
+          "access": "網走駅から路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -3936,26 +3951,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-1me37ff",
-          "name": "青森市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-1xhqxl7",
-          "name": "青森県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1jln47t",
           "name": "青森市の自然・景観スポット",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -3994,6 +3989,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-78hbdx",
+          "name": "三内丸山遺跡",
+          "category": "観光地",
+          "access": "青森駅から路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "foodexp-nswcsf",
+          "name": "青森のっけ丼",
+          "category": "食文化体験",
+          "access": "青森魚菜センター",
+          "description": "青森のっけ丼を地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -4134,16 +4151,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-crjohf",
-          "name": "弘前市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1ug4jbq",
           "name": "青森県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -4162,6 +4169,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-19d7z8t",
+          "name": "弘前城",
+          "category": "観光地",
+          "access": "弘前駅から路線バス・徒歩",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -4398,16 +4416,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-bl8wre",
-          "name": "大間町の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-ld1jqc",
           "name": "青森県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -4426,6 +4434,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-10ceh2f",
+          "name": "大間のマグロ・大間港周辺",
+          "category": "観光地",
+          "access": "大間港周辺",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -4563,26 +4582,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-109or5n",
-          "name": "盛岡市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-rqidzb",
-          "name": "岩手県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-ihequx",
           "name": "盛岡市の自然・景観スポット",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -4621,6 +4620,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "foodexp-1pcybk0",
+          "name": "盛岡冷麺",
+          "category": "食文化体験",
+          "access": "盛岡市街の飲食店",
+          "description": "盛岡冷麺を地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "foodexp-10ulrtd",
+          "name": "わんこそば",
+          "category": "食文化体験",
+          "access": "盛岡市街のわんこそば店",
+          "description": "わんこそばを地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -4926,26 +4947,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-hqewtt",
-          "name": "仙台市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-1qrolti",
-          "name": "宮城県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-lvcq8z",
           "name": "仙台市の自然・景観スポット",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -4984,6 +4985,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-ti2evw",
+          "name": "八木山動物公園",
+          "category": "観光地",
+          "access": "仙台駅から地下鉄東西線",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "foodexp-1fzcou6",
+          "name": "牛たん焼き",
+          "category": "食文化体験",
+          "access": "仙台市内の牛たん店",
+          "description": "牛たん焼きを地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -5333,26 +5356,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-12ret99",
-          "name": "秋田市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-ohveip",
-          "name": "秋田県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-zaz1m7",
           "name": "秋田市の自然・景観スポット",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -5391,6 +5394,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1jafazb",
+          "name": "なまはげ館",
+          "category": "観光地",
+          "access": "秋田駅から男鹿方面へJR・路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "foodexp-1lb2j4l",
+          "name": "きりたんぽ鍋",
+          "category": "食文化体験",
+          "access": "秋田市内の郷土料理店",
+          "description": "きりたんぽ鍋を地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -5641,16 +5666,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-1dulvyo",
-          "name": "山形市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-gmb0e4",
           "name": "山形県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -5699,6 +5714,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "foodexp-2us2j5",
+          "name": "山形そば",
+          "category": "食文化体験",
+          "access": "山形市内の蕎麦店",
+          "description": "山形そばを地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -5894,16 +5920,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-10k3489",
-          "name": "鶴岡市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-pwwk3l",
           "name": "山形県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -5922,6 +5938,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1vwfsrl",
+          "name": "加茂水族館",
+          "category": "観光地",
+          "access": "鶴岡駅から路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -5948,16 +5975,6 @@
       "areaType": "urban",
       "targetCount": 10,
       "attractions": [
-        {
-          "id": "auto-1qxn13w",
-          "name": "福島市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
         {
           "id": "auto-10aqlrk",
           "name": "福島県の歴史・文化に触れる",
@@ -6007,6 +6024,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "foodexp-dvgcw7",
+          "name": "喜多方ラーメン",
+          "category": "食文化体験",
+          "access": "喜多方市内のラーメン店",
+          "description": "喜多方ラーメンを地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -6147,16 +6175,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-1l6pcxl",
-          "name": "会津若松市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1f5wq7w",
           "name": "福島県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -6175,6 +6193,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-15fcqin",
+          "name": "鶴ヶ城",
+          "category": "観光地",
+          "access": "会津若松駅から周遊バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -6202,16 +6231,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-7j9219",
-          "name": "いわき市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-8rfndc",
           "name": "福島県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -6230,6 +6249,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1nb1i3q",
+          "name": "スパリゾートハワイアンズ",
+          "category": "観光地",
+          "access": "いわき駅から無料送迎バス等",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -6407,26 +6437,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-cnzs1",
-          "name": "水戸市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-187qqr3",
-          "name": "茨城県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1ow4our",
           "name": "水戸市の自然・景観スポット",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -6435,6 +6445,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-dppx71",
+          "name": "偕楽園",
+          "category": "観光地",
+          "access": "水戸駅から路線バス・徒歩",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "foodexp-krok2m",
+          "name": "あんこう料理",
+          "category": "食文化体験",
+          "access": "水戸・大洗周辺の飲食店",
+          "description": "あんこう料理を地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -6462,26 +6494,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-7tidby",
-          "name": "つくば市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-7xdhzz",
-          "name": "茨城県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-xwo4y8",
           "name": "つくば市の自然・景観スポット",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -6490,6 +6502,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-l5psgt",
+          "name": "筑波宇宙センター",
+          "category": "観光地",
+          "access": "つくば駅から路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-y7bvce",
+          "name": "つくばエキスポセンター",
+          "category": "観光地",
+          "access": "つくば駅から徒歩",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -6516,16 +6550,6 @@
       "areaType": "urban",
       "targetCount": 10,
       "attractions": [
-        {
-          "id": "auto-mp11bm",
-          "name": "宇都宮市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
         {
           "id": "auto-1492ha5",
           "name": "栃木県の歴史・文化に触れる",
@@ -6575,6 +6599,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "foodexp-1rn92gt",
+          "name": "宇都宮餃子",
+          "category": "食文化体験",
+          "access": "宇都宮市内の餃子店",
+          "description": "宇都宮餃子を地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -6616,16 +6651,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-j3g08m",
-          "name": "日光市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-13xswux",
           "name": "栃木県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -6644,6 +6669,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-170egp8",
+          "name": "日光東照宮",
+          "category": "観光地",
+          "access": "日光駅から路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -6924,26 +6960,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-1flhz5g",
-          "name": "川越市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-8remxg",
-          "name": "埼玉県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-3bpzfe",
           "name": "川越市の自然・景観スポット",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -6952,6 +6968,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-6oibt2",
+          "name": "川越城本丸御殿",
+          "category": "観光地",
+          "access": "川越駅から路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "foodexp-1jh7cip",
+          "name": "川越いも菓子",
+          "category": "食文化体験",
+          "access": "川越市街の菓子店",
+          "description": "川越いも菓子を地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -7133,36 +7171,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-1hdwfmo",
-          "name": "千代田区の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-1gj645q",
-          "name": "東京都の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-16zegye",
-          "name": "千代田区の自然・景観スポット",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "周辺の公園や景観を楽しむ散策候補。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-aezjzh",
           "name": "千代田区の地域文化スポット",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -7191,6 +7199,39 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-8vb8an",
+          "name": "東京タワー",
+          "category": "観光地",
+          "access": "東京駅から地下鉄・バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-1as8uch",
+          "name": "東京スカイツリー",
+          "category": "観光地",
+          "access": "東京駅から地下鉄・東武線",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-vh31dq",
+          "name": "東京ディズニーリゾート",
+          "category": "観光地",
+          "access": "東京駅からJR京葉線・舞浜駅",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -7232,36 +7273,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-1tegnq4",
-          "name": "新宿区の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-gzxaab",
-          "name": "東京都の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-1uodek2",
-          "name": "新宿区の自然・景観スポット",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "周辺の公園や景観を楽しむ散策候補。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1oi2ubd",
           "name": "新宿区の地域文化スポット",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -7290,6 +7301,39 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1ivff32",
+          "name": "新宿歌舞伎町",
+          "category": "観光地",
+          "access": "新宿駅から徒歩",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-17w5mbu",
+          "name": "東京都庁展望室",
+          "category": "観光地",
+          "access": "新宿駅から徒歩",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-zxjtwj",
+          "name": "よみうりランド",
+          "category": "観光地",
+          "access": "新宿駅から京王線・小田急線と連絡交通",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -7330,16 +7374,6 @@
       "areaType": "urban",
       "targetCount": 10,
       "attractions": [
-        {
-          "id": "auto-pczyov",
-          "name": "渋谷区の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
         {
           "id": "auto-1gwaq39",
           "name": "東京都の歴史・文化に触れる",
@@ -7389,6 +7423,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-y73srx",
+          "name": "SHIBUYA SKY",
+          "category": "観光地",
+          "access": "渋谷駅直結",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -7584,46 +7629,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-1n90k83",
-          "name": "横浜市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-lsr4k",
-          "name": "神奈川県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-umhu1d",
-          "name": "横浜市の自然・景観スポット",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "周辺の公園や景観を楽しむ散策候補。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-1pxqhj0",
-          "name": "横浜市の地域文化スポット",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域の文化や暮らしに触れる散策候補。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1bvqvy9",
           "name": "横浜市の名所めぐり",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -7642,6 +7647,50 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-10nyzaq",
+          "name": "横浜中華街",
+          "category": "観光地",
+          "access": "横浜駅からみなとみらい線",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-1x4ul9f",
+          "name": "横浜ランドマークタワー",
+          "category": "観光地",
+          "access": "横浜駅からみなとみらい線・徒歩",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-1c9qyw8",
+          "name": "コスモクロック21",
+          "category": "観光地",
+          "access": "横浜駅からみなとみらい線",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "foodexp-10tt1gr",
+          "name": "横浜家系ラーメン",
+          "category": "食文化体験",
+          "access": "横浜市内のラーメン店",
+          "description": "横浜家系ラーメンを地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -7912,16 +7961,6 @@
           "missionEligible": true
         },
         {
-          "id": "auto-sq3mjn",
-          "name": "長野市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-p8f4z7",
           "name": "長野県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -7950,6 +7989,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "foodexp-sld7oq",
+          "name": "信州そば",
+          "category": "食文化体験",
+          "access": "長野市内の蕎麦店",
+          "description": "信州そばを地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -8165,14 +8215,15 @@
           "missionEligible": true
         },
         {
-          "id": "auto-oxbe3k",
-          "name": "高山市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
+          "id": "attr-1xpj4ix",
+          "name": "飛騨高山 古い町並",
+          "category": "観光地",
+          "access": "高山駅から徒歩",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
           "cost": 0,
-          "source": "auto",
-          "missionEligible": false
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -8398,46 +8449,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-1lfg4w3",
-          "name": "名古屋市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-cgu7wz",
-          "name": "愛知県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-oi0nap",
-          "name": "名古屋市の自然・景観スポット",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "周辺の公園や景観を楽しむ散策候補。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-ulrfrw",
-          "name": "名古屋市の地域文化スポット",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域の文化や暮らしに触れる散策候補。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-60eqqp",
           "name": "名古屋市の名所めぐり",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -8456,6 +8467,50 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-9acpy5",
+          "name": "名古屋城",
+          "category": "観光地",
+          "access": "名古屋駅から地下鉄・バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-15m366k",
+          "name": "熱田神宮",
+          "category": "観光地",
+          "access": "名古屋駅からJR・名鉄・地下鉄",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-vahexa",
+          "name": "大須商店街",
+          "category": "観光地",
+          "access": "名古屋駅から地下鉄",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "foodexp-1fttik5",
+          "name": "味噌煮込みうどん",
+          "category": "食文化体験",
+          "access": "名古屋市内の飲食店",
+          "description": "味噌煮込みうどんを地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -8661,24 +8716,26 @@
           "missionEligible": true
         },
         {
-          "id": "auto-zja63b",
-          "name": "伊勢市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
+          "id": "attr-189x8xc",
+          "name": "伊勢神宮（内宮・外宮）",
+          "category": "観光地",
+          "access": "伊勢市駅から徒歩・路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
           "cost": 0,
-          "source": "auto",
-          "missionEligible": false
+          "source": "curated",
+          "missionEligible": true
         },
         {
-          "id": "auto-1nfl0a9",
-          "name": "三重県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
+          "id": "foodexp-14yeaox",
+          "name": "伊勢うどん",
+          "category": "食文化体験",
+          "access": "伊勢市内の飲食店",
+          "description": "伊勢うどんを地域の飲食店で味わう食文化体験。",
+          "duration": 45,
           "cost": 0,
-          "source": "auto",
-          "missionEligible": false
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -8761,64 +8818,70 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-11bhy1t",
-          "name": "京都市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
+          "id": "attr-7rfvgl",
+          "name": "清水寺",
+          "category": "観光地",
+          "access": "京都駅から路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
           "cost": 0,
-          "source": "auto",
-          "missionEligible": false
+          "source": "curated",
+          "missionEligible": true
         },
         {
-          "id": "auto-kozui5",
-          "name": "京都府の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
+          "id": "attr-8j792q",
+          "name": "金閣寺",
+          "category": "観光地",
+          "access": "京都駅から路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
           "cost": 0,
-          "source": "auto",
-          "missionEligible": false
+          "source": "curated",
+          "missionEligible": true
         },
         {
-          "id": "auto-1qmm6xf",
-          "name": "京都市の自然・景観スポット",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "周辺の公園や景観を楽しむ散策候補。",
-          "duration": 40,
+          "id": "attr-b56fx0",
+          "name": "伏見稲荷大社",
+          "category": "観光地",
+          "access": "京都駅からJR奈良線",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
           "cost": 0,
-          "source": "auto",
-          "missionEligible": false
+          "source": "curated",
+          "missionEligible": true
         },
         {
-          "id": "auto-uogh0q",
-          "name": "京都市の地域文化スポット",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域の文化や暮らしに触れる散策候補。",
-          "duration": 40,
+          "id": "attr-h9y82q",
+          "name": "嵐山・渡月橋",
+          "category": "観光地",
+          "access": "京都駅からJR嵯峨野線",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
           "cost": 0,
-          "source": "auto",
-          "missionEligible": false
+          "source": "curated",
+          "missionEligible": true
         },
         {
-          "id": "auto-92y84n",
-          "name": "京都市の名所めぐり",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "周辺の見どころを巡るための自動生成候補。",
-          "duration": 40,
+          "id": "attr-nunng7",
+          "name": "二条城",
+          "category": "観光地",
+          "access": "京都駅から地下鉄",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
           "cost": 0,
-          "source": "auto",
-          "missionEligible": false
+          "source": "curated",
+          "missionEligible": true
         },
         {
-          "id": "auto-lkf3o4",
-          "name": "京都市周辺の散策エリア",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "街の周辺を散策して地域の雰囲気を楽しむ。",
-          "duration": 40,
+          "id": "foodexp-1uc1cin",
+          "name": "京料理・湯豆腐",
+          "category": "食文化体験",
+          "access": "京都市内の飲食店",
+          "description": "京料理・湯豆腐を地域の飲食店で味わう食文化体験。",
+          "duration": 45,
           "cost": 0,
-          "source": "auto",
-          "missionEligible": false
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -8860,46 +8923,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-yogovq",
-          "name": "大阪市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-1g6sapy",
-          "name": "大阪府の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-1w65m2g",
-          "name": "大阪市の自然・景観スポット",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "周辺の公園や景観を楽しむ散策候補。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-1948ai3",
-          "name": "大阪市の地域文化スポット",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域の文化や暮らしに触れる散策候補。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1r5zusc",
           "name": "大阪市の名所めぐり",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -8918,6 +8941,50 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1t61j8k",
+          "name": "大阪城",
+          "category": "観光地",
+          "access": "大阪駅からJR・地下鉄",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-1gzjut5",
+          "name": "ユニバーサル・スタジオ・ジャパン",
+          "category": "観光地",
+          "access": "大阪駅からJRゆめ咲線",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-1ml758u",
+          "name": "海遊館",
+          "category": "観光地",
+          "access": "大阪駅から地下鉄・大阪港駅",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "foodexp-u2bofg",
+          "name": "お好み焼き・たこ焼き",
+          "category": "食文化体験",
+          "access": "大阪市内の飲食店",
+          "description": "お好み焼き・たこ焼きを地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -9068,24 +9135,26 @@
           "missionEligible": true
         },
         {
-          "id": "auto-pmkcxx",
-          "name": "奈良市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
+          "id": "attr-1d6ficw",
+          "name": "奈良公園・東大寺",
+          "category": "観光地",
+          "access": "奈良駅から徒歩・バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
           "cost": 0,
-          "source": "auto",
-          "missionEligible": false
+          "source": "curated",
+          "missionEligible": true
         },
         {
-          "id": "auto-ax8221",
-          "name": "奈良県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
+          "id": "foodexp-jziyfd",
+          "name": "柿の葉寿司",
+          "category": "食文化体験",
+          "access": "奈良市内の飲食店",
+          "description": "柿の葉寿司を地域の飲食店で味わう食文化体験。",
+          "duration": 45,
           "cost": 0,
-          "source": "auto",
-          "missionEligible": false
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -9113,16 +9182,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-w9miof",
-          "name": "和歌山市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1doa66f",
           "name": "和歌山県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -9141,6 +9200,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1xwsrtt",
+          "name": "和歌山城",
+          "category": "観光地",
+          "access": "和歌山駅から路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -9167,26 +9237,6 @@
       "areaType": "urban",
       "targetCount": 10,
       "attractions": [
-        {
-          "id": "auto-9pp833",
-          "name": "神戸市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-jn15a1",
-          "name": "兵庫県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
         {
           "id": "auto-cz0fbx",
           "name": "神戸市の自然・景観スポット",
@@ -9226,6 +9276,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1gnoxo5",
+          "name": "神戸ハーバーランド",
+          "category": "観光地",
+          "access": "神戸駅から徒歩",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-1subkms",
+          "name": "有馬温泉",
+          "category": "観光地",
+          "access": "神戸駅から鉄道・バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -9267,26 +9339,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-yahee0",
-          "name": "姫路市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-jqdqmm",
-          "name": "兵庫県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-sxsnni",
           "name": "姫路市の自然・景観スポット",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -9325,6 +9377,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1bemtkm",
+          "name": "姫路城",
+          "category": "観光地",
+          "access": "姫路駅から徒歩",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "foodexp-1g5we84",
+          "name": "姫路おでん",
+          "category": "食文化体験",
+          "access": "姫路市内の飲食店",
+          "description": "姫路おでんを地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -9641,16 +9715,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-n69m6r",
-          "name": "岡山市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-ezw2o3",
           "name": "岡山県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -9699,6 +9763,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1mjgp9w",
+          "name": "岡山後楽園",
+          "category": "観光地",
+          "access": "岡山駅から路線バス・徒歩",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -9740,16 +9815,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-hm8099",
-          "name": "倉敷市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-18unrd3",
           "name": "岡山県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -9768,6 +9833,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1dyl7ma",
+          "name": "倉敷美観地区",
+          "category": "観光地",
+          "access": "倉敷駅から徒歩",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -9794,26 +9870,6 @@
       "areaType": "urban",
       "targetCount": 10,
       "attractions": [
-        {
-          "id": "auto-tz8bhj",
-          "name": "広島市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-cll073",
-          "name": "広島県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
         {
           "id": "auto-19chdph",
           "name": "広島市の自然・景観スポット",
@@ -9853,6 +9909,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-fs5xfz",
+          "name": "原爆ドーム・平和記念公園",
+          "category": "観光地",
+          "access": "広島駅から路面電車",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "foodexp-1dnfr8i",
+          "name": "広島お好み焼き",
+          "category": "食文化体験",
+          "access": "広島市内のお好み焼き店",
+          "description": "広島お好み焼きを地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -9993,16 +10071,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-ahvgx6",
-          "name": "下関市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1lsl7yd",
           "name": "山口県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -10021,6 +10089,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "foodexp-k6nso1",
+          "name": "ふぐ料理",
+          "category": "食文化体験",
+          "access": "下関市内の飲食店",
+          "description": "ふぐ料理を地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -10047,16 +10126,6 @@
       "areaType": "urban",
       "targetCount": 10,
       "attractions": [
-        {
-          "id": "auto-1bbkvst",
-          "name": "山口市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
         {
           "id": "auto-1jrb89t",
           "name": "山口県の歴史・文化に触れる",
@@ -10106,6 +10175,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-14uci6m",
+          "name": "秋芳洞・秋吉台",
+          "category": "観光地",
+          "access": "新山口駅から路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -10146,16 +10226,6 @@
       "areaType": "urban",
       "targetCount": 10,
       "attractions": [
-        {
-          "id": "auto-12q24co",
-          "name": "徳島市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
         {
           "id": "auto-dpg0es",
           "name": "徳島県の歴史・文化に触れる",
@@ -10205,6 +10275,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-gc4eb9",
+          "name": "鳴門の渦潮",
+          "category": "観光地",
+          "access": "徳島駅から高速バス・路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -10246,26 +10327,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-so7tpd",
-          "name": "高松市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-vlq4jx",
-          "name": "香川県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-fw2d5f",
           "name": "高松市の自然・景観スポット",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -10304,6 +10365,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-v2xqrd",
+          "name": "栗林公園",
+          "category": "観光地",
+          "access": "高松駅からJR・路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "foodexp-y1kgjg",
+          "name": "讃岐うどん",
+          "category": "食文化体験",
+          "access": "高松市内のうどん店",
+          "description": "讃岐うどんを地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -10400,34 +10483,37 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-vhjkgx",
-          "name": "松山市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
+          "id": "attr-1rqn8sb",
+          "name": "道後温泉本館",
+          "category": "観光地",
+          "access": "松山駅から路面電車",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
           "cost": 0,
-          "source": "auto",
-          "missionEligible": false
+          "source": "curated",
+          "missionEligible": true
         },
         {
-          "id": "auto-1p2wd74",
-          "name": "愛媛県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
+          "id": "attr-qx297f",
+          "name": "松山城",
+          "category": "観光地",
+          "access": "松山駅から路面電車・ロープウェイ",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
           "cost": 0,
-          "source": "auto",
-          "missionEligible": false
+          "source": "curated",
+          "missionEligible": true
         },
         {
-          "id": "auto-vsv8lv",
-          "name": "松山市の自然・景観スポット",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "周辺の公園や景観を楽しむ散策候補。",
-          "duration": 40,
+          "id": "foodexp-u7lq03",
+          "name": "鯛めし",
+          "category": "食文化体験",
+          "access": "松山市内の郷土料理店",
+          "description": "鯛めしを地域の飲食店で味わう食文化体験。",
+          "duration": 45,
           "cost": 0,
-          "source": "auto",
-          "missionEligible": false
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -10510,34 +10596,37 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-11sjjcd",
-          "name": "高知市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
+          "id": "attr-1oabtfj",
+          "name": "高知城",
+          "category": "観光地",
+          "access": "高知駅から路面電車・徒歩",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
           "cost": 0,
-          "source": "auto",
-          "missionEligible": false
+          "source": "curated",
+          "missionEligible": true
         },
         {
-          "id": "auto-3s8g1d",
-          "name": "高知県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
+          "id": "attr-1loj642",
+          "name": "桂浜",
+          "category": "観光地",
+          "access": "高知駅から路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
           "cost": 0,
-          "source": "auto",
-          "missionEligible": false
+          "source": "curated",
+          "missionEligible": true
         },
         {
-          "id": "auto-mrg60v",
-          "name": "高知市の自然・景観スポット",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "周辺の公園や景観を楽しむ散策候補。",
-          "duration": 40,
+          "id": "foodexp-1xiy6g0",
+          "name": "かつおのたたき",
+          "category": "食文化体験",
+          "access": "高知市内の飲食店",
+          "description": "かつおのたたきを地域の飲食店で味わう食文化体験。",
+          "duration": 45,
           "cost": 0,
-          "source": "auto",
-          "missionEligible": false
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -10564,26 +10653,6 @@
       "areaType": "urban",
       "targetCount": 10,
       "attractions": [
-        {
-          "id": "auto-1bocaf2",
-          "name": "福岡市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-ll4uu6",
-          "name": "福岡県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
         {
           "id": "auto-1wwjww",
           "name": "福岡市の自然・景観スポット",
@@ -10623,6 +10692,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-w9u78h",
+          "name": "太宰府天満宮",
+          "category": "観光地",
+          "access": "博多駅から西鉄線・バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "foodexp-1gp3i47",
+          "name": "博多ラーメン",
+          "category": "食文化体験",
+          "access": "福岡市内のラーメン店",
+          "description": "博多ラーメンを地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -10917,36 +11008,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-wuqvww",
-          "name": "長崎市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-1da9mf0",
-          "name": "長崎県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-1w0pw06",
-          "name": "長崎市の自然・景観スポット",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "周辺の公園や景観を楽しむ散策候補。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1o93j3x",
           "name": "長崎市の地域文化スポット",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -10975,6 +11036,39 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-6gyhnp",
+          "name": "長崎平和公園",
+          "category": "観光地",
+          "access": "長崎駅から路面電車",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-cflnyo",
+          "name": "グラバー園",
+          "category": "観光地",
+          "access": "長崎駅から路面電車",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "foodexp-13jhllt",
+          "name": "長崎ちゃんぽん",
+          "category": "食文化体験",
+          "access": "長崎市内の飲食店",
+          "description": "長崎ちゃんぽんを地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -11016,16 +11110,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-e4geeg",
-          "name": "佐世保市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-aqnqe6",
           "name": "長崎県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -11044,6 +11128,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-4lll3l",
+          "name": "ハウステンボス",
+          "category": "観光地",
+          "access": "佐世保駅からJR",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -11070,26 +11165,6 @@
       "areaType": "urban",
       "targetCount": 10,
       "attractions": [
-        {
-          "id": "auto-9zm85n",
-          "name": "熊本市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-1xn3h7f",
-          "name": "熊本県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
         {
           "id": "auto-su3sy1",
           "name": "熊本市の自然・景観スポット",
@@ -11129,6 +11204,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1pef1jp",
+          "name": "熊本城",
+          "category": "観光地",
+          "access": "熊本駅から市電・バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "foodexp-vo6744",
+          "name": "熊本ラーメン",
+          "category": "食文化体験",
+          "access": "熊本市内のラーメン店",
+          "description": "熊本ラーメンを地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -11170,16 +11267,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-n192pv",
-          "name": "阿蘇市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-t4s3jj",
           "name": "熊本県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -11198,6 +11285,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-cikzrb",
+          "name": "阿蘇山・草千里",
+          "category": "観光地",
+          "access": "阿蘇駅から路線バス・観光交通",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -11225,16 +11323,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-7lu2bm",
-          "name": "大分市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1qdj93u",
           "name": "大分県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -11253,6 +11341,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-18rp59k",
+          "name": "宇佐神宮",
+          "category": "観光地",
+          "access": "宇佐駅から路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -11280,26 +11379,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-ntooxj",
-          "name": "別府市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-1wno1kv",
-          "name": "大分県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1h6coj9",
           "name": "別府市の自然・景観スポット",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -11308,6 +11387,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1d7rdeu",
+          "name": "別府地獄めぐり",
+          "category": "観光地",
+          "access": "別府駅から路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "foodexp-1afp009",
+          "name": "とり天",
+          "category": "食文化体験",
+          "access": "別府市内の飲食店",
+          "description": "とり天を地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -11390,26 +11491,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-hjqfqh",
-          "name": "鹿児島市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-1eq6asl",
-          "name": "鹿児島県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1hvot0r",
           "name": "鹿児島市の自然・景観スポット",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -11448,6 +11529,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-9t7cnt",
+          "name": "仙巌園",
+          "category": "観光地",
+          "access": "鹿児島中央駅からJR・バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "foodexp-142zfun",
+          "name": "黒豚料理",
+          "category": "食文化体験",
+          "access": "鹿児島市内の飲食店",
+          "description": "黒豚料理を地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -11544,34 +11647,37 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-pv70kp",
-          "name": "那覇市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
+          "id": "attr-1in84rh",
+          "name": "首里城公園",
+          "category": "観光地",
+          "access": "那覇市内からゆいレール・バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
           "cost": 0,
-          "source": "auto",
-          "missionEligible": false
+          "source": "curated",
+          "missionEligible": true
         },
         {
-          "id": "auto-y9u3j1",
-          "name": "沖縄県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
+          "id": "attr-corly1",
+          "name": "国際通り",
+          "category": "観光地",
+          "access": "県庁前駅から徒歩",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
           "cost": 0,
-          "source": "auto",
-          "missionEligible": false
+          "source": "curated",
+          "missionEligible": true
         },
         {
-          "id": "auto-6iyijv",
-          "name": "那覇市の自然・景観スポット",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "周辺の公園や景観を楽しむ散策候補。",
-          "duration": 40,
+          "id": "foodexp-ouoe8a",
+          "name": "沖縄そば",
+          "category": "食文化体験",
+          "access": "那覇市内の沖縄そば店",
+          "description": "沖縄そばを地域の飲食店で味わう食文化体験。",
+          "duration": 45,
           "cost": 0,
-          "source": "auto",
-          "missionEligible": false
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -11879,14 +11985,15 @@
           "missionEligible": true
         },
         {
-          "id": "auto-13qs5z3",
-          "name": "箱根町の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
+          "id": "attr-13meehw",
+          "name": "箱根湯本温泉",
+          "category": "観光地",
+          "access": "箱根湯本駅周辺",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
           "cost": 0,
-          "source": "auto",
-          "missionEligible": false
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -13454,14 +13561,15 @@
           "missionEligible": true
         },
         {
-          "id": "auto-1g9vrdp",
-          "name": "屋久島町の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
+          "id": "attr-zpc8fk",
+          "name": "屋久島・縄文杉",
+          "category": "観光地",
+          "access": "島内バス・登山口アクセス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
           "cost": 0,
-          "source": "auto",
-          "missionEligible": false
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -13824,26 +13932,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-zs3dam",
-          "name": "富山市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-4jiocu",
-          "name": "富山県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1xubkbk",
           "name": "富山市の自然・景観スポット",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -13882,6 +13970,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-19wt6pj",
+          "name": "富山県美術館",
+          "category": "観光地",
+          "access": "富山駅から徒歩・バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "foodexp-168hzq4",
+          "name": "富山湾鮨",
+          "category": "食文化体験",
+          "access": "富山市内の寿司店",
+          "description": "富山湾鮨を地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -13923,46 +14033,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-jv3bn3",
-          "name": "金沢市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-flxnp6",
-          "name": "石川県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-6nrnz1",
-          "name": "金沢市の自然・景観スポット",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "周辺の公園や景観を楽しむ散策候補。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-1ncbbu0",
-          "name": "金沢市の地域文化スポット",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域の文化や暮らしに触れる散策候補。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1029rbx",
           "name": "金沢市の名所めぐり",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -13981,6 +14051,50 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-v78upd",
+          "name": "兼六園",
+          "category": "観光地",
+          "access": "金沢駅から路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-1agjh0f",
+          "name": "金沢城公園",
+          "category": "観光地",
+          "access": "金沢駅から路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-p6ycj",
+          "name": "ひがし茶屋街",
+          "category": "観光地",
+          "access": "金沢駅から路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "foodexp-1m2usc7",
+          "name": "金沢おでん",
+          "category": "食文化体験",
+          "access": "金沢市内の飲食店",
+          "description": "金沢おでんを地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -14077,26 +14191,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-tt8u2s",
-          "name": "福井市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-709hfc",
-          "name": "福井県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1cp6ezu",
           "name": "福井市の自然・景観スポット",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -14135,6 +14229,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-dusd9l",
+          "name": "永平寺",
+          "category": "観光地",
+          "access": "福井駅から直通バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "foodexp-1vai8pg",
+          "name": "越前おろしそば",
+          "category": "食文化体験",
+          "access": "福井市内の蕎麦店",
+          "description": "越前おろしそばを地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -14405,16 +14521,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-13ja9mq",
-          "name": "台東区の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-mpuitr",
           "name": "東京都の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -14463,6 +14569,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-60ar22",
+          "name": "上野恩賜公園",
+          "category": "観光地",
+          "access": "上野駅から徒歩",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -14504,26 +14621,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-gumnq",
-          "name": "台東区の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-1gu4jqr",
-          "name": "東京都の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1cwvqd4",
           "name": "台東区の自然・景観スポット",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -14562,6 +14659,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-179eqdf",
+          "name": "浅草寺",
+          "category": "観光地",
+          "access": "浅草駅から徒歩",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-1xdy7gi",
+          "name": "雷門",
+          "category": "観光地",
+          "access": "浅草駅から徒歩",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -14602,16 +14721,6 @@
       "areaType": "urban",
       "targetCount": 10,
       "attractions": [
-        {
-          "id": "auto-1oy3qcu",
-          "name": "千代田区の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
         {
           "id": "auto-1j2j1j0",
           "name": "東京都の歴史・文化に触れる",
@@ -14661,6 +14770,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1j01zp4",
+          "name": "秋葉原電気街",
+          "category": "観光地",
+          "access": "秋葉原駅周辺",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -15538,16 +15658,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-jzrzp9",
-          "name": "足利市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-wavyqo",
           "name": "栃木県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -15566,6 +15676,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1majlaw",
+          "name": "あしかがフラワーパーク",
+          "category": "観光地",
+          "access": "足利駅からJR両毛線・富田駅方面",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -15912,26 +16033,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-geyjkb",
-          "name": "木更津市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-v4d1h6",
-          "name": "千葉県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-140xxjd",
           "name": "木更津市の自然・景観スポット",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -15940,6 +16041,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1h0ditd",
+          "name": "東京ドイツ村",
+          "category": "観光地",
+          "access": "木更津駅から路線バス・車",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-11abpp1",
+          "name": "マザー牧場",
+          "category": "観光地",
+          "access": "木更津駅から路線バス・高速バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -16022,16 +16145,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-1bf37mh",
-          "name": "鴨川市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-f4nuko",
           "name": "千葉県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -16050,6 +16163,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-2a7f4f",
+          "name": "鴨川シーワールド",
+          "category": "観光地",
+          "access": "安房鴨川駅から徒歩・無料送迎バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -16484,26 +16608,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-yk6jl4",
-          "name": "鎌倉市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-1ssi3ew",
-          "name": "神奈川県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-ljd7im",
           "name": "鎌倉市の自然・景観スポット",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -16512,6 +16616,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-d72oxy",
+          "name": "鶴岡八幡宮",
+          "category": "観光地",
+          "access": "鎌倉駅から徒歩",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-1mpsjx2",
+          "name": "鎌倉大仏（高徳院）",
+          "category": "観光地",
+          "access": "鎌倉駅から江ノ電・バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -16638,16 +16764,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-td4pl7",
-          "name": "渋川市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-tsg32j",
           "name": "群馬県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -16666,6 +16782,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-9q17w1",
+          "name": "伊香保温泉",
+          "category": "観光地",
+          "access": "渋川駅から路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -16693,16 +16820,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-1spghbm",
-          "name": "みなかみ町の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-y1ca3j",
           "name": "群馬県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -16721,6 +16838,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1lnqg8d",
+          "name": "水上温泉",
+          "category": "観光地",
+          "access": "水上駅周辺",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -16748,16 +16876,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-1tytf7t",
-          "name": "長野原町の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-h1us8d",
           "name": "群馬県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -16776,6 +16894,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1ifmr1f",
+          "name": "八ッ場ダム",
+          "category": "観光地",
+          "access": "長野原草津口駅から路線バス・周辺交通",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -17032,26 +17161,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-1w2w5w9",
-          "name": "那須塩原市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-1ehgf5p",
-          "name": "栃木県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1kpgowr",
           "name": "那須塩原市の自然・景観スポット",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -17060,6 +17169,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-146qdza",
+          "name": "那須高原",
+          "category": "観光地",
+          "access": "黒磯駅から路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-gpax7i",
+          "name": "那須どうぶつ王国",
+          "category": "観光地",
+          "access": "黒磯駅から路線バス・予約制送迎等",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -17217,16 +17348,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-143042r",
-          "name": "富岡市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1di572m",
           "name": "群馬県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -17245,6 +17366,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1xjsaq8",
+          "name": "富岡製糸場",
+          "category": "観光地",
+          "access": "上州富岡駅から徒歩",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -17866,16 +17998,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-790xar",
-          "name": "大崎市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-c8mj04",
           "name": "宮城県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -17894,6 +18016,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-ncubtj",
+          "name": "鳴子温泉街",
+          "category": "観光地",
+          "access": "鳴子温泉駅周辺",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -18075,16 +18208,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-oyhz3i",
-          "name": "仙北市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-k3dm8b",
           "name": "秋田県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -18133,6 +18256,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1bmtebq",
+          "name": "田沢湖",
+          "category": "観光地",
+          "access": "田沢湖駅から路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -18632,16 +18766,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-s91zwv",
-          "name": "五所川原市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1yxargf",
           "name": "青森県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -18660,6 +18784,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-kbazsm",
+          "name": "立佞武多の館",
+          "category": "観光地",
+          "access": "五所川原駅から徒歩",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -18797,16 +18932,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-enayop",
-          "name": "高岡市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-17ae741",
           "name": "富山県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -18855,6 +18980,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-ubz6cp",
+          "name": "瑞龍寺",
+          "category": "観光地",
+          "access": "高岡駅から徒歩",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -18895,16 +19031,6 @@
       "areaType": "urban",
       "targetCount": 10,
       "attractions": [
-        {
-          "id": "auto-k2p0k3",
-          "name": "黒部市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
         {
           "id": "auto-cd0s8s",
           "name": "富山県の歴史・文化に触れる",
@@ -18954,6 +19080,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1e4k1et",
+          "name": "黒部峡谷",
+          "category": "観光地",
+          "access": "宇奈月温泉駅方面からトロッコ等",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -20005,16 +20142,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-1bp4mwd",
-          "name": "塩尻市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-7334fa",
           "name": "長野県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -20033,6 +20160,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1b25wsq",
+          "name": "奈良井宿",
+          "category": "観光地",
+          "access": "塩尻駅からJR中央本線",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -20299,16 +20437,6 @@
           "missionEligible": true
         },
         {
-          "id": "auto-19n19se",
-          "name": "下呂市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-156ect5",
           "name": "岐阜県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -20317,6 +20445,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1ww6x9s",
+          "name": "下呂温泉",
+          "category": "観光地",
+          "access": "下呂駅周辺",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -24199,16 +24338,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-z3a5rm",
-          "name": "岩国市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1uqtluc",
           "name": "山口県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -24227,6 +24356,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-k4qgfs",
+          "name": "錦帯橋",
+          "category": "観光地",
+          "access": "岩国駅から路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -24364,16 +24504,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-k5zkfc",
-          "name": "三好市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-10f4anx",
           "name": "徳島県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -24392,6 +24522,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-l698n2",
+          "name": "祖谷渓・かずら橋",
+          "category": "観光地",
+          "access": "大歩危駅から路線バス・観光交通",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -24969,16 +25110,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-1efglb1",
-          "name": "北九州市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1ea38tt",
           "name": "福岡県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -24997,6 +25128,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1o9uckz",
+          "name": "門司港レトロ",
+          "category": "観光地",
+          "access": "門司港駅周辺",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -25189,16 +25331,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-14txegi",
-          "name": "神埼郡吉野ヶ里町の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1ezd53m",
           "name": "佐賀県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -25217,6 +25349,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-mbjxoj",
+          "name": "吉野ヶ里歴史公園",
+          "category": "観光地",
+          "access": "吉野ヶ里公園駅から徒歩",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -27498,16 +27641,6 @@
           "missionEligible": true
         },
         {
-          "id": "auto-1kjv306",
-          "name": "生駒郡斑鳩町の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-w6fii7",
           "name": "奈良県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -27516,6 +27649,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-4425yz",
+          "name": "法隆寺",
+          "category": "観光地",
+          "access": "法隆寺駅から徒歩・バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -30760,14 +30904,15 @@
           "missionEligible": true
         },
         {
-          "id": "auto-bq4m01",
-          "name": "大田市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
+          "id": "attr-15f3bf9",
+          "name": "石見銀山・大森地区",
+          "category": "観光地",
+          "access": "大田市駅方面からバス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
           "cost": 0,
-          "source": "auto",
-          "missionEligible": false
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -32907,16 +33052,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-f1yvqh",
-          "name": "大阪市中央区の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-fzc3qi",
           "name": "大阪府の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -32965,6 +33100,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-d9958f",
+          "name": "道頓堀",
+          "category": "観光地",
+          "access": "なんば駅から徒歩",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -33435,16 +33581,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-1uv6692",
-          "name": "武雄市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1aqfgt4",
           "name": "佐賀県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -33493,6 +33629,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1wcomo4",
+          "name": "武雄温泉楼門",
+          "category": "観光地",
+          "access": "武雄温泉駅から徒歩",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -33699,26 +33846,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-dhczov",
-          "name": "猪苗代町の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-1wc2vo2",
-          "name": "福島県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1ixsn4t",
           "name": "猪苗代町の自然・景観スポット",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -33727,6 +33854,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-360u3l",
+          "name": "猪苗代湖",
+          "category": "観光地",
+          "access": "猪苗代駅から路線バス・タクシー",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-181ri4k",
+          "name": "野口英世記念館",
+          "category": "観光地",
+          "access": "猪苗代駅から路線バス・徒歩",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -34337,16 +34486,6 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "auto-5cijjr",
-          "name": "仙台市青葉区の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1n6vwmp",
           "name": "宮城県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -34365,6 +34504,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1asvznn",
+          "name": "作並温泉",
+          "category": "観光地",
+          "access": "作並駅から送迎・路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
