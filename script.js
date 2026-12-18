@@ -565,7 +565,7 @@ function renderStationScreen() {
   showSubScreen(
     '<div class="station-hero"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+s.prefecture+'</span><h1>'+s.name+'</h1><p>'+s.city+' · '+s.type+'</p><div class="station-time">'+gameIcon("clock",18)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div>'+
     renderStatusBar()+
-    '<div class="station-next"><div><span class="game-eyebrow">NEXT DEPARTURE</span><strong>次の列車・バス</strong><p>接続する路線の運行状況を確認できます。</p></div><button class="game-outline-button" id="open-timetable">時刻表を見る</button></div>'+
+    '<div class="station-next"><div><span class="game-eyebrow">NEXT DEPARTURE</span><strong>次の交通機関</strong><p>鉄道・バス・フェリー・タクシーの運行状況を確認できます。</p></div><button class="game-outline-button" id="open-timetable">時刻表を見る</button></div>'+
     '<div class="game-action-grid"><button class="game-action-card" id="open-map">'+gameIcon("map",27)+'<strong>マップ</strong><span>全国・地方の交通網</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",27)+'<strong>街へ行く</strong><span>'+s.city+'を観光する</span></button><button class="game-action-card" id="open-timetable2">'+gameIcon("train",27)+'<strong>時刻表</strong><span>次の便・運行間隔</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",27)+'<strong>ミッション</strong><span>現在の目的を確認</span></button></div>'
   );
   $("#open-timetable").addEventListener("click",()=>{Promise.all([transportNodesReady,transportServicesReady]).then(renderTimetable);});
@@ -623,18 +623,20 @@ function distanceKm(a,b) {
   return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));
 }
 function serviceMode(service) {
+  if(service.mode)return service.mode;
   const route=transportRoutes.find(item=>item.id===service.routeId);
   return route?.type||"rail";
 }
 function serviceModeLabel(type) {
-  return ({rail:"在来線",shinkansen:"新幹線",bus:"バス",ferry:"船",flight:"飛行機"})[type]||"交通機関";
+  return ({rail:"在来線",shinkansen:"新幹線",bus:"バス",ferry:"船",flight:"飛行機",taxi:"タクシー"})[type]||"交通機関";
 }
 function serviceKindLabel(kind) {
-  return ({bus:"路線バス",ferry:"フェリー",flight:"航空便",lcc:"LCC",local:"普通", "short-turn":"区間運転", rapid:"快速", "new-rapid":"新快速", "rapid-service":"快速", express:"快速", "limited-express":"特急", "shinkansen-express":"新幹線・速達", "shinkansen-rapid":"新幹線・準速達", "shinkansen-local":"新幹線・各駅"})[kind]||"列車";
+  return ({bus:"路線バス",ferry:"フェリー",flight:"航空便",lcc:"LCC",taxi:"タクシー",local:"普通", "short-turn":"区間運転", rapid:"快速", "new-rapid":"新快速", "rapid-service":"快速", express:"快速", "limited-express":"特急", "shinkansen-express":"新幹線・速達", "shinkansen-rapid":"新幹線・準速達", "shinkansen-local":"新幹線・各駅"})[kind]||"列車";
 }
 function serviceSpeedMultiplier(service) {
   const type=serviceMode(service);
   if(type==="flight"||type==="lcc")return 12;
+  if(type==="taxi")return 0.75;
   if(type==="shinkansen")return 3.5;
   if(service.kind==="limited-express")return 1.6;
   if(service.kind==="new-rapid")return 1.4;
@@ -656,7 +658,7 @@ function travelEstimate(service,fromIndex,toIndex) {
   const terminalMinutes=type==="flight"?60:type==="ferry"?30:0;
   const minutes=Math.max(type==="flight"?75:10,Math.round(km/multiplier+(toIndex-fromIndex)*3+terminalMinutes));
   const baseFare=Math.round((km*({rail:18,shinkansen:24,bus:12,ferry:10,flight:35}[type]||18))/10)*10;
-  const fare=Math.max(type==="flight"?(service.kind==="lcc"?3500:5000):type==="ferry"?500:type==="bus"?200:150,Math.round(baseFare*(Number(service.fareMultiplier)||1)/10)*10);
+  const fare=type==="taxi"?Math.ceil((700+km*300)/100)*100:Math.max(type==="flight"?(service.kind==="lcc"?3500:5000):type==="ferry"?500:type==="bus"?200:150,Math.round(baseFare*(Number(service.fareMultiplier)||1)/10)*10);
   return {km,minutes,fare,type,multiplier};
 }
 function serviceIntervalMinutes(service,fromIndex=0) {
@@ -674,6 +676,7 @@ function serviceIntervalMinutes(service,fromIndex=0) {
   const localRail=/磐越西線|磐越東線|飯山線|只見線|大糸線|木次線|五能線|釧網本線|山田線|大湊線|津軽線|芸備線|因美線|姫新線|吉備線/.test(text);
 
   if(type==="flight")return service.kind==="lcc"?(urban?180:300):(urban?120:240);
+  if(type==="taxi")return 5;
   if(type==="lcc")return urban?180:300;
   if(type==="ferry"){
     const totalKm=stops.slice(1).reduce((sum,node,index)=>sum+distanceKm(stops[index],node),0);
@@ -683,7 +686,10 @@ function serviceIntervalMinutes(service,fromIndex=0) {
   }
   if(type==="bus"){
     if(stops.some(node=>node.type==="airport"||node.type==="port"))return urban?45:90;
-    if(stops.some(node=>node.type==="destination")||/秘境|観光地|観光.*バス|アクセスバス/.test(text))return 180;
+    if(stops.some(node=>node.type==="destination")||/秘境|観光地|観光.*バス|アクセスバス/.test(text)){
+      const remote=/宗谷|知床|襟裳|十和田|高千穂|奥入瀬|屋久島|利尻|石見銀山|soya|shiretoko|erimo|towada|takachiho|iwami-ginzan/i.test(text);
+      return remote?180:90;
+    }
     return urban?30:regionalCore?60:120;
   }
 
@@ -831,9 +837,20 @@ function getAvailableRouteGroups() {
     const second=getNextDeparture(service,fromIndex,first.departure+1);
     groups.get(key).services.push({service,fromIndex,...first},{service,fromIndex,...second});
   });
+  const taxiTargets=transportNodes.filter(node=>
+    node.id!==current.id&&["station","destination","airport","port"].includes(node.type)&&
+    node.prefecture===current.prefecture&&distanceKm(current,node)<=20
+  );
+  taxiTargets.forEach(target=>{
+    const service={id:"taxi-"+current.id+"-"+target.id,routeId:"taxi-"+current.id+"-"+target.id,mode:"taxi",kind:"taxi",direction:"out",stops:[current.id,target.id],name:current.name+"〜"+target.name};
+    groups.set("taxi:"+target.id,{id:"taxi:"+target.id,name:"タクシー",type:"taxi",direction:"out",services:[],upcoming:[
+      {service,fromIndex:0,departure:demoGame.minutes+5,waitMinutes:5,interval:5},
+      {service,fromIndex:0,departure:demoGame.minutes+10,waitMinutes:10,interval:5}
+    ]});
+  });
   return [...groups.values()].map(group=>{
     const seen=new Set();
-    group.upcoming=group.services.filter(train=>{
+    group.upcoming=group.upcoming||group.services.filter(train=>{
       const key=train.departure+":"+serviceDirection(train.service);
       if(seen.has(key))return false;
       seen.add(key);
