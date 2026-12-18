@@ -915,7 +915,7 @@ function renderTimetable() {
    const list=group.directions[direction];if(!list.length)return;
    const first=list[0],service=first.service,fromIndex=first.fromIndex,maxIndex=first.maxIndex,destination=transportNodes.find(n=>n.id===service.stops[maxIndex]),estimate=travelEstimate(service,fromIndex,maxIndex);
    let options="";for(let i=fromIndex+1;i<=maxIndex;i++){const node=transportNodes.find(n=>n.id===service.stops[i]);if(node)options+='<option value="'+i+'">'+escapeGameText(node.name)+'</option>';}
-   const journeyIndex=journeys.push(first)-1;let second="";if(list[1])second='<div class="next-train-summary"><span>次々発</span><strong>'+formatClock(list[1].departure)+'</strong></div>';
+   const journeyIndex=journeys.push(first)-1;let second="";if(list[1]){const secondDestination=transportNodes.find(n=>n.id===list[1].service.stops[list[1].maxIndex]);second='<div class="next-train-summary"><span>次々発</span><strong>'+formatClock(list[1].departure)+'</strong><span>'+escapeGameText(list[1].service.name)+' · 行先：'+escapeGameText(secondDestination?.name||"未登録")+'</span></div>';}
    blocks+='<section class="route-direction"><div class="route-direction-heading"><strong>'+(direction==="out"?"下り・方面A":"上り・方面B")+'</strong><span>'+formatClock(first.departure)+'</span></div>'+
     '<div class="route-meta"><span>'+escapeGameText(serviceKindLabel(service.kind))+'</span><span>行先：'+escapeGameText(destination?.name||"未登録")+'</span></div>'+
     '<div class="route-meta"><span>乗車 '+estimate.minutes+'分</span><span>運賃 ¥'+estimate.fare.toLocaleString("ja-JP")+'</span></div>'+
