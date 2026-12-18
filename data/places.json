@@ -1620,6 +1620,17 @@
           "cost": 0,
           "source": "curated",
           "missionEligible": true
+        },
+        {
+          "id": "attr-lv1q4n",
+          "name": "大船遺跡・垣ノ島遺跡",
+          "category": "観光地",
+          "access": "函館駅から路線バス・車",
+          "description": "地域を代表する歴史・文化遺産。現地の公開状況や案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -2255,6 +2266,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-14eqdf6",
+          "name": "キウス周堤墓群",
+          "category": "観光地",
+          "access": "千歳駅から車・周辺交通",
+          "description": "地域を代表する歴史・文化遺産。現地の公開状況や案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -4752,6 +4774,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-wuicb1",
+          "name": "中尊寺",
+          "category": "観光地",
+          "access": "一ノ関駅からJR・路線バス",
+          "description": "地域を代表する歴史・文化遺産。現地の公開状況や案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-1i87tgr",
+          "name": "毛越寺",
+          "category": "観光地",
+          "access": "一ノ関駅からJR・路線バス",
+          "description": "地域を代表する歴史・文化遺産。現地の公開状況や案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -8320,6 +8364,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1pnrdrv",
+          "name": "久能山東照宮",
+          "category": "観光地",
+          "access": "静岡駅から路線バス・ロープウェイ",
+          "description": "地域を代表する歴史・文化遺産。現地の公開状況や案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -8519,6 +8574,17 @@
           "access": "名古屋市内の飲食店",
           "description": "味噌煮込みうどんを地域の飲食店で味わう食文化体験。",
           "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-u1zxlw",
+          "name": "犬山城",
+          "category": "観光地",
+          "access": "名古屋駅から名鉄線・徒歩",
+          "description": "地域を代表する歴史・文化遺産。現地の公開状況や案内を確認して訪問しよう。",
+          "duration": 60,
           "cost": 0,
           "source": "curated",
           "missionEligible": true
@@ -9163,6 +9229,17 @@
           "access": "奈良市内の飲食店",
           "description": "柿の葉寿司を地域の飲食店で味わう食文化体験。",
           "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-1c5jjqn",
+          "name": "法隆寺地域の仏教建造物",
+          "category": "観光地",
+          "access": "奈良駅からJR・バス",
+          "description": "地域を代表する歴史・文化遺産。現地の公開状況や案内を確認して訪問しよう。",
+          "duration": 60,
           "cost": 0,
           "source": "curated",
           "missionEligible": true
@@ -10824,6 +10901,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-k705kk",
+          "name": "官営八幡製鐵所関連施設",
+          "category": "観光地",
+          "access": "小倉駅からJR・バス（公開施設・見学条件あり）",
+          "description": "地域を代表する歴史・文化遺産。現地の公開状況や案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -11080,6 +11168,28 @@
           "cost": 0,
           "source": "curated",
           "missionEligible": true
+        },
+        {
+          "id": "attr-kin6ps",
+          "name": "軍艦島（端島）",
+          "category": "観光地",
+          "access": "長崎港から上陸ツアー",
+          "description": "地域を代表する歴史・文化遺産。現地の公開状況や案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-1rtghcq",
+          "name": "大浦天主堂",
+          "category": "観光地",
+          "access": "長崎駅から路面電車",
+          "description": "地域を代表する歴史・文化遺産。現地の公開状況や案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -11234,6 +11344,17 @@
           "access": "熊本市内のラーメン店",
           "description": "熊本ラーメンを地域の飲食店で味わう食文化体験。",
           "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-jghet2",
+          "name": "三角西港",
+          "category": "観光地",
+          "access": "熊本駅からJR・路線バス",
+          "description": "地域を代表する歴史・文化遺産。現地の公開状況や案内を確認して訪問しよう。",
+          "duration": 60,
           "cost": 0,
           "source": "curated",
           "missionEligible": true
@@ -11559,6 +11680,17 @@
           "access": "鹿児島市内の飲食店",
           "description": "黒豚料理を地域の飲食店で味わう食文化体験。",
           "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-ruuk33",
+          "name": "旧集成館・仙巌園",
+          "category": "観光地",
+          "access": "鹿児島中央駅からJR・バス",
+          "description": "地域を代表する歴史・文化遺産。現地の公開状況や案内を確認して訪問しよう。",
+          "duration": 60,
           "cost": 0,
           "source": "curated",
           "missionEligible": true
@@ -21650,6 +21782,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-9683zv",
+          "name": "白神山地・十二湖",
+          "category": "観光地",
+          "access": "東能代駅からJR五能線・路線バス",
+          "description": "地域を代表する歴史・文化遺産。現地の公開状況や案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -25095,6 +25238,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-v0g4ic",
+          "name": "三池炭鉱・宮原坑",
+          "category": "観光地",
+          "access": "大牟田駅から路線バス",
+          "description": "地域を代表する歴史・文化遺産。現地の公開状況や案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -27867,6 +28021,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-or9b5q",
+          "name": "藤原宮跡",
+          "category": "観光地",
+          "access": "橿原神宮前駅から徒歩・バス",
+          "description": "地域を代表する歴史・文化遺産。現地の公開状況や案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-9c952p",
+          "name": "石舞台古墳・飛鳥寺",
+          "category": "観光地",
+          "access": "橿原神宮前駅から路線バス",
+          "description": "地域を代表する歴史・文化遺産。現地の公開状況や案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -28640,6 +28816,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-1nmou03",
+          "name": "福井県立恐竜博物館",
+          "category": "観光地",
+          "access": "勝山駅からバス",
+          "description": "地域を代表する歴史・文化遺産。現地の公開状況や案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -28750,6 +28937,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "attr-v0cz50",
+          "name": "彦根城",
+          "category": "観光地",
+          "access": "彦根駅から徒歩",
+          "description": "地域を代表する歴史・文化遺産。現地の公開状況や案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
