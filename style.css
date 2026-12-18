@@ -498,3 +498,5 @@ button { color: inherit; }
     font-size:12px;
   }
 }
+
+.route-destination-label{display:block;margin:14px 0 6px;font-size:12px;color:#617078}.route-destination-select{width:100%;padding:10px;border:1px solid #aab6b3;background:#fff;color:var(--ink);font:inherit}.next-train-summary{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:12px;padding-top:10px;border-top:1px solid #e8e8e3;font-size:12px;color:#68777c}.next-train-summary strong{font-size:16px;color:#4c6d60}.next-train-summary span:first-child{font-weight:600;color:#53646a}
