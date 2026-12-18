@@ -630,7 +630,7 @@ function serviceModeLabel(type) {
   return ({rail:"在来線",shinkansen:"新幹線",bus:"バス",ferry:"船",flight:"飛行機"})[type]||"交通機関";
 }
 function serviceKindLabel(kind) {
-  return ({local:"普通", "short-turn":"区間運転", rapid:"快速", "new-rapid":"新快速", "rapid-service":"快速", express:"快速", "limited-express":"特急", "shinkansen-express":"新幹線・速達", "shinkansen-rapid":"新幹線・準速達", "shinkansen-local":"新幹線・各駅"})[kind]||"列車";
+  return ({bus:"路線バス",ferry:"フェリー",flight:"航空便",local:"普通", "short-turn":"区間運転", rapid:"快速", "new-rapid":"新快速", "rapid-service":"快速", express:"快速", "limited-express":"特急", "shinkansen-express":"新幹線・速達", "shinkansen-rapid":"新幹線・準速達", "shinkansen-local":"新幹線・各駅"})[kind]||"列車";
 }
 function serviceSpeedMultiplier(service) {
   const type=serviceMode(service);
@@ -652,8 +652,9 @@ function travelEstimate(service,fromIndex,toIndex) {
   }
   // 基準は時速60km。路線・列車種別の倍率が大きいほど速くなる。
   const multiplier=serviceSpeedMultiplier(service);
-  const minutes=Math.max(serviceMode(service)==="flight"?45:10,Math.round(km/multiplier+(toIndex-fromIndex)*3));
   const type=serviceMode(service);
+  const terminalMinutes=type==="flight"?60:type==="ferry"?30:0;
+  const minutes=Math.max(type==="flight"?75:10,Math.round(km/multiplier+(toIndex-fromIndex)*3+terminalMinutes));
   const fare=Math.max(type==="flight"?5000:type==="ferry"?500:type==="bus"?200:150,Math.round((km*({rail:18,shinkansen:24,bus:12,ferry:10,flight:35}[type]||18))/10)*10);
   return {km,minutes,fare,type,multiplier};
 }
