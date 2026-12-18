@@ -267,7 +267,7 @@ function renderConfirmation() {
     [t("selectedDifficulty"),s.difficulty.toUpperCase()],
     [t("selectedMoney"),s.money.toLocaleString()+" "+t("yen")],
     [t("startSeason"),t(s.startSeason||"spring")+"（"+seasonStartDate(s.startSeason||"spring")+"）"],
-    [t("selectedStart"),s.startNode?s.startNode.name+"（"+s.startNode.prefecture+"・"+(s.startNode.type==="station"?"駅":s.startNode.type==="airport"?"空港":"港")+"）":"未選択"]
+    [t("selectedStart"),s.startNode?s.startNode.name+"（"+s.startNode.prefecture+"・"+startNodeTypeLabel(s.startNode.type)+"）":"未選択"]
   ];
   if(state.mode==="flag") rows.push([t("selectedFlag"),s.flagType==="single"?t("singleFlag"):t("continuousFlag")]);
   if(state.mode==="score") rows.push([t("selectedDays"),s.days+" "+t("daysUnit")]);
@@ -290,11 +290,30 @@ function renderConfirmation() {
       const overwrite=window.confirm("前回の旅行データ（"+savedDate+"）があります。\n新しい旅行を始めると、前回のセーブデータは上書きされます。\n新しい旅行を始めますか？");
       if(!overwrite)return;
     }
-    renderGamePlaceholder();
+    await renderGamePlaceholder();
   });
 }
 
-function renderGamePlaceholder() {
+function startNodeTypeLabel(type) {
+  return type==="station"?"駅":type==="airport"?"空港":type==="destination"?"観光拠点":"港";
+}
+
+async function renderGamePlaceholder() {
+  const loadedNodes=await transportNodesReady;
+  let selectedStart=state.settings.startNode;
+  if(selectedStart?.id){
+    selectedStart=loadedNodes.find(node=>node.id===selectedStart.id)||selectedStart;
+  }else if(state.settings.start==="random"){
+    const candidates=loadedNodes.filter(node=>["station","port","airport","destination"].includes(node.type));
+    if(candidates.length)selectedStart=candidates[Math.floor(Math.random()*candidates.length)];
+  }
+  if(!selectedStart?.id){
+    alert("開始地点が選択されていません。全国マップから開始地点を選んでください。");
+    renderStartLocationSelection();
+    return false;
+  }
+
+  state.settings.startNode=selectedStart;
   tripInProgress = true;
   demoGame.money = state.settings.money;
   demoGame.stamina = 100;
@@ -303,24 +322,21 @@ function renderGamePlaceholder() {
   demoGame.startDate = seasonStartDate(state.settings.startSeason||"spring");
   demoGame.mode = state.mode;
   demoGame.difficulty = state.settings.difficulty;
-  const selectedStart=state.settings.startNode;
-  if(selectedStart){
-    demoGame.station={
-      id:selectedStart.id,
-      name:selectedStart.name,
-      prefecture:selectedStart.prefecture,
-      city:selectedStart.city,
-      region:selectedStart.region,
-      type:selectedStart.type==="station"?"駅":selectedStart.type==="airport"?"空港":selectedStart.type==="destination"?"観光拠点":"港",
-      lines:selectedStart.lines||[],
-      walkAreas:selectedStart.walkAreas||[],
-      nearbyPlaces:selectedStart.nearbyPlaces||[],
-      spots:selectedStart.spots||[]
-    };
-  } else {
-    demoGame.station = { id:"nagaoka-sta", name:"長岡駅", prefecture:"新潟県", city:"長岡市", region:"北陸", type:"駅" };
-  }
+  demoGame.station={
+    id:selectedStart.id,
+    name:selectedStart.name,
+    prefecture:selectedStart.prefecture,
+    city:selectedStart.city||selectedStart.name,
+    region:selectedStart.region||"",
+    type:startNodeTypeLabel(selectedStart.type),
+    lines:selectedStart.lines||[],
+    walkAreas:selectedStart.walkAreas||[],
+    nearbyPlaces:selectedStart.nearbyPlaces||[],
+    spots:selectedStart.spots||[]
+  };
   renderStationScreen();
+  saveCurrentTrip();
+  return true;
 }
 
 function openMode(mode) {
