@@ -4412,8 +4412,8 @@
     },
     {
       "nodeId": "oma-port",
-      "areaType": "rural",
-      "targetCount": 5,
+      "areaType": "tourism",
+      "targetCount": 7,
       "attractions": [
         {
           "id": "auto-ld1jqc",
@@ -4436,12 +4436,23 @@
           "missionEligible": false
         },
         {
-          "id": "attr-10ceh2f",
-          "name": "大間のマグロ・大間港周辺",
+          "id": "attr-m7fvcx",
+          "name": "大間観光土産センター",
           "category": "観光地",
-          "access": "大間港周辺",
-          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "access": "大間港・大間崎エリアから周辺交通",
+          "description": "大間産本マグロや地元特産品を扱う観光土産施設。",
           "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "foodexp-ayfsbg",
+          "name": "大間まぐろ料理",
+          "category": "食文化体験",
+          "access": "大間町内の寿司店・飲食店",
+          "description": "大間産本マグロを使った寿司や丼などを味わう食文化体験。",
+          "duration": 45,
           "cost": 0,
           "source": "curated",
           "missionEligible": true
@@ -11945,16 +11956,6 @@
       "targetCount": 7,
       "attractions": [
         {
-          "id": "attr-1yqs6em",
-          "name": "箱根湯本",
-          "access": "小田原駅から鉄道",
-          "description": "地域の見どころ。現地の交通や案内に従って訪問しよう。",
-          "duration": 45,
-          "cost": 0,
-          "source": "registered",
-          "missionEligible": true
-        },
-        {
           "id": "attr-qldvgm",
           "name": "彫刻の森美術館",
           "access": "箱根登山電車",
@@ -11985,10 +11986,21 @@
           "missionEligible": true
         },
         {
-          "id": "attr-13meehw",
-          "name": "箱根湯本温泉",
+          "id": "attr-zp7kcp",
+          "name": "箱根湯本温泉街",
           "category": "観光地",
           "access": "箱根湯本駅周辺",
+          "description": "箱根の玄関口に広がる温泉街。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-56npxe",
+          "name": "箱根ガラスの森美術館",
+          "category": "観光地",
+          "access": "箱根湯本から箱根登山バス",
           "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
           "duration": 60,
           "cost": 0,
@@ -29740,8 +29752,8 @@
     },
     {
       "nodeId": "matsushima-kaigan-sta",
-      "areaType": "rural",
-      "targetCount": 5,
+      "areaType": "tourism",
+      "targetCount": 7,
       "attractions": [
         {
           "id": "attr-ezzjki",
@@ -29771,6 +29783,17 @@
           "duration": 45,
           "cost": 0,
           "source": "registered",
+          "missionEligible": true
+        },
+        {
+          "id": "attr-y1e1qg",
+          "name": "松島湾・日本三景",
+          "category": "観光地",
+          "access": "松島海岸駅周辺・遊覧船乗り場",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
           "missionEligible": true
         }
       ],
