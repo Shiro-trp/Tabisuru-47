@@ -657,12 +657,19 @@ function travelEstimate(service,fromIndex,toIndex) {
   const fare=Math.max(type==="flight"?5000:type==="ferry"?500:type==="bus"?200:150,Math.round((km*({rail:18,shinkansen:24,bus:12,ferry:10,flight:35}[type]||18))/10)*10);
   return {km,minutes,fare,type,multiplier};
 }
-function serviceIntervalMinutes(service) {
+function serviceIntervalMinutes(service,fromIndex=0) {
   const type=serviceMode(service);
   const stops=(service.stops||[]).map(id=>transportNodes.find(node=>node.id===id)).filter(Boolean);
   const text=[service.id,service.routeId,service.name].join(" ");
+  const station=stops[Math.min(Math.max(0,Number(fromIndex)||0),Math.max(0,stops.length-1))]||stops[0];
+  const city=String(station?.city||"");
+  const prefecture=String(station?.prefecture||"");
+  const lineCount=(station?.lines||[]).length;
+  const urban=/東京都|千代田区|中央区|港区|新宿区|渋谷区|豊島区|台東区|墨田区|江東区|品川区|目黒区|大田区|世田谷区|中野区|杉並区|北区|荒川区|板橋区|練馬区|足立区|葛飾区|江戸川区|横浜市|川崎市|さいたま市|千葉市|大阪市|京都市|神戸市|名古屋市|福岡市/.test(city)||(["東京都","大阪府"].includes(prefecture)&&lineCount>=2);
+  const regionalCore=/札幌市|仙台市|新潟市|長岡市|金沢市|富山市|長野市|静岡市|浜松市|岐阜市|岡山市|広島市|高松市|松山市|北九州市|熊本市|鹿児島市/.test(city);
+  const junction=lineCount>=3;
 
-  if(type==="flight")return 60;
+  if(type==="flight")return 120;
   if(type==="ferry"){
     const totalKm=stops.slice(1).reduce((sum,node,index)=>sum+distanceKm(stops[index],node),0);
     if(totalKm>=700)return 1440;
@@ -670,23 +677,23 @@ function serviceIntervalMinutes(service) {
     return 360;
   }
   if(type==="bus"){
-    if(stops.some(node=>node.type==="airport"||node.type==="port"))return 30;
-    if(stops.some(node=>node.type==="destination")||/秘境|観光地|観光.*バス|アクセスバス/.test(text))return 120;
-    return 120;
+    if(stops.some(node=>node.type==="airport"||node.type==="port"))return 60;
+    if(stops.some(node=>node.type==="destination")||/秘境|観光地|観光.*バス|アクセスバス/.test(text))return 180;
+    return urban?30:regionalCore?60:120;
   }
 
-  if(type==="shinkansen")return service.kind==="shinkansen-local"?60:30;
-  if(service.kind==="new-rapid"||service.kind==="rapid"||service.kind==="rapid-service"||service.kind==="express")return 30;
-  if(service.kind==="limited-express")return 60;
-  if(/磐越西線|IGR|青い森|igr-galaxy|aoimori-railway/i.test(text))return 60;
-  if(/只見|飯山|大糸|木次|五能|釧網|秘境|tadami|iiyama|ooito|kisuki|gonou|senmo/i.test(text))return 240;
+  if(type==="shinkansen"){
+    if(service.kind==="shinkansen-local")return urban?30:60;
+    return 20;
+  }
+  if(service.kind==="limited-express")return urban?60:regionalCore?90:120;
+  if(["new-rapid","rapid","rapid-service","express"].includes(service.kind))return urban?15:regionalCore||junction?30:60;
 
-  const metroPrefectures=["東京都","神奈川県","埼玉県","千葉県","大阪府","京都府","兵庫県"];
-  if(stops.some(node=>metroPrefectures.includes(node.prefecture)))return 15;
-
-  const majorCityPrefectures=["北海道","宮城県","愛知県","新潟県","広島県","福岡県"];
-  if(stops.some(node=>majorCityPrefectures.includes(node.prefecture)))return 30;
-
+  if(/只見|飯山|大糸|木次|五能|釧網|秘境|tadami|iiyama|ooito|kisuki|gonou|senmo/i.test(text))return 180;
+  if(/磐越西線|磐越東線|飯山線|只見線|大糸線|木次線|五能線|釧網本線|山田線|大湊線|津軽線|芸備線|因美線|姫新線|吉備線/.test(text))return 120;
+  if(urban)return 10;
+  if(regionalCore)return 30;
+  if(junction)return 45;
   if(/本線|幹線|東海道|山陽|東北|上越|信越|常磐|鹿児島|日豊|予讃|函館|千歳|中央|総武/.test(text))return 60;
   return 120;
 }
@@ -706,7 +713,7 @@ function serviceStartOffset(service) {
   return 0;
 }
 function getNextDeparture(service,fromIndex,nowMinutes) {
-  const interval=serviceIntervalMinutes(service);
+  const interval=serviceIntervalMinutes(service,fromIndex);
   const firstOriginDeparture=5*60+serviceStartOffset(service);
   const lastOriginDeparture=22*60;
   let offset=Number(service.startOffsetMinutes)||0;
@@ -856,7 +863,7 @@ function renderTimetable() {
     const destination=transportNodes.find(node=>node.id===first.service.stops[toIndex]);
     if(!destination)return;
     const estimate=travelEstimate(first.service,first.fromIndex,toIndex);
-    confirmJourney({service:first.service,destination,fromIndex:first.fromIndex,toIndex,...estimate,departure:first.departure,waitMinutes:first.waitMinutes,interval:serviceIntervalMinutes(first.service)});
+    confirmJourney({service:first.service,destination,fromIndex:first.fromIndex,toIndex,...estimate,departure:first.departure,waitMinutes:first.waitMinutes,interval:serviceIntervalMinutes(first.service,first.fromIndex)});
   }));
 }
 function confirmJourney(journey) {
