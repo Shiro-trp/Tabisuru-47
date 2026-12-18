@@ -9054,6 +9054,87 @@
       "lat": 37.272983,
       "lon": 138.861514,
       "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "hotaka-sta",
+      "name": "穂高駅",
+      "type": "station",
+      "prefecture": "長野県",
+      "city": "安曇野市",
+      "region": "中部",
+      "operator": "JR東日本",
+      "lines": [
+        "大糸線"
+      ],
+      "lat": 36.3398,
+      "lon": 137.8828,
+      "source": "https://www.jreast.co.jp/",
+      "walkAreas": [
+        "穂高神社",
+        "安曇野市街",
+        "大王わさび農場（路線バス・車）"
+      ]
+    },
+    {
+      "id": "shinano-omachi-sta",
+      "name": "信濃大町駅",
+      "type": "station",
+      "prefecture": "長野県",
+      "city": "大町市",
+      "region": "中部",
+      "operator": "JR東日本",
+      "lines": [
+        "大糸線"
+      ],
+      "lat": 36.5012,
+      "lon": 137.8611,
+      "source": "https://www.jreast.co.jp/",
+      "walkAreas": [
+        "大町市街",
+        "大町温泉郷（路線バス）",
+        "立山黒部アルペンルート・扇沢方面（路線バス）"
+      ]
+    },
+    {
+      "id": "hakuba-sta",
+      "name": "白馬駅",
+      "type": "station",
+      "prefecture": "長野県",
+      "city": "白馬村",
+      "region": "中部",
+      "operator": "JR東日本",
+      "lines": [
+        "大糸線"
+      ],
+      "lat": 36.6991,
+      "lon": 137.8618,
+      "source": "https://www.jreast.co.jp/",
+      "walkAreas": [
+        "白馬村中心部",
+        "白馬八方尾根（路線バス）",
+        "白馬岩岳マウンテンリゾート（路線バス）",
+        "白馬五竜（路線バス）"
+      ]
+    },
+    {
+      "id": "minami-otari-sta",
+      "name": "南小谷駅",
+      "type": "station",
+      "prefecture": "長野県",
+      "city": "小谷村",
+      "region": "中部",
+      "operator": "JR東日本・JR西日本",
+      "lines": [
+        "大糸線"
+      ],
+      "lat": 36.7795,
+      "lon": 137.9085,
+      "source": "https://www.jreast.co.jp/",
+      "walkAreas": [
+        "小谷村中心部",
+        "栂池高原方面（路線バス）",
+        "小谷温泉方面（路線バス）"
+      ]
     }
   ],
   "routes": [
@@ -12583,6 +12664,20 @@
         "chubu-airport"
       ],
       "speedClass": "trunk"
+    },
+    {
+      "id": "oito",
+      "name": "大糸線",
+      "type": "rail",
+      "stops": [
+        "matsumoto-sta",
+        "hotaka-sta",
+        "shinano-omachi-sta",
+        "hakuba-sta",
+        "minami-otari-sta",
+        "itoigawa-sta"
+      ],
+      "speedClass": "local"
     }
   ],
   "coordinateNote": "緯度・経度は地図表示用の概略座標。観光拠点は代表位置。 追加駅の座標はstation_databaseの駅データを参照。",
