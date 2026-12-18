@@ -1188,8 +1188,9 @@ function renderTownScreen() {
     return '<li><strong>'+escapeGameText(name)+'</strong> <span class="muted">（'+escapeGameText(access)+'）</span></li>';
   }).join("")+'</ul></div>':"";
   const walkPanel=demoGame.station.walkAreas&&demoGame.station.walkAreas.length?'<div class="game-panel"><h2>徒歩で楽しめるスポット</h2><p>'+demoGame.station.walkAreas.map(escapeGameText).join(" ・ ")+'</p></div>':"";
-  showSubScreen('<div class="town-hero"><span class="game-eyebrow">CITY AREA</span><h1>'+escapeGameText(demoGame.station.city)+'</h1><p>'+escapeGameText(demoGame.station.prefecture)+' · 街の施設を選んで行動</p></div>'+walkPanel+nearbyPanel+renderStatusBar()+'<div class="town-heading"><h2>街を散策する</h2><button class="game-outline-button" id="town-to-station">駅へ戻る</button></div><div class="town-tabs">'+tabs+'</div><div class="place-list">'+cards+'</div>');
+  showSubScreen('<div class="town-hero"><span class="game-eyebrow">CITY AREA</span><h1>'+escapeGameText(demoGame.station.city)+'</h1><p>'+escapeGameText(demoGame.station.prefecture)+' · 街の施設を選んで行動</p></div>'+walkPanel+nearbyPanel+renderStatusBar()+'<div class="town-heading"><h2>街を散策する</h2><div class="town-heading-actions"><button class="game-outline-button" id="town-rest">休憩する</button><button class="game-outline-button" id="town-to-station">駅へ戻る</button></div></div><div class="town-tabs">'+tabs+'</div><div class="place-list">'+cards+'</div>');
   $("#town-to-station").addEventListener("click",renderStationScreen);
+  $("#town-rest").addEventListener("click",()=>renderRestScreen("town"));
   document.querySelectorAll("[data-category]").forEach(tab=>tab.addEventListener("click",()=>{
     document.querySelectorAll(".town-tab").forEach(item=>item.classList.remove("active"));
     tab.classList.add("active");
