@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。",
+  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。",
   "services": [
     {
       "id": "shinetsu-out-local",
@@ -119,7 +119,10 @@
       "kind": "local",
       "stops": [
         "niitsu-sta",
+        "rail-1122624",
+        "tsugawa-sta",
         "aizuwakamatsu-sta",
+        "inawashiro-sta",
         "koriyama-sta"
       ],
       "direction": "out"
@@ -131,7 +134,10 @@
       "kind": "local",
       "stops": [
         "koriyama-sta",
+        "inawashiro-sta",
         "aizuwakamatsu-sta",
+        "tsugawa-sta",
+        "rail-1122624",
         "niitsu-sta"
       ],
       "direction": "back"
@@ -647,12 +653,9 @@
     {
       "id": "tohoku-mainline-out-local",
       "routeId": "tohoku-mainline",
-      "name": "青森駅発・新白河駅行（普通）",
+      "name": "盛岡駅発・新白河駅行（普通）",
       "kind": "local",
       "stops": [
-        "aomori-sta",
-        "noheji-sta",
-        "hachinohe-sta",
         "iwate-morioka-sta",
         "hanamaki-sta",
         "rail-1123171",
@@ -671,7 +674,7 @@
     {
       "id": "tohoku-mainline-back-local",
       "routeId": "tohoku-mainline",
-      "name": "新白河駅発・青森駅行（普通）",
+      "name": "新白河駅発・盛岡駅行（普通）",
       "kind": "local",
       "stops": [
         "shin-shirakawa-sta",
@@ -685,22 +688,16 @@
         "kitakami-sta",
         "rail-1123171",
         "hanamaki-sta",
-        "iwate-morioka-sta",
-        "hachinohe-sta",
-        "noheji-sta",
-        "aomori-sta"
+        "iwate-morioka-sta"
       ],
       "direction": "back"
     },
     {
       "id": "tohoku-mainline-short-out",
       "routeId": "tohoku-mainline",
-      "name": "青森駅発・一ノ関駅行（区間運転）",
+      "name": "盛岡駅発・一ノ関駅行（区間運転）",
       "kind": "short-turn",
       "stops": [
-        "aomori-sta",
-        "noheji-sta",
-        "hachinohe-sta",
         "iwate-morioka-sta",
         "hanamaki-sta",
         "rail-1123171",
@@ -1049,28 +1046,6 @@
         "sakata-sta"
       ],
       "direction": "out"
-    },
-    {
-      "id": "banetsu-west-out-local",
-      "routeId": "banetsu-west",
-      "name": "郡山駅発・会津若松駅行（普通）",
-      "kind": "local",
-      "stops": [
-        "koriyama-sta",
-        "aizuwakamatsu-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "banetsu-west-back-local",
-      "routeId": "banetsu-west",
-      "name": "会津若松駅発・郡山駅行（普通）",
-      "kind": "local",
-      "stops": [
-        "aizuwakamatsu-sta",
-        "koriyama-sta"
-      ],
-      "direction": "back"
     },
     {
       "id": "banetsu-east-out-local",
@@ -5662,6 +5637,54 @@
         "tokyo-sta"
       ],
       "direction": "up"
+    },
+    {
+      "id": "igr-morioka-metoki-local",
+      "routeId": "igr-galaxy",
+      "name": "盛岡駅発・目時駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "iwate-morioka-sta",
+        "metoki-sta"
+      ],
+      "direction": "out"
+    },
+    {
+      "id": "igr-metoki-morioka-local",
+      "routeId": "igr-galaxy",
+      "name": "目時駅発・盛岡駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "metoki-sta",
+        "iwate-morioka-sta"
+      ],
+      "direction": "back"
+    },
+    {
+      "id": "aoimori-metoki-aomori-local",
+      "routeId": "aoimori-railway",
+      "name": "目時駅発・青森駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "metoki-sta",
+        "hachinohe-sta",
+        "noheji-sta",
+        "aomori-sta"
+      ],
+      "direction": "out"
+    },
+    {
+      "id": "aoimori-aomori-metoki-local",
+      "routeId": "aoimori-railway",
+      "name": "青森駅発・目時駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "aomori-sta",
+        "noheji-sta",
+        "hachinohe-sta",
+        "metoki-sta"
+      ],
+      "direction": "back"
     }
   ]
 }
