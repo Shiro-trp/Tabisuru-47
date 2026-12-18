@@ -256,6 +256,8 @@ function renderModeSettings() {
     </div>
   `);
   $("#mode-back").addEventListener("click",renderStartLocationSelection);
+  const flagTypeSelect=$("#flag-type");
+  if(flagTypeSelect) flagTypeSelect.addEventListener("change",()=>{ $("#flag-count-row").hidden=flagTypeSelect.value!=="continuous"; });
   $("#mode-next").addEventListener("click",()=>{
     if(mode==="flag") {
       state.settings.flagType=$("#flag-type").value;
@@ -340,6 +342,12 @@ async function renderGamePlaceholder() {
   demoGame.lastVisitedPlace = null;
   demoGame.fullnessElapsedMinutes = 0;
   demoGame.flagTargets = state.mode==="flag" ? generateFlagTargets(selectedStart,state.settings.flagType,state.settings.flagCount||3) : [];
+  if(state.mode==="flag"&&!demoGame.flagTargets.length){
+    alert("目的地を選べませんでした。開始地点を変更してもう一度お試しください。");
+    tripInProgress=false;
+    renderStartLocationSelection();
+    return false;
+  }
   demoGame.flagTargetIndex = 0;
   demoGame.flagTransportCost = 0;
   demoGame.flagStartedAtMinutes = 0;
@@ -618,7 +626,9 @@ function renderTaxiScreen() {
  renderGameFrame("タクシーを呼ぶ",'<div class="game-panel"><p>現在地：<strong>'+escapeGameText(current?.name||demoGame.station.name)+'</strong></p><p>半径50km以内の駅・観光拠点・空港・港まで、時間帯を問わず利用できます。</p><p class="muted">料金は距離に応じて変動し、最大7,500円です。配車待ち時間はありません。</p></div>'+(cards?'<div class="route-list">'+cards+'</div>':'<div class="game-panel"><p>50km圏内に利用できる拠点がありません。</p></div>'));
  document.querySelectorAll("[data-taxi-target]").forEach(button=>button.addEventListener("click",()=>{
   const item=targets[Number(button.dataset.taxiTarget)];if(!item||demoGame.money<item.fare)return;
-  demoGame.money-=item.fare;advanceGame(item.minutes);demoGame.stamina=Math.max(0,demoGame.stamina-Math.max(1,Math.ceil(item.minutes/90)*2));
+  demoGame.money-=item.fare;
+  if(state.mode==="flag")demoGame.flagTransportCost=(demoGame.flagTransportCost||0)+item.fare;
+  advanceGame(item.minutes);demoGame.stamina=Math.max(0,demoGame.stamina-Math.max(1,Math.ceil(item.minutes/90)*2));
   const n=item.node;demoGame.station={id:n.id,name:n.name,prefecture:n.prefecture,city:n.city,region:n.region,type:n.type==="station"?"駅":n.type==="airport"?"空港":n.type==="destination"?"観光拠点":"港",lines:n.lines||[],walkAreas:n.walkAreas||[],nearbyPlaces:n.nearbyPlaces||[],spots:n.spots||[]};
   demoGame.lastTaxi={from:current.name,to:n.name,km:item.km,fare:item.fare,minutes:item.minutes};saveCurrentTrip();renderStationScreen();
  }));
@@ -1046,6 +1056,7 @@ function confirmJourney(journey) {
   if(demoGame.money<fare){button.insertAdjacentHTML("afterend",'<p class="muted">所持金が足りません。</p>');return;}
   button.addEventListener("click",()=>{
     demoGame.money-=fare;
+    if(state.mode==="flag")demoGame.flagTransportCost=(demoGame.flagTransportCost||0)+fare;
     advanceGame(waitMinutes+minutes);
     demoGame.stamina=Math.max(0,demoGame.stamina-Math.max(1,Math.ceil(minutes/90)*2));
     demoGame.station={
