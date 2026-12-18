@@ -643,15 +643,15 @@ function serviceIntervalMinutes(service) {
   return 120;
 }
 function serviceStartOffset(service) {
-  const value=String(service.id||service.routeId||"").split("").reduce((sum,char)=>sum+char.charCodeAt(0),0);
+  const value=String(service.scheduleId||service.id||service.routeId||"").split("").reduce((sum,char)=>sum+char.charCodeAt(0),0);
   return value%21;
 }
 function getNextDeparture(service,fromIndex,nowMinutes) {
   const interval=serviceIntervalMinutes(service);
   const firstOriginDeparture=5*60+serviceStartOffset(service);
   const lastOriginDeparture=22*60;
-  let offset=0;
-  if(fromIndex>0)offset=travelEstimate(service,0,fromIndex).minutes;
+  let offset=Number(service.startOffsetMinutes)||0;
+  if(fromIndex>0)offset+=travelEstimate(service,0,fromIndex).minutes;
   const dayStart=Math.floor(nowMinutes/1440)*1440;
   for(let day=0;day<=1;day++){
     const first=dayStart+day*1440+firstOriginDeparture+offset;
@@ -669,11 +669,65 @@ function getCurrentNode() {
   return transportNodes.find(node=>node.id===demoGame.station.id)
     ||transportNodes.find(node=>node.name===demoGame.station.name&&node.prefecture===demoGame.station.prefecture);
 }
+function isTimetableHub(node) {
+  if(!node)return false;
+  const capital=PREFECTURAL_CAPITALS[node.prefecture];
+  const isCapital=!!capital&&String(node.city||"").includes(capital);
+  return isCapital||(node.lines||[]).length>=2;
+}
+function splitLongLocalService(service) {
+  const route=transportRoutes.find(item=>item.id===service.routeId);
+  if((route?.type||"rail")!=="rail"||!["local","short-turn","rapid","rapid-service","express"].includes(service.kind))return [service];
+  const nodes=(service.stops||[]).map(id=>transportNodes.find(node=>node.id===id));
+  if(nodes.length<4||nodes.some(node=>!node))return [service];
+  const distances=[0];
+  for(let i=1;i<nodes.length;i++)distances[i]=distances[i-1]+distanceKm(nodes[i-1],nodes[i]);
+  if(distances[distances.length-1]<=190)return [service];
+  const segments=[];
+  let start=0,part=1;
+  while(start<nodes.length-1){
+    const remaining=distances[nodes.length-1]-distances[start];
+    if(remaining<=190)break;
+    const candidates=[];
+    for(let i=start+2;i<nodes.length-1;i++){
+      const km=distances[i]-distances[start];
+      if(km>=125&&km<=220&&isTimetableHub(nodes[i]))candidates.push(i);
+      if(km>220)break;
+    }
+    let cut;
+    if(candidates.length){
+      cut=candidates.reduce((best,index)=>Math.abs((distances[index]-distances[start])-175)<Math.abs((distances[best]-distances[start])-175)?index:best,candidates[0]);
+    }else{
+      for(let i=start+2;i<nodes.length-1;i++){
+        if(distances[i]-distances[start]>=175){cut=i;break;}
+      }
+      if(cut===undefined)break;
+    }
+    const elapsed=Math.round((distances[cut]-distances[0])/serviceSpeedMultiplier(service)*60/60+(cut)*3);
+    const segmentStops=service.stops.slice(start,cut+1);
+    const fromName=nodes[start].name.replace(/駅$/,"");
+    const toName=nodes[cut].name.replace(/駅$/,"");
+    segments.push({...service,id:service.id+"-section-"+part,scheduleId:service.scheduleId||service.id,startOffsetMinutes:(Number(service.startOffsetMinutes)||0)+elapsed,stops:segmentStops,name:fromName+"駅発・"+toName+"駅行（"+serviceKindLabel(service.kind)+"）"});
+    start=cut;
+    part++;
+  }
+  if(start<nodes.length-1){
+    const segmentStops=service.stops.slice(start);
+    const fromName=nodes[start].name.replace(/駅$/,"");
+    const toName=nodes[nodes.length-1].name.replace(/駅$/,"");
+    const elapsed=Math.round((distances[start]-distances[0])/serviceSpeedMultiplier(service)*60/60+(start)*3);
+    segments.push({...service,id:service.id+"-section-"+part,scheduleId:service.scheduleId||service.id,startOffsetMinutes:(Number(service.startOffsetMinutes)||0)+elapsed,stops:segmentStops,name:fromName+"駅発・"+toName+"駅行（"+serviceKindLabel(service.kind)+"）"});
+  }
+  return segments.length>1?segments:[service];
+}
+function getTimetableServices() {
+  return transportServices.flatMap(splitLongLocalService);
+}
 function getAvailableRouteGroups() {
   const current=getCurrentNode();
   if(!current)return [];
   const groups=new Map();
-  transportServices.forEach(service=>{
+  getTimetableServices().forEach(service=>{
     const fromIndex=service.stops.indexOf(current.id);
     if(fromIndex<0||fromIndex>=service.stops.length-1)return;
     const route=transportRoutes.find(item=>item.id===service.routeId);
@@ -1059,16 +1113,27 @@ function getTownPlaces() {
   const node=transportNodes.find(item=>item.id===station.id);
   const source=node||station;
   const attractions=[];
-  const addAttraction=(name,access="")=>{
+  const addAttraction=(name,access="",description="")=>{
     const cleanName=String(name||"").trim();
     if(!cleanName||attractions.some(place=>place.name===cleanName))return;
-    attractions.push({id:"visit:"+String(station.id||station.name)+":"+cleanName,name:cleanName,category:"観光地",icon:"landmark",description:access?"周辺の観光スポット。アクセス："+access:"このエリアを散策して、地域の見どころを楽しもう。",access,cost:0,duration:45,stamina:5,score:30,isAttraction:true});
+    attractions.push({id:"visit:"+String(station.id||station.name)+":"+cleanName,name:cleanName,category:"観光地",icon:"landmark",description:description||(access?"周辺の観光スポット。アクセス："+access:"このエリアを散策して、地域の見どころを楽しもう。"),access,cost:0,duration:45,stamina:5,score:30,isAttraction:true});
   };
   (source.spots||[]).forEach(spot=>typeof spot==="string"?addAttraction(spot):addAttraction(spot.name,spot.access||""));
   (source.nearbyPlaces||[]).forEach(place=>typeof place==="string"?addAttraction(place):addAttraction(place.name,place.access||""));
-  if(!attractions.length)(source.walkAreas||[]).forEach(area=>addAttraction(area));
-  if(!attractions.length)addAttraction((station.city||station.name||"周辺エリア")+"の街歩き");
-  const facilities=demoPlaces.filter(place=>place.category!=="観光地"&&place.category!=="宿泊施設").map((place,index)=>({...place,id:"facility:"+String(station.id||station.name)+":"+index,isAttraction:false}));
+  (source.walkAreas||[]).forEach(area=>addAttraction(area));
+  if(!attractions.length){
+    const city=source.city||station.city||station.name||"周辺エリア";
+    const prefecture=source.prefecture||station.prefecture||"この地域";
+    addAttraction(city+"の中心市街地散策","駅周辺・商店街などを徒歩で散策","駅周辺や商店街を歩き、地域の日常の風景を楽しもう。");
+    addAttraction(prefecture+"の食文化を楽しむ","","地域の名物料理や地元食材を味わう街歩き。");
+    addAttraction(prefecture+"の歴史・文化に触れる","","地域に受け継がれる歴史や文化を探してみよう。");
+  }
+  const facilities=demoPlaces.filter(place=>place.category!=="観光地"&&place.category!=="宿泊施設").map((place,index)=>{
+    const local={...place,id:"facility:"+String(station.id||station.name)+":"+index,isAttraction:false};
+    if(local.category==="飲食店"){local.name=(source.prefecture||"地元")+"の食堂";local.description=(source.prefecture||"地域")+"の郷土料理や地元食材を楽しめる食堂。";}
+    if(local.category==="商業施設"){local.name=(source.city||source.prefecture||"街")+"のお土産店";local.description="地域の特産品や旅のお土産を探せるお店。";}
+    return local;
+  });
   const lodgingNode=node||station;
   const lodging=getLodgingOptionsForNode(lodgingNode);
   return attractions.concat(facilities,lodging);
