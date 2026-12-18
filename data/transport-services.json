@@ -169,10 +169,11 @@
     {
       "id": "joetsu-out-local",
       "routeId": "joetsu",
-      "name": "長岡駅発・高崎駅行（普通）",
+      "name": "長岡駅発・高崎駅行（普通・途中乗換あり）",
       "kind": "local",
       "stops": [
         "nagaoka-sta",
+        "echigo-kawaguchi-sta",
         "koide-sta",
         "echigoyuzawa-sta",
         "minakami-sta",
@@ -184,7 +185,7 @@
     {
       "id": "joetsu-back-local",
       "routeId": "joetsu",
-      "name": "高崎駅発・長岡駅行（普通）",
+      "name": "高崎駅発・長岡駅行（普通・途中乗換あり）",
       "kind": "local",
       "stops": [
         "takasaki-sta",
@@ -192,22 +193,10 @@
         "minakami-sta",
         "echigoyuzawa-sta",
         "koide-sta",
+        "echigo-kawaguchi-sta",
         "nagaoka-sta"
       ],
       "direction": "back"
-    },
-    {
-      "id": "joetsu-short-out",
-      "routeId": "joetsu",
-      "name": "長岡駅発・水上駅行（区間運転）",
-      "kind": "short-turn",
-      "stops": [
-        "nagaoka-sta",
-        "koide-sta",
-        "echigoyuzawa-sta",
-        "minakami-sta"
-      ],
-      "direction": "out"
     },
     {
       "id": "tadami-out-local",
@@ -236,9 +225,10 @@
     {
       "id": "iiyama-out-local",
       "routeId": "iiyama",
-      "name": "十日町駅発・長野駅行（普通）",
+      "name": "越後川口駅発・長野駅行（普通）",
       "kind": "local",
       "stops": [
+        "echigo-kawaguchi-sta",
         "tokamachi-sta",
         "iiyama-sta",
         "nagano-sta"
@@ -248,12 +238,13 @@
     {
       "id": "iiyama-back-local",
       "routeId": "iiyama",
-      "name": "長野駅発・十日町駅行（普通）",
+      "name": "長野駅発・越後川口駅行（普通）",
       "kind": "local",
       "stops": [
         "nagano-sta",
         "iiyama-sta",
-        "tokamachi-sta"
+        "tokamachi-sta",
+        "echigo-kawaguchi-sta"
       ],
       "direction": "back"
     },
