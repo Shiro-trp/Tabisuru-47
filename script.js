@@ -703,7 +703,7 @@ function splitLongLocalService(service) {
       }
       if(cut===undefined)break;
     }
-    const elapsed=Math.round((distances[cut]-distances[0])/serviceSpeedMultiplier(service)*60/60+(cut)*3);
+    const elapsed=Math.round((distances[cut]-distances[0])*1.12/serviceSpeedMultiplier(service)+(cut)*3);
     const segmentStops=service.stops.slice(start,cut+1);
     const fromName=nodes[start].name.replace(/駅$/,"");
     const toName=nodes[cut].name.replace(/駅$/,"");
@@ -715,7 +715,7 @@ function splitLongLocalService(service) {
     const segmentStops=service.stops.slice(start);
     const fromName=nodes[start].name.replace(/駅$/,"");
     const toName=nodes[nodes.length-1].name.replace(/駅$/,"");
-    const elapsed=Math.round((distances[start]-distances[0])/serviceSpeedMultiplier(service)*60/60+(start)*3);
+    const elapsed=Math.round((distances[start]-distances[0])*1.12/serviceSpeedMultiplier(service)+(start)*3);
     segments.push({...service,id:service.id+"-section-"+part,scheduleId:service.scheduleId||service.id,startOffsetMinutes:(Number(service.startOffsetMinutes)||0)+elapsed,stops:segmentStops,name:fromName+"駅発・"+toName+"駅行（"+serviceKindLabel(service.kind)+"）"});
   }
   return segments.length>1?segments:[service];
