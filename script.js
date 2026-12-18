@@ -794,7 +794,7 @@ function serviceEndMinute(service,fromIndex=0) {
  if(urban)return 1440;if(sparse||local)return 1290;if(regional)return 1410;return 1350;
 }
 function getMaxServiceStopIndex(service,fromIndex,departure) {
- const cutoff=Math.floor(departure/1440)*1440+1500;let max=fromIndex;
+ const dayStart=Math.floor(departure/1440)*1440;const cutoff=dayStart+(departure===dayStart?60:1500);let max=fromIndex;
  for(let i=fromIndex+1;i<service.stops.length;i++){if(departure+travelEstimate(service,fromIndex,i).minutes>cutoff)break;max=i;}return max;
 }
 function getNextDeparture(service,fromIndex,nowMinutes) {
