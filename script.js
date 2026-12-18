@@ -632,7 +632,7 @@ function getAvailableJourneys() {
     for(let i=fromIndex+1;i<service.stops.length;i++){
       const destination=transportNodes.find(node=>node.id===service.stops[i]);
       if(!destination)continue;
-      const key=[service.routeId,service.kind,destination.id].join(":");
+      const key=[service.name,service.kind,destination.id].join(":");
       if(seen.has(key))continue;
       seen.add(key);
       const estimate=travelEstimate(service,fromIndex,i);
