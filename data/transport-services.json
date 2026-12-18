@@ -6222,7 +6222,7 @@
     {
       "id": "hokkaido-shiretoko-bus-out",
       "routeId": "hokkaido-shiretoko-bus",
-      "name": "知床斜里駅発・知床・ウトロ行（バス）",
+      "name": "知床斜里駅発・ウトロ温泉行（バス）",
       "kind": "bus",
       "direction": "out",
       "stops": [
@@ -6233,7 +6233,7 @@
     {
       "id": "hokkaido-shiretoko-bus-back",
       "routeId": "hokkaido-shiretoko-bus",
-      "name": "知床・ウトロ発・知床斜里駅行（バス）",
+      "name": "ウトロ温泉発・知床斜里駅行（バス）",
       "kind": "bus",
       "direction": "back",
       "stops": [
