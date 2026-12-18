@@ -322,58 +322,6 @@
       "direction": "back"
     },
     {
-      "id": "joetsu-shinkansen-out-local",
-      "routeId": "joetsu-shinkansen",
-      "name": "新潟駅発・高崎駅行（各駅タイプ）",
-      "kind": "shinkansen-local",
-      "stops": [
-        "niigata-sta",
-        "tsubamesanjo-sta",
-        "nagaoka-sta",
-        "echigoyuzawa-sta",
-        "takasaki-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "joetsu-shinkansen-out-express",
-      "routeId": "joetsu-shinkansen",
-      "name": "新潟駅発・高崎駅行（速達タイプ）",
-      "kind": "shinkansen-express",
-      "stops": [
-        "niigata-sta",
-        "nagaoka-sta",
-        "takasaki-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "joetsu-shinkansen-back-local",
-      "routeId": "joetsu-shinkansen",
-      "name": "高崎駅発・新潟駅行（各駅タイプ）",
-      "kind": "shinkansen-local",
-      "stops": [
-        "takasaki-sta",
-        "echigoyuzawa-sta",
-        "nagaoka-sta",
-        "tsubamesanjo-sta",
-        "niigata-sta"
-      ],
-      "direction": "back"
-    },
-    {
-      "id": "joetsu-shinkansen-back-express",
-      "routeId": "joetsu-shinkansen",
-      "name": "高崎駅発・新潟駅行（速達タイプ）",
-      "kind": "shinkansen-express",
-      "stops": [
-        "takasaki-sta",
-        "nagaoka-sta",
-        "niigata-sta"
-      ],
-      "direction": "back"
-    },
-    {
       "id": "hokkaido-hakodate-out-local",
       "routeId": "hokkaido-hakodate",
       "name": "函館駅発・札幌駅行（普通）",
@@ -5306,6 +5254,64 @@
         "nanao-sta"
       ],
       "direction": "back"
+    },
+    {
+      "id": "joetsu-toki-down",
+      "routeId": "joetsu-shinkansen-full",
+      "name": "東京駅発・新潟駅行（とき）",
+      "kind": "shinkansen-express",
+      "stops": [
+        "tokyo-sta",
+        "omiya-sta",
+        "takasaki-sta",
+        "echigoyuzawa-sta",
+        "nagaoka-sta",
+        "niigata-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "joetsu-toki-up",
+      "routeId": "joetsu-shinkansen-full",
+      "name": "新潟駅発・東京駅行（とき）",
+      "kind": "shinkansen-express",
+      "stops": [
+        "niigata-sta",
+        "nagaoka-sta",
+        "echigoyuzawa-sta",
+        "takasaki-sta",
+        "omiya-sta",
+        "tokyo-sta"
+      ],
+      "direction": "up"
+    },
+    {
+      "id": "joetsu-tanigawa-down",
+      "routeId": "joetsu-shinkansen-full",
+      "name": "東京駅発・越後湯沢駅行（たにがわ）",
+      "kind": "shinkansen-local",
+      "stops": [
+        "tokyo-sta",
+        "omiya-sta",
+        "kumagaya-sta",
+        "takasaki-sta",
+        "echigoyuzawa-sta"
+      ],
+      "direction": "down"
+    },
+    {
+      "id": "joetsu-tanigawa-up",
+      "routeId": "joetsu-shinkansen-full",
+      "name": "越後湯沢駅発・東京駅行（たにがわ）",
+      "kind": "shinkansen-local",
+      "stops": [
+        "echigoyuzawa-sta",
+        "takasaki-sta",
+        "kumagaya-sta",
+        "omiya-sta",
+        "tokyo-sta"
+      ],
+      "direction": "up"
     }
   ]
 }
