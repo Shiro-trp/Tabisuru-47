@@ -1055,9 +1055,71 @@ function renderTownScreen() {
   }));
   document.querySelectorAll("[data-visit]").forEach(button=>button.addEventListener("click",()=>visitPlace(Number(button.dataset.visit))));
 }
+function formatSleepTime(minutes) {
+  const value=((minutes%1440)+1440)%1440;
+  return String(Math.floor(value/60)).padStart(2,"0")+":"+String(value%60).padStart(2,"0");
+}
+function getSleepPlan(bedtime,wakeTime) {
+  const bedParts=String(bedtime||"").split(":").map(Number);
+  const wakeParts=String(wakeTime||"").split(":").map(Number);
+  if(bedParts.length!==2||wakeParts.length!==2||![...bedParts,...wakeParts].every(Number.isFinite))return null;
+  const bedMinute=bedParts[0]*60+bedParts[1];
+  const wakeMinute=wakeParts[0]*60+wakeParts[1];
+  if(bedMinute<0||bedMinute>=1440||wakeMinute<0||wakeMinute>=1440)return null;
+  const now=demoGame.minutes%1440;
+  const waitMinutes=(bedMinute-now+1440)%1440;
+  const sleepMinutes=(wakeMinute-bedMinute+1440)%1440;
+  if(sleepMinutes===0||sleepMinutes>18*60)return null;
+  return {waitMinutes,sleepMinutes,totalMinutes:waitMinutes+sleepMinutes,bedMinute,wakeMinute,recovery:Math.min(100,Math.floor(sleepMinutes/60*10))};
+}
+function renderLodgingScreen(place) {
+  const now=demoGame.minutes%1440;
+  const defaultBed=(Math.floor(now/30)*30+30)%1440;
+  const defaultWake=(defaultBed+8*60)%1440;
+  const bedValue=formatSleepTime(defaultBed);
+  const wakeValue=formatSleepTime(defaultWake);
+  const plan=getSleepPlan(bedValue,wakeValue);
+  const summary=plan?"待ち時間 "+plan.waitMinutes+"分 ／ 睡眠 "+(plan.sleepMinutes/60).toFixed(1)+"時間 ／ 体力 +"+plan.recovery:"起床時刻は就寝時刻より後になるように設定してください。";
+  const canPay=demoGame.money>=place.cost;
+  showSubScreen('<div class="game-topbar"><div><span class="game-eyebrow">宿泊施設</span><h1>'+escapeGameText(place.name)+'</h1></div><div class="game-clock">'+gameIcon("clock",17)+' '+gameTime()+'</div></div>'+
+    '<div class="game-panel sleep-panel"><p>'+escapeGameText(place.description)+'</p><p>宿泊料金：<strong>¥'+place.cost.toLocaleString("ja-JP")+'</strong></p>'+
+    '<label class="form-row"><span>就寝時間</span><input id="sleep-bedtime" type="time" value="'+bedValue+'"></label>'+
+    '<label class="form-row"><span>起床時間</span><input id="sleep-waketime" type="time" value="'+wakeValue+'"></label>'+
+    '<div class="sleep-summary" id="sleep-summary">'+summary+'</div>'+
+    '<p class="muted">睡眠1時間につき体力を10回復します。回復量は最大100で、体力の上限も100です。</p>'+
+    (canPay?'<button class="game-main-button" id="confirm-sleep">宿泊して眠る</button>':'<p class="muted">所持金が足りません。</p>')+
+    '</div><button class="game-quiet-button" id="place-back">街に戻る</button>');
+  $("#place-back").addEventListener("click",renderTownScreen);
+  const bedInput=$("#sleep-bedtime"),wakeInput=$("#sleep-waketime"),summaryBox=$("#sleep-summary");
+  const updateSummary=()=>{
+    const current=getSleepPlan(bedInput.value,wakeInput.value);
+    summaryBox.textContent=current?"就寝まで "+current.waitMinutes+"分 ／ 睡眠 "+(current.sleepMinutes/60).toFixed(1)+"時間 ／ 体力回復 +"+current.recovery:"睡眠時間は1分以上18時間以内になるように設定してください。";
+  };
+  bedInput.addEventListener("change",updateSummary);
+  wakeInput.addEventListener("change",updateSummary);
+  const confirm=$("#confirm-sleep");
+  if(confirm)confirm.addEventListener("click",()=>{
+    const current=getSleepPlan(bedInput.value,wakeInput.value);
+    if(!current){alert("就寝時間と起床時間を確認してください。睡眠時間は1分以上18時間以内に設定できます。");return;}
+    if(demoGame.money<place.cost){alert("所持金が足りません。");return;}
+    demoGame.money-=place.cost;
+    advanceGame(current.totalMinutes);
+    const before=demoGame.stamina;
+    demoGame.stamina=Math.min(100,demoGame.stamina+current.recovery);
+    demoGame.lastSleep={bedtime:bedInput.value,wakeTime:wakeInput.value,sleepMinutes:current.sleepMinutes,recovered:demoGame.stamina-before,facility:place.name};
+    saveCurrentTrip();
+    renderSleepResult(place,current,demoGame.stamina-before);
+  });
+}
+function renderSleepResult(place,plan,recovered) {
+  renderGameFrame("おはようございます",'<div class="game-panel sleep-result"><h2>'+escapeGameText(place.name)+'</h2><p>就寝：'+formatSleepTime(plan.bedMinute)+' ／ 起床：'+formatSleepTime(plan.wakeMinute)+'</p><p>睡眠時間：'+(plan.sleepMinutes/60).toFixed(1)+'時間</p><p>体力回復：<strong>+'+recovered+'</strong></p>'+renderStatusBar()+'<p>現在時刻：'+gameDateLabel()+' '+gameTime()+'</p><button class="game-main-button" id="sleep-to-town">街に戻る</button></div>');
+  $("#sleep-to-town").addEventListener("click",renderTownScreen);
+}
+
 function visitPlace(index) {
   const place=getTownPlaces()[index];
   if(!place)return;
+  if(place.category==="宿泊施設"){renderLodgingScreen(place);return;}
   const visited=new Set(demoGame.visitedPlaces||[]);
   if(place.isAttraction&&visited.has(place.id)){renderTownScreen();return;}
   const canPay=demoGame.money>=place.cost;
