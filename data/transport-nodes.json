@@ -135,8 +135,7 @@
       "lines": [
         "上越新幹線",
         "信越本線",
-        "上越線",
-        "飯山線（ゲーム内接続）"
+        "上越線"
       ],
       "lat": 37.447787,
       "lon": 138.853927,
@@ -9039,6 +9038,22 @@
       "lat": 38.329479,
       "lon": 140.984649,
       "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "echigo-kawaguchi-sta",
+      "name": "越後川口駅",
+      "type": "station",
+      "prefecture": "新潟県",
+      "city": "長岡市",
+      "region": "北陸",
+      "operator": "JR東日本",
+      "lines": [
+        "飯山線",
+        "上越線"
+      ],
+      "lat": 37.272983,
+      "lon": 138.861514,
+      "source": "https://www.jreast.co.jp/"
     }
   ],
   "routes": [
@@ -9112,6 +9127,7 @@
       "type": "rail",
       "stops": [
         "nagaoka-sta",
+        "echigo-kawaguchi-sta",
         "koide-sta",
         "echigoyuzawa-sta",
         "minakami-sta",
@@ -9133,9 +9149,10 @@
     },
     {
       "id": "iiyama",
-      "name": "飯山線（ゲーム内接続）",
+      "name": "飯山線",
       "type": "rail",
       "stops": [
+        "echigo-kawaguchi-sta",
         "tokamachi-sta",
         "iiyama-sta",
         "nagano-sta"
