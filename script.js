@@ -670,6 +670,7 @@ function serviceIntervalMinutes(service) {
   }
 
   if(type==="shinkansen")return service.kind==="shinkansen-local"?60:30;
+  if(/磐越西線|IGR|青い森|igr-galaxy|aoimori-railway/i.test(text))return 60;
   if(/只見|飯山|大糸|木次|五能|釧網|秘境|tadami|iiyama|ooito|kisuki|gonou|senmo/i.test(text))return 240;
 
   const metroPrefectures=["東京都","神奈川県","埼玉県","千葉県","大阪府","京都府","兵庫県"];
