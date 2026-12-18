@@ -630,13 +630,14 @@ function serviceModeLabel(type) {
   return ({rail:"在来線",shinkansen:"新幹線",bus:"バス",ferry:"船",flight:"飛行機"})[type]||"交通機関";
 }
 function serviceKindLabel(kind) {
-  return ({local:"普通", "short-turn":"区間運転", rapid:"快速", "rapid-service":"快速", express:"快速", "limited-express":"特急", "shinkansen-express":"新幹線・速達", "shinkansen-rapid":"新幹線・準速達", "shinkansen-local":"新幹線・各駅"})[kind]||"列車";
+  return ({local:"普通", "short-turn":"区間運転", rapid:"快速", "new-rapid":"新快速", "rapid-service":"快速", express:"快速", "limited-express":"特急", "shinkansen-express":"新幹線・速達", "shinkansen-rapid":"新幹線・準速達", "shinkansen-local":"新幹線・各駅"})[kind]||"列車";
 }
 function serviceSpeedMultiplier(service) {
   const type=serviceMode(service);
   if(type==="flight")return 12;
   if(type==="shinkansen")return 3;
   if(service.kind==="limited-express")return 1.5;
+  if(service.kind==="new-rapid")return 1.35;
   if(["rapid","rapid-service","express"].includes(service.kind))return 1.2;
   const route=transportRoutes.find(item=>item.id===service.routeId);
   return route?.speedClass==="local"?0.8:1;
@@ -675,6 +676,8 @@ function serviceIntervalMinutes(service) {
   }
 
   if(type==="shinkansen")return service.kind==="shinkansen-local"?60:30;
+  if(service.kind==="new-rapid"||service.kind==="rapid"||service.kind==="rapid-service"||service.kind==="express")return 30;
+  if(service.kind==="limited-express")return 60;
   if(/磐越西線|IGR|青い森|igr-galaxy|aoimori-railway/i.test(text))return 60;
   if(/只見|飯山|大糸|木次|五能|釧網|秘境|tadami|iiyama|ooito|kisuki|gonou|senmo/i.test(text))return 240;
 
@@ -735,7 +738,7 @@ function isTimetableHub(node) {
 }
 function splitLongLocalService(service) {
   const route=transportRoutes.find(item=>item.id===service.routeId);
-  if((route?.type||"rail")!=="rail"||!["local","short-turn","rapid","rapid-service","express"].includes(service.kind))return [service];
+  if((route?.type||"rail")!=="rail"||!["local","short-turn","rapid","new-rapid","rapid-service","express"].includes(service.kind))return [service];
   const nodes=(service.stops||[]).map(id=>transportNodes.find(node=>node.id===id));
   if(nodes.length<4||nodes.some(node=>!node))return [service];
   const distances=[0];
