@@ -8012,7 +8012,9 @@
       "stops": [
         "new-chitose-airport",
         "sendai-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-new-chitose-sendai-flight-back",
@@ -8023,7 +8025,9 @@
       "stops": [
         "sendai-airport",
         "new-chitose-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-new-chitose-sendai-flight-out-lcc",
@@ -8062,7 +8066,9 @@
       "stops": [
         "new-chitose-airport",
         "haneda-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-new-chitose-haneda-flight-back",
@@ -8073,7 +8079,9 @@
       "stops": [
         "haneda-airport",
         "new-chitose-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-new-chitose-haneda-flight-out-lcc",
@@ -8112,7 +8120,9 @@
       "stops": [
         "new-chitose-airport",
         "chubu-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-new-chitose-chubu-flight-back",
@@ -8123,7 +8133,9 @@
       "stops": [
         "chubu-airport",
         "new-chitose-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-new-chitose-chubu-flight-out-lcc",
@@ -8162,7 +8174,9 @@
       "stops": [
         "new-chitose-airport",
         "kansai-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-new-chitose-kansai-flight-back",
@@ -8173,7 +8187,9 @@
       "stops": [
         "kansai-airport",
         "new-chitose-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-new-chitose-kansai-flight-out-lcc",
@@ -8212,7 +8228,9 @@
       "stops": [
         "new-chitose-airport",
         "fukuoka-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-new-chitose-fukuoka-flight-back",
@@ -8223,7 +8241,9 @@
       "stops": [
         "fukuoka-airport",
         "new-chitose-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-new-chitose-fukuoka-flight-out-lcc",
@@ -8262,7 +8282,9 @@
       "stops": [
         "new-chitose-airport",
         "naha-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-new-chitose-naha-flight-back",
@@ -8273,7 +8295,9 @@
       "stops": [
         "naha-airport",
         "new-chitose-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-new-chitose-naha-flight-out-lcc",
@@ -8312,7 +8336,9 @@
       "stops": [
         "sendai-airport",
         "haneda-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-sendai-haneda-flight-back",
@@ -8323,7 +8349,9 @@
       "stops": [
         "haneda-airport",
         "sendai-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-sendai-chubu-flight-out",
@@ -8334,7 +8362,9 @@
       "stops": [
         "sendai-airport",
         "chubu-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-sendai-chubu-flight-back",
@@ -8345,7 +8375,9 @@
       "stops": [
         "chubu-airport",
         "sendai-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-sendai-chubu-flight-out-lcc",
@@ -8384,7 +8416,9 @@
       "stops": [
         "sendai-airport",
         "kansai-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-sendai-kansai-flight-back",
@@ -8395,7 +8429,9 @@
       "stops": [
         "kansai-airport",
         "sendai-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-sendai-kansai-flight-out-lcc",
@@ -8434,7 +8470,9 @@
       "stops": [
         "sendai-airport",
         "fukuoka-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-sendai-fukuoka-flight-back",
@@ -8445,7 +8483,9 @@
       "stops": [
         "fukuoka-airport",
         "sendai-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-sendai-fukuoka-flight-out-lcc",
@@ -8484,7 +8524,9 @@
       "stops": [
         "sendai-airport",
         "naha-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-sendai-naha-flight-back",
@@ -8495,7 +8537,9 @@
       "stops": [
         "naha-airport",
         "sendai-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-sendai-naha-flight-out-lcc",
@@ -8534,7 +8578,9 @@
       "stops": [
         "haneda-airport",
         "chubu-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-haneda-chubu-flight-back",
@@ -8545,7 +8591,9 @@
       "stops": [
         "chubu-airport",
         "haneda-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-haneda-kansai-flight-out",
@@ -8556,7 +8604,9 @@
       "stops": [
         "haneda-airport",
         "kansai-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-haneda-kansai-flight-back",
@@ -8567,7 +8617,9 @@
       "stops": [
         "kansai-airport",
         "haneda-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-haneda-kansai-flight-out-lcc",
@@ -8606,7 +8658,9 @@
       "stops": [
         "haneda-airport",
         "fukuoka-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-haneda-fukuoka-flight-back",
@@ -8617,7 +8671,9 @@
       "stops": [
         "fukuoka-airport",
         "haneda-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-haneda-fukuoka-flight-out-lcc",
@@ -8656,7 +8712,9 @@
       "stops": [
         "chubu-airport",
         "kansai-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-chubu-kansai-flight-back",
@@ -8667,7 +8725,9 @@
       "stops": [
         "kansai-airport",
         "chubu-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-chubu-fukuoka-flight-out",
@@ -8678,7 +8738,9 @@
       "stops": [
         "chubu-airport",
         "fukuoka-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-chubu-fukuoka-flight-back",
@@ -8689,7 +8751,9 @@
       "stops": [
         "fukuoka-airport",
         "chubu-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-chubu-fukuoka-flight-out-lcc",
@@ -8728,7 +8792,9 @@
       "stops": [
         "chubu-airport",
         "naha-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-chubu-naha-flight-back",
@@ -8739,7 +8805,9 @@
       "stops": [
         "naha-airport",
         "chubu-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-chubu-naha-flight-out-lcc",
@@ -8778,7 +8846,9 @@
       "stops": [
         "kansai-airport",
         "fukuoka-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-kansai-fukuoka-flight-back",
@@ -8789,7 +8859,9 @@
       "stops": [
         "fukuoka-airport",
         "kansai-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-kansai-fukuoka-flight-out-lcc",
@@ -8828,7 +8900,9 @@
       "stops": [
         "niigata-airport",
         "sendai-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-niigata-sendai-flight-back",
@@ -8839,7 +8913,9 @@
       "stops": [
         "sendai-airport",
         "niigata-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-kushiro-new-chitose-flight-out",
@@ -8850,7 +8926,9 @@
       "stops": [
         "kushiro-airport",
         "new-chitose-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-kushiro-new-chitose-flight-back",
@@ -8861,7 +8939,9 @@
       "stops": [
         "new-chitose-airport",
         "kushiro-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-aomori-new-chitose-flight-out",
@@ -8872,7 +8952,9 @@
       "stops": [
         "aomori-airport",
         "new-chitose-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-aomori-new-chitose-flight-back",
@@ -8883,7 +8965,9 @@
       "stops": [
         "new-chitose-airport",
         "aomori-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-narita-haneda-flight-out",
@@ -8894,7 +8978,9 @@
       "stops": [
         "narita-airport",
         "haneda-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-narita-haneda-flight-back",
@@ -8905,7 +8991,9 @@
       "stops": [
         "haneda-airport",
         "narita-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-izumo-kansai-flight-out",
@@ -8916,7 +9004,9 @@
       "stops": [
         "izumo-airport",
         "kansai-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-izumo-kansai-flight-back",
@@ -8927,7 +9017,9 @@
       "stops": [
         "kansai-airport",
         "izumo-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-hiroshima-kansai-flight-out",
@@ -8938,7 +9030,9 @@
       "stops": [
         "hiroshima-airport",
         "kansai-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-hiroshima-kansai-flight-back",
@@ -8949,7 +9043,9 @@
       "stops": [
         "kansai-airport",
         "hiroshima-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-takamatsu-kansai-flight-out",
@@ -8960,7 +9056,9 @@
       "stops": [
         "takamatsu-airport",
         "kansai-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-takamatsu-kansai-flight-back",
@@ -8971,7 +9069,9 @@
       "stops": [
         "kansai-airport",
         "takamatsu-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-matsuyama-fukuoka-flight-out",
@@ -8982,7 +9082,9 @@
       "stops": [
         "matsuyama-airport",
         "fukuoka-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-matsuyama-fukuoka-flight-back",
@@ -8993,7 +9095,9 @@
       "stops": [
         "fukuoka-airport",
         "matsuyama-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-kumamoto-fukuoka-flight-out",
@@ -9004,7 +9108,9 @@
       "stops": [
         "kumamoto-airport",
         "fukuoka-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-kumamoto-fukuoka-flight-back",
@@ -9015,7 +9121,9 @@
       "stops": [
         "fukuoka-airport",
         "kumamoto-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-miyazaki-fukuoka-flight-out",
@@ -9026,7 +9134,9 @@
       "stops": [
         "miyazaki-airport",
         "fukuoka-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-miyazaki-fukuoka-flight-back",
@@ -9037,7 +9147,9 @@
       "stops": [
         "fukuoka-airport",
         "miyazaki-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-kagoshima-fukuoka-flight-out",
@@ -9048,7 +9160,9 @@
       "stops": [
         "kagoshima-airport",
         "fukuoka-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-kagoshima-fukuoka-flight-back",
@@ -9059,7 +9173,9 @@
       "stops": [
         "fukuoka-airport",
         "kagoshima-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-komatsu-chubu-flight-out",
@@ -9070,7 +9186,9 @@
       "stops": [
         "komatsu-airport",
         "chubu-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     },
     {
       "id": "air-komatsu-chubu-flight-back",
@@ -9081,7 +9199,9 @@
       "stops": [
         "chubu-airport",
         "komatsu-airport"
-      ]
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     }
   ]
 }
