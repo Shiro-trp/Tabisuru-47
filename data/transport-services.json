@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。",
+  "version": 2,
+  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。",
   "services": [
     {
       "id": "shinetsu-out-local",
@@ -5881,6 +5881,1774 @@
         "kurosaki-sta",
         "kokura-sta",
         "rail-1190202"
+      ]
+    },
+    {
+      "id": "niigata-airport-bus-out",
+      "routeId": "niigata-airport-bus",
+      "name": "新潟駅発・新潟空港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "niigata-sta",
+        "niigata-airport"
+      ]
+    },
+    {
+      "id": "niigata-airport-bus-back",
+      "routeId": "niigata-airport-bus",
+      "name": "新潟空港発・新潟駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "niigata-airport",
+        "niigata-sta"
+      ]
+    },
+    {
+      "id": "niigata-port-bus-out",
+      "routeId": "niigata-port-bus",
+      "name": "新潟駅発・新潟港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "niigata-sta",
+        "niigata-port"
+      ]
+    },
+    {
+      "id": "niigata-port-bus-back",
+      "routeId": "niigata-port-bus",
+      "name": "新潟港発・新潟駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "niigata-port",
+        "niigata-sta"
+      ]
+    },
+    {
+      "id": "naoetsu-port-bus-out",
+      "routeId": "naoetsu-port-bus",
+      "name": "直江津駅発・直江津港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "naoetsu-sta",
+        "naoetsu-port"
+      ]
+    },
+    {
+      "id": "naoetsu-port-bus-back",
+      "routeId": "naoetsu-port-bus",
+      "name": "直江津港発・直江津駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "naoetsu-port",
+        "naoetsu-sta"
+      ]
+    },
+    {
+      "id": "ryotsu-sado-bus-out",
+      "routeId": "ryotsu-sado-bus",
+      "name": "両津港発・佐渡行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "ryotsu-port",
+        "sado-area"
+      ]
+    },
+    {
+      "id": "ryotsu-sado-bus-back",
+      "routeId": "ryotsu-sado-bus",
+      "name": "佐渡発・両津港行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "sado-area",
+        "ryotsu-port"
+      ]
+    },
+    {
+      "id": "ogi-sado-bus-out",
+      "routeId": "ogi-sado-bus",
+      "name": "小木港発・佐渡行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "ogi-port",
+        "sado-area"
+      ]
+    },
+    {
+      "id": "ogi-sado-bus-back",
+      "routeId": "ogi-sado-bus",
+      "name": "佐渡発・小木港行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "sado-area",
+        "ogi-port"
+      ]
+    },
+    {
+      "id": "niigata-ryotsu-ferry-out",
+      "routeId": "niigata-ryotsu-ferry",
+      "name": "新潟港発・両津港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "niigata-port",
+        "ryotsu-port"
+      ]
+    },
+    {
+      "id": "niigata-ryotsu-ferry-back",
+      "routeId": "niigata-ryotsu-ferry",
+      "name": "両津港発・新潟港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "ryotsu-port",
+        "niigata-port"
+      ]
+    },
+    {
+      "id": "naoetsu-ogi-ferry-out",
+      "routeId": "naoetsu-ogi-ferry",
+      "name": "直江津港発・小木港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "naoetsu-port",
+        "ogi-port"
+      ]
+    },
+    {
+      "id": "naoetsu-ogi-ferry-back",
+      "routeId": "naoetsu-ogi-ferry",
+      "name": "小木港発・直江津港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "ogi-port",
+        "naoetsu-port"
+      ]
+    },
+    {
+      "id": "hokkaido-furano-shintoku-bus-out",
+      "routeId": "hokkaido-furano-shintoku-bus",
+      "name": "富良野駅発・新得駅行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "furano-sta",
+        "shintoku-sta"
+      ]
+    },
+    {
+      "id": "hokkaido-furano-shintoku-bus-back",
+      "routeId": "hokkaido-furano-shintoku-bus",
+      "name": "新得駅発・富良野駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "shintoku-sta",
+        "furano-sta"
+      ]
+    },
+    {
+      "id": "hokkaido-kushiro-airport-bus-out",
+      "routeId": "hokkaido-kushiro-airport-bus",
+      "name": "釧路駅発・釧路空港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "kushiro-sta",
+        "kushiro-airport"
+      ]
+    },
+    {
+      "id": "hokkaido-kushiro-airport-bus-back",
+      "routeId": "hokkaido-kushiro-airport-bus",
+      "name": "釧路空港発・釧路駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "kushiro-airport",
+        "kushiro-sta"
+      ]
+    },
+    {
+      "id": "hokkaido-soya-misaki-bus-out",
+      "routeId": "hokkaido-soya-misaki-bus",
+      "name": "稚内駅発・宗谷岬行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "wakkanai-sta",
+        "soya-misaki"
+      ]
+    },
+    {
+      "id": "hokkaido-soya-misaki-bus-back",
+      "routeId": "hokkaido-soya-misaki-bus",
+      "name": "宗谷岬発・稚内駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "soya-misaki",
+        "wakkanai-sta"
+      ]
+    },
+    {
+      "id": "hokkaido-wakkanai-port-bus-out",
+      "routeId": "hokkaido-wakkanai-port-bus",
+      "name": "稚内駅発・稚内港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "wakkanai-sta",
+        "wakkanai-port"
+      ]
+    },
+    {
+      "id": "hokkaido-wakkanai-port-bus-back",
+      "routeId": "hokkaido-wakkanai-port-bus",
+      "name": "稚内港発・稚内駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "wakkanai-port",
+        "wakkanai-sta"
+      ]
+    },
+    {
+      "id": "hokkaido-rishiri-ferry-out",
+      "routeId": "hokkaido-rishiri-ferry",
+      "name": "稚内港発・利尻行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "wakkanai-port",
+        "rishiri-area"
+      ]
+    },
+    {
+      "id": "hokkaido-rishiri-ferry-back",
+      "routeId": "hokkaido-rishiri-ferry",
+      "name": "利尻発・稚内港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "rishiri-area",
+        "wakkanai-port"
+      ]
+    },
+    {
+      "id": "hokkaido-shiretoko-bus-out",
+      "routeId": "hokkaido-shiretoko-bus",
+      "name": "知床斜里駅発・知床・ウトロ行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "shiretoko-shari-sta",
+        "shiretoko-misaki"
+      ]
+    },
+    {
+      "id": "hokkaido-shiretoko-bus-back",
+      "routeId": "hokkaido-shiretoko-bus",
+      "name": "知床・ウトロ発・知床斜里駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "shiretoko-misaki",
+        "shiretoko-shari-sta"
+      ]
+    },
+    {
+      "id": "hokkaido-erimo-bus-out",
+      "routeId": "hokkaido-erimo-bus",
+      "name": "鵡川駅発・襟裳岬行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "mukawa-sta",
+        "erimo-misaki"
+      ]
+    },
+    {
+      "id": "hokkaido-erimo-bus-back",
+      "routeId": "hokkaido-erimo-bus",
+      "name": "襟裳岬発・鵡川駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "erimo-misaki",
+        "mukawa-sta"
+      ]
+    },
+    {
+      "id": "hokkaido-chitose-airport-bus-out",
+      "routeId": "hokkaido-chitose-airport-bus",
+      "name": "千歳駅発・新千歳空港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "chitose-sta",
+        "new-chitose-airport"
+      ]
+    },
+    {
+      "id": "hokkaido-chitose-airport-bus-back",
+      "routeId": "hokkaido-chitose-airport-bus",
+      "name": "新千歳空港発・千歳駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "new-chitose-airport",
+        "chitose-sta"
+      ]
+    },
+    {
+      "id": "hokkaido-otaru-port-bus-out",
+      "routeId": "hokkaido-otaru-port-bus",
+      "name": "小樽駅発・小樽港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "otaru-sta",
+        "otaru-port"
+      ]
+    },
+    {
+      "id": "hokkaido-otaru-port-bus-back",
+      "routeId": "hokkaido-otaru-port-bus",
+      "name": "小樽港発・小樽駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "otaru-port",
+        "otaru-sta"
+      ]
+    },
+    {
+      "id": "hokkaido-hakodate-port-bus-out",
+      "routeId": "hokkaido-hakodate-port-bus",
+      "name": "函館駅発・函館港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "hakodate-sta",
+        "hakodate-port"
+      ]
+    },
+    {
+      "id": "hokkaido-hakodate-port-bus-back",
+      "routeId": "hokkaido-hakodate-port-bus",
+      "name": "函館港発・函館駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "hakodate-port",
+        "hakodate-sta"
+      ]
+    },
+    {
+      "id": "hokkaido-muroran-port-bus-out",
+      "routeId": "hokkaido-muroran-port-bus",
+      "name": "室蘭駅発・室蘭港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "muroran-sta",
+        "muroran-port"
+      ]
+    },
+    {
+      "id": "hokkaido-muroran-port-bus-back",
+      "routeId": "hokkaido-muroran-port-bus",
+      "name": "室蘭港発・室蘭駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "muroran-port",
+        "muroran-sta"
+      ]
+    },
+    {
+      "id": "hokkaido-tomakomai-port-bus-out",
+      "routeId": "hokkaido-tomakomai-port-bus",
+      "name": "苫小牧駅発・苫小牧港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "tomakomai-sta",
+        "tomakomai-port"
+      ]
+    },
+    {
+      "id": "hokkaido-tomakomai-port-bus-back",
+      "routeId": "hokkaido-tomakomai-port-bus",
+      "name": "苫小牧港発・苫小牧駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "tomakomai-port",
+        "tomakomai-sta"
+      ]
+    },
+    {
+      "id": "hokkaido-otaru-akita-ferry-out",
+      "routeId": "hokkaido-otaru-akita-ferry",
+      "name": "小樽港発・秋田港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "otaru-port",
+        "akita-port"
+      ]
+    },
+    {
+      "id": "hokkaido-otaru-akita-ferry-back",
+      "routeId": "hokkaido-otaru-akita-ferry",
+      "name": "秋田港発・小樽港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "akita-port",
+        "otaru-port"
+      ]
+    },
+    {
+      "id": "hokkaido-hakodate-aomori-ferry-out",
+      "routeId": "hokkaido-hakodate-aomori-ferry",
+      "name": "函館港発・青森港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "hakodate-port",
+        "aomori-port"
+      ]
+    },
+    {
+      "id": "hokkaido-hakodate-aomori-ferry-back",
+      "routeId": "hokkaido-hakodate-aomori-ferry",
+      "name": "青森港発・函館港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "aomori-port",
+        "hakodate-port"
+      ]
+    },
+    {
+      "id": "hokkaido-hakodate-oma-ferry-out",
+      "routeId": "hokkaido-hakodate-oma-ferry",
+      "name": "函館港発・大間港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "hakodate-port",
+        "oma-port"
+      ]
+    },
+    {
+      "id": "hokkaido-hakodate-oma-ferry-back",
+      "routeId": "hokkaido-hakodate-oma-ferry",
+      "name": "大間港発・函館港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "oma-port",
+        "hakodate-port"
+      ]
+    },
+    {
+      "id": "hokkaido-tomakomai-hachinohe-ferry-out",
+      "routeId": "hokkaido-tomakomai-hachinohe-ferry",
+      "name": "苫小牧港発・八戸港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "tomakomai-port",
+        "hachinohe-port"
+      ]
+    },
+    {
+      "id": "hokkaido-tomakomai-hachinohe-ferry-back",
+      "routeId": "hokkaido-tomakomai-hachinohe-ferry",
+      "name": "八戸港発・苫小牧港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "hachinohe-port",
+        "tomakomai-port"
+      ]
+    },
+    {
+      "id": "aomori-airport-bus-out",
+      "routeId": "aomori-airport-bus",
+      "name": "青森駅発・青森空港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "aomori-sta",
+        "aomori-airport"
+      ]
+    },
+    {
+      "id": "aomori-airport-bus-back",
+      "routeId": "aomori-airport-bus",
+      "name": "青森空港発・青森駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "aomori-airport",
+        "aomori-sta"
+      ]
+    },
+    {
+      "id": "sendai-port-bus-out",
+      "routeId": "sendai-port-bus",
+      "name": "仙台駅発・仙台塩釜港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "sendai-sta",
+        "sendai-port"
+      ]
+    },
+    {
+      "id": "sendai-port-bus-back",
+      "routeId": "sendai-port-bus",
+      "name": "仙台塩釜港発・仙台駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "sendai-port",
+        "sendai-sta"
+      ]
+    },
+    {
+      "id": "towada-bus-out",
+      "routeId": "towada-bus",
+      "name": "青森駅発・八戸駅行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "aomori-sta",
+        "towada-area",
+        "hachinohe-sta"
+      ]
+    },
+    {
+      "id": "towada-bus-back",
+      "routeId": "towada-bus",
+      "name": "八戸駅発・青森駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "hachinohe-sta",
+        "towada-area",
+        "aomori-sta"
+      ]
+    },
+    {
+      "id": "zao-bus-out",
+      "routeId": "zao-bus",
+      "name": "山形駅発・蔵王温泉行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "yamagata-sta",
+        "zao-area"
+      ]
+    },
+    {
+      "id": "zao-bus-back",
+      "routeId": "zao-bus",
+      "name": "蔵王温泉発・山形駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "zao-area",
+        "yamagata-sta"
+      ]
+    },
+    {
+      "id": "sendai-tomakomai-ferry-out",
+      "routeId": "sendai-tomakomai-ferry",
+      "name": "仙台塩釜港発・苫小牧港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "sendai-port",
+        "tomakomai-port"
+      ]
+    },
+    {
+      "id": "sendai-tomakomai-ferry-back",
+      "routeId": "sendai-tomakomai-ferry",
+      "name": "苫小牧港発・仙台塩釜港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "tomakomai-port",
+        "sendai-port"
+      ]
+    },
+    {
+      "id": "aomori-port-bus-out",
+      "routeId": "aomori-port-bus",
+      "name": "青森駅発・青森港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "aomori-sta",
+        "aomori-port"
+      ]
+    },
+    {
+      "id": "aomori-port-bus-back",
+      "routeId": "aomori-port-bus",
+      "name": "青森港発・青森駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "aomori-port",
+        "aomori-sta"
+      ]
+    },
+    {
+      "id": "hachinohe-port-bus-out",
+      "routeId": "hachinohe-port-bus",
+      "name": "八戸駅発・八戸港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "hachinohe-sta",
+        "hachinohe-port"
+      ]
+    },
+    {
+      "id": "hachinohe-port-bus-back",
+      "routeId": "hachinohe-port-bus",
+      "name": "八戸港発・八戸駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "hachinohe-port",
+        "hachinohe-sta"
+      ]
+    },
+    {
+      "id": "akita-port-bus-out",
+      "routeId": "akita-port-bus",
+      "name": "秋田駅発・秋田港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "akita-sta",
+        "akita-port"
+      ]
+    },
+    {
+      "id": "akita-port-bus-back",
+      "routeId": "akita-port-bus",
+      "name": "秋田港発・秋田駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "akita-port",
+        "akita-sta"
+      ]
+    },
+    {
+      "id": "nikko-access-out",
+      "routeId": "nikko-access",
+      "name": "宇都宮駅発・日光・中禅寺湖行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "utsunomiya-sta",
+        "nikko-sta",
+        "nikko-area"
+      ]
+    },
+    {
+      "id": "nikko-access-back",
+      "routeId": "nikko-access",
+      "name": "日光・中禅寺湖発・宇都宮駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "nikko-area",
+        "nikko-sta",
+        "utsunomiya-sta"
+      ]
+    },
+    {
+      "id": "hakone-access-out",
+      "routeId": "hakone-access",
+      "name": "小田原駅発・箱根行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "odawara-sta",
+        "hakone-area"
+      ]
+    },
+    {
+      "id": "hakone-access-back",
+      "routeId": "hakone-access",
+      "name": "箱根発・小田原駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "hakone-area",
+        "odawara-sta"
+      ]
+    },
+    {
+      "id": "fuji-bus-out",
+      "routeId": "fuji-bus",
+      "name": "甲府駅発・富士山行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "kofu-sta",
+        "fuji-area"
+      ]
+    },
+    {
+      "id": "fuji-bus-back",
+      "routeId": "fuji-bus",
+      "name": "富士山発・甲府駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "fuji-area",
+        "kofu-sta"
+      ]
+    },
+    {
+      "id": "shirakawa-bus-out",
+      "routeId": "shirakawa-bus",
+      "name": "高山駅発・白川郷行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "takayama-sta",
+        "shirakawa-area"
+      ]
+    },
+    {
+      "id": "shirakawa-bus-back",
+      "routeId": "shirakawa-bus",
+      "name": "白川郷発・高山駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "shirakawa-area",
+        "takayama-sta"
+      ]
+    },
+    {
+      "id": "kumano-bus-out",
+      "routeId": "kumano-bus",
+      "name": "和歌山駅発・熊野古道行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "wakayama-sta",
+        "kumano-area"
+      ]
+    },
+    {
+      "id": "kumano-bus-back",
+      "routeId": "kumano-bus",
+      "name": "熊野古道発・和歌山駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "kumano-area",
+        "wakayama-sta"
+      ]
+    },
+    {
+      "id": "miyajima-ferry-out",
+      "routeId": "miyajima-ferry",
+      "name": "広島駅発・宮島行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "hiroshima-sta",
+        "miyajima-area"
+      ]
+    },
+    {
+      "id": "miyajima-ferry-back",
+      "routeId": "miyajima-ferry",
+      "name": "宮島発・広島駅行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "miyajima-area",
+        "hiroshima-sta"
+      ]
+    },
+    {
+      "id": "konpira-bus-out",
+      "routeId": "konpira-bus",
+      "name": "高松駅発・金刀比羅宮行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "takamatsu-sta",
+        "konpira-area"
+      ]
+    },
+    {
+      "id": "konpira-bus-back",
+      "routeId": "konpira-bus",
+      "name": "金刀比羅宮発・高松駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "konpira-area",
+        "takamatsu-sta"
+      ]
+    },
+    {
+      "id": "kumamoto-airport-bus-out",
+      "routeId": "kumamoto-airport-bus",
+      "name": "熊本駅発・阿蘇くまもと空港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "kumamoto-sta",
+        "kumamoto-airport"
+      ]
+    },
+    {
+      "id": "kumamoto-airport-bus-back",
+      "routeId": "kumamoto-airport-bus",
+      "name": "阿蘇くまもと空港発・熊本駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "kumamoto-airport",
+        "kumamoto-sta"
+      ]
+    },
+    {
+      "id": "kagoshima-airport-bus-out",
+      "routeId": "kagoshima-airport-bus",
+      "name": "鹿児島中央駅発・鹿児島空港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "kagoshima-chuo-sta",
+        "kagoshima-airport"
+      ]
+    },
+    {
+      "id": "kagoshima-airport-bus-back",
+      "routeId": "kagoshima-airport-bus",
+      "name": "鹿児島空港発・鹿児島中央駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "kagoshima-airport",
+        "kagoshima-chuo-sta"
+      ]
+    },
+    {
+      "id": "takachiho-bus-out",
+      "routeId": "takachiho-bus",
+      "name": "阿蘇駅発・高千穂峡行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "aso-sta",
+        "takachiho-area"
+      ]
+    },
+    {
+      "id": "takachiho-bus-back",
+      "routeId": "takachiho-bus",
+      "name": "高千穂峡発・阿蘇駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "takachiho-area",
+        "aso-sta"
+      ]
+    },
+    {
+      "id": "yakushima-ferry-out",
+      "routeId": "yakushima-ferry",
+      "name": "鹿児島港発・屋久島行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "kagoshima-port",
+        "yakushima-area"
+      ]
+    },
+    {
+      "id": "yakushima-ferry-back",
+      "routeId": "yakushima-ferry",
+      "name": "屋久島発・鹿児島港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "yakushima-area",
+        "kagoshima-port"
+      ]
+    },
+    {
+      "id": "sakurajima-ferry-out",
+      "routeId": "sakurajima-ferry",
+      "name": "鹿児島港発・桜島行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "kagoshima-port",
+        "sakurai-area"
+      ]
+    },
+    {
+      "id": "sakurajima-ferry-back",
+      "routeId": "sakurajima-ferry",
+      "name": "桜島発・鹿児島港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "sakurai-area",
+        "kagoshima-port"
+      ]
+    },
+    {
+      "id": "naha-port-bus-out",
+      "routeId": "naha-port-bus",
+      "name": "県庁前駅発・那覇港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "naha-kencho-sta",
+        "naha-port"
+      ]
+    },
+    {
+      "id": "naha-port-bus-back",
+      "routeId": "naha-port-bus",
+      "name": "那覇港発・県庁前駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "naha-port",
+        "naha-kencho-sta"
+      ]
+    },
+    {
+      "id": "okinawa-tour-bus-out",
+      "routeId": "okinawa-tour-bus",
+      "name": "那覇空港（那覇空港駅）発・名護・本部（沖縄北部観光拠点）行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "naha-airport",
+        "nago-area"
+      ]
+    },
+    {
+      "id": "okinawa-tour-bus-back",
+      "routeId": "okinawa-tour-bus",
+      "name": "名護・本部（沖縄北部観光拠点）発・那覇空港（那覇空港駅）行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "nago-area",
+        "naha-airport"
+      ]
+    },
+    {
+      "id": "ishigaki-flight-out",
+      "routeId": "ishigaki-flight",
+      "name": "那覇空港（那覇空港駅）発・石垣島行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "naha-airport",
+        "ishigaki-area"
+      ]
+    },
+    {
+      "id": "ishigaki-flight-back",
+      "routeId": "ishigaki-flight",
+      "name": "石垣島発・那覇空港（那覇空港駅）行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "ishigaki-area",
+        "naha-airport"
+      ]
+    },
+    {
+      "id": "miyako-flight-out",
+      "routeId": "miyako-flight",
+      "name": "那覇空港（那覇空港駅）発・宮古島行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "naha-airport",
+        "miyakojima-area"
+      ]
+    },
+    {
+      "id": "miyako-flight-back",
+      "routeId": "miyako-flight",
+      "name": "宮古島発・那覇空港（那覇空港駅）行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "miyakojima-area",
+        "naha-airport"
+      ]
+    },
+    {
+      "id": "komatsu-airport-bus-out",
+      "routeId": "komatsu-airport-bus",
+      "name": "金沢駅発・小松空港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "kanazawa-sta",
+        "komatsu-sta",
+        "komatsu-airport"
+      ]
+    },
+    {
+      "id": "komatsu-airport-bus-back",
+      "routeId": "komatsu-airport-bus",
+      "name": "小松空港発・金沢駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "komatsu-airport",
+        "komatsu-sta",
+        "kanazawa-sta"
+      ]
+    },
+    {
+      "id": "echizen-bus-out",
+      "routeId": "echizen-bus",
+      "name": "福井駅発・東尋坊・三国行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "fukui-sta",
+        "echizen-area"
+      ]
+    },
+    {
+      "id": "echizen-bus-back",
+      "routeId": "echizen-bus",
+      "name": "東尋坊・三国発・福井駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "echizen-area",
+        "fukui-sta"
+      ]
+    },
+    {
+      "id": "kusatsu-bus-out",
+      "routeId": "kusatsu-bus",
+      "name": "長野原草津口駅発・草津温泉行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "naganohara-kusatsuguchi-sta",
+        "kusatsu-area"
+      ]
+    },
+    {
+      "id": "kusatsu-bus-back",
+      "routeId": "kusatsu-bus",
+      "name": "草津温泉発・長野原草津口駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "kusatsu-area",
+        "naganohara-kusatsuguchi-sta"
+      ]
+    },
+    {
+      "id": "karuizawa-bus-out",
+      "routeId": "karuizawa-bus",
+      "name": "横川駅発・軽井沢駅行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "yokokawa-sta",
+        "karuizawa-sta"
+      ]
+    },
+    {
+      "id": "karuizawa-bus-back",
+      "routeId": "karuizawa-bus",
+      "name": "軽井沢駅発・横川駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "karuizawa-sta",
+        "yokokawa-sta"
+      ]
+    },
+    {
+      "id": "ginzan-bus-out",
+      "routeId": "ginzan-bus",
+      "name": "新庄駅発・銀山温泉行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "shinjo-sta",
+        "ginzan-area"
+      ]
+    },
+    {
+      "id": "ginzan-bus-back",
+      "routeId": "ginzan-bus",
+      "name": "銀山温泉発・新庄駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "ginzan-area",
+        "shinjo-sta"
+      ]
+    },
+    {
+      "id": "ouchijuku-bus-out",
+      "routeId": "ouchijuku-bus",
+      "name": "会津若松駅発・大内宿行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "aizuwakamatsu-sta",
+        "ouchijuku-area"
+      ]
+    },
+    {
+      "id": "ouchijuku-bus-back",
+      "routeId": "ouchijuku-bus",
+      "name": "大内宿発・会津若松駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "ouchijuku-area",
+        "aizuwakamatsu-sta"
+      ]
+    },
+    {
+      "id": "kurobe-access-out",
+      "routeId": "kurobe-access",
+      "name": "黒部宇奈月温泉駅発・宇奈月温泉行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "kurobe-unazukionsen-sta",
+        "unazuki-onsen-area"
+      ]
+    },
+    {
+      "id": "kurobe-access-back",
+      "routeId": "kurobe-access",
+      "name": "宇奈月温泉発・黒部宇奈月温泉駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "unazuki-onsen-area",
+        "kurobe-unazukionsen-sta"
+      ]
+    },
+    {
+      "id": "shimizu-port-access-out",
+      "routeId": "shimizu-port-access",
+      "name": "清水駅発・清水港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "shimizu-sta",
+        "shimizu-port"
+      ]
+    },
+    {
+      "id": "shimizu-port-access-back",
+      "routeId": "shimizu-port-access",
+      "name": "清水港発・清水駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "shimizu-port",
+        "shimizu-sta"
+      ]
+    },
+    {
+      "id": "shimizu-toi-ferry-out",
+      "routeId": "shimizu-toi-ferry",
+      "name": "清水港発・土肥港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "shimizu-port",
+        "toi-port"
+      ]
+    },
+    {
+      "id": "shimizu-toi-ferry-back",
+      "routeId": "shimizu-toi-ferry",
+      "name": "土肥港発・清水港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "toi-port",
+        "shimizu-port"
+      ]
+    },
+    {
+      "id": "nagoya-port-access-out",
+      "routeId": "nagoya-port-access",
+      "name": "名古屋駅発・名古屋港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "nagoya-sta",
+        "nagoya-port"
+      ]
+    },
+    {
+      "id": "nagoya-port-access-back",
+      "routeId": "nagoya-port-access",
+      "name": "名古屋港発・名古屋駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "nagoya-port",
+        "nagoya-sta"
+      ]
+    },
+    {
+      "id": "nagoya-sendai-tomakomai-ferry-out",
+      "routeId": "nagoya-sendai-tomakomai-ferry",
+      "name": "名古屋港発・苫小牧港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "nagoya-port",
+        "sendai-port",
+        "tomakomai-port"
+      ]
+    },
+    {
+      "id": "nagoya-sendai-tomakomai-ferry-back",
+      "routeId": "nagoya-sendai-tomakomai-ferry",
+      "name": "苫小牧港発・名古屋港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "tomakomai-port",
+        "sendai-port",
+        "nagoya-port"
+      ]
+    },
+    {
+      "id": "tsuruga-port-access-out",
+      "routeId": "tsuruga-port-access",
+      "name": "敦賀駅発・敦賀港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "tsuruga-sta",
+        "tsuruga-port"
+      ]
+    },
+    {
+      "id": "tsuruga-port-access-back",
+      "routeId": "tsuruga-port-access",
+      "name": "敦賀港発・敦賀駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "tsuruga-port",
+        "tsuruga-sta"
+      ]
+    },
+    {
+      "id": "tsuruga-tomakomai-ferry-out",
+      "routeId": "tsuruga-tomakomai-ferry",
+      "name": "敦賀港発・苫小牧港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "tsuruga-port",
+        "tomakomai-port"
+      ]
+    },
+    {
+      "id": "tsuruga-tomakomai-ferry-back",
+      "routeId": "tsuruga-tomakomai-ferry",
+      "name": "苫小牧港発・敦賀港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "tomakomai-port",
+        "tsuruga-port"
+      ]
+    },
+    {
+      "id": "fushiki-toyama-port-access-out",
+      "routeId": "fushiki-toyama-port-access",
+      "name": "高岡駅発・伏木富山港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "takaoka-sta",
+        "fushiki-toyama-port"
+      ]
+    },
+    {
+      "id": "fushiki-toyama-port-access-back",
+      "routeId": "fushiki-toyama-port-access",
+      "name": "伏木富山港発・高岡駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "fushiki-toyama-port",
+        "takaoka-sta"
+      ]
+    },
+    {
+      "id": "kanazawa-port-access-out",
+      "routeId": "kanazawa-port-access",
+      "name": "金沢駅発・金沢港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "kanazawa-sta",
+        "kanazawa-port"
+      ]
+    },
+    {
+      "id": "kanazawa-port-access-back",
+      "routeId": "kanazawa-port-access",
+      "name": "金沢港発・金沢駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "kanazawa-port",
+        "kanazawa-sta"
+      ]
+    },
+    {
+      "id": "kamikochi-bus-out",
+      "routeId": "kamikochi-bus",
+      "name": "松本駅発・上高地行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "matsumoto-sta",
+        "kamikochi-area"
+      ]
+    },
+    {
+      "id": "kamikochi-bus-back",
+      "routeId": "kamikochi-bus",
+      "name": "上高地発・松本駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "kamikochi-area",
+        "matsumoto-sta"
+      ]
+    },
+    {
+      "id": "togakushi-access-out",
+      "routeId": "togakushi-access",
+      "name": "長野駅発・戸隠神社行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "nagano-sta",
+        "togakushi-area"
+      ]
+    },
+    {
+      "id": "togakushi-access-back",
+      "routeId": "togakushi-access",
+      "name": "戸隠神社発・長野駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "togakushi-area",
+        "nagano-sta"
+      ]
+    },
+    {
+      "id": "shin-hotaka-access-out",
+      "routeId": "shin-hotaka-access",
+      "name": "高山駅発・新穂高ロープウェイ行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "takayama-sta",
+        "shin-hotaka-area"
+      ]
+    },
+    {
+      "id": "shin-hotaka-access-back",
+      "routeId": "shin-hotaka-access",
+      "name": "新穂高ロープウェイ発・高山駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "shin-hotaka-area",
+        "takayama-sta"
+      ]
+    },
+    {
+      "id": "iwami-ginzan-access-out",
+      "routeId": "iwami-ginzan-access",
+      "name": "仁万駅発・石見銀山行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "rail-1170124",
+        "iwami-ginzan-area"
+      ]
+    },
+    {
+      "id": "iwami-ginzan-access-back",
+      "routeId": "iwami-ginzan-access",
+      "name": "石見銀山発・仁万駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "iwami-ginzan-area",
+        "rail-1170124"
+      ]
+    },
+    {
+      "id": "yokohama-port-access-out",
+      "routeId": "yokohama-port-access",
+      "name": "横浜駅発・横浜港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "yokohama-sta",
+        "yokohama-port"
+      ]
+    },
+    {
+      "id": "yokohama-port-access-back",
+      "routeId": "yokohama-port-access",
+      "name": "横浜港発・横浜駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "yokohama-port",
+        "yokohama-sta"
+      ]
+    },
+    {
+      "id": "osaka-port-access-out",
+      "routeId": "osaka-port-access",
+      "name": "大阪駅発・大阪港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "osaka-sta",
+        "osaka-port"
+      ]
+    },
+    {
+      "id": "osaka-port-access-back",
+      "routeId": "osaka-port-access",
+      "name": "大阪港発・大阪駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "osaka-port",
+        "osaka-sta"
+      ]
+    },
+    {
+      "id": "shimonoseki-port-access-out",
+      "routeId": "shimonoseki-port-access",
+      "name": "下関駅発・下関港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "shimonoseki-sta",
+        "shimonoseki-port"
+      ]
+    },
+    {
+      "id": "shimonoseki-port-access-back",
+      "routeId": "shimonoseki-port-access",
+      "name": "下関港発・下関駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "shimonoseki-port",
+        "shimonoseki-sta"
+      ]
+    },
+    {
+      "id": "takamatsu-port-access-out",
+      "routeId": "takamatsu-port-access",
+      "name": "高松駅発・高松港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "takamatsu-sta",
+        "takamatsu-port"
+      ]
+    },
+    {
+      "id": "takamatsu-port-access-back",
+      "routeId": "takamatsu-port-access",
+      "name": "高松港発・高松駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "takamatsu-port",
+        "takamatsu-sta"
+      ]
+    },
+    {
+      "id": "hakata-port-access-out",
+      "routeId": "hakata-port-access",
+      "name": "博多駅発・博多港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "hakata-sta",
+        "hakata-port"
+      ]
+    },
+    {
+      "id": "hakata-port-access-back",
+      "routeId": "hakata-port-access",
+      "name": "博多港発・博多駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "hakata-port",
+        "hakata-sta"
+      ]
+    },
+    {
+      "id": "izumo-airport-bus-out",
+      "routeId": "izumo-airport-bus",
+      "name": "松江駅発・出雲縁結び空港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "matsue-sta",
+        "izumo-airport"
+      ]
+    },
+    {
+      "id": "izumo-airport-bus-back",
+      "routeId": "izumo-airport-bus",
+      "name": "出雲縁結び空港発・松江駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "izumo-airport",
+        "matsue-sta"
+      ]
+    },
+    {
+      "id": "hiroshima-airport-bus-out",
+      "routeId": "hiroshima-airport-bus",
+      "name": "広島駅発・広島空港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "hiroshima-sta",
+        "hiroshima-airport"
+      ]
+    },
+    {
+      "id": "hiroshima-airport-bus-back",
+      "routeId": "hiroshima-airport-bus",
+      "name": "広島空港発・広島駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "hiroshima-airport",
+        "hiroshima-sta"
+      ]
+    },
+    {
+      "id": "kagoshima-port-access-out",
+      "routeId": "kagoshima-port-access",
+      "name": "鹿児島中央駅発・鹿児島港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "kagoshima-chuo-sta",
+        "kagoshima-port"
+      ]
+    },
+    {
+      "id": "kagoshima-port-access-back",
+      "routeId": "kagoshima-port-access",
+      "name": "鹿児島港発・鹿児島中央駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "kagoshima-port",
+        "kagoshima-chuo-sta"
+      ]
+    },
+    {
+      "id": "kagoshima-yakushima-ferry-out",
+      "routeId": "kagoshima-yakushima-ferry",
+      "name": "鹿児島港発・屋久島行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "kagoshima-port",
+        "yakushima-area"
+      ]
+    },
+    {
+      "id": "kagoshima-yakushima-ferry-back",
+      "routeId": "kagoshima-yakushima-ferry",
+      "name": "屋久島発・鹿児島港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "yakushima-area",
+        "kagoshima-port"
+      ]
+    },
+    {
+      "id": "haneda-naha-flight-out",
+      "routeId": "haneda-naha-flight",
+      "name": "羽田空港発・那覇空港（那覇空港駅）行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "haneda-airport",
+        "naha-airport"
+      ]
+    },
+    {
+      "id": "haneda-naha-flight-back",
+      "routeId": "haneda-naha-flight",
+      "name": "那覇空港（那覇空港駅）発・羽田空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "naha-airport",
+        "haneda-airport"
+      ]
+    },
+    {
+      "id": "kansai-naha-flight-out",
+      "routeId": "kansai-naha-flight",
+      "name": "関西国際空港発・那覇空港（那覇空港駅）行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "kansai-airport",
+        "naha-airport"
+      ]
+    },
+    {
+      "id": "kansai-naha-flight-back",
+      "routeId": "kansai-naha-flight",
+      "name": "那覇空港（那覇空港駅）発・関西国際空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "naha-airport",
+        "kansai-airport"
+      ]
+    },
+    {
+      "id": "fukuoka-naha-flight-out",
+      "routeId": "fukuoka-naha-flight",
+      "name": "福岡空港発・那覇空港（那覇空港駅）行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "fukuoka-airport",
+        "naha-airport"
+      ]
+    },
+    {
+      "id": "fukuoka-naha-flight-back",
+      "routeId": "fukuoka-naha-flight",
+      "name": "那覇空港（那覇空港駅）発・福岡空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "naha-airport",
+        "fukuoka-airport"
+      ]
+    },
+    {
+      "id": "takamatsu-airport-bus-out",
+      "routeId": "takamatsu-airport-bus",
+      "name": "高松駅発・高松空港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "takamatsu-sta",
+        "takamatsu-airport"
+      ]
+    },
+    {
+      "id": "takamatsu-airport-bus-back",
+      "routeId": "takamatsu-airport-bus",
+      "name": "高松空港発・高松駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "takamatsu-airport",
+        "takamatsu-sta"
+      ]
+    },
+    {
+      "id": "matsuyama-airport-bus-out",
+      "routeId": "matsuyama-airport-bus",
+      "name": "松山駅発・松山空港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "matsuyama-sta",
+        "matsuyama-airport"
+      ]
+    },
+    {
+      "id": "matsuyama-airport-bus-back",
+      "routeId": "matsuyama-airport-bus",
+      "name": "松山空港発・松山駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "matsuyama-airport",
+        "matsuyama-sta"
       ]
     }
   ]
