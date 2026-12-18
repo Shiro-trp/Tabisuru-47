@@ -4716,26 +4716,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-1wik3nc",
-          "name": "一関市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-i1oik2",
-          "name": "岩手県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-kuejj2",
           "name": "一関市の自然・景観スポット",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -8306,16 +8286,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-15mz3u0",
-          "name": "静岡市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-h8lk50",
           "name": "静岡県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -8514,16 +8484,6 @@
       "areaType": "urban",
       "targetCount": 10,
       "attractions": [
-        {
-          "id": "auto-60eqqp",
-          "name": "名古屋市の名所めぐり",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "周辺の見どころを巡るための自動生成候補。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
         {
           "id": "auto-i6n6ie",
           "name": "名古屋市周辺の散策エリア",
@@ -10843,16 +10803,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-1u2iegx",
-          "name": "北九州市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-duuxyt",
           "name": "福岡県の歴史・文化に触れる",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -11107,26 +11057,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-1o93j3x",
-          "name": "長崎市の地域文化スポット",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域の文化や暮らしに触れる散策候補。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-1u0qhpq",
-          "name": "長崎市の名所めぐり",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "周辺の見どころを巡るための自動生成候補。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-18zopy9",
           "name": "長崎市周辺の散策エリア",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -11286,16 +11216,6 @@
       "areaType": "urban",
       "targetCount": 10,
       "attractions": [
-        {
-          "id": "auto-su3sy1",
-          "name": "熊本市の自然・景観スポット",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "周辺の公園や景観を楽しむ散策候補。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
         {
           "id": "auto-1ttt6as",
           "name": "熊本市の地域文化スポット",
@@ -11623,16 +11543,6 @@
       "targetCount": 10,
       "attractions": [
         {
-          "id": "auto-1hvot0r",
-          "name": "鹿児島市の自然・景観スポット",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "周辺の公園や景観を楽しむ散策候補。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
           "id": "auto-1vk0v1u",
           "name": "鹿児島市の地域文化スポット",
           "access": "拠点周辺（詳細は現地案内を確認）",
@@ -11661,17 +11571,6 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
-        },
-        {
-          "id": "attr-9t7cnt",
-          "name": "仙巌園",
-          "category": "観光地",
-          "access": "鹿児島中央駅からJR・バス",
-          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
-          "duration": 60,
-          "cost": 0,
-          "source": "curated",
-          "missionEligible": true
         },
         {
           "id": "foodexp-142zfun",
@@ -27971,26 +27870,6 @@
           "cost": 0,
           "source": "registered",
           "missionEligible": true
-        },
-        {
-          "id": "auto-4w6lak",
-          "name": "橿原市の中心市街地散策",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "駅周辺や商店街を歩き、地域の日常の風景を楽しむ。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
-        },
-        {
-          "id": "auto-wvoseh",
-          "name": "奈良県の歴史・文化に触れる",
-          "access": "拠点周辺（詳細は現地案内を確認）",
-          "description": "地域に受け継がれる歴史や文化を探す街歩き。",
-          "duration": 40,
-          "cost": 0,
-          "source": "auto",
-          "missionEligible": false
         },
         {
           "id": "auto-1i2ntia",
