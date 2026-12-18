@@ -11394,6 +11394,296 @@
         "kumamoto-sta",
         "kagoshima-chuo-sta"
       ]
+    },
+    {
+      "id": "limited-hokuto-route",
+      "name": "特急北斗",
+      "type": "rail",
+      "stops": [
+        "sapporo-sta",
+        "tomakomai-sta",
+        "noboribetsu-sta",
+        "oshimambe-sta",
+        "shin-hakodate-hokuto-sta",
+        "hakodate-sta"
+      ]
+    },
+    {
+      "id": "limited-soya-route",
+      "name": "特急宗谷",
+      "type": "rail",
+      "stops": [
+        "sapporo-sta",
+        "asahikawa-sta",
+        "nayoro-sta",
+        "wakkanai-sta"
+      ]
+    },
+    {
+      "id": "limited-okhotsk-route",
+      "name": "特急オホーツク",
+      "type": "rail",
+      "stops": [
+        "sapporo-sta",
+        "asahikawa-sta",
+        "engaru-sta",
+        "kitami-sta",
+        "abashiri-sta"
+      ]
+    },
+    {
+      "id": "limited-kamui-route",
+      "name": "特急カムイ・ライラック",
+      "type": "rail",
+      "stops": [
+        "sapporo-sta",
+        "asahikawa-sta"
+      ]
+    },
+    {
+      "id": "limited-azusa-route",
+      "name": "中央線特急（あずさ）",
+      "type": "rail",
+      "stops": [
+        "tokyo-sta",
+        "shinjuku-sta",
+        "hachioji-sta",
+        "otsuki-sta",
+        "kofu-sta",
+        "rail-1131139",
+        "shiojiri-sta",
+        "matsumoto-sta"
+      ]
+    },
+    {
+      "id": "limited-shinano-route",
+      "name": "中央西線・篠ノ井線特急（しなの）",
+      "type": "rail",
+      "stops": [
+        "nagoya-sta",
+        "gifu-sta",
+        "nakatsugawa-sta",
+        "rail-1141131",
+        "shiojiri-sta",
+        "matsumoto-sta",
+        "nagano-sta"
+      ]
+    },
+    {
+      "id": "limited-hitachi-route",
+      "name": "常磐線特急（ひたち・ときわ）",
+      "type": "rail",
+      "stops": [
+        "tokyo-sta",
+        "ueno-sta",
+        "kashiwa-sta",
+        "tsuchiura-sta",
+        "mito-sta",
+        "hitachi-sta",
+        "iwaki-sta"
+      ]
+    },
+    {
+      "id": "limited-inaho-route",
+      "name": "羽越本線特急（いなほ）",
+      "type": "rail",
+      "stops": [
+        "niigata-sta",
+        "shibata-sta",
+        "murakami-sta",
+        "rail-1121425",
+        "tsuruoka-sta",
+        "sakata-sta",
+        "rail-1121450",
+        "akita-sta"
+      ]
+    },
+    {
+      "id": "limited-shirasagi-route",
+      "name": "特急しらさぎ",
+      "type": "rail",
+      "stops": [
+        "nagoya-sta",
+        "gifu-sta",
+        "ogaki-sta",
+        "rail-100215",
+        "tsuruga-sta"
+      ]
+    },
+    {
+      "id": "limited-thunderbird-route",
+      "name": "特急サンダーバード",
+      "type": "rail",
+      "stops": [
+        "osaka-sta",
+        "kyoto-sta",
+        "tsuruga-sta"
+      ]
+    },
+    {
+      "id": "limited-hida-route",
+      "name": "高山本線特急（ひだ）",
+      "type": "rail",
+      "stops": [
+        "nagoya-sta",
+        "gifu-sta",
+        "mino-ota-sta",
+        "gero-sta",
+        "takayama-sta"
+      ]
+    },
+    {
+      "id": "limited-nanki-route",
+      "name": "紀勢本線特急（南紀）",
+      "type": "rail",
+      "stops": [
+        "nagoya-sta",
+        "tsu-sta",
+        "rail-1151008",
+        "rail-1151021",
+        "rail-1151025",
+        "rail-1151034",
+        "rail-1151041"
+      ]
+    },
+    {
+      "id": "limited-kuroshio-route",
+      "name": "紀勢本線特急（くろしお）",
+      "type": "rail",
+      "stops": [
+        "shin-osaka-sta",
+        "tennoji-sta",
+        "wakayama-sta",
+        "rail-1163938",
+        "rail-1163929",
+        "rail-1163926",
+        "rail-1163907",
+        "rail-1151041"
+      ]
+    },
+    {
+      "id": "limited-yakumo-route",
+      "name": "伯備線特急（やくも）",
+      "type": "rail",
+      "stops": [
+        "okayama-sta",
+        "kurashiki-sta",
+        "rail-1170307",
+        "bitchu-takahashi-sta",
+        "rail-1163425",
+        "yonago-sta",
+        "matsue-sta",
+        "shinji-sta",
+        "izumoshi-sta"
+      ]
+    },
+    {
+      "id": "limited-superhakuto-route",
+      "name": "智頭急行・山陰方面特急（スーパーはくと）",
+      "type": "rail",
+      "stops": [
+        "kyoto-sta",
+        "osaka-sta",
+        "himeji-sta",
+        "rail-1160909",
+        "tottori-sta",
+        "kurayoshi-sta"
+      ]
+    },
+    {
+      "id": "limited-shiokaze-route",
+      "name": "予讃線特急（しおかぜ）",
+      "type": "rail",
+      "stops": [
+        "okayama-sta",
+        "rail-1180609",
+        "marugame-sta",
+        "tadotsu-sta",
+        "rail-1180621",
+        "rail-1180631",
+        "rail-1180633",
+        "imabari-sta",
+        "matsuyama-sta"
+      ]
+    },
+    {
+      "id": "limited-nanpu-route",
+      "name": "土讃線特急（南風）",
+      "type": "rail",
+      "stops": [
+        "okayama-sta",
+        "rail-1180609",
+        "marugame-sta",
+        "tadotsu-sta",
+        "rail-1180111",
+        "rail-1180116",
+        "tosayamada-sta",
+        "gomen-sta",
+        "kochi-sta"
+      ]
+    },
+    {
+      "id": "limited-sonic-route",
+      "name": "日豊本線特急（ソニック）",
+      "type": "rail",
+      "stops": [
+        "hakata-sta",
+        "kokura-sta",
+        "yukuhashi-sta",
+        "beppu-sta",
+        "oita-sta"
+      ]
+    },
+    {
+      "id": "limited-nichirin-route",
+      "name": "日豊本線特急（にちりん）",
+      "type": "rail",
+      "stops": [
+        "kokura-sta",
+        "yukuhashi-sta",
+        "beppu-sta",
+        "oita-sta",
+        "rail-1190660",
+        "rail-1190711",
+        "rail-1190716",
+        "miyazaki-sta"
+      ]
+    },
+    {
+      "id": "limited-kirishima-route",
+      "name": "日豊本線特急（きりしま）",
+      "type": "rail",
+      "stops": [
+        "kagoshima-chuo-sta",
+        "kirishima-jingu-sta",
+        "rail-1190739",
+        "miyazaki-sta"
+      ]
+    },
+    {
+      "id": "limited-relay-kamome-route",
+      "name": "西九州方面特急（リレーかもめ）",
+      "type": "rail",
+      "stops": [
+        "hakata-sta",
+        "tosu-sta",
+        "rail-1190512",
+        "takeo-onsen-sta"
+      ]
+    },
+    {
+      "id": "limited-midori-route",
+      "name": "佐世保線特急（みどり）",
+      "type": "rail",
+      "stops": [
+        "hakata-sta",
+        "tosu-sta",
+        "rail-1190512",
+        "takeo-onsen-sta",
+        "rail-1191809",
+        "rail-1191811",
+        "sasebo-sta"
+      ]
     }
   ],
   "coordinateNote": "緯度・経度は地図表示用の概略座標。観光拠点は代表位置。 追加駅の座標はstation_databaseの駅データを参照。",
