@@ -5752,6 +5752,106 @@
         "iwakiri-sta"
       ],
       "direction": "back"
+    },
+    {
+      "id": "tokaido-rapid-toyohashi-ogaki",
+      "routeId": "tokaido-sanyo-mainline",
+      "name": "豊橋駅発・大垣駅行（快速）",
+      "kind": "rapid",
+      "direction": "out",
+      "startOffsetMinutes": 10,
+      "stops": [
+        "toyohashi-sta",
+        "rail-1150219",
+        "nagoya-sta",
+        "gifu-sta",
+        "ogaki-sta"
+      ]
+    },
+    {
+      "id": "tokaido-rapid-ogaki-toyohashi",
+      "routeId": "tokaido-sanyo-mainline",
+      "name": "大垣駅発・豊橋駅行（快速）",
+      "kind": "rapid",
+      "direction": "back",
+      "startOffsetMinutes": 10,
+      "stops": [
+        "ogaki-sta",
+        "gifu-sta",
+        "nagoya-sta",
+        "rail-1150219",
+        "toyohashi-sta"
+      ]
+    },
+    {
+      "id": "tokaido-newrapid-toyohashi-maibara",
+      "routeId": "tokaido-sanyo-mainline",
+      "name": "豊橋駅発・米原駅行（新快速）",
+      "kind": "new-rapid",
+      "direction": "out",
+      "startOffsetMinutes": 20,
+      "stops": [
+        "toyohashi-sta",
+        "rail-1150219",
+        "nagoya-sta",
+        "gifu-sta",
+        "ogaki-sta",
+        "rail-100215"
+      ]
+    },
+    {
+      "id": "tokaido-newrapid-maibara-toyohashi",
+      "routeId": "tokaido-sanyo-mainline",
+      "name": "米原駅発・豊橋駅行（新快速）",
+      "kind": "new-rapid",
+      "direction": "back",
+      "startOffsetMinutes": 20,
+      "stops": [
+        "rail-100215",
+        "ogaki-sta",
+        "gifu-sta",
+        "nagoya-sta",
+        "rail-1150219",
+        "toyohashi-sta"
+      ]
+    },
+    {
+      "id": "sanyo-newrapid-maibara-himeji",
+      "routeId": "tokaido-sanyo-mainline",
+      "name": "米原駅発・姫路駅行（新快速）",
+      "kind": "new-rapid",
+      "direction": "out",
+      "startOffsetMinutes": 35,
+      "stops": [
+        "rail-100215",
+        "rail-1160102",
+        "rail-1160107",
+        "rail-1151111",
+        "kyoto-sta",
+        "osaka-sta",
+        "rail-1160303",
+        "kobe-sta",
+        "himeji-sta"
+      ]
+    },
+    {
+      "id": "sanyo-newrapid-himeji-maibara",
+      "routeId": "tokaido-sanyo-mainline",
+      "name": "姫路駅発・米原駅行（新快速）",
+      "kind": "new-rapid",
+      "direction": "back",
+      "startOffsetMinutes": 35,
+      "stops": [
+        "himeji-sta",
+        "kobe-sta",
+        "rail-1160303",
+        "osaka-sta",
+        "kyoto-sta",
+        "rail-1151111",
+        "rail-1160107",
+        "rail-1160102",
+        "rail-100215"
+      ]
     }
   ]
 }
