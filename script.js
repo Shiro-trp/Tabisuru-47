@@ -424,7 +424,7 @@ const transportServicesReady = fetch("data/transport-services.json")
 
 /* Playable station/town prototype */
 const demoGame = {
-  station: { name:"長岡駅", prefecture:"新潟県", city:"長岡市", region:"北陸", type:"地方都市の主要駅" },
+  station: { id:null, name:"開始地点未設定", prefecture:"", city:"", region:"", type:"" },
   money: 100000, stamina: 100, fullness: 10, minutes: 6 * 60,
   selectedRegion: "北陸",
   mission: "新潟県内の観光地を1か所訪問する"
