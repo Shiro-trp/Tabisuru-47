@@ -917,7 +917,6 @@
         "hon-shiogama-sta",
         "matsushima-kaigan-sta",
         "takagimachi-sta",
-        "nobiru-sta",
         "yamoto-sta",
         "ishinomaki-sta"
       ],
@@ -931,7 +930,6 @@
       "stops": [
         "ishinomaki-sta",
         "yamoto-sta",
-        "nobiru-sta",
         "takagimachi-sta",
         "matsushima-kaigan-sta",
         "hon-shiogama-sta",
@@ -1129,8 +1127,6 @@
       "stops": [
         "sendai-sta",
         "natori-sta",
-        "morisekinoshita-sta",
-        "mitazono-sta",
         "sendai-airport"
       ],
       "direction": "out"
@@ -1142,8 +1138,6 @@
       "kind": "local",
       "stops": [
         "sendai-airport",
-        "mitazono-sta",
-        "morisekinoshita-sta",
         "natori-sta",
         "sendai-sta"
       ],
@@ -5695,7 +5689,6 @@
       "kind": "local",
       "stops": [
         "sendai-sta",
-        "kita-sendai-sta",
         "ayashi-sta",
         "sakunami-sta",
         "yamadera-sta",
@@ -5713,7 +5706,6 @@
         "yamadera-sta",
         "sakunami-sta",
         "ayashi-sta",
-        "kita-sendai-sta",
         "sendai-sta"
       ],
       "direction": "back"
@@ -5725,13 +5717,9 @@
       "kind": "rapid",
       "stops": [
         "sendai-sta",
-        "higashi-sendai-sta",
         "iwakiri-sta",
-        "rikuzen-sanno-sta",
-        "kokufu-tagajo-sta",
         "shiogama-sta",
         "takagimachi-sta",
-        "nobiru-sta",
         "yamoto-sta",
         "ishinomaki-sta"
       ],
@@ -5745,13 +5733,9 @@
       "stops": [
         "ishinomaki-sta",
         "yamoto-sta",
-        "nobiru-sta",
         "takagimachi-sta",
         "shiogama-sta",
-        "kokufu-tagajo-sta",
-        "rikuzen-sanno-sta",
         "iwakiri-sta",
-        "higashi-sendai-sta",
         "sendai-sta"
       ],
       "direction": "back"
@@ -5763,7 +5747,6 @@
       "kind": "local",
       "stops": [
         "iwakiri-sta",
-        "shin-rifu-sta",
         "rifu-sta"
       ],
       "direction": "out"
@@ -5775,7 +5758,6 @@
       "kind": "local",
       "stops": [
         "rifu-sta",
-        "shin-rifu-sta",
         "iwakiri-sta"
       ],
       "direction": "back"
