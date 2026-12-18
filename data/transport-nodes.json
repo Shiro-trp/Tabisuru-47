@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。路線は主要駅を中心にゲーム用に簡略化。実際の時刻・運賃・運行状況を示すものではない。 磐越西線の主要拠点を補完し、盛岡以北の旧東北本線区間をIGRいわて銀河鉄道・青い森鉄道に分離。 国内ハブ空港間の幹線と地方空港から最寄りハブへの航空路線を追加。",
+  "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。路線は主要駅を中心にゲーム用に簡略化。実際の時刻・運賃・運行状況を示すものではない。 磐越西線の主要拠点を補完し、盛岡以北の旧東北本線区間をIGRいわて銀河鉄道・青い森鉄道に分離。 国内ハブ空港間の幹線と地方空港から最寄りハブへの航空路線を追加。 中央本線は塩尻駅を境に中央東線・中央西線の2区間に整理。羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線は連続区間を統合し、新幹線の地域別重複ルートを全線ルートへ統一。",
   "nodes": [
     {
       "id": "niigata-sta",
@@ -1791,7 +1791,7 @@
       "lines": [
         "新幹線各線",
         "山手線",
-        "中央線"
+        "中央本線（中央東線）"
       ],
       "lat": 35.681,
       "lon": 139.767
@@ -1806,8 +1806,8 @@
       "operator": "各鉄道事業者",
       "lines": [
         "山手線",
-        "中央線",
-        "私鉄各線"
+        "私鉄各線",
+        "中央本線（中央東線）"
       ],
       "lat": 35.69,
       "lon": 139.7
@@ -1852,8 +1852,8 @@
       "region": "関東",
       "operator": "各鉄道事業者",
       "lines": [
-        "中央線",
-        "横浜線"
+        "横浜線",
+        "中央本線（中央東線）"
       ],
       "lat": 35.656,
       "lon": 139.338
@@ -1897,8 +1897,8 @@
       "region": "中部",
       "operator": "各鉄道事業者",
       "lines": [
-        "中央本線",
-        "身延線"
+        "身延線",
+        "中央本線（中央東線）"
       ],
       "lat": 35.667,
       "lon": 138.569
@@ -2033,7 +2033,7 @@
       "lines": [
         "東海道新幹線",
         "東海道本線",
-        "中央本線"
+        "中央本線（中央西線）"
       ],
       "lat": 35.17,
       "lon": 136.882
@@ -4848,8 +4848,8 @@
       "region": "中部",
       "operator": "JR東日本・富士山麓電気鉄道",
       "lines": [
-        "中央本線",
-        "富士急行線"
+        "富士急行線",
+        "中央本線（中央東線）"
       ],
       "lat": 35.613,
       "lon": 138.942,
@@ -4915,8 +4915,9 @@
       "region": "中部",
       "operator": "JR東日本・JR東海",
       "lines": [
-        "中央本線",
-        "篠ノ井線"
+        "篠ノ井線",
+        "中央本線（中央東線）",
+        "中央本線（中央西線）"
       ],
       "lat": 36,
       "lon": 137.953,
@@ -5015,7 +5016,7 @@
       "region": "中部",
       "operator": "JR東海",
       "lines": [
-        "中央本線"
+        "中央本線（中央西線）"
       ],
       "lat": 35.49,
       "lon": 137.5,
@@ -5489,7 +5490,7 @@
       "region": "関東",
       "operator": "JR東日本",
       "lines": [
-        "JR中央本線(東京～塩尻)"
+        "中央本線（中央東線）"
       ],
       "lat": 35.617335,
       "lon": 139.1885,
@@ -5648,7 +5649,7 @@
       "region": "甲信",
       "operator": "JR東日本",
       "lines": [
-        "JR中央本線(東京～塩尻)"
+        "中央本線（中央東線）"
       ],
       "lat": 35.863808,
       "lon": 138.316351,
@@ -5663,7 +5664,7 @@
       "region": "甲信",
       "operator": "JR東日本",
       "lines": [
-        "JR中央本線(東京～塩尻)"
+        "中央本線（中央東線）"
       ],
       "lat": 35.657603,
       "lon": 138.634577,
@@ -5678,7 +5679,7 @@
       "region": "甲信",
       "operator": "JR東海",
       "lines": [
-        "JR中央本線(名古屋～塩尻)"
+        "中央本線（中央西線）"
       ],
       "lat": 35.843669,
       "lon": 137.69343,
@@ -5693,7 +5694,7 @@
       "region": "東海",
       "operator": "JR東海",
       "lines": [
-        "JR中央本線(名古屋～塩尻)"
+        "中央本線（中央西線）"
       ],
       "lat": 35.369081,
       "lon": 137.252017,
@@ -5738,7 +5739,7 @@
       "region": "東海",
       "operator": "JR東海",
       "lines": [
-        "JR中央本線(名古屋～塩尻)"
+        "中央本線（中央西線）"
       ],
       "lat": 35.26434,
       "lon": 137.043766,
@@ -5768,7 +5769,7 @@
       "region": "東海",
       "operator": "JR東海",
       "lines": [
-        "JR中央本線(名古屋～塩尻)"
+        "中央本線（中央西線）"
       ],
       "lat": 35.22982,
       "lon": 136.956285,
@@ -7596,9 +7597,7 @@
       "city": "諏訪市",
       "region": "甲信",
       "operator": "JR東日本",
-      "lines": [
-        "中央本線"
-      ],
+      "lines": [],
       "lat": 36.04676,
       "lon": 138.116265,
       "source": "https://postcode.teraren.com/stations/7551",
@@ -8191,7 +8190,6 @@
       "region": "甲信越",
       "operator": "JR東日本",
       "lines": [
-        "JR中央本線(東京～塩尻)",
         "JR飯田線(天竜峡～辰野)"
       ],
       "lat": 35.984565,
@@ -9159,7 +9157,9 @@
         "murakami-sta",
         "rail-1121425",
         "tsuruoka-sta",
-        "sakata-sta"
+        "sakata-sta",
+        "rail-1121450",
+        "akita-sta"
       ],
       "speedClass": "trunk"
     },
@@ -9255,19 +9255,6 @@
         "naoetsu-sta",
         "tokamachi-sta",
         "echigoyuzawa-sta"
-      ],
-      "speedClass": "trunk"
-    },
-    {
-      "id": "joetsu-shinkansen",
-      "name": "上越新幹線",
-      "type": "shinkansen",
-      "stops": [
-        "niigata-sta",
-        "tsubamesanjo-sta",
-        "nagaoka-sta",
-        "echigoyuzawa-sta",
-        "takasaki-sta"
       ],
       "speedClass": "trunk"
     },
@@ -9628,24 +9615,6 @@
       "speedClass": "trunk"
     },
     {
-      "id": "tohoku-shinkansen",
-      "name": "東北新幹線",
-      "type": "shinkansen",
-      "stops": [
-        "shin-aomori-sta",
-        "hachinohe-sta",
-        "iwate-morioka-sta",
-        "kitakami-sta",
-        "ichinoseki-sta",
-        "furukawa-sta",
-        "sendai-sta",
-        "fukushima-sta",
-        "koriyama-sta",
-        "shin-shirakawa-sta"
-      ],
-      "speedClass": "trunk"
-    },
-    {
       "id": "akita-shinkansen",
       "name": "秋田新幹線",
       "type": "shinkansen",
@@ -9686,7 +9655,9 @@
         "shiroishi-sta",
         "fukushima-sta",
         "koriyama-sta",
-        "shin-shirakawa-sta"
+        "shin-shirakawa-sta",
+        "kuroiso-sta",
+        "nasushiobara-sta"
       ],
       "speedClass": "trunk"
     },
@@ -9822,18 +9793,6 @@
       "speedClass": "local"
     },
     {
-      "id": "uetsu-tohoku",
-      "name": "羽越本線（東北方面）",
-      "type": "rail",
-      "stops": [
-        "akita-sta",
-        "rail-1121450",
-        "sakata-sta",
-        "tsuruoka-sta"
-      ],
-      "speedClass": "trunk"
-    },
-    {
       "id": "banetsu-east",
       "name": "磐越東線",
       "type": "rail",
@@ -9948,51 +9907,6 @@
       "speedClass": "trunk"
     },
     {
-      "id": "kanto-tohoku-shinkansen",
-      "name": "東北新幹線（関東）",
-      "type": "shinkansen",
-      "stops": [
-        "tokyo-sta",
-        "omiya-sta",
-        "oyama-sta",
-        "utsunomiya-sta",
-        "fukushima-sta"
-      ],
-      "speedClass": "trunk"
-    },
-    {
-      "id": "joetsu-shinkansen-kanto",
-      "name": "上越・北陸新幹線（関東）",
-      "type": "shinkansen",
-      "stops": [
-        "tokyo-sta",
-        "omiya-sta",
-        "kumagaya-sta",
-        "takasaki-sta",
-        "karuizawa-sta",
-        "nagano-sta"
-      ],
-      "speedClass": "trunk"
-    },
-    {
-      "id": "tokaido-shinkansen-central",
-      "name": "東海道新幹線（中部）",
-      "type": "shinkansen",
-      "stops": [
-        "tokyo-sta",
-        "shinagawa-sta",
-        "odawara-sta",
-        "atami-sta",
-        "mishima-sta",
-        "shizuoka-sta",
-        "kakegawa-sta",
-        "hamamatsu-sta",
-        "toyohashi-sta",
-        "nagoya-sta"
-      ],
-      "speedClass": "trunk"
-    },
-    {
       "id": "yamanote",
       "name": "山手線（主要駅）",
       "type": "rail",
@@ -10008,7 +9922,7 @@
     },
     {
       "id": "chuo-kanto",
-      "name": "中央本線（関東・中部）",
+      "name": "中央本線（中央東線）",
       "type": "rail",
       "stops": [
         "tokyo-sta",
@@ -10019,8 +9933,7 @@
         "rail-1131129",
         "kofu-sta",
         "rail-1131139",
-        "shiojiri-sta",
-        "matsumoto-sta"
+        "shiojiri-sta"
       ],
       "speedClass": "trunk"
     },
@@ -10169,33 +10082,6 @@
       "stops": [
         "nagoya-sta",
         "chubu-airport"
-      ],
-      "speedClass": "trunk"
-    },
-    {
-      "id": "kinki-shinkansen",
-      "name": "東海道・山陽新幹線（近畿）",
-      "type": "shinkansen",
-      "stops": [
-        "nagoya-sta",
-        "kyoto-sta",
-        "shin-osaka-sta",
-        "himeji-sta",
-        "okayama-sta"
-      ],
-      "speedClass": "trunk"
-    },
-    {
-      "id": "sanyo-shinkansen",
-      "name": "山陽新幹線",
-      "type": "shinkansen",
-      "stops": [
-        "shin-osaka-sta",
-        "himeji-sta",
-        "okayama-sta",
-        "fukuyama-sta",
-        "hiroshima-sta",
-        "shin-yamaguchi-sta"
       ],
       "speedClass": "trunk"
     },
@@ -10376,19 +10262,6 @@
       "stops": [
         "takamatsu-sta",
         "konpira-area"
-      ],
-      "speedClass": "trunk"
-    },
-    {
-      "id": "kyushu-shinkansen",
-      "name": "九州新幹線",
-      "type": "shinkansen",
-      "stops": [
-        "hakata-sta",
-        "shin-tosu-sta",
-        "kurume-sta",
-        "kumamoto-sta",
-        "kagoshima-chuo-sta"
       ],
       "speedClass": "trunk"
     },
@@ -10616,26 +10489,6 @@
       "speedClass": "trunk"
     },
     {
-      "id": "hokuriku-shinkansen-central",
-      "name": "北陸新幹線（北陸方面）",
-      "type": "shinkansen",
-      "stops": [
-        "ueda-sta",
-        "nagano-sta",
-        "iiyama-sta",
-        "itoigawa-sta",
-        "kurobe-unazukionsen-sta",
-        "toyama-sta",
-        "kanazawa-sta",
-        "kagaonsen-sta",
-        "awaraonsen-sta",
-        "fukui-sta",
-        "echizen-takefu-sta",
-        "tsuruga-sta"
-      ],
-      "speedClass": "trunk"
-    },
-    {
       "id": "komatsu-airport-bus",
       "name": "小松空港連絡バス",
       "type": "bus",
@@ -10845,31 +10698,6 @@
       "speedClass": "trunk"
     },
     {
-      "id": "tohoku-mainline-kanto",
-      "name": "東北本線（栃木県）",
-      "type": "rail",
-      "stops": [
-        "utsunomiya-sta",
-        "nasushiobara-sta",
-        "kuroiso-sta"
-      ],
-      "speedClass": "trunk"
-    },
-    {
-      "id": "tohoku-shinkansen-kanto",
-      "name": "東北新幹線（関東・栃木）",
-      "type": "shinkansen",
-      "stops": [
-        "tokyo-sta",
-        "omiya-sta",
-        "oyama-sta",
-        "utsunomiya-sta",
-        "nasushiobara-sta",
-        "fukushima-sta"
-      ],
-      "speedClass": "trunk"
-    },
-    {
       "id": "karasuyama-line",
       "name": "烏山線",
       "type": "rail",
@@ -11006,7 +10834,7 @@
     },
     {
       "id": "chuo-tokai",
-      "name": "中央本線（東海・中部）",
+      "name": "中央本線（中央西線）",
       "type": "rail",
       "stops": [
         "nagoya-sta",
@@ -11015,8 +10843,7 @@
         "rail-1141115",
         "nakatsugawa-sta",
         "rail-1141131",
-        "shiojiri-sta",
-        "matsumoto-sta"
+        "shiojiri-sta"
       ],
       "speedClass": "trunk"
     },
@@ -11189,7 +11016,12 @@
         "rail-1151021",
         "rail-1151025",
         "rail-1151034",
-        "rail-1151041"
+        "rail-1151041",
+        "rail-1163907",
+        "rail-1163926",
+        "rail-1163929",
+        "rail-1163938",
+        "wakayama-sta"
       ],
       "speedClass": "local"
     },
@@ -11265,20 +11097,6 @@
       "stops": [
         "rail-3100217",
         "rail-1163611"
-      ],
-      "speedClass": "trunk"
-    },
-    {
-      "id": "wakayama-kisei-line",
-      "name": "紀勢本線（きのくに線）",
-      "type": "rail",
-      "stops": [
-        "wakayama-sta",
-        "rail-1163938",
-        "rail-1163929",
-        "rail-1163926",
-        "rail-1163907",
-        "rail-1151041"
       ],
       "speedClass": "trunk"
     },
@@ -11383,7 +11201,8 @@
         "hofu-sta",
         "shin-yamaguchi-sta",
         "rail-100316",
-        "shimonoseki-sta"
+        "shimonoseki-sta",
+        "kokura-sta"
       ],
       "speedClass": "trunk"
     },
@@ -11454,20 +11273,6 @@
       "speedClass": "local"
     },
     {
-      "id": "chuo-line-east",
-      "name": "中央本線（東京〜松本）",
-      "type": "rail",
-      "stops": [
-        "tokyo-sta",
-        "kofu-sta",
-        "kamisuwa-sta",
-        "rail-1131150",
-        "shiojiri-sta",
-        "matsumoto-sta"
-      ],
-      "speedClass": "trunk"
-    },
-    {
       "id": "kawagoe-line-game",
       "name": "川越線（主要駅）",
       "type": "rail",
@@ -11494,18 +11299,6 @@
       "stops": [
         "hiroshima-sta",
         "kure-sta"
-      ],
-      "speedClass": "trunk"
-    },
-    {
-      "id": "yosan-line-west",
-      "name": "予讃線（主要駅）",
-      "type": "rail",
-      "stops": [
-        "matsuyama-sta",
-        "imabari-sta",
-        "rail-1180633",
-        "iyo-ozu-sta"
       ],
       "speedClass": "trunk"
     },
@@ -11698,16 +11491,6 @@
         "osaka-sta",
         "namba-sta",
         "tennoji-sta"
-      ],
-      "speedClass": "trunk"
-    },
-    {
-      "id": "sanyo-kanmon-rail",
-      "name": "山陽本線（下関〜小倉・関門トンネル）",
-      "type": "rail",
-      "stops": [
-        "shimonoseki-sta",
-        "kokura-sta"
       ],
       "speedClass": "trunk"
     },
