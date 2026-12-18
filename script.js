@@ -738,11 +738,17 @@ function splitLongLocalService(service) {
   if(nodes.length<4||nodes.some(node=>!node))return [service];
   const distances=[0];
   for(let i=1;i<nodes.length;i++)distances[i]=distances[i-1]+distanceKm(nodes[i-1],nodes[i]);
-  // Shorten local services on Shinkansen-parallel corridors so ordinary trains do not unrealistically run end-to-end.
-  const maxDirectKm=service.routeId==="joetsu"?100:190;
-  const targetSegmentKm=service.routeId==="joetsu"?65:175;
-  const minHubKm=service.routeId==="joetsu"?45:125;
-  const maxHubKm=service.routeId==="joetsu"?90:220;
+  // Long-distance conventional-line services are split at major transfer hubs.
+  // This keeps Shinkansen-parallel corridors from behaving like one-seat local trains.
+  const corridorLimits={
+    joetsu:{maxDirectKm:100,targetSegmentKm:65,minHubKm:45,maxHubKm:90},
+    "tokaido-sanyo-mainline":{maxDirectKm:170,targetSegmentKm:145,minHubKm:70,maxHubKm:190},
+    "tohoku-mainline":{maxDirectKm:150,targetSegmentKm:130,minHubKm:70,maxHubKm:170},
+    "kagoshima-mainline":{maxDirectKm:150,targetSegmentKm:115,minHubKm:50,maxHubKm:160},
+    "hokkaido-hakodate":{maxDirectKm:170,targetSegmentKm:145,minHubKm:70,maxHubKm:190}
+  };
+  const limits=corridorLimits[service.routeId]||{maxDirectKm:190,targetSegmentKm:175,minHubKm:125,maxHubKm:220};
+  const {maxDirectKm,targetSegmentKm,minHubKm,maxHubKm}=limits;
   if(distances[distances.length-1]<=maxDirectKm)return [service];
   const segments=[];
   let start=0,part=1;
