@@ -616,3 +616,13 @@ body:has(.sub-content .prefecture-map-wrap){overflow:hidden}
 .score-budget-preview{margin-top:12px;padding:12px}
 .score-budget-preview p{margin:6px 0;font-size:.82rem}
 @media(max-width:420px){.score-attack-panel{padding:12px}.score-mission-row,.score-destination-row{gap:6px}.score-mission-row strong,.score-destination-row strong{font-size:.8rem}}
+
+
+.score-record-list{display:grid;gap:12px;margin-top:14px}
+.score-record-card{padding:14px}
+.score-record-card h2{margin:5px 0;font-size:1.35rem}
+.score-record-card>p{font-size:.84rem;line-height:1.55}
+.score-record-card details{margin-top:10px;padding-top:9px;border-top:1px solid rgba(38,59,75,.12)}
+.score-record-card summary{cursor:pointer;font-weight:700;font-size:.85rem}
+.score-record-card details h3{margin:12px 0 4px;font-size:.82rem}
+.score-record-card details p,.score-record-card details li{font-size:.78rem;line-height:1.55}
