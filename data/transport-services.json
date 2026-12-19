@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。",
+  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。",
   "services": [
     {
       "id": "shinetsu-out-local",
@@ -9243,6 +9243,844 @@
         "kyoto-sta"
       ],
       "direction": "back"
+    },
+    {
+      "id": "goto-nagasaki-ferry-out",
+      "routeId": "goto-nagasaki-ferry",
+      "name": "長崎港発・五島列島・福江港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "nagasaki-port",
+        "goto-fukue-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:00",
+        "16:00"
+      ]
+    },
+    {
+      "id": "goto-nagasaki-ferry-back",
+      "routeId": "goto-nagasaki-ferry",
+      "name": "五島列島・福江港発・長崎港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "goto-fukue-port",
+        "nagasaki-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:00",
+        "16:00"
+      ]
+    },
+    {
+      "id": "sakaiminato-oki-ferry-out",
+      "routeId": "sakaiminato-oki-ferry",
+      "name": "境港発・隠岐・西郷港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "sakaiminato-port",
+        "oki-saigo-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "14:10"
+      ]
+    },
+    {
+      "id": "sakaiminato-oki-ferry-back",
+      "routeId": "sakaiminato-oki-ferry",
+      "name": "隠岐・西郷港発・境港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "oki-saigo-port",
+        "sakaiminato-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:30"
+      ]
+    },
+    {
+      "id": "ishigaki-yonaguni-ferry-out",
+      "routeId": "ishigaki-yonaguni-ferry",
+      "name": "石垣港発・与那国島・久部良港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "ishigaki-port",
+        "yonaguni-kubura-port"
+      ],
+      "operatingDays": [
+        1,
+        4
+      ],
+      "departureTimes": [
+        "10:00"
+      ]
+    },
+    {
+      "id": "ishigaki-yonaguni-ferry-back",
+      "routeId": "ishigaki-yonaguni-ferry",
+      "name": "与那国島・久部良港発・石垣港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "yonaguni-kubura-port",
+        "ishigaki-port"
+      ],
+      "operatingDays": [
+        2,
+        5
+      ],
+      "departureTimes": [
+        "10:00"
+      ]
+    },
+    {
+      "id": "naha-tokashiki-ferry-out",
+      "routeId": "naha-tokashiki-ferry",
+      "name": "泊港発・渡嘉敷港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "naha-tomari-port",
+        "tokashiki-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "09:00",
+        "10:00",
+        "13:00",
+        "16:00"
+      ]
+    },
+    {
+      "id": "naha-tokashiki-ferry-back",
+      "routeId": "naha-tokashiki-ferry",
+      "name": "渡嘉敷港発・泊港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "tokashiki-port",
+        "naha-tomari-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:00",
+        "10:00",
+        "13:00",
+        "16:00"
+      ]
+    },
+    {
+      "id": "naha-kerama-ferry-out",
+      "routeId": "naha-kerama-ferry",
+      "name": "泊港発・座間味港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "naha-tomari-port",
+        "aka-port",
+        "zamami-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "09:00",
+        "13:00"
+      ]
+    },
+    {
+      "id": "naha-kerama-ferry-back",
+      "routeId": "naha-kerama-ferry",
+      "name": "座間味港発・泊港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "zamami-port",
+        "aka-port",
+        "naha-tomari-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "10:00",
+        "15:00"
+      ]
+    },
+    {
+      "id": "naha-kumejima-ferry-out",
+      "routeId": "naha-kumejima-ferry",
+      "name": "泊港発・久米島・兼城港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "naha-tomari-port",
+        "kume-kanegusuku-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:30",
+        "14:00"
+      ]
+    },
+    {
+      "id": "naha-kumejima-ferry-back",
+      "routeId": "naha-kumejima-ferry",
+      "name": "久米島・兼城港発・泊港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "kume-kanegusuku-port",
+        "naha-tomari-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:30",
+        "14:00"
+      ]
+    },
+    {
+      "id": "naha-tonaki-ferry-out",
+      "routeId": "naha-tonaki-ferry",
+      "name": "泊港発・渡名喜港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "naha-tomari-port",
+        "tonaki-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "09:00"
+      ]
+    },
+    {
+      "id": "naha-tonaki-ferry-back",
+      "routeId": "naha-tonaki-ferry",
+      "name": "渡名喜港発・泊港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "tonaki-port",
+        "naha-tomari-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "11:00"
+      ]
+    },
+    {
+      "id": "naha-aguni-ferry-out",
+      "routeId": "naha-aguni-ferry",
+      "name": "泊港発・粟国港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "naha-tomari-port",
+        "aguni-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "09:30"
+      ]
+    },
+    {
+      "id": "naha-aguni-ferry-back",
+      "routeId": "naha-aguni-ferry",
+      "name": "粟国港発・泊港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "aguni-port",
+        "naha-tomari-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "13:30"
+      ]
+    },
+    {
+      "id": "ishigaki-taketomi-ferry-out",
+      "routeId": "ishigaki-taketomi-ferry",
+      "name": "石垣港発・竹富港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "ishigaki-port",
+        "taketomi-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:00",
+        "09:00",
+        "10:00",
+        "11:00",
+        "13:00",
+        "15:00",
+        "17:00"
+      ]
+    },
+    {
+      "id": "ishigaki-taketomi-ferry-back",
+      "routeId": "ishigaki-taketomi-ferry",
+      "name": "竹富港発・石垣港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "taketomi-port",
+        "ishigaki-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:30",
+        "09:30",
+        "10:30",
+        "11:30",
+        "13:30",
+        "15:30",
+        "17:30"
+      ]
+    },
+    {
+      "id": "ishigaki-kohama-ferry-out",
+      "routeId": "ishigaki-kohama-ferry",
+      "name": "石垣港発・小浜港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "ishigaki-port",
+        "kohama-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:00",
+        "10:00",
+        "13:00",
+        "15:00"
+      ]
+    },
+    {
+      "id": "ishigaki-kohama-ferry-back",
+      "routeId": "ishigaki-kohama-ferry",
+      "name": "小浜港発・石垣港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "kohama-port",
+        "ishigaki-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:30",
+        "10:30",
+        "13:30",
+        "15:30"
+      ]
+    },
+    {
+      "id": "ishigaki-kuroshima-ferry-out",
+      "routeId": "ishigaki-kuroshima-ferry",
+      "name": "石垣港発・黒島港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "ishigaki-port",
+        "kuroshima-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:00",
+        "11:00",
+        "14:00"
+      ]
+    },
+    {
+      "id": "ishigaki-kuroshima-ferry-back",
+      "routeId": "ishigaki-kuroshima-ferry",
+      "name": "黒島港発・石垣港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "kuroshima-port",
+        "ishigaki-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "09:00",
+        "12:00",
+        "15:00"
+      ]
+    },
+    {
+      "id": "ishigaki-hateruma-ferry-out",
+      "routeId": "ishigaki-hateruma-ferry",
+      "name": "石垣港発・波照間港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "ishigaki-port",
+        "hateruma-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:00",
+        "13:00"
+      ]
+    },
+    {
+      "id": "ishigaki-hateruma-ferry-back",
+      "routeId": "ishigaki-hateruma-ferry",
+      "name": "波照間港発・石垣港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "hateruma-port",
+        "ishigaki-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "09:30",
+        "15:00"
+      ]
+    },
+    {
+      "id": "ishigaki-hatoma-ferry-out",
+      "routeId": "ishigaki-hatoma-ferry",
+      "name": "石垣港発・鳩間港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "ishigaki-port",
+        "hatoma-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:00",
+        "15:00"
+      ]
+    },
+    {
+      "id": "ishigaki-hatoma-ferry-back",
+      "routeId": "ishigaki-hatoma-ferry",
+      "name": "鳩間港発・石垣港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "hatoma-port",
+        "ishigaki-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "09:00",
+        "16:00"
+      ]
+    },
+    {
+      "id": "ishigaki-iriomote-ohara-ferry-out",
+      "routeId": "ishigaki-iriomote-ohara-ferry",
+      "name": "石垣港発・西表島・大原港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "ishigaki-port",
+        "iriomote-ohara-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:00",
+        "10:30",
+        "13:30",
+        "16:00"
+      ]
+    },
+    {
+      "id": "ishigaki-iriomote-ohara-ferry-back",
+      "routeId": "ishigaki-iriomote-ohara-ferry",
+      "name": "西表島・大原港発・石垣港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "iriomote-ohara-port",
+        "ishigaki-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:30",
+        "11:00",
+        "14:00",
+        "16:30"
+      ]
+    },
+    {
+      "id": "ishigaki-iriomote-uehara-ferry-out",
+      "routeId": "ishigaki-iriomote-uehara-ferry",
+      "name": "石垣港発・西表島・上原港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "ishigaki-port",
+        "iriomote-uehara-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:00",
+        "10:00",
+        "13:00",
+        "15:30"
+      ]
+    },
+    {
+      "id": "ishigaki-iriomote-uehara-ferry-back",
+      "routeId": "ishigaki-iriomote-uehara-ferry",
+      "name": "西表島・上原港発・石垣港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "iriomote-uehara-port",
+        "ishigaki-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:30",
+        "10:30",
+        "13:30",
+        "16:00"
+      ]
+    },
+    {
+      "id": "azama-kudaka-ferry-out",
+      "routeId": "azama-kudaka-ferry",
+      "name": "安座真港発・久高島・徳仁港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "azama-port",
+        "kudaka-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:00",
+        "10:00",
+        "14:00",
+        "17:00"
+      ]
+    },
+    {
+      "id": "azama-kudaka-ferry-back",
+      "routeId": "azama-kudaka-ferry",
+      "name": "久高島・徳仁港発・安座真港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "kudaka-port",
+        "azama-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:30",
+        "10:30",
+        "14:30",
+        "17:30"
+      ]
+    },
+    {
+      "id": "motobu-ie-ferry-out",
+      "routeId": "motobu-ie-ferry",
+      "name": "本部港発・伊江港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "motobu-port",
+        "ie-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "09:00",
+        "11:00",
+        "13:00",
+        "15:00",
+        "17:00"
+      ]
+    },
+    {
+      "id": "motobu-ie-ferry-back",
+      "routeId": "motobu-ie-ferry",
+      "name": "伊江港発・本部港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "ie-port",
+        "motobu-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:00",
+        "10:00",
+        "12:00",
+        "14:00",
+        "16:00"
+      ]
     }
   ]
 }
