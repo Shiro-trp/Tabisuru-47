@@ -1174,6 +1174,7 @@
         "kofu-sta",
         "rail-1131139",
         "kamisuwa-sta",
+        "okaya-sta",
         "shiojiri-sta"
       ],
       "direction": "out"
@@ -1186,6 +1187,7 @@
       "stops": [
         "shiojiri-sta",
         "rail-1131139",
+        "okaya-sta",
         "kamisuwa-sta",
         "kofu-sta",
         "rail-1131129",
@@ -9199,6 +9201,84 @@
         "minami-otari-sta"
       ],
       "direction": "back"
+    },
+    {
+      "id": "chuo-tatsuno-out-local",
+      "routeId": "chuo-tatsuno",
+      "name": "岡谷駅発・塩尻駅行（辰野経由・普通）",
+      "kind": "local",
+      "direction": "out",
+      "stops": [
+        "okaya-sta",
+        "rail-1131150",
+        "shiojiri-sta"
+      ]
+    },
+    {
+      "id": "chuo-tatsuno-back-local",
+      "routeId": "chuo-tatsuno",
+      "name": "塩尻駅発・岡谷駅行（辰野経由・普通）",
+      "kind": "local",
+      "direction": "back",
+      "stops": [
+        "shiojiri-sta",
+        "rail-1131150",
+        "okaya-sta"
+      ]
+    },
+    {
+      "id": "iida-line-out-local",
+      "routeId": "iida-line",
+      "name": "豊橋駅発・辰野駅行（普通）",
+      "kind": "local",
+      "direction": "out",
+      "stops": [
+        "toyohashi-sta",
+        "tenryukyo-sta",
+        "iida-sta",
+        "komagane-sta",
+        "ina-shi-sta",
+        "rail-1131150"
+      ]
+    },
+    {
+      "id": "iida-line-back-local",
+      "routeId": "iida-line",
+      "name": "辰野駅発・豊橋駅行（普通）",
+      "kind": "local",
+      "direction": "back",
+      "stops": [
+        "rail-1131150",
+        "ina-shi-sta",
+        "komagane-sta",
+        "iida-sta",
+        "tenryukyo-sta",
+        "toyohashi-sta"
+      ]
+    },
+    {
+      "id": "iida-inaji-out",
+      "routeId": "iida-line",
+      "name": "豊橋駅発・飯田駅行（特急伊那路）",
+      "kind": "limited-express",
+      "direction": "out",
+      "stops": [
+        "toyohashi-sta",
+        "tenryukyo-sta",
+        "iida-sta"
+      ]
+    },
+    {
+      "id": "iida-inaji-back",
+      "routeId": "iida-line",
+      "name": "飯田駅発・豊橋駅行（特急伊那路）",
+      "kind": "limited-express",
+      "direction": "back",
+      "stops": [
+        "iida-sta",
+        "tenryukyo-sta",
+        "toyohashi-sta"
+      ]
     }
   ]
 }
