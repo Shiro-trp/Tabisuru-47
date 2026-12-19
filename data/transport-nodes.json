@@ -10605,17 +10605,6 @@
       "speedClass": "trunk"
     },
     {
-      "id": "narita-access",
-      "name": "成田空港アクセス",
-      "type": "rail",
-      "stops": [
-        "tokyo-sta",
-        "narita-sta",
-        "narita-airport"
-      ],
-      "speedClass": "trunk"
-    },
-    {
       "id": "haneda-access",
       "name": "羽田空港アクセス",
       "type": "rail",
@@ -13208,6 +13197,32 @@
         "naha-airport"
       ],
       "speedClass": "air"
+    },
+    {
+      "id": "narita-express-shinjuku",
+      "name": "成田エクスプレス（新宿方面）",
+      "type": "rail",
+      "stops": [
+        "shinjuku-sta",
+        "tokyo-sta",
+        "chiba-sta",
+        "narita-sta",
+        "narita-airport"
+      ],
+      "speedClass": "express"
+    },
+    {
+      "id": "narita-express-yokohama",
+      "name": "成田エクスプレス（横浜方面）",
+      "type": "rail",
+      "stops": [
+        "yokohama-sta",
+        "tokyo-sta",
+        "chiba-sta",
+        "narita-sta",
+        "narita-airport"
+      ],
+      "speedClass": "express"
     }
   ],
   "coordinateNote": "緯度・経度は地図表示用の概略座標。観光拠点は代表位置。 追加駅の座標はstation_databaseの駅データを参照。",
