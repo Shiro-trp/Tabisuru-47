@@ -8,7 +8,7 @@ function getScoreAttractionPool(){
     const node=transportNodes.find(item=>item.id===record.nodeId);
     if(!node)return;
     (record.attractions||[]).filter(place=>place.missionEligible).forEach(place=>{
-      pool.push({id:"visit:"+record.nodeId+":"+place.id,nodeId:record.nodeId,nodeName:node.name,prefecture:node.prefecture,region:node.region,name:place.name,source:place.source||"auto",lat:node.lat,lon:node.lon});
+      pool.push({id:"visit:"+record.nodeId+":"+place.id,nodeId:record.nodeId,nodeName:node.name,city:node.city||node.name,prefecture:node.prefecture,region:node.region,name:place.name,source:place.source||"auto",lat:node.lat,lon:node.lon});
     });
   });
   return pool;
@@ -33,6 +33,10 @@ function buildScoreMissionCandidates(difficulty,startNode){
     [...new Set(attractions.map(x=>x.prefecture).filter(Boolean))].forEach(prefecture=>{
       if(attractions.filter(x=>x.prefecture===prefecture).length>=3)candidates.push({type:"prefecture_attractions",key:"prefecture:"+prefecture,target:prefecture,targetCount:3,title:prefecture+"の観光地を3か所訪問",description:prefecture+"内の対象観光地を3か所訪問しよう。"});
     });
+    [...new Set(attractions.map(x=>x.region).filter(Boolean))].forEach(region=>{
+      const cities=new Set(attractions.filter(x=>x.region===region).map(x=>x.city));
+      if(cities.size>=3)candidates.push({type:"region_cities",key:"cities:"+region,target:region,targetCount:3,title:region+"地方の3つの街を訪問",description:region+"地方の異なる3つの街で観光しよう。"});
+    });
   }else if(difficulty==="normal"){
     [...new Set(attractions.map(x=>x.prefecture).filter(Boolean))].forEach(prefecture=>{
       let ramenCount=0;
@@ -45,7 +49,18 @@ function buildScoreMissionCandidates(difficulty,startNode){
     [...new Set(attractions.map(x=>x.region).filter(Boolean))].forEach(region=>{
       if(attractions.filter(x=>x.region===region).length>=5)candidates.push({type:"region_attractions",key:"region5:"+region,target:region,targetCount:5,title:region+"地方の観光地を5か所訪問",description:region+"地方の対象観光地を5か所訪問しよう。"});
     });
+    [...new Set(attractions.map(x=>x.region).filter(Boolean))].forEach(region=>{
+      const prefectures=new Set(attractions.filter(x=>x.region===region).map(x=>x.prefecture));
+      if(prefectures.size>=3)candidates.push({type:"different_prefectures",key:"prefectures3:"+region,target:region,targetCount:3,title:region+"地方の3県を巡る",description:region+"地方の異なる3つの都道府県で観光しよう。"});
+    });
   }else{
+    [...new Set(attractions.map(x=>x.region).filter(Boolean))].forEach(region=>{
+      if(attractions.filter(x=>x.region===region).length>=6)candidates.push({type:"region_attractions",key:"hard-region6:"+region,target:region,targetCount:6,title:region+"地方の観光地を6か所訪問",description:region+"地方の対象観光地を6か所訪問しよう。"});
+    });
+    const reachableRegions=new Set(attractions.map(x=>x.region).filter(Boolean));
+    if(reachableRegions.size>=3)candidates.push({type:"different_regions",key:"regions3:"+[...reachableRegions].sort().join(","),targetCount:3,title:"3つの地方を巡る",description:"異なる3つの地方で観光地を訪問しよう。"});
+    const iconicCount=attractions.filter(x=>x.source==="curated").length;
+    if(iconicCount>=5)candidates.push({type:"iconic_attractions",key:"iconic5:"+[...new Set(attractions.map(x=>x.region))].sort().join(","),targetCount:5,title:"名所・名景を5か所訪問",description:"各地を代表する名所を5か所訪問しよう。"});
     transportRoutes.filter(route=>route.type==="rail"&&Array.isArray(route.stops)&&route.stops.length>=4&&route.stops.length<=8).forEach(route=>{
       const nodes=route.stops.map(id=>transportNodes.find(node=>node.id===id));
       if(nodes.some(node=>!node||node.type!=="station"))return;
@@ -97,6 +112,18 @@ function getScoreMissionProgress(mission){
   const visited=new Set(demoGame.visitedPlaces||[]);
   if(mission.type==="region_attractions"||mission.type==="prefecture_attractions"){
     return getScoreAttractionPool().filter(item=>visited.has(item.id)&&(mission.type==="region_attractions"?item.region===mission.target:item.prefecture===mission.target)).length;
+  }
+  if(mission.type==="region_cities"){
+    return new Set(getScoreAttractionPool().filter(item=>visited.has(item.id)&&item.region===mission.target).map(item=>item.city)).size;
+  }
+  if(mission.type==="different_prefectures"){
+    return new Set(getScoreAttractionPool().filter(item=>visited.has(item.id)&&item.region===mission.target).map(item=>item.prefecture)).size;
+  }
+  if(mission.type==="different_regions"){
+    return new Set(getScoreAttractionPool().filter(item=>visited.has(item.id)).map(item=>item.region).filter(Boolean)).size;
+  }
+  if(mission.type==="iconic_attractions"){
+    return getScoreAttractionPool().filter(item=>visited.has(item.id)&&item.source==="curated").length;
   }
   if(mission.type==="prefecture_ramen"){
     const visitedIds=new Set(demoGame.scoreVisitedRestaurants||[]);
