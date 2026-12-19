@@ -1081,7 +1081,7 @@ function renderDetailedTimetable(){
  const platformLineAliases={
   "limited-azusa-route":"chuo-kanto","limited-hitachi-route":"joban-kanto","limited-shinano-route":"chuo-tokai",
   "limited-hida-route":"takayama-line","limited-inaho-route":"uetsu","limited-shirasagi-route":"tokaido-sanyo-mainline",
-  "limited-thunderbird-route":"tokaido-sanyo-mainline","limited-nanki-route":"mie-kisei-line","limited-kuroshio-route":"mie-kisei-line",
+  "limited-thunderbird-route":"tokaido-sanyo-mainline","jr-hokuriku-mainline":"tokaido-sanyo-mainline","limited-nanki-route":"mie-kisei-line","limited-kuroshio-route":"mie-kisei-line",
   "limited-yakumo-route":"hakubi-line","limited-superhakuto-route":"sanin-line","limited-shiokaze-route":"yosan-line",
   "limited-nanpu-route":"dosan-line","limited-sonic-route":"nippo-line","limited-nichirin-route":"nippo-line",
   "limited-kirishima-route":"nippo-line","limited-relay-kamome-route":"nagasaki-line","limited-midori-route":"sasebo-line",
@@ -1102,7 +1102,7 @@ function renderDetailedTimetable(){
    const routeStops=route?.stops||[];
    const isLineTerminal=routeStops[0]===current.id||routeStops[routeStops.length-1]===current.id;
    const lineIndex=railLineKeys.indexOf(platformLineKey(service));
-   platform=isLineTerminal?terminalPlatform:lineIndex*2+(direction==="out"?1:2);
+   platform=railLineKeys.length===1&&isLineTerminal?3:lineIndex*2+(direction==="out"?1:2);
   }else platform=from===0?3:(direction==="out"?1:2);
   const key=mode+":"+platform;if(!groups.has(key))groups.set(key,{mode,platform,departures:[]});
   let cursor=demoGame.minutes;for(let i=0;i<4;i++){const next=getNextDeparture(service,from,cursor);if(!next)break;groups.get(key).departures.push({service,...next,terminal:transportNodes.find(n=>n.id===service.stops[service.stops.length-1])});cursor=next.departure+1;}
