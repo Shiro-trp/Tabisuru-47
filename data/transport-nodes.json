@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。路線は主要駅を中心にゲーム用に簡略化。実際の時刻・運賃・運行状況を示すものではない。 磐越西線の主要拠点を補完し、盛岡以北の旧東北本線区間をIGRいわて銀河鉄道・青い森鉄道に分離。 国内ハブ空港間の幹線と地方空港から最寄りハブへの航空路線を追加。 中央本線は塩尻駅を境に中央東線・中央西線の2区間に整理。羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線は連続区間を統合し、新幹線の地域別重複ルートを全線ルートへ統一。 東北本線の東京〜宇都宮（宇都宮線）区間を北側の本線ルートへ接続し、紀勢本線の路線名を統一。 五島列島・隠岐諸島・与那国島と沖縄の主要離島航路を追加。 宮古島〜多良間航路と各離島フェリーターミナルへのアクセス路線を追加。",
+  "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。路線は主要駅を中心にゲーム用に簡略化。実際の時刻・運賃・運行状況を示すものではない。 磐越西線の主要拠点を補完し、盛岡以北の旧東北本線区間をIGRいわて銀河鉄道・青い森鉄道に分離。 国内ハブ空港間の幹線と地方空港から最寄りハブへの航空路線を追加。 中央本線は塩尻駅を境に中央東線・中央西線の2区間に整理。羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線は連続区間を統合し、新幹線の地域別重複ルートを全線ルートへ統一。 東北本線の東京〜宇都宮（宇都宮線）区間を北側の本線ルートへ接続し、紀勢本線の路線名を統一。 五島列島・隠岐諸島・与那国島と沖縄の主要離島航路を追加。 宮古島〜多良間航路と各離島フェリーターミナルへのアクセス路線を追加。 空港網を広島・福岡の2ハブと米子・高知・鹿児島の地方空港に整理。小樽〜新千歳空港の快速エアポート、鳴門〜徳島の直通列車、神戸〜淡路島〜鳴門の高速バス、小豆島航路を追加。",
   "nodes": [
     {
       "id": "niigata-sta",
@@ -462,7 +462,8 @@
       "region": "北海道",
       "operator": "JR北海道",
       "lines": [
-        "函館本線"
+        "函館本線",
+        "快速エアポート"
       ],
       "lat": 43.197,
       "lon": 140.994,
@@ -478,7 +479,8 @@
       "operator": "JR北海道",
       "lines": [
         "函館本線",
-        "千歳線"
+        "千歳線",
+        "快速エアポート"
       ],
       "lat": 43.0687,
       "lon": 141.3508,
@@ -557,7 +559,8 @@
       "operator": "新千歳空港",
       "lines": [
         "空路",
-        "千歳駅〜新千歳空港バス"
+        "千歳駅〜新千歳空港バス",
+        "快速エアポート"
       ],
       "lat": 42.775,
       "lon": 141.692,
@@ -2418,7 +2421,8 @@
       "lines": [
         "高徳線",
         "牟岐線",
-        "徳島線"
+        "徳島線",
+        "鳴門線"
       ],
       "lat": 34.074,
       "lon": 134.551
@@ -3012,20 +3016,6 @@
       ]
     },
     {
-      "id": "izumo-airport",
-      "name": "出雲縁結び空港",
-      "type": "airport",
-      "prefecture": "島根県",
-      "city": "出雲市",
-      "region": "中国",
-      "operator": "空港",
-      "lines": [
-        "観光・交通アクセス"
-      ],
-      "lat": 35.413,
-      "lon": 132.89
-    },
-    {
       "id": "hiroshima-airport",
       "name": "広島空港",
       "type": "airport",
@@ -3034,7 +3024,8 @@
       "region": "中国",
       "operator": "空港",
       "lines": [
-        "観光・交通アクセス"
+        "空路",
+        "中国・四国地方ハブ"
       ],
       "lat": 34.436,
       "lon": 132.919
@@ -3086,34 +3077,6 @@
       ]
     },
     {
-      "id": "takamatsu-airport",
-      "name": "高松空港",
-      "type": "airport",
-      "prefecture": "香川県",
-      "city": "高松市",
-      "region": "四国",
-      "operator": "空港",
-      "lines": [
-        "観光・交通アクセス"
-      ],
-      "lat": 34.214,
-      "lon": 134.016
-    },
-    {
-      "id": "matsuyama-airport",
-      "name": "松山空港",
-      "type": "airport",
-      "prefecture": "愛媛県",
-      "city": "松山市",
-      "region": "四国",
-      "operator": "空港",
-      "lines": [
-        "観光・交通アクセス"
-      ],
-      "lat": 33.827,
-      "lon": 132.7
-    },
-    {
       "id": "takamatsu-port",
       "name": "高松港",
       "type": "port",
@@ -3122,7 +3085,8 @@
       "region": "四国",
       "operator": "観光・港湾施設",
       "lines": [
-        "観光・交通アクセス"
+        "観光・交通アクセス",
+        "高松〜小豆島フェリー"
       ],
       "lat": 34.352,
       "lon": 134.05
@@ -3169,38 +3133,10 @@
       "operator": "福岡空港",
       "lines": [
         "空路",
-        "福岡市地下鉄空港線"
+        "九州地方ハブ"
       ],
       "lat": 33.585,
       "lon": 130.451
-    },
-    {
-      "id": "kumamoto-airport",
-      "name": "阿蘇くまもと空港",
-      "type": "airport",
-      "prefecture": "熊本県",
-      "city": "益城町",
-      "region": "九州",
-      "operator": "空港",
-      "lines": [
-        "観光・交通アクセス"
-      ],
-      "lat": 32.837,
-      "lon": 130.855
-    },
-    {
-      "id": "miyazaki-airport",
-      "name": "宮崎ブーゲンビリア空港",
-      "type": "airport",
-      "prefecture": "宮崎県",
-      "city": "宮崎市",
-      "region": "九州",
-      "operator": "空港",
-      "lines": [
-        "観光・交通アクセス"
-      ],
-      "lat": 31.877,
-      "lon": 131.449
     },
     {
       "id": "kagoshima-airport",
@@ -3211,7 +3147,8 @@
       "region": "九州",
       "operator": "空港",
       "lines": [
-        "観光・交通アクセス"
+        "空路",
+        "ハブ空港への航空路線"
       ],
       "lat": 31.803,
       "lon": 130.719
@@ -6201,7 +6138,8 @@
       "region": "四国",
       "operator": "JR四国",
       "lines": [
-        "JR高徳線"
+        "JR高徳線",
+        "鳴門線"
       ],
       "lat": 34.152783,
       "lon": 134.529097,
@@ -9568,6 +9506,148 @@
       ],
       "lat": 24.65,
       "lon": 124.7
+    },
+    {
+      "id": "yonago-airport",
+      "name": "米子鬼太郎空港",
+      "type": "airport",
+      "prefecture": "鳥取県",
+      "city": "境港市",
+      "region": "中国",
+      "operator": "米子鬼太郎空港",
+      "lines": [
+        "空路",
+        "広島空港乗継"
+      ],
+      "lat": 35.4922,
+      "lon": 133.2364
+    },
+    {
+      "id": "kochi-airport",
+      "name": "高知龍馬空港",
+      "type": "airport",
+      "prefecture": "高知県",
+      "city": "南国市",
+      "region": "四国",
+      "operator": "高知龍馬空港",
+      "lines": [
+        "空路",
+        "広島空港乗継"
+      ],
+      "lat": 33.5461,
+      "lon": 133.6694
+    },
+    {
+      "id": "naruto-sta",
+      "name": "鳴門駅",
+      "type": "station",
+      "prefecture": "徳島県",
+      "city": "鳴門市",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "鳴門線"
+      ],
+      "lat": 34.1782,
+      "lon": 134.6092
+    },
+    {
+      "id": "shin-sapporo-sta",
+      "name": "新札幌駅",
+      "type": "station",
+      "prefecture": "北海道",
+      "city": "札幌市厚別区",
+      "region": "北海道",
+      "operator": "JR北海道",
+      "lines": [
+        "千歳線",
+        "快速エアポート"
+      ],
+      "lat": 43.0394,
+      "lon": 141.4722
+    },
+    {
+      "id": "minami-chitose-sta",
+      "name": "南千歳駅",
+      "type": "station",
+      "prefecture": "北海道",
+      "city": "千歳市",
+      "region": "北海道",
+      "operator": "JR北海道",
+      "lines": [
+        "千歳線",
+        "快速エアポート"
+      ],
+      "lat": 42.8167,
+      "lon": 141.6511
+    },
+    {
+      "id": "shodoshima-area",
+      "name": "小豆島",
+      "type": "destination",
+      "prefecture": "香川県",
+      "city": "小豆島町・土庄町",
+      "region": "四国",
+      "operator": "観光エリア",
+      "lines": [
+        "高松〜小豆島フェリー"
+      ],
+      "lat": 34.48,
+      "lon": 134.27,
+      "spots": [
+        {
+          "name": "エンジェルロード",
+          "access": "島内バス・車"
+        },
+        {
+          "name": "寒霞渓",
+          "access": "島内バス・車・ロープウェイ"
+        },
+        {
+          "name": "道の駅 小豆島オリーブ公園",
+          "access": "島内バス・車"
+        },
+        {
+          "name": "二十四の瞳映画村",
+          "access": "島内バス・車"
+        }
+      ]
+    },
+    {
+      "id": "awaji-area",
+      "name": "淡路島",
+      "type": "destination",
+      "prefecture": "兵庫県",
+      "city": "淡路市・洲本市・南あわじ市",
+      "region": "近畿",
+      "operator": "観光エリア",
+      "lines": [
+        "神戸〜鳴門高速バス"
+      ],
+      "lat": 34.42,
+      "lon": 134.82,
+      "spots": [
+        {
+          "name": "道の駅あわじ・明石海峡大橋",
+          "access": "島内バス・車"
+        },
+        {
+          "name": "淡路夢舞台",
+          "access": "島内バス・車"
+        },
+        {
+          "name": "あわじ花さじき",
+          "access": "島内バス・車"
+        },
+        {
+          "name": "伊弉諾神宮",
+          "access": "島内バス・車"
+        },
+        {
+          "name": "うずの丘 大鳴門橋記念館",
+          "access": "島内バス・車"
+        }
+      ]
     }
   ],
   "routes": [
@@ -10813,26 +10893,6 @@
       "speedClass": "trunk"
     },
     {
-      "id": "kumamoto-airport-bus",
-      "name": "熊本空港連絡バス",
-      "type": "bus",
-      "stops": [
-        "kumamoto-sta",
-        "kumamoto-airport"
-      ],
-      "speedClass": "trunk"
-    },
-    {
-      "id": "miyazaki-airport-access",
-      "name": "宮崎空港アクセス",
-      "type": "rail",
-      "stops": [
-        "miyazaki-sta",
-        "miyazaki-airport"
-      ],
-      "speedClass": "trunk"
-    },
-    {
       "id": "kagoshima-airport-bus",
       "name": "鹿児島空港連絡バス",
       "type": "bus",
@@ -11958,16 +12018,6 @@
       "speedClass": "trunk"
     },
     {
-      "id": "izumo-airport-bus",
-      "name": "松江駅〜出雲縁結び空港バス",
-      "type": "bus",
-      "stops": [
-        "matsue-sta",
-        "izumo-airport"
-      ],
-      "speedClass": "trunk"
-    },
-    {
       "id": "hiroshima-airport-bus",
       "name": "広島駅〜広島空港リムジンバス",
       "type": "bus",
@@ -12045,26 +12095,6 @@
         "nanao-sta",
         "wakuraonsen-sta",
         "rail-9941807"
-      ],
-      "speedClass": "trunk"
-    },
-    {
-      "id": "takamatsu-airport-bus",
-      "name": "高松駅〜高松空港連絡バス",
-      "type": "bus",
-      "stops": [
-        "takamatsu-sta",
-        "takamatsu-airport"
-      ],
-      "speedClass": "trunk"
-    },
-    {
-      "id": "matsuyama-airport-bus",
-      "name": "松山駅〜松山空港連絡バス",
-      "type": "bus",
-      "stops": [
-        "matsuyama-sta",
-        "matsuyama-airport"
       ],
       "speedClass": "trunk"
     },
@@ -12581,62 +12611,12 @@
       "speedClass": "trunk"
     },
     {
-      "id": "air-izumo-kansai-flight",
-      "name": "出雲縁結び空港〜関西国際空港航空路線",
-      "type": "flight",
-      "stops": [
-        "izumo-airport",
-        "kansai-airport"
-      ],
-      "speedClass": "trunk"
-    },
-    {
       "id": "air-hiroshima-kansai-flight",
       "name": "広島空港〜関西国際空港航空路線",
       "type": "flight",
       "stops": [
         "hiroshima-airport",
         "kansai-airport"
-      ],
-      "speedClass": "trunk"
-    },
-    {
-      "id": "air-takamatsu-kansai-flight",
-      "name": "高松空港〜関西国際空港航空路線",
-      "type": "flight",
-      "stops": [
-        "takamatsu-airport",
-        "kansai-airport"
-      ],
-      "speedClass": "trunk"
-    },
-    {
-      "id": "air-matsuyama-fukuoka-flight",
-      "name": "松山空港〜福岡空港航空路線",
-      "type": "flight",
-      "stops": [
-        "matsuyama-airport",
-        "fukuoka-airport"
-      ],
-      "speedClass": "trunk"
-    },
-    {
-      "id": "air-kumamoto-fukuoka-flight",
-      "name": "阿蘇くまもと空港〜福岡空港航空路線",
-      "type": "flight",
-      "stops": [
-        "kumamoto-airport",
-        "fukuoka-airport"
-      ],
-      "speedClass": "trunk"
-    },
-    {
-      "id": "air-miyazaki-fukuoka-flight",
-      "name": "宮崎ブーゲンビリア空港〜福岡空港航空路線",
-      "type": "flight",
-      "stops": [
-        "miyazaki-airport",
-        "fukuoka-airport"
       ],
       "speedClass": "trunk"
     },
@@ -12929,6 +12909,81 @@
         "tarama-port"
       ],
       "speedClass": "local"
+    },
+    {
+      "id": "air-hiroshima-fukuoka-flight",
+      "name": "広島空港〜福岡空港航空路線",
+      "type": "flight",
+      "stops": [
+        "hiroshima-airport",
+        "fukuoka-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-yonago-hiroshima-flight",
+      "name": "米子空港〜広島空港航空路線",
+      "type": "flight",
+      "stops": [
+        "yonago-airport",
+        "hiroshima-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "air-kochi-hiroshima-flight",
+      "name": "高知空港〜広島空港航空路線",
+      "type": "flight",
+      "stops": [
+        "kochi-airport",
+        "hiroshima-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "rapid-airport",
+      "name": "快速エアポート（小樽〜新千歳空港）",
+      "type": "rail",
+      "stops": [
+        "otaru-sta",
+        "sapporo-sta",
+        "shin-sapporo-sta",
+        "minami-chitose-sta",
+        "new-chitose-airport"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "naruto-line",
+      "name": "鳴門線・高徳線直通（鳴門〜徳島）",
+      "type": "rail",
+      "stops": [
+        "naruto-sta",
+        "rail-1180225",
+        "tokushima-sta"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "kobe-awaji-naruto-bus",
+      "name": "神戸〜淡路島〜鳴門高速バス",
+      "type": "bus",
+      "stops": [
+        "kobe-sta",
+        "awaji-area",
+        "naruto-sta"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "takamatsu-shodoshima-ferry",
+      "name": "高松〜小豆島航路",
+      "type": "ferry",
+      "stops": [
+        "takamatsu-port",
+        "shodoshima-area"
+      ],
+      "speedClass": "trunk"
     }
   ],
   "coordinateNote": "緯度・経度は地図表示用の概略座標。観光拠点は代表位置。 追加駅の座標はstation_databaseの駅データを参照。",
