@@ -482,7 +482,7 @@ const transportServicesReady = fetch("data/transport-services.json?v=20261220-14
   });
 
 let placeDataByNodeId = {};
-const placesDataReady = fetch("data/places.json?v=20261220-4")
+const placesDataReady = fetch("data/places.json?v=20261220-5")
   .then(response => {
     if (!response.ok) throw new Error("施設データを読み込めませんでした");
     return response.json();
@@ -1718,7 +1718,8 @@ function getTownPlaces() {
   const cuisineFor=name=>/ラーメン/.test(name)?"ラーメン":/寿司|海鮮丼|のっけ丼|まぐろ/.test(name)?"寿司":/そば|蕎麦/.test(name)?"蕎麦":/うどん/.test(name)?"うどん":/餃子/.test(name)?"中華料理":"郷土料理";
   if(record){
     const currentSeasonKey=({春:"spring",夏:"summer",秋:"autumn",冬:"winter"})[currentGameSeason()]||"spring";
-    const sourceAttractions=(record.attractions||[]).filter(p=>!Array.isArray(p.availableSeasons)||p.availableSeasons.includes(currentSeasonKey));
+    const currentMonth=currentGameDate().getUTCMonth()+1;
+    const sourceAttractions=(record.attractions||[]).filter(p=>(!Array.isArray(p.availableSeasons)||p.availableSeasons.includes(currentSeasonKey))&&(!Array.isArray(p.availableMonths)||p.availableMonths.includes(currentMonth)));
     const attractions=sourceAttractions.filter(p=>p.category!=="食文化体験"&&!isOnsen(p)).map(p=>({...p,id:"visit:"+record.nodeId+":"+p.id,category:p.category||"観光地",icon:"landmark",cost:Number(p.cost)||0,duration:Number(p.duration)||45,stamina:5,score:30,isAttraction:true}));
     const restaurants=(record.restaurants||[]).map(p=>({...p,id:"restaurant:"+record.nodeId+":"+p.id,category:"飲食店",icon:"utensils",cuisine:p.cuisine,description:p.description,isAttraction:false}));
     const localFood=sourceAttractions.filter(p=>p.category==="食文化体験").map(p=>({...p,id:"restaurant:"+record.nodeId+":"+p.id,category:"飲食店",icon:"utensils",cuisine:cuisineFor(p.name),signatureDish:p.name,description:p.description||p.name+"を地域の飲食店で味わおう。",isAttraction:false,isLocalSpecialty:true}));
@@ -1741,7 +1742,8 @@ function renderTownScreen() {
   const tabs=categories.map((category,index)=>'<button class="town-tab '+(index===0?'active':'')+'" data-category="'+category+'">'+category+'</button>').join("");
   const visited=new Set(demoGame.visitedPlaces||[]);
   const currentSeasonKey=({春:"spring",夏:"summer",秋:"autumn",冬:"winter"})[currentGameSeason()]||"spring";
-  const seasonalClosedCount=(placeDataByNodeId[demoGame.station.id]?.attractions||[]).filter(place=>Array.isArray(place.availableSeasons)&&!place.availableSeasons.includes(currentSeasonKey)).length;
+  const currentMonth=currentGameDate().getUTCMonth()+1;
+  const seasonalClosedCount=(placeDataByNodeId[demoGame.station.id]?.attractions||[]).filter(place=>(Array.isArray(place.availableSeasons)&&!place.availableSeasons.includes(currentSeasonKey))||(Array.isArray(place.availableMonths)&&!place.availableMonths.includes(currentMonth))).length;
   const seasonNotice=seasonalClosedCount?'<p class="muted seasonal-notice">現在は'+currentGameSeason()+'。季節限定スポットのうち'+seasonalClosedCount+'件は、別の季節に訪問できます。</p>':"";
   const cards=places.map((place,index)=>{
     const isVisited=place.isAttraction&&visited.has(place.id);
@@ -1886,6 +1888,11 @@ function visitPlace(index) {
     demoGame.stamina=Math.max(0,Math.min(100,demoGame.stamina-place.stamina));
     if(demoGame.stamina<=0)triggerStaminaGameOver();
     if(place.isAttraction){
+      if(state.mode==="score"&&(Array.isArray(place.availableSeasons)||Array.isArray(place.availableMonths))){
+        const seasonKey=({春:"spring",夏:"summer",秋:"autumn",冬:"winter"})[currentGameSeason()]||"spring";
+        demoGame.scoreSeasonalVisits=demoGame.scoreSeasonalVisits||[];
+        if(!demoGame.scoreSeasonalVisits.some(item=>item.id===place.id&&item.season===seasonKey))demoGame.scoreSeasonalVisits.push({id:place.id,season:seasonKey});
+      }
       demoGame.visitedPlaces=Array.from(new Set([...(demoGame.visitedPlaces||[]),place.id]));
       demoGame.lastVisitedPlace=place.name;
       if(state.mode==="flag") completeFlagVisit(place);
