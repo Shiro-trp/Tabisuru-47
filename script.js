@@ -1054,50 +1054,22 @@ function renderBoardingScreen(selectedMode=null){
 }
 function serviceBadgeClass(kind){if(kind==="limited-express"||kind==="shinkansen-express")return "express";if(["new-rapid","rapid","rapid-service","shinkansen-rapid"].includes(kind))return "rapid";if(kind==="bus")return "bus";if(kind==="ferry")return "ferry";if(kind==="flight"||kind==="lcc")return "flight";return "local";}
 function renderDetailedTimetable(){
- const current=getCurrentNode();
- if(!current){renderTimetable();return;}
- const services=getTimetableServices().filter(s=>s.stops?.includes(current.id));
- const platformMap=new Map();
- const platformInfo={
-  1:{label:"下り",mode:"rail"},
-  2:{label:"上り",mode:"rail"},
-  3:{label:"折返し・終着",mode:"rail"},
-  11:{label:"新幹線",mode:"shinkansen"},
-  12:{label:"新幹線",mode:"shinkansen"}
- };
+ const current=getCurrentNode();if(!current){renderTimetable();return;}
+ const services=getTimetableServices().filter(s=>s.stops?.includes(current.id)),groups=new Map();
  services.forEach(service=>{
-  const from=service.stops.indexOf(current.id);
-  if(from<0||from>=service.stops.length-1)return;
-  const mode=serviceMode(service);
-  const direction=serviceDirection(service);
-  const isTerminal=from===0||from===service.stops.length-1;
-  const platform=mode==="shinkansen"
-   ?(direction==="out"?11:12)
-   :(isTerminal?3:(direction==="out"?1:2));
-  if(!platformMap.has(platform))platformMap.set(platform,{platform,...platformInfo[platform],departures:[]});
-  let cursor=demoGame.minutes;
-  for(let i=0;i<4;i++){
-   const next=getNextDeparture(service,from,cursor);
-   if(!next)break;
-   const terminal=transportNodes.find(n=>n.id===service.stops[service.stops.length-1]);
-   platformMap.get(platform).departures.push({service,...next,terminal,mode});
-   cursor=next.departure+1;
-  }
+  const from=service.stops.indexOf(current.id);if(from<0||from>=service.stops.length-1)return;
+  const mode=serviceMode(service),direction=serviceDirection(service),terminal=from===0;
+  const platform=mode==="shinkansen"?(direction==="out"?11:12):(terminal?3:(direction==="out"?1:2));
+  const key=mode+":"+platform;if(!groups.has(key))groups.set(key,{mode,platform,departures:[]});
+  let cursor=demoGame.minutes;for(let i=0;i<4;i++){const next=getNextDeparture(service,from,cursor);if(!next)break;groups.get(key).departures.push({service,...next,terminal:transportNodes.find(n=>n.id===service.stops[service.stops.length-1])});cursor=next.departure+1;}
  });
- const platforms=[...platformMap.values()].sort((a,b)=>a.platform-b.platform);
- const board=platforms.map(p=>{
-  const departures=p.departures
-   .filter((x,i,a)=>a.findIndex(y=>y.departure===x.departure&&y.service.id===x.service.id)===i)
-   .sort((a,b)=>a.departure-b.departure)
-   .slice(0,12);
-  const rows=departures.map(x=>{
-   const route=transportRoutes.find(r=>r.id===x.service.routeId);
-   return '<div class="departure-board-row"><strong class="departure-time">'+formatClock(x.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(x.service.kind)+'">'+escapeGameText(serviceKindLabel(x.service.kind))+'</span><span class="departure-destination">'+escapeGameText(x.terminal?.name||x.service.stops[x.service.stops.length-1]||"")+'</span><span class="departure-line">'+escapeGameText(route?.name||serviceModeLabel(x.mode))+'</span></div>';
-  }).join("");
-  const heading=p.platform>=11?"新幹線 "+p.platform+"番線":p.platform+"番線";
-  return '<section class="platform-board"><header><strong>'+heading+'</strong><span class="platform-type platform-mode-'+p.mode+'">'+p.label+'</span></header>'+(rows||'<p class="muted">現在時刻以降の発車はありません。</p>')+'</section>';
+ const order=["rail","shinkansen","bus","ferry","flight"];
+ const boards=[...groups.values()].sort((a,b)=>order.indexOf(a.mode)-order.indexOf(b.mode)||a.platform-b.platform).map(group=>{
+  const names={rail:group.platform+"番線",shinkansen:"新幹線 "+group.platform+"番線",bus:"バス "+group.platform+"番のりば",ferry:"船 "+group.platform+"番のりば",flight:"航空 "+group.platform+"番のりば"};
+  const rows=group.departures.sort((a,b)=>a.departure-b.departure).slice(0,12).map(x=>{const route=transportRoutes.find(r=>r.id===x.service.routeId);return '<div class="departure-board-row"><strong class="departure-time">'+formatClock(x.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(x.service.kind)+'">'+escapeGameText(serviceKindLabel(x.service.kind))+'</span><span class="departure-destination">'+escapeGameText(x.terminal?.name||"")+'</span><span class="departure-line">'+escapeGameText(route?.name||serviceModeLabel(group.mode))+'</span></div>';}).join("");
+  return '<section class="platform-board platform-board-'+group.mode+'"><header><strong>'+names[group.mode]+'</strong><span class="platform-type platform-mode-'+group.mode+'">'+(group.mode==="rail"?"鉄道":group.mode==="shinkansen"?"新幹線":group.mode==="bus"?"バス":group.mode==="ferry"?"船":"航空")+'</span></header>'+rows+'</section>';
  }).join("");
- renderGameFrame("駅の発車案内",'<div class="departure-board-title"><strong>'+escapeGameText(current.name)+' 発車案内</strong><span>'+gameDateLabel()+' '+gameTime()+'</span></div><p class="muted">在来線は下り1番線・上り2番線を基本とし、終着・折返し用に3番線を設けています。新幹線は11・12番線です。</p><div class="departure-board">'+(board||'<p>発車案内を表示できる路線がありません。</p>')+'</div>');
+ renderGameFrame("駅・交通拠点の発車案内",'<div class="departure-board-title"><strong>'+escapeGameText(current.name)+' 発車案内</strong><span>'+gameDateLabel()+' '+gameTime()+'</span></div><p class="muted">鉄道・新幹線と、バス・船・航空は独立した番号で管理しています。</p><div class="departure-board">'+(boards||"発車案内を表示できる路線がありません。")+'</div>');
 }
 function renderTimetable() {
  const groups=getAvailableRouteGroups(),journeys=[];let rows="";
