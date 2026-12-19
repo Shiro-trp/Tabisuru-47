@@ -626,3 +626,29 @@ body:has(.sub-content .prefecture-map-wrap){overflow:hidden}
 .score-record-card summary{cursor:pointer;font-weight:700;font-size:.85rem}
 .score-record-card details h3{margin:12px 0 4px;font-size:.82rem}
 .score-record-card details p,.score-record-card details li{font-size:.78rem;line-height:1.55}
+
+
+/* Compact Score Attack panel */
+.score-attack-panel{margin:8px 0;padding:10px 12px}
+.score-panel-heading{gap:8px;margin-bottom:6px}
+.score-panel-heading h2{margin:2px 0 0;font-size:1.08rem}
+.score-remaining{min-width:48px;padding:5px 8px;border-radius:9px}
+.score-remaining strong{font-size:1rem}
+.score-remaining small{font-size:.65rem}
+.score-attack-panel h3{display:flex;align-items:center;justify-content:space-between;margin:8px 0 3px;font-size:.8rem}
+.score-mission-row,.score-destination-row{gap:7px;padding:5px 0}
+.score-mission-row strong,.score-destination-row strong{font-size:.8rem;line-height:1.25}
+.score-mission-row small,.score-destination-row small{display:inline;margin:0 0 0 5px;font-size:.67rem;line-height:1.2}
+.score-mission-row>b,.score-destination-row>b{font-size:.72rem}
+.score-difficulty{padding:3px 5px;font-size:.58rem}
+.score-destination-row>span{width:20px;height:20px;font-size:.68rem}
+.score-retire-button{width:auto;min-height:34px;margin:8px 0 0;padding:6px 14px;font-size:.78rem}
+@media(max-width:520px){
+  .score-attack-panel{padding:9px 10px}
+  .score-panel-heading h2{font-size:1rem}
+  .score-mission-row,.score-destination-row{gap:6px;padding:4px 0}
+  .score-mission-row small,.score-destination-row small{display:block;margin:1px 0 0;font-size:.64rem}
+  .score-mission-row strong,.score-destination-row strong{font-size:.76rem}
+  .score-mission-row>b,.score-destination-row>b{font-size:.68rem}
+  .score-retire-button{min-height:32px;padding:5px 12px}
+}
