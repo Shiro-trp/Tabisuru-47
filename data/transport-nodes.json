@@ -7597,7 +7597,9 @@
       "city": "諏訪市",
       "region": "甲信",
       "operator": "JR東日本",
-      "lines": [],
+      "lines": [
+        "中央本線（中央東線）"
+      ],
       "lat": 36.04676,
       "lon": 138.116265,
       "source": "https://postcode.teraren.com/stations/7551",
@@ -9937,6 +9939,7 @@
         "rail-1131129",
         "kofu-sta",
         "rail-1131139",
+        "kamisuwa-sta",
         "shiojiri-sta"
       ],
       "speedClass": "trunk"
