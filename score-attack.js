@@ -51,6 +51,11 @@ function buildScoreMissionCandidates(difficulty,startNode){
       if(total<=650)candidates.push({type:"line_stations",key:"line:"+route.id,target:route.id,targetName:route.name,stationIds:route.stops.slice(),targetCount:route.stops.length,title:route.name+"の全駅に立ち寄る",description:"対象路線の"+route.stops.length+"駅すべてに立ち寄ろう。"});
     });
   }
+  if(difficulty==="hard"&&candidates.length===0){
+    [...new Set(attractions.map(x=>x.region).filter(Boolean))].forEach(region=>{
+      if(attractions.filter(x=>x.region===region).length>=6)candidates.push({type:"region_attractions",key:"hard-region6:"+region,target:region,targetCount:6,title:region+"地方の観光地を6か所訪問",description:region+"地方の対象観光地を6か所訪問しよう。"});
+    });
+  }
   return candidates;
 }
 function createScoreMission(difficulty,startNode){
@@ -65,7 +70,8 @@ function createScoreMission(difficulty,startNode){
 }
 function initializeScoreAttack(startNode){
   const pool=getScoreAttractionPool();
-  const candidates=pool.filter(item=>item.nodeId!==startNode.id&&Number.isFinite(item.lat)&&Number.isFinite(item.lon));
+  const alreadyVisited=new Set(demoGame.visitedPlaces||[]);
+  const candidates=pool.filter(item=>item.nodeId!==startNode.id&&!alreadyVisited.has(item.id)&&Number.isFinite(item.lat)&&Number.isFinite(item.lon));
   const distant=candidates.filter(item=>distanceKm(startNode,item)>=80);
   demoGame.score=0;
   demoGame.scoreFinished=false;
