@@ -342,6 +342,8 @@ async function renderGamePlaceholder() {
   demoGame.visitedPlaces = [];
   demoGame.lastVisitedPlace = null;
   demoGame.fullnessElapsedMinutes = 0;
+  demoGame.staminaLoad = 0;
+  demoGame.fullnessDistanceKm = 0;
   demoGame.flagTargets = state.mode==="flag" ? generateFlagTargets(selectedStart,state.settings.flagType,state.settings.flagCount||3) : [];
   if(state.mode==="flag"&&!demoGame.flagTargets.length){
     alert("目的地を選べませんでした。開始地点を変更してもう一度お試しください。");
@@ -594,19 +596,23 @@ function advanceGame(minutes,travel={}) {
   const elapsed=Math.max(0,Number(minutes)||0);
   const waitMinutes=Math.max(0,Number(travel.waitMinutes)||0);
   const travelMinutes=Math.max(0,Number(travel.travelMinutes)||0);
+  const sleepMinutes=Math.min(elapsed,Math.max(0,Number(travel.sleepMinutes)||0));
   const distance=Math.max(0,Number(travel.distanceKm)||0);
   demoGame.minutes+=elapsed;
 
-  // 満腹度：時間経過に加え、長距離移動でも消耗する。
-  let hungerLoad=(Number(demoGame.fullnessElapsedMinutes)||0)+elapsed+(Number(demoGame.fullnessDistanceKm)||0)+distance*(120/180);
-  const hungerLoss=Math.floor(hungerLoad/120);
+  // 満腹度：通常の活動中は約42分で1減少。移動距離も追加負荷にする。
+  // 睡眠中は消耗を緩やかにし、翌朝に満腹度が必ず0になるのを防ぐ。
+  const activeMinutes=elapsed-sleepMinutes;
+  const hungerMinutes=activeMinutes+sleepMinutes*0.35;
+  let hungerLoad=(Number(demoGame.fullnessElapsedMinutes)||0)+hungerMinutes+distance*(120/180);
+  const hungerLoss=Math.floor(hungerLoad/42);
   demoGame.fullness=Math.max(0,demoGame.fullness-hungerLoss);
-  hungerLoad%=120;
+  hungerLoad%=42;
   demoGame.fullnessElapsedMinutes=hungerLoad;
   demoGame.fullnessDistanceKm=0;
 
-  // 体力：通常の時間経過による疲れ＋待ち時間・乗車時間・移動距離による追加負荷。
-  let staminaLoad=(Number(demoGame.staminaLoad)||0)+elapsed/180+waitMinutes/120+travelMinutes/75+distance/120;
+  // 体力：1日の活動で夜に消耗しきる水準。待ち時間・乗車時間・距離で追加疲労。
+  let staminaLoad=(Number(demoGame.staminaLoad)||0)+elapsed/14+waitMinutes/30+travelMinutes/20+distance/60;
   const staminaLoss=Math.floor(staminaLoad);
   demoGame.stamina=Math.max(0,demoGame.stamina-staminaLoss);
   demoGame.staminaLoad=staminaLoad-staminaLoss;
@@ -1759,7 +1765,7 @@ function renderLodgingScreen(place) {
     if(!current){alert("就寝時間と起床時間を確認してください。睡眠時間は1分以上18時間以内に設定できます。");return;}
     if(demoGame.money<place.cost){alert("所持金が足りません。");return;}
     demoGame.money-=place.cost;
-    advanceGame(current.totalMinutes);
+    advanceGame(current.totalMinutes,{sleepMinutes:current.sleepMinutes});
     const before=demoGame.stamina;
     demoGame.stamina=Math.min(100,demoGame.stamina+current.recovery);
     demoGame.lastSleep={bedtime:bedInput.value,wakeTime:wakeInput.value,sleepMinutes:current.sleepMinutes,recovered:demoGame.stamina-before,facility:place.name};
