@@ -1414,17 +1414,7 @@ function renderTransportMapHome(){
 function renderNetworkMap(){renderTransportMapHome();}
 function renderNationMap(){Promise.all([transportNodesReady,transportServicesReady]).then(renderTransportMapHome);}
 
-function renderRegionMap(region) {
-  const isChubu=region==="中部";
-  const nodes=isChubu?[
-    ["長岡駅","station","current"],["新潟駅","station","mission"],["越後湯沢駅","station","normal"],["新潟空港","plane","normal"],["新潟港","ship","normal"],["弥彦","landmark","mission"]
-  ]:[
-    [region+"の主要駅","station","normal"],[region+"の空港","plane","normal"],[region+"の港","ship","normal"],["ミッション対象地","landmark","mission"]
-  ];
-  const nodeHtml=nodes.map(([name,ic,status])=>'<button class="map-node '+status+'" data-node="'+name+'">'+gameIcon(ic,20)+'<span>'+name+'</span></button>').join("");
-  renderGameFrame(region+"地方マップ",'<p class="game-lead">交通拠点・目的地の表示イメージ</p><div class="demo-note">現在はサンプル地点です。全国の駅・港・空港データは順次登録します。</div><div class="regional-map"><div class="map-water"></div><div class="map-land"></div><div class="map-routes"></div><div class="map-nodes">'+nodeHtml+'</div></div><div class="map-filter"><strong>表示する交通機関</strong><label><input type="checkbox" checked> 鉄道</label><label><input type="checkbox" checked> バス</label><label><input type="checkbox" checked> 船</label><label><input type="checkbox" checked> 飛行機</label></div>');
-  document.querySelectorAll("[data-node]").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll("[data-node]").forEach(n=>n.classList.remove("chosen"));button.classList.add("chosen");}));
-}
+
 const PREFECTURAL_CAPITALS = {
   "北海道":"札幌市","青森県":"青森市","岩手県":"盛岡市","宮城県":"仙台市","秋田県":"秋田市","山形県":"山形市","福島県":"福島市",
   "茨城県":"水戸市","栃木県":"宇都宮市","群馬県":"前橋市","埼玉県":"さいたま市","千葉県":"千葉市","東京都":"新宿区","神奈川県":"横浜市",
