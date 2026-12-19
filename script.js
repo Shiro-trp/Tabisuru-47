@@ -664,17 +664,17 @@ function renderRestScreen(origin="station") {
   const isTown=origin==="town";
   const placeLabel=isTown?"街の休憩スポット":"駅の休憩スペース";
   const options=[
-    {name:"ひと休み",place:placeLabel,time:30,recovery:8,cost:0,description:"短時間の休憩。少し体力を回復します。"},
-    {name:"ゆっくり休む",place:placeLabel,time:60,recovery:15,cost:0,description:"時間をかけて体力を回復します。"},
-    {name:"しっかり休む",place:placeLabel,time:120,recovery:25,cost:0,description:"長めに休んで体力を回復します。"},
-    {name:"休憩ラウンジ",place:"有料休憩スペース",time:30,recovery:15,cost:500,description:"設備の整った場所で休憩します。"},
-    {name:"ラウンジでゆっくり",place:"有料休憩スペース",time:60,recovery:25,cost:800,description:"落ち着いた空間でゆっくり休みます。"}
+    {name:"ひと休み",place:placeLabel,time:30,recovery:15,cost:0,description:"短時間の休憩。体力を少し回復します。"},
+    {name:"ゆっくり休む",place:placeLabel,time:60,recovery:30,cost:0,description:"1時間かけて体力をしっかり回復します。"},
+    {name:"しっかり休む",place:placeLabel,time:120,recovery:50,cost:0,description:"長めに休み、体力を大きく回復します。"},
+    {name:"休憩ラウンジ",place:"有料休憩スペース",time:30,recovery:22,cost:500,description:"設備の整った場所で効率よく体力を回復します。"},
+    {name:"ラウンジでゆっくり",place:"有料休憩スペース",time:60,recovery:38,cost:800,description:"落ち着いた空間で、より多くの体力を回復します。"}
   ];
   const cards=options.map((option,index)=>{
     const canPay=demoGame.money>=option.cost;
     return '<article class="route-card rest-option"><div class="route-card-head"><div><span class="route-type">'+escapeGameText(option.place)+'</span><h2>'+escapeGameText(option.name)+'</h2><p>'+escapeGameText(option.description)+'</p></div><div class="next-time"><strong>+'+option.recovery+'</strong><span>体力回復</span></div></div><div class="route-meta"><span>'+option.time+'分</span><span>'+(option.cost?'¥'+option.cost.toLocaleString("ja-JP"):"無料")+'</span></div><button class="game-main-button" data-rest="'+index+'" '+(canPay?'':'disabled')+'>'+(canPay?'この休憩を選ぶ':'所持金不足')+'</button></article>';
   }).join("");
-  renderGameFrame("休憩",'<div class="game-panel"><p>現在の体力：<strong>'+demoGame.stamina+'/100</strong></p><p class="muted">休憩中は時間が進み、体力が回復します。体力は100を超えません。</p></div><div class="route-list rest-list">'+cards+'</div>',isTown?"街に戻る":"駅に戻る",isTown?renderTownScreen:renderStationScreen);
+  renderGameFrame("休憩",'<div class="game-panel"><p>現在の体力：<strong>'+demoGame.stamina+'/100</strong></p><p class="muted">休憩中も時間経過による疲労は発生しますが、休憩内容に応じて体力が回復します。体力は100を超えません。</p></div><div class="route-list rest-list">'+cards+'</div>',isTown?"街に戻る":"駅に戻る",isTown?renderTownScreen:renderStationScreen);
   document.querySelectorAll("[data-rest]").forEach(button=>button.addEventListener("click",()=>{
     const option=options[Number(button.dataset.rest)];
     if(!option||demoGame.money<option.cost)return;
