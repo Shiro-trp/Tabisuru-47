@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。路線は主要駅を中心にゲーム用に簡略化。実際の時刻・運賃・運行状況を示すものではない。 磐越西線の主要拠点を補完し、盛岡以北の旧東北本線区間をIGRいわて銀河鉄道・青い森鉄道に分離。 国内ハブ空港間の幹線と地方空港から最寄りハブへの航空路線を追加。 中央本線は塩尻駅を境に中央東線・中央西線の2区間に整理。羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線は連続区間を統合し、新幹線の地域別重複ルートを全線ルートへ統一。 東北本線の東京〜宇都宮（宇都宮線）区間を北側の本線ルートへ接続し、紀勢本線の路線名を統一。 五島列島・隠岐諸島・与那国島と沖縄の主要離島航路を追加。 宮古島〜多良間航路と各離島フェリーターミナルへのアクセス路線を追加。 空港網を広島・福岡の2ハブと米子・高知・鹿児島の地方空港に整理。小樽〜新千歳空港の快速エアポート、鳴門〜徳島の直通列車、神戸〜淡路島〜鳴門の高速バス、小豆島航路を追加。 路線重複と停車駅を再照合。快速エアポートを函館本線・千歳線直通の列車として扱い、千歳線の駅順を補正。鳴門線は鳴門〜池谷の7駅に整理し、徳島方面は高徳線直通運転に変更。 全国路線の拠点数を適正化。観光価値・乗換機能の乏しい中間駅（北広島・恵庭、鳴門線の途中5駅、伊那市）をゲーム用ルートから整理し、主要拠点間を簡略化。",
+  "version": 4,
+  "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。路線は主要駅を中心にゲーム用に簡略化。実際の時刻・運賃・運行状況を示すものではない。 磐越西線の主要拠点を補完し、盛岡以北の旧東北本線区間をIGRいわて銀河鉄道・青い森鉄道に分離。 国内ハブ空港間の幹線と地方空港から最寄りハブへの航空路線を追加。 中央本線は塩尻駅を境に中央東線・中央西線の2区間に整理。羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線は連続区間を統合し、新幹線の地域別重複ルートを全線ルートへ統一。 東北本線の東京〜宇都宮（宇都宮線）区間を北側の本線ルートへ接続し、紀勢本線の路線名を統一。 五島列島・隠岐諸島・与那国島と沖縄の主要離島航路を追加。 宮古島〜多良間航路と各離島フェリーターミナルへのアクセス路線を追加。 空港網を広島・福岡の2ハブと米子・高知・鹿児島の地方空港に整理。小樽〜新千歳空港の快速エアポート、鳴門〜徳島の直通列車、神戸〜淡路島〜鳴門の高速バス、小豆島航路を追加。 路線重複と停車駅を再照合。快速エアポートを函館本線・千歳線直通の列車として扱い、千歳線の駅順を補正。鳴門線は鳴門〜池谷の7駅に整理し、徳島方面は高徳線直通運転に変更。 全国路線の拠点数を適正化。観光価値・乗換機能の乏しい中間駅（北広島・恵庭、鳴門線の途中5駅、伊那市）をゲーム用ルートから整理し、主要拠点間を簡略化。 戸狩野沢温泉駅を飯山線の観光アクセス拠点として追加。",
   "nodes": [
     {
       "id": "niigata-sta",
@@ -2716,9 +2716,13 @@
       "prefecture": "千葉県",
       "city": "成田市",
       "region": "関東",
-      "operator": "空港",
+      "operator": "成田国際空港（国内線・国際線ハブ）",
       "lines": [
-        "観光・交通アクセス"
+        "空路",
+        "関東地方ハブ",
+        "成田線",
+        "成田エクスプレス",
+        "国内線・国際線乗継"
       ],
       "lat": 35.772,
       "lon": 140.392
@@ -9708,6 +9712,21 @@
       ],
       "lat": 34.487,
       "lon": 134.188
+    },
+    {
+      "id": "togari-nozawaonsen-sta",
+      "name": "戸狩野沢温泉駅",
+      "type": "station",
+      "prefecture": "長野県",
+      "city": "飯山市",
+      "region": "中部",
+      "operator": "JR東日本",
+      "lines": [
+        "飯山線"
+      ],
+      "lat": 36.9302,
+      "lon": 138.389,
+      "source": "https://www.jreast.co.jp/"
     }
   ],
   "routes": [
@@ -9810,6 +9829,7 @@
         "echigo-kawaguchi-sta",
         "tokamachi-sta",
         "iiyama-sta",
+        "togari-nozawaonsen-sta",
         "nagano-sta"
       ],
       "speedClass": "local"
@@ -13085,6 +13105,109 @@
         "shodoshima-area"
       ],
       "speedClass": "trunk"
+    },
+    {
+      "id": "narita-line",
+      "name": "成田線（成田〜空港支線）",
+      "type": "rail",
+      "stops": [
+        "chiba-sta",
+        "narita-sta",
+        "narita-airport"
+      ],
+      "speedClass": "regional"
+    },
+    {
+      "id": "narita-express",
+      "name": "成田エクスプレス",
+      "type": "rail",
+      "stops": [
+        "tokyo-sta",
+        "chiba-sta",
+        "narita-sta",
+        "narita-airport"
+      ],
+      "speedClass": "express"
+    },
+    {
+      "id": "air-narita-new-chitose",
+      "name": "成田空港〜新千歳空港航空路線",
+      "type": "flight",
+      "stops": [
+        "narita-airport",
+        "new-chitose-airport"
+      ],
+      "speedClass": "air"
+    },
+    {
+      "id": "air-narita-sendai",
+      "name": "成田空港〜仙台空港航空路線",
+      "type": "flight",
+      "stops": [
+        "narita-airport",
+        "sendai-airport"
+      ],
+      "speedClass": "air"
+    },
+    {
+      "id": "air-narita-niigata",
+      "name": "成田空港〜新潟空港航空路線",
+      "type": "flight",
+      "stops": [
+        "narita-airport",
+        "niigata-airport"
+      ],
+      "speedClass": "air"
+    },
+    {
+      "id": "air-narita-chubu",
+      "name": "成田空港〜中部国際空港航空路線",
+      "type": "flight",
+      "stops": [
+        "narita-airport",
+        "chubu-airport"
+      ],
+      "speedClass": "air"
+    },
+    {
+      "id": "air-narita-kansai",
+      "name": "成田空港〜関西国際空港航空路線",
+      "type": "flight",
+      "stops": [
+        "narita-airport",
+        "kansai-airport"
+      ],
+      "speedClass": "air"
+    },
+    {
+      "id": "air-narita-hiroshima",
+      "name": "成田空港〜広島空港航空路線",
+      "type": "flight",
+      "stops": [
+        "narita-airport",
+        "hiroshima-airport"
+      ],
+      "speedClass": "air"
+    },
+    {
+      "id": "air-narita-fukuoka",
+      "name": "成田空港〜福岡空港航空路線",
+      "type": "flight",
+      "stops": [
+        "narita-airport",
+        "fukuoka-airport"
+      ],
+      "speedClass": "air"
+    },
+    {
+      "id": "air-narita-naha",
+      "name": "成田空港〜那覇空港航空路線",
+      "type": "flight",
+      "stops": [
+        "narita-airport",
+        "naha-airport"
+      ],
+      "speedClass": "air"
     }
   ],
   "coordinateNote": "緯度・経度は地図表示用の概略座標。観光拠点は代表位置。 追加駅の座標はstation_databaseの駅データを参照。",
