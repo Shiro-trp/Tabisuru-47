@@ -675,7 +675,16 @@
           "availableMonths": [
             8
           ],
-          "seasonNote": "例年8月2日・3日開催。観覧には事前のチケット・会場案内の確認が必要。"
+          "seasonNote": "例年8月2日・3日開催。観覧には事前のチケット・会場案内の確認が必要。",
+          "eventSchedule": {
+            "type": "fixed-days",
+            "month": 8,
+            "days": [
+              2,
+              3
+            ],
+            "label": "毎年8月2日・3日"
+          }
         }
       ],
       "restaurants": [
@@ -5871,7 +5880,13 @@
           "availableMonths": [
             8
           ],
-          "seasonNote": "夏の全国花火競技大会は例年8月最終土曜日。観覧席・開催日は公式案内を確認。"
+          "seasonNote": "夏の全国花火競技大会は例年8月最終土曜日。観覧席・開催日は公式案内を確認。",
+          "eventSchedule": {
+            "type": "last-weekday",
+            "month": 8,
+            "weekday": 6,
+            "label": "毎年8月最終土曜日"
+          }
         }
       ],
       "restaurants": [
@@ -16093,7 +16108,13 @@
             10,
             11
           ],
-          "seasonNote": "例年秋（主に10〜11月頃）開催。開催日は年により異なるため公式案内を確認。"
+          "seasonNote": "例年秋（主に10〜11月頃）開催。開催日は年により異なるため公式案内を確認。",
+          "eventSchedule": {
+            "type": "first-weekday",
+            "month": 11,
+            "weekday": 6,
+            "label": "毎年11月第1土曜日"
+          }
         }
       ],
       "restaurants": [
