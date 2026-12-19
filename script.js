@@ -1092,7 +1092,7 @@ function renderDetailedTimetable(){
  };
  const platformLineKey=service=>{
   if(service.routeId==="limited-shinano-route")return current.id==="nagano-sta"?"shinano-line":"chuo-tokai";
-  if(current.id==="sendai-sta"&&service.routeId==="joban-line")return "tohoku-mainline";
+  if(current.id==="sendai-sta"&&service.routeId==="joban-line")return "tokyo-ueno-tokyo";
   if(current.id==="sapporo-sta"&&["limited-hokuto-route","limited-soya-route","limited-okhotsk-route","limited-kamui-route"].includes(service.routeId))return "hokkaido-hakodate";
   if(current.id==="asahikawa-sta"&&["limited-soya-route","limited-okhotsk-route","limited-kamui-route"].includes(service.routeId))return "asahikawa-express";
   if(current.id==="okayama-sta"&&["yosan-line","dosan-line"].includes(service.routeId))return "seto-ohashi";
