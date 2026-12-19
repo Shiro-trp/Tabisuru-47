@@ -1416,6 +1416,22 @@ function drawTransportMap(map,mode,prefecture,detailId){
  });
  map.appendChild(markerGroup);
 }
+function renderRailBusPrefecturePicker(){
+ renderGameFrame("バス＆鉄道マップ",'<button class="game-quiet-button" id="map-back-types">マップの種類へ戻る</button><p class="game-lead">日本地図から都道府県を選択してください。</p><div class="prefecture-map-wrap start-national-wrap"><div class="map-zoom-controls"><button data-zoom="in">＋</button><button data-zoom="out">−</button><button data-zoom="reset">リセット</button></div><div class="prefecture-map prefecture-map--national" id="map-prefecture-picker">地図を読み込み中…</div></div>');
+ $("#map-back-types").addEventListener("click",renderTransportMapHome);
+ loadPrefectureSvg("map-prefecture-picker",null,pref=>renderPrefectureTransportMap(pref),{zoom:true});
+}
+function renderPrefectureTransportMap(prefecture){
+ renderGameFrame(prefecture+"・バス＆鉄道マップ",'<button class="game-quiet-button" id="map-back-prefectures">都道府県選択へ戻る</button><p class="game-lead">鉄道・新幹線・バスの路線図です。拠点名はマーカーを選択すると表示されます。</p><div class="network-map-wrap"><div class="map-zoom-controls"><button data-zoom="in">＋</button><button data-zoom="out">−</button><button data-zoom="reset">リセット</button></div><div class="prefecture-map prefecture-map--detail" id="map-prefecture-detail">地図を読み込み中…</div></div><div class="game-panel map-node-detail" id="map-prefecture-node-detail">拠点を選択すると詳細が表示されます。</div>');
+ $("#map-back-prefectures").addEventListener("click",renderRailBusPrefecturePicker);
+ loadPrefectureSvg("map-prefecture-detail",prefecture,null,{zoom:true,onMapReady:map=>drawTransportMap(map,"land",prefecture,"map-prefecture-node-detail")});
+}
+function renderNationalTransportMap(mode){
+ const sea=mode==="ferry",title=sea?"全国・航路マップ":"全国・空路マップ";
+ renderGameFrame(title,'<button class="game-quiet-button" id="map-back-types">マップの種類へ戻る</button><p class="game-lead">'+(sea?"全国の港とフェリー航路":"全国の空港と航空路線")+'を表示します。拠点名はマーカーを選ぶと表示されます。</p><div class="network-map-wrap"><div class="map-zoom-controls"><button data-zoom="in">＋</button><button data-zoom="out">−</button><button data-zoom="reset">リセット</button></div><div class="prefecture-map prefecture-map--national" id="national-mode-map">地図を読み込み中…</div></div><div class="game-panel map-node-detail" id="national-route-detail">拠点を選択すると詳細が表示されます。</div>');
+ $("#map-back-types").addEventListener("click",renderTransportMapHome);
+ loadPrefectureSvg("national-mode-map",null,null,{zoom:true,onMapReady:map=>drawTransportMap(map,mode,null,"national-route-detail")});
+}
 function renderTransportMapHome(){
  renderGameFrame("交通ネットワークマップ",'<p class="game-lead">表示する交通ネットワークを選択してください。</p><div class="transport-map-choices"><button class="transport-map-choice" id="map-land"><strong>バス＆鉄道マップ</strong><small>都道府県ごとに鉄道・バス路線を確認</small></button><button class="transport-map-choice" id="map-sea"><strong>航路マップ</strong><small>全国の港とフェリー航路</small></button><button class="transport-map-choice" id="map-air"><strong>空路マップ</strong><small>全国の空港と航空路線</small></button></div>');
  $("#map-land").addEventListener("click",renderRailBusPrefecturePicker);
