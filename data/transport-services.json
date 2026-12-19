@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。",
+  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。 離島フェリーターミナルへの接続バスおよび宮古〜多良間航路を追加。",
   "services": [
     {
       "id": "shinetsu-out-local",
@@ -10080,6 +10080,252 @@
         "12:00",
         "14:00",
         "16:00"
+      ]
+    },
+    {
+      "id": "nagasaki-port-access-out",
+      "routeId": "nagasaki-port-access",
+      "name": "長崎駅〜長崎港アクセス（往路）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "nagasaki-sta",
+        "nagasaki-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "nagasaki-port-access-back",
+      "routeId": "nagasaki-port-access",
+      "name": "長崎駅〜長崎港アクセス（復路）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "nagasaki-port",
+        "nagasaki-sta"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "sakaiminato-port-access-out",
+      "routeId": "sakaiminato-port-access",
+      "name": "境港駅〜境港アクセス（往路）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "sakaiminato-sta",
+        "sakaiminato-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "sakaiminato-port-access-back",
+      "routeId": "sakaiminato-port-access",
+      "name": "境港駅〜境港アクセス（復路）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "sakaiminato-port",
+        "sakaiminato-sta"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "ishigaki-port-access-out",
+      "routeId": "ishigaki-port-access",
+      "name": "石垣島市街〜石垣港アクセス（往路）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "ishigaki-area",
+        "ishigaki-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "ishigaki-port-access-back",
+      "routeId": "ishigaki-port-access",
+      "name": "石垣島市街〜石垣港アクセス（復路）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "ishigaki-port",
+        "ishigaki-area"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "naha-tomari-access-out",
+      "routeId": "naha-tomari-access",
+      "name": "県庁前〜泊港アクセス（往路）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "naha-kencho-sta",
+        "naha-tomari-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "naha-tomari-access-back",
+      "routeId": "naha-tomari-access",
+      "name": "県庁前〜泊港アクセス（復路）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "naha-tomari-port",
+        "naha-kencho-sta"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "miyako-port-access-out",
+      "routeId": "miyako-port-access",
+      "name": "宮古島市街〜平良港アクセス（往路）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "miyakojima-area",
+        "miyako-hirara-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "miyako-port-access-back",
+      "routeId": "miyako-port-access",
+      "name": "宮古島市街〜平良港アクセス（復路）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "miyako-hirara-port",
+        "miyakojima-area"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "miyako-tarama-ferry-out",
+      "routeId": "miyako-tarama-ferry",
+      "name": "宮古〜多良間航路（往路）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "miyako-hirara-port",
+        "tarama-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "09:00"
+      ]
+    },
+    {
+      "id": "miyako-tarama-ferry-back",
+      "routeId": "miyako-tarama-ferry",
+      "name": "宮古〜多良間航路（復路）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "tarama-port",
+        "miyako-hirara-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "10:00"
       ]
     }
   ]
