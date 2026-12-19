@@ -1900,7 +1900,7 @@ function renderLodgingScreen(place) {
     if(currentNow<checkIn||demoGame.money<currentCost)return;
     const stayMinutes=(1440-currentNow)+checkOut;
     demoGame.money-=currentCost;
-    advanceGame(stayMinutes,{sleepMinutes:stayMinutes,staminaRecoveryMinutes:stayMinutes});
+    advanceGame(stayMinutes,{sleepMinutes:stayMinutes});
     if(demoGame.gameOver)return;
     const before=demoGame.stamina;demoGame.stamina=Math.min(100,demoGame.stamina+Math.min(100,Math.floor(stayMinutes/60*10)));
     const plan={bedMinute:currentNow,wakeMinute:checkOut,sleepMinutes:stayMinutes};
