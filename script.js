@@ -1079,18 +1079,18 @@ function renderDetailedTimetable(){
  const services=getTimetableServices().filter(s=>s.stops?.includes(current.id)),groups=new Map();
  // 在来線は路線系統ごとに上下ホームを分ける。特急は走行する在来線系統のホームを共用する。
  const platformLineAliases={
-  "limited-azusa-route":"chuo-kanto","limited-hitachi-route":"tokyo-ueno-tokyo","limited-shinano-route":"chuo-tokai",
+  "limited-azusa-route":"chuo-kanto","limited-hitachi-route":"tokyo-ueno-tokyo",
   "limited-hida-route":"takayama-line","limited-inaho-route":"uetsu","limited-shirasagi-route":"tokaido-sanyo-mainline",
   "limited-thunderbird-route":"tokyo-ueno-tokyo","jr-hokuriku-mainline":"tokyo-ueno-tokyo",
   "tohoku-mainline":"tokyo-ueno-tokyo","tokaido-sanyo-mainline":"tokyo-ueno-tokyo","joban-kanto":"tokyo-ueno-tokyo",
   "narita-access":"tokyo-yokosuka-sobu","yokosuka-line":"tokyo-yokosuka-sobu","sobu-line":"tokyo-yokosuka-sobu",
-  "agatsuma-line":"joetsu","limited-shinano-route":"shinano-line","limited-nanki-route":"mie-kisei-line","limited-kuroshio-route":"mie-kisei-line",
+  "agatsuma-line":"joetsu","limited-nanki-route":"mie-kisei-line","limited-kuroshio-route":"mie-kisei-line",
   "limited-yakumo-route":"hakubi-line","limited-superhakuto-route":"sanin-line","limited-shiokaze-route":"yosan-line",
   "limited-nanpu-route":"dosan-line","limited-sonic-route":"nippo-line","limited-nichirin-route":"nippo-line",
   "limited-kirishima-route":"nippo-line","limited-relay-kamome-route":"nagasaki-line","limited-midori-route":"sasebo-line",
   "limited-hashidate-route":"sanin-line","limited-inaji-route":"iida-line"
  };
- const platformLineKey=service=>platformLineAliases[service.routeId]||service.routeId;
+ const platformLineKey=service=>service.routeId==="limited-shinano-route"?(current.id==="nagano-sta"?"shinano-line":"chuo-tokai"):(platformLineAliases[service.routeId]||service.routeId);
  const railLineKeys=[...new Set(services.filter(s=>serviceMode(s)==="rail"&&s.stops.indexOf(current.id)<s.stops.length-1).map(platformLineKey))].sort((a,b)=>{
   const an=transportRoutes.find(r=>r.id===a)?.name||a,bn=transportRoutes.find(r=>r.id===b)?.name||b;
   return an.localeCompare(bn,"ja");
