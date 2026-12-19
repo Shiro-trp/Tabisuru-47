@@ -880,8 +880,9 @@ function serviceIntervalMinutes(service,fromIndex=0) {
   if(service.kind==="limited-express")return urban?30:regionalCore?45:60;
   if(["new-rapid","rapid","rapid-service","express"].includes(service.kind))return urban?10:regionalCore?20:30;
   if(ultraSparseRail){
-    if(/只見線|tadami/i.test(text))return regionalCore||urban?180:240;
-    return regionalCore||urban?120:180;
+    const ruralStop=/只見町|只見駅|十日町市|飯山市/.test(city);
+    if(/只見線|tadami/i.test(text))return ruralStop?240:180;
+    return ruralStop?180:120;
   }
   if(sparseRail)return 150;
   if(localRail)return regionalCore||junction?60:90;
@@ -1390,7 +1391,7 @@ const FERRY_SEA_WAYPOINTS = {
  "yakushima-ferry":[[130.48,31.22],[130.36,30.88]],
  "sakurajima-ferry":[[130.62,31.585]],
  "shimizu-toi-ferry":[[138.57,34.96],[138.70,34.92]],
- "nagoya-sendai-tomakomai-ferry":[[136.98,35.12],[138.05,36.10],[139.25,37.10],[140.45,38.10],[141.18,39.20],[141.42,40.35],[141.55,41.45]],
+ "nagoya-sendai-tomakomai-ferry":[[136.98,35.12],[138.05,36.10],[139.25,37.10],[140.45,38.10],[141.05,38.32],[141.20,39.10],[141.42,40.35],[141.55,41.45]],
  "tsuruga-tomakomai-ferry":[[136.12,36.35],[137.10,37.45],[138.30,38.60],[139.55,39.75],[140.75,40.75],[141.45,41.55]],
  "kagoshima-yakushima-ferry":[[130.48,31.22],[130.36,30.88]]
 };
