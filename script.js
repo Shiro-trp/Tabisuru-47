@@ -289,6 +289,7 @@ function renderConfirmation() {
     [t("startSeason"),t(s.startSeason||"spring")+"（"+seasonStartDate(s.startSeason||"spring")+"）"],
     [t("selectedStart"),s.startNode?s.startNode.name+"（"+s.startNode.prefecture+"・"+startNodeTypeLabel(s.startNode.type)+"）":"未選択"]
   ];
+  if(state.mode==="score") rows.splice(1,1);
   if(state.mode==="flag") {
     rows.push([t("selectedFlag"),s.flagType==="single"?t("singleFlag"):t("continuousFlag")]);
     if(s.flagType==="continuous") rows.push(["目的地の数",(s.flagCount||3)+"か所"]);
