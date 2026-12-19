@@ -853,7 +853,6 @@ function serviceIntervalMinutes(service,fromIndex=0) {
   const junction=lineCount>=3;
   const sparseRail=/只見|飯山|大糸|木次|五能|釧網|秘境|tadami|iiyama|ooito|kisuki|gonou|senmo/i.test(text);
   const localRail=/磐越西線|磐越東線|飯山線|只見線|大糸線|木次線|五能線|釧網本線|山田線|大湊線|津軽線|芸備線|因美線|姫新線|吉備線/.test(text);
-
   if(type==="flight")return service.kind==="lcc"?(urban?180:300):(urban?120:240);
   if(type==="taxi")return 5;
   if(type==="lcc")return urban?180:300;
@@ -861,31 +860,29 @@ function serviceIntervalMinutes(service,fromIndex=0) {
     const totalKm=stops.slice(1).reduce((sum,node,index)=>sum+distanceKm(stops[index],node),0);
     if(totalKm>=700)return 1440;
     if(totalKm>=250)return 720;
-    return 480;
+    return 360;
   }
   if(type==="bus"){
-    if(stops.some(node=>node.type==="airport"||node.type==="port"))return urban?45:90;
+    if(stops.some(node=>node.type==="airport"||node.type==="port"))return urban?30:60;
     if(stops.some(node=>node.type==="destination")||/秘境|観光地|観光.*バス|アクセスバス/.test(text)){
       const remote=/宗谷|知床|襟裳|十和田|高千穂|奥入瀬|屋久島|利尻|石見銀山|soya|shiretoko|erimo|towada|takachiho|iwami-ginzan/i.test(text);
-      return remote?180:90;
+      return remote?120:60;
     }
-    return urban?30:regionalCore?60:120;
+    return urban?20:regionalCore?40:75;
   }
-
   if(type==="shinkansen"){
-    if(service.kind==="shinkansen-local")return urban?30:regionalCore?45:75;
-    return urban?15:regionalCore?30:60;
+    if(service.kind==="shinkansen-local")return urban?20:regionalCore?30:45;
+    return urban?10:regionalCore?20:30;
   }
-  if(service.kind==="limited-express")return urban?60:regionalCore?90:120;
-  if(["new-rapid","rapid","rapid-service","express"].includes(service.kind))return urban?15:regionalCore?45:90;
-
-  if(sparseRail)return 240;
-  if(localRail)return 180;
-  if(urban)return 10;
-  if(regionalCore)return 45;
-  if(junction)return 60;
-  if(/本線|幹線|東海道|山陽|東北|上越|信越|常磐|鹿児島|日豊|予讃|函館|千歳|中央|総武/.test(text))return 75;
-  return 120;
+  if(service.kind==="limited-express")return urban?30:regionalCore?45:60;
+  if(["new-rapid","rapid","rapid-service","express"].includes(service.kind))return urban?10:regionalCore?20:30;
+  if(sparseRail)return 120;
+  if(localRail)return 90;
+  if(urban)return 8;
+  if(regionalCore)return 30;
+  if(junction)return 45;
+  if(/本線|幹線|東海道|山陽|東北|上越|信越|常磐|鹿児島|日豊|予讃|函館|千歳|中央|総武/.test(text))return 45;
+  return 75;
 }
 function serviceDirection(service) {
   if(service.direction==="out"||service.direction==="down")return "out";
@@ -932,22 +929,37 @@ function getMaxServiceStopIndex(service,fromIndex,departure) {
  for(let i=fromIndex+1;i<service.stops.length;i++){if(departure+travelEstimate(service,fromIndex,i).minutes>cutoff)break;max=i;}return max;
 }
 function getNextDeparture(service,fromIndex,nowMinutes) {
- const interval=serviceIntervalMinutes(service,fromIndex);let offset=serviceStartOffset(service);if(fromIndex>0)offset+=travelEstimate(service,0,fromIndex).minutes;
- const dayStart=Math.floor(nowMinutes/1440)*1440,operatingDays=Array.isArray(service.operatingDays)?service.operatingDays:[0,1,2,3,4,5,6],departureTimes=Array.isArray(service.departureTimes)?service.departureTimes:null;
+ const interval=serviceIntervalMinutes(service,fromIndex);
+ let offset=serviceStartOffset(service);
+ if(fromIndex>0)offset+=travelEstimate(service,0,fromIndex).minutes;
+ const dayStart=Math.floor(nowMinutes/1440)*1440;
+ const operatingDays=Array.isArray(service.operatingDays)?service.operatingDays:[0,1,2,3,4,5,6];
+ const departureTimes=Array.isArray(service.departureTimes)?service.departureTimes:null;
  for(let day=0;day<=8;day++){
-  const base=dayStart+day*1440,weekday=new Date(currentGameDate().getTime()+day*86400000).getUTCDay();if(!operatingDays.includes(weekday))continue;
-  const last=Math.min(base+serviceEndMinute(service,fromIndex),base+1440);
+  const base=dayStart+day*1440;
+  const weekday=new Date(currentGameDate().getTime()+day*86400000).getUTCDay();
+  if(!operatingDays.includes(weekday))continue;
+  // 運行時間帯は始発駅の発車時刻で判定し、途中駅への到着時刻分だけ後ろへずらす。
+  const first=base+serviceStartMinute(service)+offset;
+  const last=base+serviceEndMinute(service,0)+offset;
   if(departureTimes&&departureTimes.length){
-   for(const clock of departureTimes){const p=String(clock).split(":").map(Number);if(p.length!==2||!p.every(Number.isFinite))continue;const minute=p[0]*60+p[1];if(minute>1440)continue;
-    const departure=base+minute+offset;if(departure>last||departure<nowMinutes)continue;
+   for(const clock of departureTimes){
+    const parts=String(clock).split(":").map(Number);
+    if(parts.length!==2||!parts.every(Number.isFinite))continue;
+    const minute=parts[0]*60+parts[1];
+    if(minute<0||minute>1440||minute>serviceEndMinute(service,0))continue;
+    const departure=base+minute+offset;
+    if(departure>last||departure<nowMinutes)continue;
     if(getMaxServiceStopIndex(service,fromIndex,departure)>fromIndex)return {departure,waitMinutes:departure-nowMinutes,interval,operatingDays};
    }
   }else{
-   const first=base+serviceStartMinute(service)+offset;if(first>last)continue;
-   const index=Math.max(0,Math.ceil((nowMinutes-first)/interval)),departure=first+index*interval;
-   if(departure<=last&&departure>=nowMinutes&&getMaxServiceStopIndex(service,fromIndex,departure)>fromIndex)return {departure,waitMinutes:departure-nowMinutes,interval,operatingDays};
+   const index=Math.max(0,Math.ceil((nowMinutes-first)/interval));
+   const departure=first+index*interval;
+   if(departure<=last&&departure>=nowMinutes&&getMaxServiceStopIndex(service,fromIndex,departure)>fromIndex)
+    return {departure,waitMinutes:departure-nowMinutes,interval,operatingDays};
   }
- }return null;
+ }
+ return null;
 }
 function getCurrentNode() {
   return transportNodes.find(node=>node.id===demoGame.station.id)
