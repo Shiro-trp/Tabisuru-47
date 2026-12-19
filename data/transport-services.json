@@ -5018,7 +5018,7 @@
     },
     {
       "id": "limited-shirasagi-down",
-      "routeId": "limited-shirasagi-route",
+      "routeId": "jr-hokuriku-mainline",
       "name": "名古屋駅発・敦賀駅行（しらさぎ）",
       "kind": "limited-express",
       "stops": [
@@ -5032,7 +5032,7 @@
     },
     {
       "id": "limited-shirasagi-up",
-      "routeId": "limited-shirasagi-route",
+      "routeId": "jr-hokuriku-mainline",
       "name": "敦賀駅発・名古屋駅行（しらさぎ）",
       "kind": "limited-express",
       "stops": [
@@ -5046,7 +5046,7 @@
     },
     {
       "id": "limited-thunderbird-down",
-      "routeId": "limited-thunderbird-route",
+      "routeId": "jr-hokuriku-mainline",
       "name": "大阪駅発・敦賀駅行（サンダーバード）",
       "kind": "limited-express",
       "stops": [
@@ -5058,7 +5058,7 @@
     },
     {
       "id": "limited-thunderbird-up",
-      "routeId": "limited-thunderbird-route",
+      "routeId": "jr-hokuriku-mainline",
       "name": "敦賀駅発・大阪駅行（サンダーバード）",
       "kind": "limited-express",
       "stops": [
@@ -5098,7 +5098,7 @@
     },
     {
       "id": "limited-nanki-down",
-      "routeId": "limited-nanki-route",
+      "routeId": "mie-kisei-line",
       "name": "名古屋駅発・新宮駅行（南紀）",
       "kind": "limited-express",
       "stops": [
@@ -5114,7 +5114,7 @@
     },
     {
       "id": "limited-nanki-up",
-      "routeId": "limited-nanki-route",
+      "routeId": "mie-kisei-line",
       "name": "新宮駅発・名古屋駅行（南紀）",
       "kind": "limited-express",
       "stops": [
@@ -5130,7 +5130,7 @@
     },
     {
       "id": "limited-kuroshio-down",
-      "routeId": "limited-kuroshio-route",
+      "routeId": "mie-kisei-line",
       "name": "新大阪駅発・新宮駅行（くろしお）",
       "kind": "limited-express",
       "stops": [
@@ -5147,7 +5147,7 @@
     },
     {
       "id": "limited-kuroshio-up",
-      "routeId": "limited-kuroshio-route",
+      "routeId": "mie-kisei-line",
       "name": "新宮駅発・新大阪駅行（くろしお）",
       "kind": "limited-express",
       "stops": [
@@ -5164,7 +5164,7 @@
     },
     {
       "id": "limited-yakumo-down",
-      "routeId": "limited-yakumo-route",
+      "routeId": "hakubi-line",
       "name": "岡山駅発・出雲市駅行（やくも）",
       "kind": "limited-express",
       "stops": [
@@ -5182,7 +5182,7 @@
     },
     {
       "id": "limited-yakumo-up",
-      "routeId": "limited-yakumo-route",
+      "routeId": "hakubi-line",
       "name": "出雲市駅発・岡山駅行（やくも）",
       "kind": "limited-express",
       "stops": [
@@ -5200,7 +5200,7 @@
     },
     {
       "id": "limited-superhakuto-down",
-      "routeId": "limited-superhakuto-route",
+      "routeId": "sanin-line",
       "name": "京都駅発・倉吉駅行（スーパーはくと）",
       "kind": "limited-express",
       "stops": [
@@ -5215,7 +5215,7 @@
     },
     {
       "id": "limited-superhakuto-up",
-      "routeId": "limited-superhakuto-route",
+      "routeId": "sanin-line",
       "name": "倉吉駅発・京都駅行（スーパーはくと）",
       "kind": "limited-express",
       "stops": [
@@ -5230,7 +5230,7 @@
     },
     {
       "id": "limited-shiokaze-down",
-      "routeId": "limited-shiokaze-route",
+      "routeId": "yosan-line",
       "name": "岡山駅発・松山駅行（しおかぜ）",
       "kind": "limited-express",
       "stops": [
@@ -5248,7 +5248,7 @@
     },
     {
       "id": "limited-shiokaze-up",
-      "routeId": "limited-shiokaze-route",
+      "routeId": "yosan-line",
       "name": "松山駅発・岡山駅行（しおかぜ）",
       "kind": "limited-express",
       "stops": [
@@ -5266,7 +5266,7 @@
     },
     {
       "id": "limited-nanpu-down",
-      "routeId": "limited-nanpu-route",
+      "routeId": "dosan-line",
       "name": "岡山駅発・高知駅行（南風）",
       "kind": "limited-express",
       "stops": [
@@ -5284,7 +5284,7 @@
     },
     {
       "id": "limited-nanpu-up",
-      "routeId": "limited-nanpu-route",
+      "routeId": "dosan-line",
       "name": "高知駅発・岡山駅行（南風）",
       "kind": "limited-express",
       "stops": [
@@ -5302,7 +5302,7 @@
     },
     {
       "id": "limited-sonic-down",
-      "routeId": "limited-sonic-route",
+      "routeId": "nippo-line",
       "name": "博多駅発・大分駅行（ソニック）",
       "kind": "limited-express",
       "stops": [
@@ -5316,7 +5316,7 @@
     },
     {
       "id": "limited-sonic-up",
-      "routeId": "limited-sonic-route",
+      "routeId": "nippo-line",
       "name": "大分駅発・博多駅行（ソニック）",
       "kind": "limited-express",
       "stops": [
@@ -5330,7 +5330,7 @@
     },
     {
       "id": "limited-nichirin-down",
-      "routeId": "limited-nichirin-route",
+      "routeId": "nippo-line",
       "name": "小倉駅発・宮崎駅行（にちりん）",
       "kind": "limited-express",
       "stops": [
@@ -5347,7 +5347,7 @@
     },
     {
       "id": "limited-nichirin-up",
-      "routeId": "limited-nichirin-route",
+      "routeId": "nippo-line",
       "name": "宮崎駅発・小倉駅行（にちりん）",
       "kind": "limited-express",
       "stops": [
@@ -5364,7 +5364,7 @@
     },
     {
       "id": "limited-kirishima-down",
-      "routeId": "limited-kirishima-route",
+      "routeId": "nippo-line",
       "name": "鹿児島中央駅発・宮崎駅行（きりしま）",
       "kind": "limited-express",
       "stops": [
@@ -5377,7 +5377,7 @@
     },
     {
       "id": "limited-kirishima-up",
-      "routeId": "limited-kirishima-route",
+      "routeId": "nippo-line",
       "name": "宮崎駅発・鹿児島中央駅行（きりしま）",
       "kind": "limited-express",
       "stops": [
@@ -5390,7 +5390,7 @@
     },
     {
       "id": "limited-relay-kamome-down",
-      "routeId": "limited-relay-kamome-route",
+      "routeId": "nagasaki-line",
       "name": "博多駅発・武雄温泉駅行（リレーかもめ）",
       "kind": "limited-express",
       "stops": [
@@ -5403,7 +5403,7 @@
     },
     {
       "id": "limited-relay-kamome-up",
-      "routeId": "limited-relay-kamome-route",
+      "routeId": "nagasaki-line",
       "name": "武雄温泉駅発・博多駅行（リレーかもめ）",
       "kind": "limited-express",
       "stops": [
@@ -5416,7 +5416,7 @@
     },
     {
       "id": "limited-midori-down",
-      "routeId": "limited-midori-route",
+      "routeId": "sasebo-line",
       "name": "博多駅発・佐世保駅行（みどり）",
       "kind": "limited-express",
       "stops": [
@@ -5432,7 +5432,7 @@
     },
     {
       "id": "limited-midori-up",
-      "routeId": "limited-midori-route",
+      "routeId": "sasebo-line",
       "name": "佐世保駅発・博多駅行（みどり）",
       "kind": "limited-express",
       "stops": [
