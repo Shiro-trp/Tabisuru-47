@@ -141,9 +141,17 @@ function renderCommonSettings() {
       <div class="setup-actions"><button class="action-button" id="common-next" type="button">${t("startButton")}</button></div>
     </div>
   `);
+  if(state.mode==="score"){
+    $("#difficulty").closest(".form-row").remove();
+    $("#starting-money").closest(".form-row").remove();
+  }
   $("#common-next").addEventListener("click", () => {
-    state.settings.money=Number($("#starting-money").value);
-    state.settings.difficulty=$("#difficulty").value;
+    if(state.mode==="score"){
+      state.settings.money=state.settings.days===3?100000:state.settings.days===7?300000:200000;
+    }else{
+      state.settings.money=Number($("#starting-money").value);
+      state.settings.difficulty=$("#difficulty").value;
+    }
     state.settings.startSeason=$("#start-season").value;
     state.settings.startNode=null;
     renderStartLocationSelection();
@@ -238,7 +246,7 @@ function renderModeSettings() {
     body=`
       <label class="form-row"><span>${t("days")}</span>
         <select id="trip-days">
-          ${[3,5,7,10,14].map(n=>`<option value="${n}" ${state.settings.days===n?"selected":""}>${n} ${t("daysUnit")}</option>`).join("")}
+          ${[3,5,7].map(n=>`<option value="${n}" ${state.settings.days===n?"selected":""}>${n} ${t("daysUnit")}</option>`).join("")}
         </select>
       </label>`;
   } else {
@@ -264,7 +272,10 @@ function renderModeSettings() {
       state.settings.flagType=$("#flag-type").value;
       state.settings.flagCount=state.settings.flagType==="continuous"?Number($("#flag-count").value||3):1;
     }
-    if(mode==="score") state.settings.days=Number($("#trip-days").value);
+    if(mode==="score"){
+      state.settings.days=Number($("#trip-days").value);
+      state.settings.money=state.settings.days===3?100000:state.settings.days===7?300000:200000;
+    }
     renderConfirmation();
   });
 }
@@ -282,7 +293,10 @@ function renderConfirmation() {
     rows.push([t("selectedFlag"),s.flagType==="single"?t("singleFlag"):t("continuousFlag")]);
     if(s.flagType==="continuous") rows.push(["目的地の数",(s.flagCount||3)+"か所"]);
   }
-  if(state.mode==="score") rows.push([t("selectedDays"),s.days+" "+t("daysUnit")]);
+  if(state.mode==="score"){
+    rows.push([t("selectedDays"),s.days+" "+t("daysUnit")]);
+    rows.push([t("selectedMoney"),"¥"+(s.days===3?100000:s.days===7?300000:200000).toLocaleString("ja-JP")]);
+  }
   showSubScreen(`
     <div class="setup-progress">${t("step3")}</div>
     <h1>${t("confirm")}</h1>
@@ -369,6 +383,7 @@ async function renderGamePlaceholder() {
     nearbyPlaces:selectedStart.nearbyPlaces||[],
     spots:selectedStart.spots||[]
   };
+  if(state.mode==="score") initializeScoreAttack(selectedStart);
   renderStationScreen();
   saveCurrentTrip();
   return true;
@@ -376,7 +391,7 @@ async function renderGamePlaceholder() {
 
 function openMode(mode) {
   state.mode=mode;
-  state.settings={difficulty:"normal",money:100000,start:"random",startNode:null,startSeason:"spring",flagType:"single",flagCount:3,days:5};
+  state.settings={difficulty:"normal",money:mode==="score"?200000:100000,start:"random",startNode:null,startSeason:"spring",flagType:"single",flagCount:3,days:5};
   renderCommonSettings();
 }
 
@@ -478,6 +493,7 @@ const demoGame = {
 };
 
 function saveCurrentTrip() {
+  if(state.mode==="score"&&checkScoreAttackDeadline())return;
   if (!tripInProgress) return;
   try {
     const payload = {
@@ -635,7 +651,7 @@ function renderFlagTargetsPanel() {
 
 function renderStationScreen(){
  const s=demoGame.station;
- showSubScreen('<div class="station-hero station-hero-fixed"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><h1>'+escapeGameText(s.name)+'</h1><p>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</p><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div>'+renderFlagTargetsPanel()+renderStatusBar()+
+ showSubScreen('<div class="station-hero station-hero-fixed"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><h1>'+escapeGameText(s.name)+'</h1><p>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</p><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div>'+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+
  '<div class="station-primary-actions"><button class="game-main-button" id="open-boarding">'+gameIcon("train",19)+' 公共交通機関に乗る</button><button class="game-outline-button" id="open-timetable">時刻表</button></div>'+
  '<div class="game-action-grid"><button class="game-action-card" id="open-map">'+gameIcon("map",25)+'<strong>全国マップ</strong><span>路線と都市のつながり</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",25)+'<strong>街へ行く</strong><span>'+escapeGameText(s.city)+'を観光する</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",25)+'<strong>旅の記録</strong><span>これまでの旅を確認</span></button><button class="game-action-card" id="open-rest">'+gameIcon("heart",25)+'<strong>休憩する</strong><span>拠点で時間を過ごす</span></button><button class="game-action-card taxi-action-card" id="call-taxi">'+gameIcon("taxi",25)+'<strong>タクシーを呼ぶ</strong><span>50km圏内の拠点へ</span></button></div>');
  $("#open-boarding").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(()=>renderBoardingScreen()));
@@ -643,6 +659,7 @@ function renderStationScreen(){
  $("#open-map").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderTransportMapHome));
  $("#go-town").addEventListener("click",renderTownScreen);$("#open-mission").addEventListener("click",renderMissionPanel);
  $("#call-taxi").addEventListener("click",renderTaxiScreen);$("#open-rest").addEventListener("click",()=>renderRestScreen("station"));
+ const retire=$("#score-retire");if(retire)retire.addEventListener("click",()=>{if(window.confirm("スコアアタックをリタイアしますか？\n現在のスコアと旅行記録は保存されます。"))finishScoreAttack("retired");});
 }
 function renderTaxiScreen() {
  const current=getCurrentNode();
@@ -656,6 +673,7 @@ function renderTaxiScreen() {
   if(state.mode==="flag")demoGame.flagTransportCost=(demoGame.flagTransportCost||0)+item.fare;
   advanceGame(item.minutes,{travelMinutes:item.minutes,distanceKm:item.km});
   const n=item.node;demoGame.station={id:n.id,name:n.name,prefecture:n.prefecture,city:n.city,region:n.region,type:n.type==="station"?"駅":n.type==="airport"?"空港":n.type==="destination"?"観光拠点":"港",lines:n.lines||[],walkAreas:n.walkAreas||[],nearbyPlaces:n.nearbyPlaces||[],spots:n.spots||[]};
+  recordScoreStationVisit(n);
   demoGame.lastTaxi={from:current.name,to:n.name,km:item.km,fare:item.fare,minutes:item.minutes};saveCurrentTrip();renderStationScreen();
  }));
 }
@@ -700,6 +718,9 @@ function renderMissionPanel() {
   let purpose=isFree
     ? '<p>目的地・旅行日数の制限はありません。好きな場所へ自由に旅を続けられます。</p>'
     : '<p class="muted">このモードの目標・達成条件は、専用ルールの実装時に表示されます。</p>';
+  if(state.mode==="score"){
+    purpose='<p>制限時間内に観光地・目的地・ミッションを達成してスコアを伸ばそう。</p><p>現在のスコア：<strong>'+(demoGame.score||0).toLocaleString("ja-JP")+' pt</strong></p>';
+  }
   if(state.mode==="flag") {
     const targets=demoGame.flagTargets||[];
     const current=targets[demoGame.flagTargetIndex||0];
@@ -1212,6 +1233,7 @@ function confirmJourney(journey) {
       lines:destination.lines||[],walkAreas:destination.walkAreas||[],
       nearbyPlaces:destination.nearbyPlaces||[],spots:destination.spots||[]
     };
+    recordScoreStationVisit(destination);
     saveCurrentTrip();
     renderStationScreen();
   });
@@ -1807,6 +1829,11 @@ function renderMealScreen(place) {
     demoGame.fullness=Math.min(10,demoGame.fullness+item.fullness);
     const recovered=demoGame.fullness-before;
     demoGame.lastMeal={restaurant:place.name,name:item.name,minutes:item.time,cost:item.cost,recovered};
+    if(state.mode==="score"){
+      const restaurantId=String(place.id).replace(/^restaurant:[^:]+:/,"");
+      demoGame.scoreVisitedRestaurants=Array.from(new Set([...(demoGame.scoreVisitedRestaurants||[]),demoGame.station.id+":"+restaurantId]));
+      updateScoreMissions();
+    }
     saveCurrentTrip();
     renderMealResult(place,item,recovered);
   }));
@@ -1835,6 +1862,11 @@ function visitPlace(index) {
       demoGame.visitedPlaces=Array.from(new Set([...(demoGame.visitedPlaces||[]),place.id]));
       demoGame.lastVisitedPlace=place.name;
       if(state.mode==="flag") completeFlagVisit(place);
+      if(state.mode==="score"){
+        demoGame.score=(demoGame.score||0)+(place.source==="registered"?SCORE_POINTS.iconicAttraction:SCORE_POINTS.attraction);
+        completeScoreDestination(place.id);
+        updateScoreMissions();
+      }
     }
     saveCurrentTrip();
     renderTownScreen();
