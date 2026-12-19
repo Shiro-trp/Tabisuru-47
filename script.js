@@ -453,7 +453,7 @@ updateResumeButton();
 let transportNodes = [];
 let transportRoutes = [];
 let transportServices = [];
-const transportNodesReady = fetch("data/transport-nodes.json?v=20261219-9")
+const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-10")
   .then(response => {
     if (!response.ok) throw new Error("交通データを読み込めませんでした");
     return response.json();
@@ -467,7 +467,7 @@ const transportNodesReady = fetch("data/transport-nodes.json?v=20261219-9")
     console.warn("交通データ:", error.message);
     return [];
   });
-const transportServicesReady = fetch("data/transport-services.json?v=20261219-9")
+const transportServicesReady = fetch("data/transport-services.json?v=20261220-10")
   .then(response => {
     if (!response.ok) throw new Error("運行サービスデータを読み込めませんでした");
     return response.json();
@@ -482,7 +482,7 @@ const transportServicesReady = fetch("data/transport-services.json?v=20261219-9"
   });
 
 let placeDataByNodeId = {};
-const placesDataReady = fetch("data/places.json?v=20261219-1")
+const placesDataReady = fetch("data/places.json?v=20261220-2")
   .then(response => {
     if (!response.ok) throw new Error("施設データを読み込めませんでした");
     return response.json();
@@ -1160,6 +1160,12 @@ function renderDetailedTimetable(){
   "limited-hashidate-route":"sanin-line","limited-inaji-route":"iida-line"
  };
  const platformLineKey=service=>{
+  if(service.routeId==="rapid-airport"){
+   const fromIndex=service.stops.indexOf(current.id);
+   const nextStop=service.stops[fromIndex+1];
+   return nextStop==="otaru-sta"||current.id==="otaru-sta"?"hokkaido-hakodate":"hokkaido-chitose";
+  }
+  if(service.routeId==="naruto-line"&&(current.id==="rail-1180225"||current.id==="tokushima-sta"))return "kotoku-line";
   if(service.routeId==="limited-shinano-route")return current.id==="nagano-sta"?"shinano-line":"chuo-tokai";
   if(current.id==="sendai-sta"&&service.routeId==="joban-line")return "tokyo-ueno-tokyo";
   if(current.id==="sapporo-sta"&&["limited-hokuto-route","limited-soya-route","limited-okhotsk-route","limited-kamui-route"].includes(service.routeId))return "hokkaido-hakodate";
