@@ -482,7 +482,7 @@ const transportServicesReady = fetch("data/transport-services.json?v=20261220-14
   });
 
 let placeDataByNodeId = {};
-const placesDataReady = fetch("data/places.json?v=20261220-6")
+const placesDataReady = fetch("data/places.json?v=20261220-7")
   .then(response => {
     if (!response.ok) throw new Error("施設データを読み込めませんでした");
     return response.json();
@@ -1742,7 +1742,7 @@ function getTownPlaces() {
     const currentSeasonKey=({春:"spring",夏:"summer",秋:"autumn",冬:"winter"})[currentGameSeason()]||"spring";
     const currentMonth=currentGameDate().getUTCMonth()+1;
     const sourceAttractions=(record.attractions||[]).filter(p=>isPlaceAvailableOnDate(p,currentGameDate()));
-    const attractions=sourceAttractions.filter(p=>p.category!=="食文化体験"&&!isOnsen(p)).map(p=>({...p,id:"visit:"+record.nodeId+":"+p.id,category:p.category||"観光地",icon:"landmark",cost:Number(p.cost)||0,duration:Number(p.duration)||45,stamina:5,score:30,isAttraction:true}));
+    const attractions=sourceAttractions.filter(p=>p.category!=="食文化体験"&&!isOnsen(p)).map(p=>({...p,id:"visit:"+record.nodeId+":"+p.id,category:p.category||"観光地",icon:"landmark",cost:Number(p.cost)||0,duration:Number(p.duration)||45,accessMinutes:Math.max(0,Number(p.accessMinutes)||0),accessCost:Math.max(0,Number(p.accessCost)||0),accessMode:p.accessMode||"徒歩・周辺交通",totalCost:(Number(p.cost)||0)+(Number(p.accessCost)||0),totalDuration:(Number(p.duration)||45)+(Number(p.accessMinutes)||0),stamina:5,score:30,isAttraction:true}));
     const restaurants=(record.restaurants||[]).map(p=>({...p,id:"restaurant:"+record.nodeId+":"+p.id,category:"飲食店",icon:"utensils",cuisine:p.cuisine,description:p.description,isAttraction:false}));
     const localFood=sourceAttractions.filter(p=>p.category==="食文化体験").map(p=>({...p,id:"restaurant:"+record.nodeId+":"+p.id,category:"飲食店",icon:"utensils",cuisine:cuisineFor(p.name),signatureDish:p.name,description:p.description||p.name+"を地域の飲食店で味わおう。",isAttraction:false,isLocalSpecialty:true}));
     const lodging=(record.lodging||[]).map(p=>({...p,id:"lodging:"+record.nodeId+":"+p.id,category:"宿泊施設",icon:"bed",duration:60,stamina:-20,score:0,isAttraction:false}));
@@ -1769,7 +1769,7 @@ function renderTownScreen() {
   const seasonNotice=seasonalClosedCount?'<p class="muted seasonal-notice">現在は'+currentGameSeason()+'。季節限定スポットのうち'+seasonalClosedCount+'件は、別の季節に訪問できます。</p>':"";
   const cards=places.map((place,index)=>{
     const isVisited=place.isAttraction&&visited.has(place.id);
-    return '<article class="place-card" data-place-category="'+escapeGameText(place.category)+'"><div class="place-icon">'+gameIcon(place.icon,24)+'</div><div class="place-info"><span class="place-category">'+escapeGameText(place.category)+(isVisited?' · 訪問済み':'')+'</span><h3>'+escapeGameText(place.name)+'</h3><p>'+escapeGameText(place.description)+'</p>'+(place.access?'<p class="muted place-access">アクセス：'+escapeGameText(place.access)+'</p>':"")+(place.seasonNote?'<p class="muted place-season">' +escapeGameText(place.seasonNote)+'</p>':"") +(place.eventSchedule?'<p class="muted place-season">開催日：'+escapeGameText(place.eventSchedule.label)+'</p>':"") +'<div class="place-meta"><span>'+(place.category==="飲食店"?(place.signatureDish?"名物："+escapeGameText(place.signatureDish):"料理："+escapeGameText(place.cuisine||"各種料理")):place.cost?'目安 ¥'+place.cost.toLocaleString("ja-JP"):"無料")+'</span><span>'+(place.category==="飲食店"?"メニューから選択":place.category==="宿泊施設"?'就寝・起床時刻を設定':place.duration+'分')+'</span></div></div><button class="place-action" data-visit="'+index+'" '+(isVisited?'disabled':'')+'>'+(isVisited?'訪問済み':place.category==="宿泊施設"?'宿泊':place.category==="飲食店"?'食事する':'行く')+'</button></article>';
+    return '<article class="place-card" data-place-category="'+escapeGameText(place.category)+'"><div class="place-icon">'+gameIcon(place.icon,24)+'</div><div class="place-info"><span class="place-category">'+escapeGameText(place.category)+(isVisited?' · 訪問済み':'')+'</span><h3>'+escapeGameText(place.name)+'</h3><p>'+escapeGameText(place.description)+'</p>'+(place.access?'<p class="muted place-access">アクセス：'+escapeGameText(place.access)+'（'+escapeGameText(place.accessMode||"徒歩・周辺交通")+'・約'+(place.accessMinutes||0)+'分・¥'+(place.accessCost||0).toLocaleString("ja-JP")+'）</p>':"")+(place.seasonNote?'<p class="muted place-season">' +escapeGameText(place.seasonNote)+'</p>':"") +(place.eventSchedule?'<p class="muted place-season">開催日：'+escapeGameText(place.eventSchedule.label)+'</p>':"") +'<div class="place-meta"><span>'+(place.category==="飲食店"?(place.signatureDish?"名物："+escapeGameText(place.signatureDish):"料理："+escapeGameText(place.cuisine||"各種料理")):place.isAttraction?'合計 ¥'+(place.totalCost??place.cost??0).toLocaleString("ja-JP"):place.cost?'目安 ¥'+place.cost.toLocaleString("ja-JP"):"無料")+'</span><span>'+(place.category==="飲食店"?"メニューから選択":place.category==="宿泊施設"?'就寝・起床時刻を設定':place.isAttraction?'合計約'+(place.totalDuration??place.duration??0)+'分':place.duration+'分')+'</span></div></div><button class="place-action" data-visit="'+index+'" '+(isVisited?'disabled':'')+'>'+(isVisited?'訪問済み':place.category==="宿泊施設"?'宿泊':place.category==="飲食店"?'食事する':'行く')+'</button></article>';
   }).join("");
   const nearby=demoGame.station.nearbyPlaces&&demoGame.station.nearbyPlaces.length?demoGame.station.nearbyPlaces:demoGame.station.spots||[];
   const nearbyPanel=nearby.length?'<div class="game-panel"><h2>周辺スポット・アクセス</h2><ul>'+nearby.map(place=>{
@@ -1899,14 +1899,17 @@ function visitPlace(index) {
   if(place.category==="飲食店"){renderMealScreen(place);return;}
   const visited=new Set(demoGame.visitedPlaces||[]);
   if(place.isAttraction&&visited.has(place.id)){renderTownScreen();return;}
-  const canPay=demoGame.money>=place.cost;
-  const message=canPay?'<p>'+escapeGameText(place.description)+'</p><p>所要時間：約'+place.duration+'分 ／ '+(place.cost?'料金 ¥'+place.cost.toLocaleString("ja-JP"):"無料")+'</p><button class="game-main-button" id="confirm-visit">行動する</button>':'<p>所持金が足りません。</p>';
+  const accessMinutes=Number(place.accessMinutes)||0,accessCost=Number(place.accessCost)||0;
+  const visitMinutes=Number(place.duration)||45,visitCost=Number(place.cost)||0;
+  const totalMinutes=accessMinutes+visitMinutes,totalCost=accessCost+visitCost;
+  const canPay=demoGame.money>=totalCost;
+  const message=canPay?'<p>'+escapeGameText(place.description)+'</p><div class="place-cost-breakdown"><p>アクセス：'+escapeGameText(place.accessMode||"徒歩・周辺交通")+' ／ 約'+accessMinutes+'分 ／ ¥'+accessCost.toLocaleString("ja-JP")+'</p><p>現地での観光：約'+visitMinutes+'分 ／ '+(visitCost?'¥'+visitCost.toLocaleString("ja-JP"):"無料")+'</p><p><strong>合計：約'+totalMinutes+'分 ／ ¥'+totalCost.toLocaleString("ja-JP")+'</strong></p></div><button class="game-main-button" id="confirm-visit">移動して観光する</button>':'<p>所持金が足りません。必要額：¥'+totalCost.toLocaleString("ja-JP")+'（所持金：¥'+demoGame.money.toLocaleString("ja-JP")+'）</p>';
   showSubScreen('<div class="game-topbar"><div><span class="game-eyebrow">'+escapeGameText(place.category)+'</span><h1>'+escapeGameText(place.name)+'</h1></div></div><div class="game-panel place-detail">'+gameIcon(place.icon,34)+message+'</div><button class="game-quiet-button" id="place-back">街に戻る</button>');
   $("#place-back").addEventListener("click",renderTownScreen);
   const action=$("#confirm-visit");
   if(action)action.addEventListener("click",()=>{
-    demoGame.money-=place.cost;
-    advanceGame(place.duration);
+    demoGame.money-=totalCost;
+    advanceGame(totalMinutes);
     demoGame.stamina=Math.max(0,Math.min(100,demoGame.stamina-place.stamina));
     if(demoGame.stamina<=0)triggerStaminaGameOver();
     if(place.isAttraction){
