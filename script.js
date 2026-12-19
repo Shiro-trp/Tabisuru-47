@@ -623,7 +623,7 @@ function renderStationScreen(){
  '<div class="game-action-grid"><button class="game-action-card" id="open-map">'+gameIcon("map",25)+'<strong>全国マップ</strong><span>路線と都市のつながり</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",25)+'<strong>街へ行く</strong><span>'+escapeGameText(s.city)+'を観光する</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",25)+'<strong>旅の記録</strong><span>これまでの旅を確認</span></button><button class="game-action-card" id="open-rest">'+gameIcon("heart",25)+'<strong>休憩する</strong><span>拠点で時間を過ごす</span></button><button class="game-action-card taxi-action-card" id="call-taxi">'+gameIcon("taxi",25)+'<strong>タクシーを呼ぶ</strong><span>50km圏内の拠点へ</span></button></div>');
  $("#open-boarding").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(()=>renderBoardingScreen()));
  $("#open-timetable").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderDetailedTimetable));
- $("#open-map").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderNationMap));
+ $("#open-map").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderTransportMapHome));
  $("#go-town").addEventListener("click",renderTownScreen);$("#open-mission").addEventListener("click",renderMissionPanel);
  $("#call-taxi").addEventListener("click",renderTaxiScreen);$("#open-rest").addEventListener("click",()=>renderRestScreen("station"));
 }
@@ -1379,14 +1379,14 @@ function loadPrefectureSvg(containerId, selectedPrefecture=null, onSelect=null, 
     .catch(error=>{container.textContent=error.message;});
 }
 
-function renderNetworkMap(){
- const valid=transportNodes.filter(n=>Number.isFinite(n.lat)&&Number.isFinite(n.lon)),byId=new Map(valid.map(n=>[n.id,n])),pt=n=>({x:40+(n.lon-122)/24*920,y:35+(46-n.lat)/22*920}),start=demoGame.startNodeId||state.settings.startNode?.id||"",targets=new Set((demoGame.flagTargets||[]).map(t=>t.nodeId));
- const lines=transportRoutes.map(r=>{const p=(r.stops||[]).map(id=>byId.get(id)).filter(Boolean).map(pt);return p.length<2?"":'<polyline class="network-route route-'+escapeGameText(r.type||"rail")+'" points="'+p.map(x=>x.x.toFixed(1)+","+x.y.toFixed(1)).join(" ")+'"><title>'+escapeGameText(r.name)+'</title></polyline>';}).join("");
- const markers=valid.map(n=>{const p=pt(n),c=["network-node"];if(n.id===start)c.push("is-start");if(targets.has(n.id))c.push("is-target");if(n.id===demoGame.station.id)c.push("is-current");const showLabel=c.length>1||(n.lines||[]).length>=3||n.type==="airport"||n.type==="port",label=showLabel?'<text x="'+(p.x+7)+'" y="'+(p.y-7)+'">'+escapeGameText(n.name.replace(/駅$/,""))+'</text>':"";return '<g class="'+c.join(" ")+'" data-network-node="'+escapeGameText(n.id)+'" transform="translate('+p.x.toFixed(1)+' '+p.y.toFixed(1)+')"><circle r="'+(showLabel?4.5:2.4)+'"><title>'+escapeGameText(n.name)+'</title></circle>'+label+'</g>';}).join("");
- renderGameFrame("全国マップ",'<p class="game-lead">登録されている路線の停車駅・拠点を線で結んだ交通ネットワークです。</p><div class="network-legend"><span class="legend-start">開始地点</span><span class="legend-target">目的地</span><span class="legend-current">現在地</span></div><div class="network-map-wrap"><div class="map-zoom-controls"><button type="button" data-zoom="in">＋</button><button type="button" data-zoom="out">−</button><button type="button" data-zoom="reset">リセット</button></div><svg id="network-map" viewBox="0 0 1000 1000" role="img" aria-label="全国の交通路線図"><g>'+lines+'</g><g>'+markers+'</g></svg></div><div class="map-node-detail" id="network-node-detail">駅・拠点を選択すると、接続路線を確認できます。</div>');
- const map=$("#network-map");if(map)attachMapZoom(map.parentElement,map);document.querySelectorAll("[data-network-node]").forEach(m=>m.addEventListener("click",()=>{const n=byId.get(m.dataset.networkNode);if(!n)return;const routes=transportRoutes.filter(r=>r.stops?.includes(n.id));$("#network-node-detail").innerHTML='<strong>'+escapeGameText(n.name)+'</strong><p>'+escapeGameText(n.prefecture)+'・'+escapeGameText(n.city||"")+'</p><p>接続路線：'+(routes.map(r=>escapeGameText(r.name)).join("／")||"登録路線なし")+'</p>'; }));
+function renderTransportMapHome(){
+ renderGameFrame("交通ネットワークマップ",'<p class="game-lead">表示する交通ネットワークを選択してください。</p><div class="transport-map-choices"><button class="transport-map-choice" id="map-land"><strong>バス＆鉄道マップ</strong><small>都道府県ごとに鉄道・バス路線を確認</small></button><button class="transport-map-choice" id="map-sea"><strong>航路マップ</strong><small>全国の港とフェリー航路</small></button><button class="transport-map-choice" id="map-air"><strong>空路マップ</strong><small>全国の空港と航空路線</small></button></div>');
+ $("#map-land").addEventListener("click",renderRailBusPrefecturePicker);
+ $("#map-sea").addEventListener("click",()=>renderNationalTransportMap("ferry"));
+ $("#map-air").addEventListener("click",()=>renderNationalTransportMap("flight"));
 }
-function renderNationMap(){Promise.all([transportNodesReady,transportServicesReady]).then(renderNetworkMap);}
+function renderNetworkMap(){renderTransportMapHome();}
+function renderNationMap(){Promise.all([transportNodesReady,transportServicesReady]).then(renderTransportMapHome);}
 
 function renderRegionMap(region) {
   const isChubu=region==="中部";
