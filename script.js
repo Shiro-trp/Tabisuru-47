@@ -482,7 +482,7 @@ const transportServicesReady = fetch("data/transport-services.json?v=20261220-14
   });
 
 let placeDataByNodeId = {};
-const placesDataReady = fetch("data/places.json?v=20261220-3")
+const placesDataReady = fetch("data/places.json?v=20261220-4")
   .then(response => {
     if (!response.ok) throw new Error("施設データを読み込めませんでした");
     return response.json();
@@ -1717,7 +1717,8 @@ function getTownPlaces() {
   const isOnsen=place=>/温泉/.test(String(place.name||""))||/温泉/.test(String(place.category||""));
   const cuisineFor=name=>/ラーメン/.test(name)?"ラーメン":/寿司|海鮮丼|のっけ丼|まぐろ/.test(name)?"寿司":/そば|蕎麦/.test(name)?"蕎麦":/うどん/.test(name)?"うどん":/餃子/.test(name)?"中華料理":"郷土料理";
   if(record){
-    const sourceAttractions=record.attractions||[];
+    const currentSeasonKey=({春:"spring",夏:"summer",秋:"autumn",冬:"winter"})[currentGameSeason()]||"spring";
+    const sourceAttractions=(record.attractions||[]).filter(p=>!Array.isArray(p.availableSeasons)||p.availableSeasons.includes(currentSeasonKey));
     const attractions=sourceAttractions.filter(p=>p.category!=="食文化体験"&&!isOnsen(p)).map(p=>({...p,id:"visit:"+record.nodeId+":"+p.id,category:p.category||"観光地",icon:"landmark",cost:Number(p.cost)||0,duration:Number(p.duration)||45,stamina:5,score:30,isAttraction:true}));
     const restaurants=(record.restaurants||[]).map(p=>({...p,id:"restaurant:"+record.nodeId+":"+p.id,category:"飲食店",icon:"utensils",cuisine:p.cuisine,description:p.description,isAttraction:false}));
     const localFood=sourceAttractions.filter(p=>p.category==="食文化体験").map(p=>({...p,id:"restaurant:"+record.nodeId+":"+p.id,category:"飲食店",icon:"utensils",cuisine:cuisineFor(p.name),signatureDish:p.name,description:p.description||p.name+"を地域の飲食店で味わおう。",isAttraction:false,isLocalSpecialty:true}));
@@ -1739,9 +1740,12 @@ function renderTownScreen() {
   const categories=["すべて","観光地","飲食店","宿泊施設","商業施設","その他"];
   const tabs=categories.map((category,index)=>'<button class="town-tab '+(index===0?'active':'')+'" data-category="'+category+'">'+category+'</button>').join("");
   const visited=new Set(demoGame.visitedPlaces||[]);
+  const currentSeasonKey=({春:"spring",夏:"summer",秋:"autumn",冬:"winter"})[currentGameSeason()]||"spring";
+  const seasonalClosedCount=(placeDataByNodeId[demoGame.station.id]?.attractions||[]).filter(place=>Array.isArray(place.availableSeasons)&&!place.availableSeasons.includes(currentSeasonKey)).length;
+  const seasonNotice=seasonalClosedCount?'<p class="muted seasonal-notice">現在は'+currentGameSeason()+'。季節限定スポットのうち'+seasonalClosedCount+'件は、別の季節に訪問できます。</p>':"";
   const cards=places.map((place,index)=>{
     const isVisited=place.isAttraction&&visited.has(place.id);
-    return '<article class="place-card" data-place-category="'+escapeGameText(place.category)+'"><div class="place-icon">'+gameIcon(place.icon,24)+'</div><div class="place-info"><span class="place-category">'+escapeGameText(place.category)+(isVisited?' · 訪問済み':'')+'</span><h3>'+escapeGameText(place.name)+'</h3><p>'+escapeGameText(place.description)+'</p><div class="place-meta"><span>'+(place.category==="飲食店"?(place.signatureDish?"名物："+escapeGameText(place.signatureDish):"料理："+escapeGameText(place.cuisine||"各種料理")):place.cost?'目安 ¥'+place.cost.toLocaleString("ja-JP"):"無料")+'</span><span>'+(place.category==="飲食店"?"メニューから選択":place.category==="宿泊施設"?'就寝・起床時刻を設定':place.duration+'分')+'</span></div></div><button class="place-action" data-visit="'+index+'" '+(isVisited?'disabled':'')+'>'+(isVisited?'訪問済み':place.category==="宿泊施設"?'宿泊':place.category==="飲食店"?'食事する':'行く')+'</button></article>';
+    return '<article class="place-card" data-place-category="'+escapeGameText(place.category)+'"><div class="place-icon">'+gameIcon(place.icon,24)+'</div><div class="place-info"><span class="place-category">'+escapeGameText(place.category)+(isVisited?' · 訪問済み':'')+'</span><h3>'+escapeGameText(place.name)+'</h3><p>'+escapeGameText(place.description)+'</p>'+(place.access?'<p class="muted place-access">アクセス：'+escapeGameText(place.access)+'</p>':"")+(place.seasonNote?'<p class="muted place-season">' +escapeGameText(place.seasonNote)+'</p>':"") +'<div class="place-meta"><span>'+(place.category==="飲食店"?(place.signatureDish?"名物："+escapeGameText(place.signatureDish):"料理："+escapeGameText(place.cuisine||"各種料理")):place.cost?'目安 ¥'+place.cost.toLocaleString("ja-JP"):"無料")+'</span><span>'+(place.category==="飲食店"?"メニューから選択":place.category==="宿泊施設"?'就寝・起床時刻を設定':place.duration+'分')+'</span></div></div><button class="place-action" data-visit="'+index+'" '+(isVisited?'disabled':'')+'>'+(isVisited?'訪問済み':place.category==="宿泊施設"?'宿泊':place.category==="飲食店"?'食事する':'行く')+'</button></article>';
   }).join("");
   const nearby=demoGame.station.nearbyPlaces&&demoGame.station.nearbyPlaces.length?demoGame.station.nearbyPlaces:demoGame.station.spots||[];
   const nearbyPanel=nearby.length?'<div class="game-panel"><h2>周辺スポット・アクセス</h2><ul>'+nearby.map(place=>{
@@ -1750,7 +1754,7 @@ function renderTownScreen() {
     return '<li><strong>'+escapeGameText(name)+'</strong> <span class="muted">（'+escapeGameText(access)+'）</span></li>';
   }).join("")+'</ul></div>':"";
   const walkPanel=demoGame.station.walkAreas&&demoGame.station.walkAreas.length?'<div class="game-panel"><h2>徒歩で楽しめるスポット</h2><p>'+demoGame.station.walkAreas.map(escapeGameText).join(" ・ ")+'</p></div>':"";
-  showSubScreen('<div class="game-topbar town-game-topbar"><div><span class="game-eyebrow">TABISURU 47 · 街歩き</span><h1>街歩き</h1></div><div class="game-clock">'+gameIcon("clock",17)+' '+gameDateLabel()+' '+gameTime()+'</div></div><div class="town-hero"><span class="game-eyebrow">CITY AREA</span><h1>'+escapeGameText(demoGame.station.city)+'</h1><p>'+escapeGameText(demoGame.station.prefecture)+' · 街の施設を選んで行動</p></div>'+walkPanel+nearbyPanel+renderStatusBar()+'<div class="town-heading"><h2>街を散策する</h2><div class="town-heading-actions"><button class="game-outline-button" id="town-rest">休憩する</button><button class="game-outline-button" id="town-to-station">駅へ戻る</button></div></div><div class="town-tabs">'+tabs+'</div><div class="place-list">'+cards+'</div>');
+  showSubScreen('<div class="game-topbar town-game-topbar"><div><span class="game-eyebrow">TABISURU 47 · 街歩き</span><h1>街歩き</h1></div><div class="game-clock">'+gameIcon("clock",17)+' '+gameDateLabel()+' '+gameTime()+'</div></div><div class="town-hero"><span class="game-eyebrow">CITY AREA</span><h1>'+escapeGameText(demoGame.station.city)+'</h1><p>'+escapeGameText(demoGame.station.prefecture)+' · 街の施設を選んで行動</p></div>'+walkPanel+nearbyPanel+renderStatusBar()+'<div class="town-heading"><h2>街を散策する</h2><div class="town-heading-actions"><button class="game-outline-button" id="town-rest">休憩する</button><button class="game-outline-button" id="town-to-station">駅へ戻る</button></div></div><div class="town-tabs">'+tabs+'</div>'+seasonNotice+'<div class="place-list">'+cards+'</div>');
   $("#town-to-station").addEventListener("click",renderStationScreen);
   $("#town-rest").addEventListener("click",()=>renderRestScreen("town"));
   document.querySelectorAll("[data-category]").forEach(tab=>tab.addEventListener("click",()=>{
