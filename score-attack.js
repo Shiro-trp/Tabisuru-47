@@ -21,7 +21,10 @@ function pickScoreTargets(pool,count,excludeIds=[]){
   return chosen;
 }
 function buildScoreMissionCandidates(difficulty,startNode){
-  const attractions=getScoreAttractionPool();
+  const days=Number(state.settings.days)||5;
+  const reachKm=days===3?1200:days===5?2200:3200;
+  const allAttractions=getScoreAttractionPool();
+  const attractions=startNode&&Number.isFinite(startNode.lat)&&Number.isFinite(startNode.lon)?allAttractions.filter(item=>distanceKm(startNode,item)<=reachKm):allAttractions;
   const candidates=[];
   if(difficulty==="easy"){
     [...new Set(attractions.map(x=>x.region).filter(Boolean))].forEach(region=>{
@@ -35,7 +38,7 @@ function buildScoreMissionCandidates(difficulty,startNode){
       let ramenCount=0;
       Object.values(placeDataByNodeId||{}).forEach(record=>{
         const node=transportNodes.find(item=>item.id===record.nodeId);
-        if(node&&node.prefecture===prefecture)ramenCount+=(record.restaurants||[]).filter(r=>r.cuisine==="ラーメン").length;
+        if(node&&node.prefecture===prefecture&&(!startNode||distanceKm(startNode,node)<=reachKm))ramenCount+=(record.restaurants||[]).filter(r=>r.cuisine==="ラーメン").length;
       });
       if(ramenCount>=3)candidates.push({type:"prefecture_ramen",key:"ramen:"+prefecture,target:prefecture,targetCount:3,title:prefecture+"のラーメン店を3店舗訪問",description:prefecture+"内のラーメン店で食事を3回楽しもう。"});
     });
