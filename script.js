@@ -769,6 +769,7 @@ function serviceKindLabel(kind) {
 }
 function serviceSpeedMultiplier(service) {
   const type=serviceMode(service);
+  if(Number.isFinite(Number(service.intervalMinutes))&&Number(service.intervalMinutes)>0)return Number(service.intervalMinutes);
   if(type==="flight")return 14;
   if(type==="taxi")return 0.75;
   if(type==="shinkansen")return 3.5;
@@ -1157,9 +1158,9 @@ function addTransportMarkers(map, selectedPrefecture=null, onNodeSelect=null) {
   const viewBox=map.viewBox.baseVal;
   const rect=map.getBoundingClientRect();
   const scale=Math.max(.001,Math.min(rect.width/Math.max(viewBox.width,1),rect.height/Math.max(viewBox.height,1)));
-  const markerRadius=4.1/scale;
-  const minGap=10.5;
-  const maxShift=12;
+  const markerRadius=2.5/scale;
+  const minGap=7.5;
+  const maxShift=8;
   const nodes=transportNodes.filter(node=>Number.isFinite(node.lat)&&Number.isFinite(node.lon)&&(!selectedPrefecture||node.prefecture===selectedPrefecture));
   const points=[];
   nodes.forEach(node=>{
@@ -1260,6 +1261,12 @@ function attachMapZoom(container,map) {
     const cy=Math.max(0,Math.min(1,(event.clientY-rect.top)/rect.height));
     zoom(factor,cx,cy);
   },{passive:false});
+  // Pinch操作はSVG地図内だけで処理し、ブラウザ／ページ全体の拡大を抑止する。
+  map.style.touchAction="none";
+  const stopBrowserPinch=event=>{if(event.touches&&event.touches.length>=2)event.preventDefault();};
+  map.addEventListener("touchstart",stopBrowserPinch,{passive:false});
+  map.addEventListener("touchmove",stopBrowserPinch,{passive:false});
+  map.addEventListener("gesturestart",event=>event.preventDefault());
   const point=(event)=>({x:event.clientX,y:event.clientY});
   const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
   map.addEventListener("pointerdown",event=>{
@@ -1440,25 +1447,27 @@ function detourFerrySegments(map,points){
  const landPaths=[...map.querySelectorAll("[data-prefecture]")];
  if(points.length<2||!landPaths.length)return points;
  const output=[points[0]];
+ const offsets=[6,10,16,24,34,48,64,84,110,145,190,245,310,390];
+ const isClear=(a,b)=>{for(let k=1;k<=32;k++){const t=k/33;if(ferryPointOnLand(map,a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t,landPaths))return false;}return true;};
  for(let i=0;i<points.length-1;i++){
   const a=points[i],b=points[i+1],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);
   if(len<1){output.push(b);continue;}
-  let crosses=false;
-  for(let k=1;k<=17;k++){const t=k/18;if(ferryPointOnLand(map,a.x+dx*t,a.y+dy*t,landPaths)){crosses=true;break;}}
-  if(!crosses){output.push(b);continue;}
+  if(isClear(a,b)){output.push(b);continue;}
   const nx=-dy/len,ny=dx/len;
   let best=null,bestScore=Infinity;
-  for(const offset of [8,14,22,32,46,64,88,118,155]){
+  for(const offset of offsets){
    for(const sign of [-1,1]){
-    const mid={x:(a.x+b.x)/2+nx*offset*sign,y:(a.y+b.y)/2+ny*offset*sign};
+    const p1={x:a.x+dx/3+nx*offset*sign,y:a.y+dy/3+ny*offset*sign};
+    const p2={x:a.x+dx*2/3+nx*offset*sign,y:a.y+dy*2/3+ny*offset*sign};
+    const candidates=[[a,p1],[p1,p2],[p2,b]];
     let score=0;
-    for(let k=1;k<=17;k++){const t=k/18;if(ferryPointOnLand(map,a.x+(mid.x-a.x)*t,a.y+(mid.y-a.y)*t,landPaths))score++;if(ferryPointOnLand(map,mid.x+(b.x-mid.x)*t,mid.y+(b.y-mid.y)*t,landPaths))score++;}
-    if(score<bestScore){bestScore=score;best=mid;}
+    candidates.forEach(([from,to])=>{for(let k=1;k<=32;k++){const t=k/33;if(ferryPointOnLand(map,from.x+(to.x-from.x)*t,from.y+(to.y-from.y)*t,landPaths))score++;}});
+    if(score<bestScore){bestScore=score;best=[p1,p2];}
     if(score===0)break;
    }
    if(bestScore===0)break;
   }
-  if(best)output.push(best);
+  if(best)output.push(best[0],best[1]);
   output.push(b);
  }
  return output;
