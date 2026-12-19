@@ -1482,6 +1482,7 @@ function drawTransportMap(map,mode,prefecture,detailId){
    if(last)points.push(last);
   }else points=nodes.map(n=>transportMapPoint(map,n)).filter(Boolean);
   if(points.length<2)return;
+  if(mode==="ferry"&&!prefecture)points=detourFerrySegments(map,points);
   const line=document.createElementNS(ns,"polyline");line.setAttribute("points",points.map(p=>p.x+","+p.y).join(" "));line.setAttribute("class","transport-route-line route-"+route.type);
   const title=document.createElementNS(ns,"title");title.textContent=route.name;line.appendChild(title);layer.appendChild(line);
  });
