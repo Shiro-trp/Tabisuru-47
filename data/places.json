@@ -35273,6 +35273,198 @@
           "description": "地域での滞在に利用できる宿泊施設。"
         }
       ]
+    },
+    {
+      "nodeId": "goto-fukue-port",
+      "areaType": "tourism",
+      "targetCount": 5,
+      "attractions": [
+        {
+          "id": "goto-castle-ruins",
+          "name": "福江城（石田城）",
+          "category": "観光地",
+          "access": "島内バス・車",
+          "description": "島の自然・歴史・文化を楽しめる代表的な見どころ。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "goto-dozaki-church",
+          "name": "堂崎教会",
+          "category": "観光地",
+          "access": "島内バス・車",
+          "description": "島の自然・歴史・文化を楽しめる代表的な見どころ。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "goto-osezaki-lighthouse",
+          "name": "大瀬崎灯台",
+          "category": "自然・景観",
+          "access": "島内バス・車",
+          "description": "島の自然・歴史・文化を楽しめる代表的な見どころ。",
+          "duration": 90,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "goto-takahama-beach",
+          "name": "高浜海水浴場",
+          "category": "自然・景観",
+          "access": "島内バス・車",
+          "description": "島の自然・歴史・文化を楽しめる代表的な見どころ。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "goto-onidake",
+          "name": "鬼岳",
+          "category": "自然・景観",
+          "access": "島内バス・車",
+          "description": "島の自然・歴史・文化を楽しめる代表的な見どころ。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        }
+      ],
+      "restaurants": [],
+      "lodging": []
+    },
+    {
+      "nodeId": "oki-saigo-port",
+      "areaType": "tourism",
+      "targetCount": 5,
+      "attractions": [
+        {
+          "id": "oki-kuniga-coast",
+          "name": "国賀海岸",
+          "category": "自然・景観",
+          "access": "島内バス・車",
+          "description": "島の自然・歴史・文化を楽しめる代表的な見どころ。",
+          "duration": 90,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "oki-matengai",
+          "name": "摩天崖",
+          "category": "自然・景観",
+          "access": "島内バス・車",
+          "description": "島の自然・歴史・文化を楽しめる代表的な見どころ。",
+          "duration": 90,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "oki-tamawakasu",
+          "name": "玉若酢命神社",
+          "category": "観光地",
+          "access": "島内バス・車",
+          "description": "島の自然・歴史・文化を楽しめる代表的な見どころ。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "oki-rosoku-jima",
+          "name": "ローソク島",
+          "category": "自然・景観",
+          "access": "遊覧船・島内交通",
+          "description": "島の自然・歴史・文化を楽しめる代表的な見どころ。",
+          "duration": 90,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "oki-dangyo",
+          "name": "壇鏡の滝",
+          "category": "自然・景観",
+          "access": "島内バス・車",
+          "description": "島の自然・歴史・文化を楽しめる代表的な見どころ。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        }
+      ],
+      "restaurants": [],
+      "lodging": []
+    },
+    {
+      "nodeId": "yonaguni-kubura-port",
+      "areaType": "tourism",
+      "targetCount": 5,
+      "attractions": [
+        {
+          "id": "yonaguni-tindabana",
+          "name": "ティンダバナ",
+          "category": "自然・景観",
+          "access": "島内バス・車",
+          "description": "島の自然・歴史・文化を楽しめる代表的な見どころ。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "yonaguni-eastcape",
+          "name": "東崎",
+          "category": "自然・景観",
+          "access": "島内バス・車",
+          "description": "島の自然・歴史・文化を楽しめる代表的な見どころ。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "yonaguni-westcape",
+          "name": "西崎（日本最西端の碑）",
+          "category": "自然・景観",
+          "access": "島内バス・車",
+          "description": "島の自然・歴史・文化を楽しめる代表的な見どころ。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "yonaguni-drkoto",
+          "name": "Dr.コトー診療所のロケ地",
+          "category": "文化・ロケ地",
+          "access": "島内バス・車",
+          "description": "島の自然・歴史・文化を楽しめる代表的な見どころ。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "yonaguni-horse",
+          "name": "与那国馬の風景",
+          "category": "自然・文化",
+          "access": "島内バス・車",
+          "description": "島の自然・歴史・文化を楽しめる代表的な見どころ。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        }
+      ],
+      "restaurants": [],
+      "lodging": []
     }
   ]
 }
