@@ -543,6 +543,25 @@
           "cost": 0,
           "source": "curated",
           "missionEligible": true
+        },
+        {
+          "id": "season-yahiko-autumn-leaves",
+          "name": "弥彦公園・もみじ谷の紅葉",
+          "category": "季節景観",
+          "access": "弥彦駅から徒歩すぐ",
+          "description": "朱色の観月橋と渓流、色づく木々が美しい弥彦公園の紅葉スポット。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "autumn"
+          ],
+          "availableMonths": [
+            10,
+            11
+          ],
+          "seasonNote": "例年秋が見頃。色づきの時期は天候により変動。"
         }
       ],
       "restaurants": [
@@ -639,6 +658,24 @@
           "cost": 0,
           "source": "curated",
           "missionEligible": true
+        },
+        {
+          "id": "season-nagaoka-fireworks",
+          "name": "長岡まつり大花火大会",
+          "category": "季節イベント",
+          "access": "長岡駅から徒歩約30分（信濃川河川敷）",
+          "description": "信濃川の河川敷で開催される大花火大会。正三尺玉や復興祈願花火フェニックスなどを楽しもう。",
+          "duration": 180,
+          "cost": 5000,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "summer"
+          ],
+          "availableMonths": [
+            8
+          ],
+          "seasonNote": "例年8月2日・3日開催。観覧には事前のチケット・会場案内の確認が必要。"
         }
       ],
       "restaurants": [
@@ -5817,6 +5854,24 @@
           "cost": 500,
           "source": "curated",
           "missionEligible": true
+        },
+        {
+          "id": "season-omagari-fireworks",
+          "name": "大曲の花火（全国花火競技大会）",
+          "category": "季節イベント",
+          "access": "大曲駅から徒歩約30分（雄物川河畔）",
+          "description": "全国の花火師が技を競う、日本を代表する花火競技大会。昼花火と夜花火が見どころ。",
+          "duration": 240,
+          "cost": 5000,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "summer"
+          ],
+          "availableMonths": [
+            8
+          ],
+          "seasonNote": "夏の全国花火競技大会は例年8月最終土曜日。観覧席・開催日は公式案内を確認。"
         }
       ],
       "restaurants": [
@@ -7053,6 +7108,25 @@
           "cost": 0,
           "source": "curated",
           "missionEligible": true
+        },
+        {
+          "id": "season-nikko-autumn-leaves",
+          "name": "日光・いろは坂と中禅寺湖の紅葉",
+          "category": "季節景観",
+          "access": "日光駅から路線バス（いろは坂・中禅寺湖方面）",
+          "description": "山肌や湖畔が赤や黄色に染まる、日光を代表する秋の景観。",
+          "duration": 120,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "autumn"
+          ],
+          "availableMonths": [
+            10,
+            11
+          ],
+          "seasonNote": "標高差があるため、紅葉の見頃は場所ごとに異なる。"
         }
       ],
       "restaurants": [
@@ -16001,6 +16075,25 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "season-tsuchiura-fireworks",
+          "name": "土浦全国花火競技大会",
+          "category": "季節イベント",
+          "access": "土浦駅から会場方面へ徒歩・臨時交通（桜川畔）",
+          "description": "スターマイン、10号玉、創造花火などを競う全国有数の花火競技大会。",
+          "duration": 210,
+          "cost": 4500,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "autumn"
+          ],
+          "availableMonths": [
+            10,
+            11
+          ],
+          "seasonNote": "例年秋（主に10〜11月頃）開催。開催日は年により異なるため公式案内を確認。"
         }
       ],
       "restaurants": [
