@@ -590,15 +590,26 @@ function gameTime() {
   const h=Math.floor(demoGame.minutes/60)%24, m=demoGame.minutes%60;
   return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");
 }
-function advanceGame(minutes) {
-  demoGame.minutes+=minutes;
-  // Accumulate elapsed time so hunger decreases correctly across multiple short actions.
-  demoGame.fullnessElapsedMinutes=(Number(demoGame.fullnessElapsedMinutes)||0)+minutes;
-  const hungerLoss=Math.floor(demoGame.fullnessElapsedMinutes/180);
-  if(hungerLoss>0){
-    demoGame.fullness=Math.max(0,demoGame.fullness-hungerLoss);
-    demoGame.fullnessElapsedMinutes%=180;
-  }
+function advanceGame(minutes,travel={}) {
+  const elapsed=Math.max(0,Number(minutes)||0);
+  const waitMinutes=Math.max(0,Number(travel.waitMinutes)||0);
+  const travelMinutes=Math.max(0,Number(travel.travelMinutes)||0);
+  const distance=Math.max(0,Number(travel.distanceKm)||0);
+  demoGame.minutes+=elapsed;
+
+  // 満腹度：時間経過に加え、長距離移動でも消耗する。
+  let hungerLoad=(Number(demoGame.fullnessElapsedMinutes)||0)+elapsed+(Number(demoGame.fullnessDistanceKm)||0)+distance*(120/180);
+  const hungerLoss=Math.floor(hungerLoad/120);
+  demoGame.fullness=Math.max(0,demoGame.fullness-hungerLoss);
+  hungerLoad%=120;
+  demoGame.fullnessElapsedMinutes=hungerLoad;
+  demoGame.fullnessDistanceKm=0;
+
+  // 体力：通常の時間経過による疲れ＋待ち時間・乗車時間・移動距離による追加負荷。
+  let staminaLoad=(Number(demoGame.staminaLoad)||0)+elapsed/180+waitMinutes/120+travelMinutes/75+distance/120;
+  const staminaLoss=Math.floor(staminaLoad);
+  demoGame.stamina=Math.max(0,demoGame.stamina-staminaLoss);
+  demoGame.staminaLoad=staminaLoad-staminaLoss;
 }
 // The full async renderGamePlaceholder above initializes the selected starting node.
 function renderGameFrame(title, body, backLabel="駅に戻る", backAction=renderStationScreen) {
@@ -637,7 +648,7 @@ function renderTaxiScreen() {
   const item=targets[Number(button.dataset.taxiTarget)];if(!item||demoGame.money<item.fare)return;
   demoGame.money-=item.fare;
   if(state.mode==="flag")demoGame.flagTransportCost=(demoGame.flagTransportCost||0)+item.fare;
-  advanceGame(item.minutes);demoGame.stamina=Math.max(0,demoGame.stamina-Math.max(1,Math.ceil(item.minutes/90)*2));
+  advanceGame(item.minutes,{travelMinutes:item.minutes,distanceKm:item.km});
   const n=item.node;demoGame.station={id:n.id,name:n.name,prefecture:n.prefecture,city:n.city,region:n.region,type:n.type==="station"?"駅":n.type==="airport"?"空港":n.type==="destination"?"観光拠点":"港",lines:n.lines||[],walkAreas:n.walkAreas||[],nearbyPlaces:n.nearbyPlaces||[],spots:n.spots||[]};
   demoGame.lastTaxi={from:current.name,to:n.name,km:item.km,fare:item.fare,minutes:item.minutes};saveCurrentTrip();renderStationScreen();
  }));
@@ -1187,8 +1198,7 @@ function confirmJourney(journey) {
   button.addEventListener("click",()=>{
     demoGame.money-=fare;
     if(state.mode==="flag")demoGame.flagTransportCost=(demoGame.flagTransportCost||0)+fare;
-    advanceGame(waitMinutes+minutes);
-    demoGame.stamina=Math.max(0,demoGame.stamina-Math.max(1,Math.ceil(minutes/90)*2));
+    advanceGame(waitMinutes+minutes,{waitMinutes,travelMinutes:minutes,distanceKm:journey.km});
     demoGame.station={
       id:destination.id,name:destination.name,prefecture:destination.prefecture,
       city:destination.city,region:destination.region,
