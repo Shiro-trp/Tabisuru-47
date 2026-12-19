@@ -243,3 +243,32 @@ async function renderScoreRecords(){
   }).join("");
   showSubScreen('<h1>旅行記録</h1><p class="muted">スコアアタックの結果と旅行内容を保存しています。</p>'+(cards?'<div class="score-record-list">'+cards+'</div>':'<div class="panel"><p>スコアアタックの記録はまだありません。</p></div>'));
 }
+
+
+async function renderScoreRanking(){
+  let records=[];
+  try{
+    const saved=JSON.parse(localStorage.getItem(SCORE_RECORDS_KEY)||"[]");
+    records=Array.isArray(saved)?saved:[];
+  }catch(error){
+    console.warn("ランキングを読み込めませんでした:",error);
+  }
+  const ranked=records
+    .filter(record=>Number.isFinite(Number(record.score)))
+    .sort((a,b)=>{
+      const scoreDiff=Number(b.score)-Number(a.score);
+      if(scoreDiff)return scoreDiff;
+      const statusDiff=Number(Boolean(a.retired||a.status==="retired"))-Number(Boolean(b.retired||b.status==="retired"));
+      if(statusDiff)return statusDiff;
+      return new Date(a.finishedAt||0)-new Date(b.finishedAt||0);
+    })
+    .slice(0,20);
+  const cards=ranked.map((record,index)=>{
+    const retired=Boolean(record.retired||record.status==="retired");
+    const date=record.finishedAt?new Date(record.finishedAt).toLocaleDateString("ja-JP"):"日時不明";
+    const start=transportNodes.find(node=>node.id===record.startNode)?.name||record.startNode||"不明";
+    return '<article class="game-panel score-record-card ranking-record-card"><div class="score-panel-heading"><div><span class="mission-tag">'+(retired?"途中リタイア":"完走")+'</span><h2><span class="ranking-place">'+(index+1)+'位</span> '+Number(record.score||0).toLocaleString("ja-JP")+' pt</h2></div><strong>'+Number(record.days||0)+'日間</strong></div><p>'+date+' ／ 開始：'+escapeGameText(start)+'</p><p>観光地 '+Number(record.visitedCount||0)+'か所 ／ 残金 ¥'+Number(record.money||0).toLocaleString("ja-JP")+'</p></article>';
+  }).join("");
+  const best=ranked.length?Number(ranked[0].score||0).toLocaleString("ja-JP")+" pt":"—";
+  showSubScreen('<h1>ランキング</h1><p class="muted">この端末に保存されたスコアアタックの上位20件です。</p><div class="game-panel ranking-summary"><span>自己ベスト</span><strong>'+best+'</strong><small>記録 '+records.length+'件</small></div>'+(cards?'<div class="score-record-list">'+cards+'</div>':'<div class="panel"><p>ランキングはまだありません。スコアアタックに挑戦して記録を作ろう！</p></div>'));
+}
