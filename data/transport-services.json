@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。 離島フェリーターミナルへの接続バスおよび宮古〜多良間航路を追加。",
+  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。 離島フェリーターミナルへの接続バスおよび宮古〜多良間航路を追加。 広島・福岡ハブ空港を中心に航空便を整理し、快速エアポート・鳴門方面直通列車・神戸〜鳴門高速バス・小豆島フェリーを追加。",
   "services": [
     {
       "id": "shinetsu-out-local",
@@ -1668,28 +1668,6 @@
         "rail-1191810"
       ],
       "direction": "out"
-    },
-    {
-      "id": "miyazaki-airport-access-out-local",
-      "routeId": "miyazaki-airport-access",
-      "name": "宮崎駅発・宮崎ブーゲンビリア空港行（普通）",
-      "kind": "local",
-      "stops": [
-        "miyazaki-sta",
-        "miyazaki-airport"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "miyazaki-airport-access-back-local",
-      "routeId": "miyazaki-airport-access",
-      "name": "宮崎ブーゲンビリア空港発・宮崎駅行（普通）",
-      "kind": "local",
-      "stops": [
-        "miyazaki-airport",
-        "miyazaki-sta"
-      ],
-      "direction": "back"
     },
     {
       "id": "naha-monorail-out-local",
@@ -6280,28 +6258,6 @@
       ]
     },
     {
-      "id": "kumamoto-airport-bus-out",
-      "routeId": "kumamoto-airport-bus",
-      "name": "熊本駅発・阿蘇くまもと空港行（バス）",
-      "kind": "bus",
-      "direction": "out",
-      "stops": [
-        "kumamoto-sta",
-        "kumamoto-airport"
-      ]
-    },
-    {
-      "id": "kumamoto-airport-bus-back",
-      "routeId": "kumamoto-airport-bus",
-      "name": "阿蘇くまもと空港発・熊本駅行（バス）",
-      "kind": "bus",
-      "direction": "back",
-      "stops": [
-        "kumamoto-airport",
-        "kumamoto-sta"
-      ]
-    },
-    {
       "id": "kagoshima-airport-bus-out",
       "routeId": "kagoshima-airport-bus",
       "name": "鹿児島中央駅発・鹿児島空港行（バス）",
@@ -7124,28 +7080,6 @@
       ]
     },
     {
-      "id": "izumo-airport-bus-out",
-      "routeId": "izumo-airport-bus",
-      "name": "松江駅発・出雲縁結び空港行（バス）",
-      "kind": "bus",
-      "direction": "out",
-      "stops": [
-        "matsue-sta",
-        "izumo-airport"
-      ]
-    },
-    {
-      "id": "izumo-airport-bus-back",
-      "routeId": "izumo-airport-bus",
-      "name": "出雲縁結び空港発・松江駅行（バス）",
-      "kind": "bus",
-      "direction": "back",
-      "stops": [
-        "izumo-airport",
-        "matsue-sta"
-      ]
-    },
-    {
       "id": "hiroshima-airport-bus-out",
       "routeId": "hiroshima-airport-bus",
       "name": "広島駅発・広島空港行（バス）",
@@ -7306,50 +7240,6 @@
       ],
       "airline": "大手航空",
       "fareMultiplier": 1
-    },
-    {
-      "id": "takamatsu-airport-bus-out",
-      "routeId": "takamatsu-airport-bus",
-      "name": "高松駅発・高松空港行（バス）",
-      "kind": "bus",
-      "direction": "out",
-      "stops": [
-        "takamatsu-sta",
-        "takamatsu-airport"
-      ]
-    },
-    {
-      "id": "takamatsu-airport-bus-back",
-      "routeId": "takamatsu-airport-bus",
-      "name": "高松空港発・高松駅行（バス）",
-      "kind": "bus",
-      "direction": "back",
-      "stops": [
-        "takamatsu-airport",
-        "takamatsu-sta"
-      ]
-    },
-    {
-      "id": "matsuyama-airport-bus-out",
-      "routeId": "matsuyama-airport-bus",
-      "name": "松山駅発・松山空港行（バス）",
-      "kind": "bus",
-      "direction": "out",
-      "stops": [
-        "matsuyama-sta",
-        "matsuyama-airport"
-      ]
-    },
-    {
-      "id": "matsuyama-airport-bus-back",
-      "routeId": "matsuyama-airport-bus",
-      "name": "松山空港発・松山駅行（バス）",
-      "kind": "bus",
-      "direction": "back",
-      "stops": [
-        "matsuyama-airport",
-        "matsuyama-sta"
-      ]
     },
     {
       "id": "air-new-chitose-sendai-flight-out",
@@ -8344,32 +8234,6 @@
       "fareMultiplier": 1
     },
     {
-      "id": "air-izumo-kansai-flight-out",
-      "routeId": "air-izumo-kansai-flight",
-      "name": "出雲縁結び空港発・関西国際空港行（航空便）",
-      "kind": "flight",
-      "direction": "out",
-      "stops": [
-        "izumo-airport",
-        "kansai-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
-      "id": "air-izumo-kansai-flight-back",
-      "routeId": "air-izumo-kansai-flight",
-      "name": "関西国際空港発・出雲縁結び空港行（航空便）",
-      "kind": "flight",
-      "direction": "back",
-      "stops": [
-        "kansai-airport",
-        "izumo-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
       "id": "air-hiroshima-kansai-flight-out",
       "routeId": "air-hiroshima-kansai-flight",
       "name": "広島空港発・関西国際空港行（航空便）",
@@ -8391,110 +8255,6 @@
       "stops": [
         "kansai-airport",
         "hiroshima-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
-      "id": "air-takamatsu-kansai-flight-out",
-      "routeId": "air-takamatsu-kansai-flight",
-      "name": "高松空港発・関西国際空港行（航空便）",
-      "kind": "flight",
-      "direction": "out",
-      "stops": [
-        "takamatsu-airport",
-        "kansai-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
-      "id": "air-takamatsu-kansai-flight-back",
-      "routeId": "air-takamatsu-kansai-flight",
-      "name": "関西国際空港発・高松空港行（航空便）",
-      "kind": "flight",
-      "direction": "back",
-      "stops": [
-        "kansai-airport",
-        "takamatsu-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
-      "id": "air-matsuyama-fukuoka-flight-out",
-      "routeId": "air-matsuyama-fukuoka-flight",
-      "name": "松山空港発・福岡空港行（航空便）",
-      "kind": "flight",
-      "direction": "out",
-      "stops": [
-        "matsuyama-airport",
-        "fukuoka-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
-      "id": "air-matsuyama-fukuoka-flight-back",
-      "routeId": "air-matsuyama-fukuoka-flight",
-      "name": "福岡空港発・松山空港行（航空便）",
-      "kind": "flight",
-      "direction": "back",
-      "stops": [
-        "fukuoka-airport",
-        "matsuyama-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
-      "id": "air-kumamoto-fukuoka-flight-out",
-      "routeId": "air-kumamoto-fukuoka-flight",
-      "name": "阿蘇くまもと空港発・福岡空港行（航空便）",
-      "kind": "flight",
-      "direction": "out",
-      "stops": [
-        "kumamoto-airport",
-        "fukuoka-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
-      "id": "air-kumamoto-fukuoka-flight-back",
-      "routeId": "air-kumamoto-fukuoka-flight",
-      "name": "福岡空港発・阿蘇くまもと空港行（航空便）",
-      "kind": "flight",
-      "direction": "back",
-      "stops": [
-        "fukuoka-airport",
-        "kumamoto-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
-      "id": "air-miyazaki-fukuoka-flight-out",
-      "routeId": "air-miyazaki-fukuoka-flight",
-      "name": "宮崎ブーゲンビリア空港発・福岡空港行（航空便）",
-      "kind": "flight",
-      "direction": "out",
-      "stops": [
-        "miyazaki-airport",
-        "fukuoka-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
-      "id": "air-miyazaki-fukuoka-flight-back",
-      "routeId": "air-miyazaki-fukuoka-flight",
-      "name": "福岡空港発・宮崎ブーゲンビリア空港行（航空便）",
-      "kind": "flight",
-      "direction": "back",
-      "stops": [
-        "fukuoka-airport",
-        "miyazaki-airport"
       ],
       "airline": "大手航空",
       "fareMultiplier": 1
@@ -11534,6 +11294,220 @@
       ],
       "direction": "up",
       "intervalMinutes": 60
+    },
+    {
+      "id": "air-hiroshima-fukuoka-flight-out",
+      "routeId": "air-hiroshima-fukuoka-flight",
+      "name": "広島空港発・福岡空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "hiroshima-airport",
+        "fukuoka-airport"
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
+    },
+    {
+      "id": "air-hiroshima-fukuoka-flight-back",
+      "routeId": "air-hiroshima-fukuoka-flight",
+      "name": "福岡空港発・広島空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "fukuoka-airport",
+        "hiroshima-airport"
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
+    },
+    {
+      "id": "air-yonago-hiroshima-flight-out",
+      "routeId": "air-yonago-hiroshima-flight",
+      "name": "米子鬼太郎空港発・広島空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "yonago-airport",
+        "hiroshima-airport"
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
+    },
+    {
+      "id": "air-yonago-hiroshima-flight-back",
+      "routeId": "air-yonago-hiroshima-flight",
+      "name": "広島空港発・米子鬼太郎空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "hiroshima-airport",
+        "yonago-airport"
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
+    },
+    {
+      "id": "air-kochi-hiroshima-flight-out",
+      "routeId": "air-kochi-hiroshima-flight",
+      "name": "高知龍馬空港発・広島空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "kochi-airport",
+        "hiroshima-airport"
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
+    },
+    {
+      "id": "air-kochi-hiroshima-flight-back",
+      "routeId": "air-kochi-hiroshima-flight",
+      "name": "広島空港発・高知龍馬空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "hiroshima-airport",
+        "kochi-airport"
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
+    },
+    {
+      "id": "rapid-airport-out",
+      "routeId": "rapid-airport",
+      "name": "小樽駅発・新千歳空港行（快速エアポート）",
+      "kind": "rapid",
+      "direction": "out",
+      "stops": [
+        "otaru-sta",
+        "sapporo-sta",
+        "shin-sapporo-sta",
+        "minami-chitose-sta",
+        "new-chitose-airport"
+      ],
+      "intervalMinutes": 30
+    },
+    {
+      "id": "rapid-airport-back",
+      "routeId": "rapid-airport",
+      "name": "新千歳空港発・小樽駅行（快速エアポート）",
+      "kind": "rapid",
+      "direction": "back",
+      "stops": [
+        "new-chitose-airport",
+        "minami-chitose-sta",
+        "shin-sapporo-sta",
+        "sapporo-sta",
+        "otaru-sta"
+      ],
+      "intervalMinutes": 30
+    },
+    {
+      "id": "naruto-line-out-local",
+      "routeId": "naruto-line",
+      "name": "鳴門駅発・徳島駅行（普通）",
+      "kind": "local",
+      "direction": "out",
+      "stops": [
+        "naruto-sta",
+        "rail-1180225",
+        "tokushima-sta"
+      ],
+      "intervalMinutes": 30
+    },
+    {
+      "id": "naruto-line-back-local",
+      "routeId": "naruto-line",
+      "name": "徳島駅発・鳴門駅行（普通）",
+      "kind": "local",
+      "direction": "back",
+      "stops": [
+        "tokushima-sta",
+        "rail-1180225",
+        "naruto-sta"
+      ],
+      "intervalMinutes": 30
+    },
+    {
+      "id": "kobe-awaji-naruto-out",
+      "routeId": "kobe-awaji-naruto-bus",
+      "name": "神戸発・鳴門行（高速バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "kobe-sta",
+        "awaji-area",
+        "naruto-sta"
+      ],
+      "intervalMinutes": 60
+    },
+    {
+      "id": "kobe-awaji-naruto-back",
+      "routeId": "kobe-awaji-naruto-bus",
+      "name": "鳴門発・神戸行（高速バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "naruto-sta",
+        "awaji-area",
+        "kobe-sta"
+      ],
+      "intervalMinutes": 60
+    },
+    {
+      "id": "takamatsu-shodoshima-out",
+      "routeId": "takamatsu-shodoshima-ferry",
+      "name": "高松港発・小豆島行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "takamatsu-port",
+        "shodoshima-area"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:00",
+        "10:00",
+        "12:00",
+        "14:00",
+        "16:00"
+      ]
+    },
+    {
+      "id": "takamatsu-shodoshima-back",
+      "routeId": "takamatsu-shodoshima-ferry",
+      "name": "小豆島発・高松港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "shodoshima-area",
+        "takamatsu-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "09:00",
+        "11:00",
+        "13:00",
+        "15:00",
+        "17:00"
+      ]
     }
   ]
 }
