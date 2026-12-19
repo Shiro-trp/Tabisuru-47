@@ -788,21 +788,23 @@ function travelEstimate(service,fromIndex,toIndex) {
   }
   const type=serviceMode(service);
   const multiplier=serviceSpeedMultiplier(service);
-  // 飛行機は空港での手続き時間を簡略化し、飛行時間を中心に計算する。
   const terminalMinutes=type==="flight"?25:type==="ferry"?30:0;
   const minutes=Math.max(type==="flight"?45:10,Math.round(km/multiplier+(toIndex-fromIndex)*3+terminalMinutes));
   const round10=value=>Math.round(value/10)*10;
   const round100=value=>Math.round(value/100)*100;
+  const route=transportRoutes.find(item=>item.id===service.routeId);
+  const routeText=[service.routeId,route?.name||"",...(route?.lines||[])].join(" ");
+  const isLocalRail=type==="rail"&&(route?.speedClass==="local"||/只見|飯山|大糸|木次|五能|釧網|山田|大湊|津軽|芸備|因美|姫新|吉備|飯田|越美北|美祢|小海|久留里|烏山|ローカル|支線/i.test(routeText));
   let baseFare=0,surcharge=0,fare=0;
   let fareItems=[];
   if(type==="bus"){
-    fare=Math.max(100,round10(km*8));
+    fare=Math.max(200,round10(km*12));
     baseFare=fare;
     fareItems=[{label:"バス運賃",amount:fare}];
   }else if(type==="rail"){
-    baseFare=Math.max(150,round10(km*18));
+    baseFare=Math.max(200,round10(km*(isLocalRail?24:21)));
     if(service.kind==="limited-express"){
-      surcharge=round100(600+km*7);
+      surcharge=round100(1000+km*10);
       fare=baseFare+surcharge;
       fareItems=[{label:"乗車運賃",amount:baseFare},{label:"特急料金",amount:surcharge}];
     }else{
@@ -810,31 +812,30 @@ function travelEstimate(service,fromIndex,toIndex) {
       fareItems=[{label:"乗車運賃",amount:baseFare}];
     }
   }else if(type==="shinkansen"){
-    baseFare=Math.max(200,round10(km*20));
-    surcharge=round100(800+km*8);
+    baseFare=Math.max(300,round10(km*22));
+    surcharge=round100(1000+km*10);
     fare=baseFare+surcharge;
     fareItems=[{label:"乗車運賃",amount:baseFare},{label:"新幹線特急料金",amount:surcharge}];
   }else if(type==="ferry"){
-    const route=transportRoutes.find(item=>item.id===service.routeId);
     const routeStops=(route?.stops||service.stops).map(id=>transportNodes.find(node=>node.id===id)).filter(Boolean);
     let routeKm=0;
     for(let i=1;i<routeStops.length;i++)routeKm+=distanceKm(routeStops[i-1],routeStops[i]);
     const longDistance=routeKm>=250;
-    fare=longDistance?round100(2500+km*15):round100(800+km*15);
+    fare=longDistance?round100(4000+km*22):round100(1500+km*22);
     baseFare=fare;
     fareItems=[{label:longDistance?"長距離フェリー運賃":"短距離フェリー運賃",amount:fare}];
   }else if(type==="taxi"){
-    fare=round100(800+km*70);
+    fare=round100(900+km*85);
     baseFare=fare;
     fareItems=[{label:"タクシー運賃",amount:fare}];
   }else if(type==="flight"){
-    const standardFare=round100(5000+km*18);
+    const standardFare=round100(6000+km*21);
     const multiplierFare=Number(service.fareMultiplier)||1;
-    fare=Math.max(service.kind==="lcc"?8000:12000,round100(standardFare*multiplierFare));
+    fare=Math.max(service.kind==="lcc"?9000:15000,round100(standardFare*multiplierFare));
     baseFare=fare;
     fareItems=[{label:service.kind==="lcc"?"LCC航空運賃":"航空運賃",amount:fare}];
   }else{
-    fare=Math.max(150,round10(km*18));
+    fare=Math.max(200,round10(km*21));
     baseFare=fare;
     fareItems=[{label:"運賃",amount:fare}];
   }
@@ -1107,6 +1108,15 @@ function renderDetailedTimetable(){
   const an=transportRoutes.find(r=>r.id===a)?.name||a,bn=transportRoutes.find(r=>r.id===b)?.name||b;
   return an.localeCompare(bn,"ja");
  });
+ // バス・フェリー・航空便は路線単位で専用番号を割り当てる。方向違いの便は同じ乗り場を共用。
+ const nonRailPlatformNumbers={};
+ ["bus","ferry","flight"].forEach(mode=>{
+  const routeKeys=[...new Set(services.filter(service=>serviceMode(service)===mode&&service.stops.indexOf(current.id)<service.stops.length-1).map(service=>service.routeId||service.id))].sort((a,b)=>{
+   const an=transportRoutes.find(route=>route.id===a)?.name||a,bn=transportRoutes.find(route=>route.id===b)?.name||b;
+   return an.localeCompare(bn,"ja");
+  });
+  nonRailPlatformNumbers[mode]=new Map(routeKeys.map((key,index)=>[key,index+1]));
+ });
  services.forEach(service=>{
   const from=service.stops.indexOf(current.id);if(from<0||from>=service.stops.length-1)return;
   const mode=serviceMode(service),direction=serviceDirection(service),route=transportRoutes.find(r=>r.id===service.routeId);
@@ -1117,7 +1127,10 @@ function renderDetailedTimetable(){
    const isLineTerminal=routeStops[0]===current.id||routeStops[routeStops.length-1]===current.id;
    const lineIndex=railLineKeys.indexOf(platformLineKey(service));
    platform=railLineKeys.length===1&&isLineTerminal?3:lineIndex*2+(direction==="out"?1:2);
-  }else platform=from===0?3:(direction==="out"?1:2);
+  }else{
+   const routeKey=service.routeId||service.id;
+   platform=nonRailPlatformNumbers[mode]?.get(routeKey)||1;
+  }
   const key=mode+":"+platform;if(!groups.has(key))groups.set(key,{mode,platform,departures:[]});
   let cursor=demoGame.minutes;for(let i=0;i<4;i++){const next=getNextDeparture(service,from,cursor);if(!next)break;groups.get(key).departures.push({service,...next,terminal:transportNodes.find(n=>n.id===service.stops[service.stops.length-1])});cursor=next.departure+1;}
  });
@@ -1127,7 +1140,7 @@ function renderDetailedTimetable(){
  }
  const order=["rail","shinkansen","bus","ferry","flight"];
  const boards=[...groups.values()].sort((a,b)=>order.indexOf(a.mode)-order.indexOf(b.mode)||a.platform-b.platform).map(group=>{
-  const names={rail:group.platform+"番線",shinkansen:"新幹線 "+group.platform+"番線",bus:"バス "+group.platform+"番のりば",ferry:"船 "+group.platform+"番のりば",flight:"航空 "+group.platform+"番のりば"};
+  const names={rail:group.platform+"番線",shinkansen:"新幹線 "+group.platform+"番線",bus:"バス "+group.platform+"番のりば",ferry:"フェリー "+group.platform+"番のりば",flight:"搭乗口 "+group.platform};
   const rows=group.departures.sort((a,b)=>a.departure-b.departure).slice(0,12).map(x=>{const route=transportRoutes.find(r=>r.id===x.service.routeId);return '<div class="departure-board-row"><strong class="departure-time">'+formatClock(x.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(x.service.kind)+'">'+escapeGameText(serviceKindLabel(x.service.kind))+'</span><span class="departure-destination">'+escapeGameText(x.terminal?.name||"")+'</span><span class="departure-line">'+escapeGameText(route?.name||serviceModeLabel(group.mode))+'</span></div>';}).join("")||'<div class="departure-board-row departure-board-empty">この方向の発車予定はありません</div>';
   return '<section class="platform-board platform-board-'+group.mode+'"><header><strong>'+names[group.mode]+'</strong><span class="platform-type platform-mode-'+group.mode+'">'+(group.mode==="rail"?"鉄道":group.mode==="shinkansen"?"新幹線":group.mode==="bus"?"バス":group.mode==="ferry"?"船":"航空")+'</span></header>'+rows+'</section>';
  }).join("");
