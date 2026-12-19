@@ -243,12 +243,17 @@ function renderModeSettings() {
         <select id="flag-count">${[3,5,7,10].map(n=>`<option value="${n}" ${state.settings.flagCount===n?"selected":""}>${n}か所</option>`).join("")}</select>
       </label>`;
   } else if (mode==="score") {
+    const scoreBudget=state.settings.days===3?100000:state.settings.days===7?300000:200000;
     body=`
       <label class="form-row"><span>${t("days")}</span>
         <select id="trip-days">
           ${[3,5,7].map(n=>`<option value="${n}" ${state.settings.days===n?"selected":""}>${n} ${t("daysUnit")}</option>`).join("")}
         </select>
-      </label>`;
+      </label>
+      <div class="score-budget-preview">
+        <p>初期予算：<strong id="score-budget-value">¥${scoreBudget.toLocaleString("ja-JP")}</strong></p>
+        <p class="muted">追加資金はありません。交通費・食費・宿泊費は所持金から支払います。</p>
+      </div>`;
   } else {
     body=`<p>${t("freeNote")}</p>`;
   }
@@ -267,6 +272,12 @@ function renderModeSettings() {
   $("#mode-back").addEventListener("click",renderStartLocationSelection);
   const flagTypeSelect=$("#flag-type");
   if(flagTypeSelect) flagTypeSelect.addEventListener("change",()=>{ $("#flag-count-row").hidden=flagTypeSelect.value!=="continuous"; });
+  const scoreDaysSelect=$("#trip-days");
+  if(scoreDaysSelect) scoreDaysSelect.addEventListener("change",()=>{
+    const days=Number(scoreDaysSelect.value);
+    const budget=days===3?100000:days===7?300000:200000;
+    $("#score-budget-value").textContent="¥"+budget.toLocaleString("ja-JP");
+  });
   $("#mode-next").addEventListener("click",()=>{
     if(mode==="flag") {
       state.settings.flagType=$("#flag-type").value;
