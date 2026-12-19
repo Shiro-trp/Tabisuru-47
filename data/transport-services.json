@@ -3732,7 +3732,8 @@
         "hachinohe-sta",
         "shin-aomori-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 30
     },
     {
       "id": "hayabusa-up",
@@ -3747,7 +3748,8 @@
         "omiya-sta",
         "tokyo-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 30
     },
     {
       "id": "yamabiko-down",
@@ -3766,7 +3768,8 @@
         "kitakami-sta",
         "iwate-morioka-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 30
     },
     {
       "id": "yamabiko-up",
@@ -3785,7 +3788,8 @@
         "omiya-sta",
         "tokyo-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 30
     },
     {
       "id": "nasuno-down",
@@ -3800,7 +3804,8 @@
         "shin-shirakawa-sta",
         "koriyama-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 60
     },
     {
       "id": "nasuno-up",
@@ -3815,7 +3820,8 @@
         "omiya-sta",
         "tokyo-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 60
     },
     {
       "id": "nozomi-down",
@@ -3833,7 +3839,8 @@
         "kokura-sta",
         "hakata-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 10
     },
     {
       "id": "nozomi-up",
@@ -3851,7 +3858,8 @@
         "shinagawa-sta",
         "tokyo-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 10
     },
     {
       "id": "hikari-down",
@@ -3868,7 +3876,8 @@
         "kyoto-sta",
         "shin-osaka-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 30
     },
     {
       "id": "hikari-up",
@@ -3885,7 +3894,8 @@
         "shinagawa-sta",
         "tokyo-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 30
     },
     {
       "id": "kodama-down",
@@ -3904,7 +3914,8 @@
         "toyohashi-sta",
         "nagoya-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 30
     },
     {
       "id": "kodama-up",
@@ -3923,7 +3934,8 @@
         "shinagawa-sta",
         "tokyo-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 30
     },
     {
       "id": "kagayaki-down",
@@ -3940,7 +3952,8 @@
         "fukui-sta",
         "tsuruga-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 60
     },
     {
       "id": "kagayaki-up",
@@ -3957,7 +3970,8 @@
         "ueno-sta",
         "tokyo-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 60
     },
     {
       "id": "hakutaka-down",
@@ -3984,7 +3998,8 @@
         "echizen-takefu-sta",
         "tsuruga-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 60
     },
     {
       "id": "hakutaka-up",
@@ -4011,7 +4026,8 @@
         "ueno-sta",
         "tokyo-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 60
     },
     {
       "id": "asama-down",
@@ -4028,7 +4044,8 @@
         "ueda-sta",
         "nagano-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 60
     },
     {
       "id": "asama-up",
@@ -4045,7 +4062,8 @@
         "ueno-sta",
         "tokyo-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 60
     },
     {
       "id": "tsurugi-down",
@@ -4061,7 +4079,8 @@
         "echizen-takefu-sta",
         "tsuruga-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 30
     },
     {
       "id": "tsurugi-up",
@@ -4077,7 +4096,8 @@
         "kanazawa-sta",
         "toyama-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 30
     },
     {
       "id": "mizuho-down",
@@ -4089,7 +4109,8 @@
         "kumamoto-sta",
         "kagoshima-chuo-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 60
     },
     {
       "id": "mizuho-up",
@@ -4101,7 +4122,8 @@
         "kumamoto-sta",
         "hakata-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 60
     },
     {
       "id": "sakura-down",
@@ -4115,7 +4137,8 @@
         "kumamoto-sta",
         "kagoshima-chuo-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 30
     },
     {
       "id": "sakura-up",
@@ -4129,7 +4152,8 @@
         "shin-tosu-sta",
         "hakata-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 30
     },
     {
       "id": "tsubame-down",
@@ -4142,7 +4166,8 @@
         "kurume-sta",
         "kumamoto-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 30
     },
     {
       "id": "tsubame-up",
@@ -4155,7 +4180,8 @@
         "shin-tosu-sta",
         "hakata-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 30
     },
     {
       "id": "limited-hokuto-down",
@@ -4170,7 +4196,8 @@
         "shin-hakodate-hokuto-sta",
         "hakodate-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 60
     },
     {
       "id": "limited-hokuto-up",
@@ -4185,7 +4212,8 @@
         "tomakomai-sta",
         "sapporo-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 60
     },
     {
       "id": "limited-soya-down",
@@ -4198,7 +4226,8 @@
         "nayoro-sta",
         "wakkanai-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 1440
     },
     {
       "id": "limited-soya-up",
@@ -4211,7 +4240,8 @@
         "asahikawa-sta",
         "sapporo-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 1440
     },
     {
       "id": "limited-okhotsk-down",
@@ -4225,7 +4255,8 @@
         "kitami-sta",
         "abashiri-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 360
     },
     {
       "id": "limited-okhotsk-up",
@@ -4239,7 +4270,8 @@
         "asahikawa-sta",
         "sapporo-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 360
     },
     {
       "id": "limited-kamui-down",
@@ -4250,7 +4282,8 @@
         "sapporo-sta",
         "asahikawa-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 30
     },
     {
       "id": "limited-kamui-up",
@@ -4261,7 +4294,8 @@
         "asahikawa-sta",
         "sapporo-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 30
     },
     {
       "id": "limited-azusa-down",
@@ -4278,7 +4312,8 @@
         "shiojiri-sta",
         "matsumoto-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 60
     },
     {
       "id": "limited-azusa-up",
@@ -4295,7 +4330,8 @@
         "shinjuku-sta",
         "tokyo-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 60
     },
     {
       "id": "limited-shinano-down",
@@ -4311,7 +4347,8 @@
         "matsumoto-sta",
         "nagano-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 60
     },
     {
       "id": "limited-shinano-up",
@@ -4327,7 +4364,8 @@
         "gifu-sta",
         "nagoya-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 60
     },
     {
       "id": "limited-hitachi-down",
@@ -4343,7 +4381,8 @@
         "hitachi-sta",
         "iwaki-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 30
     },
     {
       "id": "limited-hitachi-up",
@@ -4359,7 +4398,8 @@
         "ueno-sta",
         "tokyo-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 30
     },
     {
       "id": "limited-inaho-down",
@@ -4376,7 +4416,8 @@
         "rail-1121450",
         "akita-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 120
     },
     {
       "id": "limited-inaho-up",
@@ -4393,7 +4434,8 @@
         "shibata-sta",
         "niigata-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 120
     },
     {
       "id": "limited-shirasagi-down",
@@ -4407,7 +4449,8 @@
         "rail-100215",
         "tsuruga-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 60
     },
     {
       "id": "limited-shirasagi-up",
@@ -4421,7 +4464,8 @@
         "gifu-sta",
         "nagoya-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 60
     },
     {
       "id": "limited-thunderbird-down",
@@ -4433,7 +4477,8 @@
         "kyoto-sta",
         "tsuruga-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 30
     },
     {
       "id": "limited-thunderbird-up",
@@ -4445,7 +4490,8 @@
         "kyoto-sta",
         "osaka-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 30
     },
     {
       "id": "limited-hida-down",
@@ -4459,7 +4505,8 @@
         "gero-sta",
         "takayama-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 60
     },
     {
       "id": "limited-hida-up",
@@ -4473,7 +4520,8 @@
         "gifu-sta",
         "nagoya-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 60
     },
     {
       "id": "limited-nanki-down",
@@ -4489,7 +4537,8 @@
         "rail-1151034",
         "rail-1151041"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 180
     },
     {
       "id": "limited-nanki-up",
@@ -4505,7 +4554,8 @@
         "tsu-sta",
         "nagoya-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 180
     },
     {
       "id": "limited-kuroshio-down",
@@ -4522,7 +4572,8 @@
         "rail-1163907",
         "rail-1151041"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 60
     },
     {
       "id": "limited-kuroshio-up",
@@ -4539,7 +4590,8 @@
         "tennoji-sta",
         "shin-osaka-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 60
     },
     {
       "id": "limited-yakumo-down",
@@ -4557,7 +4609,8 @@
         "shinji-sta",
         "izumoshi-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 60
     },
     {
       "id": "limited-yakumo-up",
@@ -4575,7 +4628,8 @@
         "kurashiki-sta",
         "okayama-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 60
     },
     {
       "id": "limited-superhakuto-down",
@@ -4590,7 +4644,8 @@
         "tottori-sta",
         "kurayoshi-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 120
     },
     {
       "id": "limited-superhakuto-up",
@@ -4605,7 +4660,8 @@
         "osaka-sta",
         "kyoto-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 120
     },
     {
       "id": "limited-shiokaze-down",
@@ -4623,7 +4679,8 @@
         "imabari-sta",
         "matsuyama-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 60
     },
     {
       "id": "limited-shiokaze-up",
@@ -4641,7 +4698,8 @@
         "rail-1180609",
         "okayama-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 60
     },
     {
       "id": "limited-nanpu-down",
@@ -4659,7 +4717,8 @@
         "gomen-sta",
         "kochi-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 60
     },
     {
       "id": "limited-nanpu-up",
@@ -4677,7 +4736,8 @@
         "rail-1180609",
         "okayama-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 60
     },
     {
       "id": "limited-sonic-down",
@@ -4691,7 +4751,8 @@
         "beppu-sta",
         "oita-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 30
     },
     {
       "id": "limited-sonic-up",
@@ -4705,7 +4766,8 @@
         "kokura-sta",
         "hakata-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 30
     },
     {
       "id": "limited-nichirin-down",
@@ -4722,7 +4784,8 @@
         "rail-1190716",
         "miyazaki-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 60
     },
     {
       "id": "limited-nichirin-up",
@@ -4739,7 +4802,8 @@
         "yukuhashi-sta",
         "kokura-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 60
     },
     {
       "id": "limited-kirishima-down",
@@ -4752,7 +4816,8 @@
         "rail-1190739",
         "miyazaki-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 60
     },
     {
       "id": "limited-kirishima-up",
@@ -4765,7 +4830,8 @@
         "kirishima-jingu-sta",
         "kagoshima-chuo-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 60
     },
     {
       "id": "limited-relay-kamome-down",
@@ -4778,7 +4844,8 @@
         "rail-1190512",
         "takeo-onsen-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 60
     },
     {
       "id": "limited-relay-kamome-up",
@@ -4791,7 +4858,8 @@
         "tosu-sta",
         "hakata-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 60
     },
     {
       "id": "limited-midori-down",
@@ -4807,7 +4875,8 @@
         "rail-1191811",
         "sasebo-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 60
     },
     {
       "id": "limited-midori-up",
@@ -4823,7 +4892,8 @@
         "tosu-sta",
         "hakata-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 60
     },
     {
       "id": "joetsu-toki-down",
@@ -4839,7 +4909,8 @@
         "tsubamesanjo-sta",
         "niigata-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 30
     },
     {
       "id": "joetsu-toki-up",
@@ -4855,7 +4926,8 @@
         "omiya-sta",
         "tokyo-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 30
     },
     {
       "id": "joetsu-tanigawa-down",
@@ -4868,7 +4940,8 @@
         "takasaki-sta",
         "echigoyuzawa-sta"
       ],
-      "direction": "down"
+      "direction": "down",
+      "intervalMinutes": 60
     },
     {
       "id": "joetsu-tanigawa-up",
@@ -4881,7 +4954,8 @@
         "omiya-sta",
         "tokyo-sta"
       ],
-      "direction": "up"
+      "direction": "up",
+      "intervalMinutes": 60
     },
     {
       "id": "igr-morioka-metoki-local",
@@ -4978,7 +5052,8 @@
         "yamoto-sta",
         "ishinomaki-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 30
     },
     {
       "id": "senseki-tohoku-back-rapid",
@@ -4993,7 +5068,8 @@
         "iwakiri-sta",
         "sendai-sta"
       ],
-      "direction": "back"
+      "direction": "back",
+      "intervalMinutes": 30
     },
     {
       "id": "rifu-line-out-local",
@@ -5030,7 +5106,8 @@
         "nagoya-sta",
         "gifu-sta",
         "ogaki-sta"
-      ]
+      ],
+      "intervalMinutes": 30
     },
     {
       "id": "tokaido-rapid-ogaki-toyohashi",
@@ -5045,7 +5122,8 @@
         "nagoya-sta",
         "rail-1150219",
         "toyohashi-sta"
-      ]
+      ],
+      "intervalMinutes": 30
     },
     {
       "id": "tokaido-newrapid-toyohashi-maibara",
@@ -5061,7 +5139,8 @@
         "gifu-sta",
         "ogaki-sta",
         "rail-100215"
-      ]
+      ],
+      "intervalMinutes": 15
     },
     {
       "id": "tokaido-newrapid-maibara-toyohashi",
@@ -5077,7 +5156,8 @@
         "nagoya-sta",
         "rail-1150219",
         "toyohashi-sta"
-      ]
+      ],
+      "intervalMinutes": 15
     },
     {
       "id": "sanyo-newrapid-maibara-himeji",
@@ -5096,7 +5176,8 @@
         "rail-1160303",
         "kobe-sta",
         "himeji-sta"
-      ]
+      ],
+      "intervalMinutes": 15
     },
     {
       "id": "sanyo-newrapid-himeji-maibara",
@@ -5115,7 +5196,8 @@
         "rail-1160107",
         "rail-1160102",
         "rail-100215"
-      ]
+      ],
+      "intervalMinutes": 15
     },
     {
       "id": "kagoshima-rapid-mojiko-hakata",
@@ -5130,7 +5212,8 @@
         "kurosaki-sta",
         "orio-sta",
         "hakata-sta"
-      ]
+      ],
+      "intervalMinutes": 30
     },
     {
       "id": "kagoshima-rapid-hakata-mojiko",
@@ -5145,7 +5228,8 @@
         "kurosaki-sta",
         "kokura-sta",
         "rail-1190202"
-      ]
+      ],
+      "intervalMinutes": 30
     },
     {
       "id": "niigata-airport-bus-out",
@@ -8581,7 +8665,8 @@
         "toyohashi-sta",
         "tenryukyo-sta",
         "iida-sta"
-      ]
+      ],
+      "intervalMinutes": 240
     },
     {
       "id": "iida-inaji-back",
@@ -8593,7 +8678,8 @@
         "iida-sta",
         "tenryukyo-sta",
         "toyohashi-sta"
-      ]
+      ],
+      "intervalMinutes": 240
     },
     {
       "id": "limited-hashidate-down",
@@ -8607,7 +8693,8 @@
         "miyazu-sta",
         "amanohashidate-area"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 120
     },
     {
       "id": "limited-hashidate-up",
@@ -8621,7 +8708,8 @@
         "kameoka-sta",
         "kyoto-sta"
       ],
-      "direction": "back"
+      "direction": "back",
+      "intervalMinutes": 120
     },
     {
       "id": "goto-nagasaki-ferry-out",
