@@ -1,6 +1,6 @@
 {
-  "version": 4,
-  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。 離島フェリーターミナルへの接続バスおよび宮古〜多良間航路を追加。 広島・福岡ハブ空港を中心に航空便を整理し、快速エアポート・鳴門方面直通列車・神戸〜鳴門高速バス・小豆島フェリーを追加。 快速エアポート・鳴門線直通・神戸三宮〜高速鳴門バス・小豆島土庄港フェリーの停車駅を実際の接続に合わせて修正。 成田線・成田エクスプレスと成田空港ハブ発着の国内線を追加。",
+  "version": 5,
+  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。 離島フェリーターミナルへの接続バスおよび宮古〜多良間航路を追加。 広島・福岡ハブ空港を中心に航空便を整理し、快速エアポート・鳴門方面直通列車・神戸〜鳴門高速バス・小豆島フェリーを追加。 快速エアポート・鳴門線直通・神戸三宮〜高速鳴門バス・小豆島土庄港フェリーの停車駅を実際の接続に合わせて修正。 成田線・成田エクスプレスと成田空港ハブ発着の国内線を追加。 成田エクスプレスの新宿・横浜方面直通系統を追加し、旧重複アクセス経路を整理。",
   "services": [
     {
       "id": "shinetsu-out-local",
@@ -11862,6 +11862,62 @@
       ],
       "airline": "大手航空",
       "fareMultiplier": 1
+    },
+    {
+      "id": "narita-express-shinjuku-out",
+      "routeId": "narita-express-shinjuku",
+      "name": "成田エクスプレス（新宿方面） 発・成田空港行（特急）",
+      "kind": "limited-express",
+      "direction": "out",
+      "stops": [
+        "shinjuku-sta",
+        "tokyo-sta",
+        "chiba-sta",
+        "narita-sta",
+        "narita-airport"
+      ]
+    },
+    {
+      "id": "narita-express-shinjuku-back",
+      "routeId": "narita-express-shinjuku",
+      "name": "成田空港発・成田エクスプレス（新宿方面） 行（特急）",
+      "kind": "limited-express",
+      "direction": "back",
+      "stops": [
+        "narita-airport",
+        "narita-sta",
+        "chiba-sta",
+        "tokyo-sta",
+        "shinjuku-sta"
+      ]
+    },
+    {
+      "id": "narita-express-yokohama-out",
+      "routeId": "narita-express-yokohama",
+      "name": "成田エクスプレス（横浜方面） 発・成田空港行（特急）",
+      "kind": "limited-express",
+      "direction": "out",
+      "stops": [
+        "yokohama-sta",
+        "tokyo-sta",
+        "chiba-sta",
+        "narita-sta",
+        "narita-airport"
+      ]
+    },
+    {
+      "id": "narita-express-yokohama-back",
+      "routeId": "narita-express-yokohama",
+      "name": "成田空港発・成田エクスプレス（横浜方面） 行（特急）",
+      "kind": "limited-express",
+      "direction": "back",
+      "stops": [
+        "narita-airport",
+        "narita-sta",
+        "chiba-sta",
+        "tokyo-sta",
+        "yokohama-sta"
+      ]
     }
   ]
 }
