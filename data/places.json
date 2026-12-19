@@ -1303,7 +1303,8 @@
           "source": "curated",
           "missionEligible": true,
           "availableSeasons": [
-            "winter"
+            "winter",
+            "spring"
           ],
           "seasonNote": "冬季営業が中心です。積雪・営業期間を確認してください。",
           "accessMinutes": 60,
@@ -1311,7 +1312,16 @@
           "accessMode": "鉄道・バス",
           "openingTime": "09:00",
           "closingTime": "17:00",
-          "openingHours": "09:00〜17:00"
+          "openingHours": "09:00〜17:00",
+          "availableMonths": [
+            12,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "seasonalOpeningLabel": "12月〜翌5月（積雪状況により変動）"
         }
       ],
       "restaurants": [
@@ -1837,7 +1847,8 @@
           "source": "curated",
           "missionEligible": true,
           "availableSeasons": [
-            "winter"
+            "winter",
+            "spring"
           ],
           "seasonNote": "冬季営業が中心です。積雪・営業期間を確認してください。",
           "accessMinutes": 35,
@@ -1845,7 +1856,14 @@
           "accessMode": "路線バス",
           "openingTime": "09:00",
           "closingTime": "17:00",
-          "openingHours": "09:00〜17:00"
+          "openingHours": "09:00〜17:00",
+          "availableMonths": [
+            12,
+            1,
+            2,
+            3
+          ],
+          "seasonalOpeningLabel": "12月〜3月（積雪状況により変動）"
         }
       ],
       "restaurants": [
@@ -2894,7 +2912,22 @@
           "accessMode": "徒歩・周辺散策",
           "openingTime": "09:00",
           "closingTime": "17:00",
-          "openingHours": "09:00〜17:00"
+          "openingHours": "09:00〜17:00",
+          "availableMonths": [
+            11,
+            12,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "availableSeasons": [
+            "autumn",
+            "winter",
+            "spring"
+          ],
+          "seasonalOpeningLabel": "11月〜翌5月（積雪状況により変動）"
         }
       ],
       "restaurants": [
@@ -4638,7 +4671,8 @@
           "source": "curated",
           "missionEligible": true,
           "availableSeasons": [
-            "winter"
+            "winter",
+            "spring"
           ],
           "seasonNote": "流氷の見頃は例年冬季。天候・海況により催行されない場合があります。",
           "accessMinutes": 20,
@@ -4646,7 +4680,13 @@
           "accessMode": "ツアー集合場所まで",
           "openingTime": "09:00",
           "closingTime": "17:00",
-          "openingHours": "09:00〜17:00"
+          "openingHours": "09:00〜17:00",
+          "availableMonths": [
+            1,
+            2,
+            3
+          ],
+          "seasonalOpeningLabel": "1月〜3月（流氷シーズン）"
         }
       ],
       "restaurants": [
@@ -29682,7 +29722,8 @@
           "source": "curated",
           "missionEligible": true,
           "availableSeasons": [
-            "winter"
+            "winter",
+            "spring"
           ],
           "seasonNote": "冬季営業が中心です。積雪・営業期間を確認してください。",
           "accessMinutes": 35,
@@ -29690,7 +29731,16 @@
           "accessMode": "路線バス",
           "openingTime": "09:00",
           "closingTime": "18:00",
-          "openingHours": "09:00〜18:00"
+          "openingHours": "09:00〜18:00",
+          "availableMonths": [
+            12,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "seasonalOpeningLabel": "12月〜翌5月（積雪状況により変動）"
         },
         {
           "id": "curated-new-042",
@@ -51181,7 +51231,15 @@
           "accessMode": "路線バス",
           "openingTime": "00:00",
           "closingTime": "24:00",
-          "openingHours": "24時間"
+          "openingHours": "24時間",
+          "availableMonths": [
+            7,
+            8
+          ],
+          "availableSeasons": [
+            "summer"
+          ],
+          "seasonalOpeningLabel": "7月〜8月（海水浴シーズン）"
         },
         {
           "id": "goto-onidake",
@@ -51661,7 +51719,8 @@
           "source": "curated",
           "missionEligible": true,
           "availableSeasons": [
-            "winter"
+            "winter",
+            "spring"
           ],
           "seasonNote": "冬季営業が中心です。積雪・営業期間を確認してください。",
           "accessMinutes": 35,
@@ -51669,7 +51728,14 @@
           "accessMode": "路線バス・送迎",
           "openingTime": "09:00",
           "closingTime": "18:00",
-          "openingHours": "09:00〜18:00"
+          "openingHours": "09:00〜18:00",
+          "availableMonths": [
+            12,
+            1,
+            2,
+            3
+          ],
+          "seasonalOpeningLabel": "12月〜3月（積雪状況により変動）"
         },
         {
           "id": "curated-new-058",
