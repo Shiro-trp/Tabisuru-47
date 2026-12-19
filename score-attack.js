@@ -171,8 +171,10 @@ function finishScoreAttack(status){
   const title=status==="retired"?"スコアアタックをリタイアしました":"スコアアタック終了！";
   const label=status==="retired"?"RETIRED":"TIME UP";
   const explanation=status==="retired"?"途中リタイアとして記録しました。":"設定した旅行日数が終了しました。";
-  renderGameFrame(title,'<div class="game-panel score-result-panel"><span class="mission-tag">'+label+'</span><h2>'+record.score.toLocaleString("ja-JP")+' pt</h2><p>旅行日数：'+record.days+'日</p><p>訪問した観光地：'+record.visitedCount+'か所</p><p>残金：¥'+record.money.toLocaleString("ja-JP")+'</p><p>'+explanation+'</p><button class="game-main-button" id="score-result-home" type="button">タイトル画面へ</button></div>',"タイトル画面へ",goHome);
-  $("#score-result-home").addEventListener("click",goHome);
+  setTimeout(()=>{
+    renderGameFrame(title,'<div class="game-panel score-result-panel"><span class="mission-tag">'+label+'</span><h2>'+record.score.toLocaleString("ja-JP")+' pt</h2><p>旅行日数：'+record.days+'日</p><p>訪問した観光地：'+record.visitedCount+'か所</p><p>残金：¥'+record.money.toLocaleString("ja-JP")+'</p><p>'+explanation+'</p><button class="game-main-button" id="score-result-home" type="button">タイトル画面へ</button></div>',"タイトル画面へ",goHome);
+    $("#score-result-home").addEventListener("click",goHome);
+  },0);
 }
 function checkScoreAttackDeadline(){
   if(state.mode==="score"&&!demoGame.scoreFinished&&Number.isFinite(demoGame.scoreDeadline)&&demoGame.minutes>=demoGame.scoreDeadline){
