@@ -350,6 +350,7 @@ async function renderGamePlaceholder() {
     return false;
   }
   demoGame.flagTargetIndex = 0;
+  demoGame.flagCompletedTargets = [];
   demoGame.flagTransportCost = 0;
   demoGame.flagStartedAtMinutes = 0;
   demoGame.flagCompleted = false;
