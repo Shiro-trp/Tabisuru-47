@@ -624,13 +624,15 @@ function advanceGame(minutes,travel={}) {
   const waitMinutes=Math.max(0,Number(travel.waitMinutes)||0);
   const travelMinutes=Math.max(0,Number(travel.travelMinutes)||0);
   const sleepMinutes=Math.min(elapsed,Math.max(0,Number(travel.sleepMinutes)||0));
+  const staminaRecoveryMinutes=Math.min(elapsed-sleepMinutes,Math.max(0,Number(travel.staminaRecoveryMinutes)||0));
+  const fullnessRecoveryMinutes=Math.min(elapsed-sleepMinutes,Math.max(0,Number(travel.fullnessRecoveryMinutes)||0));
   const distance=Math.max(0,Number(travel.distanceKm)||0);
   demoGame.minutes+=elapsed;
 
-  // 満腹度：通常の活動中は約42分で1減少。移動距離も追加負荷にする。
+  // 満腹度：通常の活動中は約42分で1減少。食事中は満腹度が減らない。
   // 睡眠中は消耗を緩やかにし、翌朝に満腹度が必ず0になるのを防ぐ。
   const activeMinutes=elapsed-sleepMinutes;
-  const hungerMinutes=activeMinutes+sleepMinutes*0.35;
+  const hungerMinutes=activeMinutes-fullnessRecoveryMinutes+sleepMinutes*0.35;
   let hungerLoad=((Number(demoGame.fullnessElapsedMinutes)||0)%42)+hungerMinutes+distance*(120/180);
   const hungerLoss=Math.floor(hungerLoad/42);
   demoGame.fullness=Math.max(0,demoGame.fullness-hungerLoss);
@@ -638,8 +640,8 @@ function advanceGame(minutes,travel={}) {
   demoGame.fullnessElapsedMinutes=hungerLoad;
   demoGame.fullnessDistanceKm=0;
 
-  // 体力：1日の活動で夜に消耗しきる水準。待ち時間・乗車時間・距離で追加疲労。
-  let staminaLoad=(Number(demoGame.staminaLoad)||0)+elapsed/12+waitMinutes/30+travelMinutes/20+distance/60;
+  // 体力：1日の活動で夜に消耗しきる水準。休憩・睡眠中は体力が減らない。
+  let staminaLoad=(Number(demoGame.staminaLoad)||0)+(elapsed-sleepMinutes-staminaRecoveryMinutes)/12+waitMinutes/30+travelMinutes/20+distance/60;
   const staminaLoss=Math.floor(staminaLoad);
   demoGame.stamina=Math.max(0,demoGame.stamina-staminaLoss);
   demoGame.staminaLoad=staminaLoad-staminaLoss;
@@ -708,7 +710,7 @@ function renderRestScreen(origin="station") {
     const option=options[Number(button.dataset.rest)];
     if(!option||demoGame.money<option.cost)return;
     demoGame.money-=option.cost;
-    advanceGame(option.time);
+    advanceGame(option.time,{staminaRecoveryMinutes:option.time});
     const before=demoGame.stamina;
     demoGame.stamina=Math.min(100,demoGame.stamina+option.recovery);
     const recovered=demoGame.stamina-before;
@@ -1793,7 +1795,7 @@ function renderLodgingScreen(place) {
     if(!current){alert("就寝時間と起床時間を確認してください。睡眠時間は1分以上18時間以内に設定できます。");return;}
     if(demoGame.money<place.cost){alert("所持金が足りません。");return;}
     demoGame.money-=place.cost;
-    advanceGame(current.totalMinutes,{sleepMinutes:current.sleepMinutes});
+    advanceGame(current.totalMinutes,{sleepMinutes:current.sleepMinutes,staminaRecoveryMinutes:current.sleepMinutes});
     const before=demoGame.stamina;
     demoGame.stamina=Math.min(100,demoGame.stamina+current.recovery);
     demoGame.lastSleep={bedtime:bedInput.value,wakeTime:wakeInput.value,sleepMinutes:current.sleepMinutes,recovered:demoGame.stamina-before,facility:place.name};
@@ -1835,7 +1837,7 @@ function renderMealScreen(place) {
     const item=menu[Number(button.dataset.meal)];
     if(!item||demoGame.money<item.cost||demoGame.fullness>=10)return;
     demoGame.money-=item.cost;
-    advanceGame(item.time);
+    advanceGame(item.time,{fullnessRecoveryMinutes:item.time});
     const before=demoGame.fullness;
     demoGame.fullness=Math.min(10,demoGame.fullness+item.fullness);
     const recovered=demoGame.fullness-before;
