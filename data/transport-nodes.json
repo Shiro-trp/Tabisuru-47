@@ -8190,9 +8190,11 @@
       "prefecture": "長野県",
       "city": "上伊那郡辰野町",
       "region": "甲信越",
-      "operator": "JR東日本",
+      "operator": "JR東日本・JR東海",
       "lines": [
-        "JR飯田線(天竜峡～辰野)"
+        "JR飯田線(天竜峡～辰野)",
+        "中央本線（辰野支線）",
+        "飯田線"
       ],
       "lat": 35.984565,
       "lon": 137.997238,
@@ -9122,6 +9124,82 @@
         "栂池高原方面（路線バス）",
         "小谷温泉方面（路線バス）"
       ]
+    },
+    {
+      "id": "okaya-sta",
+      "name": "岡谷駅",
+      "type": "station",
+      "prefecture": "長野県",
+      "city": "岡谷市",
+      "region": "甲信越",
+      "operator": "JR東日本",
+      "lines": [
+        "中央本線（中央東線）",
+        "中央本線（辰野支線）"
+      ],
+      "lat": 36.0569,
+      "lon": 138.0451,
+      "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "tenryukyo-sta",
+      "name": "天竜峡駅",
+      "type": "station",
+      "prefecture": "長野県",
+      "city": "飯田市",
+      "region": "甲信越",
+      "operator": "JR東海",
+      "lines": [
+        "飯田線"
+      ],
+      "lat": 35.4434,
+      "lon": 137.8164,
+      "source": "https://railway.jr-central.co.jp/"
+    },
+    {
+      "id": "iida-sta",
+      "name": "飯田駅",
+      "type": "station",
+      "prefecture": "長野県",
+      "city": "飯田市",
+      "region": "甲信越",
+      "operator": "JR東海",
+      "lines": [
+        "飯田線"
+      ],
+      "lat": 35.5191,
+      "lon": 137.8216,
+      "source": "https://railway.jr-central.co.jp/"
+    },
+    {
+      "id": "komagane-sta",
+      "name": "駒ケ根駅",
+      "type": "station",
+      "prefecture": "長野県",
+      "city": "駒ヶ根市",
+      "region": "甲信越",
+      "operator": "JR東海",
+      "lines": [
+        "飯田線"
+      ],
+      "lat": 35.7362,
+      "lon": 137.9373,
+      "source": "https://railway.jr-central.co.jp/"
+    },
+    {
+      "id": "ina-shi-sta",
+      "name": "伊那市駅",
+      "type": "station",
+      "prefecture": "長野県",
+      "city": "伊那市",
+      "region": "甲信越",
+      "operator": "JR東海",
+      "lines": [
+        "飯田線"
+      ],
+      "lat": 35.8393,
+      "lon": 137.9565,
+      "source": "https://railway.jr-central.co.jp/"
     }
   ],
   "routes": [
@@ -9940,6 +10018,7 @@
         "kofu-sta",
         "rail-1131139",
         "kamisuwa-sta",
+        "okaya-sta",
         "shiojiri-sta"
       ],
       "speedClass": "trunk"
@@ -12441,6 +12520,31 @@
         "hakuba-sta",
         "minami-otari-sta",
         "itoigawa-sta"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "chuo-tatsuno",
+      "name": "中央本線（辰野支線）",
+      "type": "rail",
+      "stops": [
+        "okaya-sta",
+        "rail-1131150",
+        "shiojiri-sta"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "iida-line",
+      "name": "飯田線",
+      "type": "rail",
+      "stops": [
+        "toyohashi-sta",
+        "tenryukyo-sta",
+        "iida-sta",
+        "komagane-sta",
+        "ina-shi-sta",
+        "rail-1131150"
       ],
       "speedClass": "local"
     }
