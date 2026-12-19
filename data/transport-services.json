@@ -1498,28 +1498,6 @@
       "direction": "back"
     },
     {
-      "id": "nara-access-out-local",
-      "routeId": "nara-access",
-      "name": "京都駅発・奈良駅行（普通）",
-      "kind": "local",
-      "stops": [
-        "kyoto-sta",
-        "nara-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "nara-access-back-local",
-      "routeId": "nara-access",
-      "name": "奈良駅発・京都駅行（普通）",
-      "kind": "local",
-      "stops": [
-        "nara-sta",
-        "kyoto-sta"
-      ],
-      "direction": "back"
-    },
-    {
       "id": "kansai-airport-access-out-local",
       "routeId": "kansai-airport-access",
       "name": "大阪駅発・関西国際空港行（普通）",
@@ -1556,28 +1534,6 @@
         "rail-1162802"
       ],
       "direction": "out"
-    },
-    {
-      "id": "amanohashidate-access-out-local",
-      "routeId": "amanohashidate-access",
-      "name": "京都駅発・天橋立行（普通）",
-      "kind": "local",
-      "stops": [
-        "kyoto-sta",
-        "amanohashidate-area"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "amanohashidate-access-back-local",
-      "routeId": "amanohashidate-access",
-      "name": "天橋立発・京都駅行（普通）",
-      "kind": "local",
-      "stops": [
-        "amanohashidate-area",
-        "kyoto-sta"
-      ],
-      "direction": "back"
     },
     {
       "id": "sanin-line-out-local",
@@ -3065,6 +3021,7 @@
         "rail-1150818",
         "rail-1150907",
         "nara-sta",
+        "rail-1160707",
         "rail-1160708",
         "osaka-sta"
       ],
@@ -3079,6 +3036,7 @@
         "osaka-sta",
         "rail-1160708",
         "nara-sta",
+        "rail-1160707",
         "rail-1150907",
         "rail-1150818",
         "rail-1150812",
@@ -3189,30 +3147,6 @@
       "stops": [
         "rail-9953104",
         "rail-1150907"
-      ],
-      "direction": "back"
-    },
-    {
-      "id": "nara-yamatoji-line-out-local",
-      "routeId": "nara-yamatoji-line",
-      "name": "奈良駅発・王寺駅行（普通）",
-      "kind": "local",
-      "stops": [
-        "nara-sta",
-        "rail-1160707",
-        "rail-1160708"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "nara-yamatoji-line-back-local",
-      "routeId": "nara-yamatoji-line",
-      "name": "王寺駅発・奈良駅行（普通）",
-      "kind": "local",
-      "stops": [
-        "rail-1160708",
-        "rail-1160707",
-        "nara-sta"
       ],
       "direction": "back"
     },
@@ -3981,7 +3915,8 @@
       "kind": "local",
       "stops": [
         "rail-1161514",
-        "miyazu-sta"
+        "miyazu-sta",
+        "amanohashidate-area"
       ],
       "direction": "out"
     },
@@ -3991,6 +3926,7 @@
       "name": "宮津駅発・福知山駅行（普通）",
       "kind": "local",
       "stops": [
+        "amanohashidate-area",
         "miyazu-sta",
         "rail-1161514"
       ],
@@ -9279,6 +9215,34 @@
         "tenryukyo-sta",
         "toyohashi-sta"
       ]
+    },
+    {
+      "id": "limited-hashidate-down",
+      "routeId": "miyazu-line-game",
+      "name": "京都駅発・天橋立駅行（特急はしだて）",
+      "kind": "limited-express",
+      "stops": [
+        "kyoto-sta",
+        "kameoka-sta",
+        "rail-1161514",
+        "miyazu-sta",
+        "amanohashidate-area"
+      ],
+      "direction": "out"
+    },
+    {
+      "id": "limited-hashidate-up",
+      "routeId": "miyazu-line-game",
+      "name": "天橋立駅発・京都駅行（特急はしだて）",
+      "kind": "limited-express",
+      "stops": [
+        "amanohashidate-area",
+        "miyazu-sta",
+        "rail-1161514",
+        "kameoka-sta",
+        "kyoto-sta"
+      ],
+      "direction": "back"
     }
   ]
 }
