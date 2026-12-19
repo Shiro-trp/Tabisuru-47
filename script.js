@@ -83,6 +83,7 @@ function applyLanguage() {
 function showSubScreen(content) {
   titleScreen.hidden = true;
   subScreen.hidden = false;
+  $("#back-home").textContent = tripInProgress ? "メニュー" : "← タイトルへ戻る";
   subContent.innerHTML = content;
   if (tripInProgress) saveCurrentTrip();
   window.scrollTo(0, 0);
@@ -393,7 +394,9 @@ function setSeasonalBackground() {
 document.querySelectorAll("[data-mode]").forEach(button=>button.addEventListener("click",()=>openMode(button.dataset.mode)));
 $("#ranking-open").addEventListener("click",()=>showSubScreen(`<h1>${t("ranking")}</h1><div class="panel"><p>${t("rankingEmpty")}</p></div>`));
 $("#records-open").addEventListener("click",()=>showSubScreen(`<h1>${t("records")}</h1><div class="panel"><p>${t("recordsEmpty")}</p></div>`));
-$("#back-home").addEventListener("click",goHome);
+$("#back-home").addEventListener("click",()=>{ if(tripInProgress){ $("#game-menu-dialog").showModal(); } else { goHome(); } });
+$("#game-menu-close").addEventListener("click",()=>$("#game-menu-dialog").close());
+$("#game-menu-return").addEventListener("click",()=>{ $("#game-menu-dialog").close(); if(window.confirm("タイトル画面に戻りますか？\n現在の旅行データは自動保存されます。"))goHome(); });
 $("#resume-button").addEventListener("click",resumeSavedTrip);
 $("#settings-open").addEventListener("click",()=>settingsDialog.showModal());
 
@@ -602,13 +605,21 @@ function renderGameFrame(title, body, backLabel="駅に戻る", backAction=rende
 function renderStatusBar() {
   return '<div class="travel-status"><div><span>所持金</span><strong>¥'+demoGame.money.toLocaleString("ja-JP")+'</strong></div><div><span>体力</span><strong>'+gameIcon("heart",15)+' '+demoGame.stamina+'/100</strong></div><div><span>満腹度</span><strong>'+gameIcon("meal",15)+' '+demoGame.fullness+'/10</strong></div></div>';
 }
+function renderFlagTargetsPanel() {
+  if(state.mode!=="flag"||!Array.isArray(demoGame.flagTargets)||!demoGame.flagTargets.length)return "";
+  const completed=new Set(demoGame.flagCompletedTargets||[]);
+  const targets=demoGame.flagTargets;
+  const done=targets.filter(target=>completed.has(target.id)).length;
+  return '<section class="game-panel flag-hub-panel"><div class="flag-hub-heading"><div><span class="mission-tag">FLAG CHALLENGE</span><h2>目的地</h2></div><strong>'+done+' / '+targets.length+' 達成</strong></div><p class="muted">訪問する順番は自由です。好きな目的地から向かいましょう。</p><div class="flag-target-list">'+targets.map((target,index)=>{const isDone=completed.has(target.id);return '<div class="flag-target-item '+(isDone?'is-complete':'')+'"><span>'+(isDone?'✓':index+1)+'</span><div><strong>'+escapeGameText(target.name)+'</strong><small>'+escapeGameText(target.prefecture)+'・'+escapeGameText(target.nodeName)+'</small></div><em>'+(isDone?'達成':'未達成')+'</em></div>';}).join("")+'</div></section>';
+}
+
 function renderStationScreen() {
   const s=demoGame.station;
   showSubScreen(
-    '<div class="station-hero"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+s.prefecture+'</span><h1>'+s.name+'</h1><p>'+s.city+' · '+s.type+'</p><div class="station-time">'+gameIcon("clock",18)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div>'+
+    renderFlagTargetsPanel()+'<div class="station-hero"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+s.prefecture+'</span><h1>'+s.name+'</h1><p>'+s.city+' · '+s.type+'</p><div class="station-time">'+gameIcon("clock",18)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div>'+
     renderStatusBar()+
     '<div class="station-next"><div><span class="game-eyebrow">NEXT DEPARTURE</span><strong>次の交通機関</strong><p>鉄道・バス・フェリーの運行状況を確認できます。</p></div><button class="game-outline-button" id="open-timetable">時刻表を見る</button></div>'+
-    '<div class="game-action-grid"><button class="game-action-card" id="open-map">'+gameIcon("map",27)+'<strong>マップ</strong><span>全国・地方の交通網</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",27)+'<strong>街へ行く</strong><span>'+s.city+'を観光する</span></button><button class="game-action-card" id="open-timetable2">'+gameIcon("train",27)+'<strong>時刻表</strong><span>次の便・運行間隔</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",27)+'<strong>旅の記録</strong><span>これまでの旅を確認</span></button><button class="game-action-card taxi-action-card" id="call-taxi">'+gameIcon("taxi",27)+'<strong>タクシーを呼ぶ</strong><span>50km圏内の拠点へ</span></button></div>'
+    '<div class="game-action-grid"><button class="game-action-card" id="open-map">'+gameIcon("map",27)+'<strong>マップ</strong><span>全国・地方の交通網</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",27)+'<strong>街へ行く</strong><span>'+s.city+'を観光する</span></button><button class="game-action-card" id="open-timetable2">'+gameIcon("train",27)+'<strong>時刻表</strong><span>次の便・運行間隔</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",27)+'<strong>旅の記録</strong><span>これまでの旅を確認</span></button><button class="game-action-card" id="open-rest">'+gameIcon("heart",27)+'<strong>休憩する</strong><span>拠点で時間を過ごす</span></button><button class="game-action-card taxi-action-card" id="call-taxi">'+gameIcon("taxi",27)+'<strong>タクシーを呼ぶ</strong><span>50km圏内の拠点へ</span></button></div>'
   );
   $("#open-timetable").addEventListener("click",()=>{Promise.all([transportNodesReady,transportServicesReady]).then(renderTimetable);});
   $("#open-timetable2").addEventListener("click",()=>{Promise.all([transportNodesReady,transportServicesReady]).then(renderTimetable);});
@@ -677,9 +688,7 @@ function renderMissionPanel() {
   if(state.mode==="flag") {
     const targets=demoGame.flagTargets||[];
     const current=targets[demoGame.flagTargetIndex||0];
-    purpose='<p>ランダムに選ばれた目的地を順番に訪問しよう。評価は所要時間と交通費で行います。</p>'+
-      '<div class="flag-target-list">'+targets.map((target,index)=>'<div class="flag-target-item '+(index<(demoGame.flagTargetIndex||0)?'is-complete':index===(demoGame.flagTargetIndex||0)?'is-current':'')+'"><span>'+(index+1)+'</span><div><strong>'+escapeGameText(target.name)+'</strong><small>'+escapeGameText(target.prefecture)+'・'+escapeGameText(target.nodeName)+'</small></div><em>'+(index<(demoGame.flagTargetIndex||0)?'達成':index===(demoGame.flagTargetIndex||0)?'次の目的地':'未到達')+'</em></div>').join("")+'</div>'+
-      (current?'<p><strong>次の目的地：</strong>'+escapeGameText(current.name)+'</p>':'<p><strong>チャレンジ達成！</strong></p>')+
+    purpose='<p>設定された目的地をすべて訪問しよう。訪問する順番は自由です。目的地一覧と達成状況は拠点画面で確認できます。</p>'+
       '<p class="muted">経過時間：'+Math.floor(demoGame.minutes/60)+'時間'+(demoGame.minutes%60)+'分 ／ 交通費：¥'+(demoGame.flagTransportCost||0).toLocaleString("ja-JP")+'</p>';
   }
   const lastVisit=demoGame.lastVisitedPlace
@@ -726,11 +735,13 @@ function generateFlagTargets(startNode,flagType,count) {
 
 function completeFlagVisit(place) {
   const targets=demoGame.flagTargets||[];
-  const index=Number(demoGame.flagTargetIndex)||0;
-  const target=targets[index];
-  if(!target||target.id!==place.id)return;
-  demoGame.flagTargetIndex=index+1;
-  if(demoGame.flagTargetIndex>=targets.length){
+  if(!targets.some(target=>target.id===place.id))return;
+  const completed=new Set(demoGame.flagCompletedTargets||[]);
+  if(completed.has(place.id))return;
+  completed.add(place.id);
+  demoGame.flagCompletedTargets=Array.from(completed);
+  demoGame.flagTargetIndex=demoGame.flagCompletedTargets.length;
+  if(targets.length>0&&targets.every(target=>completed.has(target.id))){
     demoGame.flagCompleted=true;
     demoGame.flagFinishedMinutes=demoGame.minutes;
     setTimeout(()=>{
@@ -1419,7 +1430,7 @@ function renderTownScreen() {
     return '<li><strong>'+escapeGameText(name)+'</strong> <span class="muted">（'+escapeGameText(access)+'）</span></li>';
   }).join("")+'</ul></div>':"";
   const walkPanel=demoGame.station.walkAreas&&demoGame.station.walkAreas.length?'<div class="game-panel"><h2>徒歩で楽しめるスポット</h2><p>'+demoGame.station.walkAreas.map(escapeGameText).join(" ・ ")+'</p></div>':"";
-  showSubScreen('<div class="town-hero"><span class="game-eyebrow">CITY AREA</span><h1>'+escapeGameText(demoGame.station.city)+'</h1><p>'+escapeGameText(demoGame.station.prefecture)+' · 街の施設を選んで行動</p></div>'+walkPanel+nearbyPanel+renderStatusBar()+'<div class="town-heading"><h2>街を散策する</h2><div class="town-heading-actions"><button class="game-outline-button" id="town-rest">休憩する</button><button class="game-outline-button" id="town-to-station">駅へ戻る</button></div></div><div class="town-tabs">'+tabs+'</div><div class="place-list">'+cards+'</div>');
+  showSubScreen('<div class="game-topbar town-game-topbar"><div><span class="game-eyebrow">TABISURU 47 · 街歩き</span><h1>街歩き</h1></div><div class="game-clock">'+gameIcon("clock",17)+' '+gameDateLabel()+' '+gameTime()+'</div></div><div class="town-hero"><span class="game-eyebrow">CITY AREA</span><h1>'+escapeGameText(demoGame.station.city)+'</h1><p>'+escapeGameText(demoGame.station.prefecture)+' · 街の施設を選んで行動</p></div>'+walkPanel+nearbyPanel+renderStatusBar()+'<div class="town-heading"><h2>街を散策する</h2><div class="town-heading-actions"><button class="game-outline-button" id="town-rest">休憩する</button><button class="game-outline-button" id="town-to-station">駅へ戻る</button></div></div><div class="town-tabs">'+tabs+'</div><div class="place-list">'+cards+'</div>');
   $("#town-to-station").addEventListener("click",renderStationScreen);
   $("#town-rest").addEventListener("click",()=>renderRestScreen("town"));
   document.querySelectorAll("[data-category]").forEach(tab=>tab.addEventListener("click",()=>{
