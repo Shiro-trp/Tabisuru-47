@@ -244,7 +244,13 @@
           "duration": 120,
           "cost": 1200,
           "source": "curated",
-          "missionEligible": true
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ]
         }
       ],
       "restaurants": [
@@ -310,7 +316,13 @@
           "duration": 90,
           "cost": 1000,
           "source": "curated",
-          "missionEligible": true
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ]
         }
       ],
       "restaurants": [
@@ -857,7 +869,11 @@
           "duration": 180,
           "cost": 6000,
           "source": "curated",
-          "missionEligible": true
+          "missionEligible": true,
+          "availableSeasons": [
+            "winter"
+          ],
+          "seasonNote": "冬季営業が中心です。積雪・営業期間を確認してください。"
         }
       ],
       "restaurants": [
@@ -1143,7 +1159,11 @@
           "duration": 90,
           "cost": 0,
           "source": "curated",
-          "missionEligible": true
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring"
+          ],
+          "seasonNote": "桜の見頃は春季です。"
         }
       ],
       "restaurants": [
@@ -1223,7 +1243,11 @@
           "duration": 180,
           "cost": 5500,
           "source": "curated",
-          "missionEligible": true
+          "missionEligible": true,
+          "availableSeasons": [
+            "winter"
+          ],
+          "seasonNote": "冬季営業が中心です。積雪・営業期間を確認してください。"
         }
       ],
       "restaurants": [
@@ -3202,7 +3226,11 @@
           "duration": 180,
           "cost": 8000,
           "source": "curated",
-          "missionEligible": true
+          "missionEligible": true,
+          "availableSeasons": [
+            "winter"
+          ],
+          "seasonNote": "流氷の見頃は例年冬季。天候・海況により催行されない場合があります。"
         }
       ],
       "restaurants": [
@@ -6795,7 +6823,12 @@
           "duration": 150,
           "cost": 450,
           "source": "curated",
-          "missionEligible": true
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn"
+          ]
         }
       ],
       "restaurants": [
@@ -20701,7 +20734,11 @@
           "duration": 180,
           "cost": 6000,
           "source": "curated",
-          "missionEligible": true
+          "missionEligible": true,
+          "availableSeasons": [
+            "winter"
+          ],
+          "seasonNote": "冬季営業が中心です。積雪・営業期間を確認してください。"
         },
         {
           "id": "curated-new-042",
@@ -36278,7 +36315,11 @@
           "duration": 180,
           "cost": 4500,
           "source": "curated",
-          "missionEligible": true
+          "missionEligible": true,
+          "availableSeasons": [
+            "winter"
+          ],
+          "seasonNote": "冬季営業が中心です。積雪・営業期間を確認してください。"
         },
         {
           "id": "curated-new-058",
