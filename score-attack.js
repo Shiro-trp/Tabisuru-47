@@ -106,7 +106,7 @@ function initializeScoreAttack(startNode){
   demoGame.scoreFinished=false;
   demoGame.scoreStatus=null;
   demoGame.scoreStartedAt=demoGame.minutes;
-  demoGame.scoreDeadline=(Number(state.settings.days)||5)*1440;
+  demoGame.scoreDeadline=demoGame.minutes+(Number(state.settings.days)||5)*1440;
   demoGame.scoreVisitedStations=[startNode.id];
   demoGame.scoreVisitedRestaurants=[];
   demoGame.scoreRecentMissionKeys=[];
@@ -202,7 +202,7 @@ function finishScoreAttack(status){
   if(state.mode!=="score"||demoGame.scoreFinished)return;
   demoGame.scoreFinished=true;
   demoGame.scoreStatus=status;
-  const record={id:"score-"+Date.now(),finishedAt:new Date().toISOString(),status:status,score:Number(demoGame.score)||0,days:Number(state.settings.days)||5,money:Number(demoGame.money)||0,visitedCount:(demoGame.visitedPlaces||[]).length,startNode:demoGame.startNodeId,finalNode:demoGame.station?.id,elapsedMinutes:demoGame.minutes,visitedPlaces:(demoGame.visitedPlaces||[]).slice(),visitedStations:(demoGame.scoreVisitedStations||[]).slice(),visitedRestaurants:(demoGame.scoreVisitedRestaurants||[]).slice(),completedDestinations:(demoGame.scoreCompletedDestinations||[]).slice(),missionHistory:(demoGame.scoreMissionHistory||[]).slice(),retired:status==="retired"};
+  const record={id:"score-"+Date.now(),finishedAt:new Date().toISOString(),status:status,score:Number(demoGame.score)||0,days:Number(state.settings.days)||5,money:Number(demoGame.money)||0,visitedCount:(demoGame.visitedPlaces||[]).length,startNode:demoGame.startNodeId,finalNode:demoGame.station?.id,elapsedMinutes:Math.max(0,demoGame.minutes-(Number(demoGame.scoreStartedAt)||0)),visitedPlaces:(demoGame.visitedPlaces||[]).slice(),visitedStations:(demoGame.scoreVisitedStations||[]).slice(),visitedRestaurants:(demoGame.scoreVisitedRestaurants||[]).slice(),completedDestinations:(demoGame.scoreCompletedDestinations||[]).slice(),missionHistory:(demoGame.scoreMissionHistory||[]).slice(),retired:status==="retired"};
   try{
     const records=JSON.parse(localStorage.getItem(SCORE_RECORDS_KEY)||"[]");
     records.push(record);
