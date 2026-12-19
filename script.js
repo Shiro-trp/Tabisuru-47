@@ -604,7 +604,7 @@ function advanceGame(minutes,travel={}) {
   // 睡眠中は消耗を緩やかにし、翌朝に満腹度が必ず0になるのを防ぐ。
   const activeMinutes=elapsed-sleepMinutes;
   const hungerMinutes=activeMinutes+sleepMinutes*0.35;
-  let hungerLoad=(Number(demoGame.fullnessElapsedMinutes)||0)+hungerMinutes+distance*(120/180);
+  let hungerLoad=((Number(demoGame.fullnessElapsedMinutes)||0)%42)+hungerMinutes+distance*(120/180);
   const hungerLoss=Math.floor(hungerLoad/42);
   demoGame.fullness=Math.max(0,demoGame.fullness-hungerLoss);
   hungerLoad%=42;
