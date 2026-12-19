@@ -612,7 +612,7 @@ function advanceGame(minutes,travel={}) {
   demoGame.fullnessDistanceKm=0;
 
   // 体力：1日の活動で夜に消耗しきる水準。待ち時間・乗車時間・距離で追加疲労。
-  let staminaLoad=(Number(demoGame.staminaLoad)||0)+elapsed/14+waitMinutes/30+travelMinutes/20+distance/60;
+  let staminaLoad=(Number(demoGame.staminaLoad)||0)+elapsed/12+waitMinutes/30+travelMinutes/20+distance/60;
   const staminaLoss=Math.floor(staminaLoad);
   demoGame.stamina=Math.max(0,demoGame.stamina-staminaLoss);
   demoGame.staminaLoad=staminaLoad-staminaLoss;
