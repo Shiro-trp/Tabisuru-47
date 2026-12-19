@@ -246,6 +246,7 @@ async function renderScoreRecords(){
 
 
 async function renderScoreRanking(){
+  await transportNodesReady;
   let records=[];
   try{
     const saved=JSON.parse(localStorage.getItem(SCORE_RECORDS_KEY)||"[]");
