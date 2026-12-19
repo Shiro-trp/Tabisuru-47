@@ -1173,6 +1173,7 @@
         "rail-1131129",
         "kofu-sta",
         "rail-1131139",
+        "kamisuwa-sta",
         "shiojiri-sta"
       ],
       "direction": "out"
@@ -1185,6 +1186,7 @@
       "stops": [
         "shiojiri-sta",
         "rail-1131139",
+        "kamisuwa-sta",
         "kofu-sta",
         "rail-1131129",
         "otsuki-sta",
