@@ -183,3 +183,19 @@ function checkScoreAttackDeadline(){
   }
   return false;
 }
+
+
+function renderScoreRecords(){
+  let records=[];
+  try{records=JSON.parse(localStorage.getItem(SCORE_RECORDS_KEY)||"[]");}catch(error){records=[];}
+  records=records.slice().reverse();
+  const attractionNames=new Map(getScoreAttractionPool().map(item=>[item.id,item.name]));
+  const cards=records.map(record=>{
+    const date=record.finishedAt?new Date(record.finishedAt).toLocaleString("ja-JP"):"日時不明";
+    const status=record.retired?"途中リタイア":"完走";
+    const visited=(record.visitedPlaces||[]).map(id=>attractionNames.get(id)||id);
+    const stations=(record.visitedStations||[]).map(id=>transportNodes.find(node=>node.id===id)?.name||id);
+    return '<article class="game-panel score-record-card"><div class="score-panel-heading"><div><span class="mission-tag">'+status+'</span><h2>'+Number(record.score||0).toLocaleString("ja-JP")+' pt</h2></div><strong>'+Number(record.days||0)+'日間</strong></div><p>'+date+'</p><p>開始：'+escapeGameText(transportNodes.find(node=>node.id===record.startNode)?.name||record.startNode||"不明")+' ／ 最終地点：'+escapeGameText(transportNodes.find(node=>node.id===record.finalNode)?.name||record.finalNode||"不明")+'</p><p>観光地 '+Number(record.visitedCount||0)+'か所 ／ 残金 ¥'+Number(record.money||0).toLocaleString("ja-JP")+'</p><details><summary>旅行の詳細を表示</summary><h3>訪問した観光地</h3><p>'+escapeGameText(visited.join("、")||"記録なし")+'</p><h3>立ち寄った駅</h3><p>'+escapeGameText(stations.join("、")||"記録なし")+'</p><h3>達成したミッション</h3><ul>'+((record.missionHistory||[]).map(item=>'<li>'+escapeGameText(item.title)+'（+'+Number(item.points||0).toLocaleString("ja-JP")+'pt）</li>').join("")||"<li>なし</li>")+'</ul></details></article>';
+  }).join("");
+  showSubScreen('<h1>旅行記録</h1><p class="muted">スコアアタックの結果と旅行内容を保存しています。</p>'+(cards?'<div class="score-record-list">'+cards+'</div>':'<div class="panel"><p>スコアアタックの記録はまだありません。</p></div>'));
+}
