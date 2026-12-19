@@ -769,7 +769,6 @@ function serviceKindLabel(kind) {
 }
 function serviceSpeedMultiplier(service) {
   const type=serviceMode(service);
-  if(Number.isFinite(Number(service.intervalMinutes))&&Number(service.intervalMinutes)>0)return Number(service.intervalMinutes);
   if(type==="flight")return 14;
   if(type==="taxi")return 0.75;
   if(type==="shinkansen")return 3.5;
@@ -843,6 +842,7 @@ function travelEstimate(service,fromIndex,toIndex) {
 }
 function serviceIntervalMinutes(service,fromIndex=0) {
   const type=serviceMode(service);
+  if(Number.isFinite(Number(service.intervalMinutes))&&Number(service.intervalMinutes)>0)return Number(service.intervalMinutes);
   const stops=(service.stops||[]).map(id=>transportNodes.find(node=>node.id===id)).filter(Boolean);
   const routeName=transportRoutes.find(route=>route.id===service.routeId)?.name||"";
   const stationLines=(service.stops||[]).map(id=>transportNodes.find(node=>node.id===id)?.lines||[]).flat().join(" ");
