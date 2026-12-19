@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。",
+  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。",
   "places": [
     {
       "nodeId": "niigata-sta",
@@ -35465,6 +35465,169 @@
       ],
       "restaurants": [],
       "lodging": []
+    },
+    {
+      "nodeId": "shodoshima-area",
+      "areaType": "tourism",
+      "targetCount": 5,
+      "attractions": [
+        {
+          "id": "shodoshima-angel-road",
+          "name": "エンジェルロード",
+          "category": "自然・景観",
+          "access": "島内バス・車",
+          "description": "潮の満ち引きによって現れる砂の道。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "shodoshima-kankakei",
+          "name": "寒霞渓",
+          "category": "自然・景観",
+          "access": "島内バス・車・ロープウェイ",
+          "description": "瀬戸内海を望む渓谷の景勝地。",
+          "duration": 90,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "shodoshima-olive-park",
+          "name": "道の駅 小豆島オリーブ公園",
+          "category": "観光地",
+          "access": "島内バス・車",
+          "description": "オリーブ畑や瀬戸内海の景色を楽しめる公園。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "shodoshima-24eyes",
+          "name": "二十四の瞳映画村",
+          "category": "文化・歴史",
+          "access": "島内バス・車",
+          "description": "映画の舞台となった町並みや展示を楽しめる施設。",
+          "duration": 75,
+          "cost": 900,
+          "source": "curated",
+          "missionEligible": true
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "shodoshima-food-somen",
+          "name": "小豆島の手延べそうめん店",
+          "cuisine": "郷土料理",
+          "description": "小豆島の名産、手延べそうめんを味わえる。",
+          "source": "curated"
+        },
+        {
+          "id": "shodoshima-food-olive",
+          "name": "小豆島のオリーブ料理店",
+          "cuisine": "郷土料理",
+          "description": "オリーブを使った島の料理を楽しめる。",
+          "source": "curated"
+        }
+      ],
+      "lodging": [
+        {
+          "id": "shodoshima-stay",
+          "name": "小豆島の旅館・ホテル",
+          "lodgingType": "旅館・リゾートホテル",
+          "cost": 13500,
+          "description": "瀬戸内海の景色を楽しみながら島に滞在できる宿。"
+        }
+      ]
+    },
+    {
+      "nodeId": "awaji-area",
+      "areaType": "tourism",
+      "targetCount": 5,
+      "attractions": [
+        {
+          "id": "awaji-akashi-bridge",
+          "name": "道の駅あわじ・明石海峡大橋",
+          "category": "自然・景観",
+          "access": "島内バス・車",
+          "description": "明石海峡大橋を間近に望む淡路島北部のスポット。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "awaji-yumebutai",
+          "name": "淡路夢舞台",
+          "category": "建築・文化",
+          "access": "島内バス・車",
+          "description": "安藤忠雄設計の建築群と庭園が広がる複合施設。",
+          "duration": 90,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "awaji-hanasajiki",
+          "name": "あわじ花さじき",
+          "category": "自然・景観",
+          "access": "島内バス・車",
+          "description": "季節の花と大阪湾の眺望を楽しめる高原の花畑。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "awaji-izanagi",
+          "name": "伊弉諾神宮",
+          "category": "文化・歴史",
+          "access": "島内バス・車",
+          "description": "古い由緒を持つ神社。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "awaji-uzunooka",
+          "name": "うずの丘 大鳴門橋記念館",
+          "category": "観光地",
+          "access": "島内バス・車",
+          "description": "大鳴門橋や鳴門海峡を望む観光施設。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "awaji-food-beef",
+          "name": "淡路島の淡路牛料理店",
+          "cuisine": "郷土料理",
+          "description": "淡路牛を使った料理を楽しめる。",
+          "source": "curated"
+        },
+        {
+          "id": "awaji-food-onion",
+          "name": "淡路島の玉ねぎ料理店",
+          "cuisine": "郷土料理",
+          "description": "淡路島産玉ねぎを使った料理を楽しめる。",
+          "source": "curated"
+        }
+      ],
+      "lodging": [
+        {
+          "id": "awaji-stay",
+          "name": "淡路島のホテル・旅館",
+          "lodgingType": "リゾートホテル・旅館",
+          "cost": 14500,
+          "description": "海辺や島内観光の拠点にできる宿。"
+        }
+      ]
     }
   ]
 }
