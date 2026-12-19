@@ -1079,9 +1079,12 @@ function renderDetailedTimetable(){
  const services=getTimetableServices().filter(s=>s.stops?.includes(current.id)),groups=new Map();
  // 在来線は路線系統ごとに上下ホームを分ける。特急は走行する在来線系統のホームを共用する。
  const platformLineAliases={
-  "limited-azusa-route":"chuo-kanto","limited-hitachi-route":"joban-kanto","limited-shinano-route":"chuo-tokai",
+  "limited-azusa-route":"chuo-kanto","limited-hitachi-route":"tokyo-ueno-tokyo","limited-shinano-route":"chuo-tokai",
   "limited-hida-route":"takayama-line","limited-inaho-route":"uetsu","limited-shirasagi-route":"tokaido-sanyo-mainline",
-  "limited-thunderbird-route":"tokaido-sanyo-mainline","jr-hokuriku-mainline":"tokaido-sanyo-mainline","limited-nanki-route":"mie-kisei-line","limited-kuroshio-route":"mie-kisei-line",
+  "limited-thunderbird-route":"tokyo-ueno-tokyo","jr-hokuriku-mainline":"tokyo-ueno-tokyo",
+  "tohoku-mainline":"tokyo-ueno-tokyo","tokaido-sanyo-mainline":"tokyo-ueno-tokyo","joban-kanto":"tokyo-ueno-tokyo",
+  "narita-access":"tokyo-yokosuka-sobu","yokosuka-line":"tokyo-yokosuka-sobu","sobu-line":"tokyo-yokosuka-sobu",
+  "agatsuma-line":"joetsu","limited-shinano-route":"shinano-line","limited-nanki-route":"mie-kisei-line","limited-kuroshio-route":"mie-kisei-line",
   "limited-yakumo-route":"hakubi-line","limited-superhakuto-route":"sanin-line","limited-shiokaze-route":"yosan-line",
   "limited-nanpu-route":"dosan-line","limited-sonic-route":"nippo-line","limited-nichirin-route":"nippo-line",
   "limited-kirishima-route":"nippo-line","limited-relay-kamome-route":"nagasaki-line","limited-midori-route":"sasebo-line",
@@ -1092,7 +1095,6 @@ function renderDetailedTimetable(){
   const an=transportRoutes.find(r=>r.id===a)?.name||a,bn=transportRoutes.find(r=>r.id===b)?.name||b;
   return an.localeCompare(bn,"ja");
  });
- const terminalPlatform=railLineKeys.length*2+1;
  services.forEach(service=>{
   const from=service.stops.indexOf(current.id);if(from<0||from>=service.stops.length-1)return;
   const mode=serviceMode(service),direction=serviceDirection(service),route=transportRoutes.find(r=>r.id===service.routeId);
@@ -1107,10 +1109,14 @@ function renderDetailedTimetable(){
   const key=mode+":"+platform;if(!groups.has(key))groups.set(key,{mode,platform,departures:[]});
   let cursor=demoGame.minutes;for(let i=0;i<4;i++){const next=getNextDeparture(service,from,cursor);if(!next)break;groups.get(key).departures.push({service,...next,terminal:transportNodes.find(n=>n.id===service.stops[service.stops.length-1])});cursor=next.departure+1;}
  });
+ // 新幹線のある駅は、発車方向に便がない場合も11・12番線を表示して設備番号を統一する。
+ if(services.some(service=>serviceMode(service)==="shinkansen"&&service.stops.includes(current.id))){
+  [11,12].forEach(platform=>{const key="shinkansen:"+platform;if(!groups.has(key))groups.set(key,{mode:"shinkansen",platform,departures:[]});});
+ }
  const order=["rail","shinkansen","bus","ferry","flight"];
  const boards=[...groups.values()].sort((a,b)=>order.indexOf(a.mode)-order.indexOf(b.mode)||a.platform-b.platform).map(group=>{
   const names={rail:group.platform+"番線",shinkansen:"新幹線 "+group.platform+"番線",bus:"バス "+group.platform+"番のりば",ferry:"船 "+group.platform+"番のりば",flight:"航空 "+group.platform+"番のりば"};
-  const rows=group.departures.sort((a,b)=>a.departure-b.departure).slice(0,12).map(x=>{const route=transportRoutes.find(r=>r.id===x.service.routeId);return '<div class="departure-board-row"><strong class="departure-time">'+formatClock(x.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(x.service.kind)+'">'+escapeGameText(serviceKindLabel(x.service.kind))+'</span><span class="departure-destination">'+escapeGameText(x.terminal?.name||"")+'</span><span class="departure-line">'+escapeGameText(route?.name||serviceModeLabel(group.mode))+'</span></div>';}).join("");
+  const rows=group.departures.sort((a,b)=>a.departure-b.departure).slice(0,12).map(x=>{const route=transportRoutes.find(r=>r.id===x.service.routeId);return '<div class="departure-board-row"><strong class="departure-time">'+formatClock(x.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(x.service.kind)+'">'+escapeGameText(serviceKindLabel(x.service.kind))+'</span><span class="departure-destination">'+escapeGameText(x.terminal?.name||"")+'</span><span class="departure-line">'+escapeGameText(route?.name||serviceModeLabel(group.mode))+'</span></div>';}).join("")||'<div class="departure-board-row departure-board-empty">この方向の発車予定はありません</div>';
   return '<section class="platform-board platform-board-'+group.mode+'"><header><strong>'+names[group.mode]+'</strong><span class="platform-type platform-mode-'+group.mode+'">'+(group.mode==="rail"?"鉄道":group.mode==="shinkansen"?"新幹線":group.mode==="bus"?"バス":group.mode==="ferry"?"船":"航空")+'</span></header>'+rows+'</section>';
  }).join("");
  renderGameFrame("駅・交通拠点の発車案内",'<div class="departure-board-title"><strong>'+escapeGameText(current.name)+' 発車案内</strong><span>'+gameDateLabel()+' '+gameTime()+'</span></div><p class="muted">鉄道・新幹線と、バス・船・航空は独立した番号で管理しています。</p><div class="departure-board">'+(boards||"発車案内を表示できる路線がありません。")+'</div>');
