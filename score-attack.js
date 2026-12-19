@@ -28,8 +28,10 @@ function pickScoreTargets(pool,count,excludeIds=[]){
   return chosen;
 }
 function buildScoreMissionCandidates(difficulty,startNode){
-  const days=Number(state.settings.days)||5;
-  const reachKm=days===3?1200:days===5?2200:3200;
+  const configuredDays=Number(state.settings.days)||5;
+  const remainingMinutes=Number.isFinite(demoGame.scoreDeadline)?Math.max(0,demoGame.scoreDeadline-demoGame.minutes):configuredDays*1440;
+  const remainingDays=Math.max(1,Math.ceil(remainingMinutes/1440));
+  const reachKm=remainingDays<=1?450:remainingDays===2?900:remainingDays<=3?1200:remainingDays<=5?2200:3200;
   const allAttractions=getScoreAttractionPool();
   const attractions=startNode&&Number.isFinite(startNode.lat)&&Number.isFinite(startNode.lon)?allAttractions.filter(item=>distanceKm(startNode,item)<=reachKm):allAttractions;
   const candidates=[];
@@ -157,7 +159,8 @@ function updateScoreMissions(){
       demoGame.score+=SCORE_POINTS[mission.difficulty]||0;
       demoGame.scoreMissionHistory=demoGame.scoreMissionHistory||[];
       demoGame.scoreMissionHistory.push({title:mission.title,difficulty:mission.difficulty,points:SCORE_POINTS[mission.difficulty]||0});
-      const replacement=createScoreMission(mission.difficulty,transportNodes.find(node=>node.id===demoGame.startNodeId));
+      const currentNode=transportNodes.find(node=>node.id===demoGame.station?.id)||transportNodes.find(node=>node.id===demoGame.startNodeId);
+      const replacement=createScoreMission(mission.difficulty,currentNode);
       if(replacement)demoGame.scoreMissions[demoGame.scoreMissions.indexOf(mission)]=replacement;
     }
   });
@@ -174,9 +177,13 @@ function completeScoreDestination(placeId){
   demoGame.score+=SCORE_POINTS.destination;
   demoGame.scoreCompletedDestinations=Array.from(new Set([...(demoGame.scoreCompletedDestinations||[]),placeId]));
   demoGame.scoreDestinations=targets.filter(item=>item.id!==placeId);
-  const completed=new Set(demoGame.scoreCompletedDestinations);
-  const remaining=(demoGame.scoreDestinationPool||[]).filter(id=>!completed.has(id)&&!demoGame.scoreDestinations.some(item=>item.id===id));
-  const next=pickScoreTargets(getScoreAttractionPool().filter(item=>remaining.includes(item.id)),1);
+  const completed=new Set([...(demoGame.scoreCompletedDestinations||[]),...(demoGame.visitedPlaces||[])]);
+  const currentNode=transportNodes.find(node=>node.id===demoGame.station?.id);
+  const remainingMinutes=Math.max(0,(demoGame.scoreDeadline||0)-demoGame.minutes);
+  const remainingDays=Math.max(1,Math.ceil(remainingMinutes/1440));
+  const reachKm=remainingDays<=1?450:remainingDays===2?900:remainingDays<=3?1200:remainingDays<=5?2200:3200;
+  const remaining=getScoreAttractionPool().filter(item=>!completed.has(item.id)&&!demoGame.scoreDestinations.some(target=>target.id===item.id)&&currentNode&&distanceKm(currentNode,item)<=reachKm);
+  const next=pickScoreTargets(remaining,1);
   if(next.length)demoGame.scoreDestinations.push(next[0]);
 }
 function renderScoreAttackPanel(){
