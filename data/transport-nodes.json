@@ -10183,16 +10183,6 @@
       "speedClass": "trunk"
     },
     {
-      "id": "nara-access",
-      "name": "奈良方面アクセス",
-      "type": "rail",
-      "stops": [
-        "kyoto-sta",
-        "nara-sta"
-      ],
-      "speedClass": "trunk"
-    },
-    {
       "id": "kansai-airport-access",
       "name": "関西空港アクセス",
       "type": "rail",
@@ -10201,16 +10191,6 @@
         "rail-1162626",
         "rail-1162802",
         "kansai-airport"
-      ],
-      "speedClass": "trunk"
-    },
-    {
-      "id": "amanohashidate-access",
-      "name": "天橋立方面",
-      "type": "rail",
-      "stops": [
-        "kyoto-sta",
-        "amanohashidate-area"
       ],
       "speedClass": "trunk"
     },
@@ -11065,7 +11045,7 @@
     },
     {
       "id": "mie-kansai-line",
-      "name": "関西本線（三重県）",
+      "name": "関西本線・大和路線（名古屋～大阪）",
       "type": "rail",
       "stops": [
         "nagoya-sta",
@@ -11074,6 +11054,7 @@
         "rail-1150818",
         "rail-1150907",
         "nara-sta",
+        "rail-1160707",
         "rail-1160708",
         "osaka-sta"
       ],
@@ -11117,17 +11098,6 @@
       "stops": [
         "rail-1150907",
         "rail-9953104"
-      ],
-      "speedClass": "trunk"
-    },
-    {
-      "id": "nara-yamatoji-line",
-      "name": "大和路線",
-      "type": "rail",
-      "stops": [
-        "nara-sta",
-        "rail-1160707",
-        "rail-1160708"
       ],
       "speedClass": "trunk"
     },
@@ -11400,7 +11370,7 @@
     },
     {
       "id": "uji-line-game",
-      "name": "奈良線（主要駅）",
+      "name": "奈良線（京都～宇治～奈良）",
       "type": "rail",
       "stops": [
         "kyoto-sta",
@@ -11411,11 +11381,12 @@
     },
     {
       "id": "miyazu-line-game",
-      "name": "京都丹後鉄道（宮津方面）",
+      "name": "京都丹後鉄道（福知山～宮津～天橋立）",
       "type": "rail",
       "stops": [
         "rail-1161514",
-        "miyazu-sta"
+        "miyazu-sta",
+        "amanohashidate-area"
       ],
       "speedClass": "trunk"
     },
