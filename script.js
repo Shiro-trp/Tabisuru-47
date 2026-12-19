@@ -1863,7 +1863,7 @@ function visitPlace(index) {
       demoGame.lastVisitedPlace=place.name;
       if(state.mode==="flag") completeFlagVisit(place);
       if(state.mode==="score"){
-        demoGame.score=(demoGame.score||0)+(place.source==="registered"?SCORE_POINTS.iconicAttraction:SCORE_POINTS.attraction);
+        demoGame.score=(demoGame.score||0)+(place.source==="curated"?SCORE_POINTS.iconicAttraction:SCORE_POINTS.attraction);
         completeScoreDestination(place.id);
         updateScoreMissions();
       }
