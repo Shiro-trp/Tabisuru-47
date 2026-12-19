@@ -843,7 +843,9 @@ function travelEstimate(service,fromIndex,toIndex) {
 function serviceIntervalMinutes(service,fromIndex=0) {
   const type=serviceMode(service);
   const stops=(service.stops||[]).map(id=>transportNodes.find(node=>node.id===id)).filter(Boolean);
-  const text=[service.id,service.routeId,service.name].join(" ");
+  const routeName=transportRoutes.find(route=>route.id===service.routeId)?.name||"";
+  const stationLines=(service.stops||[]).map(id=>transportNodes.find(node=>node.id===id)?.lines||[]).flat().join(" ");
+  const text=[service.id,service.routeId,service.name,routeName,stationLines].join(" ");
   const station=stops[Math.min(Math.max(0,Number(fromIndex)||0),Math.max(0,stops.length-1))]||stops[0];
   const city=String(station?.city||"");
   const prefecture=String(station?.prefecture||"");
@@ -851,8 +853,9 @@ function serviceIntervalMinutes(service,fromIndex=0) {
   const urban=/東京都|千代田区|中央区|港区|新宿区|渋谷区|豊島区|台東区|墨田区|江東区|品川区|目黒区|大田区|世田谷区|中野区|杉並区|北区|荒川区|板橋区|練馬区|足立区|葛飾区|江戸川区|横浜市|川崎市|さいたま市|千葉市|大阪市|京都市|神戸市|名古屋市|福岡市/.test(city)||(["東京都","大阪府"].includes(prefecture)&&lineCount>=2);
   const regionalCore=/札幌市|仙台市|新潟市|金沢市|富山市|長野市|静岡市|浜松市|岐阜市|岡山市|広島市|高松市|松山市|北九州市|熊本市|鹿児島市/.test(city);
   const junction=lineCount>=3;
+  const ultraSparseRail=/只見線|飯山線|tadami|iiyama/i.test(text);
   const sparseRail=/只見|飯山|大糸|木次|五能|釧網|秘境|tadami|iiyama|ooito|kisuki|gonou|senmo/i.test(text);
-  const localRail=/磐越西線|磐越東線|飯山線|只見線|大糸線|木次線|五能線|釧網本線|山田線|大湊線|津軽線|芸備線|因美線|姫新線|吉備線/.test(text);
+  const localRail=/磐越西線|磐越東線|飯山線|只見線|大糸線|木次線|五能線|釧網本線|山田線|大湊線|津軽線|芸備線|因美線|姫新線|吉備線|飯田線|越美北線|美祢線|小海線|久留里線|烏山線/.test(text);
   if(type==="flight")return service.kind==="lcc"?(urban?180:300):(urban?120:240);
   if(type==="taxi")return 5;
   if(type==="lcc")return urban?180:300;
@@ -876,8 +879,12 @@ function serviceIntervalMinutes(service,fromIndex=0) {
   }
   if(service.kind==="limited-express")return urban?30:regionalCore?45:60;
   if(["new-rapid","rapid","rapid-service","express"].includes(service.kind))return urban?10:regionalCore?20:30;
-  if(sparseRail)return 120;
-  if(localRail)return 90;
+  if(ultraSparseRail){
+    if(/只見線|tadami/i.test(text))return regionalCore||urban?180:240;
+    return regionalCore||urban?120:180;
+  }
+  if(sparseRail)return 150;
+  if(localRail)return regionalCore||junction?60:90;
   if(urban)return 8;
   if(regionalCore)return 30;
   if(junction)return 45;
@@ -1240,11 +1247,10 @@ function attachMapZoom(container,map) {
   }));
   const wheelTarget=container.closest(".prefecture-map-wrap")||map;
   wheelTarget.addEventListener("wheel",event=>{
+    event.preventDefault();
     if(event.target.closest&&event.target.closest(".map-zoom-controls"))return;
     const rect=map.getBoundingClientRect();
-    // Keep the document fixed anywhere over the map panel; only zoom when
-    // the pointer is actually over the SVG itself.
-    event.preventDefault();
+    // The page remains fixed while the pointer is over the map panel.
     if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)return;
     const unit=event.deltaMode===1?16:event.deltaMode===2?rect.height:1;
     const delta=Math.max(-600,Math.min(600,event.deltaY*unit));
@@ -1371,24 +1377,67 @@ function transportMapPoint(map,node){
  if(![x0,x1,y0,y1].every(Number.isFinite)||x1===x0||y1===y0)return null;
  return {x:b.x+(node.lon-x0)/(x1-x0)*b.width,y:b.y+(y1-node.lat)/(y1-y0)*b.height};
 }
+const FERRY_SEA_WAYPOINTS = {
+ "niigata-ryotsu-ferry":[[139.00,37.98],[138.78,38.08]],
+ "naoetsu-ogi-ferry":[[138.20,37.34],[138.20,37.58]],
+ "hokkaido-rishiri-ferry":[[141.57,45.34],[141.40,45.31]],
+ "hokkaido-otaru-akita-ferry":[[140.45,42.50],[139.45,41.70],[138.55,40.75],[139.25,40.05]],
+ "hokkaido-hakodate-aomori-ferry":[[140.56,41.48],[140.56,41.12]],
+ "hokkaido-hakodate-oma-ferry":[[140.82,41.67]],
+ "hokkaido-tomakomai-hachinohe-ferry":[[141.58,42.00],[141.58,41.20]],
+ "sendai-tomakomai-ferry":[[141.20,39.10],[141.40,40.20],[141.55,41.35]],
+ "miyajima-ferry":[[132.43,34.35],[132.36,34.31]],
+ "yakushima-ferry":[[130.48,31.22],[130.36,30.88]],
+ "sakurajima-ferry":[[130.62,31.585]],
+ "shimizu-toi-ferry":[[138.57,34.96],[138.70,34.92]],
+ "nagoya-sendai-tomakomai-ferry":[[136.98,35.12],[138.05,36.10],[139.25,37.10],[140.45,38.10],[141.18,39.20],[141.42,40.35],[141.55,41.45]],
+ "tsuruga-tomakomai-ferry":[[136.12,36.35],[137.10,37.45],[138.30,38.60],[139.55,39.75],[140.75,40.75],[141.45,41.55]],
+ "kagoshima-yakushima-ferry":[[130.48,31.22],[130.36,30.88]]
+};
+function transportMapGeoPoint(map,lon,lat){
+ const paths=[...map.querySelectorAll("[data-prefecture]")];
+ let best=null,bestScore=Infinity;
+ for(const path of paths){
+  const x0=Number(path.dataset.minLon),x1=Number(path.dataset.maxLon),y0=Number(path.dataset.minLat),y1=Number(path.dataset.maxLat);
+  if(![x0,x1,y0,y1].every(Number.isFinite)||x1===x0||y1===y0)continue;
+  const dx=lon<x0?x0-lon:lon>x1?lon-x1:0,dy=lat<y0?y0-lat:lat>y1?lat-y1:0;
+  const score=dx*dx+dy*dy;
+  if(score<bestScore){bestScore=score;best=path;}
+ }
+ if(!best)return null;
+ const x0=Number(best.dataset.minLon),x1=Number(best.dataset.maxLon),y0=Number(best.dataset.minLat),y1=Number(best.dataset.maxLat),b=best.getBBox();
+ return {x:b.x+(lon-x0)/(x1-x0)*b.width,y:b.y+(y1-lat)/(y1-y0)*b.height};
+}
 function drawTransportMap(map,mode,prefecture,detailId){
  const ns="http://www.w3.org/2000/svg";
  const routes=transportRoutes.filter(r=>mode==="ferry"?r.type==="ferry":mode==="flight"?r.type==="flight":["rail","shinkansen","bus"].includes(r.type));
+ const viewBox=map.viewBox.baseVal,rect=map.getBoundingClientRect();
+ const scale=Math.max(.001,Math.min(rect.width/Math.max(viewBox.width,1),rect.height/Math.max(viewBox.height,1)));
+ const markerRadius=Math.max(1.8,Math.min(3.2,3.0/scale));
  const layer=document.createElementNS(ns,"g");layer.setAttribute("class","transport-map-route-layer");
  routes.forEach(route=>{
   const nodes=(route.stops||[]).map(id=>transportNodes.find(n=>n.id===id)).filter(n=>n&&(!prefecture||n.prefecture===prefecture));
-  const points=nodes.map(n=>transportMapPoint(map,n)).filter(Boolean);if(points.length<2)return;
+  if(nodes.length<2)return;
+  let points=[];
+  if(mode==="ferry"&&!prefecture){
+   const waypoints=FERRY_SEA_WAYPOINTS[route.id]||[];
+   const first=transportMapPoint(map,nodes[0]),last=transportMapPoint(map,nodes[nodes.length-1]);
+   if(first)points.push(first);
+   waypoints.forEach(([lon,lat])=>{const p=transportMapGeoPoint(map,lon,lat);if(p)points.push(p);});
+   if(last)points.push(last);
+  }else points=nodes.map(n=>transportMapPoint(map,n)).filter(Boolean);
+  if(points.length<2)return;
   const line=document.createElementNS(ns,"polyline");line.setAttribute("points",points.map(p=>p.x+","+p.y).join(" "));line.setAttribute("class","transport-route-line route-"+route.type);
   const title=document.createElementNS(ns,"title");title.textContent=route.name;line.appendChild(title);layer.appendChild(line);
  });
  const shapes=map.querySelector(".prefecture-shapes");if(shapes)map.insertBefore(layer,shapes.nextSibling);else map.appendChild(layer);
  const ids=new Set(routes.flatMap(r=>r.stops||[]));
- const markers=transportNodes.filter(n=>ids.has(n.id)&&(!prefecture||n.prefecture===prefecture)&&(mode==="ferry"?n.type==="port":mode==="flight"?n.type==="airport":["station","destination"].includes(n.type)));
+ const markers=transportNodes.filter(n=>ids.has(n.id)&&(!prefecture||n.prefecture===prefecture)&&(mode==="ferry"?["port","destination","station"].includes(n.type):mode==="flight"?n.type==="airport":["station","destination"].includes(n.type)));
  const markerGroup=document.createElementNS(ns,"g");markerGroup.setAttribute("class","transport-map-markers");
  markers.forEach(node=>{
   const p=transportMapPoint(map,node);if(!p)return;
   const marker=document.createElementNS(ns,"g");marker.setAttribute("class","transport-map-marker marker-"+node.type+" is-interactive");marker.setAttribute("transform","translate("+p.x+" "+p.y+")");marker.setAttribute("tabindex","0");marker.setAttribute("role","button");
-  const circle=document.createElementNS(ns,"circle");circle.setAttribute("r",mode==="land"?4:5);marker.appendChild(circle);
+  const circle=document.createElementNS(ns,"circle");circle.setAttribute("r",markerRadius);marker.appendChild(circle);
   const title=document.createElementNS(ns,"title");title.textContent=node.name;marker.appendChild(title);
   const activate=()=>{
    map.querySelectorAll(".transport-map-marker").forEach(m=>m.classList.remove("is-chosen"));marker.classList.add("is-chosen");
