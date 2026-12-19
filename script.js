@@ -354,6 +354,7 @@ async function renderGamePlaceholder() {
   demoGame.flagTransportCost = 0;
   demoGame.flagStartedAtMinutes = 0;
   demoGame.flagCompleted = false;
+  demoGame.startNodeId=selectedStart.id;
   demoGame.station={
     id:selectedStart.id,
     name:selectedStart.name,
@@ -520,6 +521,7 @@ async function resumeSavedTrip() {
   state.settings = saved.settings || state.settings;
   Object.assign(demoGame, saved.game);
   if(!demoGame.startDate) demoGame.startDate=seasonStartDate(state.settings.startSeason||"spring");
+  if(!demoGame.startNodeId)demoGame.startNodeId=state.settings.startNode?.id||demoGame.station.id;
   if(!state.settings.startSeason) state.settings.startSeason="spring";
   tripInProgress = true;
   await placesDataReady;
@@ -614,21 +616,16 @@ function renderFlagTargetsPanel() {
   return '<section class="game-panel flag-hub-panel"><div class="flag-hub-heading"><div><span class="mission-tag">FLAG CHALLENGE</span><h2>目的地</h2></div><strong>'+done+' / '+targets.length+' 達成</strong></div><p class="muted">訪問する順番は自由です。好きな目的地から向かいましょう。</p><div class="flag-target-list">'+targets.map((target,index)=>{const isDone=completed.has(target.id);return '<div class="flag-target-item '+(isDone?'is-complete':'')+'"><span>'+(isDone?'✓':index+1)+'</span><div><strong>'+escapeGameText(target.name)+'</strong><small>'+escapeGameText(target.prefecture)+'・'+escapeGameText(target.nodeName)+'</small></div><em>'+(isDone?'達成':'未達成')+'</em></div>';}).join("")+'</div></section>';
 }
 
-function renderStationScreen() {
-  const s=demoGame.station;
-  showSubScreen(
-    renderFlagTargetsPanel()+'<div class="station-hero"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+s.prefecture+'</span><h1>'+s.name+'</h1><p>'+s.city+' · '+s.type+'</p><div class="station-time">'+gameIcon("clock",18)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div>'+
-    renderStatusBar()+
-    '<div class="station-next"><div><span class="game-eyebrow">NEXT DEPARTURE</span><strong>次の交通機関</strong><p>鉄道・バス・フェリーの運行状況を確認できます。</p></div><button class="game-outline-button" id="open-timetable">時刻表を見る</button></div>'+
-    '<div class="game-action-grid"><button class="game-action-card" id="open-map">'+gameIcon("map",27)+'<strong>マップ</strong><span>全国・地方の交通網</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",27)+'<strong>街へ行く</strong><span>'+s.city+'を観光する</span></button><button class="game-action-card" id="open-timetable2">'+gameIcon("train",27)+'<strong>時刻表</strong><span>次の便・運行間隔</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",27)+'<strong>旅の記録</strong><span>これまでの旅を確認</span></button><button class="game-action-card" id="open-rest">'+gameIcon("heart",27)+'<strong>休憩する</strong><span>拠点で時間を過ごす</span></button><button class="game-action-card taxi-action-card" id="call-taxi">'+gameIcon("taxi",27)+'<strong>タクシーを呼ぶ</strong><span>50km圏内の拠点へ</span></button></div>'
-  );
-  $("#open-timetable").addEventListener("click",()=>{Promise.all([transportNodesReady,transportServicesReady]).then(renderTimetable);});
-  $("#open-timetable2").addEventListener("click",()=>{Promise.all([transportNodesReady,transportServicesReady]).then(renderTimetable);});
-  $("#open-map").addEventListener("click",renderNationMap);
-  $("#go-town").addEventListener("click",renderTownScreen);
-  $("#open-mission").addEventListener("click",()=>renderMissionPanel());
-  $("#call-taxi").addEventListener("click",renderTaxiScreen);
-  $("#open-rest").addEventListener("click",()=>renderRestScreen("station"));
+function renderStationScreen(){
+ const s=demoGame.station;
+ showSubScreen('<div class="station-hero station-hero-fixed"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><h1>'+escapeGameText(s.name)+'</h1><p>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</p><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div>'+renderFlagTargetsPanel()+renderStatusBar()+
+ '<div class="station-primary-actions"><button class="game-main-button" id="open-boarding">'+gameIcon("train",19)+' 公共交通機関に乗る</button><button class="game-outline-button" id="open-timetable">時刻表</button></div>'+
+ '<div class="game-action-grid"><button class="game-action-card" id="open-map">'+gameIcon("map",25)+'<strong>全国マップ</strong><span>路線と都市のつながり</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",25)+'<strong>街へ行く</strong><span>'+escapeGameText(s.city)+'を観光する</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",25)+'<strong>旅の記録</strong><span>これまでの旅を確認</span></button><button class="game-action-card" id="open-rest">'+gameIcon("heart",25)+'<strong>休憩する</strong><span>拠点で時間を過ごす</span></button><button class="game-action-card taxi-action-card" id="call-taxi">'+gameIcon("taxi",25)+'<strong>タクシーを呼ぶ</strong><span>50km圏内の拠点へ</span></button></div>');
+ $("#open-boarding").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(()=>renderBoardingScreen()));
+ $("#open-timetable").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderDetailedTimetable));
+ $("#open-map").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderNationMap));
+ $("#go-town").addEventListener("click",renderTownScreen);$("#open-mission").addEventListener("click",renderMissionPanel);
+ $("#call-taxi").addEventListener("click",renderTaxiScreen);$("#open-rest").addEventListener("click",()=>renderRestScreen("station"));
 }
 function renderTaxiScreen() {
  const current=getCurrentNode();
@@ -1028,6 +1025,24 @@ function journeyStopNames(journey) {
   return journey.service.stops.slice(journey.fromIndex,journey.toIndex+1)
     .map(id=>transportNodes.find(node=>node.id===id)?.name||id);
 }
+function transportModeIcon(type){return ({rail:"train",shinkansen:"train",bus:"bus",ferry:"ship",flight:"plane"})[type]||"train";}
+function getStationTransportModes(){const n=getCurrentNode();return n?[...new Set(transportServices.filter(s=>s.stops?.includes(n.id)).map(serviceMode).filter(t=>["rail","shinkansen","bus","ferry","flight"].includes(t)))]:[];}
+function renderBoardingScreen(selectedMode=null){
+ const modes=getStationTransportModes(),buttons=modes.map(type=>'<button class="transport-mode-choice '+(selectedMode===type?'is-selected':'')+'" data-transport-mode="'+type+'">'+gameIcon(transportModeIcon(type),24)+'<strong>'+serviceModeLabel(type)+'</strong></button>').join("");
+ if(!selectedMode||!modes.includes(selectedMode)){renderGameFrame("公共交通機関に乗る",'<p class="game-lead">利用する交通機関を選択してください。</p><div class="transport-mode-grid">'+buttons+'</div>');document.querySelectorAll("[data-transport-mode]").forEach(b=>b.addEventListener("click",()=>renderBoardingScreen(b.dataset.transportMode)));return;}
+ const current=getCurrentNode(),services=getTimetableServices().filter(s=>serviceMode(s)===selectedMode&&s.stops?.includes(current.id)).sort((a,b)=>{const ai=a.stops.indexOf(current.id),bi=b.stops.indexOf(current.id);return (getNextDeparture(a,ai,demoGame.minutes)?.departure??Infinity)-(getNextDeparture(b,bi,demoGame.minutes)?.departure??Infinity);}),journeys=[];let cards="";
+ services.forEach(service=>{const fromIndex=service.stops.indexOf(current.id);if(fromIndex<0||fromIndex>=service.stops.length-1)return;const next=getNextDeparture(service,fromIndex,demoGame.minutes);if(!next)return;const maxIndex=getMaxServiceStopIndex(service,fromIndex,next.departure);if(maxIndex<=fromIndex)return;const dests=service.stops.slice(fromIndex+1,maxIndex+1).map((id,i)=>({node:transportNodes.find(n=>n.id===id),index:fromIndex+i+1})).filter(x=>x.node);if(!dests.length)return;const j=journeys.push({service,fromIndex,...next,maxIndex})-1,est=travelEstimate(service,fromIndex,maxIndex),terminal=transportNodes.find(n=>n.id===service.stops[maxIndex]),options=dests.map(x=>'<option value="'+x.index+'">'+escapeGameText(x.node.name)+'</option>').join("");cards+='<article class="route-card boarding-service-card"><div class="route-card-head"><div><span class="service-kind-badge kind-'+serviceBadgeClass(service.kind)+'">'+escapeGameText(serviceKindLabel(service.kind))+'</span><h2>'+escapeGameText(service.name)+'</h2><p>'+escapeGameText(transportRoutes.find(r=>r.id===service.routeId)?.name||"")+'</p></div><div class="next-time"><strong>'+formatClock(next.departure)+'</strong><span>次の発車</span></div></div><div class="route-meta"><span>行先 '+escapeGameText(terminal?.name||"")+'</span><span>約'+est.minutes+'分</span><span>¥'+est.fare.toLocaleString("ja-JP")+'</span></div><label class="route-destination-label" for="boarding-destination-'+j+'">降車する駅・地点</label><select class="route-destination-select" id="boarding-destination-'+j+'">'+options+'</select><button class="route-select" data-boarding-journey="'+j+'">この便に乗る</button></article>';});
+ const body='<div class="transport-mode-tabs">'+buttons+'</div><p class="game-lead">'+escapeGameText(current?.name||demoGame.station.name)+'から出発する'+serviceModeLabel(selectedMode)+'の便</p>'+(cards?'<div class="route-list">'+cards+'</div>':'<div class="game-panel"><p>現在の時刻以降に利用できる便がありません。</p></div>');
+ renderGameFrame("公共交通機関に乗る",body,"交通機関を選び直す",()=>renderBoardingScreen());document.querySelectorAll("[data-transport-mode]").forEach(b=>b.addEventListener("click",()=>renderBoardingScreen(b.dataset.transportMode)));
+ document.querySelectorAll("[data-boarding-journey]").forEach(b=>b.addEventListener("click",()=>{const j=journeys[Number(b.dataset.boardingJourney)],sel=document.getElementById("boarding-destination-"+b.dataset.boardingJourney),to=Number(sel?.value),node=transportNodes.find(n=>n.id===j?.service.stops[to]);if(!j||!node||to>j.maxIndex)return;confirmJourney({service:j.service,destination:node,fromIndex:j.fromIndex,toIndex:to,...travelEstimate(j.service,j.fromIndex,to),departure:j.departure,waitMinutes:j.waitMinutes,interval:serviceIntervalMinutes(j.service,j.fromIndex)});}));
+}
+function serviceBadgeClass(kind){if(kind==="limited-express"||kind==="shinkansen-express")return "express";if(["new-rapid","rapid","rapid-service","shinkansen-rapid"].includes(kind))return "rapid";if(kind==="bus")return "bus";if(kind==="ferry")return "ferry";if(kind==="flight"||kind==="lcc")return "flight";return "local";}
+function renderDetailedTimetable(){
+ const current=getCurrentNode();if(!current){renderTimetable();return;}const services=getTimetableServices().filter(s=>s.stops?.includes(current.id)),ids=[...new Set(services.filter(s=>s.stops.indexOf(current.id)<s.stops.length-1).map(s=>s.routeId||s.id))];
+ const platforms=ids.map((routeId,index)=>{const route=transportRoutes.find(r=>r.id===routeId),departures=[];services.filter(s=>(s.routeId||s.id)===routeId).forEach(service=>{const from=service.stops.indexOf(current.id);if(from<0||from>=service.stops.length-1)return;let cursor=demoGame.minutes;for(let i=0;i<4;i++){const next=getNextDeparture(service,from,cursor);if(!next)break;const terminal=transportNodes.find(n=>n.id===service.stops[service.stops.length-1]);departures.push({service,...next,terminal});cursor=next.departure+1;}});const unique=departures.filter((x,i,a)=>a.findIndex(y=>y.departure===x.departure&&y.service.id===x.service.id)===i).sort((a,b)=>a.departure-b.departure).slice(0,8);return {route,platform:index+1,departures:unique};});
+ const board=platforms.map(p=>{const route=p.route,rows=p.departures.map(x=>'<div class="departure-board-row"><strong class="departure-time">'+formatClock(x.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(x.service.kind)+'">'+escapeGameText(serviceKindLabel(x.service.kind))+'</span><span class="departure-destination">'+escapeGameText(x.terminal?.name||x.service.stops[x.service.stops.length-1]||"")+'</span><span class="departure-line">'+escapeGameText(route?.name||serviceModeLabel(serviceMode(x.service)))+'</span></div>').join(""),mode=route?.type||serviceMode(p.departures[0]?.service||{});return '<section class="platform-board"><header><strong>'+p.platform+'番線</strong><span class="platform-type">'+escapeGameText(serviceModeLabel(mode))+' · '+escapeGameText(route?.name||"交通機関")+'</span></header>'+(rows||'<p class="muted">現在時刻以降の発車はありません。</p>')+'</section>';}).join("");
+ renderGameFrame("駅の発車案内",'<div class="departure-board-title"><strong>'+escapeGameText(current.name)+' 発車案内</strong><span>'+gameDateLabel()+' '+gameTime()+'</span></div><p class="muted">路線ごとに番線を割り当てたゲーム内の発車案内です。実際の駅の番線とは異なります。</p><div class="departure-board">'+(board||'<p>発車案内を表示できる路線がありません。</p>')+'</div>');
+}
 function renderTimetable() {
  const groups=getAvailableRouteGroups(),journeys=[];let rows="";
  groups.forEach(group=>{
@@ -1308,21 +1323,14 @@ function loadPrefectureSvg(containerId, selectedPrefecture=null, onSelect=null, 
     .catch(error=>{container.textContent=error.message;});
 }
 
-function renderNationMap() {
-  renderGameFrame("全国マップ",
-    '<p class="game-lead">地図を拡大・縮小して都道府県を選択してください。</p>'+
-    '<div class="prefecture-map-wrap"><div class="map-zoom-controls"><button type="button" data-zoom="in">＋</button><button type="button" data-zoom="out">−</button><button type="button" data-zoom="reset">リセット</button></div><div class="prefecture-map prefecture-map--national" id="national-prefecture-map" aria-label="日本全国の都道府県地図">地図を読み込み中…</div></div>'+
-    '<div class="map-node-detail" id="national-prefecture-selection" hidden></div>');
-  let selected=null;
-  loadPrefectureSvg("national-prefecture-map",null,(prefecture,region)=>{
-    selected=prefecture;
-    const map=$("#national-prefecture-map svg");
-    map.querySelectorAll("[data-prefecture]").forEach(path=>path.classList.toggle("is-selected",path.dataset.prefecture===prefecture));
-    const panel=$("#national-prefecture-selection");panel.hidden=false;
-    panel.innerHTML='<strong>'+prefecture+'</strong><button class="game-main-button" id="open-selected-prefecture">この都道府県を見る</button>';
-    $("#open-selected-prefecture").addEventListener("click",()=>renderPrefectureMap(selected));
-  },{zoom:true});
+function renderNetworkMap(){
+ const valid=transportNodes.filter(n=>Number.isFinite(n.lat)&&Number.isFinite(n.lon)),byId=new Map(valid.map(n=>[n.id,n])),pt=n=>({x:40+(n.lon-122)/24*920,y:35+(46-n.lat)/22*920}),start=demoGame.startNodeId||state.settings.startNode?.id||"",targets=new Set((demoGame.flagTargets||[]).map(t=>t.nodeId));
+ const lines=transportRoutes.map(r=>{const p=(r.stops||[]).map(id=>byId.get(id)).filter(Boolean).map(pt);return p.length<2?"":'<polyline class="network-route route-'+escapeGameText(r.type||"rail")+'" points="'+p.map(x=>x.x.toFixed(1)+","+x.y.toFixed(1)).join(" ")+'"><title>'+escapeGameText(r.name)+'</title></polyline>';}).join("");
+ const markers=valid.map(n=>{const p=pt(n),c=["network-node"];if(n.id===start)c.push("is-start");if(targets.has(n.id))c.push("is-target");if(n.id===demoGame.station.id)c.push("is-current");const label=c.length>1?'<text x="'+(p.x+7)+'" y="'+(p.y-7)+'">'+escapeGameText(n.name.replace(/駅$/,""))+'</text>':"";return '<g class="'+c.join(" ")+'" data-network-node="'+escapeGameText(n.id)+'" transform="translate('+p.x.toFixed(1)+' '+p.y.toFixed(1)+')"><circle r="'+(c.length>1?5:2.4)+'"><title>'+escapeGameText(n.name)+'</title></circle>'+label+'</g>';}).join("");
+ renderGameFrame("全国マップ",'<p class="game-lead">登録されている路線の停車駅・拠点を線で結んだ交通ネットワークです。</p><div class="network-legend"><span class="legend-start">開始地点</span><span class="legend-target">目的地</span><span class="legend-current">現在地</span></div><div class="network-map-wrap"><div class="map-zoom-controls"><button type="button" data-zoom="in">＋</button><button type="button" data-zoom="out">−</button><button type="button" data-zoom="reset">リセット</button></div><svg id="network-map" viewBox="0 0 1000 1000" role="img" aria-label="全国の交通路線図"><g>'+lines+'</g><g>'+markers+'</g></svg></div><div class="map-node-detail" id="network-node-detail">駅・拠点を選択すると、接続路線を確認できます。</div>');
+ const map=$("#network-map");if(map)attachMapZoom(map.parentElement,map);document.querySelectorAll("[data-network-node]").forEach(m=>m.addEventListener("click",()=>{const n=byId.get(m.dataset.networkNode);if(!n)return;const routes=transportRoutes.filter(r=>r.stops?.includes(n.id));$("#network-node-detail").innerHTML='<strong>'+escapeGameText(n.name)+'</strong><p>'+escapeGameText(n.prefecture)+'・'+escapeGameText(n.city||"")+'</p><p>接続路線：'+(routes.map(r=>escapeGameText(r.name)).join("／")||"登録路線なし")+'</p>'; }));
 }
+function renderNationMap(){Promise.all([transportNodesReady,transportServicesReady]).then(renderNetworkMap);}
 
 function renderRegionMap(region) {
   const isChubu=region==="中部";
