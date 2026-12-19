@@ -578,3 +578,13 @@ body:has(.sub-content .prefecture-map-wrap){overflow:hidden}
 #map-prefecture-picker svg,
 #national-mode-map svg,
 #map-prefecture-detail svg{touch-action:none;-webkit-user-select:none;user-select:none}
+
+
+/* Pinch zoom stays inside the map; reduce dense station dots further. */
+.prefecture-map-wrap,
+.prefecture-map,
+.prefecture-map svg,
+#map-prefecture-picker,
+#national-mode-map,
+#map-prefecture-detail{touch-action:none;overscroll-behavior:contain}
+.transport-map-marker circle{r:1.05px}
