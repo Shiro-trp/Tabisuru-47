@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。路線は主要駅を中心にゲーム用に簡略化。実際の時刻・運賃・運行状況を示すものではない。 磐越西線の主要拠点を補完し、盛岡以北の旧東北本線区間をIGRいわて銀河鉄道・青い森鉄道に分離。 国内ハブ空港間の幹線と地方空港から最寄りハブへの航空路線を追加。 中央本線は塩尻駅を境に中央東線・中央西線の2区間に整理。羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線は連続区間を統合し、新幹線の地域別重複ルートを全線ルートへ統一。 東北本線の東京〜宇都宮（宇都宮線）区間を北側の本線ルートへ接続し、紀勢本線の路線名を統一。",
+  "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。路線は主要駅を中心にゲーム用に簡略化。実際の時刻・運賃・運行状況を示すものではない。 磐越西線の主要拠点を補完し、盛岡以北の旧東北本線区間をIGRいわて銀河鉄道・青い森鉄道に分離。 国内ハブ空港間の幹線と地方空港から最寄りハブへの航空路線を追加。 中央本線は塩尻駅を境に中央東線・中央西線の2区間に整理。羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線は連続区間を統合し、新幹線の地域別重複ルートを全線ルートへ統一。 東北本線の東京〜宇都宮（宇都宮線）区間を北側の本線ルートへ接続し、紀勢本線の路線名を統一。 五島列島・隠岐諸島・与那国島と沖縄の主要離島航路を追加。",
   "nodes": [
     {
       "id": "niigata-sta",
@@ -9200,6 +9200,346 @@
       "lat": 35.8393,
       "lon": 137.9565,
       "source": "https://railway.jr-central.co.jp/"
+    },
+    {
+      "id": "nagasaki-port",
+      "name": "長崎港",
+      "type": "port",
+      "prefecture": "長崎県",
+      "city": "長崎市",
+      "region": "九州",
+      "operator": "九州商船",
+      "lines": [
+        "長崎〜五島航路"
+      ],
+      "lat": 32.744,
+      "lon": 129.87
+    },
+    {
+      "id": "goto-fukue-port",
+      "name": "五島列島・福江港",
+      "type": "port",
+      "prefecture": "長崎県",
+      "city": "五島市",
+      "region": "九州",
+      "operator": "九州商船",
+      "lines": [
+        "長崎〜五島航路"
+      ],
+      "lat": 32.695,
+      "lon": 128.845
+    },
+    {
+      "id": "sakaiminato-port",
+      "name": "境港",
+      "type": "port",
+      "prefecture": "鳥取県",
+      "city": "境港市",
+      "region": "中国",
+      "operator": "隠岐汽船",
+      "lines": [
+        "境港〜隠岐航路"
+      ],
+      "lat": 35.55,
+      "lon": 133.25
+    },
+    {
+      "id": "oki-saigo-port",
+      "name": "隠岐・西郷港",
+      "type": "port",
+      "prefecture": "島根県",
+      "city": "隠岐の島町",
+      "region": "中国",
+      "operator": "隠岐汽船",
+      "lines": [
+        "境港〜隠岐航路",
+        "隠岐諸島内航路"
+      ],
+      "lat": 36.209,
+      "lon": 133.324
+    },
+    {
+      "id": "ishigaki-port",
+      "name": "石垣港",
+      "type": "port",
+      "prefecture": "沖縄県",
+      "city": "石垣市",
+      "region": "九州",
+      "operator": "八重山観光フェリー・安栄観光",
+      "lines": [
+        "八重山航路",
+        "石垣〜与那国航路"
+      ],
+      "lat": 24.337,
+      "lon": 124.155
+    },
+    {
+      "id": "yonaguni-kubura-port",
+      "name": "与那国島・久部良港",
+      "type": "port",
+      "prefecture": "沖縄県",
+      "city": "与那国町",
+      "region": "九州",
+      "operator": "福山海運",
+      "lines": [
+        "石垣〜与那国航路"
+      ],
+      "lat": 24.459,
+      "lon": 122.935
+    },
+    {
+      "id": "naha-tomari-port",
+      "name": "那覇・泊港（とまりん）",
+      "type": "port",
+      "prefecture": "沖縄県",
+      "city": "那覇市",
+      "region": "九州",
+      "operator": "各離島航路",
+      "lines": [
+        "慶良間航路",
+        "久米島航路",
+        "粟国航路"
+      ],
+      "lat": 26.2256,
+      "lon": 127.6818
+    },
+    {
+      "id": "tokashiki-port",
+      "name": "渡嘉敷港",
+      "type": "port",
+      "prefecture": "沖縄県",
+      "city": "渡嘉敷村",
+      "region": "九州",
+      "operator": "渡嘉敷村",
+      "lines": [
+        "那覇〜渡嘉敷航路"
+      ],
+      "lat": 26.198,
+      "lon": 127.367
+    },
+    {
+      "id": "aka-port",
+      "name": "阿嘉港",
+      "type": "port",
+      "prefecture": "沖縄県",
+      "city": "座間味村",
+      "region": "九州",
+      "operator": "座間味村",
+      "lines": [
+        "那覇〜阿嘉〜座間味航路"
+      ],
+      "lat": 26.198,
+      "lon": 127.281
+    },
+    {
+      "id": "zamami-port",
+      "name": "座間味港",
+      "type": "port",
+      "prefecture": "沖縄県",
+      "city": "座間味村",
+      "region": "九州",
+      "operator": "座間味村",
+      "lines": [
+        "那覇〜阿嘉〜座間味航路"
+      ],
+      "lat": 26.228,
+      "lon": 127.302
+    },
+    {
+      "id": "kume-kanegusuku-port",
+      "name": "久米島・兼城港",
+      "type": "port",
+      "prefecture": "沖縄県",
+      "city": "久米島町",
+      "region": "九州",
+      "operator": "久米商船",
+      "lines": [
+        "那覇〜久米島航路"
+      ],
+      "lat": 26.338,
+      "lon": 126.806
+    },
+    {
+      "id": "tonaki-port",
+      "name": "渡名喜港",
+      "type": "port",
+      "prefecture": "沖縄県",
+      "city": "渡名喜村",
+      "region": "九州",
+      "operator": "久米商船",
+      "lines": [
+        "那覇〜渡名喜航路"
+      ],
+      "lat": 26.378,
+      "lon": 127.141
+    },
+    {
+      "id": "aguni-port",
+      "name": "粟国港",
+      "type": "port",
+      "prefecture": "沖縄県",
+      "city": "粟国村",
+      "region": "九州",
+      "operator": "粟国村",
+      "lines": [
+        "那覇〜粟国航路"
+      ],
+      "lat": 26.582,
+      "lon": 127.224
+    },
+    {
+      "id": "taketomi-port",
+      "name": "竹富港",
+      "type": "port",
+      "prefecture": "沖縄県",
+      "city": "竹富町",
+      "region": "九州",
+      "operator": "八重山観光フェリー・安栄観光",
+      "lines": [
+        "石垣〜竹富航路"
+      ],
+      "lat": 24.329,
+      "lon": 124.086
+    },
+    {
+      "id": "kohama-port",
+      "name": "小浜港",
+      "type": "port",
+      "prefecture": "沖縄県",
+      "city": "竹富町",
+      "region": "九州",
+      "operator": "八重山観光フェリー・安栄観光",
+      "lines": [
+        "石垣〜小浜航路"
+      ],
+      "lat": 24.337,
+      "lon": 123.958
+    },
+    {
+      "id": "kuroshima-port",
+      "name": "黒島港",
+      "type": "port",
+      "prefecture": "沖縄県",
+      "city": "竹富町",
+      "region": "九州",
+      "operator": "八重山観光フェリー・安栄観光",
+      "lines": [
+        "石垣〜黒島航路"
+      ],
+      "lat": 24.237,
+      "lon": 124.007
+    },
+    {
+      "id": "hateruma-port",
+      "name": "波照間港",
+      "type": "port",
+      "prefecture": "沖縄県",
+      "city": "竹富町",
+      "region": "九州",
+      "operator": "安栄観光",
+      "lines": [
+        "石垣〜波照間航路"
+      ],
+      "lat": 24.058,
+      "lon": 123.778
+    },
+    {
+      "id": "hatoma-port",
+      "name": "鳩間港",
+      "type": "port",
+      "prefecture": "沖縄県",
+      "city": "竹富町",
+      "region": "九州",
+      "operator": "安栄観光",
+      "lines": [
+        "石垣〜鳩間航路"
+      ],
+      "lat": 24.474,
+      "lon": 123.817
+    },
+    {
+      "id": "iriomote-ohara-port",
+      "name": "西表島・大原港",
+      "type": "port",
+      "prefecture": "沖縄県",
+      "city": "竹富町",
+      "region": "九州",
+      "operator": "八重山観光フェリー・安栄観光",
+      "lines": [
+        "石垣〜西表島航路"
+      ],
+      "lat": 24.275,
+      "lon": 123.888
+    },
+    {
+      "id": "iriomote-uehara-port",
+      "name": "西表島・上原港",
+      "type": "port",
+      "prefecture": "沖縄県",
+      "city": "竹富町",
+      "region": "九州",
+      "operator": "八重山観光フェリー・安栄観光",
+      "lines": [
+        "石垣〜西表島航路"
+      ],
+      "lat": 24.423,
+      "lon": 123.787
+    },
+    {
+      "id": "azama-port",
+      "name": "安座真港",
+      "type": "port",
+      "prefecture": "沖縄県",
+      "city": "南城市",
+      "region": "九州",
+      "operator": "久高海運",
+      "lines": [
+        "安座真〜久高島航路"
+      ],
+      "lat": 26.164,
+      "lon": 127.79
+    },
+    {
+      "id": "kudaka-port",
+      "name": "久高島・徳仁港",
+      "type": "port",
+      "prefecture": "沖縄県",
+      "city": "南城市",
+      "region": "九州",
+      "operator": "久高海運",
+      "lines": [
+        "安座真〜久高島航路"
+      ],
+      "lat": 26.15,
+      "lon": 127.89
+    },
+    {
+      "id": "motobu-port",
+      "name": "本部港",
+      "type": "port",
+      "prefecture": "沖縄県",
+      "city": "本部町",
+      "region": "九州",
+      "operator": "伊江村営フェリー",
+      "lines": [
+        "本部〜伊江島航路"
+      ],
+      "lat": 26.659,
+      "lon": 127.883
+    },
+    {
+      "id": "ie-port",
+      "name": "伊江港",
+      "type": "port",
+      "prefecture": "沖縄県",
+      "city": "伊江村",
+      "region": "九州",
+      "operator": "伊江村営フェリー",
+      "lines": [
+        "本部〜伊江島航路"
+      ],
+      "lat": 26.717,
+      "lon": 127.803
     }
   ],
   "routes": [
@@ -12328,6 +12668,177 @@
         "komagane-sta",
         "ina-shi-sta",
         "rail-1131150"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "goto-nagasaki-ferry",
+      "name": "長崎〜五島航路",
+      "type": "ferry",
+      "stops": [
+        "nagasaki-port",
+        "goto-fukue-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "sakaiminato-oki-ferry",
+      "name": "境港〜隠岐航路",
+      "type": "ferry",
+      "stops": [
+        "sakaiminato-port",
+        "oki-saigo-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "ishigaki-yonaguni-ferry",
+      "name": "石垣〜与那国航路",
+      "type": "ferry",
+      "stops": [
+        "ishigaki-port",
+        "yonaguni-kubura-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "naha-tokashiki-ferry",
+      "name": "那覇〜渡嘉敷航路",
+      "type": "ferry",
+      "stops": [
+        "naha-tomari-port",
+        "tokashiki-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "naha-kerama-ferry",
+      "name": "那覇〜阿嘉〜座間味航路",
+      "type": "ferry",
+      "stops": [
+        "naha-tomari-port",
+        "aka-port",
+        "zamami-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "naha-kumejima-ferry",
+      "name": "那覇〜久米島航路",
+      "type": "ferry",
+      "stops": [
+        "naha-tomari-port",
+        "kume-kanegusuku-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "naha-tonaki-ferry",
+      "name": "那覇〜渡名喜航路",
+      "type": "ferry",
+      "stops": [
+        "naha-tomari-port",
+        "tonaki-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "naha-aguni-ferry",
+      "name": "那覇〜粟国航路",
+      "type": "ferry",
+      "stops": [
+        "naha-tomari-port",
+        "aguni-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "ishigaki-taketomi-ferry",
+      "name": "石垣〜竹富航路",
+      "type": "ferry",
+      "stops": [
+        "ishigaki-port",
+        "taketomi-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "ishigaki-kohama-ferry",
+      "name": "石垣〜小浜航路",
+      "type": "ferry",
+      "stops": [
+        "ishigaki-port",
+        "kohama-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "ishigaki-kuroshima-ferry",
+      "name": "石垣〜黒島航路",
+      "type": "ferry",
+      "stops": [
+        "ishigaki-port",
+        "kuroshima-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "ishigaki-hateruma-ferry",
+      "name": "石垣〜波照間航路",
+      "type": "ferry",
+      "stops": [
+        "ishigaki-port",
+        "hateruma-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "ishigaki-hatoma-ferry",
+      "name": "石垣〜鳩間航路",
+      "type": "ferry",
+      "stops": [
+        "ishigaki-port",
+        "hatoma-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "ishigaki-iriomote-ohara-ferry",
+      "name": "石垣〜西表島（大原）航路",
+      "type": "ferry",
+      "stops": [
+        "ishigaki-port",
+        "iriomote-ohara-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "ishigaki-iriomote-uehara-ferry",
+      "name": "石垣〜西表島（上原）航路",
+      "type": "ferry",
+      "stops": [
+        "ishigaki-port",
+        "iriomote-uehara-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "azama-kudaka-ferry",
+      "name": "安座真〜久高島航路",
+      "type": "ferry",
+      "stops": [
+        "azama-port",
+        "kudaka-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "motobu-ie-ferry",
+      "name": "本部〜伊江島航路",
+      "type": "ferry",
+      "stops": [
+        "motobu-port",
+        "ie-port"
       ],
       "speedClass": "local"
     }
