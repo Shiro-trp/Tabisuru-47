@@ -1264,6 +1264,7 @@ function attachMapZoom(container,map) {
   const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
   map.addEventListener("pointerdown",event=>{
     if(event.target.closest(".transport-map-marker"))return;
+    if(event.pointerType==="touch")event.preventDefault();
     pointers.set(event.pointerId,point(event));
     try{map.setPointerCapture(event.pointerId);}catch(_){}
     if(pointers.size===1){
@@ -1283,7 +1284,7 @@ function attachMapZoom(container,map) {
     const rect=map.getBoundingClientRect();
     if(pointers.size>=2&&pinchStart){
       const pts=[...pointers.values()].slice(0,2),center={x:(pts[0].x+pts[1].x)/2,y:(pts[0].y+pts[1].y)/2};
-      const ratio=pinchStart.distance/Math.max(distance(pts[0],pts[1]),1);
+      const ratio=Math.max(distance(pts[0],pts[1]),1)/pinchStart.distance;
       const w=Math.max(base[2]*.28,Math.min(base[2]*6,pinchStart.view[2]*ratio));
       const h=w*base[3]/base[2];
       const startX=(pinchStart.center.x-pinchStart.rect.left)/pinchStart.rect.width;
@@ -1427,12 +1428,47 @@ function transportMapGeoPoint(map,lon,lat){
  const x0=Number(best.dataset.minLon),x1=Number(best.dataset.maxLon),y0=Number(best.dataset.minLat),y1=Number(best.dataset.maxLat),b=best.getBBox();
  return {x:b.x+(lon-x0)/(x1-x0)*b.width,y:b.y+(y1-lat)/(y1-y0)*b.height};
 }
+function ferryPointOnLand(map,x,y,landPaths){
+ const screenPoint=map.createSVGPoint();screenPoint.x=x;screenPoint.y=y;
+ const screen=screenPoint.matrixTransform(map.getScreenCTM());
+ for(const path of landPaths){
+  try{const local=screen.matrixTransform(path.getScreenCTM().inverse());if(path.isPointInFill(local))return true;}catch(_){}
+ }
+ return false;
+}
+function detourFerrySegments(map,points){
+ const landPaths=[...map.querySelectorAll("[data-prefecture]")];
+ if(points.length<2||!landPaths.length)return points;
+ const output=[points[0]];
+ for(let i=0;i<points.length-1;i++){
+  const a=points[i],b=points[i+1],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);
+  if(len<1){output.push(b);continue;}
+  let crosses=false;
+  for(let k=1;k<=17;k++){const t=k/18;if(ferryPointOnLand(map,a.x+dx*t,a.y+dy*t,landPaths)){crosses=true;break;}}
+  if(!crosses){output.push(b);continue;}
+  const nx=-dy/len,ny=dx/len;
+  let best=null,bestScore=Infinity;
+  for(const offset of [8,14,22,32,46,64,88,118,155]){
+   for(const sign of [-1,1]){
+    const mid={x:(a.x+b.x)/2+nx*offset*sign,y:(a.y+b.y)/2+ny*offset*sign};
+    let score=0;
+    for(let k=1;k<=17;k++){const t=k/18;if(ferryPointOnLand(map,a.x+(mid.x-a.x)*t,a.y+(mid.y-a.y)*t,landPaths))score++;if(ferryPointOnLand(map,mid.x+(b.x-mid.x)*t,mid.y+(b.y-mid.y)*t,landPaths))score++;}
+    if(score<bestScore){bestScore=score;best=mid;}
+    if(score===0)break;
+   }
+   if(bestScore===0)break;
+  }
+  if(best)output.push(best);
+  output.push(b);
+ }
+ return output;
+}
 function drawTransportMap(map,mode,prefecture,detailId){
  const ns="http://www.w3.org/2000/svg";
  const routes=transportRoutes.filter(r=>mode==="ferry"?r.type==="ferry":mode==="flight"?r.type==="flight":["rail","shinkansen","bus"].includes(r.type));
  const viewBox=map.viewBox.baseVal,rect=map.getBoundingClientRect();
  const scale=Math.max(.001,Math.min(rect.width/Math.max(viewBox.width,1),rect.height/Math.max(viewBox.height,1)));
- const markerRadius=Math.max(1.8,Math.min(3.2,3.0/scale));
+ const markerRadius=Math.max(1.0,Math.min(1.75,1.65/scale));
  const layer=document.createElementNS(ns,"g");layer.setAttribute("class","transport-map-route-layer");
  routes.forEach(route=>{
   const nodes=(route.stops||[]).map(id=>transportNodes.find(n=>n.id===id)).filter(n=>n&&(!prefecture||n.prefecture===prefecture));
