@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。 離島フェリーターミナルへの接続バスおよび宮古〜多良間航路を追加。 広島・福岡ハブ空港を中心に航空便を整理し、快速エアポート・鳴門方面直通列車・神戸〜鳴門高速バス・小豆島フェリーを追加。",
+  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。 離島フェリーターミナルへの接続バスおよび宮古〜多良間航路を追加。 広島・福岡ハブ空港を中心に航空便を整理し、快速エアポート・鳴門方面直通列車・神戸〜鳴門高速バス・小豆島フェリーを追加。 快速エアポート・鳴門線直通・神戸三宮〜高速鳴門バス・小豆島土庄港フェリーの停車駅を実際の接続に合わせて修正。",
   "services": [
     {
       "id": "shinetsu-out-local",
@@ -349,7 +349,11 @@
       "kind": "local",
       "stops": [
         "sapporo-sta",
+        "shin-sapporo-sta",
+        "kitahiroshima-sta",
+        "eniwa-sta",
         "chitose-sta",
+        "minami-chitose-sta",
         "tomakomai-sta"
       ],
       "direction": "out"
@@ -361,7 +365,11 @@
       "kind": "local",
       "stops": [
         "tomakomai-sta",
+        "minami-chitose-sta",
         "chitose-sta",
+        "eniwa-sta",
+        "kitahiroshima-sta",
+        "shin-sapporo-sta",
         "sapporo-sta"
       ],
       "direction": "back"
@@ -11383,10 +11391,13 @@
         "otaru-sta",
         "sapporo-sta",
         "shin-sapporo-sta",
+        "kitahiroshima-sta",
+        "eniwa-sta",
+        "chitose-sta",
         "minami-chitose-sta",
         "new-chitose-airport"
       ],
-      "intervalMinutes": 30
+      "intervalMinutes": 15
     },
     {
       "id": "rapid-airport-back",
@@ -11397,73 +11408,86 @@
       "stops": [
         "new-chitose-airport",
         "minami-chitose-sta",
+        "chitose-sta",
+        "eniwa-sta",
+        "kitahiroshima-sta",
         "shin-sapporo-sta",
         "sapporo-sta",
         "otaru-sta"
       ],
-      "intervalMinutes": 30
+      "intervalMinutes": 15
     },
     {
       "id": "naruto-line-out-local",
       "routeId": "naruto-line",
-      "name": "鳴門駅発・徳島駅行（普通）",
+      "name": "鳴門駅発・徳島駅行（普通・直通）",
       "kind": "local",
       "direction": "out",
       "stops": [
         "naruto-sta",
+        "muya-sta",
+        "konpiramae-sta",
+        "kyokaimae-sta",
+        "tatsumichi-sta",
+        "awa-otani-sta",
         "rail-1180225",
         "tokushima-sta"
       ],
-      "intervalMinutes": 30
+      "intervalMinutes": 60
     },
     {
       "id": "naruto-line-back-local",
       "routeId": "naruto-line",
-      "name": "徳島駅発・鳴門駅行（普通）",
+      "name": "徳島駅発・鳴門駅行（普通・直通）",
       "kind": "local",
       "direction": "back",
       "stops": [
         "tokushima-sta",
         "rail-1180225",
+        "awa-otani-sta",
+        "tatsumichi-sta",
+        "kyokaimae-sta",
+        "konpiramae-sta",
+        "muya-sta",
         "naruto-sta"
       ],
-      "intervalMinutes": 30
+      "intervalMinutes": 60
     },
     {
       "id": "kobe-awaji-naruto-out",
       "routeId": "kobe-awaji-naruto-bus",
-      "name": "神戸発・鳴門行（高速バス）",
+      "name": "神戸三宮発・高速鳴門行（高速バス）",
       "kind": "bus",
       "direction": "out",
       "stops": [
-        "kobe-sta",
-        "awaji-area",
-        "naruto-sta"
+        "sannomiya-bus-terminal",
+        "kosoku-maiko-bus-stop",
+        "kosoku-naruto-bus-stop"
       ],
       "intervalMinutes": 60
     },
     {
       "id": "kobe-awaji-naruto-back",
       "routeId": "kobe-awaji-naruto-bus",
-      "name": "鳴門発・神戸行（高速バス）",
+      "name": "高速鳴門発・神戸三宮行（高速バス）",
       "kind": "bus",
       "direction": "back",
       "stops": [
-        "naruto-sta",
-        "awaji-area",
-        "kobe-sta"
+        "kosoku-naruto-bus-stop",
+        "kosoku-maiko-bus-stop",
+        "sannomiya-bus-terminal"
       ],
       "intervalMinutes": 60
     },
     {
       "id": "takamatsu-shodoshima-out",
       "routeId": "takamatsu-shodoshima-ferry",
-      "name": "高松港発・小豆島行（フェリー）",
+      "name": "高松港発・土庄港行（フェリー）",
       "kind": "ferry",
       "direction": "out",
       "stops": [
         "takamatsu-port",
-        "shodoshima-area"
+        "tonosho-port"
       ],
       "operatingDays": [
         0,
@@ -11475,21 +11499,24 @@
         6
       ],
       "departureTimes": [
-        "08:00",
-        "10:00",
-        "12:00",
-        "14:00",
-        "16:00"
+        "07:40",
+        "09:10",
+        "10:40",
+        "13:00",
+        "14:20",
+        "15:50",
+        "17:10",
+        "18:30"
       ]
     },
     {
       "id": "takamatsu-shodoshima-back",
       "routeId": "takamatsu-shodoshima-ferry",
-      "name": "小豆島発・高松港行（フェリー）",
+      "name": "土庄港発・高松港行（フェリー）",
       "kind": "ferry",
       "direction": "back",
       "stops": [
-        "shodoshima-area",
+        "tonosho-port",
         "takamatsu-port"
       ],
       "operatingDays": [
@@ -11502,12 +11529,111 @@
         6
       ],
       "departureTimes": [
-        "09:00",
-        "11:00",
-        "13:00",
-        "15:00",
-        "17:00"
+        "07:00",
+        "08:20",
+        "10:00",
+        "11:20",
+        "13:40",
+        "15:10",
+        "16:30",
+        "17:50"
       ]
+    },
+    {
+      "id": "kobe-awaji-access-out",
+      "routeId": "kobe-awaji-access-bus",
+      "name": "神戸三宮発・淡路IC行（高速バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "sannomiya-bus-terminal",
+        "awaji-ic-bus-stop"
+      ],
+      "intervalMinutes": 60
+    },
+    {
+      "id": "kobe-awaji-access-back",
+      "routeId": "kobe-awaji-access-bus",
+      "name": "淡路IC発・神戸三宮行（高速バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "awaji-ic-bus-stop",
+        "sannomiya-bus-terminal"
+      ],
+      "intervalMinutes": 60
+    },
+    {
+      "id": "awaji-island-access-out",
+      "routeId": "awaji-island-access-bus",
+      "name": "淡路IC発・淡路島観光エリア行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "awaji-ic-bus-stop",
+        "awaji-area"
+      ],
+      "intervalMinutes": 30
+    },
+    {
+      "id": "awaji-island-access-back",
+      "routeId": "awaji-island-access-bus",
+      "name": "淡路島観光エリア発・淡路IC行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "awaji-area",
+        "awaji-ic-bus-stop"
+      ],
+      "intervalMinutes": 30
+    },
+    {
+      "id": "naruto-station-access-out",
+      "routeId": "naruto-station-access-bus",
+      "name": "高速鳴門発・鳴門駅行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "kosoku-naruto-bus-stop",
+        "naruto-sta"
+      ],
+      "intervalMinutes": 20
+    },
+    {
+      "id": "naruto-station-access-back",
+      "routeId": "naruto-station-access-bus",
+      "name": "鳴門駅発・高速鳴門行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "naruto-sta",
+        "kosoku-naruto-bus-stop"
+      ],
+      "intervalMinutes": 20
+    },
+    {
+      "id": "shodoshima-island-access-out",
+      "routeId": "shodoshima-island-access-bus",
+      "name": "土庄港発・小豆島観光エリア行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "tonosho-port",
+        "shodoshima-area"
+      ],
+      "intervalMinutes": 30
+    },
+    {
+      "id": "shodoshima-island-access-back",
+      "routeId": "shodoshima-island-access-bus",
+      "name": "小豆島観光エリア発・土庄港行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "shodoshima-area",
+        "tonosho-port"
+      ],
+      "intervalMinutes": 30
     }
   ]
 }
