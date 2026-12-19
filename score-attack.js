@@ -74,7 +74,9 @@ function createScoreMission(difficulty,startNode){
 function initializeScoreAttack(startNode){
   const pool=getScoreAttractionPool();
   const alreadyVisited=new Set(demoGame.visitedPlaces||[]);
-  const candidates=pool.filter(item=>item.nodeId!==startNode.id&&!alreadyVisited.has(item.id)&&Number.isFinite(item.lat)&&Number.isFinite(item.lon));
+  const days=Number(state.settings.days)||5;
+  const reachKm=days===3?1200:days===5?2200:3200;
+  const candidates=pool.filter(item=>item.nodeId!==startNode.id&&!alreadyVisited.has(item.id)&&Number.isFinite(item.lat)&&Number.isFinite(item.lon)&&distanceKm(startNode,item)<=reachKm);
   const distant=candidates.filter(item=>distanceKm(startNode,item)>=80);
   demoGame.score=0;
   demoGame.scoreFinished=false;
