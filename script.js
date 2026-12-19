@@ -1712,7 +1712,7 @@ function getTownPlaces() {
     const restaurants=(record.restaurants||[]).map(p=>({...p,id:"restaurant:"+record.nodeId+":"+p.id,category:"飲食店",icon:"utensils",cuisine:p.cuisine,description:p.description,isAttraction:false}));
     const localFood=sourceAttractions.filter(p=>p.category==="食文化体験").map(p=>({...p,id:"restaurant:"+record.nodeId+":"+p.id,category:"飲食店",icon:"utensils",cuisine:cuisineFor(p.name),signatureDish:p.name,description:p.description||p.name+"を地域の飲食店で味わおう。",isAttraction:false,isLocalSpecialty:true}));
     const lodging=(record.lodging||[]).map(p=>({...p,id:"lodging:"+record.nodeId+":"+p.id,category:"宿泊施設",icon:"bed",duration:60,stamina:-20,score:0,isAttraction:false}));
-    const onsenLodging=sourceAttractions.filter(isOnsen).map(p=>({...p,id:"onsen:"+record.nodeId+":"+p.id,category:"宿泊施設",icon:"hot-spring",lodgingType:"温泉旅館",isOnsen:true,cost:/草津|有馬|箱根|登別|由布院|道後|銀山/.test(p.name)?18000:13500,description:p.name+"の温泉を楽しめる宿。日帰り入浴と宿泊を選べます。",duration:60,stamina:0,score:0,isAttraction:false}));
+    const onsenLodging=sourceAttractions.filter(isOnsen).map(p=>({...p,id:"onsen:"+record.nodeId+":"+p.id,category:"宿泊施設",icon:"bed",lodgingType:"温泉旅館",isOnsen:true,cost:/草津|有馬|箱根|登別|由布院|道後|銀山/.test(p.name)?18000:13500,description:p.name+"の温泉を楽しめる宿。日帰り入浴と宿泊を選べます。",duration:60,stamina:0,score:0,isAttraction:false}));
     return attractions.concat(restaurants,localFood,lodging,onsenLodging).slice(0,20);
   }
   const attractions=[];
@@ -1726,7 +1726,7 @@ function getTownPlaces() {
 
 function renderTownScreen() {
   const places=getTownPlaces();
-  const categories=["すべて","観光地","食文化体験","飲食店","宿泊施設","商業施設","その他"];
+  const categories=["すべて","観光地","飲食店","宿泊施設","商業施設","その他"];
   const tabs=categories.map((category,index)=>'<button class="town-tab '+(index===0?'active':'')+'" data-category="'+category+'">'+category+'</button>').join("");
   const visited=new Set(demoGame.visitedPlaces||[]);
   const cards=places.map((place,index)=>{
