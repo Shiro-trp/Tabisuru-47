@@ -10107,7 +10107,7 @@
       "routeId": "nagasaki-port-access",
       "name": "長崎駅〜長崎港アクセス（復路）",
       "kind": "bus",
-      "direction": "out",
+      "direction": "back",
       "stops": [
         "nagasaki-port",
         "nagasaki-sta"
@@ -10147,7 +10147,7 @@
       "routeId": "sakaiminato-port-access",
       "name": "境港駅〜境港アクセス（復路）",
       "kind": "bus",
-      "direction": "out",
+      "direction": "back",
       "stops": [
         "sakaiminato-port",
         "sakaiminato-sta"
@@ -10187,7 +10187,7 @@
       "routeId": "ishigaki-port-access",
       "name": "石垣島市街〜石垣港アクセス（復路）",
       "kind": "bus",
-      "direction": "out",
+      "direction": "back",
       "stops": [
         "ishigaki-port",
         "ishigaki-area"
@@ -10227,7 +10227,7 @@
       "routeId": "naha-tomari-access",
       "name": "県庁前〜泊港アクセス（復路）",
       "kind": "bus",
-      "direction": "out",
+      "direction": "back",
       "stops": [
         "naha-tomari-port",
         "naha-kencho-sta"
@@ -10267,7 +10267,7 @@
       "routeId": "miyako-port-access",
       "name": "宮古島市街〜平良港アクセス（復路）",
       "kind": "bus",
-      "direction": "out",
+      "direction": "back",
       "stops": [
         "miyako-hirara-port",
         "miyakojima-area"
