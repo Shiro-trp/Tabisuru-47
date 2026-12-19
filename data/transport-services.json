@@ -11316,6 +11316,224 @@
       ],
       "direction": "back",
       "intervalMinutes": 180
+    },
+    {
+      "id": "limited-azusa-kofu-down",
+      "routeId": "limited-azusa-route",
+      "name": "東京駅発・甲府駅行（特急あずさ）",
+      "kind": "limited-express",
+      "stops": [
+        "tokyo-sta",
+        "shinjuku-sta",
+        "hachioji-sta",
+        "otsuki-sta",
+        "kofu-sta"
+      ],
+      "direction": "down",
+      "intervalMinutes": 60
+    },
+    {
+      "id": "limited-azusa-kofu-up",
+      "routeId": "limited-azusa-route",
+      "name": "甲府駅発・東京駅行（特急あずさ）",
+      "kind": "limited-express",
+      "stops": [
+        "kofu-sta",
+        "otsuki-sta",
+        "hachioji-sta",
+        "shinjuku-sta",
+        "tokyo-sta"
+      ],
+      "direction": "up",
+      "intervalMinutes": 60
+    },
+    {
+      "id": "limited-hitachi-mito-down",
+      "routeId": "limited-hitachi-route",
+      "name": "東京駅発・水戸駅行（特急ひたち）",
+      "kind": "limited-express",
+      "stops": [
+        "tokyo-sta",
+        "ueno-sta",
+        "kashiwa-sta",
+        "tsuchiura-sta",
+        "mito-sta"
+      ],
+      "direction": "down",
+      "intervalMinutes": 30
+    },
+    {
+      "id": "limited-hitachi-mito-up",
+      "routeId": "limited-hitachi-route",
+      "name": "水戸駅発・東京駅行（特急ひたち）",
+      "kind": "limited-express",
+      "stops": [
+        "mito-sta",
+        "tsuchiura-sta",
+        "kashiwa-sta",
+        "ueno-sta",
+        "tokyo-sta"
+      ],
+      "direction": "up",
+      "intervalMinutes": 30
+    },
+    {
+      "id": "limited-shinano-matsumoto-down",
+      "routeId": "limited-shinano-route",
+      "name": "名古屋駅発・松本駅行（特急しなの）",
+      "kind": "limited-express",
+      "stops": [
+        "nagoya-sta",
+        "gifu-sta",
+        "nakatsugawa-sta",
+        "rail-1141131",
+        "shiojiri-sta",
+        "matsumoto-sta"
+      ],
+      "direction": "down",
+      "intervalMinutes": 60
+    },
+    {
+      "id": "limited-shinano-matsumoto-up",
+      "routeId": "limited-shinano-route",
+      "name": "松本駅発・名古屋駅行（特急しなの）",
+      "kind": "limited-express",
+      "stops": [
+        "matsumoto-sta",
+        "shiojiri-sta",
+        "rail-1141131",
+        "nakatsugawa-sta",
+        "gifu-sta",
+        "nagoya-sta"
+      ],
+      "direction": "up",
+      "intervalMinutes": 60
+    },
+    {
+      "id": "limited-hida-gero-down",
+      "routeId": "limited-hida-route",
+      "name": "名古屋駅発・下呂駅行（特急ひだ）",
+      "kind": "limited-express",
+      "stops": [
+        "nagoya-sta",
+        "gifu-sta",
+        "mino-ota-sta",
+        "gero-sta"
+      ],
+      "direction": "down",
+      "intervalMinutes": 60
+    },
+    {
+      "id": "limited-hida-gero-up",
+      "routeId": "limited-hida-route",
+      "name": "下呂駅発・名古屋駅行（特急ひだ）",
+      "kind": "limited-express",
+      "stops": [
+        "gero-sta",
+        "mino-ota-sta",
+        "gifu-sta",
+        "nagoya-sta"
+      ],
+      "direction": "up",
+      "intervalMinutes": 60
+    },
+    {
+      "id": "limited-kuroshio-shirahama-down",
+      "routeId": "mie-kisei-line",
+      "name": "新大阪駅発・白浜駅行（特急くろしお）",
+      "kind": "limited-express",
+      "stops": [
+        "shin-osaka-sta",
+        "tennoji-sta",
+        "wakayama-sta",
+        "rail-1163938",
+        "rail-1163929",
+        "rail-1163926"
+      ],
+      "direction": "down",
+      "intervalMinutes": 60
+    },
+    {
+      "id": "limited-kuroshio-shirahama-up",
+      "routeId": "mie-kisei-line",
+      "name": "白浜駅発・新大阪駅行（特急くろしお）",
+      "kind": "limited-express",
+      "stops": [
+        "rail-1163926",
+        "rail-1163929",
+        "rail-1163938",
+        "wakayama-sta",
+        "tennoji-sta",
+        "shin-osaka-sta"
+      ],
+      "direction": "up",
+      "intervalMinutes": 60
+    },
+    {
+      "id": "limited-inaho-sakata-down",
+      "routeId": "limited-inaho-route",
+      "name": "新潟駅発・酒田駅行（特急いなほ）",
+      "kind": "limited-express",
+      "stops": [
+        "niigata-sta",
+        "shibata-sta",
+        "murakami-sta",
+        "rail-1121425",
+        "tsuruoka-sta",
+        "sakata-sta"
+      ],
+      "direction": "down",
+      "intervalMinutes": 120
+    },
+    {
+      "id": "limited-inaho-sakata-up",
+      "routeId": "limited-inaho-route",
+      "name": "酒田駅発・新潟駅行（特急いなほ）",
+      "kind": "limited-express",
+      "stops": [
+        "sakata-sta",
+        "tsuruoka-sta",
+        "rail-1121425",
+        "murakami-sta",
+        "shibata-sta",
+        "niigata-sta"
+      ],
+      "direction": "up",
+      "intervalMinutes": 120
+    },
+    {
+      "id": "limited-yakumo-matsue-down",
+      "routeId": "hakubi-line",
+      "name": "岡山駅発・松江駅行（特急やくも）",
+      "kind": "limited-express",
+      "stops": [
+        "okayama-sta",
+        "kurashiki-sta",
+        "rail-1170307",
+        "bitchu-takahashi-sta",
+        "rail-1163425",
+        "yonago-sta",
+        "matsue-sta"
+      ],
+      "direction": "down",
+      "intervalMinutes": 60
+    },
+    {
+      "id": "limited-yakumo-matsue-up",
+      "routeId": "hakubi-line",
+      "name": "松江駅発・岡山駅行（特急やくも）",
+      "kind": "limited-express",
+      "stops": [
+        "matsue-sta",
+        "yonago-sta",
+        "rail-1163425",
+        "bitchu-takahashi-sta",
+        "rail-1170307",
+        "kurashiki-sta",
+        "okayama-sta"
+      ],
+      "direction": "up",
+      "intervalMinutes": 60
     }
   ]
 }
