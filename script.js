@@ -1090,7 +1090,16 @@ function renderDetailedTimetable(){
   "limited-kirishima-route":"nippo-line","limited-relay-kamome-route":"nagasaki-line","limited-midori-route":"sasebo-line",
   "limited-hashidate-route":"sanin-line","limited-inaji-route":"iida-line"
  };
- const platformLineKey=service=>service.routeId==="limited-shinano-route"?(current.id==="nagano-sta"?"shinano-line":"chuo-tokai"):(platformLineAliases[service.routeId]||service.routeId);
+ const platformLineKey=service=>{
+  if(service.routeId==="limited-shinano-route")return current.id==="nagano-sta"?"shinano-line":"chuo-tokai";
+  if(current.id==="sendai-sta"&&service.routeId==="joban-line")return "tohoku-mainline";
+  if(current.id==="nagoya-sta"){
+   if(["chubu-airport-access","ise-access"].includes(service.routeId))return "nagoya-private-rail";
+   if(service.routeId==="mie-kisei-line")return "mie-kansai-line";
+  }
+  if(current.id==="osaka-sta"&&["kansai-airport-access","mie-kansai-line"].includes(service.routeId))return "osaka-loop-south";
+  return platformLineAliases[service.routeId]||service.routeId;
+ };
  const railLineKeys=[...new Set(services.filter(s=>serviceMode(s)==="rail"&&s.stops.indexOf(current.id)<s.stops.length-1).map(platformLineKey))].sort((a,b)=>{
   const an=transportRoutes.find(r=>r.id===a)?.name||a,bn=transportRoutes.find(r=>r.id===b)?.name||b;
   return an.localeCompare(bn,"ja");
