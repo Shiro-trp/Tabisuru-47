@@ -453,7 +453,7 @@ updateResumeButton();
 let transportNodes = [];
 let transportRoutes = [];
 let transportServices = [];
-const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-10")
+const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-11")
   .then(response => {
     if (!response.ok) throw new Error("交通データを読み込めませんでした");
     return response.json();
@@ -467,7 +467,7 @@ const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-10")
     console.warn("交通データ:", error.message);
     return [];
   });
-const transportServicesReady = fetch("data/transport-services.json?v=20261220-10")
+const transportServicesReady = fetch("data/transport-services.json?v=20261220-11")
   .then(response => {
     if (!response.ok) throw new Error("運行サービスデータを読み込めませんでした");
     return response.json();
@@ -1165,7 +1165,11 @@ function renderDetailedTimetable(){
    const nextStop=service.stops[fromIndex+1];
    return nextStop==="otaru-sta"||current.id==="otaru-sta"?"hokkaido-hakodate":"hokkaido-chitose";
   }
-  if(service.routeId==="naruto-line"&&(current.id==="rail-1180225"||current.id==="tokushima-sta"))return "kotoku-line";
+  if(service.routeId==="naruto-line"&&current.id==="tokushima-sta")return "kotoku-line";
+  if(service.routeId==="naruto-line"&&current.id==="rail-1180225"){
+   const fromIndex=service.stops.indexOf(current.id);
+   return service.stops[fromIndex+1]==="tokushima-sta"?"kotoku-line":"naruto-line";
+  }
   if(service.routeId==="limited-shinano-route")return current.id==="nagano-sta"?"shinano-line":"chuo-tokai";
   if(current.id==="sendai-sta"&&service.routeId==="joban-line")return "tokyo-ueno-tokyo";
   if(current.id==="sapporo-sta"&&["limited-hokuto-route","limited-soya-route","limited-okhotsk-route","limited-kamui-route"].includes(service.routeId))return "hokkaido-hakodate";
