@@ -1386,6 +1386,36 @@ function transportMapPoint(map,node){
  if(![x0,x1,y0,y1].every(Number.isFinite)||x1===x0||y1===y0)return null;
  return {x:b.x+(node.lon-x0)/(x1-x0)*b.width,y:b.y+(y1-node.lat)/(y1-y0)*b.height};
 }
+function drawTransportMap(map,mode,prefecture,detailId){
+ const ns="http://www.w3.org/2000/svg";
+ const routes=transportRoutes.filter(r=>mode==="ferry"?r.type==="ferry":mode==="flight"?r.type==="flight":["rail","shinkansen","bus"].includes(r.type));
+ const layer=document.createElementNS(ns,"g");layer.setAttribute("class","transport-map-route-layer");
+ routes.forEach(route=>{
+  const nodes=(route.stops||[]).map(id=>transportNodes.find(n=>n.id===id)).filter(n=>n&&(!prefecture||n.prefecture===prefecture));
+  const points=nodes.map(n=>transportMapPoint(map,n)).filter(Boolean);if(points.length<2)return;
+  const line=document.createElementNS(ns,"polyline");line.setAttribute("points",points.map(p=>p.x+","+p.y).join(" "));line.setAttribute("class","transport-route-line route-"+route.type);
+  const title=document.createElementNS(ns,"title");title.textContent=route.name;line.appendChild(title);layer.appendChild(line);
+ });
+ const shapes=map.querySelector(".prefecture-shapes");if(shapes)map.insertBefore(layer,shapes.nextSibling);else map.appendChild(layer);
+ const ids=new Set(routes.flatMap(r=>r.stops||[]));
+ const markers=transportNodes.filter(n=>ids.has(n.id)&&(!prefecture||n.prefecture===prefecture)&&(mode==="ferry"?n.type==="port":mode==="flight"?n.type==="airport":["station","destination"].includes(n.type)));
+ const markerGroup=document.createElementNS(ns,"g");markerGroup.setAttribute("class","transport-map-markers");
+ markers.forEach(node=>{
+  const p=transportMapPoint(map,node);if(!p)return;
+  const marker=document.createElementNS(ns,"g");marker.setAttribute("class","transport-map-marker marker-"+node.type+" is-interactive");marker.setAttribute("transform","translate("+p.x+" "+p.y+")");marker.setAttribute("tabindex","0");marker.setAttribute("role","button");
+  const circle=document.createElementNS(ns,"circle");circle.setAttribute("r",mode==="land"?4:5);marker.appendChild(circle);
+  const title=document.createElementNS(ns,"title");title.textContent=node.name;marker.appendChild(title);
+  const activate=()=>{
+   map.querySelectorAll(".transport-map-marker").forEach(m=>m.classList.remove("is-chosen"));marker.classList.add("is-chosen");
+   const connected=routes.filter(r=>(r.stops||[]).includes(node.id));
+   const label=mode==="ferry"?"航路":mode==="flight"?"航空路線":"接続路線";
+   document.getElementById(detailId).innerHTML='<strong>'+escapeGameText(node.name)+'</strong><p>'+escapeGameText(node.prefecture)+'・'+escapeGameText(node.city||"")+'</p><p>'+label+'：'+(connected.map(r=>escapeGameText(r.name)).join("／")||"なし")+'</p>';
+  };
+  marker.addEventListener("click",activate);marker.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activate();}});
+  markerGroup.appendChild(marker);
+ });
+ map.appendChild(markerGroup);
+}
 function renderTransportMapHome(){
  renderGameFrame("交通ネットワークマップ",'<p class="game-lead">表示する交通ネットワークを選択してください。</p><div class="transport-map-choices"><button class="transport-map-choice" id="map-land"><strong>バス＆鉄道マップ</strong><small>都道府県ごとに鉄道・バス路線を確認</small></button><button class="transport-map-choice" id="map-sea"><strong>航路マップ</strong><small>全国の港とフェリー航路</small></button><button class="transport-map-choice" id="map-air"><strong>空路マップ</strong><small>全国の空港と航空路線</small></button></div>');
  $("#map-land").addEventListener("click",renderRailBusPrefecturePicker);
