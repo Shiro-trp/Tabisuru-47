@@ -898,7 +898,23 @@ function serviceDirectionLabel(service) {
   return serviceDirection(service)==="out"?"下り・方面A":"上り・方面B";
 }
 function serviceStartOffset(service) {
-  return Number(service.startOffsetMinutes)||0;
+  // 分割済み区間サービスや個別指定の時刻は、その設定を優先する。
+  if(service.startOffsetMinutes!==undefined&&service.startOffsetMinutes!==null&&service.startOffsetMinutes!=="") {
+    return Number(service.startOffsetMinutes)||0;
+  }
+  // 同一路線・同方向に複数の運行系統がある場合、発車位相をずらして同時刻発車を防ぐ。
+  const peers=transportServices
+    .filter(item=>(item.routeId||item.id)===(service.routeId||service.id)
+      &&serviceDirection(item)===serviceDirection(service)
+      &&serviceMode(item)===serviceMode(service)
+      &&!(item.startOffsetMinutes!==undefined&&item.startOffsetMinutes!==null&&item.startOffsetMinutes!==""))
+    .slice()
+    .sort((a,b)=>String(a.id).localeCompare(String(b.id),"ja"));
+  if(peers.length<2)return 0;
+  const index=peers.findIndex(item=>item.id===service.id);
+  if(index<0)return 0;
+  const headway=serviceIntervalMinutes(service,0);
+  return Math.round(headway*index/peers.length);
 }
 function serviceStartMinute(service) {
  const type=serviceMode(service);if(type==="shinkansen")return 360;if(type==="bus")return 330;return 300;
