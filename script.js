@@ -412,7 +412,7 @@ function setSeasonalBackground() {
 
 document.querySelectorAll("[data-mode]").forEach(button=>button.addEventListener("click",()=>openMode(button.dataset.mode)));
 $("#ranking-open").addEventListener("click",()=>showSubScreen(`<h1>${t("ranking")}</h1><div class="panel"><p>${t("rankingEmpty")}</p></div>`));
-$("#records-open").addEventListener("click",renderScoreRecords);
+$("#records-open").addEventListener("click",()=>renderScoreRecords());
 $("#back-home").addEventListener("click",()=>{ if(tripInProgress){ $("#game-menu-dialog").showModal(); } else { goHome(); } });
 $("#game-menu-close").addEventListener("click",()=>$("#game-menu-dialog").close());
 $("#game-menu-return").addEventListener("click",()=>{ $("#game-menu-dialog").close(); if(window.confirm("タイトル画面に戻りますか？\n現在の旅行データは自動保存されます。"))goHome(); });
