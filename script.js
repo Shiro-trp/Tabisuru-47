@@ -1374,6 +1374,7 @@ function loadPrefectureSvg(containerId, selectedPrefecture=null, onSelect=null, 
       if(options.showNodes&&selectedPrefecture){
         transportNodesReady.then(()=>addTransportMarkers(map,selectedPrefecture,options.onNodeSelect));
       }
+      if(options.onMapReady) transportNodesReady.then(()=>options.onMapReady(map));
       if(options.zoom)attachMapZoom(container,map);
     })
     .catch(error=>{container.textContent=error.message;});
