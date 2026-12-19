@@ -7,7 +7,7 @@ function getScoreAttractionPool(){
   Object.values(placeDataByNodeId||{}).forEach(record=>{
     const node=transportNodes.find(item=>item.id===record.nodeId);
     if(!node)return;
-    (record.attractions||[]).filter(place=>place.missionEligible).forEach(place=>{
+    (record.attractions||[]).filter(place=>place.missionEligible&&place.category!=="食文化体験"&&!/温泉/.test(String(place.name||""))).forEach(place=>{
       pool.push({id:"visit:"+record.nodeId+":"+place.id,nodeId:record.nodeId,nodeName:node.name,city:node.city||node.name,prefecture:node.prefecture,region:node.region,name:place.name,source:place.source||"auto",lat:node.lat,lon:node.lon});
     });
   });
