@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。路線は主要駅を中心にゲーム用に簡略化。実際の時刻・運賃・運行状況を示すものではない。 磐越西線の主要拠点を補完し、盛岡以北の旧東北本線区間をIGRいわて銀河鉄道・青い森鉄道に分離。 国内ハブ空港間の幹線と地方空港から最寄りハブへの航空路線を追加。 中央本線は塩尻駅を境に中央東線・中央西線の2区間に整理。羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線は連続区間を統合し、新幹線の地域別重複ルートを全線ルートへ統一。 東北本線の東京〜宇都宮（宇都宮線）区間を北側の本線ルートへ接続し、紀勢本線の路線名を統一。 五島列島・隠岐諸島・与那国島と沖縄の主要離島航路を追加。",
+  "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。路線は主要駅を中心にゲーム用に簡略化。実際の時刻・運賃・運行状況を示すものではない。 磐越西線の主要拠点を補完し、盛岡以北の旧東北本線区間をIGRいわて銀河鉄道・青い森鉄道に分離。 国内ハブ空港間の幹線と地方空港から最寄りハブへの航空路線を追加。 中央本線は塩尻駅を境に中央東線・中央西線の2区間に整理。羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線は連続区間を統合し、新幹線の地域別重複ルートを全線ルートへ統一。 東北本線の東京〜宇都宮（宇都宮線）区間を北側の本線ルートへ接続し、紀勢本線の路線名を統一。 五島列島・隠岐諸島・与那国島と沖縄の主要離島航路を追加。 宮古島〜多良間航路と各離島フェリーターミナルへのアクセス路線を追加。",
   "nodes": [
     {
       "id": "niigata-sta",
@@ -9540,6 +9540,34 @@
       ],
       "lat": 26.717,
       "lon": 127.803
+    },
+    {
+      "id": "miyako-hirara-port",
+      "name": "宮古島・平良港",
+      "type": "port",
+      "prefecture": "沖縄県",
+      "city": "宮古島市",
+      "region": "九州",
+      "operator": "宮古島市",
+      "lines": [
+        "宮古〜多良間航路"
+      ],
+      "lat": 24.805,
+      "lon": 125.282
+    },
+    {
+      "id": "tarama-port",
+      "name": "多良間港",
+      "type": "port",
+      "prefecture": "沖縄県",
+      "city": "多良間村",
+      "region": "九州",
+      "operator": "多良間海運",
+      "lines": [
+        "宮古〜多良間航路"
+      ],
+      "lat": 24.65,
+      "lon": 124.7
     }
   ],
   "routes": [
@@ -12839,6 +12867,66 @@
       "stops": [
         "motobu-port",
         "ie-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "nagasaki-port-access",
+      "name": "長崎駅〜長崎港アクセス",
+      "type": "bus",
+      "stops": [
+        "nagasaki-sta",
+        "nagasaki-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "sakaiminato-port-access",
+      "name": "境港駅〜境港アクセス",
+      "type": "bus",
+      "stops": [
+        "sakaiminato-sta",
+        "sakaiminato-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "ishigaki-port-access",
+      "name": "石垣島市街〜石垣港アクセス",
+      "type": "bus",
+      "stops": [
+        "ishigaki-area",
+        "ishigaki-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "naha-tomari-access",
+      "name": "県庁前〜泊港アクセス",
+      "type": "bus",
+      "stops": [
+        "naha-kencho-sta",
+        "naha-tomari-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "miyako-port-access",
+      "name": "宮古島市街〜平良港アクセス",
+      "type": "bus",
+      "stops": [
+        "miyakojima-area",
+        "miyako-hirara-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "miyako-tarama-ferry",
+      "name": "宮古〜多良間航路",
+      "type": "ferry",
+      "stops": [
+        "miyako-hirara-port",
+        "tarama-port"
       ],
       "speedClass": "local"
     }
