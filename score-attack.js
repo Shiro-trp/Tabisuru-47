@@ -36,51 +36,28 @@ function buildScoreMissionCandidates(difficulty,startNode){
   const attractions=startNode&&Number.isFinite(startNode.lat)&&Number.isFinite(startNode.lon)?allAttractions.filter(item=>distanceKm(startNode,item)<=reachKm):allAttractions;
   const candidates=[];
   if(difficulty==="easy"){
-    [...new Set(attractions.map(x=>x.region).filter(Boolean))].forEach(region=>{
-      if(attractions.filter(x=>x.region===region).length>=3)candidates.push({type:"region_attractions",key:"region:"+region,target:region,targetCount:3,title:region+"地方の観光地を3か所訪問",description:region+"地方の対象観光地を3か所訪問しよう。"});
+    [...new Set(attractions.map(item=>item.region).filter(Boolean))].forEach(region=>{
+      if(attractions.filter(item=>item.region===region).length>=3)candidates.push({type:"region_attractions",key:"region:"+region,target:region,targetCount:3,title:region+"地方の観光地を3つ訪問",description:region+"地方にある対象観光地を3か所訪問しよう。"});
     });
-    [...new Set(attractions.map(x=>x.prefecture).filter(Boolean))].forEach(prefecture=>{
-      if(attractions.filter(x=>x.prefecture===prefecture).length>=3)candidates.push({type:"prefecture_attractions",key:"prefecture:"+prefecture,target:prefecture,targetCount:3,title:prefecture+"の観光地を3か所訪問",description:prefecture+"内の対象観光地を3か所訪問しよう。"});
-    });
-    [...new Set(attractions.map(x=>x.region).filter(Boolean))].forEach(region=>{
-      const cities=new Set(attractions.filter(x=>x.region===region).map(x=>x.city));
-      if(cities.size>=3)candidates.push({type:"region_cities",key:"cities:"+region,target:region,targetCount:3,title:region+"地方の3つの街を訪問",description:region+"地方の異なる3つの街で観光しよう。"});
-    });
-  }else if(difficulty==="normal"){
-    [...new Set(attractions.map(x=>x.prefecture).filter(Boolean))].forEach(prefecture=>{
+  }
+  if(difficulty==="normal"){
+    [...new Set(attractions.map(item=>item.prefecture).filter(Boolean))].forEach(prefecture=>{
       let ramenCount=0;
       Object.values(placeDataByNodeId||{}).forEach(record=>{
         const node=transportNodes.find(item=>item.id===record.nodeId);
-        if(node&&node.prefecture===prefecture&&(!startNode||distanceKm(startNode,node)<=reachKm))ramenCount+=(record.restaurants||[]).filter(r=>r.cuisine==="ラーメン").length;
+        if(node&&node.prefecture===prefecture&&(!startNode||distanceKm(startNode,node)<=reachKm))ramenCount+=(record.restaurants||[]).filter(restaurant=>restaurant.cuisine==="ラーメン").length;
       });
-      if(ramenCount>=3)candidates.push({type:"prefecture_ramen",key:"ramen:"+prefecture,target:prefecture,targetCount:3,title:prefecture+"のラーメン店を3店舗訪問",description:prefecture+"内のラーメン店で食事を3回楽しもう。"});
+      if(ramenCount>=3)candidates.push({type:"prefecture_ramen",key:"ramen:"+prefecture,target:prefecture,targetCount:3,title:prefecture+"のラーメン店を3店舗訪問",description:prefecture+"内の異なるラーメン店を3店舗訪問しよう。"});
     });
-    [...new Set(attractions.map(x=>x.region).filter(Boolean))].forEach(region=>{
-      if(attractions.filter(x=>x.region===region).length>=5)candidates.push({type:"region_attractions",key:"region5:"+region,target:region,targetCount:5,title:region+"地方の観光地を5か所訪問",description:region+"地方の対象観光地を5か所訪問しよう。"});
-    });
-    [...new Set(attractions.map(x=>x.region).filter(Boolean))].forEach(region=>{
-      const prefectures=new Set(attractions.filter(x=>x.region===region).map(x=>x.prefecture));
-      if(prefectures.size>=3)candidates.push({type:"different_prefectures",key:"prefectures3:"+region,target:region,targetCount:3,title:region+"地方の3県を巡る",description:region+"地方の異なる3つの都道府県で観光しよう。"});
-    });
-  }else{
-    [...new Set(attractions.map(x=>x.region).filter(Boolean))].forEach(region=>{
-      if(attractions.filter(x=>x.region===region).length>=6)candidates.push({type:"region_attractions",key:"hard-region6:"+region,target:region,targetCount:6,title:region+"地方の観光地を6か所訪問",description:region+"地方の対象観光地を6か所訪問しよう。"});
-    });
-    const reachableRegions=new Set(attractions.map(x=>x.region).filter(Boolean));
-    if(reachableRegions.size>=3)candidates.push({type:"different_regions",key:"regions3:"+[...reachableRegions].sort().join(","),targetCount:3,title:"3つの地方を巡る",description:"異なる3つの地方で観光地を訪問しよう。"});
-    const iconicCount=attractions.filter(x=>x.source==="curated").length;
-    if(iconicCount>=5)candidates.push({type:"iconic_attractions",key:"iconic5:"+[...new Set(attractions.map(x=>x.region))].sort().join(","),targetCount:5,title:"名所・名景を5か所訪問",description:"各地を代表する名所を5か所訪問しよう。"});
+  }
+  if(difficulty==="hard"){
     transportRoutes.filter(route=>route.type==="rail"&&Array.isArray(route.stops)&&route.stops.length>=4&&route.stops.length<=8).forEach(route=>{
       const nodes=route.stops.map(id=>transportNodes.find(node=>node.id===id));
       if(nodes.some(node=>!node||node.type!=="station"))return;
       if(startNode&&nodes.every(node=>distanceKm(startNode,node)>300))return;
       const total=nodes.slice(1).reduce((sum,node,index)=>sum+distanceKm(nodes[index],node),0);
-      if(total<=650)candidates.push({type:"line_stations",key:"line:"+route.id,target:route.id,targetName:route.name,stationIds:route.stops.slice(),targetCount:route.stops.length,title:route.name+"の全駅に立ち寄る",description:"対象路線の"+route.stops.length+"駅すべてに立ち寄ろう。"});
-    });
-  }
-  if(difficulty==="hard"&&candidates.length===0){
-    [...new Set(attractions.map(x=>x.region).filter(Boolean))].forEach(region=>{
-      if(attractions.filter(x=>x.region===region).length>=6)candidates.push({type:"region_attractions",key:"hard-region6:"+region,target:region,targetCount:6,title:region+"地方の観光地を6か所訪問",description:region+"地方の対象観光地を6か所訪問しよう。"});
+      if(total>650)return;
+      candidates.push({type:"line_stations",key:"line:"+route.id,target:route.id,targetName:route.name,stationIds:route.stops.slice(),targetCount:route.stops.length,title:route.name+"の全駅に立ち寄る",description:"対象路線の"+route.stops.length+"駅すべてに立ち寄ろう。"});
     });
   }
   return candidates;
@@ -113,6 +90,7 @@ function initializeScoreAttack(startNode){
   demoGame.scoreDestinationPool=candidates.map(item=>item.id);
   demoGame.scoreCompletedDestinations=[];
   demoGame.scoreMissions=[];
+  demoGame.scoreMissionHistory=[];
   demoGame.scoreDestinations=pickScoreTargets(distant.length>=3?distant:candidates,3);
   demoGame.scoreMissions.push(createScoreMission("easy",startNode),createScoreMission("easy",startNode),createScoreMission("normal",startNode),createScoreMission("normal",startNode),createScoreMission("hard",startNode));
   demoGame.scoreMissions=demoGame.scoreMissions.filter(Boolean);
