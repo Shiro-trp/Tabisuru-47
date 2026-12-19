@@ -482,7 +482,7 @@ const transportServicesReady = fetch("data/transport-services.json?v=20261220-14
   });
 
 let placeDataByNodeId = {};
-const placesDataReady = fetch("data/places.json?v=20261220-9")
+const placesDataReady = fetch("data/places.json?v=20261220-10")
   .then(response => {
     if (!response.ok) throw new Error("施設データを読み込めませんでした");
     return response.json();
@@ -1718,22 +1718,45 @@ function getLodgingOptionsForNode(node) {
   };
   const options=[];
   if(isCapital){
-    options.push({...base,name:(city||node.name)+"のシティホテル",lodgingType:"シティホテル",cost:12500,description:"県庁所在地の中心部にあるシティホテル。就寝・起床時刻を設定できます。"});
-    options.push({...base,id:"lodging:"+node.id+":business",name:(city||node.name)+"のビジネスホテル",lodgingType:"ビジネスホテル",cost:7500,description:"出張や短期滞在にも便利なビジネスホテル。"});
+    options.push({...base,name:(city||node.name)+"のシティホテル",lodgingType:"シティホテル",cost:9000,description:"県庁所在地の中心部にあるシティホテル。就寝・起床時刻を設定できます。"});
+    options.push({...base,id:"lodging:"+node.id+":business",name:(city||node.name)+"のビジネスホテル",lodgingType:"ビジネスホテル",cost:6500,description:"出張や短期滞在にも便利なビジネスホテル。"});
   }else if(isTourismHub){
-    options.push({...base,name:(city||node.name)+"の旅館",lodgingType:"旅館",cost:11500,description:"地域の観光を楽しむ旅行者向けの旅館。就寝・起床時刻を設定できます。"});
+    options.push({...base,name:(city||node.name)+"の旅館",lodgingType:"旅館",cost:9000,description:"地域の観光を楽しむ旅行者向けの旅館。就寝・起床時刻を設定できます。"});
   }else{
     options.push({...base,name:(city||node.name)+"のビジネスホテル",lodgingType:"ビジネスホテル",cost:6800,description:"駅や交通拠点から利用しやすい標準的なビジネスホテル。就寝・起床時刻を設定できます。"});
   }
   if(isPremium){
-    options.push({...base,id:"lodging:"+node.id+":premium",name:(city||node.name)+"の高級旅館",lodgingType:"高級旅館",cost:28000,description:"温泉地や有名観光地で特別な滞在を楽しめる高級旅館。"});
+    options.push({...base,id:"lodging:"+node.id+":premium",name:(city||node.name)+"の高級旅館",lodgingType:"高級旅館",cost:10000,description:"温泉地や有名観光地で特別な滞在を楽しめる高級旅館。"});
   }
   return options;
 }
 
+function isJapanesePublicHoliday(date) {
+  const year=date.getUTCFullYear(),month=date.getUTCMonth()+1,day=date.getUTCDate();
+  const fixed=new Set(["1-1","2-11","2-23","4-29","5-3","5-4","5-5","8-11","11-3","11-23"]);
+  const nthMonday=(m,n)=>{const first=new Date(Date.UTC(year,m-1,1)).getUTCDay();return 1+((8-first)%7)+(n-1)*7;};
+  const equinox=(m)=>m===3?Math.floor(20.8431+0.242194*(year-1980)-Math.floor((year-1980)/4)):Math.floor(23.2488+0.242194*(year-1980)-Math.floor((year-1980)/4));
+  const base=new Set(fixed);
+  base.add("1-"+nthMonday(1,2));
+  base.add("7-"+nthMonday(7,3));
+  base.add("9-"+nthMonday(9,3));
+  base.add("10-"+nthMonday(10,2));
+  base.add("3-"+equinox(3));
+  base.add("9-"+equinox(9));
+  const key=month+"-"+day;
+  if(base.has(key))return true;
+  const current=new Date(Date.UTC(year,month-1,day));
+  const prev=new Date(Date.UTC(year,month-1,day-1));
+  const next=new Date(Date.UTC(year,month-1,day+1));
+  const prevKey=(prev.getUTCMonth()+1)+"-"+prev.getUTCDate();
+  const nextKey=(next.getUTCMonth()+1)+"-"+next.getUTCDate();
+  if(current.getUTCDay()===1&&prev.getUTCDay()===0&&base.has(prevKey))return true;
+  if(base.has(prevKey)&&base.has(nextKey))return true;
+  return false;
+}
 function isWeekendOrHoliday(date=currentGameDate()) {
   const day=date.getUTCDay();
-  return day===0||day===6;
+  return day===0||day===6||isJapanesePublicHoliday(date);
 }
 function getLodgingRates(place) {
   const weekdayCost=Math.max(0,Number(place.weekdayCost??place.cost)||0);
