@@ -689,6 +689,20 @@ function renderGameFrame(title, body, backLabel="駅に戻る", backAction=rende
   showSubScreen('<div class="game-topbar"><div><span class="game-eyebrow">TABISURU 47 · '+title+'</span><h1>'+title+'</h1></div><div class="game-clock">'+gameIcon("clock",17)+' '+gameDateLabel()+' '+gameTime()+'</div></div>'+body+'<div class="game-footer"><button class="game-quiet-button" id="game-back">'+gameIcon("back",17)+backLabel+'</button></div>');
   const back=$("#game-back"); if(back) back.addEventListener("click",backAction);
 }
+function beginTravelAnimation({from,to,mode="rail",minutes=0,detail=""},onArrive) {
+  const vehicle=({rail:"🚆",shinkansen:"🚄",bus:"🚌",ferry:"🚢",flight:"✈️",taxi:"🚕"})[mode]||"🚆";
+  const modeName=({rail:"鉄道",shinkansen:"新幹線",bus:"バス",ferry:"船",flight:"飛行機",taxi:"タクシー"})[mode]||"移動";
+  const body='<section class="travel-animation" role="status" aria-live="polite">'+
+    '<p class="travel-animation-kicker">'+modeName+'で移動中</p>'+
+    '<div class="travel-animation-route"><div class="travel-animation-place"><span class="travel-animation-pin">●</span><strong>'+escapeGameText(from)+'</strong><small>出発</small></div>'+
+    '<div class="travel-animation-track"><span class="travel-animation-line"></span><span class="travel-animation-vehicle" aria-hidden="true">'+vehicle+'</span></div>'+
+    '<div class="travel-animation-place destination"><span class="travel-animation-pin">●</span><strong>'+escapeGameText(to)+'</strong><small>到着予定</small></div></div>'+
+    '<div class="travel-animation-info"><strong>約'+Math.max(1,Math.round(minutes))+'分</strong>'+(detail?'<span>'+escapeGameText(detail)+'</span>':"")+'</div>'+
+    '<p class="travel-animation-caption">車窓の景色を楽しみながら、目的地へ向かっています…</p>'+
+    '<div class="travel-animation-progress"><span></span></div></section>';
+  renderGameFrame("移動中",body);
+  window.setTimeout(()=>{if(typeof onArrive==="function")onArrive();},3200);
+}
 function renderStatusBar() {
   return '<div class="travel-status"><div><span>所持金</span><strong>¥'+demoGame.money.toLocaleString("ja-JP")+'</strong></div><div><span>体力</span><strong>'+gameIcon("heart",15)+' '+demoGame.stamina+'/100</strong></div><div><span>満腹度</span><strong>'+gameIcon("meal",15)+' '+demoGame.fullness+'/10</strong></div></div>';
 }
@@ -720,12 +734,14 @@ function renderTaxiScreen() {
  renderGameFrame("タクシーを呼ぶ",'<div class="game-panel"><p>現在地：<strong>'+escapeGameText(current?.name||demoGame.station.name)+'</strong></p><p>半径50km以内の駅・観光拠点・空港・港まで、時間帯を問わず利用できます。</p><p class="muted">料金は距離に応じて変動し、最大7,500円です。配車待ち時間はありません。</p></div>'+(cards?'<div class="route-list">'+cards+'</div>':'<div class="game-panel"><p>50km圏内に利用できる拠点がありません。</p></div>'));
  document.querySelectorAll("[data-taxi-target]").forEach(button=>button.addEventListener("click",()=>{
   const item=targets[Number(button.dataset.taxiTarget)];if(!item||demoGame.money<item.fare)return;
-  demoGame.money-=item.fare;
-  if(state.mode==="flag")demoGame.flagTransportCost=(demoGame.flagTransportCost||0)+item.fare;
-  advanceGame(item.minutes,{travelMinutes:item.minutes,distanceKm:item.km});
-  const n=item.node;demoGame.station={id:n.id,name:n.name,prefecture:n.prefecture,city:n.city,region:n.region,type:n.type==="station"?"駅":n.type==="airport"?"空港":n.type==="destination"?"観光拠点":"港",lines:n.lines||[],walkAreas:n.walkAreas||[],nearbyPlaces:n.nearbyPlaces||[],spots:n.spots||[]};
-  recordScoreStationVisit(n);
-  demoGame.lastTaxi={from:current.name,to:n.name,km:item.km,fare:item.fare,minutes:item.minutes};saveCurrentTrip();renderStationScreen();
+  beginTravelAnimation({from:current.name,to:item.node.name,mode:"taxi",minutes:item.minutes,detail:"距離 約"+item.km.toFixed(1)+"km"},()=>{
+    demoGame.money-=item.fare;
+    if(state.mode==="flag")demoGame.flagTransportCost=(demoGame.flagTransportCost||0)+item.fare;
+    advanceGame(item.minutes,{travelMinutes:item.minutes,distanceKm:item.km});
+    const n=item.node;demoGame.station={id:n.id,name:n.name,prefecture:n.prefecture,city:n.city,region:n.region,type:n.type==="station"?"駅":n.type==="airport"?"空港":n.type==="destination"?"観光拠点":"港",lines:n.lines||[],walkAreas:n.walkAreas||[],nearbyPlaces:n.nearbyPlaces||[],spots:n.spots||[]};
+    recordScoreStationVisit(n);
+    demoGame.lastTaxi={from:current.name,to:n.name,km:item.km,fare:item.fare,minutes:item.minutes};saveCurrentTrip();renderStationScreen();
+  });
  }));
 }
 
@@ -1285,19 +1301,22 @@ function confirmJourney(journey) {
   const button=$("#confirm-board");
   if(demoGame.money<fare){button.insertAdjacentHTML("afterend",'<p class="muted">所持金が足りません。</p>');return;}
   button.addEventListener("click",()=>{
-    demoGame.money-=fare;
-    if(state.mode==="flag")demoGame.flagTransportCost=(demoGame.flagTransportCost||0)+fare;
-    advanceGame(waitMinutes+minutes,{waitMinutes,travelMinutes:minutes,distanceKm:journey.km});
-    demoGame.station={
-      id:destination.id,name:destination.name,prefecture:destination.prefecture,
-      city:destination.city,region:destination.region,
-      type:destination.type==="station"?"駅":destination.type==="airport"?"空港":destination.type==="destination"?"観光拠点":"港",
-      lines:destination.lines||[],walkAreas:destination.walkAreas||[],
-      nearbyPlaces:destination.nearbyPlaces||[],spots:destination.spots||[]
-    };
-    recordScoreStationVisit(destination);
-    saveCurrentTrip();
-    renderStationScreen();
+    const fromName=demoGame.station.name;
+    beginTravelAnimation({from:fromName,to:destination.name,mode:type,minutes,detail:waitMinutes>0?"発車待ち約"+waitMinutes+"分を含む":"乗車時間"},()=>{
+      demoGame.money-=fare;
+      if(state.mode==="flag")demoGame.flagTransportCost=(demoGame.flagTransportCost||0)+fare;
+      advanceGame(waitMinutes+minutes,{waitMinutes,travelMinutes:minutes,distanceKm:journey.km});
+      demoGame.station={
+        id:destination.id,name:destination.name,prefecture:destination.prefecture,
+        city:destination.city,region:destination.region,
+        type:destination.type==="station"?"駅":destination.type==="airport"?"空港":destination.type==="destination"?"観光拠点":"港",
+        lines:destination.lines||[],walkAreas:destination.walkAreas||[],
+        nearbyPlaces:destination.nearbyPlaces||[],spots:destination.spots||[]
+      };
+      recordScoreStationVisit(destination);
+      saveCurrentTrip();
+      renderStationScreen();
+    });
   });
 }
 const demoRegions = [
