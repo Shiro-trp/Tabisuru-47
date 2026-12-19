@@ -568,3 +568,13 @@ body:has(.sub-content .prefecture-map-wrap){overflow:hidden}
  .sub-content:has(.prefecture-map-wrap) #map-prefecture-picker svg{max-height:calc(100dvh - 195px)}
  .sub-content:has(.prefecture-map-wrap) #map-prefecture-detail svg{max-height:calc(100dvh - 220px)}
 }
+
+
+/* Smaller hub dots and map-only touch gestures. */
+.transport-map-marker circle{r:1.45px}
+.prefecture-map svg,
+.prefecture-map--national svg,
+.start-detail-map .prefecture-map--detail svg,
+#map-prefecture-picker svg,
+#national-mode-map svg,
+#map-prefecture-detail svg{touch-action:none;-webkit-user-select:none;user-select:none}
