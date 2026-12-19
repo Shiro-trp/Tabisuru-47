@@ -186,7 +186,7 @@ function finishScoreAttack(status){
   if(state.mode!=="score"||demoGame.scoreFinished)return;
   demoGame.scoreFinished=true;
   demoGame.scoreStatus=status;
-  const record={id:"score-"+Date.now(),finishedAt:new Date().toISOString(),status:status,score:Number(demoGame.score)||0,days:Number(state.settings.days)||5,money:Number(demoGame.money)||0,visitedCount:(demoGame.visitedPlaces||[]).length,startNode:demoGame.startNodeId,finalNode:demoGame.station?.id,elapsedMinutes:Math.max(0,demoGame.minutes-(Number(demoGame.scoreStartedAt)||0)),visitedPlaces:(demoGame.visitedPlaces||[]).slice(),visitedStations:(demoGame.scoreVisitedStations||[]).slice(),visitedRestaurants:(demoGame.scoreVisitedRestaurants||[]).slice(),completedDestinations:(demoGame.scoreCompletedDestinations||[]).slice(),missionHistory:(demoGame.scoreMissionHistory||[]).slice(),retired:status==="retired"};
+  const record={id:"score-"+Date.now(),finishedAt:new Date().toISOString(),status:status,score:Number(demoGame.score)||0,days:Number(state.settings.days)||5,money:Number(demoGame.money)||0,visitedCount:(demoGame.visitedPlaces||[]).length,startNode:demoGame.startNodeId,finalNode:demoGame.station?.id,elapsedMinutes:Math.max(0,demoGame.minutes-(Number(demoGame.scoreStartedAt)||0)),visitedPlaces:(demoGame.visitedPlaces||[]).slice(),visitedStations:(demoGame.scoreVisitedStations||[]).slice(),visitedRestaurants:(demoGame.scoreVisitedRestaurants||[]).slice(),visitedRestaurantCount:(demoGame.scoreVisitedRestaurants||[]).length,visitedStationCount:(demoGame.scoreVisitedStations||[]).length,completedMissionCount:(demoGame.scoreMissionHistory||[]).length,completedDestinations:(demoGame.scoreCompletedDestinations||[]).slice(),missionHistory:(demoGame.scoreMissionHistory||[]).slice(),retired:status==="retired"};
   try{
     const records=JSON.parse(localStorage.getItem(SCORE_RECORDS_KEY)||"[]");
     records.push(record);
@@ -198,8 +198,9 @@ function finishScoreAttack(status){
   const title=status==="retired"?"スコアアタックをリタイアしました":status==="exhausted"?"体力切れでゲームオーバー":"スコアアタック終了！";
   const label=status==="retired"?"RETIRED":status==="exhausted"?"GAME OVER":"TIME UP";
   const explanation=status==="retired"?"途中リタイアとして記録しました。":status==="exhausted"?"体力が0になったため、旅行は強制終了しました。":"設定した旅行日数が終了しました。";
+  const missionRows=record.missionHistory.map(item=>'<li>'+escapeGameText(item.title)+'（+'+Number(item.points||0).toLocaleString("ja-JP")+'pt）</li>').join("");
   setTimeout(()=>{
-    renderGameFrame(title,'<div class="game-panel score-result-panel"><span class="mission-tag">'+label+'</span><h2>'+record.score.toLocaleString("ja-JP")+' pt</h2><p>旅行日数：'+record.days+'日</p><p>訪問した観光地：'+record.visitedCount+'か所</p><p>残金：¥'+record.money.toLocaleString("ja-JP")+'</p><p>'+explanation+'</p><button class="game-main-button" id="score-result-home" type="button">タイトル画面へ</button></div>',"タイトル画面へ",goHome);
+    renderGameFrame(title,'<div class="game-panel score-result-panel"><span class="mission-tag">'+label+'</span><h2>'+record.score.toLocaleString("ja-JP")+' pt</h2><p>旅行日数：'+record.days+'日</p><p>訪問した観光地：'+record.visitedCount+'か所</p><p>立ち寄った駅・拠点：'+record.visitedStationCount+'か所</p><p>利用した飲食店：'+record.visitedRestaurantCount+'店舗</p><p>達成ミッション：'+record.completedMissionCount+'件</p><p>残金：¥'+record.money.toLocaleString("ja-JP")+'</p><p>'+explanation+'</p>'+(missionRows?'<details><summary>達成したミッション</summary><ul>'+missionRows+'</ul></details>':'')+'<button class="game-main-button" id="score-result-home" type="button">タイトル画面へ</button></div>',"タイトル画面へ",goHome);
     $("#score-result-home").addEventListener("click",goHome);
   },0);
 }
