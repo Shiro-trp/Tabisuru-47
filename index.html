@@ -18,10 +18,28 @@
   <script src="score-attack.js?v=20261219-8" defer></script>
   <script>
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(error => {
+      window.addEventListener("load", async () => {
+        try {
+          const registration = await navigator.serviceWorker.register("./sw.js", {
+            updateViaCache: "none"
+          });
+
+          // Check for a newly published worker whenever the app is opened.
+          registration.update().catch(error => {
+            console.warn("Service Worker update check failed:", error);
+          });
+
+          // A newly activated worker takes control immediately; reload once
+          // so the page also uses the newly published app files.
+          let refreshing = false;
+          navigator.serviceWorker.addEventListener("controllerchange", () => {
+            if (refreshing) return;
+            refreshing = true;
+            window.location.reload();
+          });
+        } catch (error) {
           console.error("Service Worker registration failed:", error);
-        });
+        }
       });
     }
   </script>
