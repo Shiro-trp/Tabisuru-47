@@ -1077,10 +1077,33 @@ function serviceBadgeClass(kind){if(kind==="limited-express"||kind==="shinkansen
 function renderDetailedTimetable(){
  const current=getCurrentNode();if(!current){renderTimetable();return;}
  const services=getTimetableServices().filter(s=>s.stops?.includes(current.id)),groups=new Map();
+ // 在来線は路線系統ごとに上下ホームを分ける。特急は走行する在来線系統のホームを共用する。
+ const platformLineAliases={
+  "limited-azusa-route":"chuo-kanto","limited-hitachi-route":"joban-kanto","limited-shinano-route":"chuo-tokai",
+  "limited-hida-route":"takayama-line","limited-inaho-route":"uetsu","limited-shirasagi-route":"tokaido-sanyo-mainline",
+  "limited-thunderbird-route":"tokaido-sanyo-mainline","limited-nanki-route":"mie-kisei-line","limited-kuroshio-route":"mie-kisei-line",
+  "limited-yakumo-route":"hakubi-line","limited-superhakuto-route":"sanin-line","limited-shiokaze-route":"yosan-line",
+  "limited-nanpu-route":"dosan-line","limited-sonic-route":"nippo-line","limited-nichirin-route":"nippo-line",
+  "limited-kirishima-route":"nippo-line","limited-relay-kamome-route":"nagasaki-line","limited-midori-route":"sasebo-line",
+  "limited-hashidate-route":"sanin-line","limited-inaji-route":"iida-line"
+ };
+ const platformLineKey=service=>platformLineAliases[service.routeId]||service.routeId;
+ const railLineKeys=[...new Set(services.filter(s=>serviceMode(s)==="rail"&&s.stops.indexOf(current.id)<s.stops.length-1).map(platformLineKey))].sort((a,b)=>{
+  const an=transportRoutes.find(r=>r.id===a)?.name||a,bn=transportRoutes.find(r=>r.id===b)?.name||b;
+  return an.localeCompare(bn,"ja");
+ });
+ const terminalPlatform=railLineKeys.length*2+1;
  services.forEach(service=>{
   const from=service.stops.indexOf(current.id);if(from<0||from>=service.stops.length-1)return;
-  const mode=serviceMode(service),direction=serviceDirection(service),terminal=from===0;
-  const platform=mode==="shinkansen"?(direction==="out"?11:12):(terminal?3:(direction==="out"?1:2));
+  const mode=serviceMode(service),direction=serviceDirection(service),route=transportRoutes.find(r=>r.id===service.routeId);
+  let platform;
+  if(mode==="shinkansen")platform=direction==="out"?11:12;
+  else if(mode==="rail"){
+   const routeStops=route?.stops||[];
+   const isLineTerminal=routeStops[0]===current.id||routeStops[routeStops.length-1]===current.id;
+   const lineIndex=railLineKeys.indexOf(platformLineKey(service));
+   platform=isLineTerminal?terminalPlatform:lineIndex*2+(direction==="out"?1:2);
+  }else platform=from===0?3:(direction==="out"?1:2);
   const key=mode+":"+platform;if(!groups.has(key))groups.set(key,{mode,platform,departures:[]});
   let cursor=demoGame.minutes;for(let i=0;i<4;i++){const next=getNextDeparture(service,from,cursor);if(!next)break;groups.get(key).departures.push({service,...next,terminal:transportNodes.find(n=>n.id===service.stops[service.stops.length-1])});cursor=next.departure+1;}
  });
