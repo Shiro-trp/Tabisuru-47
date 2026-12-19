@@ -211,15 +211,16 @@ function finishScoreAttack(status){
   tripInProgress=false;
   localStorage.removeItem(SAVE_KEY);
   updateResumeButton();
-  const title=status==="retired"?"スコアアタックをリタイアしました":"スコアアタック終了！";
-  const label=status==="retired"?"RETIRED":"TIME UP";
-  const explanation=status==="retired"?"途中リタイアとして記録しました。":"設定した旅行日数が終了しました。";
+  const title=status==="retired"?"スコアアタックをリタイアしました":status==="exhausted"?"体力切れでゲームオーバー":"スコアアタック終了！";
+  const label=status==="retired"?"RETIRED":status==="exhausted"?"GAME OVER":"TIME UP";
+  const explanation=status==="retired"?"途中リタイアとして記録しました。":status==="exhausted"?"体力が0になったため、旅行は強制終了しました。":"設定した旅行日数が終了しました。";
   setTimeout(()=>{
     renderGameFrame(title,'<div class="game-panel score-result-panel"><span class="mission-tag">'+label+'</span><h2>'+record.score.toLocaleString("ja-JP")+' pt</h2><p>旅行日数：'+record.days+'日</p><p>訪問した観光地：'+record.visitedCount+'か所</p><p>残金：¥'+record.money.toLocaleString("ja-JP")+'</p><p>'+explanation+'</p><button class="game-main-button" id="score-result-home" type="button">タイトル画面へ</button></div>',"タイトル画面へ",goHome);
     $("#score-result-home").addEventListener("click",goHome);
   },0);
 }
 function checkScoreAttackDeadline(){
+  if(state.mode==="score"&&!demoGame.scoreFinished&&demoGame.gameOver){finishScoreAttack("exhausted");return true;}
   if(state.mode==="score"&&!demoGame.scoreFinished&&Number.isFinite(demoGame.scoreDeadline)&&demoGame.minutes>=demoGame.scoreDeadline){
     finishScoreAttack("completed");
     return true;
@@ -236,7 +237,7 @@ async function renderScoreRecords(){
   const attractionNames=new Map(getScoreAttractionPool().map(item=>[item.id,item.name]));
   const cards=records.map(record=>{
     const date=record.finishedAt?new Date(record.finishedAt).toLocaleString("ja-JP"):"日時不明";
-    const status=record.retired?"途中リタイア":"完走";
+    const status=record.retired?"途中リタイア":record.status==="exhausted"?"体力切れ":"完走";
     const visited=(record.visitedPlaces||[]).map(id=>attractionNames.get(id)||id);
     const stations=(record.visitedStations||[]).map(id=>transportNodes.find(node=>node.id===id)?.name||id);
     return '<article class="game-panel score-record-card"><div class="score-panel-heading"><div><span class="mission-tag">'+status+'</span><h2>'+Number(record.score||0).toLocaleString("ja-JP")+' pt</h2></div><strong>'+Number(record.days||0)+'日間</strong></div><p>'+date+'</p><p>開始：'+escapeGameText(transportNodes.find(node=>node.id===record.startNode)?.name||record.startNode||"不明")+' ／ 最終地点：'+escapeGameText(transportNodes.find(node=>node.id===record.finalNode)?.name||record.finalNode||"不明")+'</p><p>観光地 '+Number(record.visitedCount||0)+'か所 ／ 残金 ¥'+Number(record.money||0).toLocaleString("ja-JP")+'</p><details><summary>旅行の詳細を表示</summary><h3>訪問した観光地</h3><p>'+escapeGameText(visited.join("、")||"記録なし")+'</p><h3>立ち寄った駅</h3><p>'+escapeGameText(stations.join("、")||"記録なし")+'</p><h3>達成したミッション</h3><ul>'+((record.missionHistory||[]).map(item=>'<li>'+escapeGameText(item.title)+'（+'+Number(item.points||0).toLocaleString("ja-JP")+'pt）</li>').join("")||"<li>なし</li>")+'</ul></details></article>';
@@ -268,7 +269,7 @@ async function renderScoreRanking(){
     const retired=Boolean(record.retired||record.status==="retired");
     const date=record.finishedAt?new Date(record.finishedAt).toLocaleDateString("ja-JP"):"日時不明";
     const start=transportNodes.find(node=>node.id===record.startNode)?.name||record.startNode||"不明";
-    return '<article class="game-panel score-record-card ranking-record-card"><div class="score-panel-heading"><div><span class="mission-tag">'+(retired?"途中リタイア":"完走")+'</span><h2><span class="ranking-place">'+(index+1)+'位</span> '+Number(record.score||0).toLocaleString("ja-JP")+' pt</h2></div><strong>'+Number(record.days||0)+'日間</strong></div><p>'+date+' ／ 開始：'+escapeGameText(start)+'</p><p>観光地 '+Number(record.visitedCount||0)+'か所 ／ 残金 ¥'+Number(record.money||0).toLocaleString("ja-JP")+'</p></article>';
+    return '<article class="game-panel score-record-card ranking-record-card"><div class="score-panel-heading"><div><span class="mission-tag">'+(retired?"途中リタイア":record.status==="exhausted"?"体力切れ":"完走")+'</span><h2><span class="ranking-place">'+(index+1)+'位</span> '+Number(record.score||0).toLocaleString("ja-JP")+' pt</h2></div><strong>'+Number(record.days||0)+'日間</strong></div><p>'+date+' ／ 開始：'+escapeGameText(start)+'</p><p>観光地 '+Number(record.visitedCount||0)+'か所 ／ 残金 ¥'+Number(record.money||0).toLocaleString("ja-JP")+'</p></article>';
   }).join("");
   const best=ranked.length?Number(ranked[0].score||0).toLocaleString("ja-JP")+" pt":"—";
   showSubScreen('<h1>ランキング</h1><p class="muted">この端末に保存されたスコアアタックの上位20件です。</p><div class="game-panel ranking-summary"><span>自己ベスト</span><strong>'+best+'</strong><small>記録 '+records.length+'件</small></div>'+(cards?'<div class="score-record-list">'+cards+'</div>':'<div class="panel"><p>ランキングはまだありません。スコアアタックに挑戦して記録を作ろう！</p></div>'));
