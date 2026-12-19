@@ -221,7 +221,8 @@ function checkScoreAttackDeadline(){
 }
 
 
-function renderScoreRecords(){
+async function renderScoreRecords(){
+  await Promise.all([transportNodesReady,placesDataReady]);
   let records=[];
   try{records=JSON.parse(localStorage.getItem(SCORE_RECORDS_KEY)||"[]");}catch(error){records=[];}
   records=records.slice().reverse();
