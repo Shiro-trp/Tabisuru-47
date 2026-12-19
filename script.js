@@ -422,7 +422,7 @@ function setSeasonalBackground() {
 }
 
 document.querySelectorAll("[data-mode]").forEach(button=>button.addEventListener("click",()=>openMode(button.dataset.mode)));
-$("#ranking-open").addEventListener("click",()=>showSubScreen(`<h1>${t("ranking")}</h1><div class="panel"><p>${t("rankingEmpty")}</p></div>`));
+$("#ranking-open").addEventListener("click",()=>renderScoreRanking());
 $("#records-open").addEventListener("click",()=>renderScoreRecords());
 $("#back-home").addEventListener("click",()=>{ if(tripInProgress){ $("#game-menu-dialog").showModal(); } else { goHome(); } });
 $("#game-menu-close").addEventListener("click",()=>$("#game-menu-dialog").close());
