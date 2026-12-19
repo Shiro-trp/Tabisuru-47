@@ -295,7 +295,6 @@ function renderConfirmation() {
   }
   if(state.mode==="score"){
     rows.push([t("selectedDays"),s.days+" "+t("daysUnit")]);
-    rows.push([t("selectedMoney"),"¥"+(s.days===3?100000:s.days===7?300000:200000).toLocaleString("ja-JP")]);
   }
   showSubScreen(`
     <div class="setup-progress">${t("step3")}</div>
