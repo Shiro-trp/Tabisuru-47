@@ -17,7 +17,14 @@ function pickScoreTargets(pool,count,excludeIds=[]){
   const excluded=new Set(excludeIds);
   const candidates=pool.filter(item=>!excluded.has(item.id));
   const chosen=[];
-  while(chosen.length<count&&candidates.length)chosen.push(candidates.splice(Math.floor(Math.random()*candidates.length),1)[0]);
+  while(chosen.length<count&&candidates.length){
+    const usedPrefectures=new Set(chosen.map(item=>item.prefecture));
+    const distinct=candidates.filter(item=>!usedPrefectures.has(item.prefecture));
+    const pool=distinct.length?distinct:candidates;
+    const selected=pool[Math.floor(Math.random()*pool.length)];
+    chosen.push(selected);
+    candidates.splice(candidates.findIndex(item=>item.id===selected.id),1);
+  }
   return chosen;
 }
 function buildScoreMissionCandidates(difficulty,startNode){
