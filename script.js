@@ -1379,6 +1379,13 @@ function loadPrefectureSvg(containerId, selectedPrefecture=null, onSelect=null, 
     .catch(error=>{container.textContent=error.message;});
 }
 
+function transportMapPoint(map,node){
+ const path=[...map.querySelectorAll('[data-prefecture="'+node.prefecture+'"]')].find(p=>node.lon>=Number(p.dataset.minLon)&&node.lon<=Number(p.dataset.maxLon)&&node.lat>=Number(p.dataset.minLat)&&node.lat<=Number(p.dataset.maxLat));
+ if(!path)return null;
+ const b=path.getBBox(),x0=Number(path.dataset.minLon),x1=Number(path.dataset.maxLon),y0=Number(path.dataset.minLat),y1=Number(path.dataset.maxLat);
+ if(![x0,x1,y0,y1].every(Number.isFinite)||x1===x0||y1===y0)return null;
+ return {x:b.x+(node.lon-x0)/(x1-x0)*b.width,y:b.y+(y1-node.lat)/(y1-y0)*b.height};
+}
 function renderTransportMapHome(){
  renderGameFrame("交通ネットワークマップ",'<p class="game-lead">表示する交通ネットワークを選択してください。</p><div class="transport-map-choices"><button class="transport-map-choice" id="map-land"><strong>バス＆鉄道マップ</strong><small>都道府県ごとに鉄道・バス路線を確認</small></button><button class="transport-map-choice" id="map-sea"><strong>航路マップ</strong><small>全国の港とフェリー航路</small></button><button class="transport-map-choice" id="map-air"><strong>空路マップ</strong><small>全国の空港と航空路線</small></button></div>');
  $("#map-land").addEventListener("click",renderRailBusPrefecturePicker);
