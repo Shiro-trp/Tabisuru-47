@@ -41,22 +41,28 @@ function buildScoreMissionCandidates(difficulty,startNode){
     });
   }
   if(difficulty==="normal"){
-    [...new Set(attractions.map(item=>item.prefecture).filter(Boolean))].forEach(prefecture=>{
-      let ramenCount=0;
+    const eligibleNodes=transportNodes.filter(node=>
+      node.prefecture&&(!startNode||distanceKm(startNode,node)<=reachKm)
+    );
+    [...new Set(eligibleNodes.map(node=>node.prefecture))].forEach(prefecture=>{
+      const restaurantIds=new Set();
       Object.values(placeDataByNodeId||{}).forEach(record=>{
         const node=transportNodes.find(item=>item.id===record.nodeId);
-        if(node&&node.prefecture===prefecture&&(!startNode||distanceKm(startNode,node)<=reachKm))ramenCount+=(record.restaurants||[]).filter(restaurant=>restaurant.cuisine==="ラーメン").length;
+        if(!node||node.prefecture!==prefecture||startNode&&distanceKm(startNode,node)>reachKm)return;
+        (record.restaurants||[]).filter(restaurant=>restaurant.cuisine==="ラーメン").forEach(restaurant=>{
+          restaurantIds.add(record.nodeId+":"+restaurant.id);
+        });
       });
-      if(ramenCount>=3)candidates.push({type:"prefecture_ramen",key:"ramen:"+prefecture,target:prefecture,targetCount:3,title:prefecture+"のラーメン店を3店舗訪問",description:prefecture+"内の異なるラーメン店を3店舗訪問しよう。"});
+      if(restaurantIds.size>=3)candidates.push({type:"prefecture_ramen",key:"ramen:"+prefecture,target:prefecture,targetCount:3,title:prefecture+"のラーメン店を3店舗訪問",description:prefecture+"内の異なるラーメン店を3店舗訪問しよう。"});
     });
   }
   if(difficulty==="hard"){
-    transportRoutes.filter(route=>route.type==="rail"&&Array.isArray(route.stops)&&route.stops.length>=4&&route.stops.length<=8).forEach(route=>{
+    transportRoutes.filter(route=>route.type==="rail"&&Array.isArray(route.stops)&&route.stops.length>=4&&route.stops.length<=12).forEach(route=>{
       const nodes=route.stops.map(id=>transportNodes.find(node=>node.id===id));
       if(nodes.some(node=>!node||node.type!=="station"))return;
       if(startNode&&nodes.every(node=>distanceKm(startNode,node)>300))return;
       const total=nodes.slice(1).reduce((sum,node,index)=>sum+distanceKm(nodes[index],node),0);
-      if(total>650)return;
+      if(total>500)return;
       candidates.push({type:"line_stations",key:"line:"+route.id,target:route.id,targetName:route.name,stationIds:route.stops.slice(),targetCount:route.stops.length,title:route.name+"の全駅に立ち寄る",description:"対象路線の"+route.stops.length+"駅すべてに立ち寄ろう。"});
     });
   }
