@@ -164,38 +164,6 @@
       "direction": "back"
     },
     {
-      "id": "joetsu-out-local",
-      "routeId": "joetsu",
-      "name": "長岡駅発・高崎駅行（普通・途中乗換あり）",
-      "kind": "local",
-      "stops": [
-        "nagaoka-sta",
-        "echigo-kawaguchi-sta",
-        "koide-sta",
-        "echigoyuzawa-sta",
-        "minakami-sta",
-        "shibukawa-sta",
-        "takasaki-sta"
-      ],
-      "direction": "out"
-    },
-    {
-      "id": "joetsu-back-local",
-      "routeId": "joetsu",
-      "name": "高崎駅発・長岡駅行（普通・途中乗換あり）",
-      "kind": "local",
-      "stops": [
-        "takasaki-sta",
-        "shibukawa-sta",
-        "minakami-sta",
-        "echigoyuzawa-sta",
-        "koide-sta",
-        "echigo-kawaguchi-sta",
-        "nagaoka-sta"
-      ],
-      "direction": "back"
-    },
-    {
       "id": "tadami-out-local",
       "routeId": "tadami",
       "name": "小出駅発・会津若松駅行（普通）",
@@ -10327,6 +10295,84 @@
       "departureTimes": [
         "10:00"
       ]
+    },
+    {
+      "id": "joetsu-nagaoka-yuzawa-out",
+      "routeId": "joetsu",
+      "name": "長岡駅発・越後湯沢駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "nagaoka-sta",
+        "echigo-kawaguchi-sta",
+        "koide-sta",
+        "echigoyuzawa-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 60
+    },
+    {
+      "id": "joetsu-nagaoka-yuzawa-back",
+      "routeId": "joetsu",
+      "name": "越後湯沢駅発・長岡駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "echigoyuzawa-sta",
+        "koide-sta",
+        "echigo-kawaguchi-sta",
+        "nagaoka-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 60
+    },
+    {
+      "id": "joetsu-yuzawa-minakami-out",
+      "routeId": "joetsu",
+      "name": "越後湯沢駅発・水上駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "echigoyuzawa-sta",
+        "minakami-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 240
+    },
+    {
+      "id": "joetsu-yuzawa-minakami-back",
+      "routeId": "joetsu",
+      "name": "水上駅発・越後湯沢駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "minakami-sta",
+        "echigoyuzawa-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 240
+    },
+    {
+      "id": "joetsu-minakami-takasaki-out",
+      "routeId": "joetsu",
+      "name": "水上駅発・高崎駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "minakami-sta",
+        "shibukawa-sta",
+        "takasaki-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 60
+    },
+    {
+      "id": "joetsu-minakami-takasaki-back",
+      "routeId": "joetsu",
+      "name": "高崎駅発・水上駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "takasaki-sta",
+        "shibukawa-sta",
+        "minakami-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 60
     }
   ]
 }
