@@ -1393,7 +1393,24 @@ const FERRY_SEA_WAYPOINTS = {
  "shimizu-toi-ferry":[[138.57,34.96],[138.70,34.92]],
  "nagoya-sendai-tomakomai-ferry":[[136.98,35.12],[138.05,36.10],[139.25,37.10],[140.45,38.10],[141.05,38.32],[141.20,39.10],[141.42,40.35],[141.55,41.45]],
  "tsuruga-tomakomai-ferry":[[136.12,36.35],[137.10,37.45],[138.30,38.60],[139.55,39.75],[140.75,40.75],[141.45,41.55]],
- "kagoshima-yakushima-ferry":[[130.48,31.22],[130.36,30.88]]
+ "kagoshima-yakushima-ferry":[[130.48,31.22],[130.36,30.88]],
+ "goto-nagasaki-ferry":[[129.62,32.70],[129.25,32.65]],
+ "sakaiminato-oki-ferry":[[133.08,35.62],[133.20,35.95],[133.30,36.12]],
+ "ishigaki-yonaguni-ferry":[[123.85,24.20],[123.45,24.28],[123.05,24.36],[122.72,24.42]],
+ "naha-tokashiki-ferry":[[127.55,26.20],[127.43,26.20]],
+ "naha-kerama-ferry":[[127.55,26.20],[127.40,26.21],[127.32,26.22]],
+ "naha-kumejima-ferry":[[127.35,26.25],[127.05,26.29],[126.90,26.32]],
+ "naha-tonaki-ferry":[[127.48,26.30],[127.30,26.35]],
+ "naha-aguni-ferry":[[127.48,26.30],[127.30,26.50]],
+ "ishigaki-taketomi-ferry":[[124.20,24.30]],
+ "ishigaki-kohama-ferry":[[124.12,24.32],[124.02,24.33]],
+ "ishigaki-kuroshima-ferry":[[124.18,24.28],[124.08,24.25]],
+ "ishigaki-hateruma-ferry":[[124.05,24.20],[123.90,24.13],[123.76,24.08]],
+ "ishigaki-hatoma-ferry":[[124.12,24.38],[123.98,24.43]],
+ "ishigaki-iriomote-ohara-ferry":[[124.05,24.30],[123.95,24.29]],
+ "ishigaki-iriomote-uehara-ferry":[[124.10,24.38],[123.95,24.40],[123.85,24.41]],
+ "azama-kudaka-ferry":[[127.82,26.16],[127.86,26.15]],
+ "motobu-ie-ferry":[[127.84,26.68],[127.82,26.70]] 
 };
 function transportMapGeoPoint(map,lon,lat){
  const paths=[...map.querySelectorAll("[data-prefecture]")];
