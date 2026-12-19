@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。",
+  "version": 2,
+  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。",
   "places": [
     {
       "nodeId": "niigata-sta",
@@ -234,6 +234,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-032",
+          "name": "月岡温泉",
+          "category": "温泉",
+          "access": "新発田駅から路線バス",
+          "description": "硫黄の香りとエメラルドグリーンの湯で知られる温泉地。",
+          "duration": 120,
+          "cost": 1200,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -289,6 +300,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-033",
+          "name": "瀬波温泉",
+          "category": "温泉",
+          "access": "村上駅からバス・徒歩",
+          "description": "日本海沿いの温泉地。海辺の景色や夕日を楽しむ。",
+          "duration": 90,
+          "cost": 1000,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -498,6 +520,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-034",
+          "name": "彌彦神社",
+          "category": "神社",
+          "access": "弥彦駅から徒歩",
+          "description": "越後一宮として知られる神社。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -583,6 +616,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-039",
+          "name": "道の駅 ながおか花火館",
+          "category": "観光施設",
+          "access": "長岡駅からバス・車",
+          "description": "長岡花火の歴史や映像を楽しめる施設。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -792,6 +836,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-030",
+          "name": "越後湯沢温泉",
+          "category": "温泉",
+          "access": "越後湯沢駅周辺",
+          "description": "駅周辺に温泉宿や日帰り入浴施設が集まる温泉地。",
+          "duration": 90,
+          "cost": 1200,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "curated-new-031",
+          "name": "GALA湯沢スキー場",
+          "category": "スキー場",
+          "access": "越後湯沢駅からシャトル・新幹線",
+          "description": "冬季を中心に楽しめるスキー場。",
+          "duration": 180,
+          "cost": 6000,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -861,6 +927,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-040",
+          "name": "十日町市博物館",
+          "category": "博物館",
+          "access": "十日町駅から徒歩",
+          "description": "火焔型土器や雪国の暮らし、織物文化を紹介する博物館。",
+          "duration": 75,
+          "cost": 500,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -946,6 +1023,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-036",
+          "name": "上越市立水族博物館 うみがたり",
+          "category": "水族館",
+          "access": "直江津駅から徒歩・バス",
+          "description": "日本海の生きものやペンギンなどを展示する水族博物館。",
+          "duration": 90,
+          "cost": 1800,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -1045,6 +1133,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-035",
+          "name": "高田城址公園",
+          "category": "史跡・公園",
+          "access": "上越妙高駅から鉄道・バス等",
+          "description": "高田城跡を中心とした公園。桜の名所としても知られる。",
+          "duration": 90,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -1114,6 +1213,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-037",
+          "name": "妙高高原スキー場",
+          "category": "スキー場",
+          "access": "妙高高原駅からバス・シャトル",
+          "description": "妙高山麓のスキーエリア。",
+          "duration": 180,
+          "cost": 5500,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -1199,6 +1309,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-038",
+          "name": "フォッサマグナミュージアム",
+          "category": "博物館",
+          "access": "糸魚川駅からバス・車",
+          "description": "糸魚川の地質やヒスイ、フォッサマグナについて学ぶ。",
+          "duration": 90,
+          "cost": 500,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -1897,6 +2018,17 @@
           "description": "小樽寿司を地域の飲食店で味わう食文化体験。",
           "duration": 45,
           "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "curated-new-003",
+          "name": "小樽ステンドグラス美術館",
+          "category": "美術館",
+          "access": "小樽駅から徒歩",
+          "description": "英国のステンドグラス作品を鑑賞できる美術館。",
+          "duration": 60,
+          "cost": 1500,
           "source": "curated",
           "missionEligible": true
         }
@@ -2618,6 +2750,14 @@
           "cuisine": "蕎麦",
           "description": "地域で蕎麦を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
           "source": "auto"
+        },
+        {
+          "id": "curated-akkeshi-oyster",
+          "name": "厚岸の生牡蠣を味わう店",
+          "cuisine": "海鮮",
+          "signatureDish": "厚岸産生牡蠣",
+          "description": "厚岸の名産である牡蠣を味わえる飲食店。提供状況や食べ方は店舗・季節によって異なる。",
+          "source": "curated"
         }
       ],
       "lodging": [
@@ -2985,6 +3125,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-002",
+          "name": "牧場体験",
+          "category": "体験",
+          "access": "北見市郊外",
+          "description": "酪農や動物とのふれあいを楽しむ牧場体験。",
+          "duration": 120,
+          "cost": 2500,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -3039,6 +3190,17 @@
           "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
           "duration": 60,
           "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "curated-new-001",
+          "name": "流氷ツアー",
+          "category": "季節体験",
+          "access": "網走港・冬季ツアー",
+          "description": "冬のオホーツク海で流氷を観察する季節限定ツアー。開催時期・運航状況を確認。",
+          "duration": 180,
+          "cost": 8000,
           "source": "curated",
           "missionEligible": true
         }
@@ -4132,6 +4294,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-004",
+          "name": "酸ヶ湯温泉",
+          "category": "温泉",
+          "access": "青森駅から路線バス等",
+          "description": "八甲田山中の歴史ある温泉。冬季の交通状況に注意。",
+          "duration": 150,
+          "cost": 1200,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -4200,6 +4373,17 @@
           "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
           "duration": 60,
           "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "curated-new-005",
+          "name": "青荷温泉",
+          "category": "温泉",
+          "access": "弘前駅からバス・送迎等",
+          "description": "ランプの宿として知られる山あいの温泉。",
+          "duration": 180,
+          "cost": 1200,
           "source": "curated",
           "missionEligible": true
         }
@@ -4675,6 +4859,17 @@
           "cost": 0,
           "source": "curated",
           "missionEligible": true
+        },
+        {
+          "id": "curated-new-006",
+          "name": "盛岡城跡公園",
+          "category": "史跡",
+          "access": "盛岡駅から徒歩・バス",
+          "description": "南部氏の居城跡を整備した公園。石垣や城跡を見学。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -4845,6 +5040,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-009",
+          "name": "宮沢賢治童話村",
+          "category": "文化施設",
+          "access": "花巻駅からバス",
+          "description": "宮沢賢治の童話世界を体感できる施設。",
+          "duration": 90,
+          "cost": 350,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -5141,6 +5347,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-013",
+          "name": "みやぎ東日本大震災津波伝承館",
+          "category": "伝承施設",
+          "access": "石巻駅からバス・車",
+          "description": "震災の記憶と教訓を伝える施設。防災と復興を学ぶ。",
+          "duration": 90,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -5451,6 +5668,17 @@
           "cost": 0,
           "source": "curated",
           "missionEligible": true
+        },
+        {
+          "id": "curated-new-008",
+          "name": "ポートタワー・セリオン",
+          "category": "展望施設",
+          "access": "秋田駅からバス・車",
+          "description": "秋田港の展望施設。港や日本海を眺められる。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -5550,6 +5778,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-007",
+          "name": "大曲の花火資料館",
+          "category": "資料館",
+          "access": "大曲駅から徒歩",
+          "description": "大曲の花火文化や歴史を学べる資料館。",
+          "duration": 60,
+          "cost": 500,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -5984,6 +6223,28 @@
           "cost": 0,
           "source": "curated",
           "missionEligible": true
+        },
+        {
+          "id": "curated-new-010",
+          "name": "致道館",
+          "category": "史跡",
+          "access": "鶴岡駅から徒歩・バス",
+          "description": "庄内藩の藩校として設立された歴史的建造物。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "curated-new-011",
+          "name": "羽黒山",
+          "category": "神社・自然",
+          "access": "鶴岡駅から路線バス",
+          "description": "出羽三山の一つ。杉並木や五重塔などを巡る。",
+          "duration": 180,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -6169,6 +6430,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-014",
+          "name": "ままどおる（福島銘菓）",
+          "category": "ご当地グルメ",
+          "access": "郡山駅構内・駅周辺",
+          "description": "福島を代表するミルク風味の焼き菓子。",
+          "duration": 20,
+          "cost": 700,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -6293,6 +6565,17 @@
           "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
           "duration": 60,
           "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "curated-new-015",
+          "name": "いわき湯本温泉",
+          "category": "温泉",
+          "access": "いわき駅から湯本駅方面",
+          "description": "いわき市の温泉地。日帰り入浴や温泉街散策を楽しむ。",
+          "duration": 120,
+          "cost": 1200,
           "source": "curated",
           "missionEligible": true
         }
@@ -6502,6 +6785,17 @@
           "cost": 0,
           "source": "curated",
           "missionEligible": true
+        },
+        {
+          "id": "curated-new-018",
+          "name": "国営ひたち海浜公園",
+          "category": "公園",
+          "access": "水戸駅から勝田駅経由でバス",
+          "description": "季節の花畑や広大な園内を楽しめる国営公園。",
+          "duration": 150,
+          "cost": 450,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -6643,6 +6937,17 @@
           "description": "宇都宮餃子を地域の飲食店で味わう食文化体験。",
           "duration": 45,
           "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "curated-new-017",
+          "name": "大谷資料館",
+          "category": "資料館",
+          "access": "宇都宮駅からバス・車",
+          "description": "大谷石の採掘跡を活用した巨大な地下空間を見学。",
+          "duration": 90,
+          "cost": 800,
           "source": "curated",
           "missionEligible": true
         }
@@ -6954,6 +7259,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-023",
+          "name": "鉄道博物館",
+          "category": "博物館",
+          "access": "大宮駅からニューシャトル",
+          "description": "実物車両や鉄道の歴史、運転・車両の仕組みを学ぶ。",
+          "duration": 150,
+          "cost": 1600,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -7021,6 +7337,17 @@
           "category": "食文化体験",
           "access": "川越市街の菓子店",
           "description": "川越いも菓子を地域の飲食店で味わう食文化体験。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "curated-new-022",
+          "name": "小江戸蔵里",
+          "category": "観光施設",
+          "access": "川越駅から徒歩・バス",
+          "description": "旧酒蔵を活用した複合施設。川越の特産品や食文化に触れる。",
           "duration": 45,
           "cost": 0,
           "source": "curated",
@@ -7179,6 +7506,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-026",
+          "name": "成田山新勝寺",
+          "category": "寺院",
+          "access": "成田駅から徒歩・参道散策",
+          "description": "成田山の中心寺院。表参道や門前町も楽しめる。",
+          "duration": 90,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -7637,6 +7975,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-025",
+          "name": "東京富士美術館",
+          "category": "美術館",
+          "access": "八王子駅からバス",
+          "description": "国内外の絵画・彫刻・写真などを展示する美術館。",
+          "duration": 90,
+          "cost": 1400,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -7724,6 +8073,17 @@
           "description": "横浜家系ラーメンを地域の飲食店で味わう食文化体験。",
           "duration": 45,
           "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "curated-new-028",
+          "name": "横浜・八景島シーパラダイス",
+          "category": "水族館・レジャー",
+          "access": "横浜駅から京急線・シーサイドライン等",
+          "description": "水族館やアトラクションが集まる海辺のレジャー施設。",
+          "duration": 180,
+          "cost": 3500,
           "source": "curated",
           "missionEligible": true
         }
@@ -7894,6 +8254,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-046",
+          "name": "甲府城跡（舞鶴城公園）",
+          "category": "史跡",
+          "access": "甲府駅から徒歩",
+          "description": "甲府駅近くに残る城跡公園。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "curated-new-047",
+          "name": "山梨ワイナリーめぐり",
+          "category": "地域体験",
+          "access": "甲府駅から勝沼方面へ鉄道・バス",
+          "description": "山梨県産ぶどうを使ったワインづくりや地域文化に触れる。",
+          "duration": 150,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -9022,6 +9404,28 @@
           "cost": 0,
           "source": "curated",
           "missionEligible": true
+        },
+        {
+          "id": "curated-new-050",
+          "name": "大阪城公園",
+          "category": "城跡",
+          "access": "大阪駅から大阪環状線・徒歩",
+          "description": "大阪城天守閣や石垣、広い公園を巡る。",
+          "duration": 120,
+          "cost": 600,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "curated-new-051",
+          "name": "道頓堀",
+          "category": "繁華街",
+          "access": "大阪駅から地下鉄でなんば方面",
+          "description": "飲食店や看板が並ぶ大阪を代表する繁華街。",
+          "duration": 90,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -9979,6 +10383,17 @@
           "cost": 0,
           "source": "curated",
           "missionEligible": true
+        },
+        {
+          "id": "curated-new-052",
+          "name": "平和記念公園・広島平和記念資料館",
+          "category": "平和学習",
+          "access": "広島駅から路面電車・バス",
+          "description": "広島の歴史と平和について学び、記憶を伝える施設。",
+          "duration": 120,
+          "cost": 200,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -10762,6 +11177,17 @@
           "cost": 0,
           "source": "curated",
           "missionEligible": true
+        },
+        {
+          "id": "curated-new-053",
+          "name": "大濠公園",
+          "category": "公園",
+          "access": "博多駅から地下鉄",
+          "description": "大きな池を中心とした福岡市内の水辺の公園。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -11404,6 +11830,17 @@
           "cost": 0,
           "source": "curated",
           "missionEligible": true
+        },
+        {
+          "id": "curated-new-054",
+          "name": "別府温泉",
+          "category": "温泉",
+          "access": "大分駅から日豊本線・バスで別府方面",
+          "description": "湯けむりや共同浴場、温泉街を楽しめる。",
+          "duration": 150,
+          "cost": 1200,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -11593,6 +12030,17 @@
           "cost": 0,
           "source": "curated",
           "missionEligible": true
+        },
+        {
+          "id": "curated-new-055",
+          "name": "桜島",
+          "category": "自然景観",
+          "access": "鹿児島中央駅から市電・バス、フェリー",
+          "description": "錦江湾に浮かぶ活火山。展望所やビジターセンターを巡る。",
+          "duration": 180,
+          "cost": 500,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -11775,6 +12223,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-027",
+          "name": "航空科学博物館",
+          "category": "博物館",
+          "access": "成田空港からバス・車",
+          "description": "航空機や空港の仕組みを学べる博物館。",
+          "duration": 90,
+          "cost": 700,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -13743,6 +14202,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-056",
+          "name": "沖縄美ら海水族館",
+          "category": "水族館",
+          "access": "那覇空港から高速バス・路線バス",
+          "description": "沖縄の海の生きものを展示する大規模水族館。",
+          "duration": 180,
+          "cost": 2180,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -14138,6 +14608,17 @@
           "cost": 0,
           "source": "curated",
           "missionEligible": true
+        },
+        {
+          "id": "curated-new-048",
+          "name": "金沢21世紀美術館",
+          "category": "美術館",
+          "access": "金沢駅からバス・徒歩",
+          "description": "現代美術を中心に展示する美術館。",
+          "duration": 90,
+          "cost": 450,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -14292,6 +14773,17 @@
           "description": "越前おろしそばを地域の飲食店で味わう食文化体験。",
           "duration": 45,
           "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "curated-new-049",
+          "name": "福井県立恐竜博物館",
+          "category": "博物館",
+          "access": "福井駅からえちぜん鉄道・バス等",
+          "description": "恐竜化石や地球史を学べる恐竜博物館。",
+          "duration": 150,
+          "cost": 1000,
           "source": "curated",
           "missionEligible": true
         }
@@ -15022,6 +15514,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-024",
+          "name": "サンシャインシティ",
+          "category": "複合施設",
+          "access": "池袋駅から徒歩",
+          "description": "展望台や水族館、商業施設などが集まる複合施設。",
+          "duration": 120,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -16371,6 +16874,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-019",
+          "name": "茨城県陶芸美術館",
+          "category": "美術館",
+          "access": "友部駅から笠間市内交通",
+          "description": "笠間焼をはじめ国内外の陶芸作品を鑑賞。",
+          "duration": 90,
+          "cost": 300,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -17078,6 +17592,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-016",
+          "name": "東武ワールドスクウェア",
+          "category": "テーマパーク",
+          "access": "鬼怒川温泉駅からバス",
+          "description": "世界の有名建築物や遺跡を縮尺模型で再現したテーマパーク。",
+          "duration": 120,
+          "cost": 2800,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -17420,6 +17945,17 @@
           "cost": 0,
           "source": "curated",
           "missionEligible": true
+        },
+        {
+          "id": "curated-new-020",
+          "name": "こんにゃくパーク",
+          "category": "体験施設",
+          "access": "上州富岡駅からバス・車",
+          "description": "こんにゃくの製造工程や食文化を学べる施設。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -17530,6 +18066,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-021",
+          "name": "峠の釜めし",
+          "category": "ご当地グルメ",
+          "access": "横川駅前・おぎのや周辺",
+          "description": "信越本線の駅弁として親しまれる名物。",
+          "duration": 30,
+          "cost": 1300,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -20144,6 +20691,28 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-041",
+          "name": "野沢温泉スキー場",
+          "category": "スキー場",
+          "access": "飯山駅から直通バス",
+          "description": "広いゲレンデを持つスキー場。",
+          "duration": 180,
+          "cost": 6000,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "curated-new-042",
+          "name": "野沢温泉",
+          "category": "温泉",
+          "access": "飯山駅から直通バス",
+          "description": "外湯めぐりや温泉街の散策を楽しめる温泉地。",
+          "duration": 120,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -22077,6 +22646,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-029",
+          "name": "相模湖",
+          "category": "自然景観",
+          "access": "相模湖駅から徒歩・周辺交通",
+          "description": "湖畔の景観やボート遊びを楽しめる自然スポット。",
+          "duration": 90,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -29806,6 +30386,28 @@
           "cost": 0,
           "source": "registered",
           "missionEligible": true
+        },
+        {
+          "id": "curated-new-043",
+          "name": "尖石縄文考古館",
+          "category": "考古館",
+          "access": "上諏訪駅からバス・車で茅野市方面",
+          "description": "縄文時代の土器や土偶を展示する考古館。",
+          "duration": 75,
+          "cost": 500,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "curated-new-044",
+          "name": "白樺リゾート",
+          "category": "リゾート",
+          "access": "上諏訪駅からバス・車で白樺湖方面",
+          "description": "白樺湖周辺のレジャー・リゾートエリア。",
+          "duration": 150,
+          "cost": 2500,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -34339,6 +34941,17 @@
           "cost": 0,
           "source": "auto",
           "missionEligible": false
+        },
+        {
+          "id": "curated-new-012",
+          "name": "多賀城跡",
+          "category": "史跡",
+          "access": "多賀城駅から徒歩",
+          "description": "古代東北の政治・軍事の拠点だった国府跡。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
         }
       ],
       "restaurants": [
@@ -35630,6 +36243,57 @@
         }
       ],
       "access": "淡路ICから島内バス・車"
+    },
+    {
+      "nodeId": "okaya-sta",
+      "areaType": "rural",
+      "targetCount": 5,
+      "attractions": [
+        {
+          "id": "curated-new-045",
+          "name": "諏訪大社 下社春宮・秋宮",
+          "category": "神社",
+          "access": "岡谷駅からバス・周辺交通",
+          "description": "諏訪大社の下社を構成する二つの社。",
+          "duration": 90,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true
+        }
+      ],
+      "restaurants": [],
+      "lodging": []
+    },
+    {
+      "nodeId": "togari-nozawaonsen-sta",
+      "areaType": "rural",
+      "targetCount": 5,
+      "attractions": [
+        {
+          "id": "curated-new-057",
+          "name": "戸狩温泉スキー場",
+          "category": "スキー場",
+          "access": "戸狩野沢温泉駅からバス・送迎",
+          "description": "飯山市のスキーエリア。営業期間や積雪、シャトル運行を確認。",
+          "duration": 180,
+          "cost": 4500,
+          "source": "curated",
+          "missionEligible": true
+        },
+        {
+          "id": "curated-new-058",
+          "name": "戸狩温泉郷",
+          "category": "温泉",
+          "access": "戸狩野沢温泉駅から徒歩・送迎",
+          "description": "千曲川沿いの温泉地。スキーや雪国観光と組み合わせて楽しめる。",
+          "duration": 90,
+          "cost": 900,
+          "source": "curated",
+          "missionEligible": true
+        }
+      ],
+      "restaurants": [],
+      "lodging": []
     }
   ]
 }
