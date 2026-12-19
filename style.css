@@ -588,3 +588,31 @@ body:has(.sub-content .prefecture-map-wrap){overflow:hidden}
 #national-mode-map,
 #map-prefecture-detail{touch-action:none;overscroll-behavior:contain}
 .transport-map-marker circle{r:1.05px}
+
+
+/* Score Attack panels */
+.score-attack-panel{margin:14px 0;padding:16px;border:1px solid rgba(38,59,75,.16);background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(241,246,248,.96))}
+.score-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.score-panel-heading h2{margin:5px 0 0;font-size:1.35rem}
+.score-remaining{min-width:58px;text-align:center;padding:8px 10px;border-radius:12px;background:#263b4b;color:#fff}
+.score-remaining strong,.score-remaining small{display:block}
+.score-remaining strong{font-size:1.15rem}
+.score-remaining small{font-size:.72rem;opacity:.8}
+.score-attack-panel h3{margin:15px 0 7px;font-size:.92rem}
+.score-mission-row,.score-destination-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px;padding:9px 0;border-top:1px solid rgba(38,59,75,.1)}
+.score-mission-row>div,.score-destination-row>div{min-width:0}
+.score-mission-row strong,.score-destination-row strong,.score-mission-row small,.score-destination-row small{display:block}
+.score-mission-row strong,.score-destination-row strong{font-size:.86rem;line-height:1.4}
+.score-mission-row small,.score-destination-row small{margin-top:2px;color:#71808a;font-size:.72rem;line-height:1.4}
+.score-mission-row>b,.score-destination-row>b{font-size:.8rem;white-space:nowrap}
+.score-difficulty{padding:4px 6px;border-radius:6px;font-size:.65rem;font-weight:800;letter-spacing:.04em}
+.score-easy{background:#e4f2e8;color:#2d7045}
+.score-normal{background:#e8eef8;color:#315b91}
+.score-hard{background:#f7e8e2;color:#a34a2d}
+.score-destination-row>span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#edf1f3;color:#425866;font-weight:700;font-size:.75rem}
+.score-retire-button{width:100%;margin-top:14px}
+.score-result-panel{text-align:center;padding:24px 16px}
+.score-result-panel h2{font-size:2rem;margin:12px 0}
+.score-budget-preview{margin-top:12px;padding:12px}
+.score-budget-preview p{margin:6px 0;font-size:.82rem}
+@media(max-width:420px){.score-attack-panel{padding:12px}.score-mission-row,.score-destination-row{gap:6px}.score-mission-row strong,.score-destination-row strong{font-size:.8rem}}
