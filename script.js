@@ -482,7 +482,7 @@ const transportServicesReady = fetch("data/transport-services.json?v=20261220-14
   });
 
 let placeDataByNodeId = {};
-const placesDataReady = fetch("data/places.json?v=20261220-10")
+const placesDataReady = fetch("data/places.json?v=20261220-11")
   .then(response => {
     if (!response.ok) throw new Error("施設データを読み込めませんでした");
     return response.json();
@@ -1750,7 +1750,19 @@ function isJapanesePublicHoliday(date) {
   const next=new Date(Date.UTC(year,month-1,day+1));
   const prevKey=(prev.getUTCMonth()+1)+"-"+prev.getUTCDate();
   const nextKey=(next.getUTCMonth()+1)+"-"+next.getUTCDate();
-  if(current.getUTCDay()===1&&prev.getUTCDay()===0&&base.has(prevKey))return true;
+  for(let offset=1;offset<=7;offset++){
+    const sunday=new Date(Date.UTC(year,month-1,day-offset));
+    if(sunday.getUTCDay()!==0)continue;
+    const sundayKey=(sunday.getUTCMonth()+1)+"-"+sunday.getUTCDate();
+    if(!base.has(sundayKey))continue;
+    let allInterveningDaysAreHolidays=true;
+    for(let step=1;step<offset;step++){
+      const between=new Date(Date.UTC(year,month-1,day-offset+step));
+      const betweenKey=(between.getUTCMonth()+1)+"-"+between.getUTCDate();
+      if(!base.has(betweenKey)){allInterveningDaysAreHolidays=false;break;}
+    }
+    if(allInterveningDaysAreHolidays)return true;
+  }
   if(base.has(prevKey)&&base.has(nextKey))return true;
   return false;
 }
