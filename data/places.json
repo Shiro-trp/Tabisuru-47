@@ -941,9 +941,9 @@
           "accessMinutes": 35,
           "accessCost": 600,
           "accessMode": "路線バス",
-          "openingTime": "18:00",
-          "closingTime": "21:00",
-          "openingHours": "18:00〜21:00"
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00"
         },
         {
           "id": "season-nagaoka-fireworks",
@@ -8334,9 +8334,9 @@
           "accessMinutes": 15,
           "accessCost": 0,
           "accessMode": "徒歩",
-          "openingTime": "18:00",
-          "closingTime": "21:00",
-          "openingHours": "18:00〜21:00"
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00"
         },
         {
           "id": "season-omagari-fireworks",
