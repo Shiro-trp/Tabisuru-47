@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。路線は主要駅を中心にゲーム用に簡略化。実際の時刻・運賃・運行状況を示すものではない。 磐越西線の主要拠点を補完し、盛岡以北の旧東北本線区間をIGRいわて銀河鉄道・青い森鉄道に分離。 国内ハブ空港間の幹線と地方空港から最寄りハブへの航空路線を追加。 中央本線は塩尻駅を境に中央東線・中央西線の2区間に整理。羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線は連続区間を統合し、新幹線の地域別重複ルートを全線ルートへ統一。 東北本線の東京〜宇都宮（宇都宮線）区間を北側の本線ルートへ接続し、紀勢本線の路線名を統一。 五島列島・隠岐諸島・与那国島と沖縄の主要離島航路を追加。 宮古島〜多良間航路と各離島フェリーターミナルへのアクセス路線を追加。 空港網を広島・福岡の2ハブと米子・高知・鹿児島の地方空港に整理。小樽〜新千歳空港の快速エアポート、鳴門〜徳島の直通列車、神戸〜淡路島〜鳴門の高速バス、小豆島航路を追加。",
+  "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。路線は主要駅を中心にゲーム用に簡略化。実際の時刻・運賃・運行状況を示すものではない。 磐越西線の主要拠点を補完し、盛岡以北の旧東北本線区間をIGRいわて銀河鉄道・青い森鉄道に分離。 国内ハブ空港間の幹線と地方空港から最寄りハブへの航空路線を追加。 中央本線は塩尻駅を境に中央東線・中央西線の2区間に整理。羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線は連続区間を統合し、新幹線の地域別重複ルートを全線ルートへ統一。 東北本線の東京〜宇都宮（宇都宮線）区間を北側の本線ルートへ接続し、紀勢本線の路線名を統一。 五島列島・隠岐諸島・与那国島と沖縄の主要離島航路を追加。 宮古島〜多良間航路と各離島フェリーターミナルへのアクセス路線を追加。 空港網を広島・福岡の2ハブと米子・高知・鹿児島の地方空港に整理。小樽〜新千歳空港の快速エアポート、鳴門〜徳島の直通列車、神戸〜淡路島〜鳴門の高速バス、小豆島航路を追加。 路線重複と停車駅を再照合。快速エアポートを函館本線・千歳線直通の列車として扱い、千歳線の駅順を補正。鳴門線は鳴門〜池谷の7駅に整理し、徳島方面は高徳線直通運転に変更。",
   "nodes": [
     {
       "id": "niigata-sta",
@@ -543,7 +543,8 @@
       "operator": "JR北海道",
       "lines": [
         "千歳線",
-        "石勝線（ゲーム内接続）"
+        "石勝線（ゲーム内接続）",
+        "快速エアポート"
       ],
       "lat": 42.828,
       "lon": 141.65,
@@ -2421,8 +2422,7 @@
       "lines": [
         "高徳線",
         "牟岐線",
-        "徳島線",
-        "鳴門線"
+        "徳島線"
       ],
       "lat": 34.074,
       "lon": 134.551
@@ -3086,7 +3086,8 @@
       "operator": "観光・港湾施設",
       "lines": [
         "観光・交通アクセス",
-        "高松〜小豆島フェリー"
+        "高松〜小豆島フェリー",
+        "高松〜小豆島航路"
       ],
       "lat": 34.352,
       "lon": 134.05
@@ -9548,8 +9549,8 @@
       "lines": [
         "鳴門線"
       ],
-      "lat": 34.1782,
-      "lon": 134.6092
+      "lat": 34.17917,
+      "lon": 134.608675
     },
     {
       "id": "shin-sapporo-sta",
@@ -9576,7 +9577,8 @@
       "operator": "JR北海道",
       "lines": [
         "千歳線",
-        "快速エアポート"
+        "快速エアポート",
+        "石勝線"
       ],
       "lat": 42.8167,
       "lon": 141.6511
@@ -9590,7 +9592,7 @@
       "region": "四国",
       "operator": "観光エリア",
       "lines": [
-        "高松〜小豆島フェリー"
+        "小豆島内アクセス"
       ],
       "lat": 34.48,
       "lon": 134.27,
@@ -9622,7 +9624,7 @@
       "region": "近畿",
       "operator": "観光エリア",
       "lines": [
-        "神戸〜鳴門高速バス"
+        "淡路島内アクセス"
       ],
       "lat": 34.42,
       "lon": 134.82,
@@ -9648,6 +9650,180 @@
           "access": "島内バス・車"
         }
       ]
+    },
+    {
+      "id": "kitahiroshima-sta",
+      "name": "北広島駅",
+      "type": "station",
+      "prefecture": "北海道",
+      "city": "北広島市",
+      "region": "北海道",
+      "operator": "JR北海道",
+      "lines": [
+        "千歳線",
+        "快速エアポート"
+      ],
+      "lat": 42.97919,
+      "lon": 141.563115
+    },
+    {
+      "id": "eniwa-sta",
+      "name": "恵庭駅",
+      "type": "station",
+      "prefecture": "北海道",
+      "city": "恵庭市",
+      "region": "北海道",
+      "operator": "JR北海道",
+      "lines": [
+        "千歳線",
+        "快速エアポート"
+      ],
+      "lat": 42.883105,
+      "lon": 141.58632
+    },
+    {
+      "id": "muya-sta",
+      "name": "撫養駅",
+      "type": "station",
+      "prefecture": "徳島県",
+      "city": "鳴門市",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "鳴門線"
+      ],
+      "lat": 34.17316,
+      "lon": 134.60093
+    },
+    {
+      "id": "konpiramae-sta",
+      "name": "金比羅前駅",
+      "type": "station",
+      "prefecture": "徳島県",
+      "city": "鳴門市",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "鳴門線"
+      ],
+      "lat": 34.16974,
+      "lon": 134.58498
+    },
+    {
+      "id": "kyokaimae-sta",
+      "name": "教会前駅",
+      "type": "station",
+      "prefecture": "徳島県",
+      "city": "鳴門市",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "鳴門線"
+      ],
+      "lat": 34.16754,
+      "lon": 134.57725
+    },
+    {
+      "id": "tatsumichi-sta",
+      "name": "立道駅",
+      "type": "station",
+      "prefecture": "徳島県",
+      "city": "鳴門市",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "鳴門線"
+      ],
+      "lat": 34.162045,
+      "lon": 134.557635
+    },
+    {
+      "id": "awa-otani-sta",
+      "name": "阿波大谷駅",
+      "type": "station",
+      "prefecture": "徳島県",
+      "city": "鳴門市",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "鳴門線"
+      ],
+      "lat": 34.158015,
+      "lon": 134.540225
+    },
+    {
+      "id": "sannomiya-bus-terminal",
+      "name": "神姫バス神戸三宮バスターミナル",
+      "type": "station",
+      "prefecture": "兵庫県",
+      "city": "神戸市中央区",
+      "region": "近畿",
+      "operator": "神姫バス",
+      "lines": [
+        "神戸〜鳴門高速バス",
+        "神戸〜淡路島高速バス"
+      ],
+      "lat": 34.6955,
+      "lon": 135.1955
+    },
+    {
+      "id": "kosoku-maiko-bus-stop",
+      "name": "高速舞子",
+      "type": "station",
+      "prefecture": "兵庫県",
+      "city": "神戸市垂水区",
+      "region": "近畿",
+      "operator": "高速バス停留所",
+      "lines": [
+        "神戸〜鳴門高速バス"
+      ],
+      "lat": 34.633,
+      "lon": 135.034
+    },
+    {
+      "id": "kosoku-naruto-bus-stop",
+      "name": "高速鳴門",
+      "type": "station",
+      "prefecture": "徳島県",
+      "city": "鳴門市",
+      "region": "四国",
+      "operator": "高速バス停留所",
+      "lines": [
+        "神戸〜鳴門高速バス",
+        "高速鳴門〜鳴門駅アクセス"
+      ],
+      "lat": 34.183,
+      "lon": 134.603
+    },
+    {
+      "id": "awaji-ic-bus-stop",
+      "name": "淡路IC",
+      "type": "station",
+      "prefecture": "兵庫県",
+      "city": "淡路市",
+      "region": "近畿",
+      "operator": "高速バス停留所",
+      "lines": [
+        "神戸〜淡路島高速バス",
+        "淡路島内アクセス"
+      ],
+      "lat": 34.5902,
+      "lon": 135.0013
+    },
+    {
+      "id": "tonosho-port",
+      "name": "土庄港",
+      "type": "port",
+      "prefecture": "香川県",
+      "city": "土庄町",
+      "region": "四国",
+      "operator": "小豆島フェリー",
+      "lines": [
+        "高松〜小豆島航路",
+        "小豆島内アクセス"
+      ],
+      "lat": 34.487,
+      "lon": 134.188
     }
   ],
   "routes": [
@@ -9897,7 +10073,11 @@
       "type": "rail",
       "stops": [
         "sapporo-sta",
+        "shin-sapporo-sta",
+        "kitahiroshima-sta",
+        "eniwa-sta",
         "chitose-sta",
+        "minami-chitose-sta",
         "tomakomai-sta"
       ],
       "speedClass": "trunk"
@@ -12948,6 +13128,9 @@
         "otaru-sta",
         "sapporo-sta",
         "shin-sapporo-sta",
+        "kitahiroshima-sta",
+        "eniwa-sta",
+        "chitose-sta",
         "minami-chitose-sta",
         "new-chitose-airport"
       ],
@@ -12955,23 +13138,27 @@
     },
     {
       "id": "naruto-line",
-      "name": "鳴門線・高徳線直通（鳴門〜徳島）",
+      "name": "JR鳴門線（鳴門〜池谷）",
       "type": "rail",
       "stops": [
         "naruto-sta",
-        "rail-1180225",
-        "tokushima-sta"
+        "muya-sta",
+        "konpiramae-sta",
+        "kyokaimae-sta",
+        "tatsumichi-sta",
+        "awa-otani-sta",
+        "rail-1180225"
       ],
       "speedClass": "trunk"
     },
     {
       "id": "kobe-awaji-naruto-bus",
-      "name": "神戸〜淡路島〜鳴門高速バス",
+      "name": "神戸三宮〜高速鳴門高速バス",
       "type": "bus",
       "stops": [
-        "kobe-sta",
-        "awaji-area",
-        "naruto-sta"
+        "sannomiya-bus-terminal",
+        "kosoku-maiko-bus-stop",
+        "kosoku-naruto-bus-stop"
       ],
       "speedClass": "trunk"
     },
@@ -12981,6 +13168,46 @@
       "type": "ferry",
       "stops": [
         "takamatsu-port",
+        "tonosho-port"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "kobe-awaji-access-bus",
+      "name": "神戸三宮〜淡路IC高速バス",
+      "type": "bus",
+      "stops": [
+        "sannomiya-bus-terminal",
+        "awaji-ic-bus-stop"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "awaji-island-access-bus",
+      "name": "淡路IC〜淡路島観光エリア連絡バス",
+      "type": "bus",
+      "stops": [
+        "awaji-ic-bus-stop",
+        "awaji-area"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "naruto-station-access-bus",
+      "name": "高速鳴門〜鳴門駅アクセスバス",
+      "type": "bus",
+      "stops": [
+        "kosoku-naruto-bus-stop",
+        "naruto-sta"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "shodoshima-island-access-bus",
+      "name": "土庄港〜小豆島観光エリア連絡バス",
+      "type": "bus",
+      "stops": [
+        "tonosho-port",
         "shodoshima-area"
       ],
       "speedClass": "trunk"
