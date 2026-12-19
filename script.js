@@ -1704,7 +1704,7 @@ function getTownPlaces() {
   const node=transportNodes.find(item=>item.id===station.id);
   const source=node||station;
   const record=placeDataByNodeId[station.id];
-  const isOnsen=place=>/温泉|湯/.test(String(place.name||""))||/温泉/.test(String(place.category||""));
+  const isOnsen=place=>/温泉/.test(String(place.name||""))||/温泉/.test(String(place.category||""));
   const cuisineFor=name=>/ラーメン/.test(name)?"ラーメン":/寿司|海鮮丼|のっけ丼|まぐろ/.test(name)?"寿司":/そば|蕎麦/.test(name)?"蕎麦":/うどん/.test(name)?"うどん":/餃子/.test(name)?"中華料理":"郷土料理";
   if(record){
     const sourceAttractions=record.attractions||[];
