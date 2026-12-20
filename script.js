@@ -83,6 +83,7 @@ const gameAudio = {
   bgm: new Audio("assets/sounds/bgm/bgm.mp3"),
   titleBgm: new Audio("assets/sounds/bgm/titlebgm.mp3"),
   gameOver: new Audio("assets/sounds/effect/gameover.mp3"),
+  gameClear: new Audio("assets/sounds/effect/gameclear.mp3"),
   effects: {
     rail: "assets/sounds/effect/train.mp3",
     shinkansen: "assets/sounds/effect/train.mp3",
@@ -100,6 +101,8 @@ gameAudio.titleBgm.preload = "auto";
 gameAudio.titleBgm.volume = audioSettings.bgm;
 gameAudio.gameOver.preload = "auto";
 gameAudio.gameOver.volume = audioSettings.se;
+gameAudio.gameClear.preload = "auto";
+gameAudio.gameClear.volume = audioSettings.se;
 let bgmStarted = false;
 let titleBgmStarted = false;
 
@@ -109,6 +112,7 @@ function applyAudioVolumes() {
   gameAudio.bgm.volume = audioSettings.bgm;
   gameAudio.titleBgm.volume = audioSettings.bgm;
   gameAudio.gameOver.volume = audioSettings.se;
+  gameAudio.gameClear.volume = audioSettings.se;
 }
 
 function fadeOutGameBgm(duration=2200) {
@@ -178,6 +182,24 @@ function playGameEffect(name) {
   });
 }
 
+
+function playGameClearSound() {
+  stopGameEffects();
+  gameAudio.bgm.pause();
+  gameAudio.bgm.currentTime = 0;
+  gameAudio.titleBgm.pause();
+  gameAudio.titleBgm.currentTime = 0;
+  gameAudio.gameOver.pause();
+  gameAudio.gameOver.currentTime = 0;
+  bgmStarted = false;
+  titleBgmStarted = false;
+  gameAudio.gameClear.pause();
+  gameAudio.gameClear.currentTime = 0;
+  gameAudio.gameClear.volume = audioSettings.se;
+  if (audioSettings.se > 0) gameAudio.gameClear.play().catch(error => {
+    console.info("Game-clear sound playback was blocked:", error);
+  });
+}
 
 function playGameOverSound() {
   stopGameEffects();
@@ -510,7 +532,7 @@ async function renderGamePlaceholder() {
   demoGame.flagTargetIndex = 0;
   demoGame.flagCompletedTargets = [];
   demoGame.flagTransportCost = 0;
-  demoGame.flagStartedAtMinutes = 0;
+  demoGame.flagStartedAtMinutes = demoGame.minutes;
   demoGame.flagCompleted = false;
   demoGame.startNodeId=selectedStart.id;
   demoGame.station={
@@ -973,8 +995,9 @@ function renderMissionPanel() {
   if(state.mode==="flag") {
     const targets=demoGame.flagTargets||[];
     const current=targets[demoGame.flagTargetIndex||0];
+    const flagElapsed=Math.max(0,demoGame.minutes-(Number(demoGame.flagStartedAtMinutes)||6*60));
     purpose='<p>設定された目的地をすべて訪問しよう。訪問する順番は自由です。目的地一覧と達成状況は拠点画面で確認できます。</p>'+
-      '<p class="muted">経過時間：'+Math.floor(demoGame.minutes/60)+'時間'+(demoGame.minutes%60)+'分 ／ 交通費：¥'+(demoGame.flagTransportCost||0).toLocaleString("ja-JP")+'</p>';
+      '<p class="muted">経過時間：'+Math.floor(flagElapsed/60)+'時間'+(flagElapsed%60)+'分 ／ 交通費：¥'+(demoGame.flagTransportCost||0).toLocaleString("ja-JP")+'</p>';
   }
   const lastVisit=demoGame.lastVisitedPlace
     ? '<p>直近の観光：<strong>'+escapeGameText(demoGame.lastVisitedPlace)+'</strong></p>'
@@ -1029,8 +1052,10 @@ function completeFlagVisit(place) {
   if(targets.length>0&&targets.every(target=>completed.has(target.id))){
     demoGame.flagCompleted=true;
     demoGame.flagFinishedMinutes=demoGame.minutes;
+    demoGame.flagElapsedMinutes=Math.max(0,demoGame.flagFinishedMinutes-(Number(demoGame.flagStartedAtMinutes)||6*60));
+    playGameClearSound();
     setTimeout(()=>{
-      const elapsed=demoGame.flagFinishedMinutes||demoGame.minutes;
+      const elapsed=demoGame.flagElapsedMinutes||0;
       renderGameFrame("フラッグチャレンジ達成",'<div class="game-panel"><span class="mission-tag">CHALLENGE CLEAR</span><h2>すべての目的地を制覇！</h2><p>訪問した目的地：'+targets.length+'か所</p><p>所要時間：約'+Math.floor(elapsed/60)+'時間'+(elapsed%60)+'分</p><p>交通費：¥'+(demoGame.flagTransportCost||0).toLocaleString("ja-JP")+'</p><p class="muted">時間と交通費をもとにした評価表示は、共通リザルト画面の実装時に追加します。</p></div>',"旅の記録へ戻る",renderMissionPanel);
     },0);
   }
