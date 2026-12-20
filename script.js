@@ -681,7 +681,7 @@ function saveCompletedTravelRecord(extra={}) {
     money:Number(demoGame.money)||0,
     visitedCount:(demoGame.visitedPlaces||[]).length,
     visitedPlaces:(demoGame.visitedPlaces||[]).slice(),
-    visitedStations:(demoGame.scoreVisitedStations||[demoGame.startNodeId,demoGame.station?.id].filter(Boolean)).slice(),
+    visitedStations:(state.mode==="score"&&Array.isArray(demoGame.scoreVisitedStations)?demoGame.scoreVisitedStations:[demoGame.startNodeId,demoGame.station?.id].filter(Boolean)).slice(),
     settings:{...state.settings},
     ...extra
   };
