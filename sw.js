@@ -1,4 +1,4 @@
-const CACHE_NAME = "tabisuru47-shell-v33";
+const CACHE_NAME = "tabisuru47-shell-v34";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -6,7 +6,13 @@ const APP_SHELL = [
   "./script.js",
   "./score-attack.js",
   "./manifest.json",
-  "./assets/icons/tabisuru-icon.png"
+  "./assets/icons/tabisuru-icon.png",
+  "./assets/sounds/bgm/bgm.mp3",
+  "./assets/sounds/effect/train.mp3",
+  "./assets/sounds/effect/bus.mp3",
+  "./assets/sounds/effect/ferry.mp3",
+  "./assets/sounds/effect/plane.mp3",
+  "./assets/sounds/effect/settlement.mp3"
 ];
 
 self.addEventListener("install", event => {
