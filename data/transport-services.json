@@ -14492,6 +14492,160 @@
       ],
       "intervalMinutes": 30,
       "travelMinutes": 20
+    },
+    {
+      "id": "kagayaki-kanazawa-down",
+      "routeId": "hokuriku-shinkansen-full",
+      "name": "東京駅発・kanazawa-sta行（かがやき）",
+      "kind": "shinkansen",
+      "stops": [
+        "tokyo-sta",
+        "ueno-sta",
+        "omiya-sta",
+        "nagano-sta",
+        "toyama-sta",
+        "kanazawa-sta"
+      ],
+      "direction": "down",
+      "intervalMinutes": 60,
+      "shinkansenType": "short-turn",
+      "startOffsetMinutes": 30,
+      "displayName": "かがやき"
+    },
+    {
+      "id": "kagayaki-kanazawa-up",
+      "routeId": "hokuriku-shinkansen-full",
+      "name": "kanazawa-sta発・東京駅行（かがやき）",
+      "kind": "shinkansen",
+      "stops": [
+        "kanazawa-sta",
+        "toyama-sta",
+        "nagano-sta",
+        "omiya-sta",
+        "ueno-sta",
+        "tokyo-sta"
+      ],
+      "direction": "up",
+      "intervalMinutes": 60,
+      "shinkansenType": "short-turn",
+      "startOffsetMinutes": 30,
+      "displayName": "かがやき"
+    },
+    {
+      "id": "hikari-nagoya-down",
+      "routeId": "tokaido-sanyo-shinkansen-full",
+      "name": "東京駅発・nagoya-sta行（ひかり）",
+      "kind": "shinkansen",
+      "stops": [
+        "tokyo-sta",
+        "shinagawa-sta",
+        "shizuoka-sta",
+        "hamamatsu-sta",
+        "nagoya-sta"
+      ],
+      "direction": "down",
+      "intervalMinutes": 60,
+      "shinkansenType": "short-turn",
+      "startOffsetMinutes": 20,
+      "displayName": "ひかり"
+    },
+    {
+      "id": "hikari-nagoya-up",
+      "routeId": "tokaido-sanyo-shinkansen-full",
+      "name": "nagoya-sta発・東京駅行（ひかり）",
+      "kind": "shinkansen",
+      "stops": [
+        "nagoya-sta",
+        "hamamatsu-sta",
+        "shizuoka-sta",
+        "shinagawa-sta",
+        "tokyo-sta"
+      ],
+      "direction": "up",
+      "intervalMinutes": 60,
+      "shinkansenType": "short-turn",
+      "startOffsetMinutes": 20,
+      "displayName": "ひかり"
+    },
+    {
+      "id": "hikari-okayama-down",
+      "routeId": "tokaido-sanyo-shinkansen-full",
+      "name": "東京駅発・okayama-sta行（ひかり）",
+      "kind": "shinkansen",
+      "stops": [
+        "tokyo-sta",
+        "shinagawa-sta",
+        "nagoya-sta",
+        "kyoto-sta",
+        "shin-osaka-sta",
+        "himeji-sta",
+        "okayama-sta"
+      ],
+      "direction": "down",
+      "intervalMinutes": 60,
+      "shinkansenType": "short-turn",
+      "startOffsetMinutes": 35,
+      "displayName": "ひかり"
+    },
+    {
+      "id": "hikari-okayama-up",
+      "routeId": "tokaido-sanyo-shinkansen-full",
+      "name": "okayama-sta発・東京駅行（ひかり）",
+      "kind": "shinkansen",
+      "stops": [
+        "okayama-sta",
+        "himeji-sta",
+        "shin-osaka-sta",
+        "kyoto-sta",
+        "nagoya-sta",
+        "shinagawa-sta",
+        "tokyo-sta"
+      ],
+      "direction": "up",
+      "intervalMinutes": 60,
+      "shinkansenType": "short-turn",
+      "startOffsetMinutes": 35,
+      "displayName": "ひかり"
+    },
+    {
+      "id": "hikari-hiroshima-down",
+      "routeId": "tokaido-sanyo-shinkansen-full",
+      "name": "東京駅発・hiroshima-sta行（ひかり）",
+      "kind": "shinkansen",
+      "stops": [
+        "tokyo-sta",
+        "shinagawa-sta",
+        "nagoya-sta",
+        "kyoto-sta",
+        "shin-osaka-sta",
+        "okayama-sta",
+        "hiroshima-sta"
+      ],
+      "direction": "down",
+      "intervalMinutes": 60,
+      "shinkansenType": "short-turn",
+      "startOffsetMinutes": 50,
+      "displayName": "ひかり"
+    },
+    {
+      "id": "hikari-hiroshima-up",
+      "routeId": "tokaido-sanyo-shinkansen-full",
+      "name": "hiroshima-sta発・東京駅行（ひかり）",
+      "kind": "shinkansen",
+      "stops": [
+        "hiroshima-sta",
+        "okayama-sta",
+        "shin-osaka-sta",
+        "kyoto-sta",
+        "nagoya-sta",
+        "shinagawa-sta",
+        "tokyo-sta"
+      ],
+      "direction": "up",
+      "intervalMinutes": 60,
+      "shinkansenType": "short-turn",
+      "startOffsetMinutes": 50,
+      "displayName": "ひかり"
     }
   ],
   "routeSchedules": {
@@ -15276,7 +15430,8 @@
           "intervalsByType": {
             "all-stop": 60,
             "semi-fast": 30,
-            "fast": 10
+            "fast": 10,
+            "short-turn": 60
           }
         },
         {
@@ -15286,7 +15441,8 @@
           "intervalsByType": {
             "all-stop": 60,
             "semi-fast": 30,
-            "fast": 15
+            "fast": 15,
+            "short-turn": 60
           }
         }
       ]
@@ -15301,7 +15457,8 @@
           "intervalsByType": {
             "all-stop": 60,
             "semi-fast": 30,
-            "fast": 15
+            "fast": 15,
+            "short-turn": 60
           }
         },
         {
@@ -15311,7 +15468,8 @@
           "intervalsByType": {
             "all-stop": 30,
             "semi-fast": 30,
-            "fast": 10
+            "fast": 10,
+            "short-turn": 60
           }
         }
       ]
@@ -15326,7 +15484,8 @@
           "intervalsByType": {
             "all-stop": 60,
             "semi-fast": 60,
-            "fast": 60
+            "fast": 60,
+            "short-turn": 60
           }
         },
         {
@@ -15336,7 +15495,8 @@
           "intervalsByType": {
             "all-stop": 30,
             "semi-fast": 30,
-            "fast": 60
+            "fast": 60,
+            "short-turn": 60
           }
         }
       ]
@@ -15351,7 +15511,8 @@
           "intervalsByType": {
             "all-stop": 60,
             "semi-fast": 60,
-            "fast": 60
+            "fast": 60,
+            "short-turn": 60
           }
         },
         {
@@ -15361,7 +15522,8 @@
           "intervalsByType": {
             "all-stop": 30,
             "semi-fast": 30,
-            "fast": 60
+            "fast": 60,
+            "short-turn": 60
           }
         }
       ]
