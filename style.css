@@ -685,3 +685,9 @@ body:has(.sub-content .prefecture-map-wrap){overflow:hidden}
 
 /* Score mission clear screen */
 .score-mission-clear-panel{text-align:center;padding:24px 18px}.score-mission-clear-panel h2{margin:10px 0 8px;font-size:1.55rem}.score-mission-clear-list{display:grid;gap:10px;margin:20px 0;text-align:left}.score-mission-clear-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:13px;border:1px solid var(--line,#dce3e8);border-radius:12px;background:rgba(255,255,255,.72)}.score-mission-clear-item>div{display:grid;gap:4px;min-width:0}.score-mission-clear-item small{color:var(--muted,#687782)}.score-mission-clear-item>b{white-space:nowrap;color:var(--accent,#2f78b7)}.score-mission-clear-total{font-size:1.08rem;margin:16px 0}.score-mission-clear-total strong{font-size:1.3rem;color:var(--accent,#2f78b7)}
+
+
+/* Unified travel record mode filter */
+.travel-record-filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0;padding:12px 14px;background:var(--panel,#fff);border:1px solid rgba(38,59,75,.12);border-radius:12px}
+.travel-record-filter label{font-size:.88rem;font-weight:700}
+.travel-record-filter select{min-width:180px;max-width:100%;padding:9px 12px;border:1px solid rgba(38,59,75,.2);border-radius:8px;background:var(--surface,#fff);color:inherit;font:inherit}
