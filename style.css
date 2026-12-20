@@ -995,3 +995,19 @@ body:has(.sub-content .prefecture-map-wrap){overflow:hidden}
  .stamp-prefecture-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-height:280px}
  .horse-field-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+/* In-game AI feedback form */
+.feedback-panel{max-width:720px;margin:0 auto;padding:clamp(14px,3vw,24px)}
+.feedback-panel>p{font-size:13px;line-height:1.7}
+.feedback-panel form{display:grid;gap:9px}
+.feedback-label{font-size:13px;font-weight:700}
+.feedback-panel textarea{width:100%;min-height:145px;padding:12px;border:1px solid rgba(38,59,75,.28);border-radius:5px;background:rgba(255,255,255,.9);color:var(--ink);font:inherit;font-size:14px;line-height:1.65;resize:vertical}
+.feedback-panel textarea:focus{outline:2px solid rgba(180,111,67,.45);outline-offset:1px}
+.feedback-counter{display:flex;justify-content:space-between;gap:10px;color:#64727a;font-size:10px;line-height:1.5}
+.feedback-note{margin:4px 0 8px;padding:10px;border-left:3px solid var(--accent);background:rgba(180,111,67,.08);font-size:11px;line-height:1.65}
+.feedback-panel .action-button:disabled{opacity:.55;cursor:wait}
+.feedback-status{min-height:1.5em;margin:3px 0 0;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.feedback-status.is-error{color:#a33d35}
+.feedback-status.is-success{color:#286b4b}
+@media(max-width:480px){.feedback-counter{font-size:9px}.feedback-panel textarea{min-height:125px}}
