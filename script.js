@@ -1882,7 +1882,33 @@ function renderDetailedTimetable(){
   const from=service.stops.indexOf(current.id);if(from<0||from>=service.stops.length-1)return;
   const mode=serviceMode(service),direction=serviceDirection(service),route=transportRoutes.find(r=>r.id===service.routeId);
   let platform;
-  if(mode==="shinkansen")platform=direction==="out"?11:12;
+  if(mode==="shinkansen"){
+   const routeId=service.routeId||"";
+   const isRoute=(key)=>routeId===key;
+   if(current.id==="tokyo-sta"){
+    if(isRoute("joetsu-shinkansen-full"))platform=21;
+    else if(isRoute("hokuriku-shinkansen-full"))platform=22;
+    else if(isRoute("tohoku-shinkansen-full")&&service.id.startsWith("hayabusa-")||isRoute("akita-shinkansen"))platform=24;
+    else if(["tohoku-shinkansen-full","yamagata-shinkansen"].includes(routeId))platform=23;
+    else if(isRoute("tokaido-sanyo-shinkansen-full"))platform=direction==="out"?14:15;
+    else platform=direction==="out"?11:12;
+   }else if(current.id==="omiya-sta"){
+    if(direction==="back")platform=24;
+    else if(isRoute("joetsu-shinkansen-full"))platform=21;
+    else if(isRoute("hokuriku-shinkansen-full"))platform=22;
+    else platform=23;
+   }else if(current.id==="takasaki-sta"){
+    if(isRoute("joetsu-shinkansen-full"))platform=direction==="out"?11:12;
+    else if(isRoute("hokuriku-shinkansen-full"))platform=direction==="out"?13:14;
+    else platform=direction==="out"?11:12;
+   }else if(current.id==="fukushima-sta"){
+    if(isRoute("yamagata-shinkansen"))platform=direction==="out"?13:14;
+    else platform=direction==="out"?11:12;
+   }else if(current.id==="iwate-morioka-sta"){
+    if(isRoute("akita-shinkansen"))platform=direction==="out"?13:14;
+    else platform=direction==="out"?11:12;
+   }else platform=direction==="out"?11:12;
+  }
   else if(mode==="rail"){
    const routeStops=route?.stops||[];
    const isLineTerminal=routeStops[0]===current.id||routeStops[routeStops.length-1]===current.id;
@@ -1898,26 +1924,44 @@ function renderDetailedTimetable(){
    // 同じホームを使う別列車と発車時刻が重ならないよう、最低3分の間隔を確保する。
    const boardGroup=groups.get(key);
    for(let attempt=0;attempt<20;attempt++){
-    const conflict=boardGroup.departures.find(item=>Math.abs(item.departure-next.departure)<3);
+    const conflict=boardGroup.departures.find(item=>Math.abs(item.departure-next.departure)<3&&!(item.service.coupledGroup&&item.service.coupledGroup===service.coupledGroup));
     if(!conflict)break;
     cursor=conflict.departure+3;
     next=getNextDeparture(service,from,cursor,dayEnd);
     if(!next)break;
    }
    if(!next)break;
-   if(boardGroup.departures.some(item=>Math.abs(item.departure-next.departure)<3))continue;
+   if(boardGroup.departures.some(item=>Math.abs(item.departure-next.departure)<3&&!(item.service.coupledGroup&&item.service.coupledGroup===service.coupledGroup)))continue;
    boardGroup.departures.push({service,...next,terminal:transportNodes.find(n=>n.id===service.stops[service.stops.length-1])});
    cursor=next.departure+1;
   }
  });
  // 新幹線のある駅は、発車方向に便がない場合も11・12番線を表示して設備番号を統一する。
  if(services.some(service=>serviceMode(service)==="shinkansen"&&service.stops.includes(current.id))){
-  [11,12].forEach(platform=>{const key="shinkansen:"+platform;if(!groups.has(key))groups.set(key,{mode:"shinkansen",platform,departures:[]});});
+  const platformSet=current.id==="tokyo-sta"?[21,22,23,24]:current.id==="omiya-sta"?[21,22,23,24]:["takasaki-sta","fukushima-sta","iwate-morioka-sta"].includes(current.id)?[11,12,13,14]:[11,12];
+  platformSet.forEach(platform=>{const key="shinkansen:"+platform;if(!groups.has(key))groups.set(key,{mode:"shinkansen",platform,departures:[]});});
  }
  const order=["rail","shinkansen","bus","ferry","flight"];
  const boards=[...groups.values()].filter(group=>group.departures.length||!["rail","shinkansen"].includes(group.mode)).sort((a,b)=>order.indexOf(a.mode)-order.indexOf(b.mode)||a.platform-b.platform).map(group=>{
-  const names={rail:group.platform+"番線",shinkansen:"新幹線 "+group.platform+"番線",bus:"バス "+group.platform+"番のりば",ferry:"フェリー "+group.platform+"番のりば",flight:"搭乗口 "+group.platform};
-  const rows=group.departures.sort((a,b)=>a.departure-b.departure).slice(0,12).map(x=>{const route=transportRoutes.find(r=>r.id===x.service.routeId);return '<div class="departure-board-row"><strong class="departure-time">'+formatClock(x.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(x.service.kind)+'">'+escapeGameText(serviceKindLabel(x.service.kind,x.service))+'</span><span class="departure-destination">'+escapeGameText(x.terminal?.name||"")+'</span><span class="departure-line">'+escapeGameText(route?.name||serviceModeLabel(group.mode))+'</span></div>';}).join("")||'<div class="departure-board-row departure-board-empty">この方向の発車予定はありません</div>';
+  const stationPlatformNames={
+   "tokyo-sta":{21:"上越新幹線 21番線",22:"北陸新幹線 22番線",23:"東北新幹線 23番線",24:"東北新幹線 24番線",14:"東海道新幹線 14番線",15:"東海道新幹線 15番線"},
+   "omiya-sta":{21:"上越新幹線（新潟方面）21番線",22:"北陸新幹線（長野方面）22番線",23:"東北新幹線（宇都宮方面）23番線",24:"東京方面 24番線"},
+   "takasaki-sta":{11:"上越新幹線（新潟方面）11番線",12:"上越新幹線（東京方面）12番線",13:"北陸新幹線（長野方面）13番線",14:"北陸新幹線（東京方面）14番線"},
+   "fukushima-sta":{11:"東北新幹線（仙台方面）11番線",12:"東北新幹線（東京方面）12番線",13:"山形新幹線（山形方面）13番線",14:"山形新幹線（東京方面）14番線"},
+   "iwate-morioka-sta":{11:"東北新幹線（新青森方面）11番線",12:"東北新幹線（東京方面）12番線",13:"秋田新幹線（秋田方面）13番線",14:"秋田新幹線（東京方面）14番線"}
+  };
+  const names={rail:group.platform+"番線",shinkansen:stationPlatformNames[current.id]?.[group.platform]||"新幹線 "+group.platform+"番線",bus:"バス "+group.platform+"番のりば",ferry:"フェリー "+group.platform+"番のりば",flight:"搭乗口 "+group.platform};
+  const displayDepartures=[];
+  group.departures.sort((a,b)=>a.departure-b.departure).forEach(item=>{
+   const mergeAtStation=item.service.coupledGroup&&(
+    item.service.coupledGroup==="hayabusa-komachi"&&(["tokyo-sta","omiya-sta","sendai-sta"].includes(current.id)||(current.id==="iwate-morioka-sta"&&serviceDirection(item.service)==="back"))||
+    item.service.coupledGroup==="yamabiko-tsubasa"&&(["tokyo-sta","omiya-sta","utsunomiya-sta"].includes(current.id)||(current.id==="fukushima-sta"&&serviceDirection(item.service)==="back"))
+   );
+   const existing=mergeAtStation?displayDepartures.find(x=>x.service.coupledGroup===item.service.coupledGroup&&x.departure===item.departure):null;
+   if(existing){existing.terminals.push(item.terminal?.name||"");existing.coupled=true;}
+   else displayDepartures.push({...item,terminals:[item.terminal?.name||""],coupled:!!mergeAtStation});
+  });
+  const rows=displayDepartures.slice(0,4).map(x=>{const route=transportRoutes.find(r=>r.id===x.service.routeId);const badge=x.coupled?x.service.coupledLabel:serviceKindLabel(x.service.kind,x.service);const line=x.coupled?(x.service.coupledGroup==="hayabusa-komachi"?"東北・秋田新幹線":"東北・山形新幹線"):(route?.name||serviceModeLabel(group.mode));return '<div class="departure-board-row"><strong class="departure-time">'+formatClock(x.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(x.service.kind)+'">'+escapeGameText(badge)+'</span><span class="departure-destination">'+escapeGameText([...new Set(x.terminals)].join("・"))+'</span><span class="departure-line">'+escapeGameText(line)+'</span></div>';}).join("")||'<div class="departure-board-row departure-board-empty">この方向の発車予定はありません</div>';
   return '<section class="platform-board platform-board-'+group.mode+'"><header><strong>'+names[group.mode]+'</strong><span class="platform-type platform-mode-'+group.mode+'">'+(group.mode==="rail"?"鉄道":group.mode==="shinkansen"?"新幹線":group.mode==="bus"?"バス":group.mode==="ferry"?"船":"航空")+'</span></header>'+rows+'</section>';
  }).join("");
  const closedNotice=isTrainServiceClosedToday(current,services)?'<div class="game-panel train-closed-notice"><strong>本日の列車は終了しました</strong></div>':"";
