@@ -74,6 +74,7 @@ const audioSettings = {
 };
 const gameAudio = {
   bgm: new Audio("assets/sounds/bgm/bgm.mp3"),
+  titleBgm: new Audio("assets/sounds/bgm/titlebgm.mp3"),
   effects: {
     rail: "assets/sounds/effect/train.mp3",
     shinkansen: "assets/sounds/effect/train.mp3",
@@ -86,12 +87,17 @@ const gameAudio = {
 gameAudio.bgm.loop = true;
 gameAudio.bgm.preload = "auto";
 gameAudio.bgm.volume = audioSettings.bgm;
+gameAudio.titleBgm.loop = true;
+gameAudio.titleBgm.preload = "auto";
+gameAudio.titleBgm.volume = audioSettings.bgm;
 let bgmStarted = false;
+let titleBgmStarted = false;
 
 function applyAudioVolumes() {
   audioSettings.bgm = Math.max(0, Math.min(1, Number($("#bgm-volume")?.value ?? 70) / 100));
   audioSettings.se = Math.max(0, Math.min(1, Number($("#se-volume")?.value ?? 70) / 100));
   gameAudio.bgm.volume = audioSettings.bgm;
+  gameAudio.titleBgm.volume = audioSettings.bgm;
 }
 
 function fadeOutGameBgm(duration=2200) {
@@ -114,8 +120,23 @@ function fadeOutGameBgm(duration=2200) {
   });
 }
 
+function startTitleBgm() {
+  applyAudioVolumes();
+  gameAudio.bgm.pause();
+  gameAudio.bgm.currentTime = 0;
+  bgmStarted = false;
+  if (titleBgmStarted && !gameAudio.titleBgm.paused) return;
+  gameAudio.titleBgm.volume = audioSettings.bgm;
+  gameAudio.titleBgm.play().then(() => { titleBgmStarted = true; }).catch(error => {
+    console.info("Title BGM playback is waiting for user interaction:", error);
+  });
+}
+
 function startGameBgm() {
   applyAudioVolumes();
+  gameAudio.titleBgm.pause();
+  gameAudio.titleBgm.currentTime = 0;
+  titleBgmStarted = false;
   if (bgmStarted && !gameAudio.bgm.paused) return;
   gameAudio.bgm.volume = audioSettings.bgm;
   gameAudio.bgm.play().then(() => { bgmStarted = true; }).catch(error => {
@@ -176,6 +197,7 @@ function goHome() {
   subScreen.hidden = true;
   titleScreen.hidden = false;
   state.mode = null;
+  startTitleBgm();
   window.scrollTo(0, 0);
 }
 
@@ -502,6 +524,13 @@ function setSeasonalBackground() {
   scenery.style.backgroundSize="cover";
   localStorage.setItem("tabisuru-last-background",selected);
 }
+
+// Try title music on load; browsers may defer playback until the first user gesture.
+startTitleBgm();
+titleScreen.addEventListener("click",event=>{
+  if(event.target.closest("[data-mode], #resume-button")) return;
+  startTitleBgm();
+},true);
 
 document.querySelectorAll("[data-mode]").forEach(button=>button.addEventListener("click",()=>{startGameBgm();openMode(button.dataset.mode);}));
 $("#ranking-open").addEventListener("click",()=>renderScoreRanking());
