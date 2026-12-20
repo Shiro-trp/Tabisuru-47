@@ -898,9 +898,8 @@ function triggerStaminaGameOver(){
   setTimeout(()=>{
     if(!tripInProgress)return;
     if(state.mode==="score"){finishScoreAttack("exhausted");return;}
-    const record={id:"trip-"+Date.now(),finishedAt:new Date().toISOString(),mode:state.mode||"free",status:"exhausted",money:Number(demoGame.money)||0,startNode:demoGame.startNodeId||null,finalNode:demoGame.station?.id||null,visitedCount:(demoGame.visitedPlaces||[]).length,visitedPlaces:(demoGame.visitedPlaces||[]).slice()};
-    try{const key="tabisuru-exhausted-trips-v1";const records=JSON.parse(localStorage.getItem(key)||"[]");records.push(record);localStorage.setItem(key,JSON.stringify(records.slice(-100)));}catch(error){console.warn("ゲームオーバー記録を保存できませんでした:",error);}
-    tripInProgress=false;localStorage.removeItem(SAVE_KEY);updateResumeButton();
+    const record=saveCompletedTravelRecord({status:"exhausted",endReason:"stamina",mode:state.mode||"free",modeLabel:modeNames()[state.mode]||"旅行"});
+
     renderGameFrame("ゲームオーバー",'<div class="game-panel score-result-panel"><span class="mission-tag">GAME OVER</span><h2>体力が尽きた</h2><p>体力が0になったため、旅行は強制終了しました。</p><p>訪問した観光地：'+record.visitedCount+'か所</p><p>最終地点：'+escapeGameText(demoGame.station?.name||"不明")+'</p><p>残金：¥'+record.money.toLocaleString("ja-JP")+'</p><button class="game-main-button" id="exhaustion-home" type="button">タイトル画面へ</button></div>',"タイトル画面へ",goHome);
     $("#exhaustion-home")?.addEventListener("click",goHome);
   },0);
