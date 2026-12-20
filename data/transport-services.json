@@ -1,6 +1,6 @@
 {
-  "version": 7,
-  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。 離島フェリーターミナルへの接続バスおよび宮古〜多良間航路を追加。 広島・福岡ハブ空港を中心に航空便を整理し、快速エアポート・鳴門方面直通列車・神戸〜鳴門高速バス・小豆島フェリーを追加。 快速エアポート・鳴門線直通・神戸三宮〜高速鳴門バス・小豆島土庄港フェリーの停車駅を実際の接続に合わせて修正。 成田線・成田エクスプレスと成田空港ハブ発着の国内線を追加。 成田エクスプレスの新宿・横浜方面直通系統を追加し、旧重複アクセス経路を整理。 列車種別を普通・快速・新快速・快速エアポート・特急・寝台特急・新幹線に整理し、区間運転は普通列車として統合。サンライズ瀬戸・出雲を唯一の夜行列車として追加。 新幹線は各駅・準速達・速達の3タイプに分類し、路線・区間別の運行間隔と停車パターンを設定。東海道・山陽新幹線は新大阪を境に区間別本数を管理。 同一区間の列車種別は発車オフセットを設定し、同時刻への集中を抑制。",
+  "version": 8,
+  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。 離島フェリーターミナルへの接続バスおよび宮古〜多良間航路を追加。 広島・福岡ハブ空港を中心に航空便を整理し、快速エアポート・鳴門方面直通列車・神戸〜鳴門高速バス・小豆島フェリーを追加。 快速エアポート・鳴門線直通・神戸三宮〜高速鳴門バス・小豆島土庄港フェリーの停車駅を実際の接続に合わせて修正。 成田線・成田エクスプレスと成田空港ハブ発着の国内線を追加。 成田エクスプレスの新宿・横浜方面直通系統を追加し、旧重複アクセス経路を整理。 列車種別を普通・快速・新快速・快速エアポート・特急・寝台特急・新幹線に整理し、区間運転は普通列車として統合。サンライズ瀬戸・出雲を唯一の夜行列車として追加。 新幹線は各駅・準速達・速達の3タイプに分類し、路線・区間別の運行間隔と停車パターンを設定。東海道・山陽新幹線は新大阪を境に区間別本数を管理。 同一区間の列車種別は発車オフセットを設定し、同時刻への集中を抑制。 秋田・山形・北海道・西九州新幹線にも種別と運行サービスを追加。",
   "services": [
     {
       "id": "shinetsu-out-local",
@@ -3828,6 +3828,7 @@
         "nagoya-sta",
         "kyoto-sta",
         "shin-osaka-sta",
+        "himeji-sta",
         "okayama-sta",
         "hiroshima-sta",
         "kokura-sta",
@@ -3847,6 +3848,7 @@
         "kokura-sta",
         "hiroshima-sta",
         "okayama-sta",
+        "himeji-sta",
         "shin-osaka-sta",
         "kyoto-sta",
         "nagoya-sta",
@@ -12186,6 +12188,138 @@
       "direction": "up",
       "intervalMinutes": 60,
       "startOffsetMinutes": 10
+    },
+    {
+      "id": "komachi-down",
+      "routeId": "akita-shinkansen",
+      "name": "東京駅発・秋田駅行（こまち）",
+      "kind": "shinkansen",
+      "shinkansenType": "semi-fast",
+      "stops": [
+        "tokyo-sta",
+        "ueno-sta",
+        "omiya-sta",
+        "sendai-sta",
+        "iwate-morioka-sta",
+        "tazawako-sta",
+        "kakunodate-sta",
+        "omagari-sta",
+        "akita-sta"
+      ],
+      "direction": "down",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "komachi-up",
+      "routeId": "akita-shinkansen",
+      "name": "秋田駅発・東京駅行（こまち）",
+      "kind": "shinkansen",
+      "shinkansenType": "semi-fast",
+      "stops": [
+        "akita-sta",
+        "omagari-sta",
+        "kakunodate-sta",
+        "tazawako-sta",
+        "iwate-morioka-sta",
+        "sendai-sta",
+        "omiya-sta",
+        "ueno-sta",
+        "tokyo-sta"
+      ],
+      "direction": "up",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "tsubasa-down",
+      "routeId": "yamagata-shinkansen",
+      "name": "東京駅発・新庄駅行（つばさ）",
+      "kind": "shinkansen",
+      "shinkansenType": "semi-fast",
+      "stops": [
+        "tokyo-sta",
+        "omiya-sta",
+        "utsunomiya-sta",
+        "fukushima-sta",
+        "yonezawa-sta",
+        "yamagata-sta",
+        "shinjo-sta"
+      ],
+      "direction": "down",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 20
+    },
+    {
+      "id": "tsubasa-up",
+      "routeId": "yamagata-shinkansen",
+      "name": "新庄駅発・東京駅行（つばさ）",
+      "kind": "shinkansen",
+      "shinkansenType": "semi-fast",
+      "stops": [
+        "shinjo-sta",
+        "yamagata-sta",
+        "yonezawa-sta",
+        "fukushima-sta",
+        "utsunomiya-sta",
+        "omiya-sta",
+        "tokyo-sta"
+      ],
+      "direction": "up",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 20
+    },
+    {
+      "id": "kamome-down",
+      "routeId": "nishi-kyushu-shinkansen",
+      "name": "武雄温泉駅発・長崎駅行（かもめ）",
+      "kind": "shinkansen",
+      "shinkansenType": "semi-fast",
+      "stops": [
+        "takeo-onsen-sta",
+        "nagasaki-sta"
+      ],
+      "direction": "down",
+      "intervalMinutes": 30
+    },
+    {
+      "id": "kamome-up",
+      "routeId": "nishi-kyushu-shinkansen",
+      "name": "長崎駅発・武雄温泉駅行（かもめ）",
+      "kind": "shinkansen",
+      "shinkansenType": "semi-fast",
+      "stops": [
+        "nagasaki-sta",
+        "takeo-onsen-sta"
+      ],
+      "direction": "up",
+      "intervalMinutes": 30
+    },
+    {
+      "id": "hayabusa-hokkaido-down",
+      "routeId": "hokkaido-shinkansen-full",
+      "name": "新青森駅発・新函館北斗駅行（はやぶさ）",
+      "kind": "shinkansen",
+      "shinkansenType": "fast",
+      "stops": [
+        "shin-aomori-sta",
+        "shin-hakodate-hokuto-sta"
+      ],
+      "direction": "down",
+      "intervalMinutes": 60
+    },
+    {
+      "id": "hayabusa-hokkaido-up",
+      "routeId": "hokkaido-shinkansen-full",
+      "name": "新函館北斗駅発・新青森駅行（はやぶさ）",
+      "kind": "shinkansen",
+      "shinkansenType": "fast",
+      "stops": [
+        "shin-hakodate-hokuto-sta",
+        "shin-aomori-sta"
+      ],
+      "direction": "up",
+      "intervalMinutes": 60
     }
   ],
   "routeSchedules": {
@@ -14143,6 +14277,126 @@
     },
     "sunrise-izumo_back": {
       "baseIntervalMinutes": 1440
+    },
+    "akita-shinkansen_out": {
+      "baseIntervalMinutes": 60,
+      "sections": [
+        {
+          "from": "tokyo-sta",
+          "to": "akita-sta",
+          "baseIntervalMinutes": 60,
+          "intervalsByType": {
+            "all-stop": 60,
+            "semi-fast": 60,
+            "fast": 60
+          }
+        }
+      ]
+    },
+    "akita-shinkansen_back": {
+      "baseIntervalMinutes": 60,
+      "sections": [
+        {
+          "from": "akita-sta",
+          "to": "tokyo-sta",
+          "baseIntervalMinutes": 60,
+          "intervalsByType": {
+            "all-stop": 60,
+            "semi-fast": 60,
+            "fast": 60
+          }
+        }
+      ]
+    },
+    "yamagata-shinkansen_out": {
+      "baseIntervalMinutes": 60,
+      "sections": [
+        {
+          "from": "tokyo-sta",
+          "to": "shinjo-sta",
+          "baseIntervalMinutes": 60,
+          "intervalsByType": {
+            "all-stop": 60,
+            "semi-fast": 60,
+            "fast": 60
+          }
+        }
+      ]
+    },
+    "yamagata-shinkansen_back": {
+      "baseIntervalMinutes": 60,
+      "sections": [
+        {
+          "from": "shinjo-sta",
+          "to": "tokyo-sta",
+          "baseIntervalMinutes": 60,
+          "intervalsByType": {
+            "all-stop": 60,
+            "semi-fast": 60,
+            "fast": 60
+          }
+        }
+      ]
+    },
+    "nishi-kyushu-shinkansen_out": {
+      "baseIntervalMinutes": 30,
+      "sections": [
+        {
+          "from": "takeo-onsen-sta",
+          "to": "nagasaki-sta",
+          "baseIntervalMinutes": 30,
+          "intervalsByType": {
+            "all-stop": 30,
+            "semi-fast": 30,
+            "fast": 30
+          }
+        }
+      ]
+    },
+    "nishi-kyushu-shinkansen_back": {
+      "baseIntervalMinutes": 30,
+      "sections": [
+        {
+          "from": "nagasaki-sta",
+          "to": "takeo-onsen-sta",
+          "baseIntervalMinutes": 30,
+          "intervalsByType": {
+            "all-stop": 30,
+            "semi-fast": 30,
+            "fast": 30
+          }
+        }
+      ]
+    },
+    "hokkaido-shinkansen-full_out": {
+      "baseIntervalMinutes": 60,
+      "sections": [
+        {
+          "from": "shin-aomori-sta",
+          "to": "shin-hakodate-hokuto-sta",
+          "baseIntervalMinutes": 60,
+          "intervalsByType": {
+            "all-stop": 60,
+            "semi-fast": 60,
+            "fast": 60
+          }
+        }
+      ]
+    },
+    "hokkaido-shinkansen-full_back": {
+      "baseIntervalMinutes": 60,
+      "sections": [
+        {
+          "from": "shin-hakodate-hokuto-sta",
+          "to": "shin-aomori-sta",
+          "baseIntervalMinutes": 60,
+          "intervalsByType": {
+            "all-stop": 60,
+            "semi-fast": 60,
+            "fast": 60
+          }
+        }
+      ]
     }
   }
 }
