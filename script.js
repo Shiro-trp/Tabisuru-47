@@ -1949,7 +1949,7 @@ const FERRY_SEA_WAYPOINTS = {
  "ishigaki-iriomote-uehara-ferry":[[124.10,24.38],[123.95,24.40],[123.85,24.41]],
  "azama-kudaka-ferry":[[127.82,26.16],[127.86,26.15]],
  "motobu-ie-ferry":[[127.84,26.68],[127.82,26.70]],
- "miyako-tarama-ferry":[[125.05,24.95],[124.85,24.82]]
+ "miyako-tarama-ferry":[[125.05,24.95],[124.85,24.82]],
 };
 function transportMapGeoPoint(map,lon,lat){
  const paths=[...map.querySelectorAll("[data-prefecture]")];
