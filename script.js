@@ -799,14 +799,25 @@ function renderGameFrame(title, body, backLabel="駅に戻る", backAction=rende
   showSubScreen('<div class="game-topbar"><div><span class="game-eyebrow">TABISURU 47 · '+title+'</span><h1>'+title+'</h1></div><div class="game-clock">'+gameIcon("clock",17)+' '+gameDateLabel()+' '+gameTime()+'</div></div>'+body+'<div class="game-footer"><button class="game-quiet-button" id="game-back">'+gameIcon("back",17)+backLabel+'</button></div>');
   const back=$("#game-back"); if(back) back.addEventListener("click",backAction);
 }
+function getTravelVehicleSvg(mode) {
+  const icons = {
+    rail: '<svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><path d="M15 4h34a7 7 0 0 1 7 7v20a7 7 0 0 1-7 7H15a7 7 0 0 1-7-7V11a7 7 0 0 1 7-7Z" fill="#e4f0e9" stroke="currentColor" stroke-width="2.5"/><path d="M12 13h40v12H12z" fill="#9fc8ba" stroke="currentColor" stroke-width="2"/><path d="M19 18h9m9 0h9M17 32h30M20 38l-5 4m29-4 5 4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="31" r="2" fill="currentColor"/><circle cx="44" cy="31" r="2" fill="currentColor"/></svg>',
+    shinkansen: '<svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><path d="M8 27c12-1 21-4 29-12 6-6 12-9 19-9v21c0 7-6 12-13 12H8c-4 0-6-3-6-6s2-5 6-6Z" fill="#e4f0e9" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M34 20h18M17 29h35M17 35h9m7 0h9" fill="none" stroke="#6d9f8c" stroke-width="2.5" stroke-linecap="round"/><path d="M10 27 4 22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>',
+    bus: '<svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><rect x="5" y="7" width="54" height="29" rx="6" fill="#e4f0e9" stroke="currentColor" stroke-width="2.5"/><path d="M10 12h44v13H10z" fill="#9fc8ba" stroke="currentColor" stroke-width="2"/><path d="M13 30h38" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="17" cy="36" r="4" fill="#526b62" stroke="currentColor" stroke-width="1.5"/><circle cx="47" cy="36" r="4" fill="#526b62" stroke="currentColor" stroke-width="1.5"/><path d="M18 15v8m13-8v8m13-8v8" stroke="#52796b" stroke-width="2"/></svg>',
+    ferry: '<svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><path d="M8 25h48l-7 12H17L8 25Z" fill="#9fc8ba" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M19 9h26v16H19zM25 4h14v5H25z" fill="#e4f0e9" stroke="currentColor" stroke-width="2.5"/><path d="M25 14h6v6h-6zm10 0h6v6h-6z" fill="#8bb7a6"/><path d="M5 41c5-3 9 3 14 0s9 3 14 0 9 3 14 0 9 3 14 0" fill="none" stroke="#6d9fba" stroke-width="2" stroke-linecap="round"/></svg>',
+    flight: '<svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><path d="m4 24 22-5L39 4c2-2 5-1 5 2l-6 13 17-3c5-1 7 4 2 6L36 31l-8 10c-2 2-5 1-5-2l2-10-17 2c-5 1-7-4-4-7Z" fill="#e4f0e9" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>',
+    taxi: '<svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><path d="m11 18 5-9h31l6 9 5 4v12H6V22l5-4Z" fill="#f2e6b9" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="m19 12-3 7h32l-4-7z" fill="#d8e9e2" stroke="currentColor" stroke-width="2"/><path d="M26 5h12v5H26z" fill="#e6c86c" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="34" r="5" fill="#526b62" stroke="currentColor" stroke-width="2"/><circle cx="47" cy="34" r="5" fill="#526b62" stroke="currentColor" stroke-width="2"/></svg>'
+  };
+  return icons[mode] || icons.rail;
+}
 function beginTravelAnimation({from,to,mode="rail",minutes=0,detail=""},onArrive) {
   playGameEffect(mode);
-  const vehicle=({rail:"🚆",shinkansen:"🚄",bus:"🚌",ferry:"🚢",flight:"✈️",taxi:"🚕"})[mode]||"🚆";
+  const vehicle=getTravelVehicleSvg(mode);
   const modeName=({rail:"鉄道",shinkansen:"新幹線",bus:"バス",ferry:"船",flight:"飛行機",taxi:"タクシー"})[mode]||"移動";
   const body='<section class="travel-animation" role="status" aria-live="polite">'+
     '<p class="travel-animation-kicker">'+modeName+'で移動中</p>'+
     '<div class="travel-animation-route"><div class="travel-animation-place"><span class="travel-animation-pin">●</span><strong>'+escapeGameText(from)+'</strong><small>出発</small></div>'+
-    '<div class="travel-animation-track"><span class="travel-animation-line"></span><span class="travel-animation-vehicle" aria-hidden="true">'+vehicle+'</span></div>'+
+    '<div class="travel-animation-track"><span class="travel-animation-line"></span><span class="travel-animation-vehicle">'+vehicle+'</span></div>'+
     '<div class="travel-animation-place destination"><span class="travel-animation-pin">●</span><strong>'+escapeGameText(to)+'</strong><small>到着予定</small></div></div>'+
     '<div class="travel-animation-info"><strong>約'+Math.max(1,Math.round(minutes))+'分</strong>'+(detail?'<span>'+escapeGameText(detail)+'</span>':"")+'</div>'+
     '<p class="travel-animation-caption">車窓の景色を楽しみながら、目的地へ向かっています…</p>'+
