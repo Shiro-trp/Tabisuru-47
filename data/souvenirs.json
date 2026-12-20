@@ -9082,10 +9082,10 @@
       "category": "拠点限定・記念品",
       "description": "長岡お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
-      "shopId": "souvenir-shop-local-nagaoka-sta",
-      "nodeId": "nagaoka-sta",
+      "shopId": "souvenir-shop-region-naoetsu-sta",
+      "nodeId": "naoetsu-sta",
       "shopIds": [
-        "souvenir-shop-local-nagaoka-sta"
+        "souvenir-shop-region-naoetsu-sta"
       ],
       "availability": "exclusive",
       "rarity": "拠点限定"
