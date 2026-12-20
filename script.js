@@ -690,6 +690,17 @@ const placesDataReady = fetch("data/places.json?v=20261220-23")
 
 let souvenirCatalog = {version:1,prefectures:[],shops:[],items:[]};
 const souvenirCollectionKey = "tabisuru47-souvenir-collection";
+const souvenirCollectionResetKey = "tabisuru47-souvenir-collection-reset-v1";
+if(localStorage.getItem(souvenirCollectionResetKey)!=="done"){
+  localStorage.removeItem(souvenirCollectionKey);
+  localStorage.setItem(souvenirCollectionResetKey,"done");
+}
+function formatSouvenirAcquiredAt(value){
+  if(!value)return "記録あり";
+  const date=new Date(value);
+  if(Number.isNaN(date.getTime()))return String(value);
+  return date.toLocaleString("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});
+}
 function getSouvenirCollection() {
   try {
     const value=JSON.parse(localStorage.getItem(souvenirCollectionKey)||"{}");
@@ -2748,7 +2759,7 @@ async function renderSouvenirEncyclopedia(returnAction){
    const entry=collection[item.id],isOwned=!!entry;
    const shopNames=(item.shopIds||[item.shopId]).map(id=>souvenirCatalog.shops.find(shop=>shop.id===id)?.name).filter(Boolean);
    const availability=item.availability==="exclusive"?"拠点限定："+(shopNames[0]||"特定ショップ"):"県内共通";
-   return '<article class="souvenir-card '+(isOwned?'is-owned':'is-unknown')+'"><div class="souvenir-card-mark">'+(isOwned?'✦':'?')+'</div><div class="souvenir-card-body"><span class="souvenir-card-category">'+escapeGameText(item.availability==="exclusive"?"この拠点限定":"県内共通")+'</span><span class="souvenir-card-category">'+escapeGameText(item.category)+'</span><h3>'+escapeGameText(item.name)+'</h3><p>'+escapeGameText(item.description)+'</p><small class="souvenir-availability-tag">'+escapeGameText(availability)+'</small><div class="souvenir-card-foot"><span>'+(isOwned?'入手済み':'未入手')+'</span><span>¥'+Number(item.price).toLocaleString("ja-JP")+'</span></div>'+(isOwned?'<small>入手：'+escapeGameText(entry.acquiredAt||"記録あり")+'</small>':'')+'</div></article>';
+   return '<article class="souvenir-card '+(isOwned?'is-owned':'is-unknown')+'"><div class="souvenir-card-mark">'+(isOwned?'✦':'?')+'</div><div class="souvenir-card-body"><span class="souvenir-card-category">'+escapeGameText(item.availability==="exclusive"?"この拠点限定":"県内共通")+'</span><span class="souvenir-card-category">'+escapeGameText(item.category)+'</span><h3>'+escapeGameText(item.name)+'</h3><p>'+escapeGameText(item.description)+'</p><small class="souvenir-availability-tag">'+escapeGameText(availability)+'</small><div class="souvenir-card-foot"><span>'+(isOwned?'入手済み':'未入手')+'</span><span>¥'+Number(item.price).toLocaleString("ja-JP")+'</span></div>'+(isOwned?'<small>入手：'+escapeGameText(formatSouvenirAcquiredAt(entry.acquiredAt))+'</small>':'')+'</div></article>';
   }).join("")+'</div></section>';
  }).join("");
  const percent=souvenirCatalog.items.length?Math.floor(owned/souvenirCatalog.items.length*100):0;
@@ -2769,7 +2780,7 @@ async function renderSouvenirShop(place){
   const item=souvenirCatalog.items.find(entry=>entry.id===button.dataset.buySouvenir);
   if(!item||collection[item.id]||demoGame.money<item.price)return;
   demoGame.money-=item.price;
-  collection[item.id]={acquiredAt:gameDateLabel()+" "+gameTime(),shopId:place.shopId,nodeId:demoGame.station.id};
+  collection[item.id]={acquiredAt:new Date().toISOString(),shopId:place.shopId,nodeId:demoGame.station.id};
   saveSouvenirCollection(collection);
   playGameEffect("settlement");
   advanceGame(5);
