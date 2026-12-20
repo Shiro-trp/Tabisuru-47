@@ -507,7 +507,7 @@ function startNodeTypeLabel(type) {
 }
 
 async function renderGamePlaceholder() {
-  const [loadedNodes]=await Promise.all([transportNodesReady,transportServicesReady,placesDataReady]);
+  const [loadedNodes]=await Promise.all([transportNodesReady,transportServicesReady,placesDataReady,souvenirDataReady]);
   const eligibleTypes=["station","port","airport","destination"];
   let selectedStart=null;
 
@@ -603,6 +603,7 @@ titleScreen.addEventListener("click",event=>{
 document.querySelectorAll("[data-mode]").forEach(button=>button.addEventListener("click",()=>{startGameBgm();openMode(button.dataset.mode);}));
 $("#ranking-open").addEventListener("click",()=>renderScoreRanking());
 $("#records-open").addEventListener("click",()=>renderScoreRecords());
+$("#souvenirs-open").addEventListener("click",renderSouvenirEncyclopedia);
 $("#game-menu-close").addEventListener("click",()=>$("#game-menu-dialog").close());
 const freeTripEndButton=$("#free-trip-end");
 $("#back-home").addEventListener("click",()=>{ if(freeTripEndButton)freeTripEndButton.hidden=state.mode!=="free"; if(tripInProgress){ $("#game-menu-dialog").showModal(); } else { goHome(); } });
@@ -686,6 +687,22 @@ const placesDataReady = fetch("data/places.json?v=20261220-18")
     console.warn("施設データ:", error.message);
     return {};
   });
+
+let souvenirCatalog = {version:1,prefectures:[],shops:[],items:[]};
+const souvenirCollectionKey = "tabisuru47-souvenir-collection";
+function getSouvenirCollection() {
+  try {
+    const value=JSON.parse(localStorage.getItem(souvenirCollectionKey)||"{}");
+    return value&&typeof value==="object"?value:{};
+  } catch(_) { return {}; }
+}
+function saveSouvenirCollection(collection) {
+  localStorage.setItem(souvenirCollectionKey,JSON.stringify(collection));
+}
+const souvenirDataReady = fetch("data/souvenirs.json?v=20261220-1")
+  .then(response=>{if(!response.ok)throw new Error("お土産データを読み込めませんでした");return response.json();})
+  .then(data=>{souvenirCatalog=data;return data;})
+  .catch(error=>{console.warn("お土産データ:",error.message);return souvenirCatalog;});
 
 /* Playable station/town prototype */
 const demoGame = {
@@ -1032,13 +1049,14 @@ function renderStationScreen(){
  const hasTransportToday=getStationTransportModes().length>0;
  showSubScreen('<div class="station-hero station-hero-fixed"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><h1>'+escapeGameText(s.name)+'</h1><p>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</p><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div>'+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+renderPlannedRoutePanel()+
  '<div class="station-primary-actions"><button class="game-main-button" id="open-boarding" '+(hasTransportToday?'':'disabled')+'>'+gameIcon("train",19)+' '+(hasTransportToday?'公共交通機関に乗る':'本日の公共交通機関は終了しました')+'</button><button class="game-outline-button" id="open-timetable">時刻表</button><button class="game-outline-button" id="open-transfer-guide">乗換案内</button></div>'+
- '<div class="game-action-grid"><button class="game-action-card" id="open-map">'+gameIcon("map",25)+'<strong>全国マップ</strong><span>路線と都市のつながり</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",25)+'<strong>街へ行く</strong><span>'+escapeGameText(s.city)+'を観光する</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",25)+'<strong>旅の記録</strong><span>これまでの旅を確認</span></button><button class="game-action-card" id="open-rest">'+gameIcon("heart",25)+'<strong>休憩する</strong><span>拠点で時間を過ごす</span></button><button class="game-action-card taxi-action-card" id="call-taxi">'+gameIcon("taxi",25)+'<strong>タクシーを呼ぶ</strong><span>50km圏内の拠点へ</span></button></div>');
+ '<div class="game-action-grid"><button class="game-action-card" id="open-map">'+gameIcon("map",25)+'<strong>全国マップ</strong><span>路線と都市のつながり</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",25)+'<strong>街へ行く</strong><span>'+escapeGameText(s.city)+'を観光する</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",25)+'<strong>旅の記録</strong><span>これまでの旅を確認</span></button><button class="game-action-card" id="open-rest">'+gameIcon("heart",25)+'<strong>休憩する</strong><span>拠点で時間を過ごす</span></button><button class="game-action-card" id="open-souvenir-collection">'+gameIcon("gift",25)+'<strong>お土産図鑑</strong><span>集めたお土産を確認</span></button><button class="game-action-card taxi-action-card id="call-taxi">'+gameIcon("taxi",25)+'<strong>タクシーを呼ぶ</strong><span>50km圏内の拠点へ</span></button></div>');
  $("#open-boarding").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(()=>renderBoardingScreen()));
  $("#open-timetable").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderDetailedTimetable));
  $("#open-transfer-guide").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderTransferGuide));
  $("#open-map").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderTransportMapHome));
  $("#go-town").addEventListener("click",renderTownScreen);$("#open-mission").addEventListener("click",renderMissionPanel);
  $("#call-taxi").addEventListener("click",renderTaxiScreen);$("#open-rest").addEventListener("click",()=>renderRestScreen("station"));
+ $("#open-souvenir-collection").addEventListener("click",renderSouvenirEncyclopedia);
  $("#planned-route-next")?.addEventListener("click",launchPlannedRouteLeg);
  $("#planned-route-cancel")?.addEventListener("click",()=>{demoGame.plannedRoute=null;saveCurrentTrip();renderStationScreen();});
  const retire=$("#score-retire");if(retire)retire.addEventListener("click",()=>{if(window.confirm("スコアアタックをリタイアしますか？\n現在のスコアと旅行記録は保存されます。"))finishScoreAttack("retired");});
@@ -2622,7 +2640,8 @@ function getTownPlaces() {
     const localFood=sourceAttractions.filter(p=>p.category==="食文化体験").map(p=>({...p,id:"restaurant:"+record.nodeId+":"+p.id,category:"飲食店",icon:"utensils",cuisine:cuisineFor(p.name),signatureDish:p.name,description:p.description||p.name+"を地域の飲食店で味わおう。",isAttraction:false,isLocalSpecialty:true}));
     const lodging=(record.lodging||[]).map(p=>{const rates=getLodgingRates(p);return {...p,id:"lodging:"+record.nodeId+":"+p.id,category:"宿泊施設",icon:"bed",weekdayCost:rates.weekdayCost,weekendCost:rates.weekendCost,cost:rates.currentCost,checkInTime:"16:00",checkOutTime:"10:00",duration:60,stamina:-20,score:0,isAttraction:false};});
     const onsenLodging=sourceAttractions.filter(isOnsen).map(p=>({...p,id:"onsen:"+record.nodeId+":"+p.id,category:"宿泊施設",icon:"bed",lodgingType:"温泉旅館",isOnsen:true,cost:/草津|有馬|箱根|登別|由布院|道後|銀山/.test(p.name)?11000:9000,description:p.name+"の温泉を楽しめる宿。日帰り入浴と宿泊を選べます。",duration:60,stamina:0,score:0,isAttraction:false}));
-    return attractions.concat(restaurants,localFood,lodging,onsenLodging).slice(0,20);
+    const souvenirShops=(record.souvenirShops||[]).map(shop=>({...shop,id:"souvenir:"+shop.id,shopId:shop.id,category:"お土産ショップ",icon:"gift",cost:0,duration:5,isAttraction:false}));
+    return attractions.concat(restaurants,localFood,lodging,onsenLodging,souvenirShops).slice(0,24);
   }
   const attractions=[];
   const add=(name,access="",description="")=>{const n=String(name||"").trim();if(!n||attractions.some(p=>p.name===n))return;attractions.push({id:"visit:"+String(station.id||station.name)+":"+n,name:n,category:"観光地",icon:"landmark",description:description||(access?"周辺の観光スポット。アクセス："+access:"このエリアを散策して地域の見どころを楽しもう。"),access,cost:0,duration:45,stamina:5,score:30,isAttraction:true});};
@@ -2633,9 +2652,57 @@ function getTownPlaces() {
   return attractions.concat(getLodgingOptionsForNode(node||station).map(p=>{const rates=getLodgingRates(p);return {...p,weekdayCost:rates.weekdayCost,weekendCost:rates.weekendCost,cost:rates.currentCost,checkInTime:"16:00",checkOutTime:"10:00"};})).slice(0,20);
 }
 
+
+function getSouvenirOwnedCount(){
+ const collection=getSouvenirCollection();
+ return souvenirCatalog.items.filter(item=>collection[item.id]).length;
+}
+async function renderSouvenirEncyclopedia(){
+ await souvenirDataReady;
+ const collection=getSouvenirCollection();
+ const owned=getSouvenirOwnedCount();
+ const selected=renderSouvenirEncyclopedia.selectedPrefecture||"すべて";
+ const visible=souvenirCatalog.items.filter(item=>selected==="すべて"||item.prefecture===selected);
+ const options=["すべて",...(souvenirCatalog.prefectures||[])].map(pref=>'<option value="'+escapeGameText(pref)+'" '+(selected===pref?'selected':'')+'>'+escapeGameText(pref)+'</option>').join("");
+ const groups=(selected==="すべて"?(souvenirCatalog.prefectures||[]):[selected]).map(pref=>{
+  const items=visible.filter(item=>item.prefecture===pref);
+  if(!items.length)return "";
+  const got=items.filter(item=>collection[item.id]).length;
+  return '<section class="souvenir-prefecture-group"><div class="souvenir-group-heading"><h2>'+escapeGameText(pref)+'</h2><span>'+got+' / '+items.length+'</span></div><div class="souvenir-card-grid">'+items.map(item=>{
+   const entry=collection[item.id],isOwned=!!entry;
+   return '<article class="souvenir-card '+(isOwned?'is-owned':'is-unknown')+'"><div class="souvenir-card-mark">'+(isOwned?'✦':'?')+'</div><div class="souvenir-card-body"><span class="souvenir-card-category">'+escapeGameText(item.category)+'</span><h3>'+escapeGameText(item.name)+'</h3><p>'+escapeGameText(item.description)+'</p><div class="souvenir-card-foot"><span>'+(isOwned?'入手済み':'未入手')+'</span><span>¥'+Number(item.price).toLocaleString("ja-JP")+'</span></div>'+(isOwned?'<small>入手：'+escapeGameText(entry.acquiredAt||"記録あり")+'</small>':'')+'</div></article>';
+  }).join("")+'</div></section>';
+ }).join("");
+ const percent=souvenirCatalog.items.length?Math.floor(owned/souvenirCatalog.items.length*100):0;
+ renderGameFrame("お土産図鑑",'<div class="souvenir-summary-panel"><div><span>COLLECTION</span><strong>'+owned+' / '+souvenirCatalog.items.length+' 種類</strong></div><div class="souvenir-progress"><span style="width:'+percent+'%"></span></div><small>全国コンプリート率 '+percent+'%</small></div><label class="souvenir-filter">都道府県<select id="souvenir-prefecture-filter">'+options+'</select></label>'+groups,'戻る',()=>{if(tripInProgress)renderStationScreen();else goHome();});
+ $("#souvenir-prefecture-filter").addEventListener("change",event=>{renderSouvenirEncyclopedia.selectedPrefecture=event.target.value;renderSouvenirEncyclopedia();});
+}
+async function renderSouvenirShop(place){
+ await souvenirDataReady;
+ const collection=getSouvenirCollection();
+ const items=souvenirCatalog.items.filter(item=>item.shopId===place.shopId);
+ const cards=items.map(item=>{
+  const owned=!!collection[item.id],canPay=demoGame.money>=item.price;
+  return '<article class="souvenir-shop-item"><div><span class="souvenir-card-category">'+escapeGameText(item.category)+'</span><h3>'+escapeGameText(item.name)+'</h3><p>'+escapeGameText(item.description)+'</p><strong>¥'+item.price.toLocaleString("ja-JP")+'</strong></div><button class="place-action souvenir-buy-button" data-buy-souvenir="'+item.id+'" '+(owned||!canPay?'disabled':'')+'>'+(owned?'入手済み':canPay?'購入する':'所持金不足')+'</button></article>';
+ }).join("");
+ renderGameFrame(place.name,'<p class="game-lead">'+escapeGameText(place.description)+'</p>'+renderStatusBar()+'<div class="souvenir-shop-list">'+(cards||'<p>このショップの商品データがありません。</p>')+'</div><button class="game-outline-button" id="open-shop-collection">お土産図鑑を見る</button>',"街に戻る",renderTownScreen);
+ $("#open-shop-collection").addEventListener("click",renderSouvenirEncyclopedia);
+ document.querySelectorAll("[data-buy-souvenir]").forEach(button=>button.addEventListener("click",()=>{
+  const item=souvenirCatalog.items.find(entry=>entry.id===button.dataset.buySouvenir);
+  if(!item||collection[item.id]||demoGame.money<item.price)return;
+  demoGame.money-=item.price;
+  collection[item.id]={acquiredAt:gameDateLabel()+" "+gameTime(),shopId:item.shopId,nodeId:item.nodeId};
+  saveSouvenirCollection(collection);
+  playGameEffect("settlement");
+  advanceGame(5);
+  saveCurrentTrip();
+  renderSouvenirShop(place);
+ }));
+}
+
 function renderTownScreen() {
   const places=getTownPlaces();
-  const categories=["すべて","観光地","飲食店","宿泊施設","商業施設","その他"];
+  const categories=["すべて","観光地","飲食店","宿泊施設","お土産ショップ","商業施設","その他"];
   const tabs=categories.map((category,index)=>'<button class="town-tab '+(index===0?'active':'')+'" data-category="'+category+'">'+category+'</button>').join("");
   const visited=new Set(demoGame.visitedPlaces||[]);
   const currentSeasonKey=({春:"spring",夏:"summer",秋:"autumn",冬:"winter"})[currentGameSeason()]||"spring";
@@ -2650,9 +2717,9 @@ function renderTownScreen() {
     const hours=place.isAttraction?'<p class="muted place-hours">営業時間：'+escapeGameText(place.openingHours||"09:00〜17:00")+(opening.available?"":" · "+escapeGameText(opening.label))+'</p>':"";
     const rates=lodging?'<p class="muted place-hours">平日 ¥'+lodging.weekdayCost.toLocaleString("ja-JP")+' ／ 休日 ¥'+lodging.weekendCost.toLocaleString("ja-JP")+' · IN 16:00 / OUT 翌10:00</p>':"";
     const price=place.category==="飲食店"?(place.signatureDish?"名物："+escapeGameText(place.signatureDish):"料理："+escapeGameText(place.cuisine||"各種料理")):place.isAttraction?'合計 ¥'+(place.totalCost??place.cost??0).toLocaleString("ja-JP"):place.cost?'今夜 ¥'+place.cost.toLocaleString("ja-JP"):"無料";
-    const detail=place.category==="飲食店"?"メニューから選択":place.category==="宿泊施設"?"チェックイン 16:00":place.isAttraction?'合計約'+(place.totalDuration??place.duration??0)+'分':place.duration+'分';
+    const detail=place.category==="飲食店"?"メニューから選択":place.category==="宿泊施設"?"チェックイン 16:00":place.category==="お土産ショップ"?"全3種類のお土産":place.isAttraction?'合計約'+(place.totalDuration??place.duration??0)+'分':place.duration+'分';
     const disabled=isVisited||(opening&&!opening.available);
-    const actionLabel=isVisited?"訪問済み":opening&&!opening.available?(opening.label.startsWith("季節営業期間外")?"季節営業外":opening.label.startsWith("開催日外")?"開催日外":"営業時間外"):place.category==="宿泊施設"?"宿泊":place.category==="飲食店"?"食事する":"行く";
+    const actionLabel=place.category==="お土産ショップ"?"商品を見る":isVisited?"訪問済み":opening&&!opening.available?(opening.label.startsWith("季節営業期間外")?"季節営業外":opening.label.startsWith("開催日外")?"開催日外":"営業時間外"):place.category==="宿泊施設"?"宿泊":place.category==="飲食店"?"食事する":"行く";
     return '<article class="place-card" data-place-category="'+escapeGameText(place.category)+'"><div class="place-icon">'+gameIcon(place.icon,24)+'</div><div class="place-info"><span class="place-category">'+escapeGameText(place.category)+(isVisited?' · 訪問済み':'')+'</span>'+(scoreMissionTarget?'<span class="mission-tag place-mission-tag">スコアミッション対象</span>':'')+'<h3>'+escapeGameText(place.name)+'</h3><p>'+escapeGameText(place.description)+'</p>'+(place.access?'<p class="muted place-access">アクセス：'+escapeGameText(place.access)+'（'+escapeGameText(place.accessMode||"徒歩・周辺交通")+'・約'+(place.accessMinutes||0)+'分・¥'+(place.accessCost||0).toLocaleString("ja-JP")+'）</p>':"")+(place.seasonNote?'<p class="muted place-season">'+escapeGameText(place.seasonNote)+'</p>':"")+(place.seasonalOpeningLabel?'<p class="muted place-season">営業期間：'+escapeGameText(place.seasonalOpeningLabel)+'</p>':"")+(place.eventSchedule?'<p class="muted place-season">開催日：'+escapeGameText(place.eventSchedule.label)+'</p>':"")+hours+rates+'<div class="place-meta"><span>'+price+'</span><span>'+detail+'</span></div></div><button class="place-action" data-visit="'+index+'" '+(disabled?'disabled':'')+'>'+actionLabel+'</button></article>';
   }).join("");
   const nearby=demoGame.station.nearbyPlaces&&demoGame.station.nearbyPlaces.length?demoGame.station.nearbyPlaces:demoGame.station.spots||[];
@@ -2814,6 +2881,7 @@ function visitPlace(index) {
   if(!place)return;
   if(place.category==="宿泊施設"){renderLodgingScreen(place);return;}
   if(place.category==="飲食店"){renderMealScreen(place);return;}
+  if(place.category==="お土産ショップ"){renderSouvenirShop(place);return;}
   const visited=new Set(demoGame.visitedPlaces||[]);
   if(place.isAttraction&&visited.has(place.id)){renderTownScreen();return;}
   const accessMinutes=Number(place.accessMinutes)||0,accessCost=Number(place.accessCost)||0;
