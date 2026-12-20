@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "note": "47都道府県の県内共通お土産141種類と、各県の拠点限定お土産94種類。全235種類。",
+  "version": 3,
+  "note": "47都道府県の県内共通お土産376種類と、拠点限定お土産124種類。全500種類。",
   "prefectures": [
     "北海道",
     "青森県",
@@ -4655,6 +4655,4216 @@
       "nodeId": "ishigaki-area",
       "shopIds": [
         "souvenir-shop-local-ishigaki-area"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-501",
+      "prefecture": "北海道",
+      "name": "北海道ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "北海道の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-sapporo-sta",
+      "nodeId": "sapporo-sta",
+      "shopIds": [
+        "souvenir-shop-sapporo-sta",
+        "souvenir-shop-local-hakodate-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-502",
+      "prefecture": "北海道",
+      "name": "北海道名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "北海道の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-sapporo-sta",
+      "nodeId": "sapporo-sta",
+      "shopIds": [
+        "souvenir-shop-sapporo-sta",
+        "souvenir-shop-local-hakodate-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-503",
+      "prefecture": "北海道",
+      "name": "北海道郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "北海道の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-sapporo-sta",
+      "nodeId": "sapporo-sta",
+      "shopIds": [
+        "souvenir-shop-sapporo-sta",
+        "souvenir-shop-local-hakodate-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-504",
+      "prefecture": "北海道",
+      "name": "北海道ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "北海道の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-sapporo-sta",
+      "nodeId": "sapporo-sta",
+      "shopIds": [
+        "souvenir-shop-sapporo-sta",
+        "souvenir-shop-local-hakodate-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-505",
+      "prefecture": "北海道",
+      "name": "北海道伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "北海道の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-sapporo-sta",
+      "nodeId": "sapporo-sta",
+      "shopIds": [
+        "souvenir-shop-sapporo-sta",
+        "souvenir-shop-local-hakodate-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-506",
+      "prefecture": "青森県",
+      "name": "青森県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "青森県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-aomori-sta",
+      "nodeId": "aomori-sta",
+      "shopIds": [
+        "souvenir-shop-aomori-sta",
+        "souvenir-shop-local-hirosaki-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-507",
+      "prefecture": "青森県",
+      "name": "青森県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "青森県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-aomori-sta",
+      "nodeId": "aomori-sta",
+      "shopIds": [
+        "souvenir-shop-aomori-sta",
+        "souvenir-shop-local-hirosaki-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-508",
+      "prefecture": "青森県",
+      "name": "青森県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "青森県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-aomori-sta",
+      "nodeId": "aomori-sta",
+      "shopIds": [
+        "souvenir-shop-aomori-sta",
+        "souvenir-shop-local-hirosaki-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-509",
+      "prefecture": "青森県",
+      "name": "青森県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "青森県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-aomori-sta",
+      "nodeId": "aomori-sta",
+      "shopIds": [
+        "souvenir-shop-aomori-sta",
+        "souvenir-shop-local-hirosaki-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-510",
+      "prefecture": "青森県",
+      "name": "青森県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "青森県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-aomori-sta",
+      "nodeId": "aomori-sta",
+      "shopIds": [
+        "souvenir-shop-aomori-sta",
+        "souvenir-shop-local-hirosaki-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-511",
+      "prefecture": "岩手県",
+      "name": "岩手県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "岩手県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-iwate-morioka-sta",
+      "nodeId": "iwate-morioka-sta",
+      "shopIds": [
+        "souvenir-shop-iwate-morioka-sta",
+        "souvenir-shop-local-ichinoseki-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-512",
+      "prefecture": "岩手県",
+      "name": "岩手県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "岩手県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-iwate-morioka-sta",
+      "nodeId": "iwate-morioka-sta",
+      "shopIds": [
+        "souvenir-shop-iwate-morioka-sta",
+        "souvenir-shop-local-ichinoseki-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-513",
+      "prefecture": "岩手県",
+      "name": "岩手県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "岩手県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-iwate-morioka-sta",
+      "nodeId": "iwate-morioka-sta",
+      "shopIds": [
+        "souvenir-shop-iwate-morioka-sta",
+        "souvenir-shop-local-ichinoseki-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-514",
+      "prefecture": "岩手県",
+      "name": "岩手県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "岩手県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-iwate-morioka-sta",
+      "nodeId": "iwate-morioka-sta",
+      "shopIds": [
+        "souvenir-shop-iwate-morioka-sta",
+        "souvenir-shop-local-ichinoseki-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-515",
+      "prefecture": "岩手県",
+      "name": "岩手県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "岩手県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-iwate-morioka-sta",
+      "nodeId": "iwate-morioka-sta",
+      "shopIds": [
+        "souvenir-shop-iwate-morioka-sta",
+        "souvenir-shop-local-ichinoseki-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-516",
+      "prefecture": "宮城県",
+      "name": "宮城県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "宮城県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-sendai-sta",
+      "nodeId": "sendai-sta",
+      "shopIds": [
+        "souvenir-shop-sendai-sta",
+        "souvenir-shop-local-matsushima-kaigan-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-517",
+      "prefecture": "宮城県",
+      "name": "宮城県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "宮城県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-sendai-sta",
+      "nodeId": "sendai-sta",
+      "shopIds": [
+        "souvenir-shop-sendai-sta",
+        "souvenir-shop-local-matsushima-kaigan-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-518",
+      "prefecture": "宮城県",
+      "name": "宮城県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "宮城県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-sendai-sta",
+      "nodeId": "sendai-sta",
+      "shopIds": [
+        "souvenir-shop-sendai-sta",
+        "souvenir-shop-local-matsushima-kaigan-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-519",
+      "prefecture": "宮城県",
+      "name": "宮城県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "宮城県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-sendai-sta",
+      "nodeId": "sendai-sta",
+      "shopIds": [
+        "souvenir-shop-sendai-sta",
+        "souvenir-shop-local-matsushima-kaigan-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-520",
+      "prefecture": "宮城県",
+      "name": "宮城県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "宮城県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-sendai-sta",
+      "nodeId": "sendai-sta",
+      "shopIds": [
+        "souvenir-shop-sendai-sta",
+        "souvenir-shop-local-matsushima-kaigan-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-521",
+      "prefecture": "秋田県",
+      "name": "秋田県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "秋田県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-akita-sta",
+      "nodeId": "akita-sta",
+      "shopIds": [
+        "souvenir-shop-akita-sta",
+        "souvenir-shop-local-kakunodate-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-522",
+      "prefecture": "秋田県",
+      "name": "秋田県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "秋田県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-akita-sta",
+      "nodeId": "akita-sta",
+      "shopIds": [
+        "souvenir-shop-akita-sta",
+        "souvenir-shop-local-kakunodate-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-523",
+      "prefecture": "秋田県",
+      "name": "秋田県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "秋田県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-akita-sta",
+      "nodeId": "akita-sta",
+      "shopIds": [
+        "souvenir-shop-akita-sta",
+        "souvenir-shop-local-kakunodate-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-524",
+      "prefecture": "秋田県",
+      "name": "秋田県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "秋田県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-akita-sta",
+      "nodeId": "akita-sta",
+      "shopIds": [
+        "souvenir-shop-akita-sta",
+        "souvenir-shop-local-kakunodate-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-525",
+      "prefecture": "秋田県",
+      "name": "秋田県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "秋田県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-akita-sta",
+      "nodeId": "akita-sta",
+      "shopIds": [
+        "souvenir-shop-akita-sta",
+        "souvenir-shop-local-kakunodate-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-526",
+      "prefecture": "山形県",
+      "name": "山形県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "山形県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-yamagata-sta",
+      "nodeId": "yamagata-sta",
+      "shopIds": [
+        "souvenir-shop-yamagata-sta",
+        "souvenir-shop-local-ginzan-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-527",
+      "prefecture": "山形県",
+      "name": "山形県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "山形県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-yamagata-sta",
+      "nodeId": "yamagata-sta",
+      "shopIds": [
+        "souvenir-shop-yamagata-sta",
+        "souvenir-shop-local-ginzan-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-528",
+      "prefecture": "山形県",
+      "name": "山形県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "山形県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-yamagata-sta",
+      "nodeId": "yamagata-sta",
+      "shopIds": [
+        "souvenir-shop-yamagata-sta",
+        "souvenir-shop-local-ginzan-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-529",
+      "prefecture": "山形県",
+      "name": "山形県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "山形県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-yamagata-sta",
+      "nodeId": "yamagata-sta",
+      "shopIds": [
+        "souvenir-shop-yamagata-sta",
+        "souvenir-shop-local-ginzan-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-530",
+      "prefecture": "山形県",
+      "name": "山形県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "山形県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-yamagata-sta",
+      "nodeId": "yamagata-sta",
+      "shopIds": [
+        "souvenir-shop-yamagata-sta",
+        "souvenir-shop-local-ginzan-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-531",
+      "prefecture": "福島県",
+      "name": "福島県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "福島県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-fukushima-sta",
+      "nodeId": "fukushima-sta",
+      "shopIds": [
+        "souvenir-shop-fukushima-sta",
+        "souvenir-shop-local-aizuwakamatsu-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-532",
+      "prefecture": "福島県",
+      "name": "福島県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "福島県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-fukushima-sta",
+      "nodeId": "fukushima-sta",
+      "shopIds": [
+        "souvenir-shop-fukushima-sta",
+        "souvenir-shop-local-aizuwakamatsu-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-533",
+      "prefecture": "福島県",
+      "name": "福島県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "福島県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-fukushima-sta",
+      "nodeId": "fukushima-sta",
+      "shopIds": [
+        "souvenir-shop-fukushima-sta",
+        "souvenir-shop-local-aizuwakamatsu-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-534",
+      "prefecture": "福島県",
+      "name": "福島県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "福島県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-fukushima-sta",
+      "nodeId": "fukushima-sta",
+      "shopIds": [
+        "souvenir-shop-fukushima-sta",
+        "souvenir-shop-local-aizuwakamatsu-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-535",
+      "prefecture": "福島県",
+      "name": "福島県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "福島県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-fukushima-sta",
+      "nodeId": "fukushima-sta",
+      "shopIds": [
+        "souvenir-shop-fukushima-sta",
+        "souvenir-shop-local-aizuwakamatsu-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-536",
+      "prefecture": "茨城県",
+      "name": "茨城県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "茨城県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-mito-sta",
+      "nodeId": "mito-sta",
+      "shopIds": [
+        "souvenir-shop-mito-sta",
+        "souvenir-shop-local-tsukuba-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-537",
+      "prefecture": "茨城県",
+      "name": "茨城県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "茨城県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-mito-sta",
+      "nodeId": "mito-sta",
+      "shopIds": [
+        "souvenir-shop-mito-sta",
+        "souvenir-shop-local-tsukuba-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-538",
+      "prefecture": "茨城県",
+      "name": "茨城県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "茨城県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-mito-sta",
+      "nodeId": "mito-sta",
+      "shopIds": [
+        "souvenir-shop-mito-sta",
+        "souvenir-shop-local-tsukuba-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-539",
+      "prefecture": "茨城県",
+      "name": "茨城県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "茨城県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-mito-sta",
+      "nodeId": "mito-sta",
+      "shopIds": [
+        "souvenir-shop-mito-sta",
+        "souvenir-shop-local-tsukuba-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-540",
+      "prefecture": "茨城県",
+      "name": "茨城県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "茨城県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-mito-sta",
+      "nodeId": "mito-sta",
+      "shopIds": [
+        "souvenir-shop-mito-sta",
+        "souvenir-shop-local-tsukuba-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-541",
+      "prefecture": "栃木県",
+      "name": "栃木県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "栃木県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-utsunomiya-sta",
+      "nodeId": "utsunomiya-sta",
+      "shopIds": [
+        "souvenir-shop-utsunomiya-sta",
+        "souvenir-shop-local-nikko-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-542",
+      "prefecture": "栃木県",
+      "name": "栃木県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "栃木県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-utsunomiya-sta",
+      "nodeId": "utsunomiya-sta",
+      "shopIds": [
+        "souvenir-shop-utsunomiya-sta",
+        "souvenir-shop-local-nikko-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-543",
+      "prefecture": "栃木県",
+      "name": "栃木県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "栃木県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-utsunomiya-sta",
+      "nodeId": "utsunomiya-sta",
+      "shopIds": [
+        "souvenir-shop-utsunomiya-sta",
+        "souvenir-shop-local-nikko-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-544",
+      "prefecture": "栃木県",
+      "name": "栃木県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "栃木県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-utsunomiya-sta",
+      "nodeId": "utsunomiya-sta",
+      "shopIds": [
+        "souvenir-shop-utsunomiya-sta",
+        "souvenir-shop-local-nikko-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-545",
+      "prefecture": "栃木県",
+      "name": "栃木県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "栃木県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-utsunomiya-sta",
+      "nodeId": "utsunomiya-sta",
+      "shopIds": [
+        "souvenir-shop-utsunomiya-sta",
+        "souvenir-shop-local-nikko-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-546",
+      "prefecture": "群馬県",
+      "name": "群馬県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "群馬県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-maebashi-sta",
+      "nodeId": "maebashi-sta",
+      "shopIds": [
+        "souvenir-shop-maebashi-sta",
+        "souvenir-shop-local-kusatsu-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-547",
+      "prefecture": "群馬県",
+      "name": "群馬県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "群馬県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-maebashi-sta",
+      "nodeId": "maebashi-sta",
+      "shopIds": [
+        "souvenir-shop-maebashi-sta",
+        "souvenir-shop-local-kusatsu-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-548",
+      "prefecture": "群馬県",
+      "name": "群馬県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "群馬県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-maebashi-sta",
+      "nodeId": "maebashi-sta",
+      "shopIds": [
+        "souvenir-shop-maebashi-sta",
+        "souvenir-shop-local-kusatsu-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-549",
+      "prefecture": "群馬県",
+      "name": "群馬県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "群馬県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-maebashi-sta",
+      "nodeId": "maebashi-sta",
+      "shopIds": [
+        "souvenir-shop-maebashi-sta",
+        "souvenir-shop-local-kusatsu-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-550",
+      "prefecture": "群馬県",
+      "name": "群馬県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "群馬県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-maebashi-sta",
+      "nodeId": "maebashi-sta",
+      "shopIds": [
+        "souvenir-shop-maebashi-sta",
+        "souvenir-shop-local-kusatsu-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-551",
+      "prefecture": "埼玉県",
+      "name": "埼玉県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "埼玉県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-omiya-sta",
+      "nodeId": "omiya-sta",
+      "shopIds": [
+        "souvenir-shop-omiya-sta",
+        "souvenir-shop-local-kawagoe-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-552",
+      "prefecture": "埼玉県",
+      "name": "埼玉県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "埼玉県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-omiya-sta",
+      "nodeId": "omiya-sta",
+      "shopIds": [
+        "souvenir-shop-omiya-sta",
+        "souvenir-shop-local-kawagoe-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-553",
+      "prefecture": "埼玉県",
+      "name": "埼玉県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "埼玉県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-omiya-sta",
+      "nodeId": "omiya-sta",
+      "shopIds": [
+        "souvenir-shop-omiya-sta",
+        "souvenir-shop-local-kawagoe-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-554",
+      "prefecture": "埼玉県",
+      "name": "埼玉県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "埼玉県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-omiya-sta",
+      "nodeId": "omiya-sta",
+      "shopIds": [
+        "souvenir-shop-omiya-sta",
+        "souvenir-shop-local-kawagoe-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-555",
+      "prefecture": "埼玉県",
+      "name": "埼玉県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "埼玉県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-omiya-sta",
+      "nodeId": "omiya-sta",
+      "shopIds": [
+        "souvenir-shop-omiya-sta",
+        "souvenir-shop-local-kawagoe-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-556",
+      "prefecture": "千葉県",
+      "name": "千葉県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "千葉県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-chiba-sta",
+      "nodeId": "chiba-sta",
+      "shopIds": [
+        "souvenir-shop-chiba-sta",
+        "souvenir-shop-local-narita-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-557",
+      "prefecture": "千葉県",
+      "name": "千葉県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "千葉県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-chiba-sta",
+      "nodeId": "chiba-sta",
+      "shopIds": [
+        "souvenir-shop-chiba-sta",
+        "souvenir-shop-local-narita-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-558",
+      "prefecture": "千葉県",
+      "name": "千葉県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "千葉県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-chiba-sta",
+      "nodeId": "chiba-sta",
+      "shopIds": [
+        "souvenir-shop-chiba-sta",
+        "souvenir-shop-local-narita-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-559",
+      "prefecture": "千葉県",
+      "name": "千葉県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "千葉県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-chiba-sta",
+      "nodeId": "chiba-sta",
+      "shopIds": [
+        "souvenir-shop-chiba-sta",
+        "souvenir-shop-local-narita-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-560",
+      "prefecture": "千葉県",
+      "name": "千葉県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "千葉県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-chiba-sta",
+      "nodeId": "chiba-sta",
+      "shopIds": [
+        "souvenir-shop-chiba-sta",
+        "souvenir-shop-local-narita-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-561",
+      "prefecture": "東京都",
+      "name": "東京都ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "東京都の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-tokyo-sta",
+      "nodeId": "tokyo-sta",
+      "shopIds": [
+        "souvenir-shop-tokyo-sta",
+        "souvenir-shop-local-asakusa-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-562",
+      "prefecture": "東京都",
+      "name": "東京都名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "東京都の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-tokyo-sta",
+      "nodeId": "tokyo-sta",
+      "shopIds": [
+        "souvenir-shop-tokyo-sta",
+        "souvenir-shop-local-asakusa-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-563",
+      "prefecture": "東京都",
+      "name": "東京都郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "東京都の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-tokyo-sta",
+      "nodeId": "tokyo-sta",
+      "shopIds": [
+        "souvenir-shop-tokyo-sta",
+        "souvenir-shop-local-asakusa-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-564",
+      "prefecture": "東京都",
+      "name": "東京都ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "東京都の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-tokyo-sta",
+      "nodeId": "tokyo-sta",
+      "shopIds": [
+        "souvenir-shop-tokyo-sta",
+        "souvenir-shop-local-asakusa-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-565",
+      "prefecture": "東京都",
+      "name": "東京都伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "東京都の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-tokyo-sta",
+      "nodeId": "tokyo-sta",
+      "shopIds": [
+        "souvenir-shop-tokyo-sta",
+        "souvenir-shop-local-asakusa-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-566",
+      "prefecture": "神奈川県",
+      "name": "神奈川県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "神奈川県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-yokohama-sta",
+      "nodeId": "yokohama-sta",
+      "shopIds": [
+        "souvenir-shop-yokohama-sta",
+        "souvenir-shop-local-kamakura-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-567",
+      "prefecture": "神奈川県",
+      "name": "神奈川県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "神奈川県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-yokohama-sta",
+      "nodeId": "yokohama-sta",
+      "shopIds": [
+        "souvenir-shop-yokohama-sta",
+        "souvenir-shop-local-kamakura-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-568",
+      "prefecture": "神奈川県",
+      "name": "神奈川県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "神奈川県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-yokohama-sta",
+      "nodeId": "yokohama-sta",
+      "shopIds": [
+        "souvenir-shop-yokohama-sta",
+        "souvenir-shop-local-kamakura-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-569",
+      "prefecture": "神奈川県",
+      "name": "神奈川県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "神奈川県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-yokohama-sta",
+      "nodeId": "yokohama-sta",
+      "shopIds": [
+        "souvenir-shop-yokohama-sta",
+        "souvenir-shop-local-kamakura-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-570",
+      "prefecture": "神奈川県",
+      "name": "神奈川県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "神奈川県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-yokohama-sta",
+      "nodeId": "yokohama-sta",
+      "shopIds": [
+        "souvenir-shop-yokohama-sta",
+        "souvenir-shop-local-kamakura-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-571",
+      "prefecture": "新潟県",
+      "name": "新潟県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "新潟県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-niigata-sta",
+      "nodeId": "niigata-sta",
+      "shopIds": [
+        "souvenir-shop-niigata-sta",
+        "souvenir-shop-local-nagaoka-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-572",
+      "prefecture": "新潟県",
+      "name": "新潟県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "新潟県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-niigata-sta",
+      "nodeId": "niigata-sta",
+      "shopIds": [
+        "souvenir-shop-niigata-sta",
+        "souvenir-shop-local-nagaoka-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-573",
+      "prefecture": "新潟県",
+      "name": "新潟県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "新潟県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-niigata-sta",
+      "nodeId": "niigata-sta",
+      "shopIds": [
+        "souvenir-shop-niigata-sta",
+        "souvenir-shop-local-nagaoka-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-574",
+      "prefecture": "新潟県",
+      "name": "新潟県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "新潟県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-niigata-sta",
+      "nodeId": "niigata-sta",
+      "shopIds": [
+        "souvenir-shop-niigata-sta",
+        "souvenir-shop-local-nagaoka-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-575",
+      "prefecture": "新潟県",
+      "name": "新潟県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "新潟県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-niigata-sta",
+      "nodeId": "niigata-sta",
+      "shopIds": [
+        "souvenir-shop-niigata-sta",
+        "souvenir-shop-local-nagaoka-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-576",
+      "prefecture": "富山県",
+      "name": "富山県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "富山県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-toyama-sta",
+      "nodeId": "toyama-sta",
+      "shopIds": [
+        "souvenir-shop-toyama-sta",
+        "souvenir-shop-local-tateyama-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-577",
+      "prefecture": "富山県",
+      "name": "富山県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "富山県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-toyama-sta",
+      "nodeId": "toyama-sta",
+      "shopIds": [
+        "souvenir-shop-toyama-sta",
+        "souvenir-shop-local-tateyama-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-578",
+      "prefecture": "富山県",
+      "name": "富山県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "富山県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-toyama-sta",
+      "nodeId": "toyama-sta",
+      "shopIds": [
+        "souvenir-shop-toyama-sta",
+        "souvenir-shop-local-tateyama-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-579",
+      "prefecture": "富山県",
+      "name": "富山県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "富山県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-toyama-sta",
+      "nodeId": "toyama-sta",
+      "shopIds": [
+        "souvenir-shop-toyama-sta",
+        "souvenir-shop-local-tateyama-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-580",
+      "prefecture": "富山県",
+      "name": "富山県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "富山県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-toyama-sta",
+      "nodeId": "toyama-sta",
+      "shopIds": [
+        "souvenir-shop-toyama-sta",
+        "souvenir-shop-local-tateyama-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-581",
+      "prefecture": "石川県",
+      "name": "石川県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "石川県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-kanazawa-sta",
+      "nodeId": "kanazawa-sta",
+      "shopIds": [
+        "souvenir-shop-kanazawa-sta",
+        "souvenir-shop-local-wakuraonsen-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-582",
+      "prefecture": "石川県",
+      "name": "石川県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "石川県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-kanazawa-sta",
+      "nodeId": "kanazawa-sta",
+      "shopIds": [
+        "souvenir-shop-kanazawa-sta",
+        "souvenir-shop-local-wakuraonsen-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-583",
+      "prefecture": "石川県",
+      "name": "石川県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "石川県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-kanazawa-sta",
+      "nodeId": "kanazawa-sta",
+      "shopIds": [
+        "souvenir-shop-kanazawa-sta",
+        "souvenir-shop-local-wakuraonsen-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-584",
+      "prefecture": "石川県",
+      "name": "石川県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "石川県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-kanazawa-sta",
+      "nodeId": "kanazawa-sta",
+      "shopIds": [
+        "souvenir-shop-kanazawa-sta",
+        "souvenir-shop-local-wakuraonsen-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-585",
+      "prefecture": "石川県",
+      "name": "石川県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "石川県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-kanazawa-sta",
+      "nodeId": "kanazawa-sta",
+      "shopIds": [
+        "souvenir-shop-kanazawa-sta",
+        "souvenir-shop-local-wakuraonsen-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-586",
+      "prefecture": "福井県",
+      "name": "福井県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "福井県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-fukui-sta",
+      "nodeId": "fukui-sta",
+      "shopIds": [
+        "souvenir-shop-fukui-sta",
+        "souvenir-shop-local-rail-1142210"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-587",
+      "prefecture": "福井県",
+      "name": "福井県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "福井県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-fukui-sta",
+      "nodeId": "fukui-sta",
+      "shopIds": [
+        "souvenir-shop-fukui-sta",
+        "souvenir-shop-local-rail-1142210"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-588",
+      "prefecture": "福井県",
+      "name": "福井県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "福井県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-fukui-sta",
+      "nodeId": "fukui-sta",
+      "shopIds": [
+        "souvenir-shop-fukui-sta",
+        "souvenir-shop-local-rail-1142210"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-589",
+      "prefecture": "福井県",
+      "name": "福井県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "福井県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-fukui-sta",
+      "nodeId": "fukui-sta",
+      "shopIds": [
+        "souvenir-shop-fukui-sta",
+        "souvenir-shop-local-rail-1142210"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-590",
+      "prefecture": "福井県",
+      "name": "福井県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "福井県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-fukui-sta",
+      "nodeId": "fukui-sta",
+      "shopIds": [
+        "souvenir-shop-fukui-sta",
+        "souvenir-shop-local-rail-1142210"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-591",
+      "prefecture": "山梨県",
+      "name": "山梨県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "山梨県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-kofu-sta",
+      "nodeId": "kofu-sta",
+      "shopIds": [
+        "souvenir-shop-kofu-sta",
+        "souvenir-shop-local-kawaguchiko-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-592",
+      "prefecture": "山梨県",
+      "name": "山梨県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "山梨県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-kofu-sta",
+      "nodeId": "kofu-sta",
+      "shopIds": [
+        "souvenir-shop-kofu-sta",
+        "souvenir-shop-local-kawaguchiko-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-593",
+      "prefecture": "山梨県",
+      "name": "山梨県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "山梨県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-kofu-sta",
+      "nodeId": "kofu-sta",
+      "shopIds": [
+        "souvenir-shop-kofu-sta",
+        "souvenir-shop-local-kawaguchiko-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-594",
+      "prefecture": "山梨県",
+      "name": "山梨県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "山梨県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-kofu-sta",
+      "nodeId": "kofu-sta",
+      "shopIds": [
+        "souvenir-shop-kofu-sta",
+        "souvenir-shop-local-kawaguchiko-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-595",
+      "prefecture": "山梨県",
+      "name": "山梨県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "山梨県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-kofu-sta",
+      "nodeId": "kofu-sta",
+      "shopIds": [
+        "souvenir-shop-kofu-sta",
+        "souvenir-shop-local-kawaguchiko-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-596",
+      "prefecture": "長野県",
+      "name": "長野県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "長野県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-nagano-sta",
+      "nodeId": "nagano-sta",
+      "shopIds": [
+        "souvenir-shop-nagano-sta",
+        "souvenir-shop-local-matsumoto-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-597",
+      "prefecture": "長野県",
+      "name": "長野県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "長野県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-nagano-sta",
+      "nodeId": "nagano-sta",
+      "shopIds": [
+        "souvenir-shop-nagano-sta",
+        "souvenir-shop-local-matsumoto-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-598",
+      "prefecture": "長野県",
+      "name": "長野県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "長野県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-nagano-sta",
+      "nodeId": "nagano-sta",
+      "shopIds": [
+        "souvenir-shop-nagano-sta",
+        "souvenir-shop-local-matsumoto-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-599",
+      "prefecture": "長野県",
+      "name": "長野県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "長野県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-nagano-sta",
+      "nodeId": "nagano-sta",
+      "shopIds": [
+        "souvenir-shop-nagano-sta",
+        "souvenir-shop-local-matsumoto-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-600",
+      "prefecture": "長野県",
+      "name": "長野県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "長野県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-nagano-sta",
+      "nodeId": "nagano-sta",
+      "shopIds": [
+        "souvenir-shop-nagano-sta",
+        "souvenir-shop-local-matsumoto-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-601",
+      "prefecture": "岐阜県",
+      "name": "岐阜県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "岐阜県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-gifu-sta",
+      "nodeId": "gifu-sta",
+      "shopIds": [
+        "souvenir-shop-gifu-sta",
+        "souvenir-shop-local-takayama-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-602",
+      "prefecture": "岐阜県",
+      "name": "岐阜県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "岐阜県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-gifu-sta",
+      "nodeId": "gifu-sta",
+      "shopIds": [
+        "souvenir-shop-gifu-sta",
+        "souvenir-shop-local-takayama-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-603",
+      "prefecture": "岐阜県",
+      "name": "岐阜県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "岐阜県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-gifu-sta",
+      "nodeId": "gifu-sta",
+      "shopIds": [
+        "souvenir-shop-gifu-sta",
+        "souvenir-shop-local-takayama-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-604",
+      "prefecture": "岐阜県",
+      "name": "岐阜県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "岐阜県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-gifu-sta",
+      "nodeId": "gifu-sta",
+      "shopIds": [
+        "souvenir-shop-gifu-sta",
+        "souvenir-shop-local-takayama-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-605",
+      "prefecture": "岐阜県",
+      "name": "岐阜県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "岐阜県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-gifu-sta",
+      "nodeId": "gifu-sta",
+      "shopIds": [
+        "souvenir-shop-gifu-sta",
+        "souvenir-shop-local-takayama-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-606",
+      "prefecture": "静岡県",
+      "name": "静岡県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "静岡県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-shizuoka-sta",
+      "nodeId": "shizuoka-sta",
+      "shopIds": [
+        "souvenir-shop-shizuoka-sta",
+        "souvenir-shop-local-atami-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-607",
+      "prefecture": "静岡県",
+      "name": "静岡県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "静岡県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-shizuoka-sta",
+      "nodeId": "shizuoka-sta",
+      "shopIds": [
+        "souvenir-shop-shizuoka-sta",
+        "souvenir-shop-local-atami-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-608",
+      "prefecture": "静岡県",
+      "name": "静岡県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "静岡県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-shizuoka-sta",
+      "nodeId": "shizuoka-sta",
+      "shopIds": [
+        "souvenir-shop-shizuoka-sta",
+        "souvenir-shop-local-atami-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-609",
+      "prefecture": "静岡県",
+      "name": "静岡県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "静岡県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-shizuoka-sta",
+      "nodeId": "shizuoka-sta",
+      "shopIds": [
+        "souvenir-shop-shizuoka-sta",
+        "souvenir-shop-local-atami-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-610",
+      "prefecture": "静岡県",
+      "name": "静岡県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "静岡県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-shizuoka-sta",
+      "nodeId": "shizuoka-sta",
+      "shopIds": [
+        "souvenir-shop-shizuoka-sta",
+        "souvenir-shop-local-atami-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-611",
+      "prefecture": "愛知県",
+      "name": "愛知県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "愛知県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-nagoya-sta",
+      "nodeId": "nagoya-sta",
+      "shopIds": [
+        "souvenir-shop-nagoya-sta",
+        "souvenir-shop-local-toyohashi-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-612",
+      "prefecture": "愛知県",
+      "name": "愛知県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "愛知県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-nagoya-sta",
+      "nodeId": "nagoya-sta",
+      "shopIds": [
+        "souvenir-shop-nagoya-sta",
+        "souvenir-shop-local-toyohashi-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-613",
+      "prefecture": "愛知県",
+      "name": "愛知県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "愛知県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-nagoya-sta",
+      "nodeId": "nagoya-sta",
+      "shopIds": [
+        "souvenir-shop-nagoya-sta",
+        "souvenir-shop-local-toyohashi-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-614",
+      "prefecture": "愛知県",
+      "name": "愛知県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "愛知県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-nagoya-sta",
+      "nodeId": "nagoya-sta",
+      "shopIds": [
+        "souvenir-shop-nagoya-sta",
+        "souvenir-shop-local-toyohashi-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-615",
+      "prefecture": "愛知県",
+      "name": "愛知県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "愛知県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-nagoya-sta",
+      "nodeId": "nagoya-sta",
+      "shopIds": [
+        "souvenir-shop-nagoya-sta",
+        "souvenir-shop-local-toyohashi-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-616",
+      "prefecture": "三重県",
+      "name": "三重県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "三重県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-tsu-sta",
+      "nodeId": "tsu-sta",
+      "shopIds": [
+        "souvenir-shop-tsu-sta",
+        "souvenir-shop-local-ise-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-617",
+      "prefecture": "三重県",
+      "name": "三重県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "三重県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-tsu-sta",
+      "nodeId": "tsu-sta",
+      "shopIds": [
+        "souvenir-shop-tsu-sta",
+        "souvenir-shop-local-ise-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-618",
+      "prefecture": "三重県",
+      "name": "三重県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "三重県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-tsu-sta",
+      "nodeId": "tsu-sta",
+      "shopIds": [
+        "souvenir-shop-tsu-sta",
+        "souvenir-shop-local-ise-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-619",
+      "prefecture": "三重県",
+      "name": "三重県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "三重県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-tsu-sta",
+      "nodeId": "tsu-sta",
+      "shopIds": [
+        "souvenir-shop-tsu-sta",
+        "souvenir-shop-local-ise-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-620",
+      "prefecture": "三重県",
+      "name": "三重県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "三重県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-tsu-sta",
+      "nodeId": "tsu-sta",
+      "shopIds": [
+        "souvenir-shop-tsu-sta",
+        "souvenir-shop-local-ise-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-621",
+      "prefecture": "滋賀県",
+      "name": "滋賀県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "滋賀県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-otsu-sta",
+      "nodeId": "otsu-sta",
+      "shopIds": [
+        "souvenir-shop-otsu-sta",
+        "souvenir-shop-local-rail-1160102"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-622",
+      "prefecture": "滋賀県",
+      "name": "滋賀県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "滋賀県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-otsu-sta",
+      "nodeId": "otsu-sta",
+      "shopIds": [
+        "souvenir-shop-otsu-sta",
+        "souvenir-shop-local-rail-1160102"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-623",
+      "prefecture": "滋賀県",
+      "name": "滋賀県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "滋賀県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-otsu-sta",
+      "nodeId": "otsu-sta",
+      "shopIds": [
+        "souvenir-shop-otsu-sta",
+        "souvenir-shop-local-rail-1160102"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-624",
+      "prefecture": "滋賀県",
+      "name": "滋賀県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "滋賀県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-otsu-sta",
+      "nodeId": "otsu-sta",
+      "shopIds": [
+        "souvenir-shop-otsu-sta",
+        "souvenir-shop-local-rail-1160102"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-625",
+      "prefecture": "滋賀県",
+      "name": "滋賀県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "滋賀県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-otsu-sta",
+      "nodeId": "otsu-sta",
+      "shopIds": [
+        "souvenir-shop-otsu-sta",
+        "souvenir-shop-local-rail-1160102"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-626",
+      "prefecture": "京都府",
+      "name": "京都府ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "京都府の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-kyoto-sta",
+      "nodeId": "kyoto-sta",
+      "shopIds": [
+        "souvenir-shop-kyoto-sta",
+        "souvenir-shop-local-uji-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-627",
+      "prefecture": "京都府",
+      "name": "京都府名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "京都府の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-kyoto-sta",
+      "nodeId": "kyoto-sta",
+      "shopIds": [
+        "souvenir-shop-kyoto-sta",
+        "souvenir-shop-local-uji-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-628",
+      "prefecture": "京都府",
+      "name": "京都府郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "京都府の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-kyoto-sta",
+      "nodeId": "kyoto-sta",
+      "shopIds": [
+        "souvenir-shop-kyoto-sta",
+        "souvenir-shop-local-uji-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-629",
+      "prefecture": "京都府",
+      "name": "京都府ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "京都府の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-kyoto-sta",
+      "nodeId": "kyoto-sta",
+      "shopIds": [
+        "souvenir-shop-kyoto-sta",
+        "souvenir-shop-local-uji-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-630",
+      "prefecture": "京都府",
+      "name": "京都府伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "京都府の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-kyoto-sta",
+      "nodeId": "kyoto-sta",
+      "shopIds": [
+        "souvenir-shop-kyoto-sta",
+        "souvenir-shop-local-uji-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-631",
+      "prefecture": "大阪府",
+      "name": "大阪府ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "大阪府の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-osaka-sta",
+      "nodeId": "osaka-sta",
+      "shopIds": [
+        "souvenir-shop-osaka-sta",
+        "souvenir-shop-local-namba-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-632",
+      "prefecture": "大阪府",
+      "name": "大阪府名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "大阪府の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-osaka-sta",
+      "nodeId": "osaka-sta",
+      "shopIds": [
+        "souvenir-shop-osaka-sta",
+        "souvenir-shop-local-namba-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-633",
+      "prefecture": "大阪府",
+      "name": "大阪府郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "大阪府の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-osaka-sta",
+      "nodeId": "osaka-sta",
+      "shopIds": [
+        "souvenir-shop-osaka-sta",
+        "souvenir-shop-local-namba-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-634",
+      "prefecture": "大阪府",
+      "name": "大阪府ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "大阪府の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-osaka-sta",
+      "nodeId": "osaka-sta",
+      "shopIds": [
+        "souvenir-shop-osaka-sta",
+        "souvenir-shop-local-namba-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-635",
+      "prefecture": "大阪府",
+      "name": "大阪府伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "大阪府の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-osaka-sta",
+      "nodeId": "osaka-sta",
+      "shopIds": [
+        "souvenir-shop-osaka-sta",
+        "souvenir-shop-local-namba-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-636",
+      "prefecture": "兵庫県",
+      "name": "兵庫県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "兵庫県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-kobe-sta",
+      "nodeId": "kobe-sta",
+      "shopIds": [
+        "souvenir-shop-kobe-sta",
+        "souvenir-shop-local-himeji-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-637",
+      "prefecture": "兵庫県",
+      "name": "兵庫県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "兵庫県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-kobe-sta",
+      "nodeId": "kobe-sta",
+      "shopIds": [
+        "souvenir-shop-kobe-sta",
+        "souvenir-shop-local-himeji-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-638",
+      "prefecture": "兵庫県",
+      "name": "兵庫県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "兵庫県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-kobe-sta",
+      "nodeId": "kobe-sta",
+      "shopIds": [
+        "souvenir-shop-kobe-sta",
+        "souvenir-shop-local-himeji-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-639",
+      "prefecture": "兵庫県",
+      "name": "兵庫県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "兵庫県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-kobe-sta",
+      "nodeId": "kobe-sta",
+      "shopIds": [
+        "souvenir-shop-kobe-sta",
+        "souvenir-shop-local-himeji-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-640",
+      "prefecture": "兵庫県",
+      "name": "兵庫県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "兵庫県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-kobe-sta",
+      "nodeId": "kobe-sta",
+      "shopIds": [
+        "souvenir-shop-kobe-sta",
+        "souvenir-shop-local-himeji-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-641",
+      "prefecture": "奈良県",
+      "name": "奈良県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "奈良県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-nara-sta",
+      "nodeId": "nara-sta",
+      "shopIds": [
+        "souvenir-shop-nara-sta",
+        "souvenir-shop-local-rail-1160707"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-642",
+      "prefecture": "奈良県",
+      "name": "奈良県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "奈良県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-nara-sta",
+      "nodeId": "nara-sta",
+      "shopIds": [
+        "souvenir-shop-nara-sta",
+        "souvenir-shop-local-rail-1160707"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-643",
+      "prefecture": "奈良県",
+      "name": "奈良県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "奈良県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-nara-sta",
+      "nodeId": "nara-sta",
+      "shopIds": [
+        "souvenir-shop-nara-sta",
+        "souvenir-shop-local-rail-1160707"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-644",
+      "prefecture": "奈良県",
+      "name": "奈良県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "奈良県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-nara-sta",
+      "nodeId": "nara-sta",
+      "shopIds": [
+        "souvenir-shop-nara-sta",
+        "souvenir-shop-local-rail-1160707"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-645",
+      "prefecture": "奈良県",
+      "name": "奈良県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "奈良県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-nara-sta",
+      "nodeId": "nara-sta",
+      "shopIds": [
+        "souvenir-shop-nara-sta",
+        "souvenir-shop-local-rail-1160707"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-646",
+      "prefecture": "和歌山県",
+      "name": "和歌山県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "和歌山県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-wakayama-sta",
+      "nodeId": "wakayama-sta",
+      "shopIds": [
+        "souvenir-shop-wakayama-sta",
+        "souvenir-shop-local-kumano-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-647",
+      "prefecture": "和歌山県",
+      "name": "和歌山県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "和歌山県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-wakayama-sta",
+      "nodeId": "wakayama-sta",
+      "shopIds": [
+        "souvenir-shop-wakayama-sta",
+        "souvenir-shop-local-kumano-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-648",
+      "prefecture": "和歌山県",
+      "name": "和歌山県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "和歌山県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-wakayama-sta",
+      "nodeId": "wakayama-sta",
+      "shopIds": [
+        "souvenir-shop-wakayama-sta",
+        "souvenir-shop-local-kumano-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-649",
+      "prefecture": "和歌山県",
+      "name": "和歌山県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "和歌山県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-wakayama-sta",
+      "nodeId": "wakayama-sta",
+      "shopIds": [
+        "souvenir-shop-wakayama-sta",
+        "souvenir-shop-local-kumano-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-650",
+      "prefecture": "和歌山県",
+      "name": "和歌山県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "和歌山県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-wakayama-sta",
+      "nodeId": "wakayama-sta",
+      "shopIds": [
+        "souvenir-shop-wakayama-sta",
+        "souvenir-shop-local-kumano-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-651",
+      "prefecture": "鳥取県",
+      "name": "鳥取県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "鳥取県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-tottori-sta",
+      "nodeId": "tottori-sta",
+      "shopIds": [
+        "souvenir-shop-tottori-sta",
+        "souvenir-shop-local-sakaiminato-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-652",
+      "prefecture": "鳥取県",
+      "name": "鳥取県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "鳥取県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-tottori-sta",
+      "nodeId": "tottori-sta",
+      "shopIds": [
+        "souvenir-shop-tottori-sta",
+        "souvenir-shop-local-sakaiminato-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-653",
+      "prefecture": "鳥取県",
+      "name": "鳥取県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "鳥取県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-tottori-sta",
+      "nodeId": "tottori-sta",
+      "shopIds": [
+        "souvenir-shop-tottori-sta",
+        "souvenir-shop-local-sakaiminato-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-654",
+      "prefecture": "鳥取県",
+      "name": "鳥取県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "鳥取県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-tottori-sta",
+      "nodeId": "tottori-sta",
+      "shopIds": [
+        "souvenir-shop-tottori-sta",
+        "souvenir-shop-local-sakaiminato-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-655",
+      "prefecture": "鳥取県",
+      "name": "鳥取県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "鳥取県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-tottori-sta",
+      "nodeId": "tottori-sta",
+      "shopIds": [
+        "souvenir-shop-tottori-sta",
+        "souvenir-shop-local-sakaiminato-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-656",
+      "prefecture": "島根県",
+      "name": "島根県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "島根県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-matsue-sta",
+      "nodeId": "matsue-sta",
+      "shopIds": [
+        "souvenir-shop-matsue-sta",
+        "souvenir-shop-local-tsuwano-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-657",
+      "prefecture": "島根県",
+      "name": "島根県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "島根県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-matsue-sta",
+      "nodeId": "matsue-sta",
+      "shopIds": [
+        "souvenir-shop-matsue-sta",
+        "souvenir-shop-local-tsuwano-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-658",
+      "prefecture": "島根県",
+      "name": "島根県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "島根県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-matsue-sta",
+      "nodeId": "matsue-sta",
+      "shopIds": [
+        "souvenir-shop-matsue-sta",
+        "souvenir-shop-local-tsuwano-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-659",
+      "prefecture": "島根県",
+      "name": "島根県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "島根県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-matsue-sta",
+      "nodeId": "matsue-sta",
+      "shopIds": [
+        "souvenir-shop-matsue-sta",
+        "souvenir-shop-local-tsuwano-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-660",
+      "prefecture": "島根県",
+      "name": "島根県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "島根県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-matsue-sta",
+      "nodeId": "matsue-sta",
+      "shopIds": [
+        "souvenir-shop-matsue-sta",
+        "souvenir-shop-local-tsuwano-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-661",
+      "prefecture": "岡山県",
+      "name": "岡山県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "岡山県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-okayama-sta",
+      "nodeId": "okayama-sta",
+      "shopIds": [
+        "souvenir-shop-okayama-sta",
+        "souvenir-shop-local-kurashiki-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-662",
+      "prefecture": "岡山県",
+      "name": "岡山県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "岡山県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-okayama-sta",
+      "nodeId": "okayama-sta",
+      "shopIds": [
+        "souvenir-shop-okayama-sta",
+        "souvenir-shop-local-kurashiki-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-663",
+      "prefecture": "岡山県",
+      "name": "岡山県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "岡山県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-okayama-sta",
+      "nodeId": "okayama-sta",
+      "shopIds": [
+        "souvenir-shop-okayama-sta",
+        "souvenir-shop-local-kurashiki-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-664",
+      "prefecture": "岡山県",
+      "name": "岡山県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "岡山県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-okayama-sta",
+      "nodeId": "okayama-sta",
+      "shopIds": [
+        "souvenir-shop-okayama-sta",
+        "souvenir-shop-local-kurashiki-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-665",
+      "prefecture": "岡山県",
+      "name": "岡山県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "岡山県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-okayama-sta",
+      "nodeId": "okayama-sta",
+      "shopIds": [
+        "souvenir-shop-okayama-sta",
+        "souvenir-shop-local-kurashiki-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-666",
+      "prefecture": "広島県",
+      "name": "広島県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "広島県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-hiroshima-sta",
+      "nodeId": "hiroshima-sta",
+      "shopIds": [
+        "souvenir-shop-hiroshima-sta",
+        "souvenir-shop-local-miyajima-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-667",
+      "prefecture": "広島県",
+      "name": "広島県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "広島県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-hiroshima-sta",
+      "nodeId": "hiroshima-sta",
+      "shopIds": [
+        "souvenir-shop-hiroshima-sta",
+        "souvenir-shop-local-miyajima-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-668",
+      "prefecture": "広島県",
+      "name": "広島県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "広島県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-hiroshima-sta",
+      "nodeId": "hiroshima-sta",
+      "shopIds": [
+        "souvenir-shop-hiroshima-sta",
+        "souvenir-shop-local-miyajima-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-669",
+      "prefecture": "広島県",
+      "name": "広島県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "広島県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-hiroshima-sta",
+      "nodeId": "hiroshima-sta",
+      "shopIds": [
+        "souvenir-shop-hiroshima-sta",
+        "souvenir-shop-local-miyajima-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-670",
+      "prefecture": "広島県",
+      "name": "広島県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "広島県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-hiroshima-sta",
+      "nodeId": "hiroshima-sta",
+      "shopIds": [
+        "souvenir-shop-hiroshima-sta",
+        "souvenir-shop-local-miyajima-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-671",
+      "prefecture": "山口県",
+      "name": "山口県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "山口県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-shimonoseki-sta",
+      "nodeId": "shimonoseki-sta",
+      "shopIds": [
+        "souvenir-shop-shimonoseki-sta",
+        "souvenir-shop-local-hagi-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-672",
+      "prefecture": "山口県",
+      "name": "山口県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "山口県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-shimonoseki-sta",
+      "nodeId": "shimonoseki-sta",
+      "shopIds": [
+        "souvenir-shop-shimonoseki-sta",
+        "souvenir-shop-local-hagi-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-673",
+      "prefecture": "山口県",
+      "name": "山口県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "山口県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-shimonoseki-sta",
+      "nodeId": "shimonoseki-sta",
+      "shopIds": [
+        "souvenir-shop-shimonoseki-sta",
+        "souvenir-shop-local-hagi-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-674",
+      "prefecture": "山口県",
+      "name": "山口県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "山口県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-shimonoseki-sta",
+      "nodeId": "shimonoseki-sta",
+      "shopIds": [
+        "souvenir-shop-shimonoseki-sta",
+        "souvenir-shop-local-hagi-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-675",
+      "prefecture": "山口県",
+      "name": "山口県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "山口県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-shimonoseki-sta",
+      "nodeId": "shimonoseki-sta",
+      "shopIds": [
+        "souvenir-shop-shimonoseki-sta",
+        "souvenir-shop-local-hagi-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-676",
+      "prefecture": "徳島県",
+      "name": "徳島県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "徳島県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-tokushima-sta",
+      "nodeId": "tokushima-sta",
+      "shopIds": [
+        "souvenir-shop-tokushima-sta",
+        "souvenir-shop-local-rail-1180116"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-677",
+      "prefecture": "徳島県",
+      "name": "徳島県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "徳島県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-tokushima-sta",
+      "nodeId": "tokushima-sta",
+      "shopIds": [
+        "souvenir-shop-tokushima-sta",
+        "souvenir-shop-local-rail-1180116"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-678",
+      "prefecture": "徳島県",
+      "name": "徳島県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "徳島県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-tokushima-sta",
+      "nodeId": "tokushima-sta",
+      "shopIds": [
+        "souvenir-shop-tokushima-sta",
+        "souvenir-shop-local-rail-1180116"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-679",
+      "prefecture": "徳島県",
+      "name": "徳島県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "徳島県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-tokushima-sta",
+      "nodeId": "tokushima-sta",
+      "shopIds": [
+        "souvenir-shop-tokushima-sta",
+        "souvenir-shop-local-rail-1180116"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-680",
+      "prefecture": "徳島県",
+      "name": "徳島県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "徳島県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-tokushima-sta",
+      "nodeId": "tokushima-sta",
+      "shopIds": [
+        "souvenir-shop-tokushima-sta",
+        "souvenir-shop-local-rail-1180116"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-681",
+      "prefecture": "香川県",
+      "name": "香川県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "香川県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-takamatsu-sta",
+      "nodeId": "takamatsu-sta",
+      "shopIds": [
+        "souvenir-shop-takamatsu-sta",
+        "souvenir-shop-local-marugame-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-682",
+      "prefecture": "香川県",
+      "name": "香川県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "香川県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-takamatsu-sta",
+      "nodeId": "takamatsu-sta",
+      "shopIds": [
+        "souvenir-shop-takamatsu-sta",
+        "souvenir-shop-local-marugame-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-683",
+      "prefecture": "香川県",
+      "name": "香川県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "香川県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-takamatsu-sta",
+      "nodeId": "takamatsu-sta",
+      "shopIds": [
+        "souvenir-shop-takamatsu-sta",
+        "souvenir-shop-local-marugame-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-684",
+      "prefecture": "香川県",
+      "name": "香川県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "香川県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-takamatsu-sta",
+      "nodeId": "takamatsu-sta",
+      "shopIds": [
+        "souvenir-shop-takamatsu-sta",
+        "souvenir-shop-local-marugame-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-685",
+      "prefecture": "香川県",
+      "name": "香川県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "香川県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-takamatsu-sta",
+      "nodeId": "takamatsu-sta",
+      "shopIds": [
+        "souvenir-shop-takamatsu-sta",
+        "souvenir-shop-local-marugame-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-686",
+      "prefecture": "愛媛県",
+      "name": "愛媛県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "愛媛県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-matsuyama-sta",
+      "nodeId": "matsuyama-sta",
+      "shopIds": [
+        "souvenir-shop-matsuyama-sta",
+        "souvenir-shop-local-imabari-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-687",
+      "prefecture": "愛媛県",
+      "name": "愛媛県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "愛媛県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-matsuyama-sta",
+      "nodeId": "matsuyama-sta",
+      "shopIds": [
+        "souvenir-shop-matsuyama-sta",
+        "souvenir-shop-local-imabari-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-688",
+      "prefecture": "愛媛県",
+      "name": "愛媛県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "愛媛県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-matsuyama-sta",
+      "nodeId": "matsuyama-sta",
+      "shopIds": [
+        "souvenir-shop-matsuyama-sta",
+        "souvenir-shop-local-imabari-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-689",
+      "prefecture": "愛媛県",
+      "name": "愛媛県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "愛媛県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-matsuyama-sta",
+      "nodeId": "matsuyama-sta",
+      "shopIds": [
+        "souvenir-shop-matsuyama-sta",
+        "souvenir-shop-local-imabari-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-690",
+      "prefecture": "愛媛県",
+      "name": "愛媛県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "愛媛県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-matsuyama-sta",
+      "nodeId": "matsuyama-sta",
+      "shopIds": [
+        "souvenir-shop-matsuyama-sta",
+        "souvenir-shop-local-imabari-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-691",
+      "prefecture": "高知県",
+      "name": "高知県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "高知県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-kochi-sta",
+      "nodeId": "kochi-sta",
+      "shopIds": [
+        "souvenir-shop-kochi-sta",
+        "souvenir-shop-local-nakamura-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-692",
+      "prefecture": "高知県",
+      "name": "高知県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "高知県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-kochi-sta",
+      "nodeId": "kochi-sta",
+      "shopIds": [
+        "souvenir-shop-kochi-sta",
+        "souvenir-shop-local-nakamura-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-693",
+      "prefecture": "高知県",
+      "name": "高知県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "高知県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-kochi-sta",
+      "nodeId": "kochi-sta",
+      "shopIds": [
+        "souvenir-shop-kochi-sta",
+        "souvenir-shop-local-nakamura-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-694",
+      "prefecture": "高知県",
+      "name": "高知県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "高知県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-kochi-sta",
+      "nodeId": "kochi-sta",
+      "shopIds": [
+        "souvenir-shop-kochi-sta",
+        "souvenir-shop-local-nakamura-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-695",
+      "prefecture": "高知県",
+      "name": "高知県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "高知県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-kochi-sta",
+      "nodeId": "kochi-sta",
+      "shopIds": [
+        "souvenir-shop-kochi-sta",
+        "souvenir-shop-local-nakamura-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-696",
+      "prefecture": "福岡県",
+      "name": "福岡県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "福岡県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-hakata-sta",
+      "nodeId": "hakata-sta",
+      "shopIds": [
+        "souvenir-shop-hakata-sta",
+        "souvenir-shop-local-kokura-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-697",
+      "prefecture": "福岡県",
+      "name": "福岡県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "福岡県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-hakata-sta",
+      "nodeId": "hakata-sta",
+      "shopIds": [
+        "souvenir-shop-hakata-sta",
+        "souvenir-shop-local-kokura-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-698",
+      "prefecture": "福岡県",
+      "name": "福岡県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "福岡県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-hakata-sta",
+      "nodeId": "hakata-sta",
+      "shopIds": [
+        "souvenir-shop-hakata-sta",
+        "souvenir-shop-local-kokura-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-699",
+      "prefecture": "福岡県",
+      "name": "福岡県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "福岡県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-hakata-sta",
+      "nodeId": "hakata-sta",
+      "shopIds": [
+        "souvenir-shop-hakata-sta",
+        "souvenir-shop-local-kokura-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-700",
+      "prefecture": "福岡県",
+      "name": "福岡県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "福岡県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-hakata-sta",
+      "nodeId": "hakata-sta",
+      "shopIds": [
+        "souvenir-shop-hakata-sta",
+        "souvenir-shop-local-kokura-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-701",
+      "prefecture": "佐賀県",
+      "name": "佐賀県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "佐賀県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-saga-sta",
+      "nodeId": "saga-sta",
+      "shopIds": [
+        "souvenir-shop-saga-sta",
+        "souvenir-shop-local-rail-1191809"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-702",
+      "prefecture": "佐賀県",
+      "name": "佐賀県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "佐賀県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-saga-sta",
+      "nodeId": "saga-sta",
+      "shopIds": [
+        "souvenir-shop-saga-sta",
+        "souvenir-shop-local-rail-1191809"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-703",
+      "prefecture": "佐賀県",
+      "name": "佐賀県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "佐賀県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-saga-sta",
+      "nodeId": "saga-sta",
+      "shopIds": [
+        "souvenir-shop-saga-sta",
+        "souvenir-shop-local-rail-1191809"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-704",
+      "prefecture": "佐賀県",
+      "name": "佐賀県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "佐賀県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-saga-sta",
+      "nodeId": "saga-sta",
+      "shopIds": [
+        "souvenir-shop-saga-sta",
+        "souvenir-shop-local-rail-1191809"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-705",
+      "prefecture": "佐賀県",
+      "name": "佐賀県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "佐賀県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-saga-sta",
+      "nodeId": "saga-sta",
+      "shopIds": [
+        "souvenir-shop-saga-sta",
+        "souvenir-shop-local-rail-1191809"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-706",
+      "prefecture": "長崎県",
+      "name": "長崎県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "長崎県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-nagasaki-sta",
+      "nodeId": "nagasaki-sta",
+      "shopIds": [
+        "souvenir-shop-nagasaki-sta",
+        "souvenir-shop-local-sasebo-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-707",
+      "prefecture": "長崎県",
+      "name": "長崎県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "長崎県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-nagasaki-sta",
+      "nodeId": "nagasaki-sta",
+      "shopIds": [
+        "souvenir-shop-nagasaki-sta",
+        "souvenir-shop-local-sasebo-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-708",
+      "prefecture": "長崎県",
+      "name": "長崎県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "長崎県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-nagasaki-sta",
+      "nodeId": "nagasaki-sta",
+      "shopIds": [
+        "souvenir-shop-nagasaki-sta",
+        "souvenir-shop-local-sasebo-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-709",
+      "prefecture": "長崎県",
+      "name": "長崎県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "長崎県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-nagasaki-sta",
+      "nodeId": "nagasaki-sta",
+      "shopIds": [
+        "souvenir-shop-nagasaki-sta",
+        "souvenir-shop-local-sasebo-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-710",
+      "prefecture": "長崎県",
+      "name": "長崎県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "長崎県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-nagasaki-sta",
+      "nodeId": "nagasaki-sta",
+      "shopIds": [
+        "souvenir-shop-nagasaki-sta",
+        "souvenir-shop-local-sasebo-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-711",
+      "prefecture": "熊本県",
+      "name": "熊本県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "熊本県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-kumamoto-sta",
+      "nodeId": "kumamoto-sta",
+      "shopIds": [
+        "souvenir-shop-kumamoto-sta",
+        "souvenir-shop-local-aso-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-712",
+      "prefecture": "熊本県",
+      "name": "熊本県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "熊本県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-kumamoto-sta",
+      "nodeId": "kumamoto-sta",
+      "shopIds": [
+        "souvenir-shop-kumamoto-sta",
+        "souvenir-shop-local-aso-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-713",
+      "prefecture": "熊本県",
+      "name": "熊本県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "熊本県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-kumamoto-sta",
+      "nodeId": "kumamoto-sta",
+      "shopIds": [
+        "souvenir-shop-kumamoto-sta",
+        "souvenir-shop-local-aso-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-714",
+      "prefecture": "熊本県",
+      "name": "熊本県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "熊本県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-kumamoto-sta",
+      "nodeId": "kumamoto-sta",
+      "shopIds": [
+        "souvenir-shop-kumamoto-sta",
+        "souvenir-shop-local-aso-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-715",
+      "prefecture": "熊本県",
+      "name": "熊本県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "熊本県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-kumamoto-sta",
+      "nodeId": "kumamoto-sta",
+      "shopIds": [
+        "souvenir-shop-kumamoto-sta",
+        "souvenir-shop-local-aso-sta"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-716",
+      "prefecture": "大分県",
+      "name": "大分県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "大分県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-oita-sta",
+      "nodeId": "oita-sta",
+      "shopIds": [
+        "souvenir-shop-oita-sta",
+        "souvenir-shop-local-yufuin-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-717",
+      "prefecture": "大分県",
+      "name": "大分県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "大分県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-oita-sta",
+      "nodeId": "oita-sta",
+      "shopIds": [
+        "souvenir-shop-oita-sta",
+        "souvenir-shop-local-yufuin-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-718",
+      "prefecture": "大分県",
+      "name": "大分県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "大分県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-oita-sta",
+      "nodeId": "oita-sta",
+      "shopIds": [
+        "souvenir-shop-oita-sta",
+        "souvenir-shop-local-yufuin-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-719",
+      "prefecture": "大分県",
+      "name": "大分県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "大分県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-oita-sta",
+      "nodeId": "oita-sta",
+      "shopIds": [
+        "souvenir-shop-oita-sta",
+        "souvenir-shop-local-yufuin-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-720",
+      "prefecture": "大分県",
+      "name": "大分県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "大分県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-oita-sta",
+      "nodeId": "oita-sta",
+      "shopIds": [
+        "souvenir-shop-oita-sta",
+        "souvenir-shop-local-yufuin-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-721",
+      "prefecture": "宮崎県",
+      "name": "宮崎県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "宮崎県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-miyazaki-sta",
+      "nodeId": "miyazaki-sta",
+      "shopIds": [
+        "souvenir-shop-miyazaki-sta",
+        "souvenir-shop-local-takachiho-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-722",
+      "prefecture": "宮崎県",
+      "name": "宮崎県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "宮崎県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-miyazaki-sta",
+      "nodeId": "miyazaki-sta",
+      "shopIds": [
+        "souvenir-shop-miyazaki-sta",
+        "souvenir-shop-local-takachiho-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-723",
+      "prefecture": "宮崎県",
+      "name": "宮崎県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "宮崎県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-miyazaki-sta",
+      "nodeId": "miyazaki-sta",
+      "shopIds": [
+        "souvenir-shop-miyazaki-sta",
+        "souvenir-shop-local-takachiho-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-724",
+      "prefecture": "宮崎県",
+      "name": "宮崎県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "宮崎県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-miyazaki-sta",
+      "nodeId": "miyazaki-sta",
+      "shopIds": [
+        "souvenir-shop-miyazaki-sta",
+        "souvenir-shop-local-takachiho-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-725",
+      "prefecture": "宮崎県",
+      "name": "宮崎県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "宮崎県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-miyazaki-sta",
+      "nodeId": "miyazaki-sta",
+      "shopIds": [
+        "souvenir-shop-miyazaki-sta",
+        "souvenir-shop-local-takachiho-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-726",
+      "prefecture": "鹿児島県",
+      "name": "鹿児島県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "鹿児島県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-kagoshima-chuo-sta",
+      "nodeId": "kagoshima-chuo-sta",
+      "shopIds": [
+        "souvenir-shop-kagoshima-chuo-sta",
+        "souvenir-shop-local-yakushima-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-727",
+      "prefecture": "鹿児島県",
+      "name": "鹿児島県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "鹿児島県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-kagoshima-chuo-sta",
+      "nodeId": "kagoshima-chuo-sta",
+      "shopIds": [
+        "souvenir-shop-kagoshima-chuo-sta",
+        "souvenir-shop-local-yakushima-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-728",
+      "prefecture": "鹿児島県",
+      "name": "鹿児島県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "鹿児島県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-kagoshima-chuo-sta",
+      "nodeId": "kagoshima-chuo-sta",
+      "shopIds": [
+        "souvenir-shop-kagoshima-chuo-sta",
+        "souvenir-shop-local-yakushima-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-729",
+      "prefecture": "鹿児島県",
+      "name": "鹿児島県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "鹿児島県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-kagoshima-chuo-sta",
+      "nodeId": "kagoshima-chuo-sta",
+      "shopIds": [
+        "souvenir-shop-kagoshima-chuo-sta",
+        "souvenir-shop-local-yakushima-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-730",
+      "prefecture": "鹿児島県",
+      "name": "鹿児島県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "鹿児島県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-kagoshima-chuo-sta",
+      "nodeId": "kagoshima-chuo-sta",
+      "shopIds": [
+        "souvenir-shop-kagoshima-chuo-sta",
+        "souvenir-shop-local-yakushima-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-731",
+      "prefecture": "沖縄県",
+      "name": "沖縄県ご当地菓子詰め合わせ",
+      "category": "銘菓・ご当地グルメ",
+      "description": "沖縄県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1100,
+      "shopId": "souvenir-shop-naha-kencho-sta",
+      "nodeId": "naha-kencho-sta",
+      "shopIds": [
+        "souvenir-shop-naha-kencho-sta",
+        "souvenir-shop-local-ishigaki-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-732",
+      "prefecture": "沖縄県",
+      "name": "沖縄県名産フルーツゼリー",
+      "category": "銘菓・ご当地グルメ",
+      "description": "沖縄県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1300,
+      "shopId": "souvenir-shop-naha-kencho-sta",
+      "nodeId": "naha-kencho-sta",
+      "shopIds": [
+        "souvenir-shop-naha-kencho-sta",
+        "souvenir-shop-local-ishigaki-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-733",
+      "prefecture": "沖縄県",
+      "name": "沖縄県郷土料理お試しセット",
+      "category": "銘菓・ご当地グルメ",
+      "description": "沖縄県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 1900,
+      "shopId": "souvenir-shop-naha-kencho-sta",
+      "nodeId": "naha-kencho-sta",
+      "shopIds": [
+        "souvenir-shop-naha-kencho-sta",
+        "souvenir-shop-local-ishigaki-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-734",
+      "prefecture": "沖縄県",
+      "name": "沖縄県ご当地ドリンク",
+      "category": "銘菓・ご当地グルメ",
+      "description": "沖縄県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 900,
+      "shopId": "souvenir-shop-naha-kencho-sta",
+      "nodeId": "naha-kencho-sta",
+      "shopIds": [
+        "souvenir-shop-naha-kencho-sta",
+        "souvenir-shop-local-ishigaki-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-735",
+      "prefecture": "沖縄県",
+      "name": "沖縄県伝統工芸ミニ雑貨",
+      "category": "伝統工芸・地域雑貨",
+      "description": "沖縄県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
+      "price": 2500,
+      "shopId": "souvenir-shop-naha-kencho-sta",
+      "nodeId": "naha-kencho-sta",
+      "shopIds": [
+        "souvenir-shop-naha-kencho-sta",
+        "souvenir-shop-local-ishigaki-area"
+      ],
+      "availability": "prefecture",
+      "rarity": "県内共通"
+    },
+    {
+      "id": "souvenir-736",
+      "prefecture": "北海道",
+      "name": "函館駅限定 北海道記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "函館駅お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-hakodate-sta",
+      "nodeId": "hakodate-sta",
+      "shopIds": [
+        "souvenir-shop-local-hakodate-sta"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-737",
+      "prefecture": "青森県",
+      "name": "弘前限定 青森県記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "弘前お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-hirosaki-sta",
+      "nodeId": "hirosaki-sta",
+      "shopIds": [
+        "souvenir-shop-local-hirosaki-sta"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-738",
+      "prefecture": "岩手県",
+      "name": "一ノ関限定 岩手県記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "一ノ関お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-ichinoseki-sta",
+      "nodeId": "ichinoseki-sta",
+      "shopIds": [
+        "souvenir-shop-local-ichinoseki-sta"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-739",
+      "prefecture": "宮城県",
+      "name": "松島限定 宮城県記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "松島お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-matsushima-kaigan-sta",
+      "nodeId": "matsushima-kaigan-sta",
+      "shopIds": [
+        "souvenir-shop-local-matsushima-kaigan-sta"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-740",
+      "prefecture": "秋田県",
+      "name": "角館限定 秋田県記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "角館お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-kakunodate-sta",
+      "nodeId": "kakunodate-sta",
+      "shopIds": [
+        "souvenir-shop-local-kakunodate-sta"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-741",
+      "prefecture": "山形県",
+      "name": "銀山温泉限定 山形県記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "銀山温泉お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-ginzan-area",
+      "nodeId": "ginzan-area",
+      "shopIds": [
+        "souvenir-shop-local-ginzan-area"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-742",
+      "prefecture": "福島県",
+      "name": "会津若松限定 福島県記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "会津若松お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-aizuwakamatsu-sta",
+      "nodeId": "aizuwakamatsu-sta",
+      "shopIds": [
+        "souvenir-shop-local-aizuwakamatsu-sta"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-743",
+      "prefecture": "茨城県",
+      "name": "つくば限定 茨城県記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "つくばお土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-tsukuba-sta",
+      "nodeId": "tsukuba-sta",
+      "shopIds": [
+        "souvenir-shop-local-tsukuba-sta"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-744",
+      "prefecture": "栃木県",
+      "name": "日光限定 栃木県記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "日光お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-nikko-area",
+      "nodeId": "nikko-area",
+      "shopIds": [
+        "souvenir-shop-local-nikko-area"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-745",
+      "prefecture": "群馬県",
+      "name": "草津温泉限定 群馬県記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "草津温泉お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-kusatsu-area",
+      "nodeId": "kusatsu-area",
+      "shopIds": [
+        "souvenir-shop-local-kusatsu-area"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-746",
+      "prefecture": "埼玉県",
+      "name": "川越限定 埼玉県記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "川越お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-kawagoe-sta",
+      "nodeId": "kawagoe-sta",
+      "shopIds": [
+        "souvenir-shop-local-kawagoe-sta"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-747",
+      "prefecture": "千葉県",
+      "name": "成田限定 千葉県記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "成田お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-narita-sta",
+      "nodeId": "narita-sta",
+      "shopIds": [
+        "souvenir-shop-local-narita-sta"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-748",
+      "prefecture": "東京都",
+      "name": "浅草限定 東京都記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "浅草お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-asakusa-sta",
+      "nodeId": "asakusa-sta",
+      "shopIds": [
+        "souvenir-shop-local-asakusa-sta"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-749",
+      "prefecture": "神奈川県",
+      "name": "鎌倉限定 神奈川県記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "鎌倉お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-kamakura-sta",
+      "nodeId": "kamakura-sta",
+      "shopIds": [
+        "souvenir-shop-local-kamakura-sta"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-750",
+      "prefecture": "新潟県",
+      "name": "長岡限定 新潟県記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "長岡お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-nagaoka-sta",
+      "nodeId": "nagaoka-sta",
+      "shopIds": [
+        "souvenir-shop-local-nagaoka-sta"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-751",
+      "prefecture": "富山県",
+      "name": "立山限定 富山県記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "立山お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-tateyama-area",
+      "nodeId": "tateyama-area",
+      "shopIds": [
+        "souvenir-shop-local-tateyama-area"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-752",
+      "prefecture": "石川県",
+      "name": "和倉温泉限定 石川県記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "和倉温泉お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-wakuraonsen-sta",
+      "nodeId": "wakuraonsen-sta",
+      "shopIds": [
+        "souvenir-shop-local-wakuraonsen-sta"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-753",
+      "prefecture": "福井県",
+      "name": "小浜限定 福井県記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "小浜お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-rail-1142210",
+      "nodeId": "rail-1142210",
+      "shopIds": [
+        "souvenir-shop-local-rail-1142210"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-754",
+      "prefecture": "山梨県",
+      "name": "河口湖限定 山梨県記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "河口湖お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-kawaguchiko-sta",
+      "nodeId": "kawaguchiko-sta",
+      "shopIds": [
+        "souvenir-shop-local-kawaguchiko-sta"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-755",
+      "prefecture": "長野県",
+      "name": "松本限定 長野県記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "松本お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-matsumoto-sta",
+      "nodeId": "matsumoto-sta",
+      "shopIds": [
+        "souvenir-shop-local-matsumoto-sta"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-756",
+      "prefecture": "岐阜県",
+      "name": "飛騨高山限定 岐阜県記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "飛騨高山お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-takayama-sta",
+      "nodeId": "takayama-sta",
+      "shopIds": [
+        "souvenir-shop-local-takayama-sta"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-757",
+      "prefecture": "静岡県",
+      "name": "熱海限定 静岡県記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "熱海お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-atami-sta",
+      "nodeId": "atami-sta",
+      "shopIds": [
+        "souvenir-shop-local-atami-sta"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-758",
+      "prefecture": "愛知県",
+      "name": "豊橋限定 愛知県記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "豊橋お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-toyohashi-sta",
+      "nodeId": "toyohashi-sta",
+      "shopIds": [
+        "souvenir-shop-local-toyohashi-sta"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-759",
+      "prefecture": "三重県",
+      "name": "伊勢限定 三重県記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "伊勢お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-ise-sta",
+      "nodeId": "ise-sta",
+      "shopIds": [
+        "souvenir-shop-local-ise-sta"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-760",
+      "prefecture": "滋賀県",
+      "name": "彦根限定 滋賀県記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "彦根お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-rail-1160102",
+      "nodeId": "rail-1160102",
+      "shopIds": [
+        "souvenir-shop-local-rail-1160102"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-761",
+      "prefecture": "京都府",
+      "name": "宇治限定 京都府記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "宇治お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-uji-sta",
+      "nodeId": "uji-sta",
+      "shopIds": [
+        "souvenir-shop-local-uji-sta"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-762",
+      "prefecture": "大阪府",
+      "name": "なんば限定 大阪府記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "なんばお土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-namba-sta",
+      "nodeId": "namba-sta",
+      "shopIds": [
+        "souvenir-shop-local-namba-sta"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-763",
+      "prefecture": "兵庫県",
+      "name": "姫路限定 兵庫県記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "姫路お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-himeji-sta",
+      "nodeId": "himeji-sta",
+      "shopIds": [
+        "souvenir-shop-local-himeji-sta"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-764",
+      "prefecture": "奈良県",
+      "name": "法隆寺限定 奈良県記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "法隆寺お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-rail-1160707",
+      "nodeId": "rail-1160707",
+      "shopIds": [
+        "souvenir-shop-local-rail-1160707"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-765",
+      "prefecture": "和歌山県",
+      "name": "熊野古道限定 和歌山県記念コレクション",
+      "category": "拠点限定・記念品",
+      "description": "熊野古道お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
+      "price": 3400,
+      "shopId": "souvenir-shop-local-kumano-area",
+      "nodeId": "kumano-area",
+      "shopIds": [
+        "souvenir-shop-local-kumano-area"
       ],
       "availability": "exclusive",
       "rarity": "拠点限定"
