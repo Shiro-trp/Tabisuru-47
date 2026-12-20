@@ -1,6 +1,6 @@
 {
-  "version": 6,
-  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。 離島フェリーターミナルへの接続バスおよび宮古〜多良間航路を追加。 広島・福岡ハブ空港を中心に航空便を整理し、快速エアポート・鳴門方面直通列車・神戸〜鳴門高速バス・小豆島フェリーを追加。 快速エアポート・鳴門線直通・神戸三宮〜高速鳴門バス・小豆島土庄港フェリーの停車駅を実際の接続に合わせて修正。 成田線・成田エクスプレスと成田空港ハブ発着の国内線を追加。 成田エクスプレスの新宿・横浜方面直通系統を追加し、旧重複アクセス経路を整理。 列車種別を普通・快速・新快速・快速エアポート・特急・寝台特急・新幹線に整理し、区間運転は普通列車として統合。サンライズ瀬戸・出雲を唯一の夜行列車として追加。",
+  "version": 7,
+  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。 離島フェリーターミナルへの接続バスおよび宮古〜多良間航路を追加。 広島・福岡ハブ空港を中心に航空便を整理し、快速エアポート・鳴門方面直通列車・神戸〜鳴門高速バス・小豆島フェリーを追加。 快速エアポート・鳴門線直通・神戸三宮〜高速鳴門バス・小豆島土庄港フェリーの停車駅を実際の接続に合わせて修正。 成田線・成田エクスプレスと成田空港ハブ発着の国内線を追加。 成田エクスプレスの新宿・横浜方面直通系統を追加し、旧重複アクセス経路を整理。 列車種別を普通・快速・新快速・快速エアポート・特急・寝台特急・新幹線に整理し、区間運転は普通列車として統合。サンライズ瀬戸・出雲を唯一の夜行列車として追加。 新幹線は各駅・準速達・速達の3タイプに分類し、路線・区間別の運行間隔と停車パターンを設定。東海道・山陽新幹線は新大阪を境に区間別本数を管理。",
   "services": [
     {
       "id": "shinetsu-out-local",
@@ -3717,7 +3717,8 @@
         "shin-aomori-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "shinkansenType": "fast"
     },
     {
       "id": "hayabusa-up",
@@ -3733,7 +3734,8 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "shinkansenType": "fast"
     },
     {
       "id": "yamabiko-down",
@@ -3753,7 +3755,8 @@
         "iwate-morioka-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "shinkansenType": "semi-fast"
     },
     {
       "id": "yamabiko-up",
@@ -3773,7 +3776,8 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "shinkansenType": "semi-fast"
     },
     {
       "id": "nasuno-down",
@@ -3789,7 +3793,8 @@
         "koriyama-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "shinkansenType": "all-stop"
     },
     {
       "id": "nasuno-up",
@@ -3805,7 +3810,8 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "shinkansenType": "all-stop"
     },
     {
       "id": "nozomi-down",
@@ -3824,7 +3830,8 @@
         "hakata-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 10
+      "intervalMinutes": 10,
+      "shinkansenType": "fast"
     },
     {
       "id": "nozomi-up",
@@ -3843,7 +3850,8 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 10
+      "intervalMinutes": 10,
+      "shinkansenType": "fast"
     },
     {
       "id": "hikari-down",
@@ -3861,7 +3869,8 @@
         "shin-osaka-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "shinkansenType": "semi-fast"
     },
     {
       "id": "hikari-up",
@@ -3879,12 +3888,13 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "shinkansenType": "semi-fast"
     },
     {
       "id": "kodama-down",
       "routeId": "tokaido-sanyo-shinkansen-full",
-      "name": "東京駅発・名古屋駅行（こだま）",
+      "name": "東京駅発・新大阪駅行（こだま）",
       "kind": "shinkansen",
       "stops": [
         "tokyo-sta",
@@ -3896,17 +3906,24 @@
         "kakegawa-sta",
         "hamamatsu-sta",
         "toyohashi-sta",
-        "nagoya-sta"
+        "nagoya-sta",
+        "rail-100215",
+        "kyoto-sta",
+        "shin-osaka-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "shinkansenType": "all-stop"
     },
     {
       "id": "kodama-up",
       "routeId": "tokaido-sanyo-shinkansen-full",
-      "name": "名古屋駅発・東京駅行（こだま）",
+      "name": "新大阪駅発・東京駅行（こだま）",
       "kind": "shinkansen",
       "stops": [
+        "shin-osaka-sta",
+        "kyoto-sta",
+        "rail-100215",
         "nagoya-sta",
         "toyohashi-sta",
         "hamamatsu-sta",
@@ -3919,7 +3936,8 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "shinkansenType": "all-stop"
     },
     {
       "id": "kagayaki-down",
@@ -3937,7 +3955,8 @@
         "tsuruga-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "shinkansenType": "fast"
     },
     {
       "id": "kagayaki-up",
@@ -3955,7 +3974,8 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "shinkansenType": "fast"
     },
     {
       "id": "hakutaka-down",
@@ -3983,7 +4003,8 @@
         "tsuruga-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "shinkansenType": "semi-fast"
     },
     {
       "id": "hakutaka-up",
@@ -4011,7 +4032,8 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "shinkansenType": "semi-fast"
     },
     {
       "id": "asama-down",
@@ -4029,7 +4051,8 @@
         "nagano-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "shinkansenType": "all-stop"
     },
     {
       "id": "asama-up",
@@ -4047,7 +4070,8 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "shinkansenType": "all-stop"
     },
     {
       "id": "tsurugi-down",
@@ -4064,7 +4088,8 @@
         "tsuruga-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "shinkansenType": "all-stop"
     },
     {
       "id": "tsurugi-up",
@@ -4081,7 +4106,8 @@
         "toyama-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "shinkansenType": "all-stop"
     },
     {
       "id": "mizuho-down",
@@ -4094,7 +4120,8 @@
         "kagoshima-chuo-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "shinkansenType": "fast"
     },
     {
       "id": "mizuho-up",
@@ -4107,7 +4134,8 @@
         "hakata-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "shinkansenType": "fast"
     },
     {
       "id": "sakura-down",
@@ -4122,7 +4150,8 @@
         "kagoshima-chuo-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "shinkansenType": "semi-fast"
     },
     {
       "id": "sakura-up",
@@ -4137,7 +4166,8 @@
         "hakata-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "shinkansenType": "semi-fast"
     },
     {
       "id": "tsubame-down",
@@ -4151,7 +4181,8 @@
         "kumamoto-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "shinkansenType": "all-stop"
     },
     {
       "id": "tsubame-up",
@@ -4165,7 +4196,8 @@
         "hakata-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "shinkansenType": "all-stop"
     },
     {
       "id": "limited-hokuto-down",
@@ -4894,7 +4926,8 @@
         "niigata-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "shinkansenType": "semi-fast"
     },
     {
       "id": "joetsu-toki-up",
@@ -4911,7 +4944,8 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "shinkansenType": "semi-fast"
     },
     {
       "id": "joetsu-tanigawa-down",
@@ -4925,7 +4959,8 @@
         "echigoyuzawa-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "shinkansenType": "all-stop"
     },
     {
       "id": "joetsu-tanigawa-up",
@@ -4939,7 +4974,8 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "shinkansenType": "all-stop"
     },
     {
       "id": "igr-morioka-metoki-local",
@@ -12054,6 +12090,80 @@
         6
       ],
       "sleeper": true
+    },
+    {
+      "id": "hikari-sanyo-down",
+      "routeId": "tokaido-sanyo-shinkansen-full",
+      "name": "新大阪駅発・博多駅行（ひかり）",
+      "kind": "shinkansen",
+      "shinkansenType": "semi-fast",
+      "stops": [
+        "shin-osaka-sta",
+        "himeji-sta",
+        "okayama-sta",
+        "hiroshima-sta",
+        "shin-yamaguchi-sta",
+        "kokura-sta",
+        "hakata-sta"
+      ],
+      "direction": "down",
+      "intervalMinutes": 30
+    },
+    {
+      "id": "hikari-sanyo-up",
+      "routeId": "tokaido-sanyo-shinkansen-full",
+      "name": "博多駅発・新大阪駅行（ひかり）",
+      "kind": "shinkansen",
+      "shinkansenType": "semi-fast",
+      "stops": [
+        "hakata-sta",
+        "kokura-sta",
+        "shin-yamaguchi-sta",
+        "hiroshima-sta",
+        "okayama-sta",
+        "himeji-sta",
+        "shin-osaka-sta"
+      ],
+      "direction": "up",
+      "intervalMinutes": 30
+    },
+    {
+      "id": "kodama-sanyo-down",
+      "routeId": "tokaido-sanyo-shinkansen-full",
+      "name": "新大阪駅発・博多駅行（こだま）",
+      "kind": "shinkansen",
+      "shinkansenType": "all-stop",
+      "stops": [
+        "shin-osaka-sta",
+        "himeji-sta",
+        "okayama-sta",
+        "fukuyama-sta",
+        "hiroshima-sta",
+        "shin-yamaguchi-sta",
+        "kokura-sta",
+        "hakata-sta"
+      ],
+      "direction": "down",
+      "intervalMinutes": 60
+    },
+    {
+      "id": "kodama-sanyo-up",
+      "routeId": "tokaido-sanyo-shinkansen-full",
+      "name": "博多駅発・新大阪駅行（こだま）",
+      "kind": "shinkansen",
+      "shinkansenType": "all-stop",
+      "stops": [
+        "hakata-sta",
+        "kokura-sta",
+        "shin-yamaguchi-sta",
+        "hiroshima-sta",
+        "fukuyama-sta",
+        "okayama-sta",
+        "himeji-sta",
+        "shin-osaka-sta"
+      ],
+      "direction": "up",
+      "intervalMinutes": 60
     }
   ],
   "routeSchedules": {
@@ -12799,28 +12909,164 @@
       "baseIntervalMinutes": 60
     },
     "tohoku-shinkansen-full_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "sections": [
+        {
+          "from": "tokyo-sta",
+          "to": "shin-aomori-sta",
+          "baseIntervalMinutes": 30,
+          "intervalsByType": {
+            "all-stop": 60,
+            "semi-fast": 30,
+            "fast": 30
+          }
+        }
+      ]
     },
     "tohoku-shinkansen-full_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "sections": [
+        {
+          "from": "shin-aomori-sta",
+          "to": "tokyo-sta",
+          "baseIntervalMinutes": 30,
+          "intervalsByType": {
+            "all-stop": 60,
+            "semi-fast": 30,
+            "fast": 30
+          }
+        }
+      ]
     },
     "tokaido-sanyo-shinkansen-full_out": {
-      "baseIntervalMinutes": 10
+      "baseIntervalMinutes": 10,
+      "sections": [
+        {
+          "from": "tokyo-sta",
+          "to": "shin-osaka-sta",
+          "baseIntervalMinutes": 10,
+          "intervalsByType": {
+            "all-stop": 30,
+            "semi-fast": 30,
+            "fast": 10
+          }
+        },
+        {
+          "from": "shin-osaka-sta",
+          "to": "hakata-sta",
+          "baseIntervalMinutes": 15,
+          "intervalsByType": {
+            "all-stop": 30,
+            "semi-fast": 30,
+            "fast": 15
+          }
+        }
+      ]
     },
     "tokaido-sanyo-shinkansen-full_back": {
-      "baseIntervalMinutes": 10
+      "baseIntervalMinutes": 10,
+      "sections": [
+        {
+          "from": "hakata-sta",
+          "to": "shin-osaka-sta",
+          "baseIntervalMinutes": 15,
+          "intervalsByType": {
+            "all-stop": 30,
+            "semi-fast": 30,
+            "fast": 15
+          }
+        },
+        {
+          "from": "shin-osaka-sta",
+          "to": "tokyo-sta",
+          "baseIntervalMinutes": 10,
+          "intervalsByType": {
+            "all-stop": 30,
+            "semi-fast": 30,
+            "fast": 10
+          }
+        }
+      ]
     },
     "hokuriku-shinkansen-full_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "sections": [
+        {
+          "from": "tokyo-sta",
+          "to": "tsuruga-sta",
+          "baseIntervalMinutes": 30,
+          "intervalsByType": {
+            "all-stop": 60,
+            "semi-fast": 60,
+            "fast": 60
+          }
+        },
+        {
+          "from": "toyama-sta",
+          "to": "tsuruga-sta",
+          "baseIntervalMinutes": 30,
+          "intervalsByType": {
+            "all-stop": 30,
+            "semi-fast": 30,
+            "fast": 60
+          }
+        }
+      ]
     },
     "hokuriku-shinkansen-full_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "sections": [
+        {
+          "from": "tsuruga-sta",
+          "to": "tokyo-sta",
+          "baseIntervalMinutes": 30,
+          "intervalsByType": {
+            "all-stop": 60,
+            "semi-fast": 60,
+            "fast": 60
+          }
+        },
+        {
+          "from": "tsuruga-sta",
+          "to": "toyama-sta",
+          "baseIntervalMinutes": 30,
+          "intervalsByType": {
+            "all-stop": 30,
+            "semi-fast": 30,
+            "fast": 60
+          }
+        }
+      ]
     },
     "kyushu-shinkansen-full_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "sections": [
+        {
+          "from": "hakata-sta",
+          "to": "kagoshima-chuo-sta",
+          "baseIntervalMinutes": 30,
+          "intervalsByType": {
+            "all-stop": 30,
+            "semi-fast": 30,
+            "fast": 60
+          }
+        }
+      ]
     },
     "kyushu-shinkansen-full_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "sections": [
+        {
+          "from": "kagoshima-chuo-sta",
+          "to": "hakata-sta",
+          "baseIntervalMinutes": 30,
+          "intervalsByType": {
+            "all-stop": 30,
+            "semi-fast": 30,
+            "fast": 60
+          }
+        }
+      ]
     },
     "limited-hokuto-route_out": {
       "baseIntervalMinutes": 60
@@ -12883,10 +13129,34 @@
       "baseIntervalMinutes": 60
     },
     "joetsu-shinkansen-full_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "sections": [
+        {
+          "from": "tokyo-sta",
+          "to": "niigata-sta",
+          "baseIntervalMinutes": 30,
+          "intervalsByType": {
+            "all-stop": 60,
+            "semi-fast": 30,
+            "fast": 30
+          }
+        }
+      ]
     },
     "joetsu-shinkansen-full_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "sections": [
+        {
+          "from": "niigata-sta",
+          "to": "tokyo-sta",
+          "baseIntervalMinutes": 30,
+          "intervalsByType": {
+            "all-stop": 60,
+            "semi-fast": 30,
+            "fast": 30
+          }
+        }
+      ]
     },
     "igr-galaxy_out": {
       "baseIntervalMinutes": 60
