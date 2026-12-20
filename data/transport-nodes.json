@@ -9940,6 +9940,132 @@
       ],
       "lat": 35.442,
       "lon": 135.333
+    },
+    {
+      "id": "tennozu-isle-sta",
+      "name": "天王洲アイル駅",
+      "type": "station",
+      "prefecture": "東京都",
+      "city": "品川区",
+      "region": "関東",
+      "operator": "東京モノレール",
+      "lines": [
+        "東京モノレール"
+      ],
+      "lat": 35.62,
+      "lon": 139.75
+    },
+    {
+      "id": "oi-keibajo-mae-sta",
+      "name": "大井競馬場前駅",
+      "type": "station",
+      "prefecture": "東京都",
+      "city": "大田区",
+      "region": "関東",
+      "operator": "東京モノレール",
+      "lines": [
+        "東京モノレール"
+      ],
+      "lat": 35.595,
+      "lon": 139.75
+    },
+    {
+      "id": "ryutsu-center-sta",
+      "name": "流通センター駅",
+      "type": "station",
+      "prefecture": "東京都",
+      "city": "大田区",
+      "region": "関東",
+      "operator": "東京モノレール",
+      "lines": [
+        "東京モノレール"
+      ],
+      "lat": 35.577,
+      "lon": 139.75
+    },
+    {
+      "id": "showajima-sta",
+      "name": "昭和島駅",
+      "type": "station",
+      "prefecture": "東京都",
+      "city": "大田区",
+      "region": "関東",
+      "operator": "東京モノレール",
+      "lines": [
+        "東京モノレール"
+      ],
+      "lat": 35.57,
+      "lon": 139.751
+    },
+    {
+      "id": "seibijo-sta",
+      "name": "整備場駅",
+      "type": "station",
+      "prefecture": "東京都",
+      "city": "大田区",
+      "region": "関東",
+      "operator": "東京モノレール",
+      "lines": [
+        "東京モノレール"
+      ],
+      "lat": 35.556,
+      "lon": 139.75
+    },
+    {
+      "id": "tenkubashi-sta",
+      "name": "天空橋駅",
+      "type": "station",
+      "prefecture": "東京都",
+      "city": "大田区",
+      "region": "関東",
+      "operator": "東京モノレール",
+      "lines": [
+        "東京モノレール"
+      ],
+      "lat": 35.548,
+      "lon": 139.75
+    },
+    {
+      "id": "haneda-terminal3-sta",
+      "name": "羽田空港第3ターミナル駅",
+      "type": "station",
+      "prefecture": "東京都",
+      "city": "大田区",
+      "region": "関東",
+      "operator": "東京モノレール",
+      "lines": [
+        "東京モノレール"
+      ],
+      "lat": 35.543,
+      "lon": 139.767
+    },
+    {
+      "id": "shin-seibijo-sta",
+      "name": "新整備場駅",
+      "type": "station",
+      "prefecture": "東京都",
+      "city": "大田区",
+      "region": "関東",
+      "operator": "東京モノレール",
+      "lines": [
+        "東京モノレール"
+      ],
+      "lat": 35.539,
+      "lon": 139.753
+    },
+    {
+      "id": "haneda-terminal1-sta",
+      "name": "羽田空港第1ターミナル駅",
+      "type": "station",
+      "prefecture": "東京都",
+      "city": "大田区",
+      "region": "関東",
+      "operator": "東京モノレール",
+      "lines": [
+        "東京モノレール"
+      ],
+      "lat": 35.55,
+      "lon": 139.785
     }
   ],
   "routes": [
@@ -13462,11 +13588,20 @@
     },
     {
       "id": "tokyo-monorail",
-      "name": "東京モノレール（羽田空港〜浜松町）",
+      "name": "東京モノレール（浜松町〜羽田空港）",
       "type": "rail",
       "stops": [
-        "haneda-airport",
-        "hamamatsucho-sta"
+        "hamamatsucho-sta",
+        "tennozu-isle-sta",
+        "oi-keibajo-mae-sta",
+        "ryutsu-center-sta",
+        "showajima-sta",
+        "seibijo-sta",
+        "tenkubashi-sta",
+        "haneda-terminal3-sta",
+        "shin-seibijo-sta",
+        "haneda-terminal1-sta",
+        "haneda-airport"
       ],
       "speedClass": "trunk"
     },
