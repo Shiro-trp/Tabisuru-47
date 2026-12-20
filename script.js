@@ -644,7 +644,7 @@ let transportNodes = [];
 let transportRoutes = [];
 let transportServices = [];
 let transportServicesData = {};
-const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-21")
+const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-22")
   .then(response => {
     if (!response.ok) throw new Error("交通データを読み込めませんでした");
     return response.json();
@@ -658,7 +658,7 @@ const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-21")
     console.warn("交通データ:", error.message);
     return [];
   });
-const transportServicesReady = fetch("data/transport-services.json?v=20261220-36")
+const transportServicesReady = fetch("data/transport-services.json?v=20261220-37")
   .then(response => {
     if (!response.ok) throw new Error("運行サービスデータを読み込めませんでした");
     return response.json();
@@ -674,7 +674,7 @@ const transportServicesReady = fetch("data/transport-services.json?v=20261220-36
   });
 
 let placeDataByNodeId = {};
-const placesDataReady = fetch("data/places.json?v=20261220-19")
+const placesDataReady = fetch("data/places.json?v=20261220-20")
   .then(response => {
     if (!response.ok) throw new Error("施設データを読み込めませんでした");
     return response.json();
@@ -1492,7 +1492,7 @@ function travelEstimate(service,fromIndex,toIndex) {
   }else if(type==="flight"){
     const standardFare=round100(6000+km*21);
     const multiplierFare=Number(service.fareMultiplier)||1;
-    fare=Math.max(service.kind==="lcc"?9000:15000,round100(standardFare*multiplierFare));
+    fare=Math.min(service.kind==="lcc"?20000:30000,Math.max(service.kind==="lcc"?9000:15000,round100(standardFare*multiplierFare)));
     baseFare=fare;
     fareItems=[{label:service.kind==="lcc"?"LCC航空運賃":"航空運賃",amount:fare}];
   }else{
