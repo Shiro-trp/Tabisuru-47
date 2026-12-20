@@ -1,6 +1,6 @@
 {
-  "version": 12,
-  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。 離島フェリーターミナルへの接続バスおよび宮古〜多良間航路を追加。 広島・福岡ハブ空港を中心に航空便を整理し、快速エアポート・鳴門方面直通列車・神戸〜鳴門高速バス・小豆島フェリーを追加。 快速エアポート・鳴門線直通・神戸三宮〜高速鳴門バス・小豆島土庄港フェリーの停車駅を実際の接続に合わせて修正。 成田線・成田エクスプレスと成田空港ハブ発着の国内線を追加。 成田エクスプレスの新宿・横浜方面直通系統を追加し、旧重複アクセス経路を整理。 列車種別を普通・快速・新快速・快速エアポート・特急・寝台特急・新幹線に整理し、区間運転は普通列車として統合。サンライズ瀬戸・出雲を唯一の夜行列車として追加。 新幹線は各駅・準速達・速達の3タイプに分類し、路線・区間別の運行間隔と停車パターンを設定。東海道・山陽新幹線は新大阪を境に区間別本数を管理。 同一区間の列車種別は発車オフセットを設定し、同時刻への集中を抑制。 秋田・山形・北海道・西九州新幹線にも種別と運行サービスを追加。 山陽新幹線の各駅タイプは新大阪〜博多間で60分間隔を基本とする。 小笠原・対馬・種子島・松山〜呉・八幡浜〜別府と新日本海フェリー主要航路を追加。長距離船はtravelMinutesByLegとstopoverMinutesで所要時間・寄港時間を管理。 種子島フェリーはプリンセスわかさの鹿児島08:40発・西之表12:10着／西之表13:45発・鹿児島17:25着を採用。 沖縄本島から安座真港・本部港へのアクセスバスを追加。 小浜線の運行区間を東舞鶴駅まで延長。 東舞鶴駅〜西舞鶴駅の市内連絡バスを追加し、舞鶴港方面への接続を補完。",
+  "version": 13,
+  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。 離島フェリーターミナルへの接続バスおよび宮古〜多良間航路を追加。 広島・福岡ハブ空港を中心に航空便を整理し、快速エアポート・鳴門方面直通列車・神戸〜鳴門高速バス・小豆島フェリーを追加。 快速エアポート・鳴門線直通・神戸三宮〜高速鳴門バス・小豆島土庄港フェリーの停車駅を実際の接続に合わせて修正。 成田線・成田エクスプレスと成田空港ハブ発着の国内線を追加。 成田エクスプレスの新宿・横浜方面直通系統を追加し、旧重複アクセス経路を整理。 列車種別を普通・快速・新快速・快速エアポート・特急・寝台特急・新幹線に整理し、区間運転は普通列車として統合。サンライズ瀬戸・出雲を唯一の夜行列車として追加。 新幹線は各駅・準速達・速達の3タイプに分類し、路線・区間別の運行間隔と停車パターンを設定。東海道・山陽新幹線は新大阪を境に区間別本数を管理。 同一区間の列車種別は発車オフセットを設定し、同時刻への集中を抑制。 秋田・山形・北海道・西九州新幹線にも種別と運行サービスを追加。 山陽新幹線の各駅タイプは新大阪〜博多間で60分間隔を基本とする。 小笠原・対馬・種子島・松山〜呉・八幡浜〜別府と新日本海フェリー主要航路を追加。長距離船はtravelMinutesByLegとstopoverMinutesで所要時間・寄港時間を管理。 種子島フェリーはプリンセスわかさの鹿児島08:40発・西之表12:10着／西之表13:45発・鹿児島17:25着を採用。 沖縄本島から安座真港・本部港へのアクセスバスを追加。 小浜線の運行区間を東舞鶴駅まで延長。 東舞鶴駅〜西舞鶴駅の市内連絡バスを追加し、舞鶴港方面への接続を補完。 全国の同一路線・同一始発駅で行先が分かれる列車は、原則として短距離3本＋長距離直通1本の4本サイクルに統一。",
   "services": [
     {
       "id": "shinetsu-out-local",
@@ -15,7 +15,9 @@
         "kashiwazaki-sta",
         "naoetsu-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "shinetsu-back-local",
@@ -42,7 +44,9 @@
         "niitsu-sta",
         "higashisanjo-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "hakushin-out-local",
@@ -79,7 +83,9 @@
         "tsuruoka-sta",
         "sakata-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "uetsu-back-local",
@@ -107,7 +113,9 @@
         "murakami-sta",
         "rail-1121425"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "banetsusai-out-local",
@@ -296,7 +304,9 @@
         "oshimambe-sta",
         "niseko-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "hokkaido-muroran-out-local",
@@ -406,7 +416,9 @@
         "obihiro-sta",
         "kushiro-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "hokkaido-soya-out-local",
@@ -443,7 +455,9 @@
         "kitami-sta",
         "abashiri-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "hokkaido-sekihoku-back-local",
@@ -468,7 +482,9 @@
         "engaru-sta",
         "kitami-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "hokkaido-furano-out-local",
@@ -505,7 +521,9 @@
         "shiretoko-shari-sta",
         "abashiri-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "hokkaido-senmou-back-local",
@@ -530,7 +548,9 @@
         "mashu-sta",
         "shiretoko-shari-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "hokkaido-hidaka-out-local",
@@ -583,7 +603,9 @@
         "akita-sta",
         "omagari-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "hachinohe-line-out-local",
@@ -786,7 +808,9 @@
         "rail-1122118",
         "shinjo-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "rikuu-east-back-local",
@@ -811,7 +835,9 @@
         "naruko-onsen-sta",
         "rail-1122118"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "rikuu-west-out-local",
@@ -846,7 +872,9 @@
         "sakata-sta",
         "tsuruoka-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "uetsu-tohoku-back-local",
@@ -871,7 +899,9 @@
         "rail-1121450",
         "sakata-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "banetsu-east-out-local",
@@ -906,7 +936,9 @@
         "iwaki-sta",
         "rail-1122929"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "joban-line-back-local",
@@ -931,7 +963,9 @@
         "soma-sta",
         "iwaki-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "sendai-airport-line-out-local",
@@ -1000,7 +1034,9 @@
         "otsuki-sta",
         "rail-1131129"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 90
     },
     {
       "id": "joban-kanto-out-local",
@@ -1018,7 +1054,9 @@
         "mito-sta",
         "hitachi-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "joban-kanto-back-local",
@@ -1050,7 +1088,9 @@
         "kashiwa-sta",
         "abiko-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "tsukuba-express-out-local",
@@ -1266,7 +1306,9 @@
         "rail-1162802",
         "kansai-airport"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "kansai-airport-access-back-local",
@@ -1291,7 +1333,9 @@
         "rail-1162626",
         "rail-1162802"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "sanin-line-short-out",
@@ -1314,7 +1358,9 @@
         "yonago-sta",
         "rail-1170102"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "hakubi-line-out-local",
@@ -1378,7 +1424,9 @@
         "rail-1180225",
         "tokushima-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "kotoku-line-back-local",
@@ -1404,7 +1452,9 @@
         "rail-1180214",
         "rail-1180222"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "yosan-line-short-out",
@@ -1420,7 +1470,9 @@
         "rail-1180624",
         "rail-1180631"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "dosan-line-short-out",
@@ -1434,7 +1486,9 @@
         "rail-1180116",
         "tosayamada-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "kagoshima-mainline-short-out",
@@ -1454,7 +1508,9 @@
         "rail-1190329",
         "rail-1190333"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 90
     },
     {
       "id": "nippo-line-out-local",
@@ -1480,7 +1536,9 @@
         "kirishima-jingu-sta",
         "kagoshima-chuo-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 90
     },
     {
       "id": "nippo-line-back-local",
@@ -1526,7 +1584,9 @@
         "rail-1190706",
         "rail-1190711"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 0
     },
     {
       "id": "hohi-line-out-local",
@@ -1541,7 +1601,9 @@
         "rail-1192329",
         "oita-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "hohi-line-back-local",
@@ -1569,7 +1631,9 @@
         "rail-1192322",
         "rail-1192323"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "nagasaki-line-out-local",
@@ -1589,7 +1653,9 @@
         "rail-1190537",
         "nagasaki-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "nagasaki-line-back-local",
@@ -1624,7 +1690,9 @@
         "rail-1190520",
         "rail-1190523"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "sasebo-line-out-local",
@@ -1639,7 +1707,9 @@
         "rail-1191811",
         "sasebo-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "sasebo-line-back-local",
@@ -1667,7 +1737,9 @@
         "rail-1191809",
         "rail-1191810"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "naha-monorail-out-local",
@@ -1702,7 +1774,9 @@
         "oyama-sta",
         "utsunomiya-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "utsunomiya-line-kanto-back-local",
@@ -1727,7 +1801,9 @@
         "omiya-sta",
         "oyama-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "ryomo-line-out-local",
@@ -1744,7 +1820,9 @@
         "maebashi-sta",
         "takasaki-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "ryomo-line-back-local",
@@ -1774,7 +1852,9 @@
         "sano-sta",
         "ashikaga-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "tobu-isesaki-out-local",
@@ -1788,7 +1868,9 @@
         "tatebayashi-sta",
         "isesaki-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "tobu-isesaki-back-local",
@@ -1814,7 +1896,9 @@
         "kitasenju-sta",
         "kasukabe-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "tobu-noda-out-local",
@@ -1827,7 +1911,9 @@
         "nagareyama-otakanomori-sta",
         "kashiwa-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "tobu-noda-back-local",
@@ -1852,7 +1938,9 @@
         "kasukabe-sta",
         "nagareyama-otakanomori-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "seibu-chichibu-out-local",
@@ -1935,7 +2023,9 @@
         "tomobe-sta",
         "mito-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "mito-line-back-local",
@@ -1960,7 +2050,9 @@
         "shimodate-sta",
         "tomobe-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "sotobo-line-out-local",
@@ -1997,7 +2089,9 @@
         "tateyama-sta",
         "awa-kamogawa-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "uchibo-line-back-local",
@@ -2022,7 +2116,9 @@
         "kisarazu-sta",
         "tateyama-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "ginza-line-east-out-local",
@@ -2059,7 +2155,9 @@
         "kamakura-sta",
         "yokosuka-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "yokosuka-line-back-local",
@@ -2087,7 +2185,9 @@
         "yokohama-sta",
         "ofuna-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "enoden-out-local",
@@ -2148,7 +2248,9 @@
         "rail-9921621",
         "aizuwakamatsu-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "tobu-kinugawa-aizu-back-local",
@@ -2173,7 +2275,9 @@
         "kinugawa-onsen-sta",
         "rail-9921621"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "tohoku-mainline-kanto-out-local",
@@ -2345,7 +2449,9 @@
         "nanao-sta",
         "wakuraonsen-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "nanao-line-back-local",
@@ -2371,7 +2477,9 @@
         "tsubata-sta",
         "rail-1141911"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "tateyama-railway-out-local",
@@ -2517,7 +2625,9 @@
         "rail-1160708",
         "osaka-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "mie-kansai-line-back-local",
@@ -2549,7 +2659,9 @@
         "rail-1150818",
         "rail-1150907"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "mie-kisei-line-out-local",
@@ -2565,7 +2677,9 @@
         "rail-1151034",
         "rail-1151041"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "mie-kisei-line-back-local",
@@ -2594,7 +2708,9 @@
         "rail-1151008",
         "rail-1151021"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "mie-sangu-line-out-local",
@@ -2699,7 +2815,9 @@
         "rail-1163611",
         "rail-1163617"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "nara-wakayama-line-back-local",
@@ -2724,7 +2842,9 @@
         "rail-1163613",
         "rail-1163611"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "nara-yoshino-line-out-local",
@@ -2761,7 +2881,9 @@
         "rail-1163907",
         "rail-1151041"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "wakayama-kisei-line-back-local",
@@ -2789,7 +2911,9 @@
         "rail-1163929",
         "rail-1163926"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "wakayama-koya-line-out-local",
@@ -2914,7 +3038,8 @@
         "nagoya-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 45
     },
     {
       "id": "tsuyama-line-out-local",
@@ -2949,7 +3074,9 @@
         "tsuyama-sta",
         "rail-1163425"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "kishin-line-back-local",
@@ -2974,7 +3101,9 @@
         "rail-1163312",
         "tsuyama-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "inbi-line-out-local",
@@ -3057,7 +3186,9 @@
         "tsuwano-sta",
         "masuda-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "yamaguchi-line-back-local",
@@ -3082,7 +3213,9 @@
         "yamaguchi-sta",
         "tsuwano-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "kawagoe-line-game-out-local",
@@ -3216,7 +3349,9 @@
         "hita-sta",
         "kurume-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "hita-line-game-back-local",
@@ -3241,7 +3376,9 @@
         "yufuin-area",
         "hita-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "uji-line-game-out-local",
@@ -3333,7 +3470,9 @@
         "rail-9942520",
         "itoigawa-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "ainokaze-toyama-back-local",
@@ -3362,7 +3501,9 @@
         "toyama-sta",
         "rail-9942516"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "hapi-line-fukui-out-local",
@@ -3377,7 +3518,9 @@
         "awaraonsen-sta",
         "kagaonsen-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "hapi-line-fukui-back-local",
@@ -3405,7 +3548,9 @@
         "sabae-sta",
         "fukui-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "jr-hokuriku-mainline-out-local",
@@ -3418,7 +3563,9 @@
         "rail-1141511",
         "tsuruga-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 90
     },
     {
       "id": "jr-hokuriku-mainline-back-local",
@@ -3443,7 +3590,9 @@
         "rail-1141510",
         "rail-1141511"
       ],
-      "direction": "out"
+      "direction": "out",
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 0
     },
     {
       "id": "nishitetsu-tenjin-omuta-out-local",
@@ -4343,7 +4492,8 @@
         "matsumoto-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 60
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "limited-azusa-up",
@@ -4378,7 +4528,8 @@
         "nagano-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 60
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "limited-shinano-up",
@@ -4412,7 +4563,8 @@
         "iwaki-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 30
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 90
     },
     {
       "id": "limited-hitachi-up",
@@ -4447,7 +4599,8 @@
         "akita-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 120
+      "intervalMinutes": 480,
+      "startOffsetMinutes": 360
     },
     {
       "id": "limited-inaho-up",
@@ -4536,7 +4689,8 @@
         "takayama-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 60
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "limited-hida-up",
@@ -4604,7 +4758,8 @@
         "rail-1151041"
       ],
       "direction": "down",
-      "intervalMinutes": 60
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "limited-kuroshio-up",
@@ -4642,7 +4797,8 @@
         "izumoshi-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 60
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "limited-yakumo-up",
@@ -9549,7 +9705,8 @@
         "echigoyuzawa-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "joetsu-nagaoka-yuzawa-back",
@@ -9578,7 +9735,8 @@
         "minakami-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 240
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 180
     },
     {
       "id": "joetsu-yuzawa-minakami-back",
@@ -9638,7 +9796,8 @@
         "atami-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 60
+      "intervalMinutes": 15,
+      "startOffsetMinutes": 0
     },
     {
       "id": "tokaido-sanyo-mainline-section-01-back",
@@ -10074,7 +10233,8 @@
         "odate-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 120
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "ou-mainline-section-01-back",
@@ -10211,7 +10371,8 @@
         "toyooka-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 120
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "sanin-line-section-01-back",
@@ -10392,7 +10553,8 @@
         "hakata-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 60
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 0
     },
     {
       "id": "kagoshima-mainline-section-01-back",
@@ -10512,7 +10674,8 @@
         "hachioji-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 0
     },
     {
       "id": "chuo-kanto-section-01-back",
@@ -10655,7 +10818,8 @@
         "tadotsu-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "yosan-line-section-01-back",
@@ -10787,7 +10951,8 @@
         "rail-1180111"
       ],
       "direction": "out",
-      "intervalMinutes": 90
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "dosan-line-section-01-back",
@@ -10870,7 +11035,8 @@
         "oshimambe-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 120
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "hokkaido-hakodate-section-01-back",
@@ -10945,7 +11111,8 @@
         "obihiro-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 120
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "hokkaido-nemuro-section-01-back",
@@ -11076,7 +11243,8 @@
         "kofu-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "limited-azusa-kofu-up",
@@ -11106,7 +11274,8 @@
         "mito-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 0
     },
     {
       "id": "limited-hitachi-mito-up",
@@ -11137,7 +11306,8 @@
         "matsumoto-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "limited-shinano-matsumoto-up",
@@ -11167,7 +11337,8 @@
         "gero-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "limited-hida-gero-up",
@@ -11198,7 +11369,8 @@
         "rail-1163926"
       ],
       "direction": "down",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "limited-kuroshio-shirahama-up",
@@ -11231,7 +11403,8 @@
         "sakata-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 120
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 0
     },
     {
       "id": "limited-inaho-sakata-up",
@@ -11264,7 +11437,8 @@
         "matsue-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     },
     {
       "id": "limited-yakumo-matsue-up",
