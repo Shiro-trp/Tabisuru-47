@@ -82,6 +82,7 @@ const audioSettings = {
 const gameAudio = {
   bgm: new Audio("assets/sounds/bgm/bgm.mp3"),
   titleBgm: new Audio("assets/sounds/bgm/titlebgm.mp3"),
+  gameOver: new Audio("assets/sounds/effect/gameover.mp3"),
   effects: {
     rail: "assets/sounds/effect/train.mp3",
     shinkansen: "assets/sounds/effect/train.mp3",
@@ -97,6 +98,8 @@ gameAudio.bgm.volume = audioSettings.bgm;
 gameAudio.titleBgm.loop = true;
 gameAudio.titleBgm.preload = "auto";
 gameAudio.titleBgm.volume = audioSettings.bgm;
+gameAudio.gameOver.preload = "auto";
+gameAudio.gameOver.volume = audioSettings.se;
 let bgmStarted = false;
 let titleBgmStarted = false;
 
@@ -105,6 +108,7 @@ function applyAudioVolumes() {
   audioSettings.se = Math.max(0, Math.min(1, Number($("#se-volume")?.value ?? 70) / 100));
   gameAudio.bgm.volume = audioSettings.bgm;
   gameAudio.titleBgm.volume = audioSettings.bgm;
+  gameAudio.gameOver.volume = audioSettings.se;
 }
 
 function fadeOutGameBgm(duration=2200) {
@@ -174,6 +178,22 @@ function playGameEffect(name) {
   });
 }
 
+
+function playGameOverSound() {
+  stopGameEffects();
+  gameAudio.bgm.pause();
+  gameAudio.bgm.currentTime = 0;
+  gameAudio.titleBgm.pause();
+  gameAudio.titleBgm.currentTime = 0;
+  bgmStarted = false;
+  titleBgmStarted = false;
+  gameAudio.gameOver.pause();
+  gameAudio.gameOver.currentTime = 0;
+  gameAudio.gameOver.volume = audioSettings.se;
+  if (audioSettings.se > 0) gameAudio.gameOver.play().catch(error => {
+    console.info("Game-over sound playback was blocked:", error);
+  });
+}
 
 function t(key) {
   return translations[state.language][key] || translations.ja[key] || key;
@@ -790,6 +810,7 @@ function advanceGame(minutes,travel={}) {
 function triggerStaminaGameOver(){
   if(!tripInProgress||demoGame.gameOver)return;
   demoGame.gameOver=true;
+  playGameOverSound();
   setTimeout(()=>{
     if(!tripInProgress)return;
     if(state.mode==="score"){finishScoreAttack("exhausted");return;}
@@ -923,6 +944,7 @@ function renderRestScreen(origin="station") {
     const option=options[Number(button.dataset.rest)];
     if(!option||demoGame.money<option.cost)return;
     demoGame.money-=option.cost;
+    if(option.cost>0)playGameEffect("settlement");
     advanceGame(option.time,{staminaRecoveryMinutes:option.time});
     if(demoGame.gameOver)return;
     const before=demoGame.stamina;
@@ -2071,7 +2093,7 @@ function renderLodgingScreen(place) {
   const bath=$("#onsen-bath");
   if(bath)bath.addEventListener("click",()=>{
     if(demoGame.money<bathCost)return;
-    demoGame.money-=bathCost;advanceGame(60,{staminaRecoveryMinutes:60});if(demoGame.gameOver)return;
+    demoGame.money-=bathCost;playGameEffect("settlement");advanceGame(60,{staminaRecoveryMinutes:60});if(demoGame.gameOver)return;
     const before=demoGame.stamina;demoGame.stamina=Math.min(100,demoGame.stamina+20);const recovered=demoGame.stamina-before;
     demoGame.lastRest={place:place.name,name:"日帰り入浴",minutes:60,recovered,cost:bathCost};saveCurrentTrip();
     renderRestResult({name:"温泉で日帰り入浴",place:place.name,time:60,recovery:recovered,cost:bathCost},recovered,true);
@@ -2086,6 +2108,7 @@ function renderLodgingScreen(place) {
     if(currentNow<checkIn||demoGame.money<currentCost)return;
     const stayMinutes=(1440-currentNow)+checkOut;
     demoGame.money-=currentCost;
+    playGameEffect("settlement");
     advanceGame(stayMinutes,{sleepMinutes:stayMinutes});
     if(demoGame.gameOver)return;
     const before=demoGame.stamina;demoGame.stamina=Math.min(100,demoGame.stamina+Math.min(100,Math.floor(stayMinutes/60*10)));
@@ -2129,6 +2152,7 @@ function renderMealScreen(place) {
     const item=menu[Number(button.dataset.meal)];
     if(!item||demoGame.money<item.cost||demoGame.fullness>=10)return;
     demoGame.money-=item.cost;
+    playGameEffect("settlement");
     advanceGame(item.time,{fullnessRecoveryMinutes:item.time});
     if(demoGame.gameOver)return;
     const before=demoGame.fullness;
@@ -2167,6 +2191,7 @@ function visitPlace(index) {
   if(action)action.addEventListener("click",()=>{
     if(!getPlaceOpeningStatus(place).available||demoGame.money<totalCost)return;
     demoGame.money-=totalCost;
+    if(totalCost>0)playGameEffect("settlement");
     advanceGame(totalMinutes);
     demoGame.stamina=Math.max(0,Math.min(100,demoGame.stamina-place.stamina));
     if(demoGame.stamina<=0)triggerStaminaGameOver();
