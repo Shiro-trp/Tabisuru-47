@@ -92,7 +92,10 @@ const gameAudio = {
     shinkansen: "assets/sounds/effect/train.mp3",
     bus: "assets/sounds/effect/bus.mp3",
     ferry: "assets/sounds/effect/ferry.mp3",
-    flight: "assets/sounds/effect/plane.mp3"
+    flight: "assets/sounds/effect/plane.mp3",
+    smallachieve: "assets/sounds/effect/smallachieve.mp3",
+    bigachieve: "assets/sounds/effect/bigachieve.mp3",
+    lose: "assets/sounds/effect/lose.mp3"
   }
 };
 gameAudio.bgm.loop = true;
@@ -3123,6 +3126,7 @@ function registerPrefectureStamp(prefecture){
  earned.forEach(item=>{rally.rewards.push(item.count);total+=item.reward;});
  if(total>0)demoGame.money+=total;
  demoGame.stampNotice={prefecture,count,reward:total};
+ playMissionClearSound();
  return demoGame.stampNotice;
 }
 const STAMP_RALLY_DEFINITIONS=[{id:"hot-spring-tour",name:"全国温泉巡り",description:"全国の名湯・温泉地を巡るスタンプラリー。対象の温泉地に到着するとシートを入手し、その場でスタンプが押されます。",triggerLabel:"対象の温泉地に到着",targets:[{"id":"noboribetsu-sta","name":"登別駅","prefecture":"北海道"},{"id":"zao-area","name":"蔵王温泉","prefecture":"山形県"},{"id":"kinugawa-onsen-sta","name":"鬼怒川温泉駅","prefecture":"栃木県"},{"id":"naruko-onsen-sta","name":"鳴子温泉駅","prefecture":"宮城県"},{"id":"kusatsu-area","name":"草津温泉","prefecture":"群馬県"},{"id":"hakone-area","name":"箱根","prefecture":"神奈川県"},{"id":"atami-sta","name":"熱海駅","prefecture":"静岡県"},{"id":"unazuki-onsen-area","name":"宇奈月温泉","prefecture":"富山県"},{"id":"wakuraonsen-sta","name":"和倉温泉駅","prefecture":"石川県"},{"id":"kagaonsen-sta","name":"加賀温泉駅","prefecture":"石川県"},{"id":"awaraonsen-sta","name":"芦原温泉駅","prefecture":"福井県"},{"id":"gero-sta","name":"下呂駅","prefecture":"岐阜県"},{"id":"yudanaka-sta","name":"湯田中駅","prefecture":"長野県"},{"id":"togari-nozawaonsen-sta","name":"戸狩野沢温泉駅","prefecture":"長野県"},{"id":"rail-1161603","name":"城崎温泉駅","prefecture":"兵庫県"},{"id":"rail-1170108","name":"玉造温泉駅","prefecture":"島根県"},{"id":"takeo-onsen-sta","name":"武雄温泉駅","prefecture":"佐賀県"},{"id":"yufuin-area","name":"由布院","prefecture":"大分県"},{"id":"beppu-sta","name":"別府駅","prefecture":"大分県"},{"id":"ibusuki-sta","name":"指宿駅","prefecture":"鹿児島県"}],milestones:[{count:3,reward:3000},{count:5,reward:7000},{count:10,reward:20000},{count:15,reward:35000},{count:20,reward:50000}]}];
@@ -3140,7 +3144,7 @@ function checkStampRallyArrival(nodeId){
    latest={id:def.id,name:def.name,nodeName:node.name,count:sheet.stamps.length,total:def.targets.length,reward,acquired};
   }
  });
- if(latest)demoGame.themeStampNotice=latest;
+ if(latest){demoGame.themeStampNotice=latest;playMissionClearSound();}
  return latest;
 }
 function renderThemeStampNotice(){
