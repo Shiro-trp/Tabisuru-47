@@ -3,7 +3,7 @@ const translations = {
     kicker:"日本全国ひとり旅シミュレーション", free:"フリーモード", flag:"フラッグモード",
     score:"スコアアタック", ranking:"ランキング", records:"旅行記録", resume:"つづきから",
     back:"← タイトルへ戻る", settings:"設定", sound:"サウンド", bgm:"BGM音量",
-    se:"効果音音量", language:"言語", "audio-note":"音源・効果音は今後追加予定です。",
+    se:"効果音音量", language:"言語", "audio-note":"BGMと交通機関の効果音を再生します。音量はいつでも変更できます。",
     setup:"旅行の準備", difficulty:"難易度", startSeason:"開始する季節", spring:"春", summer:"夏", autumn:"秋", winter:"冬", money:"初期所持金",
     start:"開始地点", random:"ランダムに選ぶ", startButton:"次へ",
     intro:"まずは共通設定を決めよう。", easy:"EASY", normal:"NORMAL", hard:"HARD",
@@ -29,7 +29,7 @@ const translations = {
     kicker:"A SOLO TRAVEL SIMULATION ACROSS JAPAN", free:"Free Travel", flag:"Flag Challenge",
     score:"Score Attack", ranking:"Rankings", records:"Travel Records", resume:"Continue",
     back:"← Back to Title", settings:"Settings", sound:"Sound", bgm:"BGM Volume",
-    se:"Sound Effects", language:"Language", "audio-note":"Music and sound effects will be added later.",
+    se:"Sound Effects", language:"Language", "audio-note":"Background music and transport sound effects are enabled. Adjust their volume at any time.",
     setup:"Trip Preparation", difficulty:"Difficulty", startSeason:"Starting Season", spring:"Spring", summer:"Summer", autumn:"Autumn", winter:"Winter", money:"Starting Money",
     start:"Starting Location", random:"Choose randomly", startButton:"Next",
     intro:"Set the common travel conditions first.", easy:"EASY", normal:"NORMAL", hard:"HARD",
@@ -67,6 +67,49 @@ const titleScreen = $("#title-screen");
 const subScreen = $("#sub-screen");
 const subContent = $("#sub-content");
 const settingsDialog = $("#settings-dialog");
+
+const audioSettings = {
+  bgm: Number(localStorage.getItem("tabisuru-bgm-volume") ?? 70) / 100,
+  se: Number(localStorage.getItem("tabisuru-se-volume") ?? 70) / 100
+};
+const gameAudio = {
+  bgm: new Audio("assets/sounds/bgm/bgm.mp3"),
+  effects: {
+    rail: "assets/sounds/effect/train.mp3",
+    shinkansen: "assets/sounds/effect/train.mp3",
+    bus: "assets/sounds/effect/bus.mp3",
+    ferry: "assets/sounds/effect/ferry.mp3",
+    flight: "assets/sounds/effect/plane.mp3",
+    settlement: "assets/sounds/effect/settlement.mp3"
+  }
+};
+gameAudio.bgm.loop = true;
+gameAudio.bgm.preload = "auto";
+gameAudio.bgm.volume = audioSettings.bgm;
+let bgmStarted = false;
+
+function applyAudioVolumes() {
+  audioSettings.bgm = Math.max(0, Math.min(1, Number($("#bgm-volume")?.value ?? 70) / 100));
+  audioSettings.se = Math.max(0, Math.min(1, Number($("#se-volume")?.value ?? 70) / 100));
+  gameAudio.bgm.volume = audioSettings.bgm;
+}
+function startGameBgm() {
+  applyAudioVolumes();
+  if (bgmStarted && !gameAudio.bgm.paused) return;
+  gameAudio.bgm.volume = audioSettings.bgm;
+  gameAudio.bgm.play().then(() => { bgmStarted = true; }).catch(error => {
+    console.info("BGM playback is waiting for user interaction:", error);
+  });
+}
+function playGameEffect(name) {
+  const source = gameAudio.effects[name];
+  if (!source || audioSettings.se <= 0) return;
+  const effect = new Audio(source);
+  effect.volume = audioSettings.se;
+  effect.preload = "auto";
+  effect.play().catch(error => console.info("Sound effect playback was blocked:", error));
+}
+
 
 function t(key) {
   return translations[state.language][key] || translations.ja[key] || key;
@@ -422,13 +465,13 @@ function setSeasonalBackground() {
   localStorage.setItem("tabisuru-last-background",selected);
 }
 
-document.querySelectorAll("[data-mode]").forEach(button=>button.addEventListener("click",()=>openMode(button.dataset.mode)));
+document.querySelectorAll("[data-mode]").forEach(button=>button.addEventListener("click",()=>{startGameBgm();openMode(button.dataset.mode);}));
 $("#ranking-open").addEventListener("click",()=>renderScoreRanking());
 $("#records-open").addEventListener("click",()=>renderScoreRecords());
 $("#back-home").addEventListener("click",()=>{ if(tripInProgress){ $("#game-menu-dialog").showModal(); } else { goHome(); } });
 $("#game-menu-close").addEventListener("click",()=>$("#game-menu-dialog").close());
 $("#game-menu-return").addEventListener("click",()=>{ $("#game-menu-dialog").close(); if(window.confirm("タイトル画面に戻りますか？\n現在の旅行データは自動保存されます。"))goHome(); });
-$("#resume-button").addEventListener("click",resumeSavedTrip);
+$("#resume-button").addEventListener("click",()=>{startGameBgm();resumeSavedTrip();});
 $("#settings-open").addEventListener("click",()=>settingsDialog.showModal());
 
 ["bgm","se"].forEach(key=>{
@@ -436,7 +479,7 @@ $("#settings-open").addEventListener("click",()=>settingsDialog.showModal());
   const saved=localStorage.getItem(`tabisuru-${key}-volume`);
   if(saved!==null) input.value=saved;
   output.value=`${input.value}%`;
-  input.addEventListener("input",()=>{output.value=`${input.value}%`;localStorage.setItem(`tabisuru-${key}-volume`,input.value);});
+  input.addEventListener("input",()=>{output.value=`${input.value}%`;localStorage.setItem(`tabisuru-${key}-volume`,input.value);applyAudioVolumes();});
 });
 
 $("#language-select").addEventListener("change",event=>{
@@ -690,6 +733,7 @@ function renderGameFrame(title, body, backLabel="駅に戻る", backAction=rende
   const back=$("#game-back"); if(back) back.addEventListener("click",backAction);
 }
 function beginTravelAnimation({from,to,mode="rail",minutes=0,detail=""},onArrive) {
+  playGameEffect(mode);
   const vehicle=({rail:"🚆",shinkansen:"🚄",bus:"🚌",ferry:"🚢",flight:"✈️",taxi:"🚕"})[mode]||"🚆";
   const modeName=({rail:"鉄道",shinkansen:"新幹線",bus:"バス",ferry:"船",flight:"飛行機",taxi:"タクシー"})[mode]||"移動";
   const body='<section class="travel-animation" role="status" aria-live="polite">'+
@@ -1304,6 +1348,7 @@ function confirmJourney(journey) {
     const fromName=demoGame.station.name;
     beginTravelAnimation({from:fromName,to:destination.name,mode:type,minutes,detail:waitMinutes>0?"発車待ち約"+waitMinutes+"分を含む":"乗車時間"},()=>{
       demoGame.money-=fare;
+      playGameEffect("settlement");
       if(state.mode==="flag")demoGame.flagTransportCost=(demoGame.flagTransportCost||0)+fare;
       advanceGame(waitMinutes+minutes,{waitMinutes,travelMinutes:minutes,distanceKm:journey.km});
       demoGame.station={
