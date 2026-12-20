@@ -12753,31 +12753,10 @@
       "direction": "out",
       "stops": [
         "hamamatsucho-sta",
-        "tennozu-isle-sta",
-        "oi-keibajo-mae-sta",
-        "ryutsu-center-sta",
-        "showajima-sta",
-        "seibijo-sta",
-        "tenkubashi-sta",
-        "haneda-terminal3-sta",
-        "shin-seibijo-sta",
-        "haneda-terminal1-sta",
         "haneda-airport"
       ],
       "intervalMinutes": 10,
-      "travelMinutes": 18,
-      "travelMinutesByLeg": [
-        4,
-        2,
-        1,
-        1,
-        2,
-        2,
-        2,
-        1,
-        1,
-        2
-      ]
+      "travelMinutes": 18
     },
     {
       "id": "tokyo-monorail-back",
@@ -12787,31 +12766,10 @@
       "direction": "back",
       "stops": [
         "haneda-airport",
-        "haneda-terminal1-sta",
-        "shin-seibijo-sta",
-        "haneda-terminal3-sta",
-        "tenkubashi-sta",
-        "seibijo-sta",
-        "showajima-sta",
-        "ryutsu-center-sta",
-        "oi-keibajo-mae-sta",
-        "tennozu-isle-sta",
         "hamamatsucho-sta"
       ],
       "intervalMinutes": 10,
-      "travelMinutes": 18,
-      "travelMinutesByLeg": [
-        2,
-        1,
-        1,
-        2,
-        2,
-        2,
-        1,
-        1,
-        2,
-        4
-      ]
+      "travelMinutes": 18
     },
     {
       "id": "hamamatsucho-takeshiba-out",
