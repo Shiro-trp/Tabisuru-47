@@ -652,7 +652,7 @@ const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-13")
     console.warn("交通データ:", error.message);
     return [];
   });
-const transportServicesReady = fetch("data/transport-services.json?v=20261220-15")
+const transportServicesReady = fetch("data/transport-services.json?v=20261220-16")
   .then(response => {
     if (!response.ok) throw new Error("運行サービスデータを読み込めませんでした");
     return response.json();
@@ -1195,16 +1195,17 @@ function serviceModeLabel(type) {
   return ({rail:"在来線",shinkansen:"新幹線",bus:"バス",ferry:"船",flight:"飛行機",taxi:"タクシー"})[type]||"交通機関";
 }
 function serviceKindLabel(kind) {
-  return ({bus:"路線バス",ferry:"フェリー",flight:"航空便",lcc:"LCC",taxi:"タクシー",local:"普通", "short-turn":"区間運転", rapid:"快速", "new-rapid":"新快速", "rapid-service":"快速", express:"快速", "limited-express":"特急", "shinkansen-express":"新幹線・速達", "shinkansen-rapid":"新幹線・準速達", "shinkansen-local":"新幹線・各駅"})[kind]||"列車";
+  return ({bus:"路線バス",ferry:"フェリー",flight:"航空便",lcc:"LCC",taxi:"タクシー",local:"普通",rapid:"快速","new-rapid":"新快速","rapid-airport":"快速エアポート","limited-express":"特急","sleeper-express":"寝台特急",shinkansen:"新幹線"})[kind]||"列車";
 }
 function serviceSpeedMultiplier(service) {
   const type=serviceMode(service);
   if(type==="flight")return 14;
   if(type==="taxi")return 0.75;
   if(type==="shinkansen")return 3.5;
+  if(service.kind==="sleeper-express")return 1.2;
   if(service.kind==="limited-express")return 1.6;
   if(service.kind==="new-rapid")return 1.4;
-  if(["rapid","rapid-service","express"].includes(service.kind))return 1.25;
+  if(["rapid","rapid-airport"].includes(service.kind))return 1.25;
   const route=transportRoutes.find(item=>item.id===service.routeId);
   return route?.speedClass==="local"?0.8:1;
 }
@@ -1233,7 +1234,11 @@ function travelEstimate(service,fromIndex,toIndex) {
     fareItems=[{label:"バス運賃",amount:fare}];
   }else if(type==="rail"){
     baseFare=Math.max(200,round10(km*(isLocalRail?24:21)));
-    if(service.kind==="limited-express"){
+    if(service.kind==="sleeper-express"){
+      surcharge=12000;
+      fare=baseFare+surcharge;
+      fareItems=[{label:"乗車運賃",amount:baseFare},{label:"寝台料金",amount:surcharge}];
+    }else if(service.kind==="limited-express"){
       surcharge=round100(1000+km*10);
       fare=baseFare+surcharge;
       fareItems=[{label:"乗車運賃",amount:baseFare},{label:"特急料金",amount:surcharge}];
@@ -1309,8 +1314,9 @@ function serviceIntervalMinutes(service,fromIndex=0) {
     if(service.kind==="shinkansen-local")return urban?20:regionalCore?30:45;
     return urban?10:regionalCore?20:30;
   }
+  if(service.kind==="sleeper-express")return 1440;
   if(service.kind==="limited-express")return urban?30:regionalCore?45:60;
-  if(["new-rapid","rapid","rapid-service","express"].includes(service.kind))return urban?10:regionalCore?20:30;
+  if(["new-rapid","rapid","rapid-airport"].includes(service.kind))return urban?10:regionalCore?20:30;
   if(ultraSparseRail){
     const ruralStop=/只見町|只見駅|十日町市|飯山市/.test(city);
     if(/只見線|tadami/i.test(text))return ruralStop?240:180;
@@ -1376,6 +1382,7 @@ function serviceEndMinute(service,fromIndex=0) {
  if(urban)return 1440;if(sparse||local)return 1290;if(regional)return 1410;return 1350;
 }
 function getMaxServiceStopIndex(service,fromIndex,departure) {
+ if(service.kind==="sleeper-express")return service.stops.length-1;
  const dayStart=Math.floor(departure/1440)*1440;const cutoff=dayStart+(departure===dayStart?60:1500);let max=fromIndex;
  for(let i=fromIndex+1;i<service.stops.length;i++){if(departure+travelEstimate(service,fromIndex,i).minutes>cutoff)break;max=i;}return max;
 }
@@ -1384,10 +1391,11 @@ function getNextDeparture(service,fromIndex,nowMinutes) {
  let offset=serviceStartOffset(service);
  if(fromIndex>0)offset+=travelEstimate(service,0,fromIndex).minutes;
  const dayStart=Math.floor(nowMinutes/1440)*1440;
+ const searchDayStart=service.kind==="sleeper-express"?dayStart-1440:dayStart;
  const operatingDays=Array.isArray(service.operatingDays)?service.operatingDays:[0,1,2,3,4,5,6];
  const departureTimes=Array.isArray(service.departureTimes)?service.departureTimes:null;
  for(let day=0;day<=8;day++){
-  const base=dayStart+day*1440;
+  const base=searchDayStart+day*1440;
   const weekday=new Date(currentGameDate().getTime()+day*86400000).getUTCDay();
   if(!operatingDays.includes(weekday))continue;
   // 運行時間帯は始発駅の発車時刻で判定し、途中駅への到着時刻分だけ後ろへずらす。
@@ -1427,7 +1435,7 @@ function isTimetableHub(node) {
 }
 function splitLongLocalService(service) {
   const route=transportRoutes.find(item=>item.id===service.routeId);
-  if((route?.type||"rail")!=="rail"||!["local","short-turn","rapid","new-rapid","rapid-service","express"].includes(service.kind))return [service];
+  if((route?.type||"rail")!=="rail"||!["local","rapid","new-rapid","rapid-airport"].includes(service.kind))return [service];
   const nodes=(service.stops||[]).map(id=>transportNodes.find(node=>node.id===id));
   if(nodes.length<4||nodes.some(node=>!node))return [service];
   const distances=[0];
@@ -1516,7 +1524,7 @@ function renderBoardingScreen(selectedMode=null){
  renderGameFrame("公共交通機関に乗る",body,"交通機関を選び直す",()=>renderBoardingScreen());document.querySelectorAll("[data-transport-mode]").forEach(b=>b.addEventListener("click",()=>renderBoardingScreen(b.dataset.transportMode)));
  document.querySelectorAll("[data-boarding-journey]").forEach(b=>b.addEventListener("click",()=>{const j=journeys[Number(b.dataset.boardingJourney)],sel=document.getElementById("boarding-destination-"+b.dataset.boardingJourney),to=Number(sel?.value),node=transportNodes.find(n=>n.id===j?.service.stops[to]);if(!j||!node||to>j.maxIndex)return;confirmJourney({service:j.service,destination:node,fromIndex:j.fromIndex,toIndex:to,...travelEstimate(j.service,j.fromIndex,to),departure:j.departure,waitMinutes:j.waitMinutes,interval:serviceIntervalMinutes(j.service,j.fromIndex)});}));
 }
-function serviceBadgeClass(kind){if(kind==="limited-express"||kind==="shinkansen-express")return "express";if(["new-rapid","rapid","rapid-service","shinkansen-rapid"].includes(kind))return "rapid";if(kind==="bus")return "bus";if(kind==="ferry")return "ferry";if(kind==="flight"||kind==="lcc")return "flight";return "local";}
+function serviceBadgeClass(kind){if(["limited-express","sleeper-express","shinkansen"].includes(kind))return "express";if(["new-rapid","rapid","rapid-airport"].includes(kind))return "rapid";if(kind==="bus")return "bus";if(kind==="ferry")return "ferry";if(kind==="flight"||kind==="lcc")return "flight";return "local";}
 function renderDetailedTimetable(){
  const current=getCurrentNode();if(!current){renderTimetable();return;}
  const services=getTimetableServices().filter(s=>s.stops?.includes(current.id)),groups=new Map();
@@ -1632,7 +1640,8 @@ function confirmJourney(journey) {
   const {service,destination,minutes,fare,type,waitMinutes,departure}=journey;
   const stops=journeyStopNames(journey).map(escapeGameText).join(" → ");
   const fareItems=(journey.fareItems||[{label:"運賃",amount:fare}]).map(item=>escapeGameText(item.label)+" ¥"+Number(item.amount).toLocaleString("ja-JP")).join(" ＋ ");
-  const body='<div class="game-panel"><span class="route-type">'+serviceModeLabel(type)+' · '+serviceKindLabel(service.kind)+'</span><h2>'+escapeGameText(demoGame.station.name)+' → '+escapeGameText(destination.name)+'</h2><p>次の発車：'+formatClock(departure)+'</p><p>出発まで：約'+waitMinutes+'分</p><p>乗車時間：約'+minutes+'分</p><p>到着予定：'+formatClock(departure+minutes)+'</p><p>運賃内訳：'+fareItems+'</p><p><strong>合計：¥'+fare.toLocaleString("ja-JP")+'</strong></p><div class="route-meta"><span>経由</span><strong>'+stops+'</strong></div><p class="muted">所要時間・運賃はゲーム内の推定値です。</p><button class="game-main-button" id="confirm-board" '+(demoGame.money<fare?'disabled':'')+'>乗車する</button></div>';
+  const sleeperRecovery=service.kind==="sleeper-express"?Math.min(50,Math.floor(minutes/60*5)):0;
+  const body='<div class="game-panel"><span class="route-type">'+serviceModeLabel(type)+' · '+serviceKindLabel(service.kind)+'</span><h2>'+escapeGameText(demoGame.station.name)+' → '+escapeGameText(destination.name)+'</h2><p>次の発車：'+formatClock(departure)+'</p><p>出発まで：約'+waitMinutes+'分</p><p>乗車時間：約'+minutes+'分</p><p>到着予定：'+formatClock(departure+minutes)+'</p>'+(service.kind==="sleeper-express"?'<p>車内で休息：体力回復 約+'+sleeperRecovery+'（ホテルより少なめ）</p>':'')+'<p>運賃内訳：'+fareItems+'</p><p><strong>合計：¥'+fare.toLocaleString("ja-JP")+'</strong></p><div class="route-meta"><span>経由</span><strong>'+stops+'</strong></div><p class="muted">所要時間・運賃はゲーム内の推定値です。</p><button class="game-main-button" id="confirm-board" '+(demoGame.money<fare?'disabled':'')+'>乗車する</button></div>';
   renderGameFrame("移動の確認",body,"時刻表へ戻る",renderTimetable);
   const button=$("#confirm-board");
   if(demoGame.money<fare){button.insertAdjacentHTML("afterend",'<p class="muted">所持金が足りません。</p>');return;}
@@ -1641,7 +1650,8 @@ function confirmJourney(journey) {
     beginTravelAnimation({from:fromName,to:destination.name,mode:type,minutes,detail:waitMinutes>0?"発車待ち約"+waitMinutes+"分を含む":"乗車時間"},()=>{
       demoGame.money-=fare;
       if(state.mode==="flag")demoGame.flagTransportCost=(demoGame.flagTransportCost||0)+fare;
-      advanceGame(waitMinutes+minutes,{waitMinutes,travelMinutes:minutes,distanceKm:journey.km});
+      advanceGame(waitMinutes+minutes,{waitMinutes,travelMinutes:minutes,distanceKm:journey.km,sleepMinutes:service.kind==="sleeper-express"?minutes:0});
+      if(service.kind==="sleeper-express")demoGame.stamina=Math.min(100,demoGame.stamina+Math.min(50,Math.floor(minutes/60*5)));
       demoGame.station={
         id:destination.id,name:destination.name,prefecture:destination.prefecture,
         city:destination.city,region:destination.region,
