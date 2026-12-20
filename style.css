@@ -946,3 +946,22 @@ body:has(.sub-content .prefecture-map-wrap){overflow:hidden}
 .theme-stamp-sheet h4{margin:14px 0 8px}
 .theme-stamp-notice{margin:0 0 14px;border-color:#9ab99f;background:#f4f8f2}
 .theme-stamp-notice p{margin:5px 0}
+
+
+/* Physical stamp impression animation for newly collected stamps. */
+.stamp-notice-card{display:flex;align-items:center;gap:16px;padding:14px 16px;overflow:hidden}
+.stamp-press-wrap{display:grid;place-items:center;flex:none;width:76px;height:76px}
+.stamp-ink{display:grid;place-items:center;width:66px;height:66px;border:3px double #b7443f;border-radius:50%;color:#b7443f;font-family:serif;font-size:23px;font-weight:900;letter-spacing:-2px;transform:rotate(-13deg);opacity:0;animation:stamp-press-in 680ms cubic-bezier(.18,.82,.25,1.18) 80ms forwards}
+.stamp-notice-card .stamp-ink{box-shadow:inset 0 0 0 3px rgba(183,68,63,.12),0 0 0 1px rgba(183,68,63,.18)}
+.stamp-notice-copy{min-width:0}
+.stamp-notice-copy>strong{display:block;font-size:15px}
+.stamp-notice-copy p{margin:5px 0 0;font-size:12px;line-height:1.55}
+@keyframes stamp-press-in{
+  0%{opacity:0;transform:translateY(-24px) rotate(-28deg) scale(1.55)}
+  48%{opacity:1;transform:translateY(5px) rotate(-10deg) scale(.88)}
+  68%{opacity:1;transform:translateY(-3px) rotate(-14deg) scale(1.06)}
+  84%{opacity:1;transform:translateY(1px) rotate(-12deg) scale(.98)}
+  100%{opacity:1;transform:translateY(0) rotate(-13deg) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){.stamp-ink{animation:none;opacity:1;transform:rotate(-13deg)}}
+@media(max-width:380px){.stamp-notice-card{gap:10px;padding:12px}.stamp-press-wrap{width:64px;height:64px}.stamp-ink{width:58px;height:58px;font-size:20px}}
