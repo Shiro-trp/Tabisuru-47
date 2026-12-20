@@ -13950,6 +13950,54 @@
           "closingTime": "24:00",
           "openingHours": "24時間",
           "priceClass": "free"
+        },
+        {
+          "id": "curated-kinki-miidera",
+          "name": "三井寺（園城寺）",
+          "category": "寺社仏閣・歴史",
+          "access": "大津駅から京阪バス・徒歩",
+          "description": "天台寺門宗の総本山。国宝の金堂をはじめ多くの文化財を有し、近江八景「三井の晩鐘」でも知られる。",
+          "duration": 60,
+          "cost": 600,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 20,
+          "accessCost": 250,
+          "accessMode": "路線バス・徒歩",
+          "openingTime": "08:00",
+          "closingTime": "17:00",
+          "openingHours": "8:00〜17:00",
+          "priceClass": "urban"
+        },
+        {
+          "id": "curated-kinki-omi-jingu",
+          "name": "近江神宮",
+          "category": "神社・歴史",
+          "access": "大津駅からJR・京阪線・徒歩",
+          "description": "天智天皇を祭神とし、百人一首や競技かるたゆかりの神社。境内の時計館宝物館も見どころ。",
+          "duration": 50,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 25,
+          "accessCost": 250,
+          "accessMode": "鉄道・徒歩",
+          "openingTime": "06:00",
+          "closingTime": "18:00",
+          "openingHours": "参拝 6:00〜18:00（施設により異なる）",
+          "priceClass": "free"
         }
       ],
       "restaurants": [
@@ -14624,6 +14672,30 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "curated-kinki-kuroshio-market",
+          "name": "和歌山マリーナシティ・黒潮市場",
+          "category": "市場・食文化",
+          "access": "和歌山駅から路線バス",
+          "description": "和歌山の海産物や特産品が集まる市場。マグロの解体ショーなど、紀州の食文化に触れられる。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 35,
+          "accessCost": 600,
+          "accessMode": "路線バス",
+          "openingTime": "10:00",
+          "closingTime": "17:00",
+          "openingHours": "10:00〜17:00（季節・曜日で変動あり）",
+          "priceClass": "free"
         }
       ],
       "restaurants": [
@@ -14756,6 +14828,30 @@
           "openingTime": "09:00",
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
+          "priceClass": "free"
+        },
+        {
+          "id": "curated-kinki-kitano-ijinkan",
+          "name": "北野異人館街",
+          "category": "街並み・建築",
+          "access": "神戸駅からJR・徒歩・周辺交通",
+          "description": "明治時代以降の洋館が残る坂の街。異国情緒ある建築と神戸の近代史を感じながら散策できる。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 25,
+          "accessCost": 170,
+          "accessMode": "鉄道・徒歩",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "街並み散策は終日可（各館は施設ごとに営業時間・入館料あり）",
           "priceClass": "free"
         }
       ],
@@ -36512,6 +36608,30 @@
           "closingTime": "24:00",
           "openingHours": "24時間",
           "priceClass": "free"
+        },
+        {
+          "id": "curated-kinki-kinosaki-onsen",
+          "name": "城崎温泉街・外湯めぐり",
+          "category": "温泉・街並み",
+          "access": "城崎温泉駅から徒歩",
+          "description": "柳並木と川沿いの風情ある温泉街。浴衣での散策や、趣の異なる外湯めぐりを楽しめる。",
+          "duration": 120,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 5,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "温泉街は終日散策可（外湯は施設ごとに営業時間・入浴料あり）",
+          "priceClass": "free"
         }
       ],
       "restaurants": [
@@ -42437,6 +42557,30 @@
           "closingTime": "24:00",
           "openingHours": "24時間",
           "priceClass": "free"
+        },
+        {
+          "id": "curated-kinki-omiwa-shrine",
+          "name": "大神神社（三輪明神）",
+          "category": "神社・歴史",
+          "access": "桜井駅からJR万葉まほろば線・徒歩",
+          "description": "三輪山そのものを御神体とする古社。拝殿から三輪山を仰ぐ独特の信仰形態で知られる。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 15,
+          "accessCost": 150,
+          "accessMode": "鉄道・徒歩",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "境内参拝可（授与所等は時間設定あり）",
+          "priceClass": "free"
         }
       ],
       "restaurants": [
@@ -43216,6 +43360,30 @@
           "openingTime": "00:00",
           "closingTime": "24:00",
           "openingHours": "24時間",
+          "priceClass": "free"
+        },
+        {
+          "id": "curated-kinki-shirahama-coast",
+          "name": "白浜海岸景勝地（千畳敷・円月島）",
+          "category": "自然・景観",
+          "access": "白浜駅から路線バス",
+          "description": "波に削られた広大な岩畳の千畳敷と、海に浮かぶ円月島を巡る白浜を代表する海岸景観。",
+          "duration": 90,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 25,
+          "accessCost": 500,
+          "accessMode": "路線バス",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "屋外景勝地・終日散策可",
           "priceClass": "free"
         }
       ],
@@ -50242,6 +50410,30 @@
           "openingTime": "06:00",
           "closingTime": "17:00",
           "openingHours": "06:00〜17:00",
+          "priceClass": "free"
+        },
+        {
+          "id": "curated-kinki-shitennoji",
+          "name": "四天王寺",
+          "category": "寺社仏閣・歴史",
+          "access": "天王寺駅から徒歩・大阪メトロ",
+          "description": "聖徳太子が建立したと伝わる古刹。中心伽藍や五重塔など、古代寺院の伽藍配置を今に伝える。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 15,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "08:30",
+          "closingTime": "16:30",
+          "openingHours": "境内は参拝可。中心伽藍等は季節により8:30〜16:30前後",
           "priceClass": "free"
         }
       ],
