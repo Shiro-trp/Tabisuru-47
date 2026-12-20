@@ -4177,14 +4177,14 @@
     {
       "id": "souvenir-171",
       "prefecture": "新潟県",
-      "name": "長岡限定 長岡花火パイ",
+      "name": "新潟限定 新潟タレかつ丼のたれ",
       "category": "銘菓・名産品",
-      "description": "長岡駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
+      "description": "新潟市周辺のご当地グルメを自宅でも楽しめる、地域限定のお土産。",
       "price": 2800,
-      "shopId": "souvenir-shop-local-nagaoka-sta",
-      "nodeId": "nagaoka-sta",
+      "shopId": "souvenir-shop-niigata-sta",
+      "nodeId": "niigata-sta",
       "shopIds": [
-        "souvenir-shop-local-nagaoka-sta"
+        "souvenir-shop-niigata-sta"
       ],
       "availability": "exclusive",
       "rarity": "拠点限定"
