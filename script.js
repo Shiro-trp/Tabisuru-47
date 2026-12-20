@@ -1187,6 +1187,8 @@ function renderTransferGuide(options={}){
    [...routes.keys()].sort((a,b)=>{const x=routes[a],y=routes[b];if(sortMode==="cheap")return x.fare-y.fare||x.arrival-y.arrival||x.transfers-y.transfers;if(sortMode==="few")return x.transfers-y.transfers||x.arrival-y.arrival||x.fare-y.fare;return x.arrival-y.arrival||x.fare-y.fare||x.transfers-y.transfers;}).forEach(index=>list.appendChild(list.querySelector('[data-route-card="'+index+'"]')));
   };
   sortSelect.addEventListener("change",()=>{sortMode=sortSelect.value;sortCards();});
+  sortSelect.value=sortMode;
+  sortCards();
   results.querySelectorAll("[data-transfer-detail]").forEach(button=>button.addEventListener("click",()=>{
    const route=routes[Number(button.dataset.transferDetail)];if(!route)return;
    const legs=route.legs,arrival=route.arrival,totalMinutes=arrival-demoGame.minutes;
