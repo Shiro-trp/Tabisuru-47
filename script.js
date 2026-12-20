@@ -537,8 +537,9 @@ async function renderGamePlaceholder() {
   demoGame.mode = state.mode;
   demoGame.difficulty = state.settings.difficulty;
   demoGame.visitedPlaces = [];
-  demoGame.stampRally = { prefectures: [], rewards: [] };
+  demoGame.stampRally = { prefectures: [], rewards: [], sheets: [] };
   demoGame.stampNotice = null;
+  demoGame.themeStampNotice = null;
   demoGame.lastVisitedPlace = null;
   demoGame.fullnessElapsedMinutes = 0;
   demoGame.staminaLoad = 0;
@@ -568,6 +569,7 @@ async function renderGamePlaceholder() {
     nearbyPlaces:selectedStart.nearbyPlaces||[],
     spots:selectedStart.spots||[]
   };
+  checkStampRallyArrival(selectedStart.id);
   if(state.mode==="score") initializeScoreAttack(selectedStart);
   renderStationScreen();
   saveCurrentTrip();
@@ -648,7 +650,7 @@ let transportServices = [];
 let transportServicesData = {};
 let passCatalog = {version:1,jrPasses:[],prefecturePasses:[]};
 const passCatalogReady = fetch("data/passes.json?v=20261220-2").then(r=>{if(!r.ok)throw new Error("フリーパスデータを読み込めませんでした");return r.json();}).then(data=>{passCatalog=data;return data;}).catch(error=>{console.warn("フリーパス:",error.message);return passCatalog;});
-const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-37")
+const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-38")
   .then(response => {
     if (!response.ok) throw new Error("交通データを読み込めませんでした");
     return response.json();
@@ -662,7 +664,7 @@ const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-37")
     console.warn("交通データ:", error.message);
     return [];
   });
-const transportServicesReady = fetch("data/transport-services.json?v=20261220-56")
+const transportServicesReady = fetch("data/transport-services.json?v=20261220-57")
   .then(response => {
     if (!response.ok) throw new Error("運行サービスデータを読み込めませんでした");
     return response.json();
@@ -678,7 +680,7 @@ const transportServicesReady = fetch("data/transport-services.json?v=20261220-56
   });
 
 let placeDataByNodeId = {};
-const placesDataReady = fetch("data/places.json?v=20261220-28")
+const placesDataReady = fetch("data/places.json?v=20261220-29")
   .then(response => {
     if (!response.ok) throw new Error("施設データを読み込めませんでした");
     return response.json();
@@ -1062,7 +1064,7 @@ function renderFlagTargetsPanel() {
 function renderStationScreen(){
  const s=demoGame.station;
  const hasTransportToday=getStationTransportModes().length>0;
- showSubScreen('<div class="station-hero station-hero-fixed"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><h1>'+escapeGameText(s.name)+'</h1><p>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</p><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div>'+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+renderPlannedRoutePanel()+
+ showSubScreen('<div class="station-hero station-hero-fixed"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><h1>'+escapeGameText(s.name)+'</h1><p>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</p><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div>'+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+renderThemeStampNotice()+renderPlannedRoutePanel()+
  '<div class="station-primary-actions"><button class="game-main-button" id="open-boarding" '+(hasTransportToday?'':'disabled')+'>'+gameIcon("train",19)+' '+(hasTransportToday?'公共交通機関に乗る':'本日の公共交通機関は終了しました')+'</button><button class="game-outline-button" id="open-timetable">時刻表</button><button class="game-outline-button" id="open-transfer-guide">乗換案内</button></div>'+
  '<div class="game-action-grid"><button class="game-action-card" id="open-passes"><strong>フリーパス</strong><span>乗り放題パスを購入・確認</span></button><button class="game-action-card" id="open-map">'+gameIcon("map",25)+'<strong>全国マップ</strong><span>路線と都市のつながり</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",25)+'<strong>街へ行く</strong><span>'+escapeGameText(s.city)+'を観光する</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",25)+'<strong>旅の記録</strong><span>これまでの旅を確認</span></button><button class="game-action-card" id="open-stamp-rally">'+gameIcon("gift",25)+'<strong>スタンプラリー</strong><span>全国47都道府県のスタンプを集めよう</span></button><button class="game-action-card" id="open-rest">'+gameIcon("heart",25)+'<strong>休憩する</strong><span>拠点で時間を過ごす</span></button><button class="game-action-card" id="open-souvenir-collection">'+gameIcon("gift",25)+'<strong>お土産図鑑</strong><span>集めたお土産を確認</span></button><button class="game-action-card taxi-action-card" id="call-taxi">'+gameIcon("taxi",25)+'<strong>タクシーを呼ぶ</strong><span>50km圏内の拠点へ</span></button></div>');
  $("#open-boarding").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(()=>renderBoardingScreen()));
@@ -1284,6 +1286,7 @@ function renderTaxiScreen() {
     if(state.mode==="flag")demoGame.flagTransportCost=(demoGame.flagTransportCost||0)+item.fare;
     advanceGame(item.minutes,{travelMinutes:item.minutes,distanceKm:item.km});
     const n=item.node;demoGame.station={id:n.id,name:n.name,prefecture:n.prefecture,city:n.city,region:n.region,type:n.type==="station"?"駅":n.type==="airport"?"空港":n.type==="destination"?"観光拠点":"港",lines:n.lines||[],walkAreas:n.walkAreas||[],nearbyPlaces:n.nearbyPlaces||[],spots:n.spots||[]};
+    checkStampRallyArrival(n.id);
     const clearedMissions=recordScoreStationVisit(n);
     demoGame.lastTaxi={from:current.name,to:n.name,km:item.km,fare:item.fare,minutes:item.minutes};saveCurrentTrip();
     if(clearedMissions.length)showScoreMissionClear(clearedMissions,renderStationScreen);else renderStationScreen();
@@ -2111,6 +2114,7 @@ function confirmJourney(journey) {
         lines:destination.lines||[],walkAreas:destination.walkAreas||[],
         nearbyPlaces:destination.nearbyPlaces||[],spots:destination.spots||[]
       };
+      checkStampRallyArrival(destination.id);
       const clearedMissions=recordScoreStationVisit(destination);
       if(demoGame.plannedRoute){const planned=demoGame.plannedRoute.legs[demoGame.plannedRoute.currentLeg];if(planned&&planned.serviceId===service.id&&planned.toId===destination.id){demoGame.plannedRoute.currentLeg++;if(demoGame.plannedRoute.currentLeg>=demoGame.plannedRoute.legs.length)demoGame.plannedRoute=null;}}
       saveCurrentTrip();
@@ -3011,6 +3015,7 @@ function getStampRallyState(){
  if(!demoGame.stampRally||typeof demoGame.stampRally!=="object")demoGame.stampRally={prefectures:[],rewards:[]};
  if(!Array.isArray(demoGame.stampRally.prefectures))demoGame.stampRally.prefectures=[];
  if(!Array.isArray(demoGame.stampRally.rewards))demoGame.stampRally.rewards=[];
+ if(!Array.isArray(demoGame.stampRally.sheets))demoGame.stampRally.sheets=[];
  return demoGame.stampRally;
 }
 function registerPrefectureStamp(prefecture){
@@ -3027,6 +3032,29 @@ function registerPrefectureStamp(prefecture){
  demoGame.stampNotice={prefecture,count,reward:total};
  return demoGame.stampNotice;
 }
+const STAMP_RALLY_DEFINITIONS=[{id:"hot-spring-tour",name:"全国温泉巡り",description:"全国の名湯・温泉地を巡るスタンプラリー。対象の温泉地に到着するとシートを入手し、その場でスタンプが押されます。",triggerLabel:"対象の温泉地に到着",targets:[{"id":"noboribetsu-sta","name":"登別駅","prefecture":"北海道"},{"id":"zao-area","name":"蔵王温泉","prefecture":"山形県"},{"id":"kinugawa-onsen-sta","name":"鬼怒川温泉駅","prefecture":"栃木県"},{"id":"naruko-onsen-sta","name":"鳴子温泉駅","prefecture":"宮城県"},{"id":"kusatsu-area","name":"草津温泉","prefecture":"群馬県"},{"id":"hakone-area","name":"箱根","prefecture":"神奈川県"},{"id":"atami-sta","name":"熱海駅","prefecture":"静岡県"},{"id":"unazuki-onsen-area","name":"宇奈月温泉","prefecture":"富山県"},{"id":"wakuraonsen-sta","name":"和倉温泉駅","prefecture":"石川県"},{"id":"kagaonsen-sta","name":"加賀温泉駅","prefecture":"石川県"},{"id":"awaraonsen-sta","name":"芦原温泉駅","prefecture":"福井県"},{"id":"gero-sta","name":"下呂駅","prefecture":"岐阜県"},{"id":"yudanaka-sta","name":"湯田中駅","prefecture":"長野県"},{"id":"togari-nozawaonsen-sta","name":"戸狩野沢温泉駅","prefecture":"長野県"},{"id":"rail-1161603","name":"城崎温泉駅","prefecture":"兵庫県"},{"id":"rail-1170108","name":"玉造温泉駅","prefecture":"島根県"},{"id":"takeo-onsen-sta","name":"武雄温泉駅","prefecture":"佐賀県"},{"id":"yufuin-area","name":"由布院","prefecture":"大分県"},{"id":"beppu-sta","name":"別府駅","prefecture":"大分県"},{"id":"ibusuki-sta","name":"指宿駅","prefecture":"鹿児島県"}],milestones:[{count:3,reward:3000},{count:5,reward:7000},{count:10,reward:20000},{count:15,reward:35000},{count:20,reward:50000}]}];
+function checkStampRallyArrival(nodeId){
+ const node=transportNodes.find(item=>item.id===nodeId);if(!node)return null;
+ const rallyState=getStampRallyState();let latest=null;
+ STAMP_RALLY_DEFINITIONS.forEach(def=>{
+  if(!def.targets.some(item=>item.id===nodeId))return;
+  let sheet=rallyState.sheets.find(item=>item.id===def.id),acquired=false;
+  if(!sheet){sheet={id:def.id,acquiredAt:gameDateKey(),acquiredAtNode:nodeId,stamps:[],rewards:[]};rallyState.sheets.push(sheet);acquired=true;}
+  if(!sheet.stamps.includes(nodeId)){
+   sheet.stamps.push(nodeId);let reward=0;
+   def.milestones.filter(item=>sheet.stamps.length>=item.count&&!sheet.rewards.includes(item.count)).forEach(item=>{sheet.rewards.push(item.count);reward+=item.reward;});
+   if(reward)demoGame.money+=reward;
+   latest={id:def.id,name:def.name,nodeName:node.name,count:sheet.stamps.length,total:def.targets.length,reward,acquired};
+  }
+ });
+ if(latest)demoGame.themeStampNotice=latest;
+ return latest;
+}
+function renderThemeStampNotice(){
+ const notice=demoGame.themeStampNotice;if(!notice)return "";
+ demoGame.themeStampNotice=null;
+ return '<div class="game-panel theme-stamp-notice"><strong>'+(notice.acquired?'スタンプラリーシートを入手！':'スタンプを獲得！')+'</strong><p>'+escapeGameText(notice.name)+'：'+escapeGameText(notice.nodeName)+'</p><p>'+notice.count+' / '+notice.total+'か所'+(notice.reward?' · 報酬 ¥'+notice.reward.toLocaleString("ja-JP"):'')+'</p></div>';
+}
 function renderStampRally(){
  const rally=getStampRallyState();
  const prefectures=[...new Set(transportNodes.map(node=>node.prefecture).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ja"));
@@ -3034,7 +3062,13 @@ function renderStampRally(){
  const milestones=[{count:5,reward:5000},{count:10,reward:15000},{count:20,reward:35000},{count:30,reward:60000},{count:47,reward:100000}];
  const progress=milestones.map(item=>'<div class="game-panel"><strong>'+item.count+'都道府県達成</strong><p>賞金：¥'+item.reward.toLocaleString("ja-JP")+'</p><small>'+(rally.rewards.includes(item.count)?'獲得済み':rally.prefectures.length>=item.count?'達成・獲得可能':'あと'+Math.max(0,item.count-rally.prefectures.length)+'県')+'</small></div>').join("");
  const stamps=prefectures.map(pref=>'<div class="game-panel"><strong>'+(earned.has(pref)?'● ':'○ ')+escapeGameText(pref)+'</strong><small>'+(earned.has(pref)?'スタンプ獲得済み':'未獲得')+'</small></div>').join("");
- renderGameFrame("全国スタンプラリー",'<div class="game-panel"><span class="game-eyebrow">JAPAN 47 PREFECTURES</span><h2>全国制覇を目指そう</h2><p>各都道府県で観光地・観光施設を1か所訪問すると、その県のスタンプを1つ獲得できます。同じ県で何か所訪問してもスタンプは1つです。</p><div class="travel-status"><div><span>獲得スタンプ</span><strong>'+rally.prefectures.length+' / 47</strong></div><div><span>達成率</span><strong>'+Math.floor(rally.prefectures.length/47*100)+'%</strong></div></div><div class="souvenir-progress"><span style="width:'+Math.floor(rally.prefectures.length/47*100)+'%"></span></div></div><h2>達成報酬</h2><div class="stamp-reward-list">'+progress+'</div><h2>都道府県スタンプ</h2><div class="stamp-prefecture-grid">'+stamps+'</div>',"拠点に戻る",renderStationScreen);
+ const themeSheets=STAMP_RALLY_DEFINITIONS.map(def=>{
+  const sheet=rally.sheets.find(item=>item.id===def.id),count=sheet?.stamps?.length||0,stamped=new Set(sheet?.stamps||[]);
+  const rewards=def.milestones.map(item=>'<div class="game-panel"><strong>'+item.count+'か所達成</strong><p>賞金：¥'+item.reward.toLocaleString("ja-JP")+'</p><small>'+(sheet?.rewards?.includes(item.count)?'獲得済み':count>=item.count?'達成':'あと'+Math.max(0,item.count-count)+'か所')+'</small></div>').join("");
+  const targetCards=def.targets.map(item=>'<div class="game-panel"><strong>'+(stamped.has(item.id)?'● ':'○ ')+escapeGameText(item.name)+'</strong><small>'+escapeGameText(item.prefecture)+(stamped.has(item.id)?' · 獲得済み':' · 未獲得')+'</small></div>').join("");
+  return '<section class="theme-stamp-sheet"><div class="game-panel"><span class="game-eyebrow">THEME STAMP RALLY</span><h3>'+escapeGameText(def.name)+'</h3><p>'+escapeGameText(def.description)+'</p><p><strong>'+(sheet?'シート入手済み':'未入手')+'</strong> · '+escapeGameText(def.triggerLabel)+'</p><div class="travel-status"><div><span>スタンプ</span><strong>'+count+' / '+def.targets.length+'</strong></div><div><span>達成率</span><strong>'+Math.floor(count/def.targets.length*100)+'%</strong></div></div><div class="souvenir-progress"><span style="width:'+Math.floor(count/def.targets.length*100)+'%"></span></div></div>'+(sheet?'<h4>達成報酬</h4><div class="stamp-reward-list">'+rewards+'</div><h4>対象温泉地</h4><div class="stamp-prefecture-grid">'+targetCards+'</div>':'<p class="muted">対象の温泉地に到着すると、自動でスタンプラリーシートを入手できます。</p>')+'</section>';
+ }).join("");
+ renderGameFrame("スタンプラリー",'<div class="game-panel"><span class="game-eyebrow">JAPAN 47 PREFECTURES</span><h2>全国都道府県スタンプ</h2><p>各都道府県で観光地・観光施設を1か所訪問すると、その県のスタンプを1つ獲得できます。同じ県で何か所訪問してもスタンプは1つです。</p><div class="travel-status"><div><span>獲得スタンプ</span><strong>'+rally.prefectures.length+' / 47</strong></div><div><span>達成率</span><strong>'+Math.floor(rally.prefectures.length/47*100)+'%</strong></div></div><div class="souvenir-progress"><span style="width:'+Math.floor(rally.prefectures.length/47*100)+'%"></span></div></div><h3>全国制覇の報酬</h3><div class="stamp-reward-list">'+progress+'</div><h3>都道府県スタンプ</h3><div class="stamp-prefecture-grid">'+stamps+'</div><h2>テーマ別スタンプラリー</h2>'+themeSheets,"拠点に戻る",renderStationScreen);
 }
 function visitPlace(index) {
   const place=getTownPlaces()[index];
