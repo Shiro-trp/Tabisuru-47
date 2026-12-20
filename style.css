@@ -939,3 +939,10 @@ body:has(.sub-content .prefecture-map-wrap){overflow:hidden}
 .stamp-prefecture-grid .game-panel{display:flex;flex-direction:column;gap:5px;padding:10px}
 .stamp-prefecture-grid .game-panel strong{font-size:12px}
 .stamp-prefecture-grid .game-panel small{font-size:10px;color:#718087}
+/* Theme-based stamp rally sheets */
+.theme-stamp-sheet{margin:20px 0 28px}
+.theme-stamp-sheet>.game-panel{margin-bottom:12px}
+.theme-stamp-sheet h3{margin:8px 0}
+.theme-stamp-sheet h4{margin:14px 0 8px}
+.theme-stamp-notice{margin:0 0 14px;border-color:#9ab99f;background:#f4f8f2}
+.theme-stamp-notice p{margin:5px 0}
