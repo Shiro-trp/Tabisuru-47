@@ -266,7 +266,7 @@ async function renderScoreRecords(){
   const attractionNames=new Map(getScoreAttractionPool().map(item=>[item.id,item.name]));
   const cards=records.map(record=>{
     const date=record.finishedAt?new Date(record.finishedAt).toLocaleString("ja-JP"):"日時不明";
-    const mode=record.modeLabel||(record.mode==="score"?"スコアアタック":record.mode==="flag"?"フラッグモード":"旅行");
+    const mode=record.modeLabel||((record.mode==="score"||record.score!==undefined)?"スコアアタック":record.mode==="flag"?"フラッグモード":"旅行");
     const start=transportNodes.find(node=>node.id===record.startNode)?.name||record.startNode||"不明";
     const finish=transportNodes.find(node=>node.id===record.finalNode)?.name||record.finalNode||"不明";
     const visited=(record.visitedPlaces||[]).map(id=>attractionNames.get(id)||id);
