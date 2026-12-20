@@ -1106,7 +1106,7 @@ function createHorseRace(){
  demoGame.horseRacing={number,horses:HORSE_RACE_FIELDS.map((horse,index)=>({...horse,id:"horse-"+index})),ticket:null,winner:null,payout:0,finished:false};
 }
 function renderHorseRacingScreen(){
- if(!demoGame.horseRacing||demoGame.horseRacing.finished)createHorseRace();
+ if(!demoGame.horseRacing)createHorseRace();
  const race=demoGame.horseRacing;
  const horses=race.horses.map(h=>'<option value="'+h.id+'">'+escapeGameText(h.name)+'（単勝 '+h.odds.toFixed(1)+'倍）</option>').join("");
  let content='<div class="game-panel"><span class="game-eyebrow">HORSE RACING · RACE '+race.number+'</span><h2>旅する競馬場</h2><p>単勝：選んだ馬が1着になれば的中。オッズに応じて払戻しを受け取れます。</p><p>所持金：<strong>¥'+Number(demoGame.money||0).toLocaleString("ja-JP")+'</strong></p></div><h3>出走馬</h3><div class="stamp-reward-list">'+race.horses.map(h=>'<div class="game-panel"><strong>'+escapeGameText(h.name)+'</strong><p>'+escapeGameText(h.style)+' · 単勝 '+h.odds.toFixed(1)+'倍</p></div>').join("")+'</div>';
