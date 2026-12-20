@@ -92,8 +92,7 @@ const gameAudio = {
     shinkansen: "assets/sounds/effect/train.mp3",
     bus: "assets/sounds/effect/bus.mp3",
     ferry: "assets/sounds/effect/ferry.mp3",
-    flight: "assets/sounds/effect/plane.mp3",
-    settlement: "assets/sounds/effect/settlement.mp3"
+    flight: "assets/sounds/effect/plane.mp3"
   }
 };
 gameAudio.bgm.loop = true;
@@ -2412,20 +2411,42 @@ function getSleepPlan(bedtime,wakeTime) {
   if(sleepMinutes===0||sleepMinutes>18*60)return null;
   return {waitMinutes,sleepMinutes,totalMinutes:waitMinutes+sleepMinutes,bedMinute,wakeMinute,recovery:Math.min(100,Math.floor(sleepMinutes/60*10))};
 }
+function getLodgingCheckoutAbsolute(now=demoGame.minutes%1440) {
+  const dayStart=Math.floor(demoGame.minutes/1440)*1440;
+  return dayStart+(now>=16*60?1440+10*60:10*60);
+}
+function getLodgingWakeOptions(now=demoGame.minutes%1440) {
+  const earliest=Math.ceil((demoGame.minutes+4*60)/60)*60;
+  const latest=getLodgingCheckoutAbsolute(now);
+  const options=[];
+  for(let minute=earliest;minute<=latest;minute+=60)options.push(minute);
+  return options;
+}
 function renderLodgingScreen(place) {
   const rates=getLodgingRates(place);
   const now=demoGame.minutes%1440;
-  const checkIn=16*60,checkOut=10*60;
-  const canCheckIn=now>=checkIn;
-  const elapsed=canCheckIn?(1440-now)+checkOut:0;
+  const checkInStart=16*60,checkInEnd=2*60;
+  const canCheckIn=now>=checkInStart||now<=checkInEnd;
+  const checkoutAbsolute=getLodgingCheckoutAbsolute(now);
+  const wakeOptions=getLodgingWakeOptions(now);
   const currentCost=rates.currentCost;
   const canPay=demoGame.money>=currentCost,bathCost=1200;
-  const canStay=canCheckIn&&canPay;
-  const summary=canCheckIn?"チェックイン 16:00 ／ チェックアウト 翌日 10:00 ／ 滞在 "+(elapsed/60).toFixed(1)+"時間":"チェックインは16:00からです。現在は受付時間外です。";
+  const canStay=canCheckIn&&canPay&&wakeOptions.length>0;
+  const defaultWake=wakeOptions.length?wakeOptions[wakeOptions.length-1]:checkoutAbsolute;
+  const defaultSleepHours=Math.max(0,(defaultWake-demoGame.minutes)/60);
+  const summary=canCheckIn?"起床予定："+formatSleepTime(defaultWake%1440)+" ／ 睡眠 "+defaultSleepHours+"時間":"チェックインは16:00〜翌2:00です。現在は受付時間外です。";
+  const wakeSelect='<label class="sleep-wake-label" for="sleep-wake-time">起床時刻を選択（最低4時間睡眠）</label><select id="sleep-wake-time" class="game-select">'+wakeOptions.map(minute=>'<option value="'+minute+'" '+(minute===defaultWake?'selected':'')+'>'+formatSleepTime(minute%1440)+'（'+((minute-demoGame.minutes)/60)+'時間睡眠）</option>').join("")+'</select>';
   showSubScreen('<div class="game-topbar"><div><span class="game-eyebrow">'+(place.isOnsen?"温泉宿泊施設":"宿泊施設")+'</span><h1>'+escapeGameText(place.name)+'</h1></div><div class="game-clock">'+gameIcon("clock",17)+' '+gameTime()+'</div></div><div class="game-panel sleep-panel"><p>'+escapeGameText(place.description)+'</p>'+
     (place.isOnsen?'<div class="route-meta"><span>日帰り入浴 ¥'+bathCost.toLocaleString("ja-JP")+'</span><span>宿泊 ¥'+currentCost.toLocaleString("ja-JP")+'</span></div><button class="game-outline-button" id="onsen-bath" '+(demoGame.money>=bathCost?'':'disabled')+'>日帰り入浴する（60分・体力+20）</button>':'')+
-    '<p>平日料金：¥'+rates.weekdayCost.toLocaleString("ja-JP")+' ／ 休日料金：¥'+rates.weekendCost.toLocaleString("ja-JP")+'</p><p>今夜の宿泊料金：<strong>¥'+currentCost.toLocaleString("ja-JP")+'</strong>（'+(rates.isWeekend?"休日料金":"平日料金")+'）</p><p>チェックイン：16:00 ／ チェックアウト：翌10:00</p><div class="sleep-summary" id="sleep-summary">'+summary+'</div><p class="muted">宿泊中は体力が回復します。チェックアウト時刻になると翌日の旅を再開します。</p>'+(canStay?'<button class="game-main-button" id="confirm-sleep">宿泊して翌10:00にチェックアウト</button>':!canCheckIn?'<p class="muted">16:00まで観光や食事を楽しみましょう。</p>':'<p class="muted">所持金が足りません。</p>')+'</div><button class="game-quiet-button" id="place-back">街に戻る</button>');
+    '<p>平日料金：¥'+rates.weekdayCost.toLocaleString("ja-JP")+' ／ 休日料金：¥'+rates.weekendCost.toLocaleString("ja-JP")+'</p><p>今夜の宿泊料金：<strong>¥'+currentCost.toLocaleString("ja-JP")+'</strong>（'+(rates.isWeekend?"休日料金":"平日料金")+'）</p><p>チェックイン：16:00〜翌2:00 ／ チェックアウト：10:00まで</p>'+wakeSelect+'<div class="sleep-summary" id="sleep-summary">'+summary+'</div><p class="muted">起床時刻は1時間単位で選択できます。4時間以上眠り、10:00までにチェックアウトします。</p>'+(canStay?'<button class="game-main-button" id="confirm-sleep">宿泊して選択した時刻に起床</button>':!canCheckIn?'<p class="muted">チェックインは16:00から翌2:00までです。</p>':!canPay?'<p class="muted">所持金が足りません。</p>':'<p class="muted">選択できる起床時刻がありません。</p>')+'</div><button class="game-quiet-button" id="place-back">街に戻る</button>');
   $("#place-back").addEventListener("click",renderTownScreen);
+  const wakeSelectElement=$("#sleep-wake-time");
+  const summaryElement=$("#sleep-summary");
+  if(wakeSelectElement&&summaryElement)wakeSelectElement.addEventListener("change",()=>{
+    const wakeAbsolute=Number(wakeSelectElement.value);
+    const hours=(wakeAbsolute-demoGame.minutes)/60;
+    summaryElement.textContent="起床予定："+formatSleepTime(wakeAbsolute%1440)+" ／ 睡眠 "+hours+"時間";
+  });
   const bath=$("#onsen-bath");
   if(bath)bath.addEventListener("click",()=>{
     if(demoGame.money<bathCost)return;
@@ -2438,23 +2459,25 @@ function renderLodgingScreen(place) {
   if(confirm)confirm.addEventListener("click",async()=>{
     if(confirm.disabled)return;
     const currentNow=demoGame.minutes%1440;
-    if(currentNow<checkIn||demoGame.money<currentCost)return;
+    const wakeAbsolute=Number($("#sleep-wake-time")?.value);
+    const latestWake=getLodgingCheckoutAbsolute(currentNow);
+    const stayMinutes=wakeAbsolute-demoGame.minutes;
+    if(!(currentNow>=checkInStart||currentNow<=checkInEnd)||demoGame.money<currentCost||!Number.isFinite(wakeAbsolute)||stayMinutes<4*60||wakeAbsolute>latestWake)return;
     confirm.disabled=true;
     confirm.textContent="おやすみなさい…";
     playGameEffect("settlement");
     await fadeOutGameBgm(2600);
-    const stayMinutes=(1440-currentNow)+checkOut;
     demoGame.money-=currentCost;
     advanceGame(stayMinutes,{sleepMinutes:stayMinutes});
     if(demoGame.gameOver)return;
     const before=demoGame.stamina;demoGame.stamina=Math.min(100,demoGame.stamina+Math.min(100,Math.floor(stayMinutes/60*10)));
-    const plan={bedMinute:currentNow,wakeMinute:checkOut,sleepMinutes:stayMinutes};
-    demoGame.lastSleep={bedtime:formatGameClockMinute(currentNow),wakeTime:"10:00",sleepMinutes:stayMinutes,recovered:demoGame.stamina-before,facility:place.name,checkInTime:"16:00",checkOutTime:"10:00"};
+    const plan={bedMinute:currentNow,wakeMinute:wakeAbsolute%1440,sleepMinutes:stayMinutes};
+    demoGame.lastSleep={bedtime:formatGameClockMinute(currentNow),wakeTime:formatSleepTime(wakeAbsolute%1440),sleepMinutes:stayMinutes,recovered:demoGame.stamina-before,facility:place.name,checkInTime:"16:00〜02:00",checkOutTime:"10:00"};
     saveCurrentTrip();renderSleepResult(place,plan,demoGame.stamina-before);
   });
 }
 function renderSleepResult(place,plan,recovered) {
-  renderGameFrame("チェックアウト",'<div class="game-panel sleep-result"><h2>'+escapeGameText(place.name)+'</h2><p>チェックイン：16:00 ／ チェックアウト：翌10:00</p><p>宿泊時間：'+(plan.sleepMinutes/60).toFixed(1)+'時間</p><p>体力回復：<strong>+'+recovered+'</strong></p>'+renderStatusBar()+'<p>現在時刻：'+gameDateLabel()+' '+gameTime()+'</p><button class="game-main-button" id="sleep-to-town">街に戻る</button></div>');
+  renderGameFrame("チェックアウト",'<div class="game-panel sleep-result"><h2>'+escapeGameText(place.name)+'</h2><p>チェックイン：'+formatGameClockMinute(plan.bedMinute)+' ／ チェックアウト：'+formatSleepTime(plan.wakeMinute)+'</p><p>宿泊時間：'+(plan.sleepMinutes/60).toFixed(1)+'時間</p><p>体力回復：<strong>+'+recovered+'</strong></p>'+renderStatusBar()+'<p>現在時刻：'+gameDateLabel()+' '+gameTime()+'</p><button class="game-main-button" id="sleep-to-town">街に戻る</button></div>');
   $("#sleep-to-town").addEventListener("click",()=>{startGameBgm();renderTownScreen();});
 }
 
