@@ -1,6 +1,6 @@
 {
-  "version": 24,
-  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。 空港・港の施設拡充：空港・港81拠点の飲食店を地域料理に合わせて整備し、全空港にゲーム内オリジナル展望デッキ、主要港に展望テラス・港のミュージアムを追加。 お土産コレクション追加：47都道府県の主要拠点にお土産ショップを設置。 北海道のお土産ショップを札幌駅に設置。 お土産ショップを各都道府県の第二拠点にも追加。 お土産ショップを地域ごとの主要拠点に分散配置。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 全交通拠点に飲食店・宿泊施設を最低1件ずつ配置するよう不足分を補完。 奄美大島観光拠点・名瀬港に観光施設、飲食店、宿泊施設を追加。 白石駅に白石城を観光地として追加。岩切駅・利府駅の拠点整理に伴い施設データを削除。 白石城の季節別開館時間・年末休館を公式情報に合わせて反映。 USJを桜島駅の街歩き観光地へ移管。桜島駅周辺に重複していた飲食店・宿泊施設は既存登録を維持し、USJ専用の重複施設レコードを削除。 スタンプラリー施設追加：主要駅前の宝くじ売り場からゲーム内通貨で抽選可能に変更。札幌・新潟・東京・中京（名古屋）・京都・小倉の6競馬場を街歩きモードから利用できるように追加・整備。 五泉駅にゲーム内オリジナルの飲食店・宿泊施設を追加。",
+  "version": 25,
+  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。 空港・港の施設拡充：空港・港81拠点の飲食店を地域料理に合わせて整備し、全空港にゲーム内オリジナル展望デッキ、主要港に展望テラス・港のミュージアムを追加。 お土産コレクション追加：47都道府県の主要拠点にお土産ショップを設置。 北海道のお土産ショップを札幌駅に設置。 お土産ショップを各都道府県の第二拠点にも追加。 お土産ショップを地域ごとの主要拠点に分散配置。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 全交通拠点に飲食店・宿泊施設を最低1件ずつ配置するよう不足分を補完。 奄美大島観光拠点・名瀬港に観光施設、飲食店、宿泊施設を追加。 白石駅に白石城を観光地として追加。岩切駅・利府駅の拠点整理に伴い施設データを削除。 白石城の季節別開館時間・年末休館を公式情報に合わせて反映。 USJを桜島駅の街歩き観光地へ移管。桜島駅周辺に重複していた飲食店・宿泊施設は既存登録を維持し、USJ専用の重複施設レコードを削除。 スタンプラリー施設追加：主要駅前の宝くじ売り場からゲーム内通貨で抽選可能に変更。札幌・新潟・東京・中京（名古屋）・京都・小倉の6競馬場を街歩きモードから利用できるように追加・整備。 五泉駅にゲーム内オリジナルの飲食店・宿泊施設を追加。 観光分類を整理：観光施設・城郭・歴史・美術館・博物館系を観光地へ統合。商業施設をお土産ショップへ統合し、競馬場見学・宝くじ売り場・レジャー施設を娯楽に分類。",
   "places": [
     {
       "nodeId": "niigata-sta",
@@ -64,7 +64,7 @@
         {
           "id": "facility-lottery-niigata-sta",
           "name": "新潟駅前宝くじ売り場",
-          "category": "商業施設",
+          "category": "娯楽",
           "facilityType": "lottery-counter",
           "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
           "duration": 5,
@@ -79,7 +79,7 @@
         {
           "id": "facility-racecourse-niigata-sta",
           "name": "新潟競馬場見学エリア",
-          "category": "観光施設",
+          "category": "娯楽",
           "facilityType": "racecourse-visit",
           "description": "新潟市北区にある競馬場。公共交通機関でアクセスし、競馬の歴史や施設を見学する。 ゲーム内では見学・展示体験のみで、馬券購入や賭けは行わない。",
           "duration": 60,
@@ -510,7 +510,7 @@
         {
           "id": "curated-new-039",
           "name": "道の駅 ながおか花火館",
-          "category": "観光施設",
+          "category": "観光地",
           "access": "長岡駅からバス・車",
           "description": "長岡花火の歴史や映像を楽しめる施設。",
           "duration": 75,
@@ -528,7 +528,7 @@
         {
           "id": "season-nagaoka-fireworks",
           "name": "長岡まつり大花火大会",
-          "category": "季節イベント",
+          "category": "娯楽",
           "access": "長岡駅から徒歩約30分（信濃川河川敷）",
           "description": "信濃川の河川敷で開催される大花火大会。正三尺玉や復興祈願花火フェニックスなどを楽しもう。",
           "duration": 180,
@@ -750,7 +750,7 @@
         {
           "id": "curated-new-031",
           "name": "GALA湯沢スキー場",
-          "category": "スキー場",
+          "category": "娯楽",
           "access": "越後湯沢駅からシャトル・新幹線",
           "description": "冬季を中心に楽しめるスキー場。",
           "duration": 180,
@@ -841,7 +841,7 @@
         {
           "id": "curated-new-040",
           "name": "十日町市博物館",
-          "category": "博物館",
+          "category": "観光地",
           "access": "十日町駅から徒歩",
           "description": "火焔型土器や雪国の暮らし、織物文化を紹介する博物館。",
           "duration": 75,
@@ -888,7 +888,7 @@
         {
           "id": "curated-new-036",
           "name": "上越市立水族博物館 うみがたり",
-          "category": "水族館",
+          "category": "娯楽",
           "access": "直江津駅から徒歩・バス",
           "description": "日本海の生きものやペンギンなどを展示する水族博物館。",
           "duration": 90,
@@ -965,7 +965,7 @@
         {
           "id": "curated-new-035",
           "name": "高田城址公園",
-          "category": "史跡・公園",
+          "category": "観光地",
           "access": "上越妙高駅から鉄道・バス等",
           "description": "高田城跡を中心とした公園。桜の名所としても知られる。",
           "duration": 90,
@@ -1034,7 +1034,7 @@
         {
           "id": "curated-new-037",
           "name": "妙高高原スキー場",
-          "category": "スキー場",
+          "category": "娯楽",
           "access": "妙高高原駅からバス・シャトル",
           "description": "妙高山麓のスキーエリア。",
           "duration": 180,
@@ -1093,7 +1093,7 @@
         {
           "id": "curated-new-038",
           "name": "フォッサマグナミュージアム",
-          "category": "博物館",
+          "category": "観光地",
           "access": "糸魚川駅からバス・車",
           "description": "糸魚川の地質やヒスイ、フォッサマグナについて学ぶ。",
           "duration": 90,
@@ -1560,7 +1560,7 @@
         {
           "id": "facility-lottery-hakodate-sta",
           "name": "函館駅前宝くじ売り場",
-          "category": "商業施設",
+          "category": "娯楽",
           "facilityType": "lottery-counter",
           "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
           "duration": 5,
@@ -1807,7 +1807,7 @@
         {
           "id": "curated-new-003",
           "name": "小樽ステンドグラス美術館",
-          "category": "美術館",
+          "category": "観光地",
           "access": "小樽駅から徒歩",
           "description": "英国のステンドグラス作品を鑑賞できる美術館。",
           "duration": 60,
@@ -1920,7 +1920,7 @@
         {
           "id": "facility-lottery-sapporo-sta",
           "name": "札幌駅前宝くじ売り場",
-          "category": "商業施設",
+          "category": "娯楽",
           "facilityType": "lottery-counter",
           "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
           "duration": 5,
@@ -1935,7 +1935,7 @@
         {
           "id": "facility-racecourse-sapporo-sta",
           "name": "札幌競馬場見学エリア",
-          "category": "観光施設",
+          "category": "娯楽",
           "facilityType": "racecourse-visit",
           "description": "札幌駅から公共交通機関でアクセス。施設の歴史や競走馬に関する展示を楽しめる。 ゲーム内では見学・展示体験のみで、馬券購入や賭けは行わない。",
           "duration": 60,
@@ -2608,7 +2608,7 @@
         {
           "id": "curated-new-002",
           "name": "牧場体験",
-          "category": "体験",
+          "category": "娯楽",
           "access": "北見市郊外",
           "description": "酪農や動物とのふれあいを楽しむ牧場体験。",
           "duration": 120,
@@ -2673,7 +2673,7 @@
         {
           "id": "curated-new-001",
           "name": "流氷ツアー",
-          "category": "季節体験",
+          "category": "娯楽",
           "access": "網走港・冬季ツアー",
           "description": "冬のオホーツク海で流氷を観察する季節限定ツアー。開催時期・運航状況を確認。",
           "duration": 180,
@@ -3538,7 +3538,7 @@
         {
           "id": "facility-lottery-aomori-sta",
           "name": "青森駅前宝くじ売り場",
-          "category": "商業施設",
+          "category": "娯楽",
           "facilityType": "lottery-counter",
           "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
           "duration": 5,
@@ -4082,7 +4082,7 @@
         {
           "id": "curated-new-006",
           "name": "盛岡城跡公園",
-          "category": "史跡",
+          "category": "観光地",
           "access": "盛岡駅から徒歩・バス",
           "description": "南部氏の居城跡を整備した公園。石垣や城跡を見学。",
           "duration": 60,
@@ -4254,7 +4254,7 @@
         {
           "id": "curated-new-009",
           "name": "宮沢賢治童話村",
-          "category": "文化施設",
+          "category": "観光地",
           "access": "花巻駅からバス",
           "description": "宮沢賢治の童話世界を体感できる施設。",
           "duration": 90,
@@ -4405,7 +4405,7 @@
         {
           "id": "facility-lottery-sendai-sta",
           "name": "仙台駅前宝くじ売り場",
-          "category": "商業施設",
+          "category": "娯楽",
           "facilityType": "lottery-counter",
           "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
           "duration": 5,
@@ -4479,7 +4479,7 @@
         {
           "id": "curated-new-013",
           "name": "みやぎ東日本大震災津波伝承館",
-          "category": "伝承施設",
+          "category": "観光地",
           "access": "石巻駅からバス・車",
           "description": "震災の記憶と教訓を伝える施設。防災と復興を学ぶ。",
           "duration": 90,
@@ -4809,7 +4809,7 @@
         {
           "id": "curated-new-007",
           "name": "大曲の花火資料館",
-          "category": "資料館",
+          "category": "観光地",
           "access": "大曲駅から徒歩",
           "description": "大曲の花火文化や歴史を学べる資料館。",
           "duration": 60,
@@ -4827,7 +4827,7 @@
         {
           "id": "season-omagari-fireworks",
           "name": "大曲の花火（全国花火競技大会）",
-          "category": "季節イベント",
+          "category": "娯楽",
           "access": "大曲駅から徒歩約30分（雄物川河畔）",
           "description": "全国の花火師が技を競う、日本を代表する花火競技大会。昼花火と夜花火が見どころ。",
           "duration": 240,
@@ -5161,7 +5161,7 @@
         {
           "id": "curated-new-010",
           "name": "致道館",
-          "category": "史跡",
+          "category": "観光地",
           "access": "鶴岡駅から徒歩・バス",
           "description": "庄内藩の藩校として設立された歴史的建造物。",
           "duration": 45,
@@ -5901,7 +5901,7 @@
         {
           "id": "curated-new-017",
           "name": "大谷資料館",
-          "category": "資料館",
+          "category": "観光地",
           "access": "宇都宮駅からバス・車",
           "description": "大谷石の採掘跡を活用した巨大な地下空間を見学。",
           "duration": 90,
@@ -6149,7 +6149,7 @@
         {
           "id": "curated-new-023",
           "name": "鉄道博物館",
-          "category": "博物館",
+          "category": "観光地",
           "access": "大宮駅からニューシャトル",
           "description": "実物車両や鉄道の歴史、運転・車両の仕組みを学ぶ。",
           "duration": 150,
@@ -6262,7 +6262,7 @@
         {
           "id": "curated-new-022",
           "name": "小江戸蔵里",
-          "category": "観光施設",
+          "category": "観光地",
           "access": "川越駅から徒歩・バス",
           "description": "旧酒蔵を活用した複合施設。川越の特産品や食文化に触れる。",
           "duration": 45,
@@ -6492,7 +6492,7 @@
         {
           "id": "facility-lottery-tokyo-sta",
           "name": "東京駅前宝くじ売り場",
-          "category": "商業施設",
+          "category": "娯楽",
           "facilityType": "lottery-counter",
           "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
           "duration": 5,
@@ -6507,7 +6507,7 @@
         {
           "id": "facility-racecourse-tokyo-sta",
           "name": "東京競馬場見学エリア",
-          "category": "観光施設",
+          "category": "娯楽",
           "facilityType": "racecourse-visit",
           "description": "府中市にある競馬場。鉄道でアクセスし、競馬文化や施設の展示を見学する。 ゲーム内では見学・展示体験のみで、馬券購入や賭けは行わない。",
           "duration": 60,
@@ -6808,7 +6808,7 @@
         {
           "id": "curated-new-025",
           "name": "東京富士美術館",
-          "category": "美術館",
+          "category": "観光地",
           "access": "八王子駅からバス",
           "description": "国内外の絵画・彫刻・写真などを展示する美術館。",
           "duration": 90,
@@ -6927,7 +6927,7 @@
         {
           "id": "curated-new-028",
           "name": "横浜・八景島シーパラダイス",
-          "category": "水族館・レジャー",
+          "category": "娯楽",
           "access": "横浜駅から京急線・シーサイドライン等",
           "description": "水族館やアトラクションが集まる海辺のレジャー施設。",
           "duration": 180,
@@ -6945,7 +6945,7 @@
         {
           "id": "facility-lottery-yokohama-sta",
           "name": "横浜駅前宝くじ売り場",
-          "category": "商業施設",
+          "category": "娯楽",
           "facilityType": "lottery-counter",
           "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
           "duration": 5,
@@ -7077,7 +7077,7 @@
         {
           "id": "curated-new-046",
           "name": "甲府城跡（舞鶴城公園）",
-          "category": "史跡",
+          "category": "観光地",
           "access": "甲府駅から徒歩",
           "description": "甲府駅近くに残る城跡公園。",
           "duration": 60,
@@ -7555,7 +7555,7 @@
         {
           "id": "curated-tokai-sunpu-castle",
           "name": "駿府城公園",
-          "category": "城・歴史",
+          "category": "観光地",
           "access": "静岡駅から徒歩約15分",
           "description": "徳川家康が大御所時代を過ごした駿府城跡の公園。復元された東御門・巽櫓や坤櫓、紅葉山庭園などが見どころ。",
           "duration": 75,
@@ -7805,7 +7805,7 @@
         {
           "id": "facility-lottery-nagoya-sta",
           "name": "名古屋駅前宝くじ売り場",
-          "category": "商業施設",
+          "category": "娯楽",
           "facilityType": "lottery-counter",
           "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
           "duration": 5,
@@ -7820,7 +7820,7 @@
         {
           "id": "facility-racecourse-nagoya-sta",
           "name": "中京競馬場見学エリア",
-          "category": "観光施設",
+          "category": "娯楽",
           "facilityType": "racecourse-visit",
           "description": "愛知県豊明市にある中京競馬場。名古屋駅から公共交通機関でアクセスし、施設や競馬文化を楽しめる。街歩きではゲーム内通貨を使った架空のレースも遊べる。",
           "duration": 60,
@@ -7897,7 +7897,7 @@
         {
           "id": "curated-tokai-yoshida-castle",
           "name": "吉田城址・豊橋公園",
-          "category": "城・公園",
+          "category": "観光地",
           "access": "豊橋駅から市内電車・徒歩",
           "description": "豊橋公園内に残る吉田城の石垣や鉄櫓を見学できる。豊橋の歴史を感じながら公園を散策しよう。",
           "duration": 60,
@@ -8139,7 +8139,7 @@
         {
           "id": "curated-kinki-miidera",
           "name": "三井寺（園城寺）",
-          "category": "寺社仏閣・歴史",
+          "category": "観光地",
           "access": "大津駅から京阪バス・徒歩",
           "description": "天台寺門宗の総本山。国宝の金堂をはじめ多くの文化財を有し、近江八景「三井の晩鐘」でも知られる。",
           "duration": 60,
@@ -8163,7 +8163,7 @@
         {
           "id": "curated-kinki-omi-jingu",
           "name": "近江神宮",
-          "category": "神社・歴史",
+          "category": "観光地",
           "access": "大津駅からJR・京阪線・徒歩",
           "description": "天智天皇を祭神とし、百人一首や競技かるたゆかりの神社。境内の時計館宝物館も見どころ。",
           "duration": 50,
@@ -8336,7 +8336,7 @@
         {
           "id": "facility-lottery-kyoto-sta",
           "name": "京都駅前宝くじ売り場",
-          "category": "商業施設",
+          "category": "娯楽",
           "facilityType": "lottery-counter",
           "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
           "duration": 5,
@@ -8351,7 +8351,7 @@
         {
           "id": "facility-racecourse-kyoto-sta",
           "name": "京都競馬場見学エリア",
-          "category": "観光施設",
+          "category": "娯楽",
           "facilityType": "racecourse-visit",
           "description": "京都市伏見区にある競馬場。鉄道でアクセスし、施設や競馬文化の展示を見学する。 ゲーム内では見学・展示体験のみで、馬券購入や賭けは行わない。",
           "duration": 60,
@@ -8500,7 +8500,7 @@
         {
           "id": "curated-new-050",
           "name": "大阪城公園",
-          "category": "城跡",
+          "category": "観光地",
           "access": "大阪駅から大阪環状線・徒歩",
           "description": "大阪城天守閣や石垣、広い公園を巡る。",
           "duration": 120,
@@ -8518,7 +8518,7 @@
         {
           "id": "facility-lottery-osaka-sta",
           "name": "大阪駅前宝くじ売り場",
-          "category": "商業施設",
+          "category": "娯楽",
           "facilityType": "lottery-counter",
           "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
           "duration": 5,
@@ -8533,7 +8533,7 @@
         {
           "id": "facility-racecourse-osaka-sta",
           "name": "阪神競馬場見学エリア",
-          "category": "観光施設",
+          "category": "娯楽",
           "facilityType": "racecourse-visit",
           "description": "宝塚市にある競馬場。鉄道でアクセスし、施設や競馬文化の展示を見学する。 ゲーム内では見学・展示体験のみで、馬券購入や賭けは行わない。",
           "duration": 60,
@@ -9449,7 +9449,7 @@
         {
           "id": "curated-chugoku-okayama-castle",
           "name": "岡山城",
-          "category": "城・歴史",
+          "category": "観光地",
           "access": "岡山駅から路線バス・徒歩",
           "description": "黒い外観から「烏城」とも呼ばれる岡山城。天守から旭川や後楽園を望み、岡山の城下町の歴史を学べる。",
           "duration": 60,
@@ -9627,7 +9627,7 @@
         {
           "id": "curated-new-052",
           "name": "平和記念公園・広島平和記念資料館",
-          "category": "平和学習",
+          "category": "観光地",
           "access": "広島駅から路面電車・バス",
           "description": "広島の歴史と平和について学び、記憶を伝える施設。",
           "duration": 120,
@@ -9645,7 +9645,7 @@
         {
           "id": "facility-lottery-hiroshima-sta",
           "name": "広島駅前宝くじ売り場",
-          "category": "商業施設",
+          "category": "娯楽",
           "facilityType": "lottery-counter",
           "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
           "duration": 5,
@@ -9719,7 +9719,7 @@
         {
           "id": "curated-chugoku-fukuyama-castle",
           "name": "福山城博物館・福山城公園",
-          "category": "城・歴史",
+          "category": "観光地",
           "access": "福山駅北口から徒歩約5分",
           "description": "新幹線ホームからも望める福山城。天守内の博物館展示と、伏見櫓など城郭遺構を巡ることができる。",
           "duration": 60,
@@ -10075,7 +10075,7 @@
         {
           "id": "facility-lottery-takamatsu-sta",
           "name": "高松駅前宝くじ売り場",
-          "category": "商業施設",
+          "category": "娯楽",
           "facilityType": "lottery-counter",
           "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
           "duration": 5,
@@ -10149,7 +10149,7 @@
         {
           "id": "curated-shikoku-marugame-castle",
           "name": "丸亀城",
-          "category": "城・歴史",
+          "category": "観光地",
           "access": "丸亀駅から徒歩約10分",
           "description": "高さ約60メートルの石垣が重なる「石垣の名城」。現存十二天守の一つで、天守から讃岐平野と瀬戸内海を望める。",
           "duration": 60,
@@ -10498,7 +10498,7 @@
         {
           "id": "curated-kyushu-kushida-shrine",
           "name": "櫛田神社",
-          "category": "神社・歴史",
+          "category": "観光地",
           "access": "博多駅から徒歩約15分、または地下鉄・バス利用",
           "description": "博多の総鎮守として親しまれる神社。博多祇園山笠ゆかりの場所で、境内には一年を通して飾り山笠が展示されている。",
           "duration": 40,
@@ -10516,7 +10516,7 @@
         {
           "id": "facility-lottery-hakata-sta",
           "name": "博多駅前宝くじ売り場",
-          "category": "商業施設",
+          "category": "娯楽",
           "facilityType": "lottery-counter",
           "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
           "duration": 5,
@@ -10590,7 +10590,7 @@
         {
           "id": "facility-lottery-kokura-sta",
           "name": "小倉駅前宝くじ売り場",
-          "category": "商業施設",
+          "category": "娯楽",
           "facilityType": "lottery-counter",
           "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
           "duration": 5,
@@ -10623,7 +10623,7 @@
         {
           "id": "curated-kyushu-kokura-castle",
           "name": "小倉城",
-          "category": "城・歴史",
+          "category": "観光地",
           "access": "小倉駅から徒歩約15〜20分",
           "description": "細川忠興が築いた城で、唐造りの天守や小倉の歴史展示、展望スペースを楽しめる。勝山公園や小倉城庭園と合わせて散策できる。",
           "duration": 75,
@@ -10641,7 +10641,7 @@
         {
           "id": "facility-racecourse-kokura-sta",
           "name": "小倉競馬場見学エリア",
-          "category": "観光施設",
+          "category": "娯楽",
           "facilityType": "racecourse-visit",
           "description": "北九州市にある競馬場。公共交通機関でアクセスし、競馬の歴史や施設を見学する。 ゲーム内では見学・展示体験のみで、馬券購入や賭けは行わない。",
           "duration": 60,
@@ -10906,7 +10906,7 @@
         {
           "id": "curated-kyushu-dejima",
           "name": "出島",
-          "category": "歴史・文化",
+          "category": "観光地",
           "access": "長崎駅から路面電車で約5分、出島電停すぐ",
           "description": "江戸時代に長崎の海外交流の窓口となった人工島。復元建物や展示を通して、近世の国際交流の歴史を学べる。",
           "duration": 75,
@@ -10924,7 +10924,7 @@
         {
           "id": "curated-kyushu-meganebashi",
           "name": "眼鏡橋",
-          "category": "歴史・景観",
+          "category": "観光地",
           "access": "長崎駅から路面電車で市役所方面、下車後徒歩約4分",
           "description": "中島川に架かる国指定重要文化財の石橋。水面に映る姿が眼鏡のように見えることで知られ、川沿いの町並み散策も楽しめる。",
           "duration": 40,
@@ -11693,7 +11693,7 @@
         {
           "id": "curated-new-027",
           "name": "航空科学博物館",
-          "category": "博物館",
+          "category": "観光地",
           "access": "成田空港からバス・車",
           "description": "航空機や空港の仕組みを学べる博物館。",
           "duration": 90,
@@ -11805,7 +11805,7 @@
         {
           "id": "facility-yokohama-port-museum",
           "name": "横浜港 港のミュージアム",
-          "category": "ミュージアム",
+          "category": "観光地",
           "access": "港・ターミナル周辺",
           "description": "港の歴史や船の文化を紹介する、ゲーム内オリジナルの展示施設。",
           "duration": 60,
@@ -13767,7 +13767,7 @@
         {
           "id": "facility-lottery-naha-airport",
           "name": "那覇空港宝くじ売り場",
-          "category": "商業施設",
+          "category": "娯楽",
           "facilityType": "lottery-counter",
           "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
           "duration": 5,
@@ -14251,7 +14251,7 @@
         {
           "id": "curated-new-048",
           "name": "金沢21世紀美術館",
-          "category": "美術館",
+          "category": "観光地",
           "access": "金沢駅からバス・徒歩",
           "description": "現代美術を中心に展示する美術館。",
           "duration": 90,
@@ -15203,7 +15203,7 @@
         {
           "id": "season-tsuchiura-fireworks",
           "name": "土浦全国花火競技大会",
-          "category": "季節イベント",
+          "category": "娯楽",
           "access": "土浦駅から会場方面へ徒歩・臨時交通（桜川畔）",
           "description": "スターマイン、10号玉、創造花火などを競う全国有数の花火競技大会。",
           "duration": 210,
@@ -15793,7 +15793,7 @@
         {
           "id": "curated-new-019",
           "name": "茨城県陶芸美術館",
-          "category": "美術館",
+          "category": "観光地",
           "access": "友部駅から笠間市内交通",
           "description": "笠間焼をはじめ国内外の陶芸作品を鑑賞。",
           "duration": 90,
@@ -16337,7 +16337,7 @@
         {
           "id": "curated-new-016",
           "name": "東武ワールドスクウェア",
-          "category": "テーマパーク",
+          "category": "娯楽",
           "access": "鬼怒川温泉駅からバス",
           "description": "世界の有名建築物や遺跡を縮尺模型で再現したテーマパーク。",
           "duration": 120,
@@ -16642,7 +16642,7 @@
         {
           "id": "curated-new-020",
           "name": "こんにゃくパーク",
-          "category": "体験施設",
+          "category": "娯楽",
           "access": "上州富岡駅からバス・車",
           "description": "こんにゃくの製造工程や食文化を学べる施設。",
           "duration": 75,
@@ -16991,7 +16991,7 @@
           "closingTime": "17:00",
           "openingHours": "4〜10月 09:00〜17:00／11〜3月 09:00〜16:00（12/28〜12/31休館）",
           "priceClass": "paid",
-          "category": "城・史跡"
+          "category": "観光地"
         }
       ],
       "restaurants": [
@@ -18436,7 +18436,7 @@
         {
           "id": "curated-new-041",
           "name": "野沢温泉スキー場",
-          "category": "スキー場",
+          "category": "娯楽",
           "access": "飯山駅から直通バス",
           "description": "広いゲレンデを持つスキー場。",
           "duration": 180,
@@ -19056,7 +19056,7 @@
         {
           "id": "curated-tokai-kakegawa-castle",
           "name": "掛川城・二の丸御殿",
-          "category": "城・歴史",
+          "category": "観光地",
           "access": "掛川駅から徒歩約7分",
           "description": "木造復元天守と、現存する貴重な二の丸御殿を見学できる。掛川の城下町の歴史を感じられる。",
           "duration": 75,
@@ -21316,7 +21316,7 @@
         {
           "id": "curated-chugoku-adachi-museum",
           "name": "足立美術館",
-          "category": "美術館・庭園",
+          "category": "観光地",
           "access": "安来駅から無料シャトルバス約20分",
           "description": "横山大観をはじめとする近代日本画と、米国の日本庭園専門誌で長年高く評価されてきた日本庭園を鑑賞できる美術館。",
           "duration": 150,
@@ -22994,7 +22994,7 @@
         {
           "id": "curated-tokai-matsusaka-castle",
           "name": "松阪城跡・御城番屋敷",
-          "category": "城・歴史",
+          "category": "観光地",
           "access": "松阪駅から徒歩・周辺交通",
           "description": "蒲生氏郷が築いた松阪城跡。見事な石垣と、城跡の近くに残る武家屋敷・御城番屋敷を巡る歴史散策が楽しめる。",
           "duration": 75,
@@ -23214,7 +23214,7 @@
         {
           "id": "curated-tokai-iga-ueno-castle",
           "name": "伊賀上野城",
-          "category": "城・歴史",
+          "category": "観光地",
           "access": "上野市駅から徒歩約5分",
           "description": "藤堂高虎が改修した城跡に建つ木造の天守。高石垣と、城内に展示された伊賀ゆかりの資料が見どころ。",
           "duration": 60,
@@ -23437,7 +23437,7 @@
         {
           "id": "curated-kinki-omiwa-shrine",
           "name": "大神神社（三輪明神）",
-          "category": "神社・歴史",
+          "category": "観光地",
           "access": "桜井駅からJR万葉まほろば線・徒歩",
           "description": "三輪山そのものを御神体とする古社。拝殿から三輪山を仰ぐ独特の信仰形態で知られる。",
           "duration": 60,
@@ -24158,7 +24158,7 @@
         {
           "id": "curated-tokai-okazaki-castle",
           "name": "岡崎城公園・岡崎城",
-          "category": "城・歴史",
+          "category": "観光地",
           "access": "岡崎駅から路線バス（東岡崎駅経由）・徒歩",
           "description": "徳川家康公生誕の地として知られる岡崎城を中心とした歴史公園。天守や家康ゆかりの史跡、三河武士の歴史に触れられる。",
           "duration": 75,
@@ -25299,7 +25299,7 @@
         {
           "id": "curated-new-043",
           "name": "尖石縄文考古館",
-          "category": "考古館",
+          "category": "観光地",
           "access": "上諏訪駅からバス・車で茅野市方面",
           "description": "縄文時代の土器や土偶を展示する考古館。",
           "duration": 75,
@@ -25317,7 +25317,7 @@
         {
           "id": "curated-new-044",
           "name": "白樺リゾート",
-          "category": "リゾート",
+          "category": "娯楽",
           "access": "上諏訪駅からバス・車で白樺湖方面",
           "description": "白樺湖周辺のレジャー・リゾートエリア。",
           "duration": 150,
@@ -28267,7 +28267,7 @@
         {
           "id": "curated-kinki-shitennoji",
           "name": "四天王寺",
-          "category": "寺社仏閣・歴史",
+          "category": "観光地",
           "access": "天王寺駅から徒歩・大阪メトロ",
           "description": "聖徳太子が建立したと伝わる古刹。中心伽藍や五重塔など、古代寺院の伽藍配置を今に伝える。",
           "duration": 60,
@@ -29064,7 +29064,7 @@
         {
           "id": "curated-new-012",
           "name": "多賀城跡",
-          "category": "史跡",
+          "category": "観光地",
           "access": "多賀城駅から徒歩",
           "description": "古代東北の政治・軍事の拠点だった国府跡。",
           "duration": 60,
@@ -30199,7 +30199,7 @@
         {
           "id": "shodoshima-24eyes",
           "name": "二十四の瞳映画村",
-          "category": "文化・歴史",
+          "category": "観光地",
           "access": "島内バス・車",
           "description": "映画の舞台となった町並みや展示を楽しめる施設。",
           "duration": 75,
@@ -30320,7 +30320,7 @@
         {
           "id": "awaji-izanagi",
           "name": "伊弉諾神宮",
-          "category": "文化・歴史",
+          "category": "観光地",
           "access": "島内バス・車",
           "description": "古い由緒を持つ神社。",
           "duration": 60,
@@ -30440,7 +30440,7 @@
         {
           "id": "curated-new-057",
           "name": "戸狩温泉スキー場",
-          "category": "スキー場",
+          "category": "娯楽",
           "access": "戸狩野沢温泉駅からバス・送迎",
           "description": "飯山市のスキーエリア。営業期間や積雪、シャトル運行を確認。",
           "duration": 180,
@@ -30517,7 +30517,7 @@
         {
           "id": "ogasawara-visitor-center",
           "name": "小笠原ビジターセンター",
-          "category": "博物館",
+          "category": "観光地",
           "access": "二見港から徒歩約5分",
           "description": "小笠原の自然・歴史・文化を紹介する施設。",
           "duration": 60,
@@ -30756,7 +30756,7 @@
         {
           "id": "tsushima-kaneda",
           "name": "金田城跡",
-          "category": "史跡",
+          "category": "観光地",
           "access": "厳原からバス・徒歩",
           "description": "古代の山城跡と自然を楽しむ。",
           "duration": 120,
@@ -30941,7 +30941,7 @@
         {
           "id": "tanegashima-teppokan",
           "name": "種子島開発総合センター鉄砲館",
-          "category": "博物館",
+          "category": "観光地",
           "access": "西之表港から徒歩",
           "description": "種子島の歴史や火縄銃伝来について学べる。",
           "duration": 60,
@@ -31102,7 +31102,7 @@
         {
           "id": "facility-nagasaki-port-museum",
           "name": "長崎港 港のミュージアム",
-          "category": "ミュージアム",
+          "category": "観光地",
           "access": "港・ターミナル周辺",
           "description": "港の歴史や船の文化を紹介する、ゲーム内オリジナルの展示施設。",
           "duration": 60,
@@ -31963,7 +31963,7 @@
         {
           "id": "facility-takeshiba-port-museum",
           "name": "東京・竹芝客船ターミナル 港のミュージアム",
-          "category": "ミュージアム",
+          "category": "観光地",
           "access": "港・ターミナル周辺",
           "description": "港の歴史や船の文化を紹介する、ゲーム内オリジナルの展示施設。",
           "duration": 60,
@@ -32179,7 +32179,7 @@
         {
           "id": "facility-kure-port-museum",
           "name": "呉港 港のミュージアム",
-          "category": "ミュージアム",
+          "category": "観光地",
           "access": "港・ターミナル周辺",
           "description": "港の歴史や船の文化を紹介する、ゲーム内オリジナルの展示施設。",
           "duration": 60,
@@ -32726,7 +32726,7 @@
         {
           "id": "amami-park",
           "name": "奄美パーク・田中一村記念美術館",
-          "category": "博物館・美術館",
+          "category": "観光地",
           "access": "名瀬市街から路線バス・車",
           "description": "奄美の自然・文化を紹介する施設と、奄美の自然を描いた田中一村の作品を鑑賞できる美術館。",
           "duration": 90,
@@ -33034,7 +33034,7 @@
         {
           "id": "attr-usj-01",
           "name": "ユニバーサル・スタジオ・ジャパン",
-          "category": "テーマパーク",
+          "category": "娯楽",
           "access": "桜島駅から徒歩約5分",
           "description": "映画や物語の世界を体験できる大型テーマパーク。",
           "duration": 360,
