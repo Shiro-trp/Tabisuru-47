@@ -652,7 +652,7 @@ const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-13")
     console.warn("交通データ:", error.message);
     return [];
   });
-const transportServicesReady = fetch("data/transport-services.json?v=20261220-18")
+const transportServicesReady = fetch("data/transport-services.json?v=20261220-19")
   .then(response => {
     if (!response.ok) throw new Error("運行サービスデータを読み込めませんでした");
     return response.json();
