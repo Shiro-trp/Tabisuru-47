@@ -85,6 +85,7 @@ const gameAudio = {
   titleBgm: new Audio("assets/sounds/bgm/titlebgm.mp3"),
   gameOver: new Audio("assets/sounds/effect/gameover.mp3"),
   gameClear: new Audio("assets/sounds/effect/gameclear.mp3"),
+  missionClear: new Audio("assets/sounds/effect/missionclear.mp3"),
   effects: {
     rail: "assets/sounds/effect/train.mp3",
     shinkansen: "assets/sounds/effect/train.mp3",
@@ -104,6 +105,8 @@ gameAudio.gameOver.preload = "auto";
 gameAudio.gameOver.volume = audioSettings.se;
 gameAudio.gameClear.preload = "auto";
 gameAudio.gameClear.volume = audioSettings.se;
+gameAudio.missionClear.preload = "auto";
+gameAudio.missionClear.volume = audioSettings.se;
 let bgmStarted = false;
 let titleBgmStarted = false;
 
@@ -114,6 +117,7 @@ function applyAudioVolumes() {
   gameAudio.titleBgm.volume = audioSettings.bgm;
   gameAudio.gameOver.volume = audioSettings.se;
   gameAudio.gameClear.volume = audioSettings.se;
+  gameAudio.missionClear.volume = audioSettings.se;
 }
 
 function fadeOutGameBgm(duration=2200) {
@@ -199,6 +203,15 @@ function playGameClearSound() {
   gameAudio.gameClear.volume = audioSettings.se;
   if (audioSettings.se > 0) gameAudio.gameClear.play().catch(error => {
     console.info("Game-clear sound playback was blocked:", error);
+  });
+}
+
+function playMissionClearSound() {
+  gameAudio.missionClear.pause();
+  gameAudio.missionClear.currentTime = 0;
+  gameAudio.missionClear.volume = audioSettings.se;
+  if (audioSettings.se > 0) gameAudio.missionClear.play().catch(error => {
+    console.info("Mission-clear sound playback was blocked:", error);
   });
 }
 
@@ -1026,8 +1039,9 @@ function renderTaxiScreen() {
     if(state.mode==="flag")demoGame.flagTransportCost=(demoGame.flagTransportCost||0)+item.fare;
     advanceGame(item.minutes,{travelMinutes:item.minutes,distanceKm:item.km});
     const n=item.node;demoGame.station={id:n.id,name:n.name,prefecture:n.prefecture,city:n.city,region:n.region,type:n.type==="station"?"駅":n.type==="airport"?"空港":n.type==="destination"?"観光拠点":"港",lines:n.lines||[],walkAreas:n.walkAreas||[],nearbyPlaces:n.nearbyPlaces||[],spots:n.spots||[]};
-    recordScoreStationVisit(n);
-    demoGame.lastTaxi={from:current.name,to:n.name,km:item.km,fare:item.fare,minutes:item.minutes};saveCurrentTrip();renderStationScreen();
+    const clearedMissions=recordScoreStationVisit(n);
+    demoGame.lastTaxi={from:current.name,to:n.name,km:item.km,fare:item.fare,minutes:item.minutes};saveCurrentTrip();
+    if(clearedMissions.length)showScoreMissionClear(clearedMissions,renderStationScreen);else renderStationScreen();
   });
  }));
 }
@@ -1622,9 +1636,9 @@ function confirmJourney(journey) {
         lines:destination.lines||[],walkAreas:destination.walkAreas||[],
         nearbyPlaces:destination.nearbyPlaces||[],spots:destination.spots||[]
       };
-      recordScoreStationVisit(destination);
+      const clearedMissions=recordScoreStationVisit(destination);
       saveCurrentTrip();
-      renderStationScreen();
+      if(clearedMissions.length)showScoreMissionClear(clearedMissions,renderStationScreen);else renderStationScreen();
     });
   });
 }
@@ -2291,10 +2305,10 @@ function renderMealScreen(place) {
     if(state.mode==="score"){
       const restaurantId=String(place.id).replace(/^restaurant:[^:]+:/,"");
       demoGame.scoreVisitedRestaurants=Array.from(new Set([...(demoGame.scoreVisitedRestaurants||[]),demoGame.station.id+":"+restaurantId]));
-      updateScoreMissions();
+      var clearedMissions=updateScoreMissions();
     }
     saveCurrentTrip();
-    renderMealResult(place,item,recovered);
+    if(state.mode==="score"&&clearedMissions?.length)showScoreMissionClear(clearedMissions,renderTownScreen);else renderMealResult(place,item,recovered);
   }));
 }
 function renderMealResult(place,item,recovered) {
@@ -2336,11 +2350,11 @@ function visitPlace(index) {
       if(state.mode==="score"){
         demoGame.score=(demoGame.score||0)+(place.source==="curated"?SCORE_POINTS.iconicAttraction:SCORE_POINTS.attraction);
         completeScoreDestination(place.id);
-        updateScoreMissions();
+        var clearedMissions=updateScoreMissions();
       }
     }
     saveCurrentTrip();
-    renderTownScreen();
+    if(state.mode==="score"&&clearedMissions?.length)showScoreMissionClear(clearedMissions,renderTownScreen);else renderTownScreen();
   });
 }
 
