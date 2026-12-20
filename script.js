@@ -1782,7 +1782,7 @@ function getPassPurchaseOptions(){const n=getCurrentNode();return n?{jr:passCata
 function renderPassShop(){
  const n=getCurrentNode(),opts=getPassPurchaseOptions(),owned=demoGame.passes||[];
  const latestPurchasedPass=[...owned].reverse().find(p=>p.purchaseStationName);
- const purchaseStationName=latestPurchasedPass?.purchaseStationName||n?.name||"未記録";
+ const purchaseStationName=latestPurchasedPass?.purchaseStationName||(owned.length?"旧データのため記録なし":n?.name||"未記録");
  const jr=opts.jr.map(p=>'<article class="route-card"><span class="route-type">JR PASS</span><h2>'+escapeGameText(p.company)+'パス</h2><p>普通・快速列車が対象。特急・新幹線・寝台特急は対象外。</p><div class="route-meta">'+[1,3,5].map(d=>'<label><input type="radio" name="jr-pass-days" value="'+d+'" '+(d===1?'checked':'')+'> '+d+'日 ¥'+Number(p.prices[d]).toLocaleString("ja-JP")+'</label>').join("")+'</div><button class="game-main-button" data-buy-jr-pass="'+p.company+'">購入する</button></article>').join("");
  const pref=opts.prefecture.map(p=>'<article class="route-card"><span class="route-type">PREFECTURE PASS</span><h2>'+p.prefecture+'ワンデーパス</h2><p>県内の飛行機・タクシー以外の公共交通機関が対象。</p><strong>¥'+Number(p.price).toLocaleString("ja-JP")+'</strong><label class="route-destination-label">利用日<input class="game-select" type="date" id="pref-pass-date" min="'+gameDateKey()+'" value="'+gameDateKey()+'"></label><button class="game-main-button" data-buy-pref-pass="'+p.prefecture+'">購入する</button></article>').join("");
  const active=owned.filter(p=>isPassActive(p)).map(p=>'<p>'+escapeGameText(p.name)+'：'+(p.type==="jr"?p.validFrom+"〜"+p.validUntil:p.validDate)+'<br>購入駅：'+escapeGameText(p.purchaseStationName||"購入駅の記録なし")+'</p>').join("");
