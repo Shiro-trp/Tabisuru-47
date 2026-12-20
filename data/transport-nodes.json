@@ -1,5 +1,5 @@
 {
-  "version": 14,
+  "version": 15,
   "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。路線は主要駅を中心にゲーム用に簡略化。実際の時刻・運賃・運行状況を示すものではない。 磐越西線の主要拠点を補完し、盛岡以北の旧東北本線区間をIGRいわて銀河鉄道・青い森鉄道に分離。 国内ハブ空港間の幹線と地方空港から最寄りハブへの航空路線を追加。 中央本線は塩尻駅を境に中央東線・中央西線の2区間に整理。羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線は連続区間を統合し、新幹線の地域別重複ルートを全線ルートへ統一。 東北本線の東京〜宇都宮（宇都宮線）区間を北側の本線ルートへ接続し、紀勢本線の路線名を統一。 五島列島・隠岐諸島・与那国島と沖縄の主要離島航路を追加。 宮古島〜多良間航路と各離島フェリーターミナルへのアクセス路線を追加。 空港網を広島・福岡の2ハブと米子・高知・鹿児島の地方空港に整理。小樽〜新千歳空港の快速エアポート、鳴門〜徳島の直通列車、神戸〜淡路島〜鳴門の高速バス、小豆島航路を追加。 路線重複と停車駅を再照合。快速エアポートを函館本線・千歳線直通の列車として扱い、千歳線の駅順を補正。鳴門線は鳴門〜池谷の7駅に整理し、徳島方面は高徳線直通運転に変更。 全国路線の拠点数を適正化。観光価値・乗換機能の乏しい中間駅（北広島・恵庭、鳴門線の途中5駅、伊那市）をゲーム用ルートから整理し、主要拠点間を簡略化。 戸狩野沢温泉駅を飯山線の観光アクセス拠点として追加。 港の新設・再編：竹芝、父島二見、対馬（厳原・比田勝）、種子島（西之表）、舞鶴、苫小牧東、松山観光港、呉、八幡浜、別府。 沖縄県の安座真港・久高島航路と本部港・伊江島航路を本島側のバス路線で接続し、孤立拠点を解消。 小浜線を若狭高浜駅から東舞鶴駅まで延伸し、舞鶴方面への接続を追加。 東舞鶴駅と西舞鶴駅を舞鶴市内連絡バスで接続し、新日本海フェリー舞鶴港への乗り継ぎを可能に。 鹿児島〜奄美大島〜沖縄のフェリー航路と奄美大島・名瀬港拠点を追加。 観光地未登録で独立した観光価値や交通結節機能が乏しい岩切駅・利府駅を整理し、仙石東北ラインは仙台〜塩釜間を簡略化。 駅拠点整理：運行サービスの停車駅として使用されていない湯河原駅を拠点・路線マップから削除。大阪環状線の主要停車拠点を追加し、神戸駅のゲーム内表記を三宮駅に統一。湖西線・JR京都線・JR神戸線の敦賀〜姫路直通ルートを追加。",
   "nodes": [
     {
@@ -9893,35 +9893,7 @@
       ]
     },
     {
-      "id": "loop-fukushima",
-      "name": "福島駅",
-      "type": "station",
-      "prefecture": "大阪府",
-      "city": "大阪市福島区",
-      "region": "近畿",
-      "operator": "JR西日本",
-      "lines": [
-        "大阪環状線"
-      ],
-      "lat": 34.6973,
-      "lon": 135.4864
-    },
-    {
-      "id": "loop-noda",
-      "name": "野田駅",
-      "type": "station",
-      "prefecture": "大阪府",
-      "city": "大阪市福島区",
-      "region": "近畿",
-      "operator": "JR西日本",
-      "lines": [
-        "大阪環状線"
-      ],
-      "lat": 34.6887,
-      "lon": 135.4745
-    },
-    {
-      "id": "loop-nishikujo",
+      "id": "nishikujo-sta",
       "name": "西九条駅",
       "type": "station",
       "prefecture": "大阪府",
@@ -9929,66 +9901,11 @@
       "region": "近畿",
       "operator": "JR西日本",
       "lines": [
-        "大阪環状線"
+        "大阪環状線",
+        "桜島線（ゆめ咲線）"
       ],
       "lat": 34.682,
       "lon": 135.4658
-    },
-    {
-      "id": "loop-bentencho",
-      "name": "弁天町駅",
-      "type": "station",
-      "prefecture": "大阪府",
-      "city": "大阪市港区",
-      "region": "近畿",
-      "operator": "JR西日本",
-      "lines": [
-        "大阪環状線"
-      ],
-      "lat": 34.6693,
-      "lon": 135.4663
-    },
-    {
-      "id": "loop-taisho",
-      "name": "大正駅",
-      "type": "station",
-      "prefecture": "大阪府",
-      "city": "大阪市大正区",
-      "region": "近畿",
-      "operator": "JR西日本",
-      "lines": [
-        "大阪環状線"
-      ],
-      "lat": 34.6656,
-      "lon": 135.4795
-    },
-    {
-      "id": "loop-ashiharabashi",
-      "name": "芦原橋駅",
-      "type": "station",
-      "prefecture": "大阪府",
-      "city": "大阪市浪速区",
-      "region": "近畿",
-      "operator": "JR西日本",
-      "lines": [
-        "大阪環状線"
-      ],
-      "lat": 34.6597,
-      "lon": 135.4896
-    },
-    {
-      "id": "loop-imamiya",
-      "name": "今宮駅",
-      "type": "station",
-      "prefecture": "大阪府",
-      "city": "大阪市浪速区",
-      "region": "近畿",
-      "operator": "JR西日本",
-      "lines": [
-        "大阪環状線"
-      ],
-      "lat": 34.6535,
-      "lon": 135.4939
     },
     {
       "id": "loop-shinimamiya",
@@ -10005,34 +9922,6 @@
       "lon": 135.5063
     },
     {
-      "id": "loop-teradacho",
-      "name": "寺田町駅",
-      "type": "station",
-      "prefecture": "大阪府",
-      "city": "大阪市天王寺区",
-      "region": "近畿",
-      "operator": "JR西日本",
-      "lines": [
-        "大阪環状線"
-      ],
-      "lat": 34.6471,
-      "lon": 135.5238
-    },
-    {
-      "id": "loop-momodani",
-      "name": "桃谷駅",
-      "type": "station",
-      "prefecture": "大阪府",
-      "city": "大阪市天王寺区",
-      "region": "近畿",
-      "operator": "JR西日本",
-      "lines": [
-        "大阪環状線"
-      ],
-      "lat": 34.6584,
-      "lon": 135.5263
-    },
-    {
       "id": "loop-tsuruhashi",
       "name": "鶴橋駅",
       "type": "station",
@@ -10047,88 +9936,38 @@
       "lon": 135.533
     },
     {
-      "id": "loop-tamatsukuri",
-      "name": "玉造駅",
+      "id": "sakurajima-sta",
+      "name": "桜島駅",
       "type": "station",
       "prefecture": "大阪府",
-      "city": "大阪市中央区",
+      "city": "大阪市此花区",
       "region": "近畿",
       "operator": "JR西日本",
       "lines": [
-        "大阪環状線"
+        "桜島線（ゆめ咲線）"
       ],
-      "lat": 34.6751,
-      "lon": 135.5311
+      "lat": 34.6653,
+      "lon": 135.4342
     },
     {
-      "id": "loop-morinomiya",
-      "name": "森ノ宮駅",
-      "type": "station",
+      "id": "usj-area",
+      "name": "ユニバーサル・スタジオ・ジャパン",
+      "type": "destination",
       "prefecture": "大阪府",
-      "city": "大阪市中央区",
+      "city": "大阪市此花区",
       "region": "近畿",
-      "operator": "JR西日本",
+      "operator": "観光施設",
       "lines": [
-        "大阪環状線"
+        "桜島駅から徒歩"
       ],
-      "lat": 34.6817,
-      "lon": 135.5335
-    },
-    {
-      "id": "loop-osakajokoen",
-      "name": "大阪城公園駅",
-      "type": "station",
-      "prefecture": "大阪府",
-      "city": "大阪市中央区",
-      "region": "近畿",
-      "operator": "JR西日本",
-      "lines": [
-        "大阪環状線"
-      ],
-      "lat": 34.6948,
-      "lon": 135.534
-    },
-    {
-      "id": "loop-kyobashi",
-      "name": "京橋駅",
-      "type": "station",
-      "prefecture": "大阪府",
-      "city": "大阪市都島区",
-      "region": "近畿",
-      "operator": "JR西日本",
-      "lines": [
-        "大阪環状線"
-      ],
-      "lat": 34.697,
-      "lon": 135.5347
-    },
-    {
-      "id": "loop-sakuranomiya",
-      "name": "桜ノ宮駅",
-      "type": "station",
-      "prefecture": "大阪府",
-      "city": "大阪市都島区",
-      "region": "近畿",
-      "operator": "JR西日本",
-      "lines": [
-        "大阪環状線"
-      ],
-      "lat": 34.7024,
-      "lon": 135.5199
-    },
-    {
-      "id": "loop-temma",
-      "name": "天満駅",
-      "type": "station",
-      "prefecture": "大阪府",
-      "city": "大阪市北区",
-      "region": "近畿",
-      "operator": "JR西日本",
-      "lines": [
-        "大阪環状線"
-      ],
-      "lat": 34.7053,
-      "lon": 135.5125
+      "lat": 34.6654,
+      "lon": 135.4323,
+      "spots": [
+        {
+          "name": "ユニバーサル・スタジオ・ジャパン",
+          "access": "JR桜島駅から徒歩約5分"
+        }
+      ]
     }
   ],
   "routes": [
@@ -10926,7 +10765,7 @@
       "stops": [
         "tokyo-sta",
         "ueno-sta",
-        "akihabara-sta",
+        "ikebukuro-sta",
         "shinjuku-sta",
         "shibuya-sta",
         "shinagawa-sta"
@@ -11106,13 +10945,8 @@
       "type": "rail",
       "stops": [
         "osaka-sta",
-        "loop-fukushima",
-        "loop-noda",
-        "loop-nishikujo",
-        "loop-bentencho",
-        "loop-taisho",
-        "loop-ashiharabashi",
-        "loop-imamiya",
+        "loop-shinimamiya",
+        "nishikujo-sta",
         "loop-shinimamiya",
         "tennoji-sta",
         "rail-1162626",
@@ -12426,28 +12260,13 @@
     },
     {
       "id": "osaka-loop-south",
-      "name": "大阪環状線",
+      "name": "大阪環状線（主要駅）",
       "type": "rail",
       "stops": [
         "osaka-sta",
-        "loop-fukushima",
-        "loop-noda",
-        "loop-nishikujo",
-        "loop-bentencho",
-        "loop-taisho",
-        "loop-ashiharabashi",
-        "loop-imamiya",
-        "loop-shinimamiya",
-        "tennoji-sta",
-        "loop-teradacho",
-        "loop-momodani",
         "loop-tsuruhashi",
-        "loop-tamatsukuri",
-        "loop-morinomiya",
-        "loop-osakajokoen",
-        "loop-kyobashi",
-        "loop-sakuranomiya",
-        "loop-temma"
+        "tennoji-sta",
+        "loop-shinimamiya"
       ],
       "speedClass": "trunk"
     },
@@ -13912,13 +13731,8 @@
       "type": "rail",
       "stops": [
         "osaka-sta",
-        "loop-fukushima",
-        "loop-noda",
-        "loop-nishikujo",
-        "loop-bentencho",
-        "loop-taisho",
-        "loop-ashiharabashi",
-        "loop-imamiya",
+        "loop-shinimamiya",
+        "nishikujo-sta",
         "loop-shinimamiya",
         "tennoji-sta",
         "rail-1160707",
@@ -13933,13 +13747,8 @@
       "type": "rail",
       "stops": [
         "osaka-sta",
-        "loop-fukushima",
-        "loop-noda",
-        "loop-nishikujo",
-        "loop-bentencho",
-        "loop-taisho",
-        "loop-ashiharabashi",
-        "loop-imamiya",
+        "loop-shinimamiya",
+        "nishikujo-sta",
         "loop-shinimamiya",
         "tennoji-sta",
         "rail-1162626",
@@ -13965,6 +13774,16 @@
         "himeji-sta"
       ],
       "speedClass": "trunk"
+    },
+    {
+      "id": "sakurajima-line",
+      "name": "桜島線（ゆめ咲線）",
+      "type": "rail",
+      "stops": [
+        "nishikujo-sta",
+        "sakurajima-sta"
+      ],
+      "speedClass": "urban"
     }
   ],
   "coordinateNote": "緯度・経度は地図表示用の概略座標。観光拠点は代表位置。 追加駅の座標はstation_databaseの駅データを参照。",
