@@ -261,6 +261,58 @@ function showSubScreen(content) {
   window.scrollTo(0, 0);
 }
 
+const FEEDBACK_API_URL = "https://tabisuru47-feedback.yosito-omuraisu.workers.dev/api/feedback";
+
+function renderFeedbackScreen() {
+  showSubScreen(`
+    <div class="setup-progress">FEEDBACK</div>
+    <h1>お問い合わせ・改善要望</h1>
+    <div class="panel feedback-panel">
+      <p>ゲーム内で気づいた不具合や、追加してほしい機能などを教えてください。</p>
+      <form id="feedback-form">
+        <label class="feedback-label" for="feedback-message">投稿内容</label>
+        <textarea id="feedback-message" name="message" maxlength="500" minlength="8" rows="6" required placeholder="例：スタンプラリーの一覧が長く、目的のスタンプを探しにくいです。"></textarea>
+        <div class="feedback-counter"><span>ゲームに関する内容を具体的に書いてください。</span><output id="feedback-count">0 / 500</output></div>
+        <p class="feedback-note">投稿はAIが内容を確認します。ゲームと無関係な文章や、修正対象が分からない曖昧な文章は受け付けられません。個人情報は入力しないでください。</p>
+        <button class="action-button" id="feedback-submit" type="submit">投稿内容を確認して送信</button>
+        <p class="feedback-status" id="feedback-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  `);
+  const form=$("#feedback-form"),input=$("#feedback-message"),count=$("#feedback-count");
+  const submit=$("#feedback-submit"),status=$("#feedback-status");
+  input.addEventListener("input",()=>{count.textContent=input.value.length+" / 500";});
+  form.addEventListener("submit",async event=>{
+    event.preventDefault();
+    const message=input.value.trim();
+    if(message.length<8){status.className="feedback-status is-error";status.textContent="内容をもう少し詳しく書いてください（8文字以上）。";return;}
+    if(message.length>500){status.className="feedback-status is-error";status.textContent="投稿は500文字以内にしてください。";return;}
+    submit.disabled=true;
+    submit.textContent="投稿内容を確認中…";
+    status.className="feedback-status";
+    status.textContent="AIが投稿内容を確認しています。";
+    try{
+      const response=await fetch(FEEDBACK_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message})});
+      const result=await response.json();
+      if(!response.ok||!result.ok){
+        status.className="feedback-status is-error";
+        status.textContent=result.reason?result.message+" "+result.reason:(result.message||"投稿を受け付けられませんでした。");
+        return;
+      }
+      status.className="feedback-status is-success";
+      status.textContent=result.message+"（受付番号："+result.id+"）";
+      form.reset();
+      count.textContent="0 / 500";
+    }catch(error){
+      status.className="feedback-status is-error";
+      status.textContent="送信に失敗しました。通信環境を確認して、もう一度お試しください。";
+    }finally{
+      submit.disabled=false;
+      submit.textContent="投稿内容を確認して送信";
+    }
+  });
+}
+
 function goHome() {
   stopGameEffects();
   if (tripInProgress) saveCurrentTrip();
@@ -611,6 +663,7 @@ titleScreen.addEventListener("click",event=>{
 document.querySelectorAll("[data-mode]").forEach(button=>button.addEventListener("click",()=>{startGameBgm();openMode(button.dataset.mode);}));
 $("#ranking-open").addEventListener("click",()=>renderScoreRanking());
 $("#records-open").addEventListener("click",()=>renderScoreRecords());
+$("#feedback-open").addEventListener("click",()=>renderFeedbackScreen());
 $("#souvenirs-open").addEventListener("click",()=>renderSouvenirEncyclopedia(goHome));
 $("#game-menu-close").addEventListener("click",()=>$("#game-menu-dialog").close());
 const freeTripEndButton=$("#free-trip-end");
