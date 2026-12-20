@@ -13112,7 +13112,7 @@
           "to": "hakata-sta",
           "baseIntervalMinutes": 15,
           "intervalsByType": {
-            "all-stop": 30,
+            "all-stop": 60,
             "semi-fast": 30,
             "fast": 15
           }
