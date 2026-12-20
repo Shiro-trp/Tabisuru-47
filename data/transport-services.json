@@ -1473,13 +1473,10 @@
         "rail-1190660",
         "rail-1190706",
         "rail-1190711",
-        "rail-1190707",
         "rail-1190716",
         "rail-1190723",
         "miyazaki-sta",
-        "rail-1190735",
         "rail-1190739",
-        "rail-1190742",
         "kirishima-jingu-sta",
         "kagoshima-chuo-sta"
       ],
@@ -1493,13 +1490,10 @@
       "stops": [
         "kagoshima-chuo-sta",
         "kirishima-jingu-sta",
-        "rail-1190742",
         "rail-1190739",
-        "rail-1190735",
         "miyazaki-sta",
         "rail-1190723",
         "rail-1190716",
-        "rail-1190707",
         "rail-1190711",
         "rail-1190706",
         "rail-1190660",
@@ -10426,7 +10420,6 @@
         "rail-1190328",
         "rail-1190329",
         "rail-1190333",
-        "rail-1190334",
         "kumamoto-sta"
       ],
       "direction": "out",
@@ -10439,7 +10432,6 @@
       "kind": "local",
       "stops": [
         "kumamoto-sta",
-        "rail-1190334",
         "rail-1190333",
         "rail-1190329",
         "rail-1190328",
@@ -10458,7 +10450,6 @@
       "kind": "local",
       "stops": [
         "kumamoto-sta",
-        "rail-1190339",
         "rail-1190344",
         "rail-1190349"
       ],
@@ -10473,7 +10464,6 @@
       "stops": [
         "rail-1190349",
         "rail-1190344",
-        "rail-1190339",
         "kumamoto-sta"
       ],
       "direction": "back",
