@@ -1595,7 +1595,7 @@ function serviceStartOffset(service) {
   return frequent.length>1?Math.round(base*Math.max(0,index)/frequent.length):0;
 }
 function isRouteDepartureSlotTakenByLongerService(service,fromIndex,departure) {
-  const base=routeBaseIntervalMinutes(service,fromIndex),peers=servicePatternPeers(service);
+  const base=routeBaseIntervalMinutes(service,fromIndex),peers=transportServices.filter(item=>(item.routeId||item.id)===(service.routeId||service.id)&&serviceDirection(item)===serviceDirection(service)&&serviceMode(item)===serviceMode(service)&&(item.stops||[])[0]===(service.stops||[])[0]);
   return peers.some(other=>{
     const otherInterval=serviceIntervalMinutes(other,Math.max(0,(other.stops||[]).indexOf(service.stops?.[fromIndex])));
     if(other.id===service.id||otherInterval<=base||otherInterval<=serviceIntervalMinutes(service,fromIndex))return false;
