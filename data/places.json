@@ -1,6 +1,6 @@
 {
-  "version": 7,
-  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。 空港・港の施設拡充：空港・港81拠点の飲食店を地域料理に合わせて整備し、全空港にゲーム内オリジナル展望デッキ、主要港に展望テラス・港のミュージアムを追加。 お土産コレクション追加：47都道府県の主要拠点にお土産ショップを設置。 北海道のお土産ショップを札幌駅に設置。",
+  "version": 8,
+  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。 空港・港の施設拡充：空港・港81拠点の飲食店を地域料理に合わせて整備し、全空港にゲーム内オリジナル展望デッキ、主要港に展望テラス・港のミュージアムを追加。 お土産コレクション追加：47都道府県の主要拠点にお土産ショップを設置。 北海道のお土産ショップを札幌駅に設置。 お土産ショップを各都道府県の第二拠点にも追加。",
   "places": [
     {
       "nodeId": "niigata-sta",
@@ -565,6 +565,18 @@
           "weekendCost": 12300,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-nagaoka-sta",
+          "nodeId": "nagaoka-sta",
+          "prefecture": "新潟県",
+          "name": "長岡お土産処",
+          "description": "長岡駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -1499,7 +1511,18 @@
           "checkOutTime": "10:00"
         }
       ],
-      "souvenirShops": []
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-hakodate-sta",
+          "nodeId": "hakodate-sta",
+          "prefecture": "北海道",
+          "name": "函館駅お土産処",
+          "description": "函館駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
+      ]
     },
     {
       "nodeId": "shin-hakodate-hokuto-sta",
@@ -3565,6 +3588,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-hirosaki-sta",
+          "nodeId": "hirosaki-sta",
+          "prefecture": "青森県",
+          "name": "弘前お土産処",
+          "description": "弘前駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -4040,6 +4075,18 @@
           "weekendCost": 12300,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-ichinoseki-sta",
+          "nodeId": "ichinoseki-sta",
+          "prefecture": "岩手県",
+          "name": "一ノ関お土産処",
+          "description": "一ノ関駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -5151,6 +5198,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-aizuwakamatsu-sta",
+          "nodeId": "aizuwakamatsu-sta",
+          "prefecture": "福島県",
+          "name": "会津若松お土産処",
+          "description": "会津若松駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -5583,6 +5642,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-tsukuba-sta",
+          "nodeId": "tsukuba-sta",
+          "prefecture": "茨城県",
+          "name": "つくばお土産処",
+          "description": "つくば駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -5997,6 +6068,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-kawagoe-sta",
+          "nodeId": "kawagoe-sta",
+          "prefecture": "埼玉県",
+          "name": "川越お土産処",
+          "description": "川越駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -6101,6 +6184,18 @@
           "weekendCost": 9000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-narita-sta",
+          "nodeId": "narita-sta",
+          "prefecture": "千葉県",
+          "name": "成田お土産処",
+          "description": "成田駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -6811,6 +6906,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-matsumoto-sta",
+          "nodeId": "matsumoto-sta",
+          "prefecture": "長野県",
+          "name": "松本お土産処",
+          "description": "松本駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -7092,6 +7199,18 @@
           "weekendCost": 9000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-takayama-sta",
+          "nodeId": "takayama-sta",
+          "prefecture": "岐阜県",
+          "name": "飛騨高山お土産処",
+          "description": "高山駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -7479,6 +7598,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-toyohashi-sta",
+          "nodeId": "toyohashi-sta",
+          "prefecture": "愛知県",
+          "name": "豊橋お土産処",
+          "description": "豊橋駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -7625,6 +7756,18 @@
           "weekendCost": 9000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-ise-sta",
+          "nodeId": "ise-sta",
+          "prefecture": "三重県",
+          "name": "伊勢お土産処",
+          "description": "伊勢市駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -8475,6 +8618,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-himeji-sta",
+          "nodeId": "himeji-sta",
+          "prefecture": "兵庫県",
+          "name": "姫路お土産処",
+          "description": "姫路駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -8951,6 +9106,18 @@
           "weekendCost": 9000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-kurashiki-sta",
+          "nodeId": "kurashiki-sta",
+          "prefecture": "岡山県",
+          "name": "倉敷お土産処",
+          "description": "倉敷駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -9509,6 +9676,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-marugame-sta",
+          "nodeId": "marugame-sta",
+          "prefecture": "香川県",
+          "name": "丸亀お土産処",
+          "description": "丸亀駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -9941,6 +10120,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-kokura-sta",
+          "nodeId": "kokura-sta",
+          "prefecture": "福岡県",
+          "name": "小倉お土産処",
+          "description": "小倉駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -10259,6 +10450,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-sasebo-sta",
+          "nodeId": "sasebo-sta",
+          "prefecture": "長崎県",
+          "name": "佐世保お土産処",
+          "description": "佐世保駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -10436,6 +10639,18 @@
           "weekendCost": 9000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-aso-sta",
+          "nodeId": "aso-sta",
+          "prefecture": "熊本県",
+          "name": "阿蘇お土産処",
+          "description": "阿蘇駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -11097,6 +11312,18 @@
           "weekendCost": 11300,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-nikko-area",
+          "nodeId": "nikko-area",
+          "prefecture": "栃木県",
+          "name": "日光お土産処",
+          "description": "日光・中禅寺湖周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -11845,6 +12072,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-kumano-area",
+          "nodeId": "kumano-area",
+          "prefecture": "和歌山県",
+          "name": "熊野古道お土産処",
+          "description": "熊野古道周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -12039,6 +12278,18 @@
           "weekendCost": 11300,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-miyajima-area",
+          "nodeId": "miyajima-area",
+          "prefecture": "広島県",
+          "name": "宮島お土産処",
+          "description": "宮島周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -12477,6 +12728,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-yufuin-area",
+          "nodeId": "yufuin-area",
+          "prefecture": "大分県",
+          "name": "由布院お土産処",
+          "description": "由布院周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -12577,6 +12840,18 @@
           "weekendCost": 11300,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-takachiho-area",
+          "nodeId": "takachiho-area",
+          "prefecture": "宮崎県",
+          "name": "高千穂お土産処",
+          "description": "高千穂峡周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -12696,6 +12971,18 @@
           "weekendCost": 11300,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-yakushima-area",
+          "nodeId": "yakushima-area",
+          "prefecture": "鹿児島県",
+          "name": "屋久島お土産処",
+          "description": "屋久島周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -13010,6 +13297,18 @@
           "weekendCost": 11300,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-ishigaki-area",
+          "nodeId": "ishigaki-area",
+          "prefecture": "沖縄県",
+          "name": "石垣島お土産処",
+          "description": "石垣島周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -13820,6 +14119,18 @@
           "weekendCost": 12300,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-asakusa-sta",
+          "nodeId": "asakusa-sta",
+          "prefecture": "東京都",
+          "name": "浅草お土産処",
+          "description": "浅草駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -14969,6 +15280,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-kamakura-sta",
+          "nodeId": "kamakura-sta",
+          "prefecture": "神奈川県",
+          "name": "鎌倉お土産処",
+          "description": "鎌倉駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -15256,6 +15579,18 @@
           "weekendCost": 11300,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-kusatsu-area",
+          "nodeId": "kusatsu-area",
+          "prefecture": "群馬県",
+          "name": "草津温泉お土産処",
+          "description": "草津温泉周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -16047,6 +16382,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-kakunodate-sta",
+          "nodeId": "kakunodate-sta",
+          "prefecture": "秋田県",
+          "name": "角館お土産処",
+          "description": "角館駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -16258,6 +16605,18 @@
           "weekendCost": 11300,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-ginzan-area",
+          "nodeId": "ginzan-area",
+          "prefecture": "山形県",
+          "name": "銀山温泉お土産処",
+          "description": "銀山温泉周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -16796,6 +17155,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-tateyama-area",
+          "nodeId": "tateyama-area",
+          "prefecture": "富山県",
+          "name": "立山お土産処",
+          "description": "立山黒部アルペンルート周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -16879,6 +17250,18 @@
           "weekendCost": 9000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-wakuraonsen-sta",
+          "nodeId": "wakuraonsen-sta",
+          "prefecture": "石川県",
+          "name": "和倉温泉お土産処",
+          "description": "和倉温泉駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -17194,6 +17577,18 @@
           "weekendCost": 9000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-kawaguchiko-sta",
+          "nodeId": "kawaguchiko-sta",
+          "prefecture": "山梨県",
+          "name": "河口湖お土産処",
+          "description": "河口湖駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -17790,6 +18185,18 @@
           "weekendCost": 12300,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-atami-sta",
+          "nodeId": "atami-sta",
+          "prefecture": "静岡県",
+          "name": "熱海お土産処",
+          "description": "熱海駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -20484,6 +20891,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-rail-1180116",
+          "nodeId": "rail-1180116",
+          "prefecture": "徳島県",
+          "name": "大歩危お土産処",
+          "description": "大歩危駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -20901,6 +21320,18 @@
           "weekendCost": 9000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-rail-1191809",
+          "nodeId": "rail-1191809",
+          "prefecture": "佐賀県",
+          "name": "有田お土産処",
+          "description": "有田駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -22115,6 +22546,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-rail-1160707",
+          "nodeId": "rail-1160707",
+          "prefecture": "奈良県",
+          "name": "法隆寺お土産処",
+          "description": "法隆寺駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -22667,6 +23110,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-rail-1142210",
+          "nodeId": "rail-1142210",
+          "prefecture": "福井県",
+          "name": "小浜お土産処",
+          "description": "小浜駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -22834,6 +23289,18 @@
           "weekendCost": 9000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-rail-1160102",
+          "nodeId": "rail-1160102",
+          "prefecture": "滋賀県",
+          "name": "彦根お土産処",
+          "description": "彦根駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -23638,6 +24105,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-tsuwano-sta",
+          "nodeId": "tsuwano-sta",
+          "prefecture": "島根県",
+          "name": "津和野お土産処",
+          "description": "津和野駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -24117,6 +24596,18 @@
           "weekendCost": 9000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-matsushima-kaigan-sta",
+          "nodeId": "matsushima-kaigan-sta",
+          "prefecture": "宮城県",
+          "name": "松島お土産処",
+          "description": "松島海岸駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -24876,6 +25367,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-hagi-sta",
+          "nodeId": "hagi-sta",
+          "prefecture": "山口県",
+          "name": "萩お土産処",
+          "description": "萩駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -24958,6 +25461,18 @@
           "weekendCost": 9000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-imabari-sta",
+          "nodeId": "imabari-sta",
+          "prefecture": "愛媛県",
+          "name": "今治お土産処",
+          "description": "今治駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -25125,6 +25640,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-nakamura-sta",
+          "nodeId": "nakamura-sta",
+          "prefecture": "高知県",
+          "name": "四万十お土産処",
+          "description": "中村駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -25290,6 +25817,18 @@
           "weekendCost": 9000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-uji-sta",
+          "nodeId": "uji-sta",
+          "prefecture": "京都府",
+          "name": "宇治お土産処",
+          "description": "宇治駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -26984,6 +27523,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-namba-sta",
+          "nodeId": "namba-sta",
+          "prefecture": "大阪府",
+          "name": "なんばお土産処",
+          "description": "なんば駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -27036,6 +27587,18 @@
           "weekendCost": 9000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-local-sakaiminato-sta",
+          "nodeId": "sakaiminato-sta",
+          "prefecture": "鳥取県",
+          "name": "境港お土産処",
+          "description": "境港駅周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
