@@ -86,6 +86,7 @@ const gameAudio = {
   gameOver: new Audio("assets/sounds/effect/gameover.mp3"),
   gameClear: new Audio("assets/sounds/effect/gameclear.mp3"),
   missionClear: new Audio("assets/sounds/effect/missionclear.mp3"),
+  settlement: new Audio("assets/sounds/effect/settlement.mp3"),
   effects: {
     rail: "assets/sounds/effect/train.mp3",
     shinkansen: "assets/sounds/effect/train.mp3",
@@ -118,6 +119,7 @@ function applyAudioVolumes() {
   gameAudio.gameOver.volume = audioSettings.se;
   gameAudio.gameClear.volume = audioSettings.se;
   gameAudio.missionClear.volume = audioSettings.se;
+  gameAudio.settlement.volume = audioSettings.se;
 }
 
 function fadeOutGameBgm(duration=2200) {
@@ -175,12 +177,15 @@ function stopGameEffects() {
 
 function playGameEffect(name) {
   const source = gameAudio.effects[name];
-  if (!source || audioSettings.se <= 0) return;
-  const effect = new Audio(source);
+  if ((!source && name !== "settlement") || audioSettings.se <= 0) return;
+  // 精算音は共有Audioを使い、毎回の生成・読み込み遅延を避ける。
+  const effect = name === "settlement" ? gameAudio.settlement : new Audio(source);
+  effect.pause();
+  effect.currentTime = 0;
   effect.volume = audioSettings.se;
   effect.preload = "auto";
   activeGameEffects.add(effect);
-  effect.addEventListener("ended", () => activeGameEffects.delete(effect), { once:true });
+  effect.onended = () => activeGameEffects.delete(effect);
   effect.play().catch(error => {
     activeGameEffects.delete(effect);
     console.info("Sound effect playback was blocked:", error);
