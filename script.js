@@ -2148,12 +2148,12 @@ function formatFerryDuration(minutes){
  return hours?("約"+hours+"時間"+(mins?mins+"分":"")):("約"+mins+"分");
 }
 function renderFerryRouteDirectory(){
- const regions=["北海道","東北","関東","東海","北陸","近畿","中国","四国","九州","沖縄"];
+ const regions=["北海道","東北","関東","中部","東海","北陸","近畿","中国","四国","九州","沖縄"];
  const ferryRoutes=transportRoutes.filter(route=>route.type==="ferry");
  const groups=new Map(regions.map(region=>[region,[]]));
  ferryRoutes.forEach(route=>{
   const first=transportNodes.find(node=>node.id===route.stops?.[0]);
-  const region=first?.region||"その他";
+  const region=first?.prefecture==="沖縄県"?"沖縄":(first?.region||"その他");
   if(!groups.has(region))groups.set(region,[]);
   const service=transportServices.find(item=>item.kind==="ferry"&&item.routeId===route.id&&item.direction!=="back")||
    transportServices.find(item=>item.kind==="ferry"&&item.routeId===route.id);
