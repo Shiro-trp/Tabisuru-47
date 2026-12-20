@@ -637,6 +637,7 @@ updateResumeButton();
 let transportNodes = [];
 let transportRoutes = [];
 let transportServices = [];
+let transportServicesData = {};
 const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-13")
   .then(response => {
     if (!response.ok) throw new Error("交通データを読み込めませんでした");
@@ -657,6 +658,7 @@ const transportServicesReady = fetch("data/transport-services.json?v=20261220-14
     return response.json();
   })
   .then(data => {
+    transportServicesData = data;
     transportServices = Array.isArray(data.services) ? data.services : [];
     return transportServices;
   })
@@ -1332,24 +1334,33 @@ function serviceDirection(service) {
 function serviceDirectionLabel(service) {
   return serviceDirection(service)==="out"?"下り・方面A":"上り・方面B";
 }
+function routeBaseIntervalMinutes(service) {
+  const direction=serviceDirection(service),schedule=transportServicesData?.routeSchedules?.[String(service.routeId||service.id)+"_"+direction];
+  const configured=Number(schedule?.baseIntervalMinutes);
+  if(Number.isFinite(configured)&&configured>0)return configured;
+  const peers=transportServices.filter(item=>(item.routeId||item.id)===(service.routeId||service.id)&&serviceDirection(item)===direction&&serviceMode(item)===serviceMode(service));
+  const intervals=peers.map(item=>Number(item.intervalMinutes)).filter(value=>Number.isFinite(value)&&value>0);
+  return intervals.length?Math.min(...intervals):serviceIntervalMinutes(service,0);
+}
+function servicePatternPeers(service) {
+  return transportServices.filter(item=>(item.routeId||item.id)===(service.routeId||service.id)&&serviceDirection(item)===serviceDirection(service)&&serviceMode(item)===serviceMode(service)&&(item.stops||[])[0]===(service.stops||[])[0]&&!(item.startOffsetMinutes!==undefined&&item.startOffsetMinutes!==null&&item.startOffsetMinutes!==""));
+}
 function serviceStartOffset(service) {
-  // 分割済み区間サービスや個別指定の時刻は、その設定を優先する。
-  if(service.startOffsetMinutes!==undefined&&service.startOffsetMinutes!==null&&service.startOffsetMinutes!=="") {
-    return Number(service.startOffsetMinutes)||0;
-  }
-  // 同一路線・同方向に複数の運行系統がある場合、発車位相をずらして同時刻発車を防ぐ。
-  const peers=transportServices
-    .filter(item=>(item.routeId||item.id)===(service.routeId||service.id)
-      &&serviceDirection(item)===serviceDirection(service)
-      &&serviceMode(item)===serviceMode(service)
-      &&!(item.startOffsetMinutes!==undefined&&item.startOffsetMinutes!==null&&item.startOffsetMinutes!==""))
-    .slice()
-    .sort((a,b)=>String(a.id).localeCompare(String(b.id),"ja"));
-  if(peers.length<2)return 0;
-  const index=peers.findIndex(item=>item.id===service.id);
-  if(index<0)return 0;
-  const headway=serviceIntervalMinutes(service,0);
-  return Math.round(headway*index/peers.length);
+  if(service.startOffsetMinutes!==undefined&&service.startOffsetMinutes!==null&&service.startOffsetMinutes!=="")return Number(service.startOffsetMinutes)||0;
+  const peers=servicePatternPeers(service).slice().sort((a,b)=>String(a.id).localeCompare(String(b.id),"ja")),interval=serviceIntervalMinutes(service,0),base=routeBaseIntervalMinutes(service);
+  if(interval>base)return Math.max(0,interval-base);
+  const frequent=peers.filter(item=>serviceIntervalMinutes(item,0)<=base),index=frequent.findIndex(item=>item.id===service.id);
+  return frequent.length>1?Math.round(base*Math.max(0,index)/frequent.length):0;
+}
+function isRouteDepartureSlotTakenByLongerService(service,departure) {
+  const base=routeBaseIntervalMinutes(service),peers=servicePatternPeers(service);
+  return peers.some(other=>{
+    const otherInterval=serviceIntervalMinutes(other,0);
+    if(other.id===service.id||otherInterval<=base||otherInterval<=serviceIntervalMinutes(service,0))return false;
+    const otherOffset=other.startOffsetMinutes!==undefined&&other.startOffsetMinutes!==null&&other.startOffsetMinutes!==""?Number(other.startOffsetMinutes)||0:otherInterval-base;
+    const first=Math.floor(departure/1440)*1440+serviceStartMinute(other)+otherOffset,delta=departure-first;
+    return delta>=0&&Math.abs(delta/otherInterval-Math.round(delta/otherInterval))<0.0001;
+  });
 }
 function serviceStartMinute(service) {
  const type=serviceMode(service);if(type==="shinkansen")return 360;if(type==="bus")return 330;return 300;
@@ -1392,7 +1403,8 @@ function getNextDeparture(service,fromIndex,nowMinutes) {
    }
   }else{
    const index=Math.max(0,Math.ceil((nowMinutes-first)/interval));
-   const departure=first+index*interval;
+   let departure=first+index*interval;
+   while(departure<=last&&isRouteDepartureSlotTakenByLongerService(service,departure))departure+=interval;
    if(departure<=last&&departure>=nowMinutes&&getMaxServiceStopIndex(service,fromIndex,departure)>fromIndex)
     return {departure,waitMinutes:departure-nowMinutes,interval,operatingDays};
   }
