@@ -1,6 +1,6 @@
 {
-  "version": 5,
-  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。 離島フェリーターミナルへの接続バスおよび宮古〜多良間航路を追加。 広島・福岡ハブ空港を中心に航空便を整理し、快速エアポート・鳴門方面直通列車・神戸〜鳴門高速バス・小豆島フェリーを追加。 快速エアポート・鳴門線直通・神戸三宮〜高速鳴門バス・小豆島土庄港フェリーの停車駅を実際の接続に合わせて修正。 成田線・成田エクスプレスと成田空港ハブ発着の国内線を追加。 成田エクスプレスの新宿・横浜方面直通系統を追加し、旧重複アクセス経路を整理。",
+  "version": 6,
+  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。 離島フェリーターミナルへの接続バスおよび宮古〜多良間航路を追加。 広島・福岡ハブ空港を中心に航空便を整理し、快速エアポート・鳴門方面直通列車・神戸〜鳴門高速バス・小豆島フェリーを追加。 快速エアポート・鳴門線直通・神戸三宮〜高速鳴門バス・小豆島土庄港フェリーの停車駅を実際の接続に合わせて修正。 成田線・成田エクスプレスと成田空港ハブ発着の国内線を追加。 成田エクスプレスの新宿・横浜方面直通系統を追加し、旧重複アクセス経路を整理。 列車種別を普通・快速・新快速・快速エアポート・特急・寝台特急・新幹線に整理し、区間運転は普通列車として統合。サンライズ瀬戸・出雲を唯一の夜行列車として追加。",
   "services": [
     {
       "id": "shinetsu-out-local",
@@ -35,8 +35,8 @@
     {
       "id": "shinetsu-short-out",
       "routeId": "shinetsu",
-      "name": "新潟駅発・東三条駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "新潟駅発・東三条駅行（普通）",
+      "kind": "local",
       "stops": [
         "niigata-sta",
         "niitsu-sta",
@@ -99,8 +99,8 @@
     {
       "id": "uetsu-short-out",
       "routeId": "uetsu",
-      "name": "新津駅発・あつみ温泉駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "新津駅発・あつみ温泉駅行（普通）",
+      "kind": "local",
       "stops": [
         "niitsu-sta",
         "shibata-sta",
@@ -288,8 +288,8 @@
     {
       "id": "hokkaido-hakodate-short-out",
       "routeId": "hokkaido-hakodate",
-      "name": "函館駅発・ニセコ駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "函館駅発・ニセコ駅行（普通）",
+      "kind": "local",
       "stops": [
         "hakodate-sta",
         "shin-hakodate-hokuto-sta",
@@ -399,8 +399,8 @@
     {
       "id": "hokkaido-nemuro-short-out",
       "routeId": "hokkaido-nemuro",
-      "name": "新得駅発・釧路駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "新得駅発・釧路駅行（普通）",
+      "kind": "local",
       "stops": [
         "shintoku-sta",
         "obihiro-sta",
@@ -461,8 +461,8 @@
     {
       "id": "hokkaido-sekihoku-short-out",
       "routeId": "hokkaido-sekihoku",
-      "name": "旭川駅発・北見駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "旭川駅発・北見駅行（普通）",
+      "kind": "local",
       "stops": [
         "asahikawa-sta",
         "engaru-sta",
@@ -523,8 +523,8 @@
     {
       "id": "hokkaido-senmou-short-out",
       "routeId": "hokkaido-senmou",
-      "name": "釧路駅発・知床斜里駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "釧路駅発・知床斜里駅行（普通）",
+      "kind": "local",
       "stops": [
         "kushiro-sta",
         "mashu-sta",
@@ -557,8 +557,8 @@
     {
       "id": "tohoku-mainline-short-out",
       "routeId": "tohoku-mainline",
-      "name": "盛岡駅発・一ノ関駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "盛岡駅発・一ノ関駅行（普通）",
+      "kind": "local",
       "stops": [
         "iwate-morioka-sta",
         "hanamaki-sta",
@@ -571,8 +571,8 @@
     {
       "id": "ou-mainline-short-out",
       "routeId": "ou-mainline",
-      "name": "青森駅発・大曲駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "青森駅発・大曲駅行（普通）",
+      "kind": "local",
       "stops": [
         "aomori-sta",
         "shin-aomori-sta",
@@ -804,8 +804,8 @@
     {
       "id": "rikuu-east-short-out",
       "routeId": "rikuu-east",
-      "name": "古川駅発・赤倉温泉駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "古川駅発・赤倉温泉駅行（普通）",
+      "kind": "local",
       "stops": [
         "furukawa-sta",
         "naruko-onsen-sta",
@@ -864,8 +864,8 @@
     {
       "id": "uetsu-tohoku-short-out",
       "routeId": "uetsu",
-      "name": "秋田駅発・酒田駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "秋田駅発・酒田駅行（普通）",
+      "kind": "local",
       "stops": [
         "akita-sta",
         "rail-1121450",
@@ -924,8 +924,8 @@
     {
       "id": "joban-line-short-out",
       "routeId": "joban-line",
-      "name": "仙台駅発・いわき駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "仙台駅発・いわき駅行（普通）",
+      "kind": "local",
       "stops": [
         "sendai-sta",
         "soma-sta",
@@ -990,8 +990,8 @@
     {
       "id": "chuo-kanto-short-out",
       "routeId": "chuo-kanto",
-      "name": "東京駅発・石和温泉駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "東京駅発・石和温泉駅行（普通）",
+      "kind": "local",
       "stops": [
         "tokyo-sta",
         "shinjuku-sta",
@@ -1041,8 +1041,8 @@
     {
       "id": "joban-kanto-short-out",
       "routeId": "joban-kanto",
-      "name": "東京駅発・我孫子駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "東京駅発・我孫子駅行（普通）",
+      "kind": "local",
       "stops": [
         "tokyo-sta",
         "ueno-sta",
@@ -1175,8 +1175,8 @@
     {
       "id": "takayama-line-short-out",
       "routeId": "takayama-line",
-      "name": "岐阜駅発・高山駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "岐阜駅発・高山駅行（普通）",
+      "kind": "local",
       "stops": [
         "gifu-sta",
         "mino-ota-sta",
@@ -1284,8 +1284,8 @@
     {
       "id": "kansai-airport-access-short-out",
       "routeId": "kansai-airport-access",
-      "name": "大阪駅発・りんくうタウン駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "大阪駅発・りんくうタウン駅行（普通）",
+      "kind": "local",
       "stops": [
         "osaka-sta",
         "rail-1162626",
@@ -1296,8 +1296,8 @@
     {
       "id": "sanin-line-short-out",
       "routeId": "sanin-line",
-      "name": "京都駅発・安来駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "京都駅発・安来駅行（普通）",
+      "kind": "local",
       "stops": [
         "kyoto-sta",
         "kameoka-sta",
@@ -1397,8 +1397,8 @@
     {
       "id": "kotoku-line-short-out",
       "routeId": "kotoku-line",
-      "name": "高松駅発・板野駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "高松駅発・板野駅行（普通）",
+      "kind": "local",
       "stops": [
         "takamatsu-sta",
         "rail-1180214",
@@ -1409,8 +1409,8 @@
     {
       "id": "yosan-line-short-out",
       "routeId": "yosan-line",
-      "name": "高松駅発・新居浜駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "高松駅発・新居浜駅行（普通）",
+      "kind": "local",
       "stops": [
         "takamatsu-sta",
         "rail-1180609",
@@ -1425,8 +1425,8 @@
     {
       "id": "dosan-line-short-out",
       "routeId": "dosan-line",
-      "name": "多度津駅発・土佐山田駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "多度津駅発・土佐山田駅行（普通）",
+      "kind": "local",
       "stops": [
         "tadotsu-sta",
         "rail-1180111",
@@ -1439,8 +1439,8 @@
     {
       "id": "kagoshima-mainline-short-out",
       "routeId": "kagoshima-mainline",
-      "name": "門司港駅発・玉名駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "門司港駅発・玉名駅行（普通）",
+      "kind": "local",
       "stops": [
         "rail-1190202",
         "kokura-sta",
@@ -1517,8 +1517,8 @@
     {
       "id": "nippo-line-short-out",
       "routeId": "nippo-line",
-      "name": "小倉駅発・延岡駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "小倉駅発・延岡駅行（普通）",
+      "kind": "local",
       "stops": [
         "kokura-sta",
         "yukuhashi-sta",
@@ -1567,8 +1567,8 @@
     {
       "id": "hohi-line-short-out",
       "routeId": "hohi-line",
-      "name": "熊本駅発・豊後荻駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "熊本駅発・豊後荻駅行（普通）",
+      "kind": "local",
       "stops": [
         "kumamoto-sta",
         "aso-sta",
@@ -1620,8 +1620,8 @@
     {
       "id": "nagasaki-line-short-out",
       "routeId": "nagasaki-line",
-      "name": "鳥栖駅発・湯江駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "鳥栖駅発・湯江駅行（普通）",
+      "kind": "local",
       "stops": [
         "tosu-sta",
         "rail-1190504",
@@ -1665,8 +1665,8 @@
     {
       "id": "sasebo-line-short-out",
       "routeId": "sasebo-line",
-      "name": "江北（佐賀）駅発・三河内駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "江北（佐賀）駅発・三河内駅行（普通）",
+      "kind": "local",
       "stops": [
         "rail-1190512",
         "takeo-onsen-sta",
@@ -1726,8 +1726,8 @@
     {
       "id": "utsunomiya-line-kanto-short-out",
       "routeId": "tohoku-mainline",
-      "name": "東京駅発・小山駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "東京駅発・小山駅行（普通）",
+      "kind": "local",
       "stops": [
         "tokyo-sta",
         "omiya-sta",
@@ -1772,8 +1772,8 @@
     {
       "id": "ryomo-line-short-out",
       "routeId": "ryomo-line",
-      "name": "小山駅発・足利駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "小山駅発・足利駅行（普通）",
+      "kind": "local",
       "stops": [
         "oyama-sta",
         "tochigi-sta",
@@ -1813,8 +1813,8 @@
     {
       "id": "tobu-isesaki-short-out",
       "routeId": "tobu-isesaki",
-      "name": "浅草駅発・春日部駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "浅草駅発・春日部駅行（普通）",
+      "kind": "local",
       "stops": [
         "asakusa-sta",
         "kitasenju-sta",
@@ -1851,8 +1851,8 @@
     {
       "id": "tobu-noda-short-out",
       "routeId": "tobu-noda",
-      "name": "大宮駅発・流山おおたかの森駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "大宮駅発・流山おおたかの森駅行（普通）",
+      "kind": "local",
       "stops": [
         "omiya-sta",
         "kasukabe-sta",
@@ -1959,8 +1959,8 @@
     {
       "id": "mito-line-short-out",
       "routeId": "mito-line",
-      "name": "小山駅発・友部駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "小山駅発・友部駅行（普通）",
+      "kind": "local",
       "stops": [
         "oyama-sta",
         "shimodate-sta",
@@ -2021,8 +2021,8 @@
     {
       "id": "uchibo-line-short-out",
       "routeId": "uchibo-line",
-      "name": "千葉駅発・館山駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "千葉駅発・館山駅行（普通）",
+      "kind": "local",
       "stops": [
         "chiba-sta",
         "kisarazu-sta",
@@ -2085,8 +2085,8 @@
     {
       "id": "yokosuka-line-short-out",
       "routeId": "yokosuka-line",
-      "name": "東京駅発・大船駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "東京駅発・大船駅行（普通）",
+      "kind": "local",
       "stops": [
         "tokyo-sta",
         "shinagawa-sta",
@@ -2172,8 +2172,8 @@
     {
       "id": "tobu-kinugawa-aizu-short-out",
       "routeId": "tobu-kinugawa-aizu",
-      "name": "日光駅発・会津高原尾瀬口駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "日光駅発・会津高原尾瀬口駅行（普通）",
+      "kind": "local",
       "stops": [
         "nikko-sta",
         "kinugawa-onsen-sta",
@@ -2370,8 +2370,8 @@
     {
       "id": "nanao-line-short-out",
       "routeId": "nanao-line",
-      "name": "金沢駅発・南羽咋駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "金沢駅発・南羽咋駅行（普通）",
+      "kind": "local",
       "stops": [
         "kanazawa-sta",
         "tsubata-sta",
@@ -2428,8 +2428,8 @@
     {
       "id": "chuo-tokai-short-out",
       "routeId": "chuo-tokai",
-      "name": "名古屋駅発・中津川駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "名古屋駅発・中津川駅行（普通）",
+      "kind": "local",
       "stops": [
         "nagoya-sta",
         "rail-1141107",
@@ -2546,8 +2546,8 @@
     {
       "id": "mie-kansai-line-short-out",
       "routeId": "mie-kansai-line",
-      "name": "名古屋駅発・伊賀上野駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "名古屋駅発・伊賀上野駅行（普通）",
+      "kind": "local",
       "stops": [
         "nagoya-sta",
         "rail-1150808",
@@ -2592,8 +2592,8 @@
     {
       "id": "mie-kisei-line-short-out",
       "routeId": "mie-kisei-line",
-      "name": "亀山（三重）駅発・紀伊長島駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "亀山（三重）駅発・紀伊長島駅行（普通）",
+      "kind": "local",
       "stops": [
         "rail-1150818",
         "tsu-sta",
@@ -2723,8 +2723,8 @@
     {
       "id": "nara-wakayama-line-short-out",
       "routeId": "nara-wakayama-line",
-      "name": "王寺駅発・吉野口駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "王寺駅発・吉野口駅行（普通）",
+      "kind": "local",
       "stops": [
         "rail-1160708",
         "rail-1163613",
@@ -2787,8 +2787,8 @@
     {
       "id": "wakayama-kisei-line-short-out",
       "routeId": "mie-kisei-line",
-      "name": "和歌山駅発・白浜駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "和歌山駅発・白浜駅行（普通）",
+      "kind": "local",
       "stops": [
         "wakayama-sta",
         "rail-1163938",
@@ -2890,8 +2890,8 @@
     {
       "id": "tokaido-sanyo-mainline-short-out",
       "routeId": "tokaido-sanyo-mainline",
-      "name": "東京駅発・名古屋駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "東京駅発・名古屋駅行（普通）",
+      "kind": "local",
       "stops": [
         "tokyo-sta",
         "shinagawa-sta",
@@ -2971,8 +2971,8 @@
     {
       "id": "kishin-line-short-out",
       "routeId": "kishin-line",
-      "name": "姫路駅発・津山駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "姫路駅発・津山駅行（普通）",
+      "kind": "local",
       "stops": [
         "himeji-sta",
         "rail-1163312",
@@ -3079,8 +3079,8 @@
     {
       "id": "yamaguchi-line-short-out",
       "routeId": "yamaguchi-line",
-      "name": "新山口駅発・津和野駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "新山口駅発・津和野駅行（普通）",
+      "kind": "local",
       "stops": [
         "shin-yamaguchi-sta",
         "yamaguchi-sta",
@@ -3179,8 +3179,8 @@
     {
       "id": "yosan-line-west-short-out",
       "routeId": "yosan-line",
-      "name": "松山駅発・伊予西条駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "松山駅発・伊予西条駅行（普通）",
+      "kind": "local",
       "stops": [
         "matsuyama-sta",
         "iyo-ozu-sta"
@@ -3238,8 +3238,8 @@
     {
       "id": "hita-line-game-short-out",
       "routeId": "hita-line-game",
-      "name": "大分駅発・日田駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "大分駅発・日田駅行（普通）",
+      "kind": "local",
       "stops": [
         "oita-sta",
         "yufuin-area",
@@ -3358,8 +3358,8 @@
     {
       "id": "ainokaze-toyama-short-out",
       "routeId": "ainokaze-toyama",
-      "name": "倶利伽羅駅発・魚津駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "倶利伽羅駅発・魚津駅行（普通）",
+      "kind": "local",
       "stops": [
         "kurikara-sta",
         "takaoka-sta",
@@ -3401,8 +3401,8 @@
     {
       "id": "hapi-line-fukui-short-out",
       "routeId": "hapi-line-fukui",
-      "name": "敦賀駅発・福井駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "敦賀駅発・福井駅行（普通）",
+      "kind": "local",
       "stops": [
         "tsuruga-sta",
         "takefu-sta",
@@ -3440,8 +3440,8 @@
     {
       "id": "jr-hokuriku-mainline-short-out",
       "routeId": "jr-hokuriku-mainline",
-      "name": "米原駅発・新疋田駅行（区間運転）",
-      "kind": "short-turn",
+      "name": "米原駅発・新疋田駅行（普通）",
+      "kind": "local",
       "stops": [
         "rail-100215",
         "rail-1141510",
@@ -3707,7 +3707,7 @@
       "id": "hayabusa-down",
       "routeId": "tohoku-shinkansen-full",
       "name": "東京駅発・新青森駅行（はやぶさ）",
-      "kind": "shinkansen-express",
+      "kind": "shinkansen",
       "stops": [
         "tokyo-sta",
         "omiya-sta",
@@ -3723,7 +3723,7 @@
       "id": "hayabusa-up",
       "routeId": "tohoku-shinkansen-full",
       "name": "新青森駅発・東京駅行（はやぶさ）",
-      "kind": "shinkansen-express",
+      "kind": "shinkansen",
       "stops": [
         "shin-aomori-sta",
         "hachinohe-sta",
@@ -3739,7 +3739,7 @@
       "id": "yamabiko-down",
       "routeId": "tohoku-shinkansen-full",
       "name": "東京駅発・盛岡駅行（やまびこ）",
-      "kind": "shinkansen-rapid",
+      "kind": "shinkansen",
       "stops": [
         "tokyo-sta",
         "omiya-sta",
@@ -3759,7 +3759,7 @@
       "id": "yamabiko-up",
       "routeId": "tohoku-shinkansen-full",
       "name": "盛岡駅発・東京駅行（やまびこ）",
-      "kind": "shinkansen-rapid",
+      "kind": "shinkansen",
       "stops": [
         "iwate-morioka-sta",
         "kitakami-sta",
@@ -3779,7 +3779,7 @@
       "id": "nasuno-down",
       "routeId": "tohoku-shinkansen-full",
       "name": "東京駅発・郡山駅行（なすの）",
-      "kind": "shinkansen-local",
+      "kind": "shinkansen",
       "stops": [
         "tokyo-sta",
         "omiya-sta",
@@ -3795,7 +3795,7 @@
       "id": "nasuno-up",
       "routeId": "tohoku-shinkansen-full",
       "name": "郡山駅発・東京駅行（なすの）",
-      "kind": "shinkansen-local",
+      "kind": "shinkansen",
       "stops": [
         "koriyama-sta",
         "shin-shirakawa-sta",
@@ -3811,7 +3811,7 @@
       "id": "nozomi-down",
       "routeId": "tokaido-sanyo-shinkansen-full",
       "name": "東京駅発・博多駅行（のぞみ）",
-      "kind": "shinkansen-express",
+      "kind": "shinkansen",
       "stops": [
         "tokyo-sta",
         "shinagawa-sta",
@@ -3830,7 +3830,7 @@
       "id": "nozomi-up",
       "routeId": "tokaido-sanyo-shinkansen-full",
       "name": "博多駅発・東京駅行（のぞみ）",
-      "kind": "shinkansen-express",
+      "kind": "shinkansen",
       "stops": [
         "hakata-sta",
         "kokura-sta",
@@ -3849,7 +3849,7 @@
       "id": "hikari-down",
       "routeId": "tokaido-sanyo-shinkansen-full",
       "name": "東京駅発・新大阪駅行（ひかり）",
-      "kind": "shinkansen-rapid",
+      "kind": "shinkansen",
       "stops": [
         "tokyo-sta",
         "shinagawa-sta",
@@ -3867,7 +3867,7 @@
       "id": "hikari-up",
       "routeId": "tokaido-sanyo-shinkansen-full",
       "name": "新大阪駅発・東京駅行（ひかり）",
-      "kind": "shinkansen-rapid",
+      "kind": "shinkansen",
       "stops": [
         "shin-osaka-sta",
         "kyoto-sta",
@@ -3885,7 +3885,7 @@
       "id": "kodama-down",
       "routeId": "tokaido-sanyo-shinkansen-full",
       "name": "東京駅発・名古屋駅行（こだま）",
-      "kind": "shinkansen-local",
+      "kind": "shinkansen",
       "stops": [
         "tokyo-sta",
         "shinagawa-sta",
@@ -3905,7 +3905,7 @@
       "id": "kodama-up",
       "routeId": "tokaido-sanyo-shinkansen-full",
       "name": "名古屋駅発・東京駅行（こだま）",
-      "kind": "shinkansen-local",
+      "kind": "shinkansen",
       "stops": [
         "nagoya-sta",
         "toyohashi-sta",
@@ -3925,7 +3925,7 @@
       "id": "kagayaki-down",
       "routeId": "hokuriku-shinkansen-full",
       "name": "東京駅発・敦賀駅行（かがやき）",
-      "kind": "shinkansen-express",
+      "kind": "shinkansen",
       "stops": [
         "tokyo-sta",
         "ueno-sta",
@@ -3943,7 +3943,7 @@
       "id": "kagayaki-up",
       "routeId": "hokuriku-shinkansen-full",
       "name": "敦賀駅発・東京駅行（かがやき）",
-      "kind": "shinkansen-express",
+      "kind": "shinkansen",
       "stops": [
         "tsuruga-sta",
         "fukui-sta",
@@ -3961,7 +3961,7 @@
       "id": "hakutaka-down",
       "routeId": "hokuriku-shinkansen-full",
       "name": "東京駅発・敦賀駅行（はくたか）",
-      "kind": "shinkansen-rapid",
+      "kind": "shinkansen",
       "stops": [
         "tokyo-sta",
         "ueno-sta",
@@ -3989,7 +3989,7 @@
       "id": "hakutaka-up",
       "routeId": "hokuriku-shinkansen-full",
       "name": "敦賀駅発・東京駅行（はくたか）",
-      "kind": "shinkansen-rapid",
+      "kind": "shinkansen",
       "stops": [
         "tsuruga-sta",
         "echizen-takefu-sta",
@@ -4017,7 +4017,7 @@
       "id": "asama-down",
       "routeId": "hokuriku-shinkansen-full",
       "name": "東京駅発・長野駅行（あさま）",
-      "kind": "shinkansen-local",
+      "kind": "shinkansen",
       "stops": [
         "tokyo-sta",
         "ueno-sta",
@@ -4035,7 +4035,7 @@
       "id": "asama-up",
       "routeId": "hokuriku-shinkansen-full",
       "name": "長野駅発・東京駅行（あさま）",
-      "kind": "shinkansen-local",
+      "kind": "shinkansen",
       "stops": [
         "nagano-sta",
         "ueda-sta",
@@ -4053,7 +4053,7 @@
       "id": "tsurugi-down",
       "routeId": "hokuriku-shinkansen-full",
       "name": "富山駅発・敦賀駅行（つるぎ）",
-      "kind": "shinkansen-local",
+      "kind": "shinkansen",
       "stops": [
         "toyama-sta",
         "kanazawa-sta",
@@ -4070,7 +4070,7 @@
       "id": "tsurugi-up",
       "routeId": "hokuriku-shinkansen-full",
       "name": "敦賀駅発・富山駅行（つるぎ）",
-      "kind": "shinkansen-local",
+      "kind": "shinkansen",
       "stops": [
         "tsuruga-sta",
         "echizen-takefu-sta",
@@ -4087,7 +4087,7 @@
       "id": "mizuho-down",
       "routeId": "kyushu-shinkansen-full",
       "name": "博多駅発・鹿児島中央駅行（みずほ）",
-      "kind": "shinkansen-express",
+      "kind": "shinkansen",
       "stops": [
         "hakata-sta",
         "kumamoto-sta",
@@ -4100,7 +4100,7 @@
       "id": "mizuho-up",
       "routeId": "kyushu-shinkansen-full",
       "name": "鹿児島中央駅発・博多駅行（みずほ）",
-      "kind": "shinkansen-express",
+      "kind": "shinkansen",
       "stops": [
         "kagoshima-chuo-sta",
         "kumamoto-sta",
@@ -4113,7 +4113,7 @@
       "id": "sakura-down",
       "routeId": "kyushu-shinkansen-full",
       "name": "博多駅発・鹿児島中央駅行（さくら）",
-      "kind": "shinkansen-rapid",
+      "kind": "shinkansen",
       "stops": [
         "hakata-sta",
         "shin-tosu-sta",
@@ -4128,7 +4128,7 @@
       "id": "sakura-up",
       "routeId": "kyushu-shinkansen-full",
       "name": "鹿児島中央駅発・博多駅行（さくら）",
-      "kind": "shinkansen-rapid",
+      "kind": "shinkansen",
       "stops": [
         "kagoshima-chuo-sta",
         "kumamoto-sta",
@@ -4143,7 +4143,7 @@
       "id": "tsubame-down",
       "routeId": "kyushu-shinkansen-full",
       "name": "博多駅発・熊本駅行（つばめ）",
-      "kind": "shinkansen-local",
+      "kind": "shinkansen",
       "stops": [
         "hakata-sta",
         "shin-tosu-sta",
@@ -4157,7 +4157,7 @@
       "id": "tsubame-up",
       "routeId": "kyushu-shinkansen-full",
       "name": "熊本駅発・博多駅行（つばめ）",
-      "kind": "shinkansen-local",
+      "kind": "shinkansen",
       "stops": [
         "kumamoto-sta",
         "kurume-sta",
@@ -4883,7 +4883,7 @@
       "id": "joetsu-toki-down",
       "routeId": "joetsu-shinkansen-full",
       "name": "東京駅発・新潟駅行（とき）",
-      "kind": "shinkansen-express",
+      "kind": "shinkansen",
       "stops": [
         "tokyo-sta",
         "omiya-sta",
@@ -4900,7 +4900,7 @@
       "id": "joetsu-toki-up",
       "routeId": "joetsu-shinkansen-full",
       "name": "新潟駅発・東京駅行（とき）",
-      "kind": "shinkansen-express",
+      "kind": "shinkansen",
       "stops": [
         "niigata-sta",
         "tsubamesanjo-sta",
@@ -4917,7 +4917,7 @@
       "id": "joetsu-tanigawa-down",
       "routeId": "joetsu-shinkansen-full",
       "name": "東京駅発・越後湯沢駅行（たにがわ）",
-      "kind": "shinkansen-local",
+      "kind": "shinkansen",
       "stops": [
         "tokyo-sta",
         "omiya-sta",
@@ -4931,7 +4931,7 @@
       "id": "joetsu-tanigawa-up",
       "routeId": "joetsu-shinkansen-full",
       "name": "越後湯沢駅発・東京駅行（たにがわ）",
-      "kind": "shinkansen-local",
+      "kind": "shinkansen",
       "stops": [
         "echigoyuzawa-sta",
         "takasaki-sta",
@@ -11387,7 +11387,7 @@
       "id": "rapid-airport-out",
       "routeId": "rapid-airport",
       "name": "小樽駅発・新千歳空港行（快速エアポート）",
-      "kind": "rapid",
+      "kind": "rapid-airport",
       "direction": "out",
       "stops": [
         "otaru-sta",
@@ -11403,7 +11403,7 @@
       "id": "rapid-airport-back",
       "routeId": "rapid-airport",
       "name": "新千歳空港発・小樽駅行（快速エアポート）",
-      "kind": "rapid",
+      "kind": "rapid-airport",
       "direction": "back",
       "stops": [
         "new-chitose-airport",
@@ -11924,6 +11924,136 @@
         "tokyo-sta",
         "yokohama-sta"
       ]
+    },
+    {
+      "id": "sunrise-seto-down",
+      "routeId": "sunrise-seto",
+      "name": "東京駅発・高松駅行（サンライズ瀬戸）",
+      "kind": "sleeper-express",
+      "stops": [
+        "tokyo-sta",
+        "yokohama-sta",
+        "atami-sta",
+        "shizuoka-sta",
+        "hamamatsu-sta",
+        "himeji-sta",
+        "okayama-sta",
+        "takamatsu-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 1440,
+      "departureTimes": [
+        "21:50"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sleeper": true
+    },
+    {
+      "id": "sunrise-seto-up",
+      "routeId": "sunrise-seto",
+      "name": "高松駅発・東京駅行（サンライズ瀬戸）",
+      "kind": "sleeper-express",
+      "stops": [
+        "takamatsu-sta",
+        "okayama-sta",
+        "himeji-sta",
+        "hamamatsu-sta",
+        "shizuoka-sta",
+        "atami-sta",
+        "yokohama-sta",
+        "tokyo-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 1440,
+      "departureTimes": [
+        "21:26"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sleeper": true
+    },
+    {
+      "id": "sunrise-izumo-down",
+      "routeId": "sunrise-izumo",
+      "name": "東京駅発・出雲市駅行（サンライズ出雲）",
+      "kind": "sleeper-express",
+      "stops": [
+        "tokyo-sta",
+        "yokohama-sta",
+        "atami-sta",
+        "shizuoka-sta",
+        "hamamatsu-sta",
+        "himeji-sta",
+        "okayama-sta",
+        "kurashiki-sta",
+        "yonago-sta",
+        "matsue-sta",
+        "izumoshi-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 1440,
+      "departureTimes": [
+        "21:50"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sleeper": true
+    },
+    {
+      "id": "sunrise-izumo-up",
+      "routeId": "sunrise-izumo",
+      "name": "出雲市駅発・東京駅行（サンライズ出雲）",
+      "kind": "sleeper-express",
+      "stops": [
+        "izumoshi-sta",
+        "matsue-sta",
+        "yonago-sta",
+        "kurashiki-sta",
+        "okayama-sta",
+        "himeji-sta",
+        "hamamatsu-sta",
+        "shizuoka-sta",
+        "atami-sta",
+        "yokohama-sta",
+        "tokyo-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 1440,
+      "departureTimes": [
+        "18:57"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sleeper": true
     }
   ],
   "routeSchedules": {
@@ -13709,6 +13839,18 @@
     },
     "narita-express-yokohama_back": {
       "baseIntervalMinutes": 60
+    },
+    "sunrise-seto_out": {
+      "baseIntervalMinutes": 1440
+    },
+    "sunrise-seto_back": {
+      "baseIntervalMinutes": 1440
+    },
+    "sunrise-izumo_out": {
+      "baseIntervalMinutes": 1440
+    },
+    "sunrise-izumo_back": {
+      "baseIntervalMinutes": 1440
     }
   }
 }
