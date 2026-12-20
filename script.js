@@ -1087,7 +1087,7 @@ function renderLotteryScreen(resultMessage=""){
   demoGame.money+=result.prize;
   demoGame.lastLotteryResult={...result,drawnAt:gameDateKey()};
   if(!result.prize)playGameEffect("lose");
-  else if(result.rank==="1等"||result.rank==="2等")playGameEffect("bigachieve");
+  else if(result.prize>=100000)playGameEffect("bigachieve");
   else playGameEffect("smallachieve");
   saveCurrentTrip();
   renderLotteryScreen();
