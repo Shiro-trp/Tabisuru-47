@@ -14496,7 +14496,7 @@
     {
       "id": "kagayaki-kanazawa-down",
       "routeId": "hokuriku-shinkansen-full",
-      "name": "東京駅発・kanazawa-sta行（かがやき）",
+      "name": "東京駅発・金沢駅行（かがやき）",
       "kind": "shinkansen",
       "stops": [
         "tokyo-sta",
@@ -14515,7 +14515,7 @@
     {
       "id": "kagayaki-kanazawa-up",
       "routeId": "hokuriku-shinkansen-full",
-      "name": "kanazawa-sta発・東京駅行（かがやき）",
+      "name": "金沢駅発・東京駅行（かがやき）",
       "kind": "shinkansen",
       "stops": [
         "kanazawa-sta",
@@ -14534,7 +14534,7 @@
     {
       "id": "hikari-nagoya-down",
       "routeId": "tokaido-sanyo-shinkansen-full",
-      "name": "東京駅発・nagoya-sta行（ひかり）",
+      "name": "東京駅発・名古屋駅行（ひかり）",
       "kind": "shinkansen",
       "stops": [
         "tokyo-sta",
@@ -14546,13 +14546,13 @@
       "direction": "down",
       "intervalMinutes": 60,
       "shinkansenType": "short-turn",
-      "startOffsetMinutes": 20,
+      "startOffsetMinutes": 2,
       "displayName": "ひかり"
     },
     {
       "id": "hikari-nagoya-up",
       "routeId": "tokaido-sanyo-shinkansen-full",
-      "name": "nagoya-sta発・東京駅行（ひかり）",
+      "name": "名古屋駅発・東京駅行（ひかり）",
       "kind": "shinkansen",
       "stops": [
         "nagoya-sta",
@@ -14564,13 +14564,13 @@
       "direction": "up",
       "intervalMinutes": 60,
       "shinkansenType": "short-turn",
-      "startOffsetMinutes": 20,
+      "startOffsetMinutes": 2,
       "displayName": "ひかり"
     },
     {
       "id": "hikari-okayama-down",
       "routeId": "tokaido-sanyo-shinkansen-full",
-      "name": "東京駅発・okayama-sta行（ひかり）",
+      "name": "東京駅発・岡山駅行（ひかり）",
       "kind": "shinkansen",
       "stops": [
         "tokyo-sta",
@@ -14584,13 +14584,13 @@
       "direction": "down",
       "intervalMinutes": 60,
       "shinkansenType": "short-turn",
-      "startOffsetMinutes": 35,
+      "startOffsetMinutes": 22,
       "displayName": "ひかり"
     },
     {
       "id": "hikari-okayama-up",
       "routeId": "tokaido-sanyo-shinkansen-full",
-      "name": "okayama-sta発・東京駅行（ひかり）",
+      "name": "岡山駅発・東京駅行（ひかり）",
       "kind": "shinkansen",
       "stops": [
         "okayama-sta",
@@ -14604,13 +14604,13 @@
       "direction": "up",
       "intervalMinutes": 60,
       "shinkansenType": "short-turn",
-      "startOffsetMinutes": 35,
+      "startOffsetMinutes": 22,
       "displayName": "ひかり"
     },
     {
       "id": "hikari-hiroshima-down",
       "routeId": "tokaido-sanyo-shinkansen-full",
-      "name": "東京駅発・hiroshima-sta行（ひかり）",
+      "name": "東京駅発・広島駅行（ひかり）",
       "kind": "shinkansen",
       "stops": [
         "tokyo-sta",
@@ -14624,13 +14624,13 @@
       "direction": "down",
       "intervalMinutes": 60,
       "shinkansenType": "short-turn",
-      "startOffsetMinutes": 50,
+      "startOffsetMinutes": 42,
       "displayName": "ひかり"
     },
     {
       "id": "hikari-hiroshima-up",
       "routeId": "tokaido-sanyo-shinkansen-full",
-      "name": "hiroshima-sta発・東京駅行（ひかり）",
+      "name": "広島駅発・東京駅行（ひかり）",
       "kind": "shinkansen",
       "stops": [
         "hiroshima-sta",
@@ -14644,7 +14644,7 @@
       "direction": "up",
       "intervalMinutes": 60,
       "shinkansenType": "short-turn",
-      "startOffsetMinutes": 50,
+      "startOffsetMinutes": 42,
       "displayName": "ひかり"
     }
   ],
