@@ -1,6 +1,6 @@
 {
-  "version": 8,
-  "note": "ver.0.4.5: generic filler, duplicate and cross-region mismatched products removed. Three prefecture-wide specialties per prefecture; up to two location-exclusive products per shop. Niigata regional catalog expanded with Nagaoka, Tsubame-Sanjo, and Murakami specialties.",
+  "version": 9,
+  "note": "v0.4.6 nationwide deduplication: removed same-specialty duplicate listings and generic assortment variants; retained prefecture-wide and shop-exclusive limits.",
   "prefectures": [
     "北海道",
     "青森県",
@@ -4035,7 +4035,7 @@
     {
       "id": "souvenir-150",
       "prefecture": "秋田県",
-      "name": "角館限定 もろこし詰め合わせ",
+      "name": "角館限定 唐土（もろこし）",
       "category": "銘菓・名産品",
       "description": "角館お土産処でのみ購入できる、秋田県の地域限定商品。",
       "price": 1600,
@@ -4558,21 +4558,6 @@
       "rarity": "拠点限定"
     },
     {
-      "id": "souvenir-190",
-      "prefecture": "滋賀県",
-      "name": "彦根限定 クラブハリエ バームクーヘン",
-      "category": "銘菓・名産品",
-      "description": "彦根お土産処でのみ購入できる、滋賀県・彦根の地域限定商品。",
-      "price": 1600,
-      "shopId": "souvenir-shop-local-rail-1160102",
-      "nodeId": "rail-1160102",
-      "shopIds": [
-        "souvenir-shop-local-rail-1160102"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
       "id": "souvenir-191",
       "prefecture": "滋賀県",
       "name": "彦根限定 彦根とび太くんグッズ",
@@ -4714,21 +4699,6 @@
       "category": "銘菓・名産品",
       "description": "熊野古道お土産処でのみ購入できる、和歌山県・熊野古道の地域限定商品。",
       "price": 1600,
-      "shopId": "souvenir-shop-local-kumano-area",
-      "nodeId": "kumano-area",
-      "shopIds": [
-        "souvenir-shop-local-kumano-area"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
-      "id": "souvenir-201",
-      "prefecture": "和歌山県",
-      "name": "熊野古道限定 梅干し詰め合わせ",
-      "category": "銘菓・名産品",
-      "description": "熊野古道お土産処でのみ購入できる、和歌山県・熊野古道の地域限定商品。",
-      "price": 2800,
       "shopId": "souvenir-shop-local-kumano-area",
       "nodeId": "kumano-area",
       "shopIds": [
@@ -5263,42 +5233,12 @@
       "rarity": "拠点限定"
     },
     {
-      "id": "souvenir-737",
-      "prefecture": "青森県",
-      "name": "八戸限定 いちご煮缶詰",
-      "category": "拠点限定・記念品",
-      "description": "八戸お土産処でのみ購入できる、青森県・八戸の地域限定商品。",
-      "price": 3400,
-      "shopId": "souvenir-shop-region-hachinohe-sta",
-      "nodeId": "hachinohe-sta",
-      "shopIds": [
-        "souvenir-shop-region-hachinohe-sta"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
       "id": "souvenir-514",
       "prefecture": "岩手県",
       "name": "宮古限定 宮古鮭とば",
       "category": "地域限定・名産品",
       "description": "宮古お土産処でのみ購入できる、岩手県・宮古の地域限定商品。",
       "price": 900,
-      "shopId": "souvenir-shop-region-miyako-sta",
-      "nodeId": "miyako-sta",
-      "shopIds": [
-        "souvenir-shop-region-miyako-sta"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
-      "id": "souvenir-515",
-      "prefecture": "岩手県",
-      "name": "宮古限定 鮭とば",
-      "category": "地域限定・名産品",
-      "description": "宮古お土産処でのみ購入できる、岩手県・宮古の地域限定商品。",
-      "price": 2600,
       "shopId": "souvenir-shop-region-miyako-sta",
       "nodeId": "miyako-sta",
       "shopIds": [
@@ -5344,21 +5284,6 @@
       "category": "地域限定・名産品",
       "description": "大館お土産処でのみ購入できる、秋田県・大館の地域限定商品。",
       "price": 900,
-      "shopId": "souvenir-shop-region-odate-sta",
-      "nodeId": "odate-sta",
-      "shopIds": [
-        "souvenir-shop-region-odate-sta"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
-      "id": "souvenir-525",
-      "prefecture": "秋田県",
-      "name": "大館限定 比内地鶏きりたんぽセット",
-      "category": "地域限定・名産品",
-      "description": "大館お土産処でのみ購入できる、秋田県・大館の地域限定商品。",
-      "price": 2600,
       "shopId": "souvenir-shop-region-odate-sta",
       "nodeId": "odate-sta",
       "shopIds": [
@@ -5443,42 +5368,12 @@
       "rarity": "拠点限定"
     },
     {
-      "id": "souvenir-540",
-      "prefecture": "茨城県",
-      "name": "日立限定 あんこう鍋セット",
-      "category": "地域限定・名産品",
-      "description": "日立お土産処でのみ購入できる、茨城県・日立の地域限定商品。",
-      "price": 2600,
-      "shopId": "souvenir-shop-region-hitachi-sta",
-      "nodeId": "hitachi-sta",
-      "shopIds": [
-        "souvenir-shop-region-hitachi-sta"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
       "id": "souvenir-544",
       "prefecture": "栃木県",
       "name": "足利限定 足利古印最中",
       "category": "地域限定・名産品",
       "description": "足利お土産処でのみ購入できる、栃木県・足利の地域限定商品。",
       "price": 900,
-      "shopId": "souvenir-shop-region-ashikaga-sta",
-      "nodeId": "ashikaga-sta",
-      "shopIds": [
-        "souvenir-shop-region-ashikaga-sta"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
-      "id": "souvenir-545",
-      "prefecture": "栃木県",
-      "name": "足利限定 古印最中",
-      "category": "地域限定・名産品",
-      "description": "足利お土産処でのみ購入できる、栃木県・足利の地域限定商品。",
-      "price": 2600,
       "shopId": "souvenir-shop-region-ashikaga-sta",
       "nodeId": "ashikaga-sta",
       "shopIds": [
@@ -5610,7 +5505,7 @@
     {
       "id": "souvenir-569",
       "prefecture": "神奈川県",
-      "name": "小田原限定 小田原かまぼこ詰め合わせ",
+      "name": "小田原限定 小田原蒲鉾",
       "category": "地域限定・名産品",
       "description": "小田原お土産処でのみ購入できる、神奈川県・小田原の地域限定商品。",
       "price": 900,
@@ -5625,7 +5520,7 @@
     {
       "id": "souvenir-570",
       "prefecture": "神奈川県",
-      "name": "小田原限定 梅干し詰め合わせ",
+      "name": "小田原限定 曽我梅林の梅干し",
       "category": "地域限定・名産品",
       "description": "小田原お土産処でのみ購入できる、神奈川県・小田原の地域限定商品。",
       "price": 2600,
@@ -5698,21 +5593,6 @@
       "rarity": "拠点限定"
     },
     {
-      "id": "souvenir-580",
-      "prefecture": "富山県",
-      "name": "高岡限定 昆布じめ詰合せ",
-      "category": "地域限定・名産品",
-      "description": "高岡お土産処でのみ購入できる、富山県・高岡の地域限定商品。",
-      "price": 2600,
-      "shopId": "souvenir-shop-region-takaoka-sta",
-      "nodeId": "takaoka-sta",
-      "shopIds": [
-        "souvenir-shop-region-takaoka-sta"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
       "id": "souvenir-584",
       "prefecture": "石川県",
       "name": "小松限定 小松九谷焼もなか",
@@ -5728,42 +5608,12 @@
       "rarity": "拠点限定"
     },
     {
-      "id": "souvenir-585",
-      "prefecture": "石川県",
-      "name": "小松限定 九谷焼もなか",
-      "category": "地域限定・名産品",
-      "description": "小松お土産処でのみ購入できる、石川県・小松の地域限定商品。",
-      "price": 2600,
-      "shopId": "souvenir-shop-region-komatsu-sta",
-      "nodeId": "komatsu-sta",
-      "shopIds": [
-        "souvenir-shop-region-komatsu-sta"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
       "id": "souvenir-589",
       "prefecture": "福井県",
       "name": "敦賀限定 敦賀小鯛ささ漬",
       "category": "地域限定・名産品",
       "description": "敦賀お土産処でのみ購入できる、福井県・敦賀の地域限定商品。",
       "price": 900,
-      "shopId": "souvenir-shop-region-tsuruga-sta",
-      "nodeId": "tsuruga-sta",
-      "shopIds": [
-        "souvenir-shop-region-tsuruga-sta"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
-      "id": "souvenir-590",
-      "prefecture": "福井県",
-      "name": "敦賀限定 小鯛ささ漬",
-      "category": "地域限定・名産品",
-      "description": "敦賀お土産処でのみ購入できる、福井県・敦賀の地域限定商品。",
-      "price": 2600,
       "shopId": "souvenir-shop-region-tsuruga-sta",
       "nodeId": "tsuruga-sta",
       "shopIds": [
@@ -5869,21 +5719,6 @@
       "category": "地域限定・名産品",
       "description": "浜松お土産処でのみ購入できる、静岡県・浜松の地域限定商品。",
       "price": 900,
-      "shopId": "souvenir-shop-region-hamamatsu-sta",
-      "nodeId": "hamamatsu-sta",
-      "shopIds": [
-        "souvenir-shop-region-hamamatsu-sta"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
-      "id": "souvenir-610",
-      "prefecture": "静岡県",
-      "name": "浜松限定 うなぎパイ",
-      "category": "地域限定・名産品",
-      "description": "浜松お土産処でのみ購入できる、静岡県の地域限定商品。",
-      "price": 2600,
       "shopId": "souvenir-shop-region-hamamatsu-sta",
       "nodeId": "hamamatsu-sta",
       "shopIds": [
@@ -6043,21 +5878,6 @@
       "rarity": "拠点限定"
     },
     {
-      "id": "souvenir-640",
-      "prefecture": "兵庫県",
-      "name": "豊岡限定 但馬ちりめん小物",
-      "category": "地域限定・名産品",
-      "description": "豊岡お土産処でのみ購入できる、兵庫県・豊岡の地域限定商品。",
-      "price": 2600,
-      "shopId": "souvenir-shop-region-toyooka-sta",
-      "nodeId": "toyooka-sta",
-      "shopIds": [
-        "souvenir-shop-region-toyooka-sta"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
       "id": "souvenir-644",
       "prefecture": "奈良県",
       "name": "橿原神宮前限定 三輪そうめん",
@@ -6118,42 +5938,12 @@
       "rarity": "拠点限定"
     },
     {
-      "id": "souvenir-655",
-      "prefecture": "鳥取県",
-      "name": "米子限定 大山どり燻製",
-      "category": "地域限定・名産品",
-      "description": "米子お土産処でのみ購入できる、鳥取県・米子の地域限定商品。",
-      "price": 2600,
-      "shopId": "souvenir-shop-region-yonago-sta",
-      "nodeId": "yonago-sta",
-      "shopIds": [
-        "souvenir-shop-region-yonago-sta"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
       "id": "souvenir-659",
       "prefecture": "島根県",
       "name": "出雲市限定 出雲しじみ醤油",
       "category": "地域限定・名産品",
       "description": "出雲市お土産処でのみ購入できる、島根県・出雲市の地域限定商品。",
       "price": 900,
-      "shopId": "souvenir-shop-region-izumoshi-sta",
-      "nodeId": "izumoshi-sta",
-      "shopIds": [
-        "souvenir-shop-region-izumoshi-sta"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
-      "id": "souvenir-660",
-      "prefecture": "島根県",
-      "name": "出雲限定 しじみ醤油",
-      "category": "地域限定・名産品",
-      "description": "出雲市お土産処でのみ購入できる、島根県・出雲市の地域限定商品。",
-      "price": 2600,
       "shopId": "souvenir-shop-region-izumoshi-sta",
       "nodeId": "izumoshi-sta",
       "shopIds": [
@@ -6178,42 +5968,12 @@
       "rarity": "拠点限定"
     },
     {
-      "id": "souvenir-665",
-      "prefecture": "岡山県",
-      "name": "津山限定 牛そずり鍋セット",
-      "category": "地域限定・名産品",
-      "description": "津山お土産処でのみ購入できる、岡山県・津山の地域限定商品。",
-      "price": 2600,
-      "shopId": "souvenir-shop-region-tsuyama-sta",
-      "nodeId": "tsuyama-sta",
-      "shopIds": [
-        "souvenir-shop-region-tsuyama-sta"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
       "id": "souvenir-669",
       "prefecture": "広島県",
       "name": "福山限定 福山くわいチップス",
       "category": "地域限定・名産品",
       "description": "福山お土産処でのみ購入できる、広島県・福山の地域限定商品。",
       "price": 900,
-      "shopId": "souvenir-shop-region-fukuyama-sta",
-      "nodeId": "fukuyama-sta",
-      "shopIds": [
-        "souvenir-shop-region-fukuyama-sta"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
-      "id": "souvenir-670",
-      "prefecture": "広島県",
-      "name": "福山限定 くわいチップス",
-      "category": "地域限定・名産品",
-      "description": "福山お土産処でのみ購入できる、広島県・福山の地域限定商品。",
-      "price": 2600,
       "shopId": "souvenir-shop-region-fukuyama-sta",
       "nodeId": "fukuyama-sta",
       "shopIds": [
@@ -6238,42 +5998,12 @@
       "rarity": "拠点限定"
     },
     {
-      "id": "souvenir-675",
-      "prefecture": "山口県",
-      "name": "新山口限定 夏みかんマーマレード",
-      "category": "地域限定・名産品",
-      "description": "新山口お土産処でのみ購入できる、山口県・新山口の地域限定商品。",
-      "price": 2600,
-      "shopId": "souvenir-shop-region-shin-yamaguchi-sta",
-      "nodeId": "shin-yamaguchi-sta",
-      "shopIds": [
-        "souvenir-shop-region-shin-yamaguchi-sta"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
       "id": "souvenir-679",
       "prefecture": "徳島県",
       "name": "阿波池田限定 阿波池田そば米雑炊",
       "category": "地域限定・名産品",
       "description": "阿波池田お土産処でのみ購入できる、徳島県・阿波池田の地域限定商品。",
       "price": 900,
-      "shopId": "souvenir-shop-region-rail-1180111",
-      "nodeId": "rail-1180111",
-      "shopIds": [
-        "souvenir-shop-region-rail-1180111"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
-      "id": "souvenir-680",
-      "prefecture": "徳島県",
-      "name": "阿波池田限定 祖谷のそば米雑炊",
-      "category": "地域限定・名産品",
-      "description": "阿波池田お土産処でのみ購入できる、徳島県・阿波池田の地域限定商品。",
-      "price": 2600,
       "shopId": "souvenir-shop-region-rail-1180111",
       "nodeId": "rail-1180111",
       "shopIds": [
@@ -6298,21 +6028,6 @@
       "rarity": "拠点限定"
     },
     {
-      "id": "souvenir-685",
-      "prefecture": "香川県",
-      "name": "小豆島限定 オリーブ新漬",
-      "category": "地域限定・名産品",
-      "description": "小豆島お土産処でのみ購入できる、香川県・小豆島の地域限定商品。",
-      "price": 2600,
-      "shopId": "souvenir-shop-region-shodoshima-area",
-      "nodeId": "shodoshima-area",
-      "shopIds": [
-        "souvenir-shop-region-shodoshima-area"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
       "id": "souvenir-689",
       "prefecture": "愛媛県",
       "name": "宇和島限定 宇和島じゃこ天詰め合わせ",
@@ -6328,42 +6043,12 @@
       "rarity": "拠点限定"
     },
     {
-      "id": "souvenir-690",
-      "prefecture": "愛媛県",
-      "name": "宇和島限定 じゃこ天詰め合わせ",
-      "category": "地域限定・名産品",
-      "description": "宇和島お土産処でのみ購入できる、愛媛県・宇和島の地域限定商品。",
-      "price": 2600,
-      "shopId": "souvenir-shop-region-uwajima-sta",
-      "nodeId": "uwajima-sta",
-      "shopIds": [
-        "souvenir-shop-region-uwajima-sta"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
       "id": "souvenir-694",
       "prefecture": "高知県",
       "name": "安芸限定 安芸ちりめんじゃこ",
       "category": "地域限定・名産品",
       "description": "安芸お土産処でのみ購入できる、高知県・安芸の地域限定商品。",
       "price": 900,
-      "shopId": "souvenir-shop-region-aki-sta",
-      "nodeId": "aki-sta",
-      "shopIds": [
-        "souvenir-shop-region-aki-sta"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
-      "id": "souvenir-695",
-      "prefecture": "高知県",
-      "name": "安芸限定 ちりめんじゃこ",
-      "category": "地域限定・名産品",
-      "description": "安芸お土産処でのみ購入できる、高知県・安芸の地域限定商品。",
-      "price": 2600,
       "shopId": "souvenir-shop-region-aki-sta",
       "nodeId": "aki-sta",
       "shopIds": [
@@ -6418,24 +6103,9 @@
       "rarity": "拠点限定"
     },
     {
-      "id": "souvenir-705",
-      "prefecture": "佐賀県",
-      "name": "武雄限定 レモングラスティー",
-      "category": "地域限定・名産品",
-      "description": "武雄温泉お土産処でのみ購入できる、佐賀県・武雄温泉の地域限定商品。",
-      "price": 2600,
-      "shopId": "souvenir-shop-region-takeo-onsen-sta",
-      "nodeId": "takeo-onsen-sta",
-      "shopIds": [
-        "souvenir-shop-region-takeo-onsen-sta"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
       "id": "souvenir-710",
       "prefecture": "長崎県",
-      "name": "五島限定 五島うどん詰め合わせ",
+      "name": "五島限定 五島うどん",
       "category": "地域限定・名産品",
       "description": "五島列島・福江港お土産処でのみ購入できる、長崎県・五島列島・福江港の地域限定商品。",
       "price": 2600,
@@ -6463,42 +6133,12 @@
       "rarity": "拠点限定"
     },
     {
-      "id": "souvenir-715",
-      "prefecture": "熊本県",
-      "name": "八代限定 晩白柚ゼリー",
-      "category": "地域限定・名産品",
-      "description": "八代お土産処でのみ購入できる、熊本県・八代の地域限定商品。",
-      "price": 2600,
-      "shopId": "souvenir-shop-region-rail-1190349",
-      "nodeId": "rail-1190349",
-      "shopIds": [
-        "souvenir-shop-region-rail-1190349"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
       "id": "souvenir-719",
       "prefecture": "大分県",
       "name": "別府限定 別府地獄蒸しプリン",
       "category": "地域限定・名産品",
       "description": "別府お土産処でのみ購入できる、大分県・別府の地域限定商品。",
       "price": 900,
-      "shopId": "souvenir-shop-region-beppu-sta",
-      "nodeId": "beppu-sta",
-      "shopIds": [
-        "souvenir-shop-region-beppu-sta"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
-      "id": "souvenir-720",
-      "prefecture": "大分県",
-      "name": "別府限定 地獄蒸しプリン",
-      "category": "地域限定・名産品",
-      "description": "別府お土産処でのみ購入できる、大分県・別府の地域限定商品。",
-      "price": 2600,
       "shopId": "souvenir-shop-region-beppu-sta",
       "nodeId": "beppu-sta",
       "shopIds": [
@@ -6523,21 +6163,6 @@
       "rarity": "拠点限定"
     },
     {
-      "id": "souvenir-725",
-      "prefecture": "宮崎県",
-      "name": "延岡限定 チキン南蛮のたれ",
-      "category": "地域限定・名産品",
-      "description": "延岡お土産処でのみ購入できる、宮崎県・延岡の地域限定商品。",
-      "price": 2600,
-      "shopId": "souvenir-shop-region-rail-1190711",
-      "nodeId": "rail-1190711",
-      "shopIds": [
-        "souvenir-shop-region-rail-1190711"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
       "id": "souvenir-729",
       "prefecture": "鹿児島県",
       "name": "指宿限定 指宿砂むし温泉たまごせんべい",
@@ -6553,42 +6178,12 @@
       "rarity": "拠点限定"
     },
     {
-      "id": "souvenir-730",
-      "prefecture": "鹿児島県",
-      "name": "指宿限定 砂むし温泉たまごせんべい",
-      "category": "地域限定・名産品",
-      "description": "指宿お土産処でのみ購入できる、鹿児島県・指宿の地域限定商品。",
-      "price": 2600,
-      "shopId": "souvenir-shop-region-ibusuki-sta",
-      "nodeId": "ibusuki-sta",
-      "shopIds": [
-        "souvenir-shop-region-ibusuki-sta"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
       "id": "souvenir-734",
       "prefecture": "沖縄県",
       "name": "宮古島限定 宮古島島らっきょう塩漬け",
       "category": "地域限定・名産品",
       "description": "宮古島お土産処でのみ購入できる、沖縄県・宮古島の地域限定商品。",
       "price": 900,
-      "shopId": "souvenir-shop-region-miyakojima-area",
-      "nodeId": "miyakojima-area",
-      "shopIds": [
-        "souvenir-shop-region-miyakojima-area"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
-      "id": "souvenir-735",
-      "prefecture": "沖縄県",
-      "name": "宮古島限定 島らっきょう塩漬け",
-      "category": "地域限定・名産品",
-      "description": "宮古島お土産処でのみ購入できる、沖縄県・宮古島の地域限定商品。",
-      "price": 2600,
       "shopId": "souvenir-shop-region-miyakojima-area",
       "nodeId": "miyakojima-area",
       "shopIds": [
