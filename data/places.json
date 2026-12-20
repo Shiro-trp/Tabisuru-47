@@ -1,6 +1,6 @@
 {
-  "version": 12,
-  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。 空港・港の施設拡充：空港・港81拠点の飲食店を地域料理に合わせて整備し、全空港にゲーム内オリジナル展望デッキ、主要港に展望テラス・港のミュージアムを追加。 お土産コレクション追加：47都道府県の主要拠点にお土産ショップを設置。 北海道のお土産ショップを札幌駅に設置。 お土産ショップを各都道府県の第二拠点にも追加。 お土産ショップを地域ごとの主要拠点に分散配置。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 全交通拠点に飲食店・宿泊施設を最低1件ずつ配置するよう不足分を補完。",
+  "version": 13,
+  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。 空港・港の施設拡充：空港・港81拠点の飲食店を地域料理に合わせて整備し、全空港にゲーム内オリジナル展望デッキ、主要港に展望テラス・港のミュージアムを追加。 お土産コレクション追加：47都道府県の主要拠点にお土産ショップを設置。 北海道のお土産ショップを札幌駅に設置。 お土産ショップを各都道府県の第二拠点にも追加。 お土産ショップを地域ごとの主要拠点に分散配置。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 全交通拠点に飲食店・宿泊施設を最低1件ずつ配置するよう不足分を補完。 奄美大島観光拠点・名瀬港に観光施設、飲食店、宿泊施設を追加。",
   "places": [
     {
       "nodeId": "niigata-sta",
@@ -32449,6 +32449,220 @@
         }
       ],
       "souvenirShops": []
+    },
+    {
+      "nodeId": "amami-area",
+      "areaType": "tourism",
+      "targetCount": 7,
+      "attractions": [
+        {
+          "id": "amami-park",
+          "name": "奄美パーク・田中一村記念美術館",
+          "category": "博物館・美術館",
+          "access": "名瀬市街から路線バス・車",
+          "description": "奄美の自然・文化を紹介する施設と、奄美の自然を描いた田中一村の作品を鑑賞できる美術館。",
+          "duration": 90,
+          "cost": 630,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 45,
+          "accessCost": 900,
+          "accessMode": "路線バス",
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "priceClass": "rural"
+        },
+        {
+          "id": "amami-mangrove",
+          "name": "黒潮の森マングローブパーク",
+          "category": "自然体験施設",
+          "access": "島内路線バス・車",
+          "description": "住用湾のマングローブ原生林を眺め、自然環境について学べる施設。",
+          "duration": 90,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 55,
+          "accessCost": 1200,
+          "accessMode": "路線バス・車",
+          "openingTime": "09:30",
+          "closingTime": "18:00",
+          "openingHours": "09:30〜18:00",
+          "priceClass": "free"
+        },
+        {
+          "id": "amami-ohama",
+          "name": "大浜海浜公園",
+          "category": "海岸・公園",
+          "access": "名瀬市街から路線バス・車",
+          "description": "東シナ海に沈む夕日や海岸の景観を楽しめる公園。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 25,
+          "accessCost": 500,
+          "accessMode": "路線バス・車",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間",
+          "priceClass": "free"
+        },
+        {
+          "id": "amami-heart-rock",
+          "name": "ハートロック",
+          "category": "自然景勝地",
+          "access": "島内路線バス・車",
+          "description": "潮だまりの形がハートに見える海岸の景勝地。干潮時を中心に見学できる。",
+          "duration": 40,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 50,
+          "accessCost": 1100,
+          "accessMode": "路線バス・車",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "潮位・天候により見学条件が変わる",
+          "priceClass": "free"
+        },
+        {
+          "id": "amami-ayamari",
+          "name": "あやまる岬観光公園",
+          "category": "展望地・公園",
+          "access": "島内路線バス・車",
+          "description": "太平洋を望む岬の展望台や海岸の景色を楽しめる公園。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 60,
+          "accessCost": 1300,
+          "accessMode": "路線バス・車",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "amami-keihan-dining",
+          "name": "奄美鶏飯と島料理の店",
+          "cuisine": "郷土料理",
+          "description": "奄美の郷土料理・鶏飯や島の食材を使った料理を味わえるゲーム内オリジナルの飲食店。",
+          "source": "original"
+        },
+        {
+          "id": "amami-naze-cafe",
+          "name": "名瀬の島ごはん食堂",
+          "cuisine": "定食",
+          "description": "島野菜や地元食材を使った定食を楽しめるゲーム内オリジナルの食堂。",
+          "source": "original"
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-amami-naze-hotel",
+          "name": "名瀬市街のシティホテル",
+          "lodgingType": "シティホテル",
+          "cost": 9200,
+          "weekdayCost": 9200,
+          "weekendCost": 11800,
+          "checkInTime": "15:00",
+          "checkOutTime": "10:00",
+          "description": "名瀬市街にあり、飲食店や島内交通を利用しやすいホテル。"
+        },
+        {
+          "id": "stay-amami-resort",
+          "name": "奄美大島のリゾートホテル",
+          "lodgingType": "リゾートホテル",
+          "cost": 14800,
+          "weekdayCost": 14800,
+          "weekendCost": 17800,
+          "checkInTime": "15:00",
+          "checkOutTime": "11:00",
+          "description": "海や自然を楽しみながら滞在できるリゾートホテル。"
+        }
+      ]
+    },
+    {
+      "nodeId": "naze-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "naze-port-terminal",
+          "name": "名瀬港ターミナル",
+          "category": "港湾施設",
+          "access": "港・ターミナル周辺",
+          "description": "鹿児島・奄美群島・沖縄を結ぶフェリーの発着拠点。",
+          "duration": 20,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": false,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "04:00",
+          "closingTime": "22:00",
+          "openingHours": "運航便に合わせて利用",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "naze-port-keihan",
+          "name": "名瀬港ターミナル食堂",
+          "cuisine": "郷土料理",
+          "description": "フェリーの乗船前後に奄美の鶏飯や軽食を楽しめるゲーム内オリジナルの食堂。",
+          "source": "original"
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-naze-port-business",
+          "name": "名瀬港周辺のビジネスホテル",
+          "lodgingType": "ビジネスホテル",
+          "cost": 8500,
+          "weekdayCost": 8500,
+          "weekendCost": 10500,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00",
+          "description": "名瀬港に近く、早朝・夜間のフェリー利用にも便利な宿泊施設。"
+        }
+      ]
     }
   ]
 }
