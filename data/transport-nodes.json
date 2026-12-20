@@ -1,6 +1,6 @@
 {
-  "version": 19,
-  "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。路線は主要駅を中心にゲーム用に簡略化。実際の時刻・運賃・運行状況を示すものではない。 磐越西線の主要拠点を補完し、盛岡以北の旧東北本線区間をIGRいわて銀河鉄道・青い森鉄道に分離。 国内ハブ空港間の幹線と地方空港から最寄りハブへの航空路線を追加。 中央本線は塩尻駅を境に中央東線・中央西線の2区間に整理。羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線は連続区間を統合し、新幹線の地域別重複ルートを全線ルートへ統一。 東北本線の東京〜宇都宮（宇都宮線）区間を北側の本線ルートへ接続し、紀勢本線の路線名を統一。 五島列島・隠岐諸島・与那国島と沖縄の主要離島航路を追加。 宮古島〜多良間航路と各離島フェリーターミナルへのアクセス路線を追加。 空港網を広島・福岡の2ハブと米子・高知・鹿児島の地方空港に整理。小樽〜新千歳空港の快速エアポート、鳴門〜徳島の直通列車、神戸〜淡路島〜鳴門の高速バス、小豆島航路を追加。 路線重複と停車駅を再照合。快速エアポートを函館本線・千歳線直通の列車として扱い、千歳線の駅順を補正。鳴門線は鳴門〜池谷の7駅に整理し、徳島方面は高徳線直通運転に変更。 全国路線の拠点数を適正化。観光価値・乗換機能の乏しい中間駅（北広島・恵庭、鳴門線の途中5駅、伊那市）をゲーム用ルートから整理し、主要拠点間を簡略化。 戸狩野沢温泉駅を飯山線の観光アクセス拠点として追加。 港の新設・再編：竹芝、父島二見、対馬（厳原・比田勝）、種子島（西之表）、舞鶴、苫小牧東、松山観光港、呉、八幡浜、別府。 沖縄県の安座真港・久高島航路と本部港・伊江島航路を本島側のバス路線で接続し、孤立拠点を解消。 小浜線を若狭高浜駅から東舞鶴駅まで延伸し、舞鶴方面への接続を追加。 東舞鶴駅と西舞鶴駅を舞鶴市内連絡バスで接続し、新日本海フェリー舞鶴港への乗り継ぎを可能に。 鹿児島〜奄美大島〜沖縄のフェリー航路と奄美大島・名瀬港拠点を追加。 観光地未登録で独立した観光価値や交通結節機能が乏しい岩切駅・利府駅を整理し、仙石東北ラインは仙台〜塩釜間を簡略化。 駅拠点整理：運行サービスの停車駅として使用されていない湯河原駅を拠点・路線マップから削除。大阪環状線の主要停車拠点を追加し、神戸駅のゲーム内表記を三宮駅に統一。湖西線・JR京都線・JR神戸線の敦賀〜姫路直通ルートを追加。 沖縄県の全交通拠点を沖縄地域に統一。九州各線の停車駅・運行間隔が完全重複する普通列車データを整理。",
+  "version": 20,
+  "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。路線は主要駅を中心にゲーム用に簡略化。実際の時刻・運賃・運行状況を示すものではない。 磐越西線の主要拠点を補完し、盛岡以北の旧東北本線区間をIGRいわて銀河鉄道・青い森鉄道に分離。 国内ハブ空港間の幹線と地方空港から最寄りハブへの航空路線を追加。 中央本線は塩尻駅を境に中央東線・中央西線の2区間に整理。羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線は連続区間を統合し、新幹線の地域別重複ルートを全線ルートへ統一。 東北本線の東京〜宇都宮（宇都宮線）区間を北側の本線ルートへ接続し、紀勢本線の路線名を統一。 五島列島・隠岐諸島・与那国島と沖縄の主要離島航路を追加。 宮古島〜多良間航路と各離島フェリーターミナルへのアクセス路線を追加。 空港網を広島・福岡の2ハブと米子・高知・鹿児島の地方空港に整理。小樽〜新千歳空港の快速エアポート、鳴門〜徳島の直通列車、神戸〜淡路島〜鳴門の高速バス、小豆島航路を追加。 路線重複と停車駅を再照合。快速エアポートを函館本線・千歳線直通の列車として扱い、千歳線の駅順を補正。鳴門線は鳴門〜池谷の7駅に整理し、徳島方面は高徳線直通運転に変更。 全国路線の拠点数を適正化。観光価値・乗換機能の乏しい中間駅（北広島・恵庭、鳴門線の途中5駅、伊那市）をゲーム用ルートから整理し、主要拠点間を簡略化。 戸狩野沢温泉駅を飯山線の観光アクセス拠点として追加。 港の新設・再編：竹芝、父島二見、対馬（厳原・比田勝）、種子島（西之表）、舞鶴、苫小牧東、松山観光港、呉、八幡浜、別府。 沖縄県の安座真港・久高島航路と本部港・伊江島航路を本島側のバス路線で接続し、孤立拠点を解消。 小浜線を若狭高浜駅から東舞鶴駅まで延伸し、舞鶴方面への接続を追加。 東舞鶴駅と西舞鶴駅を舞鶴市内連絡バスで接続し、新日本海フェリー舞鶴港への乗り継ぎを可能に。 鹿児島〜奄美大島〜沖縄のフェリー航路と奄美大島・名瀬港拠点を追加。 観光地未登録で独立した観光価値や交通結節機能が乏しい岩切駅・利府駅を整理し、仙石東北ラインは仙台〜塩釜間を簡略化。 駅拠点整理：運行サービスの停車駅として使用されていない湯河原駅を拠点・路線マップから削除。大阪環状線の主要停車拠点を追加し、神戸駅のゲーム内表記を三宮駅に統一。湖西線・JR京都線・JR神戸線の敦賀〜姫路直通ルートを追加。 沖縄県の全交通拠点を沖縄地域に統一。九州各線の停車駅・運行間隔が完全重複する普通列車データを整理。 地域分類を北海道・東北・関東・甲信越・北陸・東海・近畿・中国・四国・九州・沖縄の11区分に統一。USJは桜島駅から徒歩でアクセスできる観光エリアとして駅の徒歩圏情報に登録。",
   "nodes": [
     {
       "id": "niigata-sta",
@@ -8,7 +8,7 @@
       "type": "station",
       "prefecture": "新潟県",
       "city": "新潟市",
-      "region": "北陸",
+      "region": "甲信越",
       "operator": "JR東日本",
       "lines": [
         "上越新幹線",
@@ -30,7 +30,7 @@
       "type": "station",
       "prefecture": "新潟県",
       "city": "新潟市秋葉区",
-      "region": "北陸",
+      "region": "甲信越",
       "operator": "JR東日本",
       "lines": [
         "信越本線",
@@ -47,7 +47,7 @@
       "type": "station",
       "prefecture": "新潟県",
       "city": "新発田市",
-      "region": "北陸",
+      "region": "甲信越",
       "operator": "JR東日本",
       "lines": [
         "白新線",
@@ -63,7 +63,7 @@
       "type": "station",
       "prefecture": "新潟県",
       "city": "村上市",
-      "region": "北陸",
+      "region": "甲信越",
       "operator": "JR東日本",
       "lines": [
         "羽越本線"
@@ -78,7 +78,7 @@
       "type": "station",
       "prefecture": "新潟県",
       "city": "三条市",
-      "region": "北陸",
+      "region": "甲信越",
       "operator": "JR東日本",
       "lines": [
         "信越本線",
@@ -99,7 +99,7 @@
       "type": "station",
       "prefecture": "新潟県",
       "city": "三条市・燕市",
-      "region": "北陸",
+      "region": "甲信越",
       "operator": "JR東日本",
       "lines": [
         "上越新幹線",
@@ -115,7 +115,7 @@
       "type": "station",
       "prefecture": "新潟県",
       "city": "弥彦村",
-      "region": "北陸",
+      "region": "甲信越",
       "operator": "JR東日本",
       "lines": [
         "弥彦線"
@@ -130,7 +130,7 @@
       "type": "station",
       "prefecture": "新潟県",
       "city": "長岡市",
-      "region": "北陸",
+      "region": "甲信越",
       "operator": "JR東日本",
       "lines": [
         "上越新幹線",
@@ -147,7 +147,7 @@
       "type": "station",
       "prefecture": "新潟県",
       "city": "柏崎市",
-      "region": "北陸",
+      "region": "甲信越",
       "operator": "JR東日本",
       "lines": [
         "信越本線"
@@ -167,7 +167,7 @@
       "type": "station",
       "prefecture": "新潟県",
       "city": "魚沼市",
-      "region": "北陸",
+      "region": "甲信越",
       "operator": "JR東日本",
       "lines": [
         "上越線",
@@ -183,7 +183,7 @@
       "type": "station",
       "prefecture": "新潟県",
       "city": "湯沢町",
-      "region": "北陸",
+      "region": "甲信越",
       "operator": "JR東日本・北越急行",
       "lines": [
         "上越新幹線",
@@ -200,7 +200,7 @@
       "type": "station",
       "prefecture": "新潟県",
       "city": "十日町市",
-      "region": "北陸",
+      "region": "甲信越",
       "operator": "JR東日本・北越急行",
       "lines": [
         "飯山線",
@@ -216,7 +216,7 @@
       "type": "station",
       "prefecture": "新潟県",
       "city": "上越市",
-      "region": "北陸",
+      "region": "甲信越",
       "operator": "JR東日本・えちごトキめき鉄道・北越急行",
       "lines": [
         "信越本線",
@@ -234,7 +234,7 @@
       "type": "station",
       "prefecture": "新潟県",
       "city": "上越市",
-      "region": "北陸",
+      "region": "甲信越",
       "operator": "JR東日本・えちごトキめき鉄道",
       "lines": [
         "北陸新幹線",
@@ -250,7 +250,7 @@
       "type": "station",
       "prefecture": "新潟県",
       "city": "妙高市",
-      "region": "北陸",
+      "region": "甲信越",
       "operator": "えちごトキめき鉄道",
       "lines": [
         "妙高はねうまライン",
@@ -266,7 +266,7 @@
       "type": "station",
       "prefecture": "新潟県",
       "city": "糸魚川市",
-      "region": "北陸",
+      "region": "甲信越",
       "operator": "JR西日本・えちごトキめき鉄道",
       "lines": [
         "北陸新幹線",
@@ -283,7 +283,7 @@
       "type": "destination",
       "prefecture": "新潟県",
       "city": "佐渡市",
-      "region": "北陸",
+      "region": "甲信越",
       "operator": "観光エリア",
       "lines": [
         "両津港連絡バス",
@@ -317,7 +317,7 @@
       "type": "airport",
       "prefecture": "新潟県",
       "city": "新潟市東区",
-      "region": "北陸",
+      "region": "甲信越",
       "operator": "新潟空港",
       "lines": [
         "空路",
@@ -333,7 +333,7 @@
       "type": "port",
       "prefecture": "新潟県",
       "city": "新潟市中央区",
-      "region": "北陸",
+      "region": "甲信越",
       "operator": "佐渡汽船",
       "lines": [
         "新潟〜両津航路",
@@ -351,7 +351,7 @@
       "type": "port",
       "prefecture": "新潟県",
       "city": "佐渡市",
-      "region": "北陸",
+      "region": "甲信越",
       "operator": "佐渡汽船",
       "lines": [
         "新潟〜両津航路",
@@ -367,7 +367,7 @@
       "type": "port",
       "prefecture": "新潟県",
       "city": "佐渡市",
-      "region": "北陸",
+      "region": "甲信越",
       "operator": "佐渡汽船",
       "lines": [
         "直江津〜小木航路",
@@ -383,7 +383,7 @@
       "type": "port",
       "prefecture": "新潟県",
       "city": "上越市",
-      "region": "北陸",
+      "region": "甲信越",
       "operator": "佐渡汽船",
       "lines": [
         "直江津〜小木航路",
@@ -1903,7 +1903,7 @@
       "type": "station",
       "prefecture": "山梨県",
       "city": "甲府市",
-      "region": "中部",
+      "region": "甲信越",
       "operator": "各鉄道事業者",
       "lines": [
         "身延線",
@@ -1918,7 +1918,7 @@
       "type": "station",
       "prefecture": "長野県",
       "city": "松本市",
-      "region": "中部",
+      "region": "甲信越",
       "operator": "各鉄道事業者",
       "lines": [
         "篠ノ井線",
@@ -1937,7 +1937,7 @@
       "type": "station",
       "prefecture": "長野県",
       "city": "長野市",
-      "region": "中部",
+      "region": "甲信越",
       "operator": "各鉄道事業者",
       "lines": [
         "北陸新幹線",
@@ -1957,7 +1957,7 @@
       "type": "station",
       "prefecture": "長野県",
       "city": "軽井沢町",
-      "region": "中部",
+      "region": "甲信越",
       "operator": "各鉄道事業者",
       "lines": [
         "北陸新幹線"
@@ -1971,7 +1971,7 @@
       "type": "station",
       "prefecture": "岐阜県",
       "city": "岐阜市",
-      "region": "中部",
+      "region": "東海",
       "operator": "各鉄道事業者",
       "lines": [
         "東海道本線",
@@ -1986,7 +1986,7 @@
       "type": "station",
       "prefecture": "岐阜県",
       "city": "高山市",
-      "region": "中部",
+      "region": "東海",
       "operator": "各鉄道事業者",
       "lines": [
         "高山本線"
@@ -2004,7 +2004,7 @@
       "type": "station",
       "prefecture": "静岡県",
       "city": "静岡市",
-      "region": "中部",
+      "region": "東海",
       "operator": "各鉄道事業者",
       "lines": [
         "東海道新幹線",
@@ -2019,7 +2019,7 @@
       "type": "station",
       "prefecture": "静岡県",
       "city": "浜松市",
-      "region": "中部",
+      "region": "東海",
       "operator": "各鉄道事業者",
       "lines": [
         "東海道新幹線",
@@ -2037,7 +2037,7 @@
       "type": "station",
       "prefecture": "愛知県",
       "city": "名古屋市",
-      "region": "中部",
+      "region": "東海",
       "operator": "各鉄道事業者",
       "lines": [
         "東海道新幹線",
@@ -2053,7 +2053,7 @@
       "type": "station",
       "prefecture": "愛知県",
       "city": "豊橋市",
-      "region": "中部",
+      "region": "東海",
       "operator": "各鉄道事業者",
       "lines": [
         "東海道新幹線",
@@ -2835,7 +2835,7 @@
       "type": "airport",
       "prefecture": "愛知県",
       "city": "常滑市",
-      "region": "中部",
+      "region": "東海",
       "operator": "空港",
       "lines": [
         "観光・交通アクセス",
@@ -2851,7 +2851,7 @@
       "type": "destination",
       "prefecture": "山梨県",
       "city": "富士吉田市",
-      "region": "中部",
+      "region": "甲信越",
       "operator": "観光・港湾施設",
       "lines": [
         "観光・交通アクセス"
@@ -2883,7 +2883,7 @@
       "type": "destination",
       "prefecture": "岐阜県",
       "city": "白川村",
-      "region": "中部",
+      "region": "東海",
       "operator": "観光・港湾施設",
       "lines": [
         "観光・交通アクセス"
@@ -4801,7 +4801,7 @@
       "type": "station",
       "prefecture": "山梨県",
       "city": "大月市",
-      "region": "中部",
+      "region": "甲信越",
       "operator": "JR東日本・富士山麓電気鉄道",
       "lines": [
         "富士急行線",
@@ -4817,7 +4817,7 @@
       "type": "station",
       "prefecture": "山梨県",
       "city": "富士河口湖町",
-      "region": "中部",
+      "region": "甲信越",
       "operator": "富士山麓電気鉄道",
       "lines": [
         "富士急行線"
@@ -4836,7 +4836,7 @@
       "type": "station",
       "prefecture": "長野県",
       "city": "上田市",
-      "region": "中部",
+      "region": "甲信越",
       "operator": "JR東日本・しなの鉄道",
       "lines": [
         "北陸新幹線",
@@ -4852,7 +4852,7 @@
       "type": "station",
       "prefecture": "長野県",
       "city": "飯山市",
-      "region": "中部",
+      "region": "甲信越",
       "operator": "JR東日本",
       "lines": [
         "北陸新幹線",
@@ -4868,7 +4868,7 @@
       "type": "station",
       "prefecture": "長野県",
       "city": "塩尻市",
-      "region": "中部",
+      "region": "甲信越",
       "operator": "JR東日本・JR東海",
       "lines": [
         "篠ノ井線",
@@ -4885,7 +4885,7 @@
       "type": "destination",
       "prefecture": "長野県",
       "city": "松本市",
-      "region": "中部",
+      "region": "甲信越",
       "operator": "観光エリア",
       "lines": [
         "松本駅・新島々駅からバス"
@@ -4918,7 +4918,7 @@
       "type": "station",
       "prefecture": "岐阜県",
       "city": "大垣市",
-      "region": "中部",
+      "region": "東海",
       "operator": "JR東海・養老鉄道",
       "lines": [
         "東海道本線",
@@ -4934,7 +4934,7 @@
       "type": "station",
       "prefecture": "岐阜県",
       "city": "美濃加茂市",
-      "region": "中部",
+      "region": "東海",
       "operator": "JR東海・長良川鉄道",
       "lines": [
         "高山本線",
@@ -4951,7 +4951,7 @@
       "type": "station",
       "prefecture": "岐阜県",
       "city": "下呂市",
-      "region": "中部",
+      "region": "東海",
       "operator": "JR東海",
       "lines": [
         "高山本線"
@@ -4969,7 +4969,7 @@
       "type": "station",
       "prefecture": "岐阜県",
       "city": "中津川市",
-      "region": "中部",
+      "region": "東海",
       "operator": "JR東海",
       "lines": [
         "中央本線（中央西線）"
@@ -4998,7 +4998,7 @@
       "type": "station",
       "prefecture": "静岡県",
       "city": "熱海市",
-      "region": "中部",
+      "region": "東海",
       "operator": "JR東日本・JR東海",
       "lines": [
         "東海道新幹線",
@@ -5018,7 +5018,7 @@
       "type": "station",
       "prefecture": "静岡県",
       "city": "三島市",
-      "region": "中部",
+      "region": "東海",
       "operator": "JR東海",
       "lines": [
         "東海道新幹線",
@@ -5034,7 +5034,7 @@
       "type": "station",
       "prefecture": "静岡県",
       "city": "掛川市",
-      "region": "中部",
+      "region": "東海",
       "operator": "JR東海",
       "lines": [
         "東海道新幹線",
@@ -5050,7 +5050,7 @@
       "type": "station",
       "prefecture": "静岡県",
       "city": "静岡市清水区",
-      "region": "中部",
+      "region": "東海",
       "operator": "JR東海",
       "lines": [
         "東海道本線"
@@ -5065,7 +5065,7 @@
       "type": "port",
       "prefecture": "静岡県",
       "city": "静岡市清水区",
-      "region": "中部",
+      "region": "東海",
       "operator": "港湾施設・駿河湾フェリー",
       "lines": [
         "清水〜土肥航路",
@@ -5081,7 +5081,7 @@
       "type": "port",
       "prefecture": "静岡県",
       "city": "伊豆市",
-      "region": "中部",
+      "region": "東海",
       "operator": "駿河湾フェリー",
       "lines": [
         "清水〜土肥航路"
@@ -5096,7 +5096,7 @@
       "type": "port",
       "prefecture": "愛知県",
       "city": "名古屋市",
-      "region": "中部",
+      "region": "東海",
       "operator": "太平洋フェリー",
       "lines": [
         "名古屋〜仙台〜苫小牧航路",
@@ -5145,7 +5145,7 @@
       "type": "station",
       "prefecture": "長野県",
       "city": "山ノ内町",
-      "region": "甲信",
+      "region": "甲信越",
       "operator": "長野電鉄",
       "lines": [
         "長野電鉄長野線"
@@ -5174,7 +5174,7 @@
       "type": "destination",
       "prefecture": "長野県",
       "city": "長野市",
-      "region": "甲信",
+      "region": "甲信越",
       "operator": "観光地",
       "lines": [
         "長野駅から路線バス"
@@ -5572,7 +5572,7 @@
       "type": "station",
       "prefecture": "山梨県",
       "city": "南巨摩郡身延町",
-      "region": "甲信",
+      "region": "甲信越",
       "operator": "JR東海",
       "lines": [
         "JR身延線"
@@ -5587,7 +5587,7 @@
       "type": "station",
       "prefecture": "山梨県",
       "city": "北杜市",
-      "region": "甲信",
+      "region": "甲信越",
       "operator": "JR東日本",
       "lines": [
         "中央本線（中央東線）"
@@ -5602,7 +5602,7 @@
       "type": "station",
       "prefecture": "山梨県",
       "city": "笛吹市",
-      "region": "甲信",
+      "region": "甲信越",
       "operator": "JR東日本",
       "lines": [
         "中央本線（中央東線）"
@@ -5617,7 +5617,7 @@
       "type": "station",
       "prefecture": "長野県",
       "city": "木曽郡木曽町",
-      "region": "甲信",
+      "region": "甲信越",
       "operator": "JR東海",
       "lines": [
         "中央本線（中央西線）"
@@ -7463,7 +7463,7 @@
       "type": "station",
       "prefecture": "長野県",
       "city": "諏訪市",
-      "region": "甲信",
+      "region": "甲信越",
       "operator": "JR東日本",
       "lines": [
         "中央本線（中央東線）"
@@ -8042,7 +8042,7 @@
       "type": "station",
       "prefecture": "新潟県",
       "city": "五泉市",
-      "region": "北陸",
+      "region": "甲信越",
       "operator": "JR東日本",
       "lines": [
         "磐越西線"
@@ -8636,7 +8636,7 @@
       "type": "station",
       "prefecture": "新潟県",
       "city": "阿賀町",
-      "region": "北陸",
+      "region": "甲信越",
       "operator": "JR東日本",
       "lines": [
         "磐越西線"
@@ -8869,7 +8869,7 @@
       "type": "station",
       "prefecture": "新潟県",
       "city": "長岡市",
-      "region": "北陸",
+      "region": "甲信越",
       "operator": "JR東日本",
       "lines": [
         "飯山線",
@@ -8885,7 +8885,7 @@
       "type": "station",
       "prefecture": "長野県",
       "city": "安曇野市",
-      "region": "中部",
+      "region": "甲信越",
       "operator": "JR東日本",
       "lines": [
         "大糸線"
@@ -8905,7 +8905,7 @@
       "type": "station",
       "prefecture": "長野県",
       "city": "大町市",
-      "region": "中部",
+      "region": "甲信越",
       "operator": "JR東日本",
       "lines": [
         "大糸線"
@@ -8925,7 +8925,7 @@
       "type": "station",
       "prefecture": "長野県",
       "city": "白馬村",
-      "region": "中部",
+      "region": "甲信越",
       "operator": "JR東日本",
       "lines": [
         "大糸線"
@@ -8946,7 +8946,7 @@
       "type": "station",
       "prefecture": "長野県",
       "city": "小谷村",
-      "region": "中部",
+      "region": "甲信越",
       "operator": "JR東日本・JR西日本",
       "lines": [
         "大糸線"
@@ -9612,7 +9612,7 @@
       "type": "station",
       "prefecture": "長野県",
       "city": "飯山市",
-      "region": "中部",
+      "region": "甲信越",
       "operator": "JR東日本",
       "lines": [
         "飯山線"
@@ -9932,7 +9932,10 @@
         "桜島線（ゆめ咲線）"
       ],
       "lat": 34.6653,
-      "lon": 135.4342
+      "lon": 135.4342,
+      "walkAreas": [
+        "ユニバーサル・スタジオ・ジャパン"
+      ]
     },
     {
       "id": "usj-area",
