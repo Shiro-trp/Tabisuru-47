@@ -4563,7 +4563,7 @@
       "coupledLabel": "はやぶさ＋こまち",
       "displayName": "はやぶさ",
       "coupledFromStop": "tokyo-sta",
-      "coupledToStop": "ueno-sta"
+      "coupledToStop": "iwate-morioka-sta"
     },
     {
       "id": "hayabusa-up",
@@ -13537,7 +13537,7 @@
       "coupledLabel": "はやぶさ＋こまち",
       "displayName": "こまち",
       "coupledFromStop": "tokyo-sta",
-      "coupledToStop": "ueno-sta"
+      "coupledToStop": "iwate-morioka-sta"
     },
     {
       "id": "komachi-up",
