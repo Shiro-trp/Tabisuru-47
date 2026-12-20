@@ -650,7 +650,7 @@ let transportServices = [];
 let transportServicesData = {};
 let passCatalog = {version:1,jrPasses:[],prefecturePasses:[]};
 const passCatalogReady = fetch("data/passes.json?v=20261220-2").then(r=>{if(!r.ok)throw new Error("フリーパスデータを読み込めませんでした");return r.json();}).then(data=>{passCatalog=data;return data;}).catch(error=>{console.warn("フリーパス:",error.message);return passCatalog;});
-const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-38")
+const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-39")
   .then(response => {
     if (!response.ok) throw new Error("交通データを読み込めませんでした");
     return response.json();
@@ -664,7 +664,7 @@ const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-38")
     console.warn("交通データ:", error.message);
     return [];
   });
-const transportServicesReady = fetch("data/transport-services.json?v=20261220-57")
+const transportServicesReady = fetch("data/transport-services.json?v=20261220-58")
   .then(response => {
     if (!response.ok) throw new Error("運行サービスデータを読み込めませんでした");
     return response.json();
@@ -1781,13 +1781,15 @@ function prefecturePassLabel(pref){return pref+"ワンデーパス";}
 function getPassPurchaseOptions(){const n=getCurrentNode();return n?{jr:passCatalog.jrPasses.filter(p=>p.purchaseNodeIds.includes(n.id)),prefecture:passCatalog.prefecturePasses.filter(p=>p.purchaseNodeId===n.id)}:{jr:[],prefecture:[]};}
 function renderPassShop(){
  const n=getCurrentNode(),opts=getPassPurchaseOptions(),owned=demoGame.passes||[];
+ const latestPurchasedPass=[...owned].reverse().find(p=>p.purchaseStationName);
+ const purchaseStationName=latestPurchasedPass?.purchaseStationName||n?.name||"未記録";
  const jr=opts.jr.map(p=>'<article class="route-card"><span class="route-type">JR PASS</span><h2>'+escapeGameText(p.company)+'パス</h2><p>普通・快速列車が対象。特急・新幹線・寝台特急は対象外。</p><div class="route-meta">'+[1,3,5].map(d=>'<label><input type="radio" name="jr-pass-days" value="'+d+'" '+(d===1?'checked':'')+'> '+d+'日 ¥'+Number(p.prices[d]).toLocaleString("ja-JP")+'</label>').join("")+'</div><button class="game-main-button" data-buy-jr-pass="'+p.company+'">購入する</button></article>').join("");
  const pref=opts.prefecture.map(p=>'<article class="route-card"><span class="route-type">PREFECTURE PASS</span><h2>'+p.prefecture+'ワンデーパス</h2><p>県内の飛行機・タクシー以外の公共交通機関が対象。</p><strong>¥'+Number(p.price).toLocaleString("ja-JP")+'</strong><label class="route-destination-label">利用日<input class="game-select" type="date" id="pref-pass-date" min="'+gameDateKey()+'" value="'+gameDateKey()+'"></label><button class="game-main-button" data-buy-pref-pass="'+p.prefecture+'">購入する</button></article>').join("");
- const active=owned.filter(p=>isPassActive(p)).map(p=>'<p>'+escapeGameText(p.name)+'：'+(p.type==="jr"?p.validFrom+"〜"+p.validUntil:p.validDate)+'</p>').join("");
- const body='<div class="game-panel"><p>購入駅：'+escapeGameText(n?.name||"")+'</p><p class="muted">有効期限は最終日の終電までです。</p></div>'+(active?'<div class="game-panel"><h2>有効なパス</h2>'+active+'</div>':'')+(jr?'<h2>JRパス</h2><div class="route-list">'+jr+'</div>':'')+(pref?'<h2>都道府県ワンデーパス</h2><div class="route-list">'+pref+'</div>':'')+(!jr&&!pref?'<div class="game-panel"><p>この駅ではフリーパスを購入できません。</p></div>':"");
+ const active=owned.filter(p=>isPassActive(p)).map(p=>'<p>'+escapeGameText(p.name)+'：'+(p.type==="jr"?p.validFrom+"〜"+p.validUntil:p.validDate)+'<br>購入駅：'+escapeGameText(p.purchaseStationName||"購入駅の記録なし")+'</p>').join("");
+ const body='<div class="game-panel"><p>購入駅：'+escapeGameText(purchaseStationName)+'</p><p class="muted">購入駅はパスごとに記録されます。有効期限は最終日の終電までです。</p></div>'+(active?'<div class="game-panel"><h2>有効なパス</h2>'+active+'</div>':'')+(jr?'<h2>JRパス</h2><div class="route-list">'+jr+'</div>':'')+(pref?'<h2>都道府県ワンデーパス</h2><div class="route-list">'+pref+'</div>':'')+(!jr&&!pref?'<div class="game-panel"><p>この駅ではフリーパスを購入できません。</p></div>':"");
  renderGameFrame("フリーパス",body,"駅に戻る",renderStationScreen);
- document.querySelectorAll("[data-buy-jr-pass]").forEach(b=>b.addEventListener("click",()=>{const p=passCatalog.jrPasses.find(x=>x.company===b.dataset.buyJrPass),days=Number(document.querySelector('input[name="jr-pass-days"]:checked')?.value||1),price=Number(p?.prices?.[days]);if(!p||!price||demoGame.money<price)return;const start=gameDateKey();demoGame.money-=price;demoGame.passes=demoGame.passes||[];demoGame.passes.push({id:"jr-"+p.company+"-"+Date.now(),type:"jr",company:p.company,name:p.company+" "+days+"日間パス",validFrom:start,validUntil:addDateDays(start,days-1),days,price});playGameEffect("settlement");saveCurrentTrip();renderPassShop();}));
- document.querySelectorAll("[data-buy-pref-pass]").forEach(b=>b.addEventListener("click",()=>{const p=passCatalog.prefecturePasses.find(x=>x.prefecture===b.dataset.buyPrefPass),date=$("#pref-pass-date")?.value;if(!p||!date||date<gameDateKey()||demoGame.money<p.price)return;demoGame.money-=p.price;demoGame.passes=demoGame.passes||[];demoGame.passes.push({id:"pref-"+p.prefecture+"-"+date+"-"+Date.now(),type:"prefecture",prefecture:p.prefecture,name:prefecturePassLabel(p.prefecture),validDate:date,price:p.price});playGameEffect("settlement");saveCurrentTrip();renderPassShop();}));
+ document.querySelectorAll("[data-buy-jr-pass]").forEach(b=>b.addEventListener("click",()=>{const p=passCatalog.jrPasses.find(x=>x.company===b.dataset.buyJrPass),days=Number(document.querySelector('input[name="jr-pass-days"]:checked')?.value||1),price=Number(p?.prices?.[days]);if(!p||!price||demoGame.money<price)return;const start=gameDateKey(),purchaseNode=getCurrentNode();demoGame.money-=price;demoGame.passes=demoGame.passes||[];demoGame.passes.push({id:"jr-"+p.company+"-"+Date.now(),type:"jr",company:p.company,name:p.company+" "+days+"日間パス",validFrom:start,validUntil:addDateDays(start,days-1),days,price,purchaseStationId:purchaseNode?.id||null,purchaseStationName:purchaseNode?.name||"不明"});playGameEffect("settlement");saveCurrentTrip();renderPassShop();}));
+ document.querySelectorAll("[data-buy-pref-pass]").forEach(b=>b.addEventListener("click",()=>{const p=passCatalog.prefecturePasses.find(x=>x.prefecture===b.dataset.buyPrefPass),date=$("#pref-pass-date")?.value;if(!p||!date||date<gameDateKey()||demoGame.money<p.price)return;const purchaseNode=getCurrentNode();demoGame.money-=p.price;demoGame.passes=demoGame.passes||[];demoGame.passes.push({id:"pref-"+p.prefecture+"-"+date+"-"+Date.now(),type:"prefecture",prefecture:p.prefecture,name:prefecturePassLabel(p.prefecture),validDate:date,price:p.price,purchaseStationId:purchaseNode?.id||null,purchaseStationName:purchaseNode?.name||"不明"});playGameEffect("settlement");saveCurrentTrip();renderPassShop();}));
 }
 
 function isTimetableHub(node) {
@@ -2351,11 +2353,18 @@ function loadPrefectureSvg(containerId, selectedPrefecture=null, onSelect=null, 
 }
 
 function transportMapPoint(map,node){
- const path=[...map.querySelectorAll('[data-prefecture="'+node.prefecture+'"]')].find(p=>node.lon>=Number(p.dataset.minLon)&&node.lon<=Number(p.dataset.maxLon)&&node.lat>=Number(p.dataset.minLat)&&node.lat<=Number(p.dataset.maxLat));
+ if(!node||!Number.isFinite(Number(node.lon))||!Number.isFinite(Number(node.lat)))return null;
+ const lon=Number(node.lon),lat=Number(node.lat);
+ const path=[...map.querySelectorAll('[data-prefecture="'+node.prefecture+'"]')].find(p=>lon>=Number(p.dataset.minLon)&&lon<=Number(p.dataset.maxLon)&&lat>=Number(p.dataset.minLat)&&lat<=Number(p.dataset.maxLat));
  if(!path)return null;
  const b=path.getBBox(),x0=Number(path.dataset.minLon),x1=Number(path.dataset.maxLon),y0=Number(path.dataset.minLat),y1=Number(path.dataset.maxLat);
- if(![x0,x1,y0,y1].every(Number.isFinite)||x1===x0||y1===y0)return null;
- return {x:b.x+(node.lon-x0)/(x1-x0)*b.width,y:b.y+(y1-node.lat)/(y1-y0)*b.height};
+ if(![x0,x1,y0,y1,b.x,b.y,b.width,b.height].every(Number.isFinite)||x1===x0||y1===y0||b.width<=0||b.height<=0)return null;
+ const tx=(lon-x0)/(x1-x0),ty=(y1-lat)/(y1-y0);
+ // Do not extrapolate stations beyond the geographic bounds of their prefecture.
+ // Extrapolated points can create long stray lines toward a map corner.
+ if(tx<0||tx>1||ty<0||ty>1)return null;
+ const point={x:b.x+tx*b.width,y:b.y+ty*b.height};
+ return Number.isFinite(point.x)&&Number.isFinite(point.y)?point:null;
 }
 const FERRY_SEA_WAYPOINTS = {
  "niigata-ryotsu-ferry":[[139.00,37.98],[138.78,38.08]],
