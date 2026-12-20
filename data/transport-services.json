@@ -4977,7 +4977,7 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 15,
+      "intervalMinutes": 10,
       "shinkansenType": "semi-fast",
       "startOffsetMinutes": 5,
       "displayName": "ひかり"
@@ -5029,7 +5029,7 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 15,
+      "intervalMinutes": 10,
       "shinkansenType": "all-stop",
       "startOffsetMinutes": 15,
       "displayName": "こだま"
