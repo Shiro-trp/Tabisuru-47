@@ -912,3 +912,17 @@ body:has(.sub-content .prefecture-map-wrap){overflow:hidden}
 @media(max-width:420px){.souvenir-card-grid{grid-template-columns:1fr}.souvenir-card{padding:10px}.souvenir-shop-item{align-items:flex-start;padding:10px}.souvenir-buy-button{min-width:76px;padding:7px}}
 
 .souvenir-availability-tag{display:inline-block;margin:2px 0 7px;padding:3px 6px;border-radius:4px;background:#edf2ed;color:#58715f;font-size:9px;font-weight:700;line-height:1.4}
+
+/* 列車愛称ごとの発車案内カラー */
+.kind-brand-nozomi{background:#dce8f8;color:#174b86}.kind-brand-hikari{background:#fff0c8;color:#866018}.kind-brand-kodama{background:#dcefe2;color:#286441}
+.kind-brand-toki{background:#f8e0e8;color:#9b3657}.kind-brand-tanigawa{background:#e3eaf1;color:#3c5d79}.kind-brand-kagayaki{background:#e4e1f7;color:#55469a}
+.kind-brand-hakutaka{background:#e0edf6;color:#315f83}.kind-brand-asama{background:#e2eee7;color:#3c6b51}.kind-brand-tsurugi{background:#e9e6df;color:#665b48}
+.kind-brand-hayabusa{background:#dceaf3;color:#245a79}.kind-brand-yamabiko{background:#e4eee4;color:#426447}.kind-brand-nasuno{background:#e9edf0;color:#52616c}
+.kind-brand-komachi{background:#f7e1e8;color:#a13c61}.kind-brand-tsubasa{background:#f5e5d5;color:#955b24}.kind-brand-azusa{background:#e9e1f5;color:#62428d}
+.kind-brand-hitachi{background:#dcefe9;color:#286c5b}.kind-brand-shinano{background:#e5e8ed;color:#465a72}.kind-brand-hida{background:#f1e5d9;color:#86552d}
+.kind-brand-inaho{background:#e3efe4;color:#436d45}.kind-brand-shirasagi{background:#e4edf5;color:#3d6286}.kind-brand-thunderbird{background:#f7e3d9;color:#9b4e32}
+.kind-brand-nanpu{background:#f5e4dc;color:#955239}.kind-brand-shiokaze{background:#dceff3;color:#286777}.kind-brand-sonic{background:#dce8f2;color:#285b8a}
+.kind-brand-nichirin{background:#f6ebd9;color:#8b6327}.kind-brand-kirishima{background:#e8e4f2;color:#65508b}.kind-brand-yakumo{background:#eee2d9;color:#835239}
+.kind-brand-kuroshio{background:#dceff2;color:#2e6977}.kind-brand-hokuto{background:#e6e5f2;color:#56547f}.kind-brand-soya{background:#e2edf3;color:#3b627b}
+.kind-brand-okhotsk{background:#e0edf0;color:#376b76}.kind-brand-kamui{background:#e4edf7;color:#44648c}.kind-brand-nex{background:#e5e9f3;color:#354f7b}
+.kind-brand-sunrise{background:#f6e3d8;color:#96522f}
