@@ -663,7 +663,7 @@ body:has(.sub-content .prefecture-map-wrap){overflow:hidden}
 .travel-animation-pin{color:#477c68;font-size:19px;line-height:1}
 .travel-animation-track{position:relative;height:52px;display:flex;align-items:center}
 .travel-animation-line{width:100%;height:4px;border-radius:5px;background:repeating-linear-gradient(90deg,#8aa99a 0 9px,transparent 9px 15px)}
-.travel-animation-vehicle{position:absolute;left:0;top:50%;width:48px;height:38px;color:#365c50;filter:drop-shadow(0 3px 2px rgba(28,48,50,.16));transform:translate(-50%,-50%);animation:travelVehicleMove 2.7s cubic-bezier(.35,.05,.25,1) forwards;display:flex;align-items:center;justify-content:center}.travel-animation-vehicle svg{display:block;width:100%;height:100%;overflow:visible}
+.travel-animation-vehicle{position:absolute;left:0;top:50%;width:54px;height:44px;filter:drop-shadow(0 3px 2px rgba(28,48,50,.16));transform:translate(-50%,-50%);animation:travelVehicleMove 2.7s cubic-bezier(.35,.05,.25,1) forwards;display:flex;align-items:center;justify-content:center}.travel-animation-vehicle img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;user-select:none;-webkit-user-drag:none}
 .travel-animation-info{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:32px;color:#52666b}
 .travel-animation-info strong{font-size:20px;font-variant-numeric:tabular-nums}
 .travel-animation-info span{font-size:12px}
@@ -672,5 +672,5 @@ body:has(.sub-content .prefecture-map-wrap){overflow:hidden}
 .travel-animation-progress span{display:block;width:0;height:100%;background:#568b70;animation:travelProgress 3.05s linear forwards}
 @keyframes travelVehicleMove{0%{left:0%;transform:translate(-50%,-50%) scale(.86)}12%{transform:translate(-50%,-50%) scale(1.08)}100%{left:100%;transform:translate(-50%,-50%) scale(1)}}
 @keyframes travelProgress{to{width:100%}}
-@media(max-width:420px){.travel-animation{min-height:48vh;padding:18px 12px}.travel-animation-route{grid-template-columns:minmax(65px,1fr) minmax(68px,1.5fr) minmax(65px,1fr);gap:4px}.travel-animation-place strong{font-size:11px}.travel-animation-vehicle{width:40px;height:32px}.travel-animation-info{flex-direction:column;gap:3px}}
+@media(max-width:420px){.travel-animation{min-height:48vh;padding:18px 12px}.travel-animation-route{grid-template-columns:minmax(65px,1fr) minmax(68px,1.5fr) minmax(65px,1fr);gap:4px}.travel-animation-place strong{font-size:11px}.travel-animation-vehicle{width:44px;height:36px}.travel-animation-info{flex-direction:column;gap:3px}}
 @media(prefers-reduced-motion:reduce){.travel-animation-vehicle,.travel-animation-progress span{animation-duration:.01ms;animation-iteration-count:1;animation-fill-mode:forwards}}
