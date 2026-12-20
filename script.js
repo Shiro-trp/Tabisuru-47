@@ -1076,7 +1076,7 @@ function renderLotteryScreen(resultMessage=""){
  const prizeRows=prizes.map(p=>'<div class="game-panel"><strong>'+p.rank+'</strong><span>　¥'+p.amount.toLocaleString("ja-JP")+'</span></div>').join("");
  const last=demoGame.lastLotteryResult;
  const lastPanel=last?'<div class="game-panel"><h3>前回の結果</h3><strong>'+escapeGameText(last.rank)+'</strong><p>'+(last.prize?'当選金：¥'+last.prize.toLocaleString("ja-JP"):'残念、ハズレ！')+'</p></div>':"";
- const body='<div class="game-panel"><span class="game-eyebrow">LOTTERY</span><h2>旅する宝くじ</h2><p>1枚 ¥500。抽選は1枚ごとに行われます。</p><p>所持金：<strong>¥'+Number(demoGame.money||0).toLocaleString("ja-JP")+'</strong></p><button class="game-main-button" id="buy-lottery" '+(demoGame.money<500?'disabled':'')+'>宝くじを1枚購入する（¥500）</button></div><h3>当選金額</h3><div class="stamp-reward-list">'+prizeRows+'</div><p class="muted">当選確率は1等から順に 1/100,000・4/100,000・45/100,000・150/100,000・800/100,000・4,000/100,000。その他はハズレです。</p>'+lastPanel+(resultMessage?'<div class="game-panel">'+resultMessage+'</div>':"");
+ const body='<div class="game-panel"><span class="game-eyebrow">LOTTERY</span><h2>旅する宝くじ</h2><p>1枚 ¥500。抽選は1枚ごとに行われます。</p><p>所持金：<strong>¥'+Number(demoGame.money||0).toLocaleString("ja-JP")+'</strong></p><button class="game-main-button" id="buy-lottery" '+(demoGame.money<500?'disabled':'')+'>宝くじを1枚購入する（¥500）</button></div><h3>当選金額</h3><div class="stamp-reward-list lottery-prize-grid">'+prizeRows+'</div><p class="muted">当選確率は1等から順に 1/100,000・4/100,000・45/100,000・150/100,000・800/100,000・4,000/100,000。その他はハズレです。</p>'+lastPanel+(resultMessage?'<div class="game-panel">'+resultMessage+'</div>':"");
  renderGameFrame("宝くじ",body,"娯楽に戻る",renderEntertainmentScreen);
  $("#buy-lottery").addEventListener("click",()=>{
   if(demoGame.money<500)return;
@@ -1110,7 +1110,7 @@ function renderHorseRacingScreen(){
  if(!demoGame.horseRacing)createHorseRace();
  const race=demoGame.horseRacing;
  const horses=race.horses.map(h=>'<option value="'+h.id+'">'+escapeGameText(h.name)+'（単勝 '+h.odds.toFixed(1)+'倍）</option>').join("");
- let content='<div class="game-panel"><span class="game-eyebrow">HORSE RACING · RACE '+race.number+'</span><h2>旅する競馬場</h2><p>単勝：選んだ馬が1着になれば的中。オッズに応じて払戻しを受け取れます。</p><p>所持金：<strong>¥'+Number(demoGame.money||0).toLocaleString("ja-JP")+'</strong></p></div><h3>出走馬</h3><div class="stamp-reward-list">'+race.horses.map(h=>'<div class="game-panel"><strong>'+escapeGameText(h.name)+'</strong><p>'+escapeGameText(h.style)+' · 単勝 '+h.odds.toFixed(1)+'倍</p></div>').join("")+'</div>';
+ let content='<div class="game-panel"><span class="game-eyebrow">HORSE RACING · RACE '+race.number+'</span><h2>旅する競馬場</h2><p>単勝：選んだ馬が1着になれば的中。オッズに応じて払戻しを受け取れます。</p><p>所持金：<strong>¥'+Number(demoGame.money||0).toLocaleString("ja-JP")+'</strong></p></div><h3>出走馬</h3><div class="stamp-reward-list horse-field-grid">'+race.horses.map(h=>'<div class="game-panel"><strong>'+escapeGameText(h.name)+'</strong><p>'+escapeGameText(h.style)+' · 単勝 '+h.odds.toFixed(1)+'倍</p></div>').join("")+'</div>';
  if(race.finished){
   const winner=race.horses.find(h=>h.id===race.winner);
   content+='<div class="game-panel"><h3>レース結果</h3><p>1着：<strong>'+escapeGameText(winner?.name||"不明")+'</strong></p><p>'+(race.ticket&&race.ticket.horseId===race.winner?'的中！ 払戻金：¥'+race.payout.toLocaleString("ja-JP"):'不的中。今回は残念！')+'</p></div><button class="game-main-button" id="next-horse-race">次のレースへ</button>';
