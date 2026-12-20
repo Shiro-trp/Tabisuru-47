@@ -817,7 +817,7 @@ function beginTravelAnimation({from,to,mode="rail",minutes=0,detail=""},onArrive
   const body='<section class="travel-animation" role="status" aria-live="polite">'+
     '<p class="travel-animation-kicker">'+modeName+'で移動中</p>'+
     '<div class="travel-animation-route"><div class="travel-animation-place"><span class="travel-animation-pin">●</span><strong>'+escapeGameText(from)+'</strong><small>出発</small></div>'+
-    '<div class="travel-animation-track"><span class="travel-animation-line"></span><span class="travel-animation-vehicle"><img src="' + vehicle + '" alt="" aria-hidden="true" draggable="false">'+vehicle+'</span></div>'+
+    '<div class="travel-animation-track"><span class="travel-animation-line"></span><span class="travel-animation-vehicle"><img src="' + vehicle + '" alt="" aria-hidden="true" draggable="false"></span></div>'+
     '<div class="travel-animation-place destination"><span class="travel-animation-pin">●</span><strong>'+escapeGameText(to)+'</strong><small>到着予定</small></div></div>'+
     '<div class="travel-animation-info"><strong>約'+Math.max(1,Math.round(minutes))+'分</strong>'+(detail?'<span>'+escapeGameText(detail)+'</span>':"")+'</div>'+
     '<p class="travel-animation-caption">車窓の景色を楽しみながら、目的地へ向かっています…</p>'+
