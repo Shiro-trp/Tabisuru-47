@@ -691,3 +691,8 @@ body:has(.sub-content .prefecture-map-wrap){overflow:hidden}
 .travel-record-filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0;padding:12px 14px;background:var(--panel,#fff);border:1px solid rgba(38,59,75,.12);border-radius:12px}
 .travel-record-filter label{font-size:.88rem;font-weight:700}
 .travel-record-filter select{min-width:180px;max-width:100%;padding:9px 12px;border:1px solid rgba(38,59,75,.2);border-radius:8px;background:var(--surface,#fff);color:inherit;font:inherit}
+
+
+/* Refined ferry route map: quieter, clearer sea corridors. */
+.transport-route-line.route-ferry{stroke:#238da4;stroke-width:2.15;stroke-dasharray:5 4;stroke-opacity:.86;}
+.transport-map-marker.marker-port circle{fill:#d8f0e9;stroke:#246b5b;stroke-width:1.55;}
