@@ -7,7 +7,7 @@ function getScoreAttractionPool(){
   Object.values(placeDataByNodeId||{}).forEach(record=>{
     const node=transportNodes.find(item=>item.id===record.nodeId);
     if(!node)return;
-    (record.attractions||[]).filter(place=>place.missionEligible&&place.category!=="食文化体験"&&!/温泉/.test(String(place.name||""))).forEach(place=>{
+    (record.attractions||[]).filter(place=>place.missionEligible&&isYearRoundAttraction(place)&&place.category!=="食文化体験"&&!/温泉/.test(String(place.name||""))).forEach(place=>{
       pool.push({id:"visit:"+record.nodeId+":"+place.id,nodeId:record.nodeId,nodeName:node.name,city:node.city||node.name,prefecture:node.prefecture,region:node.region,name:place.name,source:place.source||"auto",lat:node.lat,lon:node.lon,availableSeasons:place.availableSeasons||null,availableMonths:place.availableMonths||null,eventSchedule:place.eventSchedule||null});
     });
   });
@@ -35,13 +35,6 @@ function buildScoreMissionCandidates(difficulty,startNode){
   const allAttractions=getScoreAttractionPool();
   const attractions=startNode&&Number.isFinite(startNode.lat)&&Number.isFinite(startNode.lon)?allAttractions.filter(item=>distanceKm(startNode,item)<=reachKm):allAttractions;
   const candidates=[];
-  const seasonKey=({春:"spring",夏:"summer",秋:"autumn",冬:"winter"})[currentGameSeason()]||"spring";
-  const currentMonth=currentGameDate().getUTCMonth()+1;
-  const seasonalPool=attractions.filter(item=>(Array.isArray(item.availableSeasons)||Array.isArray(item.availableMonths)||item.eventSchedule)&&isPlaceAvailableOnDate(item,currentGameDate()));
-  if(seasonalPool.length>=2){
-    const seasonLabel=({spring:"春",summer:"夏",autumn:"秋",winter:"冬"})[seasonKey];
-    candidates.push({type:"seasonal_attractions",key:"seasonal:"+seasonKey,target:seasonKey,targetCount:2,title:seasonLabel+"限定スポットを2か所訪問",description:seasonLabel+"に楽しめる季節限定の観光地・イベントを2か所訪問しよう。"});
-  }
   if(difficulty==="easy"){
     [...new Set(attractions.map(item=>item.region).filter(Boolean))].forEach(region=>{
       if(attractions.filter(item=>item.region===region).length>=3)candidates.push({type:"region_attractions",key:"region:"+region,target:region,targetCount:3,title:region+"地方の観光地を3つ訪問",description:region+"地方にある対象観光地を3か所訪問しよう。"});
@@ -181,11 +174,37 @@ function completeScoreDestination(placeId){
   const next=pickScoreTargets(remaining,1);
   if(next.length)demoGame.scoreDestinations.push(next[0]);
 }
+function getScoreMissionTargetPlaces(mission){
+  if(!mission||mission.type!=="region_attractions")return [];
+  return getScoreAttractionPool().filter(item=>item.region===mission.target);
+}
+function isScoreMissionTargetPlace(placeId){
+  if(state.mode!=="score"||!placeId)return false;
+  return (demoGame.scoreMissions||[]).some(mission=>!mission.completed&&mission.type==="region_attractions"&&getScoreMissionTargetPlaces(mission).some(item=>item.id===placeId));
+}
+function normalizeScoreAttackMissions(){
+  if(state.mode!=="score")return;
+  demoGame.scoreMissions=(demoGame.scoreMissions||[]).filter(mission=>mission&&mission.type!=="seasonal_attractions");
+  const node=transportNodes.find(item=>item.id===demoGame.station?.id)||transportNodes.find(item=>item.id===demoGame.startNodeId);
+  const counts={easy:0,normal:0,hard:0};
+  demoGame.scoreMissions.forEach(mission=>{counts[mission.difficulty]=(counts[mission.difficulty]||0)+1;});
+  [["easy",2],["normal",2],["hard",1]].forEach(([difficulty,count])=>{
+    while(counts[difficulty]<count){
+      const mission=createScoreMission(difficulty,node);
+      if(!mission)break;
+      demoGame.scoreMissions.push(mission);
+      counts[difficulty]++;
+    }
+  });
+}
 function renderScoreAttackPanel(){
   if(state.mode!=="score")return "";
   const missionRows=(demoGame.scoreMissions||[]).map(mission=>{
     const progress=getScoreMissionProgress(mission);
-    return '<div class="score-mission-row"><span class="score-difficulty score-'+mission.difficulty+'">'+mission.difficulty.toUpperCase()+'</span><div><strong>'+escapeGameText(mission.title)+'</strong><small>'+escapeGameText(mission.description)+'</small></div><b>'+progress+'/'+mission.targetCount+'</b></div>';
+    const targetPlaces=getScoreMissionTargetPlaces(mission);
+    const targetNames=targetPlaces.map(item=>item.name+"（"+item.nodeName+"）");
+    const targetList=targetNames.length?'<small class="score-mission-target-list">対象スポット：'+targetNames.slice(0,8).map(escapeGameText).join("、")+(targetNames.length>8?"、ほか"+(targetNames.length-8)+"か所":"")+'</small>':"";
+    return '<div class="score-mission-row"><span class="score-difficulty score-'+mission.difficulty+'">'+mission.difficulty.toUpperCase()+'</span><div><strong>'+escapeGameText(mission.title)+'</strong><small>'+escapeGameText(mission.description)+'</small>'+targetList+'</div><b>'+progress+'/'+mission.targetCount+'</b></div>';
   }).join("");
   const destinationRows=(demoGame.scoreDestinations||[]).map((item,index)=>{
     return '<div class="score-destination-row"><span>'+(index+1)+'</span><div><strong>'+escapeGameText(item.name)+'</strong><small>'+escapeGameText(item.prefecture)+'・'+escapeGameText(item.nodeName)+'</small></div><b>+500</b></div>';
