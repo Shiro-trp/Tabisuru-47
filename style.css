@@ -681,3 +681,7 @@ body:has(.sub-content .prefecture-map-wrap){overflow:hidden}
 
 /* Free mode trip ending action */
 .game-menu-end{width:100%;margin:0 0 9px;padding:13px 15px;border:1px solid #c98b7c;border-radius:9px;background:#fff1ed;color:#9a493a;font:inherit;font-weight:700;text-align:left;cursor:pointer}.game-menu-end[hidden]{display:none}
+
+
+/* Score mission clear screen */
+.score-mission-clear-panel{text-align:center;padding:24px 18px}.score-mission-clear-panel h2{margin:10px 0 8px;font-size:1.55rem}.score-mission-clear-list{display:grid;gap:10px;margin:20px 0;text-align:left}.score-mission-clear-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:13px;border:1px solid var(--line,#dce3e8);border-radius:12px;background:rgba(255,255,255,.72)}.score-mission-clear-item>div{display:grid;gap:4px;min-width:0}.score-mission-clear-item small{color:var(--muted,#687782)}.score-mission-clear-item>b{white-space:nowrap;color:var(--accent,#2f78b7)}.score-mission-clear-total{font-size:1.08rem;margin:16px 0}.score-mission-clear-total strong{font-size:1.3rem;color:var(--accent,#2f78b7)}
