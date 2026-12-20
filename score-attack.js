@@ -138,25 +138,37 @@ function getScoreMissionProgress(mission){
   return 0;
 }
 function updateScoreMissions(){
-  if(state.mode!=="score"||!Array.isArray(demoGame.scoreMissions))return;
+  if(state.mode!=="score"||!Array.isArray(demoGame.scoreMissions))return [];
+  const newlyCompleted=[];
   demoGame.scoreMissions.forEach(mission=>{
     if(mission.completed)return;
     mission.progress=getScoreMissionProgress(mission);
     if(mission.progress>=mission.targetCount){
       mission.completed=true;
-      demoGame.score+=SCORE_POINTS[mission.difficulty]||0;
+      const points=SCORE_POINTS[mission.difficulty]||0;
+      demoGame.score+=points;
       demoGame.scoreMissionHistory=demoGame.scoreMissionHistory||[];
-      demoGame.scoreMissionHistory.push({title:mission.title,difficulty:mission.difficulty,points:SCORE_POINTS[mission.difficulty]||0});
+      demoGame.scoreMissionHistory.push({title:mission.title,difficulty:mission.difficulty,points});
+      newlyCompleted.push({title:mission.title,difficulty:mission.difficulty,points});
       const currentNode=transportNodes.find(node=>node.id===demoGame.station?.id)||transportNodes.find(node=>node.id===demoGame.startNodeId);
       const replacement=createScoreMission(mission.difficulty,currentNode);
       if(replacement)demoGame.scoreMissions[demoGame.scoreMissions.indexOf(mission)]=replacement;
     }
   });
+  return newlyCompleted;
+}
+function showScoreMissionClear(missions,returnAction=renderStationScreen){
+  if(!Array.isArray(missions)||!missions.length)return;
+  playMissionClearSound();
+  const rows=missions.map(mission=>'<article class="score-mission-clear-item"><span class="score-difficulty score-'+escapeGameText(mission.difficulty)+'">'+escapeGameText(String(mission.difficulty||"").toUpperCase())+'</span><div><strong>'+escapeGameText(mission.title)+'</strong><small>ミッション達成！</small></div><b>+'+Number(mission.points||0).toLocaleString("ja-JP")+' pt</b></article>').join("");
+  const total=missions.reduce((sum,mission)=>sum+Number(mission.points||0),0);
+  renderGameFrame("ミッション達成",'<div class="game-panel score-mission-clear-panel"><span class="mission-tag">MISSION CLEAR</span><h2>ミッション達成！</h2><p>おめでとう！以下のミッションをクリアしました。</p><div class="score-mission-clear-list">'+rows+'</div><p class="score-mission-clear-total">獲得ポイント：<strong>+'+total.toLocaleString("ja-JP")+' pt</strong></p><button class="game-main-button" id="mission-clear-continue" type="button">旅を続ける</button></div>',"旅を続ける",returnAction);
+  $("#mission-clear-continue")?.addEventListener("click",returnAction);
 }
 function recordScoreStationVisit(node){
-  if(state.mode!=="score"||!node)return;
+  if(state.mode!=="score"||!node)return [];
   demoGame.scoreVisitedStations=Array.from(new Set([...(demoGame.scoreVisitedStations||[]),node.id]));
-  updateScoreMissions();
+  return updateScoreMissions();
 }
 function completeScoreDestination(placeId){
   if(state.mode!=="score")return;
