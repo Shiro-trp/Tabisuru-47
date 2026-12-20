@@ -1,6 +1,6 @@
 {
-  "version": 7,
-  "note": "ver.0.4.5: generic filler, duplicate and cross-region mismatched products removed. Three prefecture-wide specialties per prefecture; up to two location-exclusive products per shop. Niigata regional catalog expanded with locally grounded Nagaoka, Tsubame-Sanjo, and Murakami specialties.",
+  "version": 8,
+  "note": "ver.0.4.5: generic filler, duplicate and cross-region mismatched products removed. Three prefecture-wide specialties per prefecture; up to two location-exclusive products per shop. Niigata regional catalog expanded with Nagaoka, Tsubame-Sanjo, and Murakami specialties.",
   "prefectures": [
     "北海道",
     "青森県",
