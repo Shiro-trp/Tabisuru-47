@@ -1612,7 +1612,7 @@ function serviceStartMinute(service) {
  const type=serviceMode(service);if(type==="shinkansen")return 360;if(type==="bus")return 330;return 300;
 }
 function serviceEndMinute(service,fromIndex=0) {
- if(serviceMode(service)==="ferry")return 1440;
+ if(serviceMode(service)==="ferry"||serviceMode(service)==="shinkansen")return 1440;
  const stops=(service.stops||[]).map(id=>transportNodes.find(n=>n.id===id)).filter(Boolean),station=stops[Math.min(Math.max(0,fromIndex),Math.max(0,stops.length-1))]||stops[0];
  const city=String(station?.city||""),prefecture=String(station?.prefecture||""),lineCount=(station?.lines||[]).length,text=[service.id,service.routeId,service.name].join(" ");
  const urban=/東京都|千代田区|中央区|港区|新宿区|渋谷区|豊島区|台東区|墨田区|江東区|品川区|目黒区|大田区|世田谷区|中野区|杉並区|北区|荒川区|板橋区|練馬区|足立区|葛飾区|江戸川区|横浜市|川崎市|さいたま市|千葉市|大阪市|京都市|神戸市|名古屋市|福岡市/.test(city)||(["東京都","大阪府"].includes(prefecture)&&lineCount>=2);
