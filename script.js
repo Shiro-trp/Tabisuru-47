@@ -644,7 +644,7 @@ let transportNodes = [];
 let transportRoutes = [];
 let transportServices = [];
 let transportServicesData = {};
-const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-15")
+const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-16")
   .then(response => {
     if (!response.ok) throw new Error("交通データを読み込めませんでした");
     return response.json();
@@ -658,7 +658,7 @@ const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-15")
     console.warn("交通データ:", error.message);
     return [];
   });
-const transportServicesReady = fetch("data/transport-services.json?v=20261220-24")
+const transportServicesReady = fetch("data/transport-services.json?v=20261220-25")
   .then(response => {
     if (!response.ok) throw new Error("運行サービスデータを読み込めませんでした");
     return response.json();
@@ -2104,8 +2104,24 @@ function drawTransportMap(map,mode,prefecture,detailId){
  const markerRadius=Math.max(1.0,Math.min(1.75,1.65/scale));
  const layer=document.createElementNS(ns,"g");layer.setAttribute("class","transport-map-route-layer");
  routes.forEach(route=>{
-  const nodes=(route.stops||[]).map(id=>transportNodes.find(n=>n.id===id)).filter(n=>n&&(!prefecture||n.prefecture===prefecture));
+  // Keep the complete route sequence. For prefecture maps, draw every segment
+  // touching the selected prefecture so cross-border track sections remain visible.
+  const nodes=(route.stops||[]).map(id=>transportNodes.find(n=>n.id===id)).filter(Boolean);
   if(nodes.length<2)return;
+  if(prefecture&&mode!=="ferry"){
+   for(let i=0;i<nodes.length-1;i++){
+    const from=nodes[i],to=nodes[i+1];
+    if(from.prefecture!==prefecture&&to.prefecture!==prefecture)continue;
+    const a=transportMapPoint(map,from),b=transportMapPoint(map,to);
+    if(!a||!b)continue;
+    const line=document.createElementNS(ns,"path");
+    line.setAttribute("d","M "+a.x+" "+a.y+" L "+b.x+" "+b.y);
+    line.setAttribute("class","transport-route-line route-"+route.type);
+    const title=document.createElementNS(ns,"title");title.textContent=route.name;line.appendChild(title);
+    layer.appendChild(line);
+   }
+   return;
+  }
   let points=[];
   if(mode==="ferry"&&!prefecture&&FERRY_SEA_LEG_WAYPOINTS[route.id]){
    const legs=FERRY_SEA_LEG_WAYPOINTS[route.id];
