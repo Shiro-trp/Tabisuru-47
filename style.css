@@ -910,3 +910,5 @@ body:has(.sub-content .prefecture-map-wrap){overflow:hidden}
 .souvenir-shop-item strong{font-size:13px}
 .souvenir-buy-button{flex:none;min-width:84px}
 @media(max-width:420px){.souvenir-card-grid{grid-template-columns:1fr}.souvenir-card{padding:10px}.souvenir-shop-item{align-items:flex-start;padding:10px}.souvenir-buy-button{min-width:76px;padding:7px}}
+
+.souvenir-availability-tag{display:inline-block;margin:2px 0 7px;padding:3px 6px;border-radius:4px;background:#edf2ed;color:#58715f;font-size:9px;font-weight:700;line-height:1.4}
