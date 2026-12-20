@@ -122,13 +122,28 @@ function startGameBgm() {
     console.info("BGM playback is waiting for user interaction:", error);
   });
 }
+const activeGameEffects = new Set();
+
+function stopGameEffects() {
+  activeGameEffects.forEach(effect => {
+    effect.pause();
+    effect.currentTime = 0;
+  });
+  activeGameEffects.clear();
+}
+
 function playGameEffect(name) {
   const source = gameAudio.effects[name];
   if (!source || audioSettings.se <= 0) return;
   const effect = new Audio(source);
   effect.volume = audioSettings.se;
   effect.preload = "auto";
-  effect.play().catch(error => console.info("Sound effect playback was blocked:", error));
+  activeGameEffects.add(effect);
+  effect.addEventListener("ended", () => activeGameEffects.delete(effect), { once:true });
+  effect.play().catch(error => {
+    activeGameEffects.delete(effect);
+    console.info("Sound effect playback was blocked:", error);
+  });
 }
 
 
@@ -145,6 +160,7 @@ function applyLanguage() {
 }
 
 function showSubScreen(content) {
+  stopGameEffects();
   titleScreen.hidden = true;
   subScreen.hidden = false;
   $("#back-home").textContent = tripInProgress ? "メニュー" : "← タイトルへ戻る";
@@ -154,6 +170,7 @@ function showSubScreen(content) {
 }
 
 function goHome() {
+  stopGameEffects();
   if (tripInProgress) saveCurrentTrip();
   tripInProgress = false;
   subScreen.hidden = true;
@@ -1369,7 +1386,6 @@ function confirmJourney(journey) {
     const fromName=demoGame.station.name;
     beginTravelAnimation({from:fromName,to:destination.name,mode:type,minutes,detail:waitMinutes>0?"発車待ち約"+waitMinutes+"分を含む":"乗車時間"},()=>{
       demoGame.money-=fare;
-      playGameEffect("settlement");
       if(state.mode==="flag")demoGame.flagTransportCost=(demoGame.flagTransportCost||0)+fare;
       advanceGame(waitMinutes+minutes,{waitMinutes,travelMinutes:minutes,distanceKm:journey.km});
       demoGame.station={
