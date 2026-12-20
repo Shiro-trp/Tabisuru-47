@@ -9956,34 +9956,6 @@
       ],
       "lat": 35.296,
       "lon": 135.118
-    },
-    {
-      "id": "nishinoomote-area",
-      "name": "種子島観光拠点",
-      "type": "destination",
-      "prefecture": "鹿児島県",
-      "city": "西之表市",
-      "region": "九州",
-      "operator": "観光拠点",
-      "lines": [
-        "種子島"
-      ],
-      "lat": 30.733,
-      "lon": 130.997
-    },
-    {
-      "id": "tsushima-area",
-      "name": "対馬観光拠点",
-      "type": "destination",
-      "prefecture": "長崎県",
-      "city": "対馬市",
-      "region": "九州",
-      "operator": "観光拠点",
-      "lines": [
-        "対馬"
-      ],
-      "lat": 34.2,
-      "lon": 129.29
     }
   ],
   "routes": [
