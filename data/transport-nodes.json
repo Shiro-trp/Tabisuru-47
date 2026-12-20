@@ -1,6 +1,6 @@
 {
-  "version": 5,
-  "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。路線は主要駅を中心にゲーム用に簡略化。実際の時刻・運賃・運行状況を示すものではない。 磐越西線の主要拠点を補完し、盛岡以北の旧東北本線区間をIGRいわて銀河鉄道・青い森鉄道に分離。 国内ハブ空港間の幹線と地方空港から最寄りハブへの航空路線を追加。 中央本線は塩尻駅を境に中央東線・中央西線の2区間に整理。羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線は連続区間を統合し、新幹線の地域別重複ルートを全線ルートへ統一。 東北本線の東京〜宇都宮（宇都宮線）区間を北側の本線ルートへ接続し、紀勢本線の路線名を統一。 五島列島・隠岐諸島・与那国島と沖縄の主要離島航路を追加。 宮古島〜多良間航路と各離島フェリーターミナルへのアクセス路線を追加。 空港網を広島・福岡の2ハブと米子・高知・鹿児島の地方空港に整理。小樽〜新千歳空港の快速エアポート、鳴門〜徳島の直通列車、神戸〜淡路島〜鳴門の高速バス、小豆島航路を追加。 路線重複と停車駅を再照合。快速エアポートを函館本線・千歳線直通の列車として扱い、千歳線の駅順を補正。鳴門線は鳴門〜池谷の7駅に整理し、徳島方面は高徳線直通運転に変更。 全国路線の拠点数を適正化。観光価値・乗換機能の乏しい中間駅（北広島・恵庭、鳴門線の途中5駅、伊那市）をゲーム用ルートから整理し、主要拠点間を簡略化。 戸狩野沢温泉駅を飯山線の観光アクセス拠点として追加。",
+  "version": 6,
+  "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。路線は主要駅を中心にゲーム用に簡略化。実際の時刻・運賃・運行状況を示すものではない。 磐越西線の主要拠点を補完し、盛岡以北の旧東北本線区間をIGRいわて銀河鉄道・青い森鉄道に分離。 国内ハブ空港間の幹線と地方空港から最寄りハブへの航空路線を追加。 中央本線は塩尻駅を境に中央東線・中央西線の2区間に整理。羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線は連続区間を統合し、新幹線の地域別重複ルートを全線ルートへ統一。 東北本線の東京〜宇都宮（宇都宮線）区間を北側の本線ルートへ接続し、紀勢本線の路線名を統一。 五島列島・隠岐諸島・与那国島と沖縄の主要離島航路を追加。 宮古島〜多良間航路と各離島フェリーターミナルへのアクセス路線を追加。 空港網を広島・福岡の2ハブと米子・高知・鹿児島の地方空港に整理。小樽〜新千歳空港の快速エアポート、鳴門〜徳島の直通列車、神戸〜淡路島〜鳴門の高速バス、小豆島航路を追加。 路線重複と停車駅を再照合。快速エアポートを函館本線・千歳線直通の列車として扱い、千歳線の駅順を補正。鳴門線は鳴門〜池谷の7駅に整理し、徳島方面は高徳線直通運転に変更。 全国路線の拠点数を適正化。観光価値・乗換機能の乏しい中間駅（北広島・恵庭、鳴門線の途中5駅、伊那市）をゲーム用ルートから整理し、主要拠点間を簡略化。 戸狩野沢温泉駅を飯山線の観光アクセス拠点として追加。 港の新設・再編：竹芝、父島二見、対馬（厳原・比田勝）、種子島（西之表）、舞鶴、苫小牧東、松山観光港、呉、八幡浜、別府。",
   "nodes": [
     {
       "id": "niigata-sta",
@@ -337,7 +337,9 @@
       "operator": "佐渡汽船",
       "lines": [
         "新潟〜両津航路",
-        "新潟駅連絡バス"
+        "新潟駅連絡バス",
+        "新潟〜小樽航路",
+        "敦賀〜新潟〜秋田〜苫小牧東航路"
       ],
       "lat": 37.9298,
       "lon": 139.0622,
@@ -874,7 +876,9 @@
       "operator": "新日本海フェリー",
       "lines": [
         "小樽駅連絡バス",
-        "小樽〜秋田航路"
+        "小樽〜秋田航路",
+        "舞鶴〜小樽航路",
+        "新潟〜小樽航路"
       ],
       "lat": 43.205,
       "lon": 140.999,
@@ -1427,7 +1431,8 @@
       "region": "東北",
       "operator": "新日本海フェリー",
       "lines": [
-        "小樽〜秋田航路"
+        "小樽〜秋田航路",
+        "敦賀〜新潟〜秋田〜苫小牧東航路"
       ],
       "lat": 39.765,
       "lon": 140.055,
@@ -3166,7 +3171,8 @@
       "region": "九州",
       "operator": "観光・港湾施設",
       "lines": [
-        "観光・交通アクセス"
+        "観光・交通アクセス",
+        "博多〜対馬航路"
       ],
       "lat": 33.606,
       "lon": 130.398
@@ -3180,7 +3186,8 @@
       "region": "九州",
       "operator": "観光・港湾施設",
       "lines": [
-        "観光・交通アクセス"
+        "観光・交通アクセス",
+        "鹿児島〜種子島航路"
       ],
       "lat": 31.59,
       "lon": 130.568
@@ -4744,7 +4751,9 @@
       "operator": "新日本海フェリー",
       "lines": [
         "敦賀〜苫小牧航路",
-        "敦賀駅連絡バス"
+        "敦賀駅連絡バス",
+        "敦賀〜苫小牧東航路",
+        "敦賀〜新潟〜秋田〜苫小牧東航路"
       ],
       "lat": 35.66,
       "lon": 136.07,
@@ -9727,6 +9736,254 @@
       "lat": 36.9302,
       "lon": 138.389,
       "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "hamamatsucho-sta",
+      "name": "浜松町駅",
+      "type": "station",
+      "prefecture": "東京都",
+      "city": "港区",
+      "region": "関東",
+      "operator": "JR東日本・東京モノレール",
+      "lines": [
+        "山手線",
+        "京浜東北線",
+        "東京モノレール"
+      ],
+      "lat": 35.655,
+      "lon": 139.757
+    },
+    {
+      "id": "takeshiba-port",
+      "name": "東京・竹芝客船ターミナル",
+      "type": "port",
+      "prefecture": "東京都",
+      "city": "港区",
+      "region": "関東",
+      "operator": "東海汽船・小笠原海運",
+      "lines": [
+        "おがさわら丸（東京〜父島）",
+        "浜松町駅から徒歩約7分",
+        "ゆりかもめ竹芝駅"
+      ],
+      "lat": 35.654,
+      "lon": 139.763
+    },
+    {
+      "id": "futami-port",
+      "name": "父島・二見港",
+      "type": "port",
+      "prefecture": "東京都",
+      "city": "小笠原村",
+      "region": "関東",
+      "operator": "小笠原海運",
+      "lines": [
+        "東京〜父島航路",
+        "母島連絡航路"
+      ],
+      "lat": 27.094,
+      "lon": 142.194
+    },
+    {
+      "id": "izuhara-port",
+      "name": "対馬・厳原港",
+      "type": "port",
+      "prefecture": "長崎県",
+      "city": "対馬市",
+      "region": "九州",
+      "operator": "九州郵船",
+      "lines": [
+        "博多〜厳原航路"
+      ],
+      "lat": 34.198,
+      "lon": 129.29
+    },
+    {
+      "id": "hitakatsu-port",
+      "name": "対馬・比田勝港",
+      "type": "port",
+      "prefecture": "長崎県",
+      "city": "対馬市",
+      "region": "九州",
+      "operator": "九州郵船",
+      "lines": [
+        "博多〜比田勝航路"
+      ],
+      "lat": 34.66,
+      "lon": 129.46
+    },
+    {
+      "id": "nishinoomote-port",
+      "name": "種子島・西之表港",
+      "type": "port",
+      "prefecture": "鹿児島県",
+      "city": "西之表市",
+      "region": "九州",
+      "operator": "鹿児島商船",
+      "lines": [
+        "鹿児島〜種子島航路"
+      ],
+      "lat": 30.733,
+      "lon": 130.997
+    },
+    {
+      "id": "maizuru-port",
+      "name": "舞鶴港（新日本海フェリー）",
+      "type": "port",
+      "prefecture": "京都府",
+      "city": "舞鶴市",
+      "region": "近畿",
+      "operator": "新日本海フェリー",
+      "lines": [
+        "舞鶴〜小樽航路"
+      ],
+      "lat": 35.5,
+      "lon": 135.33
+    },
+    {
+      "id": "tomakomai-east-port",
+      "name": "苫小牧東港",
+      "type": "port",
+      "prefecture": "北海道",
+      "city": "苫小牧市",
+      "region": "北海道",
+      "operator": "新日本海フェリー",
+      "lines": [
+        "敦賀〜苫小牧東航路",
+        "敦賀〜新潟〜秋田〜苫小牧東航路"
+      ],
+      "lat": 42.63,
+      "lon": 141.78
+    },
+    {
+      "id": "matsuyama-kanko-port",
+      "name": "松山観光港",
+      "type": "port",
+      "prefecture": "愛媛県",
+      "city": "松山市",
+      "region": "四国",
+      "operator": "石崎汽船・瀬戸内海汽船",
+      "lines": [
+        "松山〜呉航路",
+        "松山〜広島航路"
+      ],
+      "lat": 33.87,
+      "lon": 132.7
+    },
+    {
+      "id": "kure-port",
+      "name": "呉港",
+      "type": "port",
+      "prefecture": "広島県",
+      "city": "呉市",
+      "region": "中国",
+      "operator": "瀬戸内海汽船・石崎汽船",
+      "lines": [
+        "松山〜呉航路"
+      ],
+      "lat": 34.245,
+      "lon": 132.55
+    },
+    {
+      "id": "yawatahama-sta",
+      "name": "八幡浜駅",
+      "type": "station",
+      "prefecture": "愛媛県",
+      "city": "八幡浜市",
+      "region": "四国",
+      "operator": "JR四国",
+      "lines": [
+        "予讃線"
+      ],
+      "lat": 33.46,
+      "lon": 132.423
+    },
+    {
+      "id": "yawatahama-port",
+      "name": "八幡浜港",
+      "type": "port",
+      "prefecture": "愛媛県",
+      "city": "八幡浜市",
+      "region": "四国",
+      "operator": "宇和島運輸フェリー",
+      "lines": [
+        "八幡浜〜別府航路"
+      ],
+      "lat": 33.46,
+      "lon": 132.42
+    },
+    {
+      "id": "beppu-port",
+      "name": "別府国際観光港",
+      "type": "port",
+      "prefecture": "大分県",
+      "city": "別府市",
+      "region": "九州",
+      "operator": "宇和島運輸フェリー",
+      "lines": [
+        "八幡浜〜別府航路"
+      ],
+      "lat": 33.315,
+      "lon": 131.53
+    },
+    {
+      "id": "nishi-maizuru-sta",
+      "name": "西舞鶴駅",
+      "type": "station",
+      "prefecture": "京都府",
+      "city": "舞鶴市",
+      "region": "近畿",
+      "operator": "JR西日本・京都丹後鉄道",
+      "lines": [
+        "舞鶴線",
+        "京都丹後鉄道宮舞線"
+      ],
+      "lat": 35.442,
+      "lon": 135.333
+    },
+    {
+      "id": "fukuchiyama-sta",
+      "name": "福知山駅",
+      "type": "station",
+      "prefecture": "京都府",
+      "city": "福知山市",
+      "region": "近畿",
+      "operator": "JR西日本・京都丹後鉄道",
+      "lines": [
+        "山陰本線",
+        "福知山線",
+        "京都丹後鉄道"
+      ],
+      "lat": 35.296,
+      "lon": 135.118
+    },
+    {
+      "id": "nishinoomote-area",
+      "name": "種子島観光拠点",
+      "type": "destination",
+      "prefecture": "鹿児島県",
+      "city": "西之表市",
+      "region": "九州",
+      "operator": "観光拠点",
+      "lines": [
+        "種子島"
+      ],
+      "lat": 30.733,
+      "lon": 130.997
+    },
+    {
+      "id": "tsushima-area",
+      "name": "対馬観光拠点",
+      "type": "destination",
+      "prefecture": "長崎県",
+      "city": "対馬市",
+      "region": "九州",
+      "operator": "観光拠点",
+      "lines": [
+        "対馬"
+      ],
+      "lat": 34.2,
+      "lon": 129.29
     }
   ],
   "routes": [
@@ -10181,16 +10438,6 @@
       "stops": [
         "tomakomai-sta",
         "tomakomai-port"
-      ],
-      "speedClass": "trunk"
-    },
-    {
-      "id": "hokkaido-otaru-akita-ferry",
-      "name": "小樽〜秋田航路",
-      "type": "ferry",
-      "stops": [
-        "otaru-port",
-        "akita-port"
       ],
       "speedClass": "trunk"
     },
@@ -10826,6 +11073,7 @@
         "imabari-sta",
         "matsuyama-sta",
         "iyo-ozu-sta",
+        "yawatahama-sta",
         "uwajima-sta"
       ],
       "speedClass": "trunk"
@@ -11460,11 +11708,11 @@
     },
     {
       "id": "tsuruga-tomakomai-ferry",
-      "name": "敦賀〜苫小牧東港航路",
+      "name": "新日本海フェリー（敦賀〜苫小牧東）",
       "type": "ferry",
       "stops": [
         "tsuruga-port",
-        "tomakomai-port"
+        "tomakomai-east-port"
       ],
       "speedClass": "trunk"
     },
@@ -12086,32 +12334,12 @@
       "speedClass": "trunk"
     },
     {
-      "id": "hakata-port-access",
-      "name": "博多駅〜博多港アクセス",
-      "type": "bus",
-      "stops": [
-        "hakata-sta",
-        "hakata-port"
-      ],
-      "speedClass": "trunk"
-    },
-    {
       "id": "hiroshima-airport-bus",
       "name": "広島駅〜広島空港リムジンバス",
       "type": "bus",
       "stops": [
         "hiroshima-sta",
         "hiroshima-airport"
-      ],
-      "speedClass": "trunk"
-    },
-    {
-      "id": "kagoshima-port-access",
-      "name": "鹿児島中央駅〜鹿児島港アクセス",
-      "type": "bus",
-      "stops": [
-        "kagoshima-chuo-sta",
-        "kagoshima-port"
       ],
       "speedClass": "trunk"
     },
@@ -13273,6 +13501,198 @@
       "stops": [
         "shin-aomori-sta",
         "shin-hakodate-hokuto-sta"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "tokyo-monorail",
+      "name": "東京モノレール（羽田空港〜浜松町）",
+      "type": "rail",
+      "stops": [
+        "haneda-airport",
+        "hamamatsucho-sta"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "hamamatsucho-takeshiba-access",
+      "name": "浜松町駅〜竹芝客船ターミナル連絡",
+      "type": "bus",
+      "stops": [
+        "hamamatsucho-sta",
+        "takeshiba-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "fukuchiyama-maizuru-line",
+      "name": "舞鶴線（福知山〜西舞鶴）",
+      "type": "rail",
+      "stops": [
+        "fukuchiyama-sta",
+        "nishi-maizuru-sta"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "maizuru-port-access",
+      "name": "西舞鶴駅〜舞鶴港連絡",
+      "type": "bus",
+      "stops": [
+        "nishi-maizuru-sta",
+        "maizuru-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "matsuyama-port-access",
+      "name": "松山駅〜松山観光港連絡",
+      "type": "bus",
+      "stops": [
+        "matsuyama-sta",
+        "matsuyama-kanko-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "kure-port-access",
+      "name": "呉駅〜呉港連絡",
+      "type": "bus",
+      "stops": [
+        "kure-sta",
+        "kure-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "yawatahama-port-access",
+      "name": "八幡浜駅〜八幡浜港連絡",
+      "type": "bus",
+      "stops": [
+        "yawatahama-sta",
+        "yawatahama-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "beppu-port-access",
+      "name": "別府駅〜別府港連絡",
+      "type": "bus",
+      "stops": [
+        "beppu-sta",
+        "beppu-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "hakata-port-access",
+      "name": "博多駅〜博多港連絡",
+      "type": "bus",
+      "stops": [
+        "hakata-sta",
+        "hakata-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "kagoshima-port-access",
+      "name": "鹿児島中央駅〜鹿児島港連絡",
+      "type": "bus",
+      "stops": [
+        "kagoshima-chuo-sta",
+        "kagoshima-port"
+      ],
+      "speedClass": "local"
+    },
+    {
+      "id": "maizuru-otaru-ferry",
+      "name": "新日本海フェリー（舞鶴〜小樽）",
+      "type": "ferry",
+      "stops": [
+        "maizuru-port",
+        "otaru-port"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "niigata-otaru-ferry",
+      "name": "新日本海フェリー（新潟〜小樽）",
+      "type": "ferry",
+      "stops": [
+        "niigata-port",
+        "otaru-port"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "tsuruga-niigata-akita-tomakomai-ferry",
+      "name": "新日本海フェリー（敦賀〜新潟〜秋田〜苫小牧東）",
+      "type": "ferry",
+      "stops": [
+        "tsuruga-port",
+        "niigata-port",
+        "akita-port",
+        "tomakomai-east-port"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "takeshiba-ogasawara-ferry",
+      "name": "おがさわら丸（東京〜父島）",
+      "type": "ferry",
+      "stops": [
+        "takeshiba-port",
+        "futami-port"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "hakata-tsushima-izuhara-ferry",
+      "name": "博多〜対馬（厳原）航路",
+      "type": "ferry",
+      "stops": [
+        "hakata-port",
+        "izuhara-port"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "hakata-tsushima-hitakatsu-ferry",
+      "name": "博多〜対馬（比田勝）航路",
+      "type": "ferry",
+      "stops": [
+        "hakata-port",
+        "hitakatsu-port"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "kagoshima-tanegashima-ferry",
+      "name": "鹿児島〜種子島航路",
+      "type": "ferry",
+      "stops": [
+        "kagoshima-port",
+        "nishinoomote-port"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "matsuyama-kure-ferry",
+      "name": "松山〜呉航路",
+      "type": "ferry",
+      "stops": [
+        "matsuyama-kanko-port",
+        "kure-port"
+      ],
+      "speedClass": "trunk"
+    },
+    {
+      "id": "yawatahama-beppu-ferry",
+      "name": "八幡浜〜別府航路",
+      "type": "ferry",
+      "stops": [
+        "yawatahama-port",
+        "beppu-port"
       ],
       "speedClass": "trunk"
     }
