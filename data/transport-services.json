@@ -1,6 +1,6 @@
 {
   "version": 7,
-  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。 離島フェリーターミナルへの接続バスおよび宮古〜多良間航路を追加。 広島・福岡ハブ空港を中心に航空便を整理し、快速エアポート・鳴門方面直通列車・神戸〜鳴門高速バス・小豆島フェリーを追加。 快速エアポート・鳴門線直通・神戸三宮〜高速鳴門バス・小豆島土庄港フェリーの停車駅を実際の接続に合わせて修正。 成田線・成田エクスプレスと成田空港ハブ発着の国内線を追加。 成田エクスプレスの新宿・横浜方面直通系統を追加し、旧重複アクセス経路を整理。 列車種別を普通・快速・新快速・快速エアポート・特急・寝台特急・新幹線に整理し、区間運転は普通列車として統合。サンライズ瀬戸・出雲を唯一の夜行列車として追加。 新幹線は各駅・準速達・速達の3タイプに分類し、路線・区間別の運行間隔と停車パターンを設定。東海道・山陽新幹線は新大阪を境に区間別本数を管理。",
+  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。 離島フェリーターミナルへの接続バスおよび宮古〜多良間航路を追加。 広島・福岡ハブ空港を中心に航空便を整理し、快速エアポート・鳴門方面直通列車・神戸〜鳴門高速バス・小豆島フェリーを追加。 快速エアポート・鳴門線直通・神戸三宮〜高速鳴門バス・小豆島土庄港フェリーの停車駅を実際の接続に合わせて修正。 成田線・成田エクスプレスと成田空港ハブ発着の国内線を追加。 成田エクスプレスの新宿・横浜方面直通系統を追加し、旧重複アクセス経路を整理。 列車種別を普通・快速・新快速・快速エアポート・特急・寝台特急・新幹線に整理し、区間運転は普通列車として統合。サンライズ瀬戸・出雲を唯一の夜行列車として追加。 新幹線は各駅・準速達・速達の3タイプに分類し、路線・区間別の運行間隔と停車パターンを設定。東海道・山陽新幹線は新大阪を境に区間別本数を管理。 同一区間の列車種別は発車オフセットを設定し、同時刻への集中を抑制。",
   "services": [
     {
       "id": "shinetsu-out-local",
@@ -3756,7 +3756,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 30,
-      "shinkansenType": "semi-fast"
+      "shinkansenType": "semi-fast",
+      "startOffsetMinutes": 10
     },
     {
       "id": "yamabiko-up",
@@ -3777,7 +3778,8 @@
       ],
       "direction": "up",
       "intervalMinutes": 30,
-      "shinkansenType": "semi-fast"
+      "shinkansenType": "semi-fast",
+      "startOffsetMinutes": 10
     },
     {
       "id": "nasuno-down",
@@ -3794,7 +3796,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 60,
-      "shinkansenType": "all-stop"
+      "shinkansenType": "all-stop",
+      "startOffsetMinutes": 20
     },
     {
       "id": "nasuno-up",
@@ -3811,7 +3814,8 @@
       ],
       "direction": "up",
       "intervalMinutes": 60,
-      "shinkansenType": "all-stop"
+      "shinkansenType": "all-stop",
+      "startOffsetMinutes": 20
     },
     {
       "id": "nozomi-down",
@@ -3870,7 +3874,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 30,
-      "shinkansenType": "semi-fast"
+      "shinkansenType": "semi-fast",
+      "startOffsetMinutes": 5
     },
     {
       "id": "hikari-up",
@@ -3889,7 +3894,8 @@
       ],
       "direction": "up",
       "intervalMinutes": 30,
-      "shinkansenType": "semi-fast"
+      "shinkansenType": "semi-fast",
+      "startOffsetMinutes": 5
     },
     {
       "id": "kodama-down",
@@ -3913,7 +3919,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 30,
-      "shinkansenType": "all-stop"
+      "shinkansenType": "all-stop",
+      "startOffsetMinutes": 15
     },
     {
       "id": "kodama-up",
@@ -3937,7 +3944,8 @@
       ],
       "direction": "up",
       "intervalMinutes": 30,
-      "shinkansenType": "all-stop"
+      "shinkansenType": "all-stop",
+      "startOffsetMinutes": 15
     },
     {
       "id": "kagayaki-down",
@@ -4004,7 +4012,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 60,
-      "shinkansenType": "semi-fast"
+      "shinkansenType": "semi-fast",
+      "startOffsetMinutes": 20
     },
     {
       "id": "hakutaka-up",
@@ -4033,7 +4042,8 @@
       ],
       "direction": "up",
       "intervalMinutes": 60,
-      "shinkansenType": "semi-fast"
+      "shinkansenType": "semi-fast",
+      "startOffsetMinutes": 20
     },
     {
       "id": "asama-down",
@@ -4052,7 +4062,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 60,
-      "shinkansenType": "all-stop"
+      "shinkansenType": "all-stop",
+      "startOffsetMinutes": 40
     },
     {
       "id": "asama-up",
@@ -4071,7 +4082,8 @@
       ],
       "direction": "up",
       "intervalMinutes": 60,
-      "shinkansenType": "all-stop"
+      "shinkansenType": "all-stop",
+      "startOffsetMinutes": 40
     },
     {
       "id": "tsurugi-down",
@@ -4151,7 +4163,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 30,
-      "shinkansenType": "semi-fast"
+      "shinkansenType": "semi-fast",
+      "startOffsetMinutes": 10
     },
     {
       "id": "sakura-up",
@@ -4167,7 +4180,8 @@
       ],
       "direction": "up",
       "intervalMinutes": 30,
-      "shinkansenType": "semi-fast"
+      "shinkansenType": "semi-fast",
+      "startOffsetMinutes": 10
     },
     {
       "id": "tsubame-down",
@@ -4182,7 +4196,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 30,
-      "shinkansenType": "all-stop"
+      "shinkansenType": "all-stop",
+      "startOffsetMinutes": 20
     },
     {
       "id": "tsubame-up",
@@ -4197,7 +4212,8 @@
       ],
       "direction": "up",
       "intervalMinutes": 30,
-      "shinkansenType": "all-stop"
+      "shinkansenType": "all-stop",
+      "startOffsetMinutes": 20
     },
     {
       "id": "limited-hokuto-down",
@@ -4960,7 +4976,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 60,
-      "shinkansenType": "all-stop"
+      "shinkansenType": "all-stop",
+      "startOffsetMinutes": 15
     },
     {
       "id": "joetsu-tanigawa-up",
@@ -4975,7 +4992,8 @@
       ],
       "direction": "up",
       "intervalMinutes": 60,
-      "shinkansenType": "all-stop"
+      "shinkansenType": "all-stop",
+      "startOffsetMinutes": 15
     },
     {
       "id": "igr-morioka-metoki-local",
@@ -12107,7 +12125,8 @@
         "hakata-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 5
     },
     {
       "id": "hikari-sanyo-up",
@@ -12125,7 +12144,8 @@
         "shin-osaka-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 5
     },
     {
       "id": "kodama-sanyo-down",
@@ -12144,7 +12164,8 @@
         "hakata-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 10
     },
     {
       "id": "kodama-sanyo-up",
@@ -12163,7 +12184,8 @@
         "shin-osaka-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 10
     }
   ],
   "routeSchedules": {
