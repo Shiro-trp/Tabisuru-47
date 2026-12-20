@@ -645,7 +645,7 @@ let transportRoutes = [];
 let transportServices = [];
 let transportServicesData = {};
 let passCatalog = {version:1,jrPasses:[],prefecturePasses:[]};
-const passCatalogReady = fetch("data/passes.json?v=20261220-1").then(r=>{if(!r.ok)throw new Error("フリーパスデータを読み込めませんでした");return r.json();}).then(data=>{passCatalog=data;return data;}).catch(error=>{console.warn("フリーパス:",error.message);return passCatalog;});
+const passCatalogReady = fetch("data/passes.json?v=20261220-2").then(r=>{if(!r.ok)throw new Error("フリーパスデータを読み込めませんでした");return r.json();}).then(data=>{passCatalog=data;return data;}).catch(error=>{console.warn("フリーパス:",error.message);return passCatalog;});
 const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-36")
   .then(response => {
     if (!response.ok) throw new Error("交通データを読み込めませんでした");
@@ -1449,7 +1449,7 @@ function serviceModeLabel(type) {
 function serviceKindLabel(kind,service=null) {
   if(service?.displayName)return service.displayName;
   if(kind==="shinkansen")return "新幹線";
-  return ({bus:"路線バス",ferry:"フェリー",flight:"航空便",lcc:"LCC",taxi:"タクシー",local:"普通",rapid:"快速","new-rapid":"新快速","rapid-airport":"快速エアポート","limited-express":"特急","sleeper-express":"寝台特急"})[kind]||"列車";
+  return ({bus:"路線バス",ferry:"フェリー",flight:"航空便",lcc:"LCC",taxi:"タクシー",walk:"徒歩連絡",local:"普通",rapid:"快速","new-rapid":"新快速","rapid-airport":"快速エアポート","limited-express":"特急","sleeper-express":"寝台特急"})[kind]||"列車";
 }
 function serviceSpeedMultiplier(service) {
   const type=serviceMode(service);
