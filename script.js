@@ -541,6 +541,7 @@ async function renderGamePlaceholder() {
   demoGame.difficulty = state.settings.difficulty;
   demoGame.visitedPlaces = [];
   demoGame.stampRally = { prefectures: [], rewards: [], sheets: [] };
+  demoGame.horseRacing = null; demoGame.horseRaceNumber = 0; demoGame.lastLotteryResult = null;
   demoGame.stampNotice = null;
   demoGame.themeStampNotice = null;
   demoGame.lastVisitedPlace = null;
