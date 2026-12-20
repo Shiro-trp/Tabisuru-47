@@ -4586,8 +4586,8 @@
       "coupledGroup": "hayabusa-komachi",
       "coupledLabel": "はやぶさ＋こまち",
       "displayName": "はやぶさ",
-      "coupledFromStop": "shin-aomori-sta",
-      "coupledToStop": "hachinohe-sta"
+      "coupledFromStop": "iwate-morioka-sta",
+      "coupledToStop": "tokyo-sta"
     },
     {
       "id": "yamabiko-down",
@@ -13562,8 +13562,8 @@
       "coupledGroup": "hayabusa-komachi",
       "coupledLabel": "はやぶさ＋こまち",
       "displayName": "こまち",
-      "coupledFromStop": "akita-sta",
-      "coupledToStop": "omagari-sta"
+      "coupledFromStop": "iwate-morioka-sta",
+      "coupledToStop": "tokyo-sta"
     },
     {
       "id": "tsubasa-down",
