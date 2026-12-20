@@ -734,3 +734,29 @@ body:has(.sub-content .prefecture-map-wrap){overflow:hidden}
   stroke:#8c5920;
   stroke-width:2.4;
 }
+
+
+/* Compact national ferry route directory. */
+.ferry-directory-summary{
+ display:flex;align-items:baseline;gap:10px;
+ padding:14px 16px;margin:16px 0 22px;
+ background:var(--panel,#fff);border:1px solid var(--line,#d8d8d2);
+}
+.ferry-directory-summary strong{font-size:1.35rem;color:var(--ink,#263b45)}
+.ferry-directory-summary span,.ferry-route-meta{color:var(--muted,#687579);font-size:.85rem}
+.ferry-region-section{margin:22px 0}
+.ferry-region-section>h2{
+ margin:0 0 10px;padding:0 0 8px;
+ border-bottom:1px solid var(--line,#d8d8d2);
+ font-size:1.12rem;font-weight:600;
+}
+.ferry-route-list{display:grid;gap:9px}
+.ferry-route-item{
+ padding:13px 14px;background:var(--panel,#fff);
+ border:1px solid var(--line,#d8d8d2);
+}
+.ferry-route-item h3{margin:0 0 7px;font-size:1rem;font-weight:600}
+.ferry-route-stops{margin:0;line-height:1.7;font-size:.92rem}
+.ferry-route-stops span{color:var(--accent,#398b9c);padding:0 3px}
+.ferry-route-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}
+.ferry-directory-note{margin:20px 0}
