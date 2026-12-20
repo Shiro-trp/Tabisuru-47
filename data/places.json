@@ -1,6 +1,6 @@
 {
-  "version": 11,
-  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。 空港・港の施設拡充：空港・港81拠点の飲食店を地域料理に合わせて整備し、全空港にゲーム内オリジナル展望デッキ、主要港に展望テラス・港のミュージアムを追加。 お土産コレクション追加：47都道府県の主要拠点にお土産ショップを設置。 北海道のお土産ショップを札幌駅に設置。 お土産ショップを各都道府県の第二拠点にも追加。 お土産ショップを地域ごとの主要拠点に分散配置。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。",
+  "version": 12,
+  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。 空港・港の施設拡充：空港・港81拠点の飲食店を地域料理に合わせて整備し、全空港にゲーム内オリジナル展望デッキ、主要港に展望テラス・港のミュージアムを追加。 お土産コレクション追加：47都道府県の主要拠点にお土産ショップを設置。 北海道のお土産ショップを札幌駅に設置。 お土産ショップを各都道府県の第二拠点にも追加。 お土産ショップを地域ごとの主要拠点に分散配置。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 全交通拠点に飲食店・宿泊施設を最低1件ずつ配置するよう不足分を補完。",
   "places": [
     {
       "nodeId": "niigata-sta",
@@ -29587,7 +29587,19 @@
           "source": "original"
         }
       ],
-      "lodging": [],
+      "lodging": [
+        {
+          "id": "stay-goto-fukue-port",
+          "name": "五島市の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
       "souvenirShops": [
         {
           "id": "souvenir-shop-region-goto-fukue-port",
@@ -29724,7 +29736,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-oki-saigo-port",
+          "name": "隠岐の島町の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "yonaguni-kubura-port",
@@ -29831,7 +29855,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-yonaguni-kubura-port",
+          "name": "与那国町の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "shodoshima-area",
@@ -30105,8 +30141,28 @@
           "priceClass": "free"
         }
       ],
-      "restaurants": [],
-      "lodging": []
+      "restaurants": [
+        {
+          "id": "food-okaya-sta",
+          "name": "岡谷市の定食店",
+          "cuisine": "定食",
+          "description": "岡谷市周辺で地域の料理を楽しめる飲食店。",
+          "source": "auto"
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-okaya-sta",
+          "name": "岡谷市のビジネスホテル・旅館",
+          "lodgingType": "ビジネスホテル・旅館",
+          "cost": 7200,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7200,
+          "weekendCost": 8600,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "togari-nozawaonsen-sta",
@@ -30162,8 +30218,28 @@
           "priceClass": "rural"
         }
       ],
-      "restaurants": [],
-      "lodging": []
+      "restaurants": [
+        {
+          "id": "food-togari-nozawaonsen-sta",
+          "name": "飯山市の蕎麦店",
+          "cuisine": "蕎麦",
+          "description": "飯山市周辺で地域の料理を楽しめる飲食店。",
+          "source": "auto"
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-togari-nozawaonsen-sta",
+          "name": "飯山市のビジネスホテル・旅館",
+          "lodgingType": "ビジネスホテル・旅館",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "futami-port",
@@ -30783,7 +30859,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-nagasaki-port",
+          "name": "長崎市の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "sakaiminato-port",
@@ -30818,7 +30906,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-sakaiminato-port",
+          "name": "境港市の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "ishigaki-port",
@@ -30853,7 +30953,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-ishigaki-port",
+          "name": "石垣市の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "naha-tomari-port",
@@ -30888,7 +31000,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-naha-tomari-port",
+          "name": "那覇市の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "tokashiki-port",
@@ -30904,7 +31028,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-tokashiki-port",
+          "name": "渡嘉敷村の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "aka-port",
@@ -30920,7 +31056,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-aka-port",
+          "name": "座間味村の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "zamami-port",
@@ -30936,7 +31084,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-zamami-port",
+          "name": "座間味村の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "kume-kanegusuku-port",
@@ -30952,7 +31112,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-kume-kanegusuku-port",
+          "name": "久米島町の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "tonaki-port",
@@ -30968,7 +31140,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-tonaki-port",
+          "name": "渡名喜村の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "aguni-port",
@@ -30984,7 +31168,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-aguni-port",
+          "name": "粟国村の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "taketomi-port",
@@ -31000,7 +31196,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-taketomi-port",
+          "name": "竹富町の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "kohama-port",
@@ -31016,7 +31224,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-kohama-port",
+          "name": "竹富町の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "kuroshima-port",
@@ -31032,7 +31252,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-kuroshima-port",
+          "name": "竹富町の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "hateruma-port",
@@ -31048,7 +31280,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-hateruma-port",
+          "name": "竹富町の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "hatoma-port",
@@ -31064,7 +31308,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-hatoma-port",
+          "name": "竹富町の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "iriomote-ohara-port",
@@ -31080,7 +31336,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-iriomote-ohara-port",
+          "name": "竹富町の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "iriomote-uehara-port",
@@ -31096,7 +31364,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-iriomote-uehara-port",
+          "name": "竹富町の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "azama-port",
@@ -31112,7 +31392,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-azama-port",
+          "name": "南城市の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "kudaka-port",
@@ -31128,7 +31420,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-kudaka-port",
+          "name": "南城市の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "motobu-port",
@@ -31144,7 +31448,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-motobu-port",
+          "name": "本部町の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "ie-port",
@@ -31160,7 +31476,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-ie-port",
+          "name": "伊江村の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "miyako-hirara-port",
@@ -31176,7 +31504,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-miyako-hirara-port",
+          "name": "宮古島市の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "tarama-port",
@@ -31192,7 +31532,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-tarama-port",
+          "name": "多良間村の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "yonago-airport",
@@ -31227,7 +31579,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-yonago-airport",
+          "name": "境港市の空港周辺ホテル",
+          "lodgingType": "空港周辺ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "kochi-airport",
@@ -31262,7 +31626,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-kochi-airport",
+          "name": "南国市の空港周辺ホテル",
+          "lodgingType": "空港周辺ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "tonosho-port",
@@ -31297,7 +31673,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-tonosho-port",
+          "name": "土庄町の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "takeshiba-port",
@@ -31332,7 +31720,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-takeshiba-port",
+          "name": "港区の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 9800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 9800,
+          "weekendCost": 11800,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "hitakatsu-port",
@@ -31348,7 +31748,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-hitakatsu-port",
+          "name": "対馬市の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "maizuru-port",
@@ -31383,7 +31795,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-maizuru-port",
+          "name": "舞鶴市の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 9800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 9800,
+          "weekendCost": 11800,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "tomakomai-east-port",
@@ -31418,7 +31842,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-tomakomai-east-port",
+          "name": "苫小牧市の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "matsuyama-kanko-port",
@@ -31453,7 +31889,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-matsuyama-kanko-port",
+          "name": "松山市の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "kure-port",
@@ -31488,7 +31936,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-kure-port",
+          "name": "呉市の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "yawatahama-port",
@@ -31523,7 +31983,19 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-yawatahama-port",
+          "name": "八幡浜市の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
     },
     {
       "nodeId": "beppu-port",
@@ -31558,7 +32030,425 @@
           "source": "original"
         }
       ],
-      "lodging": []
+      "lodging": [
+        {
+          "id": "stay-beppu-port",
+          "name": "別府市の港周辺の旅館・ホテル",
+          "lodgingType": "港周辺の旅館・ホテル",
+          "cost": 7800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7800,
+          "weekendCost": 9400,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ]
+    },
+    {
+      "nodeId": "higashi-maizuru-sta",
+      "areaType": "regional",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-higashi-maizuru-sta",
+          "name": "舞鶴市の蕎麦店",
+          "cuisine": "蕎麦",
+          "description": "舞鶴市周辺で地域の料理を楽しめる飲食店。",
+          "source": "auto"
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-higashi-maizuru-sta",
+          "name": "舞鶴市のビジネスホテル",
+          "lodgingType": "ビジネスホテル",
+          "cost": 9800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 9800,
+          "weekendCost": 11800,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
+    },
+    {
+      "nodeId": "tenryukyo-sta",
+      "areaType": "regional",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-tenryukyo-sta",
+          "name": "飯田市の定食店",
+          "cuisine": "定食",
+          "description": "飯田市周辺で地域の料理を楽しめる飲食店。",
+          "source": "auto"
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-tenryukyo-sta",
+          "name": "飯田市のビジネスホテル・旅館",
+          "lodgingType": "ビジネスホテル・旅館",
+          "cost": 7200,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7200,
+          "weekendCost": 8600,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
+    },
+    {
+      "nodeId": "iida-sta",
+      "areaType": "regional",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-iida-sta",
+          "name": "飯田市の郷土料理店",
+          "cuisine": "郷土料理",
+          "description": "飯田市周辺で地域の料理を楽しめる飲食店。",
+          "source": "auto"
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-iida-sta",
+          "name": "飯田市のビジネスホテル・旅館",
+          "lodgingType": "ビジネスホテル・旅館",
+          "cost": 7200,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7200,
+          "weekendCost": 8600,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
+    },
+    {
+      "nodeId": "komagane-sta",
+      "areaType": "regional",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-komagane-sta",
+          "name": "駒ヶ根市のうどん店",
+          "cuisine": "うどん",
+          "description": "駒ヶ根市周辺で地域の料理を楽しめる飲食店。",
+          "source": "auto"
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-komagane-sta",
+          "name": "駒ヶ根市のビジネスホテル・旅館",
+          "lodgingType": "ビジネスホテル・旅館",
+          "cost": 7200,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7200,
+          "weekendCost": 8600,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
+    },
+    {
+      "nodeId": "naruto-sta",
+      "areaType": "regional",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-naruto-sta",
+          "name": "鳴門市のうどん店",
+          "cuisine": "うどん",
+          "description": "鳴門市周辺で地域の料理を楽しめる飲食店。",
+          "source": "auto"
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-naruto-sta",
+          "name": "鳴門市のビジネスホテル・旅館",
+          "lodgingType": "ビジネスホテル・旅館",
+          "cost": 7200,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7200,
+          "weekendCost": 8600,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
+    },
+    {
+      "nodeId": "shin-sapporo-sta",
+      "areaType": "regional",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-shin-sapporo-sta",
+          "name": "札幌市厚別区の海鮮料理店",
+          "cuisine": "海鮮料理",
+          "description": "札幌市厚別区周辺で地域の料理を楽しめる飲食店。",
+          "source": "auto"
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-shin-sapporo-sta",
+          "name": "札幌市厚別区のビジネスホテル・旅館",
+          "lodgingType": "ビジネスホテル・旅館",
+          "cost": 7200,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7200,
+          "weekendCost": 8600,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
+    },
+    {
+      "nodeId": "minami-chitose-sta",
+      "areaType": "regional",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-minami-chitose-sta",
+          "name": "千歳市の海鮮料理店",
+          "cuisine": "海鮮料理",
+          "description": "千歳市周辺で地域の料理を楽しめる飲食店。",
+          "source": "auto"
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-minami-chitose-sta",
+          "name": "千歳市のビジネスホテル・旅館",
+          "lodgingType": "ビジネスホテル・旅館",
+          "cost": 7200,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7200,
+          "weekendCost": 8600,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
+    },
+    {
+      "nodeId": "sannomiya-bus-terminal",
+      "areaType": "regional",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-sannomiya-bus-terminal",
+          "name": "神戸市中央区の郷土料理店",
+          "cuisine": "郷土料理",
+          "description": "神戸市中央区周辺で地域の料理を楽しめる飲食店。",
+          "source": "auto"
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-sannomiya-bus-terminal",
+          "name": "神戸市中央区のビジネスホテル・旅館",
+          "lodgingType": "ビジネスホテル・旅館",
+          "cost": 7200,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7200,
+          "weekendCost": 8600,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
+    },
+    {
+      "nodeId": "kosoku-maiko-bus-stop",
+      "areaType": "regional",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-kosoku-maiko-bus-stop",
+          "name": "神戸市垂水区の定食店",
+          "cuisine": "定食",
+          "description": "神戸市垂水区周辺で地域の料理を楽しめる飲食店。",
+          "source": "auto"
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-kosoku-maiko-bus-stop",
+          "name": "神戸市垂水区のビジネスホテル・旅館",
+          "lodgingType": "ビジネスホテル・旅館",
+          "cost": 7200,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7200,
+          "weekendCost": 8600,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
+    },
+    {
+      "nodeId": "kosoku-naruto-bus-stop",
+      "areaType": "regional",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-kosoku-naruto-bus-stop",
+          "name": "鳴門市の蕎麦店",
+          "cuisine": "蕎麦",
+          "description": "鳴門市周辺で地域の料理を楽しめる飲食店。",
+          "source": "auto"
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-kosoku-naruto-bus-stop",
+          "name": "鳴門市のビジネスホテル・旅館",
+          "lodgingType": "ビジネスホテル・旅館",
+          "cost": 7200,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7200,
+          "weekendCost": 8600,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
+    },
+    {
+      "nodeId": "awaji-ic-bus-stop",
+      "areaType": "regional",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-awaji-ic-bus-stop",
+          "name": "淡路市の蕎麦店",
+          "cuisine": "蕎麦",
+          "description": "淡路市周辺で地域の料理を楽しめる飲食店。",
+          "source": "auto"
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-awaji-ic-bus-stop",
+          "name": "淡路市のビジネスホテル・旅館",
+          "lodgingType": "ビジネスホテル・旅館",
+          "cost": 7200,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7200,
+          "weekendCost": 8600,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
+    },
+    {
+      "nodeId": "hamamatsucho-sta",
+      "areaType": "regional",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-hamamatsucho-sta",
+          "name": "港区のうどん店",
+          "cuisine": "うどん",
+          "description": "港区周辺で地域の料理を楽しめる飲食店。",
+          "source": "auto"
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-hamamatsucho-sta",
+          "name": "港区のビジネスホテル",
+          "lodgingType": "ビジネスホテル",
+          "cost": 9800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 9800,
+          "weekendCost": 11800,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
+    },
+    {
+      "nodeId": "yawatahama-sta",
+      "areaType": "regional",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-yawatahama-sta",
+          "name": "八幡浜市の蕎麦店",
+          "cuisine": "蕎麦",
+          "description": "八幡浜市周辺で地域の料理を楽しめる飲食店。",
+          "source": "auto"
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-yawatahama-sta",
+          "name": "八幡浜市のビジネスホテル・旅館",
+          "lodgingType": "ビジネスホテル・旅館",
+          "cost": 7200,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 7200,
+          "weekendCost": 8600,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
+    },
+    {
+      "nodeId": "nishi-maizuru-sta",
+      "areaType": "regional",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-nishi-maizuru-sta",
+          "name": "舞鶴市のうどん店",
+          "cuisine": "うどん",
+          "description": "舞鶴市周辺で地域の料理を楽しめる飲食店。",
+          "source": "auto"
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-nishi-maizuru-sta",
+          "name": "舞鶴市のビジネスホテル",
+          "lodgingType": "ビジネスホテル",
+          "cost": 9800,
+          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "weekdayCost": 9800,
+          "weekendCost": 11800,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
     }
   ]
 }
