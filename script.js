@@ -2934,7 +2934,7 @@ function renderTownScreen() {
   const categories=["すべて","観光地","観光施設","飲食店","宿泊施設","お土産ショップ","商業施設","その他"];
   const tabs=categories.map((category,index)=>'<button class="town-tab '+(index===0?'active':'')+'" data-category="'+category+'">'+category+'</button>').join("");
   const visited=new Set(demoGame.visitedPlaces||[]);
-  const stampNotice=demoGame.stampNotice?'<div class="game-panel"><strong>都道府県スタンプ獲得！</strong><p>'+escapeGameText(demoGame.stampNotice.prefecture)+'のスタンプを獲得（'+demoGame.stampNotice.count+' / 47）</p>'+(demoGame.stampNotice.reward?'<p>達成報酬：<strong>¥'+demoGame.stampNotice.reward.toLocaleString("ja-JP")+'</strong></p>':"")+'</div>':"";
+  const stampNotice=demoGame.stampNotice?'<div class="game-panel stamp-notice-card"><div class="stamp-press-wrap" aria-hidden="true"><div class="stamp-ink">認定</div></div><div class="stamp-notice-copy"><strong>都道府県スタンプ獲得！</strong><p>'+escapeGameText(demoGame.stampNotice.prefecture)+'のスタンプを獲得（'+demoGame.stampNotice.count+' / 47）</p>'+(demoGame.stampNotice.reward?'<p>達成報酬：<strong>¥'+demoGame.stampNotice.reward.toLocaleString("ja-JP")+'</strong></p>':"")+'</div></div>':"";
   demoGame.stampNotice=null;
   const currentSeasonKey=({春:"spring",夏:"summer",秋:"autumn",冬:"winter"})[currentGameSeason()]||"spring";
   const currentMonth=currentGameDate().getUTCMonth()+1;
@@ -3151,7 +3151,7 @@ function checkStampRallyArrival(nodeId){
 function renderThemeStampNotice(){
  const notice=demoGame.themeStampNotice;if(!notice)return "";
  demoGame.themeStampNotice=null;
- return '<div class="game-panel theme-stamp-notice"><strong>'+(notice.acquired?'スタンプラリーシートを入手！':'スタンプを獲得！')+'</strong><p>'+escapeGameText(notice.name)+'：'+escapeGameText(notice.nodeName)+'</p><p>'+notice.count+' / '+notice.total+'か所'+(notice.reward?' · 報酬 ¥'+notice.reward.toLocaleString("ja-JP"):'')+'</p></div>';
+ return '<div class="game-panel theme-stamp-notice stamp-notice-card"><div class="stamp-press-wrap" aria-hidden="true"><div class="stamp-ink">'+(notice.id==="hot-spring-tour"?'♨':'認定')+'</div></div><div class="stamp-notice-copy"><strong>'+(notice.acquired?'スタンプラリーシートを入手！':'スタンプを獲得！')+'</strong><p>'+escapeGameText(notice.name)+'：'+escapeGameText(notice.nodeName)+'</p><p>'+notice.count+' / '+notice.total+'か所'+(notice.reward?' · 報酬 ¥'+notice.reward.toLocaleString("ja-JP"):'')+'</p></div></div>';
 }
 function renderStampRally(){
  const rally=getStampRallyState();
