@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "jrPasses": [
     {
       "company": "JR東日本",
@@ -324,10 +324,10 @@
     },
     {
       "prefecture": "兵庫県",
-      "price": 3500,
+      "price": 3000,
       "purchaseNodeId": "kobe-sta",
       "nodeCount": 14,
-      "routeCount": 17
+      "routeCount": 16
     },
     {
       "prefecture": "奈良県",
@@ -383,7 +383,7 @@
       "price": 2000,
       "purchaseNodeId": "tokushima-sta",
       "nodeCount": 8,
-      "routeCount": 6
+      "routeCount": 7
     },
     {
       "prefecture": "香川県",
