@@ -1092,12 +1092,12 @@ function findTransferRoutes(originId,destinationId,allowedModes){
    continue;
   }
   if(current.legs.length>=5)continue;
+  const incomingLeg=current.legs[current.legs.length-1];
+  const incomingService=incomingLeg?services.find(item=>item.id===incomingLeg.serviceId):null;
+  const transferNode=transportNodes.find(node=>node.id===current.nodeId);
   services.forEach(service=>{
    const fromIndex=service.stops.indexOf(current.nodeId);
    if(fromIndex<0||fromIndex>=service.stops.length-1)return;
-   const incomingLeg=current.legs[current.legs.length-1];
-   const incomingService=incomingLeg?getTimetableServices().find(item=>item.id===incomingLeg.serviceId):null;
-   const transferNode=transportNodes.find(node=>node.id===current.nodeId);
    const ready=current.arrival+(incomingLeg?getTransferBufferMinutes(transferNode,incomingService,service):0);
    const departure=getNextDeparture(service,fromIndex,ready,dayEnd);
    if(!departure)return;
