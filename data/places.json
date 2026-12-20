@@ -1,6 +1,6 @@
 {
-  "version": 20,
-  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。 空港・港の施設拡充：空港・港81拠点の飲食店を地域料理に合わせて整備し、全空港にゲーム内オリジナル展望デッキ、主要港に展望テラス・港のミュージアムを追加。 お土産コレクション追加：47都道府県の主要拠点にお土産ショップを設置。 北海道のお土産ショップを札幌駅に設置。 お土産ショップを各都道府県の第二拠点にも追加。 お土産ショップを地域ごとの主要拠点に分散配置。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 全交通拠点に飲食店・宿泊施設を最低1件ずつ配置するよう不足分を補完。 奄美大島観光拠点・名瀬港に観光施設、飲食店、宿泊施設を追加。 白石駅に白石城を観光地として追加。岩切駅・利府駅の拠点整理に伴い施設データを削除。 白石城の季節別開館時間・年末休館を公式情報に合わせて反映。 USJを桜島駅の街歩き観光地へ移管。桜島駅周辺に重複していた飲食店・宿泊施設は既存登録を維持し、USJ専用の重複施設レコードを削除。",
+  "version": 21,
+  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。 空港・港の施設拡充：空港・港81拠点の飲食店を地域料理に合わせて整備し、全空港にゲーム内オリジナル展望デッキ、主要港に展望テラス・港のミュージアムを追加。 お土産コレクション追加：47都道府県の主要拠点にお土産ショップを設置。 北海道のお土産ショップを札幌駅に設置。 お土産ショップを各都道府県の第二拠点にも追加。 お土産ショップを地域ごとの主要拠点に分散配置。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 全交通拠点に飲食店・宿泊施設を最低1件ずつ配置するよう不足分を補完。 奄美大島観光拠点・名瀬港に観光施設、飲食店、宿泊施設を追加。 白石駅に白石城を観光地として追加。岩切駅・利府駅の拠点整理に伴い施設データを削除。 白石城の季節別開館時間・年末休館を公式情報に合わせて反映。 USJを桜島駅の街歩き観光地へ移管。桜島駅周辺に重複していた飲食店・宿泊施設は既存登録を維持し、USJ専用の重複施設レコードを削除。 スタンプラリー施設追加：主要駅前に宝くじ文化の案内カウンター、札幌・新潟・東京・京都・阪神・小倉の競馬場見学スポットを追加。宝くじ・競馬はゲーム内で購入・賭けを行わず、施設見学のみ。",
   "places": [
     {
       "nodeId": "niigata-sta",
@@ -60,6 +60,39 @@
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
           "category": "観光地"
+        },
+        {
+          "id": "facility-lottery-niigata-sta",
+          "name": "新潟宝くじ案内カウンター",
+          "category": "商業施設",
+          "facilityType": "lottery-counter",
+          "description": "宝くじの歴史や地域の売り場文化を紹介する案内カウンター。ゲーム内では見学のみで、くじの購入・抽選・賭けは行わない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
+        },
+        {
+          "id": "facility-racecourse-niigata-sta",
+          "name": "新潟競馬場見学エリア",
+          "category": "観光施設",
+          "facilityType": "racecourse-visit",
+          "description": "新潟市北区にある競馬場。公共交通機関でアクセスし、競馬の歴史や施設を見学する。 ゲーム内では見学・展示体験のみで、馬券購入や賭けは行わない。",
+          "duration": 60,
+          "cost": 0,
+          "accessMinutes": 45,
+          "accessCost": 500,
+          "accessMode": "公共交通機関",
+          "openingTime": "10:00",
+          "closingTime": "16:00",
+          "openingHours": "10:00〜16:00",
+          "priceClass": "free",
+          "missionEligible": true,
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -1523,6 +1556,21 @@
           "closingTime": "17:00",
           "openingHours": "06:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-hakodate-sta",
+          "name": "函館宝くじ案内カウンター",
+          "category": "商業施設",
+          "facilityType": "lottery-counter",
+          "description": "宝くじの歴史や地域の売り場文化を紹介する案内カウンター。ゲーム内では見学のみで、くじの購入・抽選・賭けは行わない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -1868,6 +1916,39 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-sapporo-sta",
+          "name": "札幌宝くじ案内カウンター",
+          "category": "商業施設",
+          "facilityType": "lottery-counter",
+          "description": "宝くじの歴史や地域の売り場文化を紹介する案内カウンター。ゲーム内では見学のみで、くじの購入・抽選・賭けは行わない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
+        },
+        {
+          "id": "facility-racecourse-sapporo-sta",
+          "name": "札幌競馬場見学エリア",
+          "category": "観光施設",
+          "facilityType": "racecourse-visit",
+          "description": "札幌駅から公共交通機関でアクセス。施設の歴史や競走馬に関する展示を楽しめる。 ゲーム内では見学・展示体験のみで、馬券購入や賭けは行わない。",
+          "duration": 60,
+          "cost": 0,
+          "accessMinutes": 35,
+          "accessCost": 500,
+          "accessMode": "公共交通機関",
+          "openingTime": "10:00",
+          "closingTime": "16:00",
+          "openingHours": "10:00〜16:00",
+          "priceClass": "free",
+          "missionEligible": true,
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -3453,6 +3534,21 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-aomori-sta",
+          "name": "青森宝くじ案内カウンター",
+          "category": "商業施設",
+          "facilityType": "lottery-counter",
+          "description": "宝くじの歴史や地域の売り場文化を紹介する案内カウンター。ゲーム内では見学のみで、くじの購入・抽選・賭けは行わない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -4305,6 +4401,21 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-sendai-sta",
+          "name": "仙台宝くじ案内カウンター",
+          "category": "商業施設",
+          "facilityType": "lottery-counter",
+          "description": "宝くじの歴史や地域の売り場文化を紹介する案内カウンター。ゲーム内では見学のみで、くじの購入・抽選・賭けは行わない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -6377,6 +6488,39 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "mega"
+        },
+        {
+          "id": "facility-lottery-tokyo-sta",
+          "name": "東京宝くじ案内カウンター",
+          "category": "商業施設",
+          "facilityType": "lottery-counter",
+          "description": "宝くじの歴史や地域の売り場文化を紹介する案内カウンター。ゲーム内では見学のみで、くじの購入・抽選・賭けは行わない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
+        },
+        {
+          "id": "facility-racecourse-tokyo-sta",
+          "name": "東京競馬場見学エリア",
+          "category": "観光施設",
+          "facilityType": "racecourse-visit",
+          "description": "府中市にある競馬場。鉄道でアクセスし、競馬文化や施設の展示を見学する。 ゲーム内では見学・展示体験のみで、馬券購入や賭けは行わない。",
+          "duration": 60,
+          "cost": 0,
+          "accessMinutes": 45,
+          "accessCost": 500,
+          "accessMode": "公共交通機関",
+          "openingTime": "10:00",
+          "closingTime": "16:00",
+          "openingHours": "10:00〜16:00",
+          "priceClass": "free",
+          "missionEligible": true,
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -6797,6 +6941,21 @@
           "closingTime": "24:00",
           "openingHours": "24時間",
           "priceClass": "amusement"
+        },
+        {
+          "id": "facility-lottery-yokohama-sta",
+          "name": "横浜宝くじ案内カウンター",
+          "category": "商業施設",
+          "facilityType": "lottery-counter",
+          "description": "宝くじの歴史や地域の売り場文化を紹介する案内カウンター。ゲーム内では見学のみで、くじの購入・抽選・賭けは行わない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -7642,6 +7801,21 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "rural"
+        },
+        {
+          "id": "facility-lottery-nagoya-sta",
+          "name": "名古屋宝くじ案内カウンター",
+          "category": "商業施設",
+          "facilityType": "lottery-counter",
+          "description": "宝くじの歴史や地域の売り場文化を紹介する案内カウンター。ゲーム内では見学のみで、くじの購入・抽選・賭けは行わない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -8140,6 +8314,39 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-kyoto-sta",
+          "name": "京都宝くじ案内カウンター",
+          "category": "商業施設",
+          "facilityType": "lottery-counter",
+          "description": "宝くじの歴史や地域の売り場文化を紹介する案内カウンター。ゲーム内では見学のみで、くじの購入・抽選・賭けは行わない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
+        },
+        {
+          "id": "facility-racecourse-kyoto-sta",
+          "name": "京都競馬場見学エリア",
+          "category": "観光施設",
+          "facilityType": "racecourse-visit",
+          "description": "京都市伏見区にある競馬場。鉄道でアクセスし、施設や競馬文化の展示を見学する。 ゲーム内では見学・展示体験のみで、馬券購入や賭けは行わない。",
+          "duration": 60,
+          "cost": 0,
+          "accessMinutes": 40,
+          "accessCost": 500,
+          "accessMode": "公共交通機関",
+          "openingTime": "10:00",
+          "closingTime": "16:00",
+          "openingHours": "10:00〜16:00",
+          "priceClass": "free",
+          "missionEligible": true,
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -8289,6 +8496,39 @@
           "closingTime": "24:00",
           "openingHours": "24時間",
           "priceClass": "rural"
+        },
+        {
+          "id": "facility-lottery-osaka-sta",
+          "name": "大阪宝くじ案内カウンター",
+          "category": "商業施設",
+          "facilityType": "lottery-counter",
+          "description": "宝くじの歴史や地域の売り場文化を紹介する案内カウンター。ゲーム内では見学のみで、くじの購入・抽選・賭けは行わない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
+        },
+        {
+          "id": "facility-racecourse-osaka-sta",
+          "name": "阪神競馬場見学エリア",
+          "category": "観光施設",
+          "facilityType": "racecourse-visit",
+          "description": "宝塚市にある競馬場。鉄道でアクセスし、施設や競馬文化の展示を見学する。 ゲーム内では見学・展示体験のみで、馬券購入や賭けは行わない。",
+          "duration": 60,
+          "cost": 0,
+          "accessMinutes": 45,
+          "accessCost": 500,
+          "accessMode": "公共交通機関",
+          "openingTime": "10:00",
+          "closingTime": "16:00",
+          "openingHours": "10:00〜16:00",
+          "priceClass": "free",
+          "missionEligible": true,
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -9383,6 +9623,21 @@
           "closingTime": "24:00",
           "openingHours": "24時間",
           "priceClass": "urban"
+        },
+        {
+          "id": "facility-lottery-hiroshima-sta",
+          "name": "広島宝くじ案内カウンター",
+          "category": "商業施設",
+          "facilityType": "lottery-counter",
+          "description": "宝くじの歴史や地域の売り場文化を紹介する案内カウンター。ゲーム内では見学のみで、くじの購入・抽選・賭けは行わない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -9798,6 +10053,21 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-takamatsu-sta",
+          "name": "高松宝くじ案内カウンター",
+          "category": "商業施設",
+          "facilityType": "lottery-counter",
+          "description": "宝くじの歴史や地域の売り場文化を紹介する案内カウンター。ゲーム内では見学のみで、くじの購入・抽選・賭けは行わない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -10224,6 +10494,21 @@
           "closingTime": "22:00",
           "openingHours": "開門4:00〜22:00・年中無休",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-hakata-sta",
+          "name": "博多宝くじ案内カウンター",
+          "category": "商業施設",
+          "facilityType": "lottery-counter",
+          "description": "宝くじの歴史や地域の売り場文化を紹介する案内カウンター。ゲーム内では見学のみで、くじの購入・抽選・賭けは行わない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -10319,6 +10604,24 @@
           "closingTime": "19:00",
           "openingHours": "11〜3月 9:00〜19:00／4〜10月 9:00〜20:00・年中無休（最終入館は閉館30分前）",
           "priceClass": "urban"
+        },
+        {
+          "id": "facility-racecourse-kokura-sta",
+          "name": "小倉競馬場見学エリア",
+          "category": "観光施設",
+          "facilityType": "racecourse-visit",
+          "description": "北九州市にある競馬場。公共交通機関でアクセスし、競馬の歴史や施設を見学する。 ゲーム内では見学・展示体験のみで、馬券購入や賭けは行わない。",
+          "duration": 60,
+          "cost": 0,
+          "accessMinutes": 30,
+          "accessCost": 500,
+          "accessMode": "公共交通機関",
+          "openingTime": "10:00",
+          "closingTime": "16:00",
+          "openingHours": "10:00〜16:00",
+          "priceClass": "free",
+          "missionEligible": true,
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -13427,6 +13730,21 @@
           "closingTime": "20:00",
           "openingHours": "08:00〜20:00",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-naha-airport",
+          "name": "那覇空港宝くじ案内カウンター",
+          "category": "商業施設",
+          "facilityType": "lottery-counter",
+          "description": "宝くじの歴史や地域の売り場文化を紹介する案内カウンター。ゲーム内では見学のみで、くじの購入・抽選・賭けは行わない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
