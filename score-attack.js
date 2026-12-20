@@ -203,7 +203,7 @@ function renderScoreAttackPanel(){
     const progress=getScoreMissionProgress(mission);
     const targetPlaces=getScoreMissionTargetPlaces(mission);
     const targetNames=targetPlaces.map(item=>item.name+"（"+item.nodeName+"）");
-    const targetList=targetNames.length?'<small class="score-mission-target-list">対象スポット：'+targetNames.slice(0,8).map(escapeGameText).join("、")+(targetNames.length>8?"、ほか"+(targetNames.length-8)+"か所":"")+'</small>':"";
+    const targetList=targetNames.length?'<details class="score-mission-target-details"><summary>対象観光地を見る（'+targetNames.length+'か所）</summary><small class="score-mission-target-list">'+targetNames.map(escapeGameText).join("、")+'</small></details>':"";
     return '<div class="score-mission-row"><span class="score-difficulty score-'+mission.difficulty+'">'+mission.difficulty.toUpperCase()+'</span><div><strong>'+escapeGameText(mission.title)+'</strong><small>'+escapeGameText(mission.description)+'</small>'+targetList+'</div><b>'+progress+'/'+mission.targetCount+'</b></div>';
   }).join("");
   const destinationRows=(demoGame.scoreDestinations||[]).map((item,index)=>{
