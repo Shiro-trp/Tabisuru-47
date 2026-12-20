@@ -1,4 +1,4 @@
-const CACHE_NAME = "tabisuru47-shell-v43";
+const CACHE_NAME = "tabisuru47-shell-v44";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -19,7 +19,8 @@ const APP_SHELL = [
   "./assets/sounds/effect/bus.mp3",
   "./assets/sounds/effect/ferry.mp3",
   "./assets/sounds/effect/plane.mp3",
-  "./assets/sounds/effect/settlement.mp3"
+  "./assets/sounds/effect/settlement.mp3",
+  "./assets/sounds/effect/gameover.mp3"
 ];
 
 self.addEventListener("install", event => {
