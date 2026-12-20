@@ -652,7 +652,7 @@ const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-13")
     console.warn("交通データ:", error.message);
     return [];
   });
-const transportServicesReady = fetch("data/transport-services.json?v=20261220-19")
+const transportServicesReady = fetch("data/transport-services.json?v=20261220-20")
   .then(response => {
     if (!response.ok) throw new Error("運行サービスデータを読み込めませんでした");
     return response.json();
@@ -1220,7 +1220,10 @@ function travelEstimate(service,fromIndex,toIndex) {
   const type=serviceMode(service);
   const multiplier=serviceSpeedMultiplier(service);
   const terminalMinutes=type==="flight"?25:type==="ferry"?30:0;
-  const minutes=Math.max(type==="flight"?45:10,Math.round(km/multiplier+(toIndex-fromIndex)*3+terminalMinutes));
+  const legMinutes=Array.isArray(service.travelMinutesByLeg)?service.travelMinutesByLeg.slice(fromIndex,toIndex).reduce((sum,value)=>sum+(Number(value)||0),0):null;
+  const stopoverMinutes=Array.isArray(service.stopoverMinutes)?service.stopoverMinutes.slice(fromIndex+1,toIndex).reduce((sum,value)=>sum+(Number(value)||0),0):0;
+  const explicitMinutes=legMinutes!==null?legMinutes+stopoverMinutes:Number(service.travelMinutes);
+  const minutes=Number.isFinite(explicitMinutes)&&explicitMinutes>0?Math.round(explicitMinutes):Math.max(type==="flight"?45:10,Math.round(km/multiplier+(toIndex-fromIndex)*3+terminalMinutes));
   const round10=value=>Math.round(value/10)*10;
   const round100=value=>Math.round(value/100)*100;
   const route=transportRoutes.find(item=>item.id===service.routeId);
@@ -1386,6 +1389,7 @@ function serviceStartMinute(service) {
  const type=serviceMode(service);if(type==="shinkansen")return 360;if(type==="bus")return 330;return 300;
 }
 function serviceEndMinute(service,fromIndex=0) {
+ if(serviceMode(service)==="ferry")return 1440;
  const stops=(service.stops||[]).map(id=>transportNodes.find(n=>n.id===id)).filter(Boolean),station=stops[Math.min(Math.max(0,fromIndex),Math.max(0,stops.length-1))]||stops[0];
  const city=String(station?.city||""),prefecture=String(station?.prefecture||""),lineCount=(station?.lines||[]).length,text=[service.id,service.routeId,service.name].join(" ");
  const urban=/東京都|千代田区|中央区|港区|新宿区|渋谷区|豊島区|台東区|墨田区|江東区|品川区|目黒区|大田区|世田谷区|中野区|杉並区|北区|荒川区|板橋区|練馬区|足立区|葛飾区|江戸川区|横浜市|川崎市|さいたま市|千葉市|大阪市|京都市|神戸市|名古屋市|福岡市/.test(city)||(["東京都","大阪府"].includes(prefecture)&&lineCount>=2);
@@ -1394,14 +1398,14 @@ function serviceEndMinute(service,fromIndex=0) {
  if(urban)return 1440;if(sparse||local)return 1290;if(regional)return 1410;return 1350;
 }
 function getMaxServiceStopIndex(service,fromIndex,departure) {
- if(service.kind==="sleeper-express")return service.stops.length-1;
+ if(service.kind==="sleeper-express"||serviceMode(service)==="ferry")return service.stops.length-1;
  const dayStart=Math.floor(departure/1440)*1440;const cutoff=dayStart+(departure===dayStart?60:1500);let max=fromIndex;
  for(let i=fromIndex+1;i<service.stops.length;i++){if(departure+travelEstimate(service,fromIndex,i).minutes>cutoff)break;max=i;}return max;
 }
 function getNextDeparture(service,fromIndex,nowMinutes) {
  const interval=serviceIntervalMinutes(service,fromIndex);
  let offset=serviceStartOffset(service);
- if(fromIndex>0)offset+=travelEstimate(service,0,fromIndex).minutes;
+ if(fromIndex>0)offset+=travelEstimate(service,0,fromIndex).minutes+(Number(service.stopoverMinutes?.[fromIndex])||0);
  const dayStart=Math.floor(nowMinutes/1440)*1440;
  const searchDayStart=service.kind==="sleeper-express"?dayStart-1440:dayStart;
  const operatingDays=Array.isArray(service.operatingDays)?service.operatingDays:[0,1,2,3,4,5,6];
