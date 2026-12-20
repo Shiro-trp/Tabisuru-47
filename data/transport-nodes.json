@@ -10848,9 +10848,9 @@
       "name": "篠ノ井線",
       "type": "rail",
       "stops": [
+        "nagano-sta",
         "matsumoto-sta",
-        "shiojiri-sta",
-        "nagano-sta"
+        "shiojiri-sta"
       ],
       "speedClass": "trunk"
     },
