@@ -1,6 +1,6 @@
 {
-  "version": 8,
-  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。 離島フェリーターミナルへの接続バスおよび宮古〜多良間航路を追加。 広島・福岡ハブ空港を中心に航空便を整理し、快速エアポート・鳴門方面直通列車・神戸〜鳴門高速バス・小豆島フェリーを追加。 快速エアポート・鳴門線直通・神戸三宮〜高速鳴門バス・小豆島土庄港フェリーの停車駅を実際の接続に合わせて修正。 成田線・成田エクスプレスと成田空港ハブ発着の国内線を追加。 成田エクスプレスの新宿・横浜方面直通系統を追加し、旧重複アクセス経路を整理。 列車種別を普通・快速・新快速・快速エアポート・特急・寝台特急・新幹線に整理し、区間運転は普通列車として統合。サンライズ瀬戸・出雲を唯一の夜行列車として追加。 新幹線は各駅・準速達・速達の3タイプに分類し、路線・区間別の運行間隔と停車パターンを設定。東海道・山陽新幹線は新大阪を境に区間別本数を管理。 同一区間の列車種別は発車オフセットを設定し、同時刻への集中を抑制。 秋田・山形・北海道・西九州新幹線にも種別と運行サービスを追加。 山陽新幹線の各駅タイプは新大阪〜博多間で60分間隔を基本とする。",
+  "version": 9,
+  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。 離島フェリーターミナルへの接続バスおよび宮古〜多良間航路を追加。 広島・福岡ハブ空港を中心に航空便を整理し、快速エアポート・鳴門方面直通列車・神戸〜鳴門高速バス・小豆島フェリーを追加。 快速エアポート・鳴門線直通・神戸三宮〜高速鳴門バス・小豆島土庄港フェリーの停車駅を実際の接続に合わせて修正。 成田線・成田エクスプレスと成田空港ハブ発着の国内線を追加。 成田エクスプレスの新宿・横浜方面直通系統を追加し、旧重複アクセス経路を整理。 列車種別を普通・快速・新快速・快速エアポート・特急・寝台特急・新幹線に整理し、区間運転は普通列車として統合。サンライズ瀬戸・出雲を唯一の夜行列車として追加。 新幹線は各駅・準速達・速達の3タイプに分類し、路線・区間別の運行間隔と停車パターンを設定。東海道・山陽新幹線は新大阪を境に区間別本数を管理。 同一区間の列車種別は発車オフセットを設定し、同時刻への集中を抑制。 秋田・山形・北海道・西九州新幹線にも種別と運行サービスを追加。 山陽新幹線の各駅タイプは新大阪〜博多間で60分間隔を基本とする。 小笠原・対馬・種子島・松山〜呉・八幡浜〜別府と新日本海フェリー主要航路を追加。長距離船はtravelMinutesByLegとstopoverMinutesで所要時間・寄港時間を管理。",
   "services": [
     {
       "id": "shinetsu-out-local",
@@ -5762,44 +5762,6 @@
       ]
     },
     {
-      "id": "hokkaido-otaru-akita-ferry-out",
-      "routeId": "hokkaido-otaru-akita-ferry",
-      "name": "小樽港発・秋田港行（フェリー）",
-      "kind": "ferry",
-      "direction": "out",
-      "stops": [
-        "otaru-port",
-        "akita-port"
-      ],
-      "operatingDays": [
-        1,
-        3,
-        5
-      ],
-      "departureTimes": [
-        "19:00"
-      ]
-    },
-    {
-      "id": "hokkaido-otaru-akita-ferry-back",
-      "routeId": "hokkaido-otaru-akita-ferry",
-      "name": "秋田港発・小樽港行（フェリー）",
-      "kind": "ferry",
-      "direction": "back",
-      "stops": [
-        "akita-port",
-        "otaru-port"
-      ],
-      "operatingDays": [
-        1,
-        3,
-        5
-      ],
-      "departureTimes": [
-        "19:00"
-      ]
-    },
-    {
       "id": "hokkaido-hakodate-aomori-ferry-out",
       "routeId": "hokkaido-hakodate-aomori-ferry",
       "name": "函館港発・青森港行（フェリー）",
@@ -6864,12 +6826,12 @@
     {
       "id": "tsuruga-tomakomai-ferry-out",
       "routeId": "tsuruga-tomakomai-ferry",
-      "name": "敦賀港発・苫小牧港行（フェリー）",
+      "name": "敦賀港発・苫小牧東港行（フェリー）",
       "kind": "ferry",
       "direction": "out",
       "stops": [
         "tsuruga-port",
-        "tomakomai-port"
+        "tomakomai-east-port"
       ],
       "operatingDays": [
         1,
@@ -6877,17 +6839,20 @@
         5
       ],
       "departureTimes": [
-        "19:00"
+        "23:55"
+      ],
+      "travelMinutesByLeg": [
+        1235
       ]
     },
     {
       "id": "tsuruga-tomakomai-ferry-back",
       "routeId": "tsuruga-tomakomai-ferry",
-      "name": "苫小牧港発・敦賀港行（フェリー）",
+      "name": "苫小牧東港発・敦賀港行（フェリー）",
       "kind": "ferry",
       "direction": "back",
       "stops": [
-        "tomakomai-port",
+        "tomakomai-east-port",
         "tsuruga-port"
       ],
       "operatingDays": [
@@ -6896,7 +6861,10 @@
         5
       ],
       "departureTimes": [
-        "19:00"
+        "23:30"
+      ],
+      "travelMinutesByLeg": [
+        1260
       ]
     },
     {
@@ -7120,28 +7088,6 @@
       ]
     },
     {
-      "id": "hakata-port-access-out",
-      "routeId": "hakata-port-access",
-      "name": "博多駅発・博多港行（バス）",
-      "kind": "bus",
-      "direction": "out",
-      "stops": [
-        "hakata-sta",
-        "hakata-port"
-      ]
-    },
-    {
-      "id": "hakata-port-access-back",
-      "routeId": "hakata-port-access",
-      "name": "博多港発・博多駅行（バス）",
-      "kind": "bus",
-      "direction": "back",
-      "stops": [
-        "hakata-port",
-        "hakata-sta"
-      ]
-    },
-    {
       "id": "hiroshima-airport-bus-out",
       "routeId": "hiroshima-airport-bus",
       "name": "広島駅発・広島空港行（バス）",
@@ -7161,28 +7107,6 @@
       "stops": [
         "hiroshima-airport",
         "hiroshima-sta"
-      ]
-    },
-    {
-      "id": "kagoshima-port-access-out",
-      "routeId": "kagoshima-port-access",
-      "name": "鹿児島中央駅発・鹿児島港行（バス）",
-      "kind": "bus",
-      "direction": "out",
-      "stops": [
-        "kagoshima-chuo-sta",
-        "kagoshima-port"
-      ]
-    },
-    {
-      "id": "kagoshima-port-access-back",
-      "routeId": "kagoshima-port-access",
-      "name": "鹿児島港発・鹿児島中央駅行（バス）",
-      "kind": "bus",
-      "direction": "back",
-      "stops": [
-        "kagoshima-port",
-        "kagoshima-chuo-sta"
       ]
     },
     {
@@ -10839,6 +10763,7 @@
       "stops": [
         "matsuyama-sta",
         "iyo-ozu-sta",
+        "yawatahama-sta",
         "uwajima-sta"
       ],
       "direction": "out",
@@ -12320,6 +12245,776 @@
       ],
       "direction": "up",
       "intervalMinutes": 60
+    },
+    {
+      "id": "maizuru-otaru-out",
+      "routeId": "maizuru-otaru-ferry",
+      "name": "舞鶴港発・小樽港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "maizuru-port",
+        "otaru-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "23:50"
+      ],
+      "travelMinutesByLeg": [
+        1260
+      ]
+    },
+    {
+      "id": "maizuru-otaru-back",
+      "routeId": "maizuru-otaru-ferry",
+      "name": "小樽港発・舞鶴港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "otaru-port",
+        "maizuru-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "23:30"
+      ],
+      "travelMinutesByLeg": [
+        1305
+      ]
+    },
+    {
+      "id": "niigata-otaru-out",
+      "routeId": "niigata-otaru-ferry",
+      "name": "新潟港発・小樽港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "niigata-port",
+        "otaru-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "12:00"
+      ],
+      "travelMinutesByLeg": [
+        990
+      ]
+    },
+    {
+      "id": "niigata-otaru-back",
+      "routeId": "niigata-otaru-ferry",
+      "name": "小樽港発・新潟港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "otaru-port",
+        "niigata-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "16:45"
+      ],
+      "travelMinutesByLeg": [
+        990
+      ]
+    },
+    {
+      "id": "takeshiba-ogasawara-out",
+      "routeId": "takeshiba-ogasawara-ferry",
+      "name": "竹芝客船ターミナル発・父島二見港行（おがさわら丸）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "takeshiba-port",
+        "futami-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [],
+      "travelMinutesByLeg": [
+        1440
+      ],
+      "intervalMinutes": 2880,
+      "startOffsetMinutes": 360
+    },
+    {
+      "id": "takeshiba-ogasawara-back",
+      "routeId": "takeshiba-ogasawara-ferry",
+      "name": "父島二見港発・竹芝客船ターミナル行（おがさわら丸）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "futami-port",
+        "takeshiba-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [],
+      "travelMinutesByLeg": [
+        1440
+      ],
+      "intervalMinutes": 2880,
+      "startOffsetMinutes": 600
+    },
+    {
+      "id": "hakata-tsushima-izuhara-out",
+      "routeId": "hakata-tsushima-izuhara-ferry",
+      "name": "博多港発・厳原港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "hakata-port",
+        "izuhara-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "10:00",
+        "22:30"
+      ],
+      "travelMinutesByLeg": [
+        280
+      ]
+    },
+    {
+      "id": "hakata-tsushima-izuhara-back",
+      "routeId": "hakata-tsushima-izuhara-ferry",
+      "name": "厳原港発・博多港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "izuhara-port",
+        "hakata-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:00",
+        "15:00"
+      ],
+      "travelMinutesByLeg": [
+        280
+      ]
+    },
+    {
+      "id": "hakata-tsushima-hitakatsu-out",
+      "routeId": "hakata-tsushima-hitakatsu-ferry",
+      "name": "博多港発・比田勝港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "hakata-port",
+        "hitakatsu-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "22:30"
+      ],
+      "travelMinutesByLeg": [
+        295
+      ]
+    },
+    {
+      "id": "hakata-tsushima-hitakatsu-back",
+      "routeId": "hakata-tsushima-hitakatsu-ferry",
+      "name": "比田勝港発・博多港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "hitakatsu-port",
+        "hakata-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "16:00"
+      ],
+      "travelMinutesByLeg": [
+        295
+      ]
+    },
+    {
+      "id": "kagoshima-tanegashima-out",
+      "routeId": "kagoshima-tanegashima-ferry",
+      "name": "鹿児島港発・西之表港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "kagoshima-port",
+        "nishinoomote-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:00",
+        "14:00"
+      ],
+      "travelMinutesByLeg": [
+        210
+      ]
+    },
+    {
+      "id": "kagoshima-tanegashima-back",
+      "routeId": "kagoshima-tanegashima-ferry",
+      "name": "西之表港発・鹿児島港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "nishinoomote-port",
+        "kagoshima-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "08:00",
+        "14:00"
+      ],
+      "travelMinutesByLeg": [
+        210
+      ]
+    },
+    {
+      "id": "matsuyama-kure-out",
+      "routeId": "matsuyama-kure-ferry",
+      "name": "松山観光港発・呉港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "matsuyama-kanko-port",
+        "kure-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "06:20",
+        "08:25",
+        "09:40",
+        "12:10",
+        "14:15",
+        "15:30",
+        "16:35",
+        "18:00",
+        "20:10"
+      ],
+      "travelMinutesByLeg": [
+        117
+      ]
+    },
+    {
+      "id": "matsuyama-kure-back",
+      "routeId": "matsuyama-kure-ferry",
+      "name": "呉港発・松山観光港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "kure-port",
+        "matsuyama-kanko-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "07:30",
+        "08:50",
+        "10:00",
+        "12:05",
+        "13:20",
+        "14:25",
+        "15:50",
+        "18:00",
+        "20:15"
+      ],
+      "travelMinutesByLeg": [
+        82
+      ]
+    },
+    {
+      "id": "yawatahama-beppu-out",
+      "routeId": "yawatahama-beppu-ferry",
+      "name": "八幡浜港発・別府港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "yawatahama-port",
+        "beppu-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "00:20",
+        "06:20",
+        "10:15",
+        "13:00",
+        "17:25",
+        "20:30"
+      ],
+      "travelMinutesByLeg": [
+        170
+      ]
+    },
+    {
+      "id": "yawatahama-beppu-back",
+      "routeId": "yawatahama-beppu-ferry",
+      "name": "別府港発・八幡浜港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "beppu-port",
+        "yawatahama-port"
+      ],
+      "operatingDays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "departureTimes": [
+        "06:25",
+        "09:45",
+        "14:00",
+        "16:45",
+        "20:50",
+        "23:50"
+      ],
+      "travelMinutesByLeg": [
+        165
+      ]
+    },
+    {
+      "id": "tsuruga-niigata-akita-tomakomai-out",
+      "routeId": "tsuruga-niigata-akita-tomakomai-ferry",
+      "name": "敦賀港発・新潟港・秋田港経由・苫小牧東港行（フェリー）",
+      "kind": "ferry",
+      "direction": "out",
+      "stops": [
+        "tsuruga-port",
+        "niigata-port",
+        "akita-port",
+        "tomakomai-east-port"
+      ],
+      "operatingDays": [
+        0,
+        2,
+        4
+      ],
+      "departureTimes": [
+        "18:30"
+      ],
+      "travelMinutesByLeg": [
+        690,
+        390,
+        630
+      ],
+      "stopoverMinutes": [
+        0,
+        990,
+        70,
+        0
+      ]
+    },
+    {
+      "id": "tsuruga-niigata-akita-tomakomai-back",
+      "routeId": "tsuruga-niigata-akita-tomakomai-ferry",
+      "name": "苫小牧東港発・秋田港・新潟港経由・敦賀港行（フェリー）",
+      "kind": "ferry",
+      "direction": "back",
+      "stops": [
+        "tomakomai-east-port",
+        "akita-port",
+        "niigata-port",
+        "tsuruga-port"
+      ],
+      "operatingDays": [
+        2,
+        4,
+        6
+      ],
+      "departureTimes": [
+        "19:30"
+      ],
+      "travelMinutesByLeg": [
+        725,
+        415,
+        750
+      ],
+      "stopoverMinutes": [
+        0,
+        60,
+        990,
+        0
+      ]
+    },
+    {
+      "id": "tokyo-monorail-out",
+      "routeId": "tokyo-monorail",
+      "name": "羽田空港発・浜松町行（普通）",
+      "kind": "local",
+      "direction": "out",
+      "stops": [
+        "haneda-airport",
+        "hamamatsucho-sta"
+      ],
+      "intervalMinutes": 10,
+      "travelMinutes": 18
+    },
+    {
+      "id": "tokyo-monorail-back",
+      "routeId": "tokyo-monorail",
+      "name": "浜松町発・羽田空港行（普通）",
+      "kind": "local",
+      "direction": "back",
+      "stops": [
+        "hamamatsucho-sta",
+        "haneda-airport"
+      ],
+      "intervalMinutes": 10,
+      "travelMinutes": 18
+    },
+    {
+      "id": "hamamatsucho-takeshiba-out",
+      "routeId": "hamamatsucho-takeshiba-access",
+      "name": "浜松町駅発・竹芝客船ターミナル行（連絡）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "hamamatsucho-sta",
+        "takeshiba-port"
+      ],
+      "intervalMinutes": 10,
+      "travelMinutes": 7
+    },
+    {
+      "id": "hamamatsucho-takeshiba-back",
+      "routeId": "hamamatsucho-takeshiba-access",
+      "name": "竹芝客船ターミナル発・浜松町駅行（連絡）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "takeshiba-port",
+        "hamamatsucho-sta"
+      ],
+      "intervalMinutes": 10,
+      "travelMinutes": 7
+    },
+    {
+      "id": "fukuchiyama-maizuru-out",
+      "routeId": "fukuchiyama-maizuru-line",
+      "name": "福知山駅発・西舞鶴駅行（普通）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "fukuchiyama-sta",
+        "nishi-maizuru-sta"
+      ],
+      "intervalMinutes": 60,
+      "travelMinutes": 45
+    },
+    {
+      "id": "fukuchiyama-maizuru-back",
+      "routeId": "fukuchiyama-maizuru-line",
+      "name": "西舞鶴駅発・福知山駅行（普通）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "nishi-maizuru-sta",
+        "fukuchiyama-sta"
+      ],
+      "intervalMinutes": 60,
+      "travelMinutes": 45
+    },
+    {
+      "id": "maizuru-port-access-out",
+      "routeId": "maizuru-port-access",
+      "name": "西舞鶴駅発・舞鶴港行（連絡バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "nishi-maizuru-sta",
+        "maizuru-port"
+      ],
+      "intervalMinutes": 30,
+      "travelMinutes": 15
+    },
+    {
+      "id": "maizuru-port-access-back",
+      "routeId": "maizuru-port-access",
+      "name": "舞鶴港発・西舞鶴駅行（連絡バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "maizuru-port",
+        "nishi-maizuru-sta"
+      ],
+      "intervalMinutes": 30,
+      "travelMinutes": 15
+    },
+    {
+      "id": "matsuyama-port-access-out",
+      "routeId": "matsuyama-port-access",
+      "name": "松山駅発・松山観光港行（連絡バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "matsuyama-sta",
+        "matsuyama-kanko-port"
+      ],
+      "intervalMinutes": 30,
+      "travelMinutes": 25
+    },
+    {
+      "id": "matsuyama-port-access-back",
+      "routeId": "matsuyama-port-access",
+      "name": "松山観光港発・松山駅行（連絡バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "matsuyama-kanko-port",
+        "matsuyama-sta"
+      ],
+      "intervalMinutes": 30,
+      "travelMinutes": 25
+    },
+    {
+      "id": "kure-port-access-out",
+      "routeId": "kure-port-access",
+      "name": "呉駅発・呉港行（連絡）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "kure-sta",
+        "kure-port"
+      ],
+      "intervalMinutes": 20,
+      "travelMinutes": 10
+    },
+    {
+      "id": "kure-port-access-back",
+      "routeId": "kure-port-access",
+      "name": "呉港発・呉駅行（連絡）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "kure-port",
+        "kure-sta"
+      ],
+      "intervalMinutes": 20,
+      "travelMinutes": 10
+    },
+    {
+      "id": "yawatahama-port-access-out",
+      "routeId": "yawatahama-port-access",
+      "name": "八幡浜駅発・八幡浜港行（連絡）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "yawatahama-sta",
+        "yawatahama-port"
+      ],
+      "intervalMinutes": 20,
+      "travelMinutes": 10
+    },
+    {
+      "id": "yawatahama-port-access-back",
+      "routeId": "yawatahama-port-access",
+      "name": "八幡浜港発・八幡浜駅行（連絡）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "yawatahama-port",
+        "yawatahama-sta"
+      ],
+      "intervalMinutes": 20,
+      "travelMinutes": 10
+    },
+    {
+      "id": "beppu-port-access-out",
+      "routeId": "beppu-port-access",
+      "name": "別府駅発・別府港行（連絡）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "beppu-sta",
+        "beppu-port"
+      ],
+      "intervalMinutes": 20,
+      "travelMinutes": 15
+    },
+    {
+      "id": "beppu-port-access-back",
+      "routeId": "beppu-port-access",
+      "name": "別府港発・別府駅行（連絡）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "beppu-port",
+        "beppu-sta"
+      ],
+      "intervalMinutes": 20,
+      "travelMinutes": 15
+    },
+    {
+      "id": "hakata-port-access-out",
+      "routeId": "hakata-port-access",
+      "name": "博多駅発・博多港行（連絡）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "hakata-sta",
+        "hakata-port"
+      ],
+      "intervalMinutes": 20,
+      "travelMinutes": 20
+    },
+    {
+      "id": "hakata-port-access-back",
+      "routeId": "hakata-port-access",
+      "name": "博多港発・博多駅行（連絡）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "hakata-port",
+        "hakata-sta"
+      ],
+      "intervalMinutes": 20,
+      "travelMinutes": 20
+    },
+    {
+      "id": "kagoshima-port-access-out",
+      "routeId": "kagoshima-port-access",
+      "name": "鹿児島中央駅発・鹿児島港行（連絡）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "kagoshima-chuo-sta",
+        "kagoshima-port"
+      ],
+      "intervalMinutes": 20,
+      "travelMinutes": 15
+    },
+    {
+      "id": "kagoshima-port-access-back",
+      "routeId": "kagoshima-port-access",
+      "name": "鹿児島港発・鹿児島中央駅行（連絡）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "kagoshima-port",
+        "kagoshima-chuo-sta"
+      ],
+      "intervalMinutes": 20,
+      "travelMinutes": 15
     }
   ],
   "routeSchedules": {
