@@ -1047,8 +1047,8 @@ function renderStationScreen(){
 function transferNodeLabel(node){
  return node.name+"（"+(node.prefecture||"")+(node.city?"・"+node.city:"")+"）";
 }
-function findTransferRoutes(destinationId,allowedModes){
- const origin=getCurrentNode();
+function findTransferRoutes(originId,destinationId,allowedModes){
+ const origin=transportNodes.find(node=>node.id===originId);
  if(!origin||origin.id===destinationId)return [];
  const dayEnd=Math.floor(demoGame.minutes/1440)*1440+1440;
  const services=getTimetableServices().filter(service=>allowedModes.includes(serviceMode(service))&&serviceMode(service)!=="taxi");
@@ -1116,74 +1116,76 @@ function findTransferRoutes(destinationId,allowedModes){
 function renderTransferGuide(){
  const current=getCurrentNode();
  const modeOptions=[["rail","在来線"],["shinkansen","新幹線"],["bus","バス"],["ferry","フェリー"],["flight","飛行機"]];
- const destinations=transportNodes.filter(node=>node.id!==current?.id&&["station","destination","airport","port"].includes(node.type)).sort((a,b)=>(a.prefecture||"").localeCompare(b.prefecture||"","ja")||a.name.localeCompare(b.name,"ja"));
- const options=destinations.map(node=>'<option value="'+escapeGameText(node.id)+'">'+escapeGameText(transferNodeLabel(node))+'</option>').join("");
+ const hubs=transportNodes.filter(node=>["station","destination","airport","port"].includes(node.type)).sort((a,b)=>(a.prefecture||"").localeCompare(b.prefecture||"","ja")||a.name.localeCompare(b.name,"ja"));
  const modeFields=modeOptions.map(([value,label])=>'<label class="transfer-mode-option"><input type="checkbox" name="transfer-mode" value="'+value+'" checked><span>'+label+'</span></label>').join("");
- renderGameFrame("乗換案内",'<div class="game-panel transfer-search-panel"><p class="muted">全国の駅・港・空港・観光拠点を検索できます。出発地は現在地に設定されています。</p><div class="transfer-current"><span>出発地</span><strong>'+escapeGameText(current?.name||"現在地")+'</strong><small>'+escapeGameText(current?.prefecture||"")+' · '+gameDateLabel()+' '+gameTime()+'</small></div><label class="transfer-field">目的地<select id="transfer-destination"><option value="">目的地を選択</option>'+options+'</select></label><label class="transfer-field">目的地を絞り込む<input id="transfer-filter" type="search" placeholder="駅名・都道府県・市区町村"></label><fieldset class="transfer-mode-filter"><legend>使用する交通機関</legend><div class="transfer-mode-options">'+modeFields+'</div></fieldset><button class="game-main-button" id="transfer-search" disabled>経路を検索</button><p class="muted transfer-note">検索結果はゲーム内の簡易ダイヤに基づく推定です。実際の運行時刻・運賃とは異なります。</p></div><div id="transfer-results"></div>',"拠点に戻る",renderStationScreen);
- const select=$("#transfer-destination"),filter=$("#transfer-filter"),search=$("#transfer-search");
- const applyFilter=()=>{
-  const q=filter.value.trim().toLocaleLowerCase("ja");
-  const filtered=destinations.filter(node=>(node.name+" "+node.prefecture+" "+node.city).toLocaleLowerCase("ja").includes(q));
-  const selected=select.value;
-  select.innerHTML='<option value="">目的地を選択</option>'+filtered.map(node=>'<option value="'+escapeGameText(node.id)+'">'+escapeGameText(transferNodeLabel(node))+'</option>').join("");
-  if(filtered.some(node=>node.id===selected))select.value=selected;
-  search.disabled=!select.value;
+ const field=(id,label,placeholder)=>'<div class="transfer-field transfer-search-field"><label for="'+id+'">'+label+'</label><input id="'+id+'" type="search" autocomplete="off" placeholder="'+placeholder+'"><div class="transfer-suggestions" id="'+id+'-suggestions" hidden></div><small class="transfer-selected" id="'+id+'-selected"></small></div>';
+ renderGameFrame("乗換案内",'<div class="game-panel transfer-search-panel"><p class="muted">駅・港・空港・観光拠点を名前や都道府県から検索できます。</p>'+field("transfer-origin-search","出発地","出発地を検索（駅名・都道府県など）")+field("transfer-destination-search","目的地","目的地を検索（駅名・都道府県など）")+'<fieldset class="transfer-mode-filter"><legend>使用する交通機関</legend><div class="transfer-mode-options">'+modeFields+'</div></fieldset><button class="game-main-button" id="transfer-search" disabled>経路を検索</button><p class="muted transfer-note">検索結果はゲーム内の簡易ダイヤに基づく推定です。実際の運行時刻・運賃とは異なります。</p></div><div id="transfer-results"></div>',"拠点に戻る",renderStationScreen);
+ let originId=current?.id||"",destinationId="";
+ const originInput=$("#transfer-origin-search"),destinationInput=$("#transfer-destination-search"),search=$("#transfer-search");
+ const originSelected=$("#transfer-origin-search-selected"),destinationSelected=$("#transfer-destination-search-selected");
+ const results=$("#transfer-results");
+ const label=node=>transferNodeLabel(node);
+ const updateButton=()=>{search.disabled=!originId||!destinationId||originId===destinationId;};
+ const selectNode=(kind,node)=>{
+  if(kind==="origin"){originId=node.id;originInput.value=label(node);originSelected.textContent="出発地："+label(node);$("#transfer-origin-search-suggestions").hidden=true;}
+  else{destinationId=node.id;destinationInput.value=label(node);destinationSelected.textContent="目的地："+label(node);$("#transfer-destination-search-suggestions").hidden=true;}
+  updateButton();
  };
- filter.addEventListener("input",applyFilter);
- select.addEventListener("change",()=>search.disabled=!select.value);
+ if(current)selectNode("origin",current);
+ const bindSearch=(kind,input)=>{
+  const box=$("#"+input.id+"-suggestions");
+  input.addEventListener("input",()=>{
+   if(kind==="origin")originId="";else destinationId="";
+   $("#"+input.id+"-selected").textContent="";
+   const q=input.value.trim().toLocaleLowerCase("ja");
+   const matches=hubs.filter(node=>!q||(node.name+" "+(node.prefecture||"")+" "+(node.city||"")+" "+label(node)).toLocaleLowerCase("ja").includes(q)).slice(0,30);
+   box.innerHTML=matches.map(node=>'<button type="button" class="transfer-suggestion" data-node-id="'+escapeGameText(node.id)+'"><strong>'+escapeGameText(node.name)+'</strong><small>'+escapeGameText((node.prefecture||"")+(node.city?"・"+node.city:"")+" · "+({station:"駅",port:"港",airport:"空港",destination:"観光拠点"}[node.type]||""))+'</small></button>').join("");
+   box.hidden=!matches.length;
+   box.querySelectorAll("[data-node-id]").forEach(button=>button.addEventListener("click",()=>{
+    const node=hubs.find(item=>item.id===button.dataset.nodeId);if(node)selectNode(kind,node);
+   }));
+   updateButton();
+  });
+  input.addEventListener("focus",()=>{if(!input.value)input.dispatchEvent(new Event("input"));});
+ };
+ bindSearch("origin",originInput);bindSearch("destination",destinationInput);
  search.addEventListener("click",()=>{
-  const destination=transportNodes.find(node=>node.id===select.value);
-  if(!destination)return;
+  const origin=transportNodes.find(node=>node.id===originId),destination=transportNodes.find(node=>node.id===destinationId);
+  if(!origin||!destination||origin.id===destination.id)return;
   const allowedModes=[...document.querySelectorAll('input[name="transfer-mode"]:checked')].map(input=>input.value);
-  const results=$("#transfer-results");
-  if(!allowedModes.length){
-   results.innerHTML='<div class="game-panel transfer-unavailable"><p>交通機関を1種類以上選択してください。</p></div>';
-   return;
-  }
+  if(!allowedModes.length){results.innerHTML='<div class="game-panel transfer-unavailable"><p>交通機関を1種類以上選択してください。</p></div>';return;}
   search.disabled=true;search.textContent="検索中…";
-  const routes=findTransferRoutes(destination.id,allowedModes);
+  const routes=findTransferRoutes(origin.id,destination.id,allowedModes);
   search.disabled=false;search.textContent="経路を検索";
   if(!routes.length){
-   results.innerHTML='<div class="game-panel transfer-unavailable"><h2>本日中に到達できる経路が見つかりません</h2><p>'+escapeGameText(destination.name)+'は検索対象ですが、選択した交通機関では現在時刻から本日の終電・最終便までに到達できる経路がありません。</p><p class="muted">交通機関の選択を増やすか、翌日になってから再検索してください。翌日の始発便は検索結果に含めていません。</p></div>';
-   return;
+   results.innerHTML='<div class="game-panel transfer-unavailable"><h2>本日中に到達できる経路が見つかりません</h2><p>'+escapeGameText(origin.name)+'から'+escapeGameText(destination.name)+'へ、選択した交通機関で本日中に到達できる経路がありません。</p><p class="muted">交通機関の選択を増やすか、翌日になってから再検索してください。翌日の始発便は検索結果に含めていません。</p></div>';return;
   }
   let sortMode="fast";
   const routeRows=routes.map((route,index)=>{
    const totalMinutes=route.arrival-demoGame.minutes;
    const fastest=routes.reduce((best,item)=>Math.min(best,item.arrival),Infinity)===route.arrival;
    const cheapest=routes.reduce((best,item)=>Math.min(best,item.fare),Infinity)===route.fare;
-   const labels=[fastest?"最速": "",cheapest?"最安":"",route.transfers===0?"乗換なし":""].filter(Boolean);
-   return '<article class="transfer-route-card" data-route-card="'+index+'"><div class="transfer-route-card-head"><div><span class="transfer-route-number">経路 '+(index+1)+'</span><div class="transfer-route-tags">'+labels.map(label=>'<span>'+label+'</span>').join("")+'</div></div><strong>¥'+route.fare.toLocaleString("ja-JP")+'</strong></div><div class="transfer-route-stats"><div><small>到着予定</small><b>'+formatClock(route.arrival)+'</b></div><div><small>所要時間</small><b>'+Math.floor(totalMinutes/60)+'時間'+(totalMinutes%60)+'分</b></div><div><small>乗換</small><b>'+route.transfers+'回</b></div></div><p class="transfer-route-modes">'+route.legs.map(leg=>serviceModeLabel(leg.type)).filter((type,i,array)=>i===0||type!==array[i-1]).join(" → ")+'</p><button class="game-outline-button" data-transfer-detail="'+index+'">この経路の詳細を確認</button></article>';
+   const labels=[fastest?"最速":"",cheapest?"最安":"",route.transfers===0?"乗換なし":""].filter(Boolean);
+   return '<article class="transfer-route-card" data-route-card="'+index+'"><div class="transfer-route-card-head"><div><span class="transfer-route-number">経路 '+(index+1)+'</span><div class="transfer-route-tags">'+labels.map(x=>'<span>'+x+'</span>').join("")+'</div></div><strong>¥'+route.fare.toLocaleString("ja-JP")+'</strong></div><div class="transfer-route-stats"><div><small>到着予定</small><b>'+formatClock(route.arrival)+'</b></div><div><small>所要時間</small><b>'+Math.floor(totalMinutes/60)+'時間'+(totalMinutes%60)+'分</b></div><div><small>乗換</small><b>'+route.transfers+'回</b></div></div><p class="transfer-route-modes">'+route.legs.map(leg=>serviceModeLabel(leg.type)).filter((type,i,array)=>i===0||type!==array[i-1]).join(" → ")+'</p><button class="game-outline-button" data-transfer-detail="'+index+'">この経路の詳細を確認</button></article>';
   }).join("");
   results.innerHTML='<section class="transfer-results-section"><div class="transfer-results-heading"><h2>検索結果</h2><span>'+routes.length+'経路</span></div><label class="transfer-sort-field">並び替え<select id="transfer-sort"><option value="fast">速い順</option><option value="cheap">安い順</option><option value="few">乗換回数が少ない順</option></select></label><div class="transfer-route-list">'+routeRows+'</div><p class="muted transfer-note">表示順を切り替えて比較できます。経路は最大8件まで表示します。</p></section>';
-  const list=$("#transfer-results .transfer-route-list");
-  const sortSelect=$("#transfer-sort");
+  const list=$("#transfer-results .transfer-route-list"),sortSelect=$("#transfer-sort");
   const sortCards=()=>{
-   const sorted=[...routes.keys()].sort((a,b)=>{
-    const x=routes[a],y=routes[b];
-    if(sortMode==="cheap")return x.fare-y.fare||x.arrival-y.arrival||x.transfers-y.transfers;
-    if(sortMode==="few")return x.transfers-y.transfers||x.arrival-y.arrival||x.fare-y.fare;
-    return x.arrival-y.arrival||x.fare-y.fare||x.transfers-y.transfers;
-   });
-   sorted.forEach(index=>list.appendChild(list.querySelector('[data-route-card="'+index+'"]')));
+   [...routes.keys()].sort((a,b)=>{const x=routes[a],y=routes[b];if(sortMode==="cheap")return x.fare-y.fare||x.arrival-y.arrival||x.transfers-y.transfers;if(sortMode==="few")return x.transfers-y.transfers||x.arrival-y.arrival||x.fare-y.fare;return x.arrival-y.arrival||x.fare-y.fare||x.transfers-y.transfers;}).forEach(index=>list.appendChild(list.querySelector('[data-route-card="'+index+'"]')));
   };
   sortSelect.addEventListener("change",()=>{sortMode=sortSelect.value;sortCards();});
   results.querySelectorAll("[data-transfer-detail]").forEach(button=>button.addEventListener("click",()=>{
-   const route=routes[Number(button.dataset.transferDetail)];
-   if(!route)return;
+   const route=routes[Number(button.dataset.transferDetail)];if(!route)return;
    const legs=route.legs,arrival=route.arrival,totalMinutes=arrival-demoGame.minutes;
    const rows=legs.map((leg,index)=>{
-    const service=getTimetableServices().find(item=>item.id===leg.serviceId);
-    const from=transportNodes.find(node=>node.id===leg.fromId),to=transportNodes.find(node=>node.id===leg.toId);
-    const line=transportRoutes.find(item=>item.id===service?.routeId);
+    const service=getTimetableServices().find(item=>item.id===leg.serviceId),from=transportNodes.find(node=>node.id===leg.fromId),to=transportNodes.find(node=>node.id===leg.toId),line=transportRoutes.find(item=>item.id===service?.routeId);
     return '<div class="transfer-leg"><div class="transfer-leg-index">'+(index+1)+'</div><div class="transfer-leg-content"><strong>'+escapeGameText(from?.name||"")+' → '+escapeGameText(to?.name||"")+'</strong><span>'+formatClock(leg.departure)+' 発 → '+formatClock(leg.departure+leg.minutes)+' 着</span><small>'+escapeGameText(service?.name||serviceModeLabel(leg.type))+' · '+escapeGameText(line?.name||serviceModeLabel(leg.type))+'</small>'+(leg.waitMinutes>0?'<small>発車待ち '+leg.waitMinutes+'分</small>':"")+'</div><b>¥'+leg.fare.toLocaleString("ja-JP")+'</b></div>';
    }).join("");
-   const detail='<div class="game-panel"><span class="mission-tag">ROUTE DETAILS</span><h2>'+escapeGameText(destination.name)+'までの経路</h2><p>出発：'+gameDateLabel()+' '+gameTime()+'</p><p>到着予定：'+formatClock(arrival)+'</p><p>所要時間：約'+Math.floor(totalMinutes/60)+'時間'+(totalMinutes%60)+'分 ／ 乗換 '+route.transfers+'回</p><p>運賃合計：<strong>¥'+route.fare.toLocaleString("ja-JP")+'</strong></p><div class="transfer-legs">'+rows+'</div><p class="muted">乗車後も各区間ごとに通常の移動確認を行います。乗換時には次の便を再確認します。</p><button class="game-main-button" id="transfer-start" '+(demoGame.money<route.fare?'disabled':'')+'>この経路で移動を開始</button>'+(demoGame.money<route.fare?'<p class="muted">全区間の運賃合計に対して所持金が不足しています。</p>':"")+'</div>';
+   const detail='<div class="game-panel"><span class="mission-tag">ROUTE DETAILS</span><h2>'+escapeGameText(origin.name)+' → '+escapeGameText(destination.name)+'</h2><p>出発：'+gameDateLabel()+' '+gameTime()+'</p><p>到着予定：'+formatClock(arrival)+'</p><p>所要時間：約'+Math.floor(totalMinutes/60)+'時間'+(totalMinutes%60)+'分 ／ 乗換 '+route.transfers+'回</p><p>運賃合計：<strong>¥'+route.fare.toLocaleString("ja-JP")+'</strong></p><div class="transfer-legs">'+rows+'</div><p class="muted">乗車後も各区間ごとに通常の移動確認を行います。乗換時には次の便を再確認します。</p><button class="game-main-button" id="transfer-start" '+(demoGame.money<route.fare?'disabled':'')+'>この経路で移動を開始</button>'+(demoGame.money<route.fare?'<p class="muted">全区間の運賃合計に対して所持金が不足しています。</p>':"")+'</div>';
    renderGameFrame("乗換経路の確認",detail,"検索結果へ戻る",()=>renderTransferGuide());
    $("#transfer-start")?.addEventListener("click",()=>{
-    demoGame.plannedRoute={destinationId:destination.id,legs:legs.map(({serviceId,fromId,toId})=>({serviceId,fromId,toId})),currentLeg:0};
-    saveCurrentTrip();
-    launchPlannedRouteLeg();
+    demoGame.plannedRoute={originId:origin.id,destinationId:destination.id,legs:legs.map(({serviceId,fromId,toId})=>({serviceId,fromId,toId})),currentLeg:0};
+    saveCurrentTrip();launchPlannedRouteLeg();
    });
   }));
  });
