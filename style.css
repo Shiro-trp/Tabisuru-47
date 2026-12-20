@@ -67,6 +67,8 @@ button { color: inherit; }
 .setting-row input { width: 100%; accent-color: var(--accent); }
 .setting-row output { text-align: right; font-variant-numeric: tabular-nums; }
 .setting-note { color: #718087; font-size: 11px; }
+.app-version-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 13px; }
+.app-version-row strong { font-variant-numeric: tabular-nums; letter-spacing: .04em; }
 [hidden] { display: none !important; }
 @media (min-width: 760px) {
   .title-copy { margin-right: 5%; margin-bottom: 28px; }
