@@ -13166,6 +13166,30 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "curated-tokai-sunpu-castle",
+          "name": "駿府城公園",
+          "category": "城・歴史",
+          "access": "静岡駅から徒歩約15分",
+          "description": "徳川家康が大御所時代を過ごした駿府城跡の公園。復元された東御門・巽櫓や坤櫓、紅葉山庭園などが見どころ。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 15,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "公園は常時散策可（有料施設は9:00〜16:30・月曜休館等）",
+          "priceClass": "free"
         }
       ],
       "restaurants": [
@@ -13618,6 +13642,30 @@
           "closingTime": "24:00",
           "openingHours": "24時間",
           "priceClass": "free"
+        },
+        {
+          "id": "curated-tokai-yoshida-castle",
+          "name": "吉田城址・豊橋公園",
+          "category": "城・公園",
+          "access": "豊橋駅から市内電車・徒歩",
+          "description": "豊橋公園内に残る吉田城の石垣や鉄櫓を見学できる。豊橋の歴史を感じながら公園を散策しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 20,
+          "accessCost": 0,
+          "accessMode": "市内電車・徒歩",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "公園は常時散策可（施設は営業時間あり）",
+          "priceClass": "free"
         }
       ],
       "restaurants": [
@@ -13797,6 +13845,30 @@
           "openingTime": "09:00",
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        },
+        {
+          "id": "curated-tokai-meoto-iwa",
+          "name": "二見興玉神社・夫婦岩",
+          "category": "神社・景観",
+          "access": "伊勢市駅からJR参宮線で二見浦駅・徒歩",
+          "description": "海中に並ぶ二つの岩を大注連縄で結んだ夫婦岩で知られる海辺の神社。伊勢参りとあわせて訪れたい景勝地。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 25,
+          "accessCost": 0,
+          "accessMode": "鉄道・徒歩",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "境内は終日参拝可",
           "priceClass": "free"
         }
       ],
@@ -32018,6 +32090,30 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "curated-tokai-kakegawa-castle",
+          "name": "掛川城・二の丸御殿",
+          "category": "城・歴史",
+          "access": "掛川駅から徒歩約7分",
+          "description": "木造復元天守と、現存する貴重な二の丸御殿を見学できる。掛川の城下町の歴史を感じられる。",
+          "duration": 75,
+          "cost": 410,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 7,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "9:00〜17:00（最終入館16:30）・年中無休",
+          "priceClass": "urban"
         }
       ],
       "restaurants": [
@@ -32195,6 +32291,30 @@
           "openingTime": "00:00",
           "closingTime": "24:00",
           "openingHours": "24時間",
+          "priceClass": "free"
+        },
+        {
+          "id": "curated-tokai-miho-matsubara",
+          "name": "三保松原",
+          "category": "自然・景観",
+          "access": "清水港からバス・徒歩",
+          "description": "約三万本の松が続く海岸景勝地。富士山を望む景観で知られ、羽衣伝説ゆかりの地としても親しまれている。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 35,
+          "accessCost": 0,
+          "accessMode": "路線バス・徒歩",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "終日散策可",
           "priceClass": "free"
         }
       ],
@@ -41392,6 +41512,30 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "curated-tokai-matsusaka-castle",
+          "name": "松阪城跡・御城番屋敷",
+          "category": "城・歴史",
+          "access": "松阪駅から徒歩・周辺交通",
+          "description": "蒲生氏郷が築いた松阪城跡。見事な石垣と、城跡の近くに残る武家屋敷・御城番屋敷を巡る歴史散策が楽しめる。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 20,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "城跡は常時散策可（御城番屋敷の内部見学は別途時間設定あり）",
+          "priceClass": "free"
         }
       ],
       "restaurants": [
@@ -41879,6 +42023,30 @@
           "closingTime": "24:00",
           "openingHours": "24時間",
           "priceClass": "free"
+        },
+        {
+          "id": "curated-tokai-iga-ueno-castle",
+          "name": "伊賀上野城",
+          "category": "城・歴史",
+          "access": "上野市駅から徒歩約5分",
+          "description": "藤堂高虎が改修した城跡に建つ木造の天守。高石垣と、城内に展示された伊賀ゆかりの資料が見どころ。",
+          "duration": 60,
+          "cost": 600,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 5,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "9:00〜17:00（最終入館16:45）・12月29〜31日休館",
+          "priceClass": "urban"
         }
       ],
       "restaurants": [
@@ -43804,6 +43972,30 @@
           "openingTime": "00:00",
           "closingTime": "24:00",
           "openingHours": "24時間",
+          "priceClass": "free"
+        },
+        {
+          "id": "curated-tokai-okazaki-castle",
+          "name": "岡崎城公園・岡崎城",
+          "category": "城・歴史",
+          "access": "岡崎駅から路線バス（東岡崎駅経由）・徒歩",
+          "description": "徳川家康公生誕の地として知られる岡崎城を中心とした歴史公園。天守や家康ゆかりの史跡、三河武士の歴史に触れられる。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 30,
+          "accessCost": 0,
+          "accessMode": "路線バス・徒歩",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "公園は常時散策可（施設は営業時間あり）",
           "priceClass": "free"
         }
       ],
