@@ -1184,6 +1184,10 @@ function renderTransferGuide(){
    const detail='<div class="game-panel"><span class="mission-tag">ROUTE DETAILS</span><h2>'+escapeGameText(origin.name)+' → '+escapeGameText(destination.name)+'</h2><p>出発：'+gameDateLabel()+' '+gameTime()+'</p><p>到着予定：'+formatClock(arrival)+'</p><p>所要時間：約'+Math.floor(totalMinutes/60)+'時間'+(totalMinutes%60)+'分 ／ 乗換 '+route.transfers+'回</p><p>運賃合計：<strong>¥'+route.fare.toLocaleString("ja-JP")+'</strong></p><div class="transfer-legs">'+rows+'</div><p class="muted">乗車後も各区間ごとに通常の移動確認を行います。乗換時には次の便を再確認します。</p><button class="game-main-button" id="transfer-start" '+(demoGame.money<route.fare?'disabled':'')+'>この経路で移動を開始</button>'+(demoGame.money<route.fare?'<p class="muted">全区間の運賃合計に対して所持金が不足しています。</p>':"")+'</div>';
    renderGameFrame("乗換経路の確認",detail,"検索結果へ戻る",()=>renderTransferGuide());
    $("#transfer-start")?.addEventListener("click",()=>{
+    // 出発地を変更していた場合は、経路の開始時点でその拠点を現在地にする。
+    if(getCurrentNode()?.id!==origin.id){
+     demoGame.station={id:origin.id,name:origin.name,prefecture:origin.prefecture,city:origin.city||origin.name,region:origin.region||"",type:origin.type==="station"?"駅":origin.type==="airport"?"空港":origin.type==="destination"?"観光拠点":"港",lines:origin.lines||[],walkAreas:origin.walkAreas||[],nearbyPlaces:origin.nearbyPlaces||[],spots:origin.spots||[]};
+    }
     demoGame.plannedRoute={originId:origin.id,destinationId:destination.id,legs:legs.map(({serviceId,fromId,toId})=>({serviceId,fromId,toId})),currentLeg:0};
     saveCurrentTrip();launchPlannedRouteLeg();
    });
