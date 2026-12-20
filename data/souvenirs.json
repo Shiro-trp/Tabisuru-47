@@ -1,6 +1,6 @@
 {
-  "version": 6,
-  "note": "ver.0.4.5: generic filler, duplicate and cross-region mismatched products removed. Three prefecture-wide specialties per prefecture; up to two location-exclusive products per shop. Catalog prioritizes distinct regional identity over item count.",
+  "version": 7,
+  "note": "ver.0.4.5: generic filler, duplicate and cross-region mismatched products removed. Three prefecture-wide specialties per prefecture; up to two location-exclusive products per shop. Niigata regional catalog expanded with locally grounded Nagaoka, Tsubame-Sanjo, and Murakami specialties.",
   "prefectures": [
     "北海道",
     "青森県",
@@ -1480,6 +1480,26 @@
       "openingTime": "09:00",
       "closingTime": "20:00",
       "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-tsubamesanjo-sta",
+      "nodeId": "tsubamesanjo-sta",
+      "prefecture": "新潟県",
+      "name": "燕三条お土産処",
+      "description": "燕の金属洋食器や鎚起銅器など、ものづくりのまちの特産品を扱うショップ。",
+      "openingTime": "09:00",
+      "closingTime": "18:30",
+      "openingHours": "09:00〜18:30"
+    },
+    {
+      "id": "souvenir-shop-region-murakami-sta",
+      "nodeId": "murakami-sta",
+      "prefecture": "新潟県",
+      "name": "村上お土産処",
+      "description": "村上茶や鮭加工品など、城下町・村上の特産品を扱うショップ。",
+      "openingTime": "09:00",
+      "closingTime": "18:00",
+      "openingHours": "09:00〜18:00"
     }
   ],
   "items": [
@@ -6567,6 +6587,36 @@
       "nodeId": "miyakojima-area",
       "shopIds": [
         "souvenir-shop-region-miyakojima-area"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-738",
+      "prefecture": "新潟県",
+      "name": "燕三条限定 燕の金属洋食器",
+      "category": "伝統工芸・工芸品",
+      "description": "燕の金属加工技術を生かした、燕三条地域を代表する金属洋食器。",
+      "price": 3800,
+      "shopId": "souvenir-shop-region-tsubamesanjo-sta",
+      "nodeId": "tsubamesanjo-sta",
+      "shopIds": [
+        "souvenir-shop-region-tsubamesanjo-sta"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-740",
+      "prefecture": "新潟県",
+      "name": "村上限定 村上茶クッキー",
+      "category": "銘菓・名産品",
+      "description": "村上茶を使った、村上地域のお土産菓子。",
+      "price": 1200,
+      "shopId": "souvenir-shop-region-murakami-sta",
+      "nodeId": "murakami-sta",
+      "shopIds": [
+        "souvenir-shop-region-murakami-sta"
       ],
       "availability": "exclusive",
       "rarity": "拠点限定"
