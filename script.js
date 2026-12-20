@@ -184,7 +184,8 @@ function playGameEffect(name) {
   effect.currentTime = 0;
   effect.volume = audioSettings.se;
   effect.preload = "auto";
-  activeGameEffects.add(effect);
+  // 精算音は画面遷移後も最後まで再生するため、画面切替時の停止対象から除外する。
+  if (name !== "settlement") activeGameEffects.add(effect);
   effect.onended = () => activeGameEffects.delete(effect);
   effect.play().catch(error => {
     activeGameEffects.delete(effect);
