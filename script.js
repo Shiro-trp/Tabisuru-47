@@ -817,8 +817,36 @@ function getTravelVehicleImage(mode) {
   };
   return icons[mode] || icons.rail;
 }
+function removeWhiteIconBackground(img) {
+  if (!img || img.dataset.backgroundRemoved === "true") return;
+  const process = () => {
+    if (!img.naturalWidth || !img.naturalHeight) return;
+    try {
+      const canvas = document.createElement("canvas");
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext("2d", { willReadFrequently:true });
+      ctx.drawImage(img, 0, 0);
+      const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const pixels = frame.data;
+      for (let i = 0; i < pixels.length; i += 4) {
+        const whiteness = Math.min(pixels[i], pixels[i+1], pixels[i+2]);
+        if (whiteness > 220) {
+          pixels[i+3] = Math.round(pixels[i+3] * (255 - whiteness) / 35);
+        }
+      }
+      ctx.putImageData(frame, 0, 0);
+      img.src = canvas.toDataURL("image/png");
+      img.dataset.backgroundRemoved = "true";
+    } catch (error) {
+      console.warn("乗り物アイコンの背景透過に失敗しました", error);
+    }
+  };
+  if (img.complete) process();
+  else img.addEventListener("load", process, { once:true });
+}
+
 function beginTravelAnimation({from,to,mode="rail",minutes=0,detail=""},onArrive) {
-  playGameEffect(mode);
   const vehicle=getTravelVehicleImage(mode);
   const modeName=({rail:"鉄道",shinkansen:"新幹線",bus:"バス",ferry:"船",flight:"飛行機",taxi:"タクシー"})[mode]||"移動";
   const body='<section class="travel-animation" role="status" aria-live="polite">'+
@@ -830,6 +858,8 @@ function beginTravelAnimation({from,to,mode="rail",minutes=0,detail=""},onArrive
     '<p class="travel-animation-caption">車窓の景色を楽しみながら、目的地へ向かっています…</p>'+
     '<div class="travel-animation-progress"><span></span></div></section>';
   renderGameFrame("移動中",body);
+  removeWhiteIconBackground(document.querySelector(".travel-animation-vehicle img"));
+  playGameEffect(mode);
   window.setTimeout(()=>{if(typeof onArrive==="function")onArrive();},3200);
 }
 function renderStatusBar() {
