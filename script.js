@@ -603,7 +603,7 @@ titleScreen.addEventListener("click",event=>{
 document.querySelectorAll("[data-mode]").forEach(button=>button.addEventListener("click",()=>{startGameBgm();openMode(button.dataset.mode);}));
 $("#ranking-open").addEventListener("click",()=>renderScoreRanking());
 $("#records-open").addEventListener("click",()=>renderScoreRecords());
-$("#souvenirs-open").addEventListener("click",renderSouvenirEncyclopedia);
+$("#souvenirs-open").addEventListener("click",()=>renderSouvenirEncyclopedia(goHome));
 $("#game-menu-close").addEventListener("click",()=>$("#game-menu-dialog").close());
 const freeTripEndButton=$("#free-trip-end");
 $("#back-home").addEventListener("click",()=>{ if(freeTripEndButton)freeTripEndButton.hidden=state.mode!=="free"; if(tripInProgress){ $("#game-menu-dialog").showModal(); } else { goHome(); } });
@@ -1056,7 +1056,7 @@ function renderStationScreen(){
  $("#open-map").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderTransportMapHome));
  $("#go-town").addEventListener("click",renderTownScreen);$("#open-mission").addEventListener("click",renderMissionPanel);
  $("#call-taxi").addEventListener("click",renderTaxiScreen);$("#open-rest").addEventListener("click",()=>renderRestScreen("station"));
- $("#open-souvenir-collection").addEventListener("click",renderSouvenirEncyclopedia);
+ $("#open-souvenir-collection").addEventListener("click",()=>renderSouvenirEncyclopedia(renderStationScreen));
  $("#planned-route-next")?.addEventListener("click",launchPlannedRouteLeg);
  $("#planned-route-cancel")?.addEventListener("click",()=>{demoGame.plannedRoute=null;saveCurrentTrip();renderStationScreen();});
  const retire=$("#score-retire");if(retire)retire.addEventListener("click",()=>{if(window.confirm("スコアアタックをリタイアしますか？\n現在のスコアと旅行記録は保存されます。"))finishScoreAttack("retired");});
@@ -2657,7 +2657,7 @@ function getSouvenirOwnedCount(){
  const collection=getSouvenirCollection();
  return souvenirCatalog.items.filter(item=>collection[item.id]).length;
 }
-async function renderSouvenirEncyclopedia(){
+async function renderSouvenirEncyclopedia(returnAction){
  await souvenirDataReady;
  const collection=getSouvenirCollection();
  const owned=getSouvenirOwnedCount();
@@ -2674,7 +2674,7 @@ async function renderSouvenirEncyclopedia(){
   }).join("")+'</div></section>';
  }).join("");
  const percent=souvenirCatalog.items.length?Math.floor(owned/souvenirCatalog.items.length*100):0;
- renderGameFrame("お土産図鑑",'<div class="souvenir-summary-panel"><div><span>COLLECTION</span><strong>'+owned+' / '+souvenirCatalog.items.length+' 種類</strong></div><div class="souvenir-progress"><span style="width:'+percent+'%"></span></div><small>全国コンプリート率 '+percent+'%</small></div><label class="souvenir-filter">都道府県<select id="souvenir-prefecture-filter">'+options+'</select></label>'+groups,'戻る',()=>{if(tripInProgress)renderStationScreen();else goHome();});
+ renderGameFrame("お土産図鑑",'<div class="souvenir-summary-panel"><div><span>COLLECTION</span><strong>'+owned+' / '+souvenirCatalog.items.length+' 種類</strong></div><div class="souvenir-progress"><span style="width:'+percent+'%"></span></div><small>全国コンプリート率 '+percent+'%</small></div><label class="souvenir-filter">都道府県<select id="souvenir-prefecture-filter">'+options+'</select></label>'+groups,'戻る',returnAction||(()=>{if(tripInProgress)renderStationScreen();else goHome();}));
  $("#souvenir-prefecture-filter").addEventListener("change",event=>{renderSouvenirEncyclopedia.selectedPrefecture=event.target.value;renderSouvenirEncyclopedia();});
 }
 async function renderSouvenirShop(place){
@@ -2686,7 +2686,7 @@ async function renderSouvenirShop(place){
   return '<article class="souvenir-shop-item"><div><span class="souvenir-card-category">'+escapeGameText(item.category)+'</span><h3>'+escapeGameText(item.name)+'</h3><p>'+escapeGameText(item.description)+'</p><strong>¥'+item.price.toLocaleString("ja-JP")+'</strong></div><button class="place-action souvenir-buy-button" data-buy-souvenir="'+item.id+'" '+(owned||!canPay?'disabled':'')+'>'+(owned?'入手済み':canPay?'購入する':'所持金不足')+'</button></article>';
  }).join("");
  renderGameFrame(place.name,'<p class="game-lead">'+escapeGameText(place.description)+'</p>'+renderStatusBar()+'<div class="souvenir-shop-list">'+(cards||'<p>このショップの商品データがありません。</p>')+'</div><button class="game-outline-button" id="open-shop-collection">お土産図鑑を見る</button>',"街に戻る",renderTownScreen);
- $("#open-shop-collection").addEventListener("click",renderSouvenirEncyclopedia);
+ $("#open-shop-collection").addEventListener("click",()=>renderSouvenirEncyclopedia(()=>renderSouvenirShop(place)));
  document.querySelectorAll("[data-buy-souvenir]").forEach(button=>button.addEventListener("click",()=>{
   const item=souvenirCatalog.items.find(entry=>entry.id===button.dataset.buySouvenir);
   if(!item||collection[item.id]||demoGame.money<item.price)return;
