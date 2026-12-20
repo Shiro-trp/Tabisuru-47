@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "note": "47都道府県の県内共通お土産376種類と、拠点限定お土産124種類。全500種類。",
+  "version": 4,
+  "note": "47都道府県の県内共通商品と地域限定商品を計500種類収録。地域限定商品は原則1拠点、最大2拠点で販売。",
   "prefectures": [
     "北海道",
     "青森県",
@@ -987,6 +987,496 @@
       "prefecture": "沖縄県",
       "name": "石垣島お土産処",
       "description": "石垣島周辺で親しまれる名産品や地域限定のお土産を扱うショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-otaru-sta",
+      "nodeId": "otaru-sta",
+      "prefecture": "北海道",
+      "name": "小樽お土産処",
+      "description": "小樽駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-hachinohe-sta",
+      "nodeId": "hachinohe-sta",
+      "prefecture": "青森県",
+      "name": "八戸お土産処",
+      "description": "八戸駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-miyako-sta",
+      "nodeId": "miyako-sta",
+      "prefecture": "岩手県",
+      "name": "宮古お土産処",
+      "description": "宮古駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-ishinomaki-sta",
+      "nodeId": "ishinomaki-sta",
+      "prefecture": "宮城県",
+      "name": "石巻お土産処",
+      "description": "石巻駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-odate-sta",
+      "nodeId": "odate-sta",
+      "prefecture": "秋田県",
+      "name": "大館お土産処",
+      "description": "大館駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-sakata-sta",
+      "nodeId": "sakata-sta",
+      "prefecture": "山形県",
+      "name": "酒田お土産処",
+      "description": "酒田駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-iwaki-sta",
+      "nodeId": "iwaki-sta",
+      "prefecture": "福島県",
+      "name": "いわきお土産処",
+      "description": "いわき駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-hitachi-sta",
+      "nodeId": "hitachi-sta",
+      "prefecture": "茨城県",
+      "name": "日立お土産処",
+      "description": "日立駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-ashikaga-sta",
+      "nodeId": "ashikaga-sta",
+      "prefecture": "栃木県",
+      "name": "足利お土産処",
+      "description": "足利駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-takasaki-sta",
+      "nodeId": "takasaki-sta",
+      "prefecture": "群馬県",
+      "name": "高崎お土産処",
+      "description": "高崎駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-chichibu-sta",
+      "nodeId": "chichibu-sta",
+      "prefecture": "埼玉県",
+      "name": "西武秩父お土産処",
+      "description": "西武秩父駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-tateyama-sta",
+      "nodeId": "tateyama-sta",
+      "prefecture": "千葉県",
+      "name": "館山お土産処",
+      "description": "館山駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-shinjuku-sta",
+      "nodeId": "shinjuku-sta",
+      "prefecture": "東京都",
+      "name": "新宿お土産処",
+      "description": "新宿駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-odawara-sta",
+      "nodeId": "odawara-sta",
+      "prefecture": "神奈川県",
+      "name": "小田原お土産処",
+      "description": "小田原駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-naoetsu-sta",
+      "nodeId": "naoetsu-sta",
+      "prefecture": "新潟県",
+      "name": "直江津お土産処",
+      "description": "直江津駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-sado-area",
+      "nodeId": "sado-area",
+      "prefecture": "新潟県",
+      "name": "佐渡お土産処",
+      "description": "佐渡周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-echigoyuzawa-sta",
+      "nodeId": "echigoyuzawa-sta",
+      "prefecture": "新潟県",
+      "name": "越後湯沢お土産処",
+      "description": "越後湯沢駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-takaoka-sta",
+      "nodeId": "takaoka-sta",
+      "prefecture": "富山県",
+      "name": "高岡お土産処",
+      "description": "高岡駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-komatsu-sta",
+      "nodeId": "komatsu-sta",
+      "prefecture": "石川県",
+      "name": "小松お土産処",
+      "description": "小松駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-tsuruga-sta",
+      "nodeId": "tsuruga-sta",
+      "prefecture": "福井県",
+      "name": "敦賀お土産処",
+      "description": "敦賀駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-otsuki-sta",
+      "nodeId": "otsuki-sta",
+      "prefecture": "山梨県",
+      "name": "大月お土産処",
+      "description": "大月駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-karuizawa-sta",
+      "nodeId": "karuizawa-sta",
+      "prefecture": "長野県",
+      "name": "軽井沢お土産処",
+      "description": "軽井沢駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-gero-sta",
+      "nodeId": "gero-sta",
+      "prefecture": "岐阜県",
+      "name": "下呂お土産処",
+      "description": "下呂駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-hamamatsu-sta",
+      "nodeId": "hamamatsu-sta",
+      "prefecture": "静岡県",
+      "name": "浜松お土産処",
+      "description": "浜松駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-chubu-airport",
+      "nodeId": "chubu-airport",
+      "prefecture": "愛知県",
+      "name": "中部国際空港お土産処",
+      "description": "中部国際空港周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-rail-1150808",
+      "nodeId": "rail-1150808",
+      "prefecture": "三重県",
+      "name": "桑名お土産処",
+      "description": "桑名駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-rail-1151111",
+      "nodeId": "rail-1151111",
+      "prefecture": "滋賀県",
+      "name": "草津お土産処",
+      "description": "草津（滋賀）駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-amanohashidate-area",
+      "nodeId": "amanohashidate-area",
+      "prefecture": "京都府",
+      "name": "天橋立お土産処",
+      "description": "天橋立周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-tennoji-sta",
+      "nodeId": "tennoji-sta",
+      "prefecture": "大阪府",
+      "name": "天王寺お土産処",
+      "description": "天王寺駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-toyooka-sta",
+      "nodeId": "toyooka-sta",
+      "prefecture": "兵庫県",
+      "name": "豊岡お土産処",
+      "description": "豊岡駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-rail-3100217",
+      "nodeId": "rail-3100217",
+      "prefecture": "奈良県",
+      "name": "橿原神宮前お土産処",
+      "description": "橿原神宮前駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-rail-1163926",
+      "nodeId": "rail-1163926",
+      "prefecture": "和歌山県",
+      "name": "白浜お土産処",
+      "description": "白浜駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-yonago-sta",
+      "nodeId": "yonago-sta",
+      "prefecture": "鳥取県",
+      "name": "米子お土産処",
+      "description": "米子駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-izumoshi-sta",
+      "nodeId": "izumoshi-sta",
+      "prefecture": "島根県",
+      "name": "出雲市お土産処",
+      "description": "出雲市駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-tsuyama-sta",
+      "nodeId": "tsuyama-sta",
+      "prefecture": "岡山県",
+      "name": "津山お土産処",
+      "description": "津山駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-fukuyama-sta",
+      "nodeId": "fukuyama-sta",
+      "prefecture": "広島県",
+      "name": "福山お土産処",
+      "description": "福山駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-shin-yamaguchi-sta",
+      "nodeId": "shin-yamaguchi-sta",
+      "prefecture": "山口県",
+      "name": "新山口お土産処",
+      "description": "新山口駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-rail-1180111",
+      "nodeId": "rail-1180111",
+      "prefecture": "徳島県",
+      "name": "阿波池田お土産処",
+      "description": "阿波池田駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-shodoshima-area",
+      "nodeId": "shodoshima-area",
+      "prefecture": "香川県",
+      "name": "小豆島お土産処",
+      "description": "小豆島周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-uwajima-sta",
+      "nodeId": "uwajima-sta",
+      "prefecture": "愛媛県",
+      "name": "宇和島お土産処",
+      "description": "宇和島駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-aki-sta",
+      "nodeId": "aki-sta",
+      "prefecture": "高知県",
+      "name": "安芸お土産処",
+      "description": "安芸駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-kurume-sta",
+      "nodeId": "kurume-sta",
+      "prefecture": "福岡県",
+      "name": "久留米お土産処",
+      "description": "久留米駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-takeo-onsen-sta",
+      "nodeId": "takeo-onsen-sta",
+      "prefecture": "佐賀県",
+      "name": "武雄温泉お土産処",
+      "description": "武雄温泉駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-goto-fukue-port",
+      "nodeId": "goto-fukue-port",
+      "prefecture": "長崎県",
+      "name": "五島列島・福江港お土産処",
+      "description": "五島列島・福江港周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-rail-1190349",
+      "nodeId": "rail-1190349",
+      "prefecture": "熊本県",
+      "name": "八代お土産処",
+      "description": "八代駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-beppu-sta",
+      "nodeId": "beppu-sta",
+      "prefecture": "大分県",
+      "name": "別府お土産処",
+      "description": "別府駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-rail-1190711",
+      "nodeId": "rail-1190711",
+      "prefecture": "宮崎県",
+      "name": "延岡お土産処",
+      "description": "延岡駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-ibusuki-sta",
+      "nodeId": "ibusuki-sta",
+      "prefecture": "鹿児島県",
+      "name": "指宿お土産処",
+      "description": "指宿駅周辺の名産品や地域限定商品を扱うお土産ショップ。",
+      "openingTime": "09:00",
+      "closingTime": "20:00",
+      "openingHours": "09:00〜20:00"
+    },
+    {
+      "id": "souvenir-shop-region-miyakojima-area",
+      "nodeId": "miyakojima-area",
+      "prefecture": "沖縄県",
+      "name": "宮古島お土産処",
+      "description": "宮古島周辺の名産品や地域限定商品を扱うお土産ショップ。",
       "openingTime": "09:00",
       "closingTime": "20:00",
       "openingHours": "09:00〜20:00"
@@ -3312,7 +3802,7 @@
     {
       "id": "souvenir-146",
       "prefecture": "岩手県",
-      "name": "一ノ関限定 かもめの玉子",
+      "name": "一ノ関限定 前沢牛しぐれ煮",
       "category": "銘菓・名産品",
       "description": "一ノ関駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 1600,
@@ -3372,7 +3862,7 @@
     {
       "id": "souvenir-150",
       "prefecture": "秋田県",
-      "name": "角館限定 金萬",
+      "name": "角館限定 田沢湖蜂蜜",
       "category": "銘菓・名産品",
       "description": "角館駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 1600,
@@ -3387,7 +3877,7 @@
     {
       "id": "souvenir-151",
       "prefecture": "秋田県",
-      "name": "角館限定 いぶりがっこ",
+      "name": "角館限定 比内地鶏の燻製",
       "category": "銘菓・名産品",
       "description": "角館駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 2800,
@@ -3432,7 +3922,7 @@
     {
       "id": "souvenir-154",
       "prefecture": "福島県",
-      "name": "会津若松限定 ままどおる",
+      "name": "会津若松限定 会津山塩羊羹",
       "category": "銘菓・名産品",
       "description": "会津若松駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 1600,
@@ -3477,7 +3967,7 @@
     {
       "id": "souvenir-157",
       "prefecture": "茨城県",
-      "name": "つくば限定 水戸の梅",
+      "name": "つくば限定 筑波山梅サブレ",
       "category": "銘菓・名産品",
       "description": "つくば駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 2800,
@@ -3567,7 +4057,7 @@
     {
       "id": "souvenir-163",
       "prefecture": "埼玉県",
-      "name": "川越限定 草加せんべい",
+      "name": "川越限定 さつまいもチップス",
       "category": "銘菓・名産品",
       "description": "川越駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 2800,
@@ -3582,7 +4072,7 @@
     {
       "id": "souvenir-164",
       "prefecture": "千葉県",
-      "name": "成田限定 ぴーなっつ最中",
+      "name": "成田限定 鉄砲漬",
       "category": "銘菓・名産品",
       "description": "成田駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 1600,
@@ -3597,7 +4087,7 @@
     {
       "id": "souvenir-165",
       "prefecture": "千葉県",
-      "name": "成田限定 房州びわゼリー",
+      "name": "成田限定 落花生みそ",
       "category": "銘菓・名産品",
       "description": "成田駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 2800,
@@ -3627,7 +4117,7 @@
     {
       "id": "souvenir-167",
       "prefecture": "東京都",
-      "name": "浅草限定 江戸切子の小物",
+      "name": "浅草限定 江戸風鈴",
       "category": "伝統工芸・地域雑貨",
       "description": "浅草駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 2800,
@@ -3642,7 +4132,7 @@
     {
       "id": "souvenir-168",
       "prefecture": "神奈川県",
-      "name": "鎌倉限定 鳩サブレー",
+      "name": "鎌倉限定 鎌倉大仏サブレ",
       "category": "銘菓・名産品",
       "description": "鎌倉駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 1600,
@@ -3672,7 +4162,7 @@
     {
       "id": "souvenir-170",
       "prefecture": "新潟県",
-      "name": "長岡限定 笹だんご",
+      "name": "長岡限定 長岡生姜醤油ラーメン",
       "category": "銘菓・名産品",
       "description": "長岡駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 1600,
@@ -3702,7 +4192,7 @@
     {
       "id": "souvenir-172",
       "prefecture": "富山県",
-      "name": "立山黒部アルペンルート限定 月世界",
+      "name": "立山限定 立山杉の木工小物",
       "category": "銘菓・名産品",
       "description": "立山黒部アルペンルート周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 1600,
@@ -3777,7 +4267,7 @@
     {
       "id": "souvenir-177",
       "prefecture": "福井県",
-      "name": "小浜限定 羽二重餅",
+      "name": "小浜限定 若狭ぐじの干物",
       "category": "銘菓・名産品",
       "description": "小浜駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 2800,
@@ -3792,7 +4282,7 @@
     {
       "id": "souvenir-178",
       "prefecture": "山梨県",
-      "name": "河口湖限定 桔梗信玄餅",
+      "name": "河口湖限定 富士山溶岩クッキー",
       "category": "銘菓・名産品",
       "description": "河口湖駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 1600,
@@ -3822,7 +4312,7 @@
     {
       "id": "souvenir-180",
       "prefecture": "長野県",
-      "name": "松本限定 雷鳥の里",
+      "name": "松本限定 松本てまり",
       "category": "銘菓・名産品",
       "description": "松本駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 1600,
@@ -3942,7 +4432,7 @@
     {
       "id": "souvenir-188",
       "prefecture": "三重県",
-      "name": "伊勢市限定 赤福餅",
+      "name": "伊勢市限定 伊勢うどん乾麺",
       "category": "銘菓・名産品",
       "description": "伊勢市駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 1600,
@@ -4107,7 +4597,7 @@
     {
       "id": "souvenir-199",
       "prefecture": "奈良県",
-      "name": "法隆寺限定 鹿サブレ",
+      "name": "法隆寺限定 古代瓦せんべい",
       "category": "銘菓・名産品",
       "description": "法隆寺駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 2800,
@@ -4122,7 +4612,7 @@
     {
       "id": "souvenir-200",
       "prefecture": "和歌山県",
-      "name": "熊野古道限定 かげろう",
+      "name": "熊野古道限定 熊野牛しぐれ煮",
       "category": "銘菓・名産品",
       "description": "熊野古道周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 1600,
@@ -4152,7 +4642,7 @@
     {
       "id": "souvenir-202",
       "prefecture": "鳥取県",
-      "name": "境港限定 因幡の白うさぎ",
+      "name": "境港限定 かにみそ",
       "category": "銘菓・名産品",
       "description": "境港駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 1600,
@@ -4197,7 +4687,7 @@
     {
       "id": "souvenir-205",
       "prefecture": "島根県",
-      "name": "津和野限定 若草",
+      "name": "津和野限定 鷺舞人形",
       "category": "銘菓・名産品",
       "description": "津和野駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 2800,
@@ -4212,7 +4702,7 @@
     {
       "id": "souvenir-206",
       "prefecture": "岡山県",
-      "name": "倉敷限定 むらすずめ",
+      "name": "倉敷限定 デニム小物",
       "category": "銘菓・名産品",
       "description": "倉敷駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 1600,
@@ -4242,7 +4732,7 @@
     {
       "id": "souvenir-208",
       "prefecture": "広島県",
-      "name": "宮島限定 もみじ饅頭",
+      "name": "宮島限定 あなご飯の素",
       "category": "銘菓・名産品",
       "description": "宮島周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 1600,
@@ -4272,7 +4762,7 @@
     {
       "id": "souvenir-210",
       "prefecture": "山口県",
-      "name": "萩限定 月でひろった卵",
+      "name": "萩限定 夏みかん羊羹",
       "category": "銘菓・名産品",
       "description": "萩駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 1600,
@@ -4362,7 +4852,7 @@
     {
       "id": "souvenir-216",
       "prefecture": "愛媛県",
-      "name": "今治限定 坊っちゃん団子",
+      "name": "今治限定 焼豚玉子飯のたれ",
       "category": "銘菓・名産品",
       "description": "今治駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 1600,
@@ -4377,7 +4867,7 @@
     {
       "id": "souvenir-217",
       "prefecture": "愛媛県",
-      "name": "今治限定 今治タオルハンカチ",
+      "name": "今治限定 菊間瓦コースター",
       "category": "伝統工芸・地域雑貨",
       "description": "今治駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 2800,
@@ -4392,7 +4882,7 @@
     {
       "id": "souvenir-218",
       "prefecture": "高知県",
-      "name": "中村限定 ミレービスケット",
+      "name": "中村限定 四万十青のり佃煮",
       "category": "銘菓・名産品",
       "description": "中村駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 1600,
@@ -4407,7 +4897,7 @@
     {
       "id": "souvenir-219",
       "prefecture": "高知県",
-      "name": "中村限定 芋けんぴ",
+      "name": "中村限定 四万十栗焼酎ケーキ",
       "category": "銘菓・名産品",
       "description": "中村駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 2800,
@@ -4452,7 +4942,7 @@
     {
       "id": "souvenir-222",
       "prefecture": "佐賀県",
-      "name": "有田限定 丸ぼうろ",
+      "name": "有田限定 有田焼カレー皿",
       "category": "銘菓・名産品",
       "description": "有田駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 1600,
@@ -4497,7 +4987,7 @@
     {
       "id": "souvenir-225",
       "prefecture": "長崎県",
-      "name": "佐世保限定 カステララスク",
+      "name": "佐世保限定 レモンステーキソース",
       "category": "銘菓・名産品",
       "description": "佐世保駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 2800,
@@ -4512,7 +5002,7 @@
     {
       "id": "souvenir-226",
       "prefecture": "熊本県",
-      "name": "阿蘇限定 いきなり団子",
+      "name": "阿蘇限定 あか牛カレー",
       "category": "銘菓・名産品",
       "description": "阿蘇駅周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 1600,
@@ -4542,7 +5032,7 @@
     {
       "id": "souvenir-228",
       "prefecture": "大分県",
-      "name": "由布院限定 ぷりんどら",
+      "name": "由布院限定 湯布院ジャム",
       "category": "銘菓・名産品",
       "description": "由布院周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 1600,
@@ -4557,7 +5047,7 @@
     {
       "id": "souvenir-229",
       "prefecture": "大分県",
-      "name": "由布院限定 ざびえる",
+      "name": "由布院限定 豊後牛味噌",
       "category": "銘菓・名産品",
       "description": "由布院周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 2800,
@@ -4572,7 +5062,7 @@
     {
       "id": "souvenir-230",
       "prefecture": "宮崎県",
-      "name": "高千穂峡限定 チーズ饅頭",
+      "name": "高千穂峡限定 神楽面ミニチュア",
       "category": "銘菓・名産品",
       "description": "高千穂峡周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 1600,
@@ -4602,7 +5092,7 @@
     {
       "id": "souvenir-232",
       "prefecture": "鹿児島県",
-      "name": "屋久島限定 かるかん",
+      "name": "屋久島限定 屋久杉ブローチ",
       "category": "銘菓・名産品",
       "description": "屋久島周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 1600,
@@ -4632,7 +5122,7 @@
     {
       "id": "souvenir-234",
       "prefecture": "沖縄県",
-      "name": "石垣島限定 ちんすこう",
+      "name": "石垣島限定 八重山ミンサー織小物",
       "category": "銘菓・名産品",
       "description": "石垣島周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 1600,
@@ -4647,7 +5137,7 @@
     {
       "id": "souvenir-235",
       "prefecture": "沖縄県",
-      "name": "石垣島限定 石垣の塩ちんすこう",
+      "name": "石垣島限定 島唐辛子ラー油",
       "category": "銘菓・名産品",
       "description": "石垣島周辺の特色を感じられる地域商品。この拠点のお土産ショップでのみ購入できる。",
       "price": 2800,
@@ -4886,18 +5376,17 @@
     {
       "id": "souvenir-515",
       "prefecture": "岩手県",
-      "name": "岩手県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "岩手県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-iwate-morioka-sta",
-      "nodeId": "iwate-morioka-sta",
+      "name": "宮古限定 鮭とば",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-miyako-sta",
+      "nodeId": "miyako-sta",
       "shopIds": [
-        "souvenir-shop-iwate-morioka-sta",
-        "souvenir-shop-local-ichinoseki-sta"
+        "souvenir-shop-region-miyako-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-516",
@@ -5046,18 +5535,17 @@
     {
       "id": "souvenir-525",
       "prefecture": "秋田県",
-      "name": "秋田県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "秋田県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-akita-sta",
-      "nodeId": "akita-sta",
+      "name": "大館限定 比内地鶏きりたんぽセット",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-odate-sta",
+      "nodeId": "odate-sta",
       "shopIds": [
-        "souvenir-shop-akita-sta",
-        "souvenir-shop-local-kakunodate-sta"
+        "souvenir-shop-region-odate-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-526",
@@ -5206,18 +5694,17 @@
     {
       "id": "souvenir-535",
       "prefecture": "福島県",
-      "name": "福島県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "福島県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-fukushima-sta",
-      "nodeId": "fukushima-sta",
+      "name": "いわき限定 さんまぽーぽー焼き",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-iwaki-sta",
+      "nodeId": "iwaki-sta",
       "shopIds": [
-        "souvenir-shop-fukushima-sta",
-        "souvenir-shop-local-aizuwakamatsu-sta"
+        "souvenir-shop-region-iwaki-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-536",
@@ -5286,18 +5773,17 @@
     {
       "id": "souvenir-540",
       "prefecture": "茨城県",
-      "name": "茨城県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "茨城県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-mito-sta",
-      "nodeId": "mito-sta",
+      "name": "日立限定 あんこう鍋セット",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-hitachi-sta",
+      "nodeId": "hitachi-sta",
       "shopIds": [
-        "souvenir-shop-mito-sta",
-        "souvenir-shop-local-tsukuba-sta"
+        "souvenir-shop-region-hitachi-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-541",
@@ -5366,18 +5852,17 @@
     {
       "id": "souvenir-545",
       "prefecture": "栃木県",
-      "name": "栃木県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "栃木県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-utsunomiya-sta",
-      "nodeId": "utsunomiya-sta",
+      "name": "足利限定 古印最中",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-ashikaga-sta",
+      "nodeId": "ashikaga-sta",
       "shopIds": [
-        "souvenir-shop-utsunomiya-sta",
-        "souvenir-shop-local-nikko-area"
+        "souvenir-shop-region-ashikaga-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-546",
@@ -5446,18 +5931,17 @@
     {
       "id": "souvenir-550",
       "prefecture": "群馬県",
-      "name": "群馬県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "群馬県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-maebashi-sta",
-      "nodeId": "maebashi-sta",
+      "name": "高崎限定 ガトーフェスタラスク",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-takasaki-sta",
+      "nodeId": "takasaki-sta",
       "shopIds": [
-        "souvenir-shop-maebashi-sta",
-        "souvenir-shop-local-kusatsu-area"
+        "souvenir-shop-region-takasaki-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-551",
@@ -5526,18 +6010,17 @@
     {
       "id": "souvenir-555",
       "prefecture": "埼玉県",
-      "name": "埼玉県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "埼玉県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-omiya-sta",
-      "nodeId": "omiya-sta",
+      "name": "秩父限定 しゃくし菜漬",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-chichibu-sta",
+      "nodeId": "chichibu-sta",
       "shopIds": [
-        "souvenir-shop-omiya-sta",
-        "souvenir-shop-local-kawagoe-sta"
+        "souvenir-shop-region-chichibu-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-556",
@@ -5606,18 +6089,17 @@
     {
       "id": "souvenir-560",
       "prefecture": "千葉県",
-      "name": "千葉県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "千葉県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-chiba-sta",
-      "nodeId": "chiba-sta",
+      "name": "館山限定 房州ひじき",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-tateyama-sta",
+      "nodeId": "tateyama-sta",
       "shopIds": [
-        "souvenir-shop-chiba-sta",
-        "souvenir-shop-local-narita-sta"
+        "souvenir-shop-region-tateyama-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-561",
@@ -5686,18 +6168,17 @@
     {
       "id": "souvenir-565",
       "prefecture": "東京都",
-      "name": "東京都伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "東京都の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-tokyo-sta",
-      "nodeId": "tokyo-sta",
+      "name": "新宿限定 東京手仕事の革小物",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-shinjuku-sta",
+      "nodeId": "shinjuku-sta",
       "shopIds": [
-        "souvenir-shop-tokyo-sta",
-        "souvenir-shop-local-asakusa-sta"
+        "souvenir-shop-region-shinjuku-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-566",
@@ -5766,50 +6247,47 @@
     {
       "id": "souvenir-570",
       "prefecture": "神奈川県",
-      "name": "神奈川県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "神奈川県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-yokohama-sta",
-      "nodeId": "yokohama-sta",
+      "name": "小田原限定 梅干し詰め合わせ",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-odawara-sta",
+      "nodeId": "odawara-sta",
       "shopIds": [
-        "souvenir-shop-yokohama-sta",
-        "souvenir-shop-local-kamakura-sta"
+        "souvenir-shop-region-odawara-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-571",
       "prefecture": "新潟県",
-      "name": "新潟県ご当地菓子詰め合わせ",
-      "category": "銘菓・ご当地グルメ",
-      "description": "新潟県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 1100,
-      "shopId": "souvenir-shop-niigata-sta",
-      "nodeId": "niigata-sta",
+      "name": "佐渡限定 佐渡バター",
+      "category": "地域限定・銘菓",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2400,
+      "shopId": "souvenir-shop-region-sado-area",
+      "nodeId": "sado-area",
       "shopIds": [
-        "souvenir-shop-niigata-sta",
-        "souvenir-shop-local-nagaoka-sta"
+        "souvenir-shop-region-sado-area"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-572",
       "prefecture": "新潟県",
-      "name": "新潟県名産フルーツゼリー",
-      "category": "銘菓・ご当地グルメ",
-      "description": "新潟県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 1300,
-      "shopId": "souvenir-shop-niigata-sta",
-      "nodeId": "niigata-sta",
+      "name": "越後湯沢限定 笹雪だるま最中",
+      "category": "地域限定・銘菓",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2400,
+      "shopId": "souvenir-shop-region-echigoyuzawa-sta",
+      "nodeId": "echigoyuzawa-sta",
       "shopIds": [
-        "souvenir-shop-niigata-sta",
-        "souvenir-shop-local-nagaoka-sta"
+        "souvenir-shop-region-echigoyuzawa-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-573",
@@ -5926,18 +6404,17 @@
     {
       "id": "souvenir-580",
       "prefecture": "富山県",
-      "name": "富山県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "富山県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-toyama-sta",
-      "nodeId": "toyama-sta",
+      "name": "高岡限定 昆布じめ詰合せ",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-takaoka-sta",
+      "nodeId": "takaoka-sta",
       "shopIds": [
-        "souvenir-shop-toyama-sta",
-        "souvenir-shop-local-tateyama-area"
+        "souvenir-shop-region-takaoka-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-581",
@@ -6006,18 +6483,17 @@
     {
       "id": "souvenir-585",
       "prefecture": "石川県",
-      "name": "石川県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "石川県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-kanazawa-sta",
-      "nodeId": "kanazawa-sta",
+      "name": "小松限定 九谷焼もなか",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-komatsu-sta",
+      "nodeId": "komatsu-sta",
       "shopIds": [
-        "souvenir-shop-kanazawa-sta",
-        "souvenir-shop-local-wakuraonsen-sta"
+        "souvenir-shop-region-komatsu-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-586",
@@ -6086,18 +6562,17 @@
     {
       "id": "souvenir-590",
       "prefecture": "福井県",
-      "name": "福井県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "福井県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-fukui-sta",
-      "nodeId": "fukui-sta",
+      "name": "敦賀限定 小鯛ささ漬",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-tsuruga-sta",
+      "nodeId": "tsuruga-sta",
       "shopIds": [
-        "souvenir-shop-fukui-sta",
-        "souvenir-shop-local-rail-1142210"
+        "souvenir-shop-region-tsuruga-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-591",
@@ -6166,18 +6641,17 @@
     {
       "id": "souvenir-595",
       "prefecture": "山梨県",
-      "name": "山梨県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "山梨県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-kofu-sta",
-      "nodeId": "kofu-sta",
+      "name": "大月限定 甲州ワインビーフジャーキー",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-otsuki-sta",
+      "nodeId": "otsuki-sta",
       "shopIds": [
-        "souvenir-shop-kofu-sta",
-        "souvenir-shop-local-kawaguchiko-sta"
+        "souvenir-shop-region-otsuki-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-596",
@@ -6246,18 +6720,17 @@
     {
       "id": "souvenir-600",
       "prefecture": "長野県",
-      "name": "長野県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "長野県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-nagano-sta",
-      "nodeId": "nagano-sta",
+      "name": "軽井沢限定 ジャム詰め合わせ",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-karuizawa-sta",
+      "nodeId": "karuizawa-sta",
       "shopIds": [
-        "souvenir-shop-nagano-sta",
-        "souvenir-shop-local-matsumoto-sta"
+        "souvenir-shop-region-karuizawa-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-601",
@@ -6326,18 +6799,17 @@
     {
       "id": "souvenir-605",
       "prefecture": "岐阜県",
-      "name": "岐阜県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "岐阜県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-gifu-sta",
-      "nodeId": "gifu-sta",
+      "name": "下呂限定 温泉まんじゅう",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-gero-sta",
+      "nodeId": "gero-sta",
       "shopIds": [
-        "souvenir-shop-gifu-sta",
-        "souvenir-shop-local-takayama-sta"
+        "souvenir-shop-region-gero-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-606",
@@ -6406,18 +6878,17 @@
     {
       "id": "souvenir-610",
       "prefecture": "静岡県",
-      "name": "静岡県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "静岡県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-shizuoka-sta",
-      "nodeId": "shizuoka-sta",
+      "name": "浜松限定 静岡おでん缶",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-hamamatsu-sta",
+      "nodeId": "hamamatsu-sta",
       "shopIds": [
-        "souvenir-shop-shizuoka-sta",
-        "souvenir-shop-local-atami-sta"
+        "souvenir-shop-region-hamamatsu-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-611",
@@ -6486,18 +6957,17 @@
     {
       "id": "souvenir-615",
       "prefecture": "愛知県",
-      "name": "愛知県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "愛知県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-nagoya-sta",
-      "nodeId": "nagoya-sta",
+      "name": "中部国際空港限定 八丁味噌煮込みうどん",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-chubu-airport",
+      "nodeId": "chubu-airport",
       "shopIds": [
-        "souvenir-shop-nagoya-sta",
-        "souvenir-shop-local-toyohashi-sta"
+        "souvenir-shop-region-chubu-airport"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-616",
@@ -6566,18 +7036,17 @@
     {
       "id": "souvenir-620",
       "prefecture": "三重県",
-      "name": "三重県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "三重県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-tsu-sta",
-      "nodeId": "tsu-sta",
+      "name": "四日市限定 とんてきソース",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-rail-1150808",
+      "nodeId": "rail-1150808",
       "shopIds": [
-        "souvenir-shop-tsu-sta",
-        "souvenir-shop-local-ise-sta"
+        "souvenir-shop-region-rail-1150808"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-621",
@@ -6646,18 +7115,17 @@
     {
       "id": "souvenir-625",
       "prefecture": "滋賀県",
-      "name": "滋賀県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "滋賀県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-otsu-sta",
-      "nodeId": "otsu-sta",
+      "name": "草津限定 近江牛しぐれ煮",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-rail-1151111",
+      "nodeId": "rail-1151111",
       "shopIds": [
-        "souvenir-shop-otsu-sta",
-        "souvenir-shop-local-rail-1160102"
+        "souvenir-shop-region-rail-1151111"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-626",
@@ -6726,18 +7194,17 @@
     {
       "id": "souvenir-630",
       "prefecture": "京都府",
-      "name": "京都府伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "京都府の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-kyoto-sta",
-      "nodeId": "kyoto-sta",
+      "name": "天橋立限定 オイルサーディン",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-amanohashidate-area",
+      "nodeId": "amanohashidate-area",
       "shopIds": [
-        "souvenir-shop-kyoto-sta",
-        "souvenir-shop-local-uji-sta"
+        "souvenir-shop-region-amanohashidate-area"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-631",
@@ -6806,18 +7273,17 @@
     {
       "id": "souvenir-635",
       "prefecture": "大阪府",
-      "name": "大阪府伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "大阪府の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-osaka-sta",
-      "nodeId": "osaka-sta",
+      "name": "天王寺限定 釣鐘まんじゅう",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-tennoji-sta",
+      "nodeId": "tennoji-sta",
       "shopIds": [
-        "souvenir-shop-osaka-sta",
-        "souvenir-shop-local-namba-sta"
+        "souvenir-shop-region-tennoji-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-636",
@@ -6886,18 +7352,17 @@
     {
       "id": "souvenir-640",
       "prefecture": "兵庫県",
-      "name": "兵庫県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "兵庫県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-kobe-sta",
-      "nodeId": "kobe-sta",
+      "name": "豊岡限定 但馬ちりめん小物",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-toyooka-sta",
+      "nodeId": "toyooka-sta",
       "shopIds": [
-        "souvenir-shop-kobe-sta",
-        "souvenir-shop-local-himeji-sta"
+        "souvenir-shop-region-toyooka-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-641",
@@ -6966,18 +7431,17 @@
     {
       "id": "souvenir-645",
       "prefecture": "奈良県",
-      "name": "奈良県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "奈良県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-nara-sta",
-      "nodeId": "nara-sta",
+      "name": "橿原限定 三輪そうめん",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-rail-3100217",
+      "nodeId": "rail-3100217",
       "shopIds": [
-        "souvenir-shop-nara-sta",
-        "souvenir-shop-local-rail-1160707"
+        "souvenir-shop-region-rail-3100217"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-646",
@@ -7046,18 +7510,17 @@
     {
       "id": "souvenir-650",
       "prefecture": "和歌山県",
-      "name": "和歌山県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "和歌山県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-wakayama-sta",
-      "nodeId": "wakayama-sta",
+      "name": "白浜限定 梅真鯛茶漬け",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-rail-1163926",
+      "nodeId": "rail-1163926",
       "shopIds": [
-        "souvenir-shop-wakayama-sta",
-        "souvenir-shop-local-kumano-area"
+        "souvenir-shop-region-rail-1163926"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-651",
@@ -7126,18 +7589,17 @@
     {
       "id": "souvenir-655",
       "prefecture": "鳥取県",
-      "name": "鳥取県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "鳥取県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-tottori-sta",
-      "nodeId": "tottori-sta",
+      "name": "米子限定 大山どり燻製",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-yonago-sta",
+      "nodeId": "yonago-sta",
       "shopIds": [
-        "souvenir-shop-tottori-sta",
-        "souvenir-shop-local-sakaiminato-sta"
+        "souvenir-shop-region-yonago-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-656",
@@ -7206,18 +7668,17 @@
     {
       "id": "souvenir-660",
       "prefecture": "島根県",
-      "name": "島根県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "島根県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-matsue-sta",
-      "nodeId": "matsue-sta",
+      "name": "出雲限定 しじみ醤油",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-izumoshi-sta",
+      "nodeId": "izumoshi-sta",
       "shopIds": [
-        "souvenir-shop-matsue-sta",
-        "souvenir-shop-local-tsuwano-sta"
+        "souvenir-shop-region-izumoshi-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-661",
@@ -7286,18 +7747,17 @@
     {
       "id": "souvenir-665",
       "prefecture": "岡山県",
-      "name": "岡山県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "岡山県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-okayama-sta",
-      "nodeId": "okayama-sta",
+      "name": "津山限定 牛そずり鍋セット",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-tsuyama-sta",
+      "nodeId": "tsuyama-sta",
       "shopIds": [
-        "souvenir-shop-okayama-sta",
-        "souvenir-shop-local-kurashiki-sta"
+        "souvenir-shop-region-tsuyama-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-666",
@@ -7366,18 +7826,17 @@
     {
       "id": "souvenir-670",
       "prefecture": "広島県",
-      "name": "広島県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "広島県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-hiroshima-sta",
-      "nodeId": "hiroshima-sta",
+      "name": "福山限定 くわいチップス",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-fukuyama-sta",
+      "nodeId": "fukuyama-sta",
       "shopIds": [
-        "souvenir-shop-hiroshima-sta",
-        "souvenir-shop-local-miyajima-area"
+        "souvenir-shop-region-fukuyama-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-671",
@@ -7446,18 +7905,17 @@
     {
       "id": "souvenir-675",
       "prefecture": "山口県",
-      "name": "山口県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "山口県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-shimonoseki-sta",
-      "nodeId": "shimonoseki-sta",
+      "name": "新山口限定 夏みかんマーマレード",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-shin-yamaguchi-sta",
+      "nodeId": "shin-yamaguchi-sta",
       "shopIds": [
-        "souvenir-shop-shimonoseki-sta",
-        "souvenir-shop-local-hagi-sta"
+        "souvenir-shop-region-shin-yamaguchi-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-676",
@@ -7526,18 +7984,17 @@
     {
       "id": "souvenir-680",
       "prefecture": "徳島県",
-      "name": "徳島県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "徳島県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-tokushima-sta",
-      "nodeId": "tokushima-sta",
+      "name": "阿波池田限定 祖谷のそば米雑炊",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-rail-1180111",
+      "nodeId": "rail-1180111",
       "shopIds": [
-        "souvenir-shop-tokushima-sta",
-        "souvenir-shop-local-rail-1180116"
+        "souvenir-shop-region-rail-1180111"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-681",
@@ -7606,18 +8063,17 @@
     {
       "id": "souvenir-685",
       "prefecture": "香川県",
-      "name": "香川県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "香川県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-takamatsu-sta",
-      "nodeId": "takamatsu-sta",
+      "name": "小豆島限定 オリーブ新漬",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-shodoshima-area",
+      "nodeId": "shodoshima-area",
       "shopIds": [
-        "souvenir-shop-takamatsu-sta",
-        "souvenir-shop-local-marugame-sta"
+        "souvenir-shop-region-shodoshima-area"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-686",
@@ -7686,18 +8142,17 @@
     {
       "id": "souvenir-690",
       "prefecture": "愛媛県",
-      "name": "愛媛県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "愛媛県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-matsuyama-sta",
-      "nodeId": "matsuyama-sta",
+      "name": "宇和島限定 じゃこ天詰め合わせ",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-uwajima-sta",
+      "nodeId": "uwajima-sta",
       "shopIds": [
-        "souvenir-shop-matsuyama-sta",
-        "souvenir-shop-local-imabari-sta"
+        "souvenir-shop-region-uwajima-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-691",
@@ -7766,18 +8221,17 @@
     {
       "id": "souvenir-695",
       "prefecture": "高知県",
-      "name": "高知県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "高知県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-kochi-sta",
-      "nodeId": "kochi-sta",
+      "name": "安芸限定 ちりめんじゃこ",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-aki-sta",
+      "nodeId": "aki-sta",
       "shopIds": [
-        "souvenir-shop-kochi-sta",
-        "souvenir-shop-local-nakamura-sta"
+        "souvenir-shop-region-aki-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-696",
@@ -7846,18 +8300,17 @@
     {
       "id": "souvenir-700",
       "prefecture": "福岡県",
-      "name": "福岡県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "福岡県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-hakata-sta",
-      "nodeId": "hakata-sta",
+      "name": "久留米限定 久留米ラーメンセット",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-kurume-sta",
+      "nodeId": "kurume-sta",
       "shopIds": [
-        "souvenir-shop-hakata-sta",
-        "souvenir-shop-local-kokura-sta"
+        "souvenir-shop-region-kurume-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-701",
@@ -7926,18 +8379,17 @@
     {
       "id": "souvenir-705",
       "prefecture": "佐賀県",
-      "name": "佐賀県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "佐賀県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-saga-sta",
-      "nodeId": "saga-sta",
+      "name": "武雄限定 レモングラスティー",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-takeo-onsen-sta",
+      "nodeId": "takeo-onsen-sta",
       "shopIds": [
-        "souvenir-shop-saga-sta",
-        "souvenir-shop-local-rail-1191809"
+        "souvenir-shop-region-takeo-onsen-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-706",
@@ -8006,18 +8458,17 @@
     {
       "id": "souvenir-710",
       "prefecture": "長崎県",
-      "name": "長崎県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "長崎県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-nagasaki-sta",
-      "nodeId": "nagasaki-sta",
+      "name": "五島限定 五島うどん詰め合わせ",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-goto-fukue-port",
+      "nodeId": "goto-fukue-port",
       "shopIds": [
-        "souvenir-shop-nagasaki-sta",
-        "souvenir-shop-local-sasebo-sta"
+        "souvenir-shop-region-goto-fukue-port"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-711",
@@ -8086,18 +8537,17 @@
     {
       "id": "souvenir-715",
       "prefecture": "熊本県",
-      "name": "熊本県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "熊本県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-kumamoto-sta",
-      "nodeId": "kumamoto-sta",
+      "name": "八代限定 晩白柚ゼリー",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-rail-1190349",
+      "nodeId": "rail-1190349",
       "shopIds": [
-        "souvenir-shop-kumamoto-sta",
-        "souvenir-shop-local-aso-sta"
+        "souvenir-shop-region-rail-1190349"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-716",
@@ -8166,18 +8616,17 @@
     {
       "id": "souvenir-720",
       "prefecture": "大分県",
-      "name": "大分県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "大分県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-oita-sta",
-      "nodeId": "oita-sta",
+      "name": "別府限定 地獄蒸しプリン",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-beppu-sta",
+      "nodeId": "beppu-sta",
       "shopIds": [
-        "souvenir-shop-oita-sta",
-        "souvenir-shop-local-yufuin-area"
+        "souvenir-shop-region-beppu-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-721",
@@ -8246,18 +8695,17 @@
     {
       "id": "souvenir-725",
       "prefecture": "宮崎県",
-      "name": "宮崎県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "宮崎県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-miyazaki-sta",
-      "nodeId": "miyazaki-sta",
+      "name": "延岡限定 チキン南蛮のたれ",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-rail-1190711",
+      "nodeId": "rail-1190711",
       "shopIds": [
-        "souvenir-shop-miyazaki-sta",
-        "souvenir-shop-local-takachiho-area"
+        "souvenir-shop-region-rail-1190711"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-726",
@@ -8326,18 +8774,17 @@
     {
       "id": "souvenir-730",
       "prefecture": "鹿児島県",
-      "name": "鹿児島県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "鹿児島県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-kagoshima-chuo-sta",
-      "nodeId": "kagoshima-chuo-sta",
+      "name": "指宿限定 砂むし温泉たまごせんべい",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-ibusuki-sta",
+      "nodeId": "ibusuki-sta",
       "shopIds": [
-        "souvenir-shop-kagoshima-chuo-sta",
-        "souvenir-shop-local-yakushima-area"
+        "souvenir-shop-region-ibusuki-sta"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-731",
@@ -8406,23 +8853,22 @@
     {
       "id": "souvenir-735",
       "prefecture": "沖縄県",
-      "name": "沖縄県伝統工芸ミニ雑貨",
-      "category": "伝統工芸・地域雑貨",
-      "description": "沖縄県の食文化や地域の特色を楽しめるお土産。県内のお土産ショップで購入できる。",
-      "price": 2500,
-      "shopId": "souvenir-shop-naha-kencho-sta",
-      "nodeId": "naha-kencho-sta",
+      "name": "宮古島限定 島らっきょう塩漬け",
+      "category": "地域限定・名産品",
+      "description": "この地域ならではの特色を生かした、指定拠点限定のお土産。",
+      "price": 2600,
+      "shopId": "souvenir-shop-region-miyakojima-area",
+      "nodeId": "miyakojima-area",
       "shopIds": [
-        "souvenir-shop-naha-kencho-sta",
-        "souvenir-shop-local-ishigaki-area"
+        "souvenir-shop-region-miyakojima-area"
       ],
-      "availability": "prefecture",
-      "rarity": "県内共通"
+      "availability": "exclusive",
+      "rarity": "拠点限定"
     },
     {
       "id": "souvenir-736",
       "prefecture": "北海道",
-      "name": "函館駅限定 北海道記念コレクション",
+      "name": "小樽限定 ガラス工芸の箸置き",
       "category": "拠点限定・記念品",
       "description": "函館駅お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8437,7 +8883,7 @@
     {
       "id": "souvenir-737",
       "prefecture": "青森県",
-      "name": "弘前限定 青森県記念コレクション",
+      "name": "八戸限定 いちご煮缶詰",
       "category": "拠点限定・記念品",
       "description": "弘前お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8452,7 +8898,7 @@
     {
       "id": "souvenir-738",
       "prefecture": "岩手県",
-      "name": "一ノ関限定 岩手県記念コレクション",
+      "name": "宮古限定 いか徳利",
       "category": "拠点限定・記念品",
       "description": "一ノ関お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8467,7 +8913,7 @@
     {
       "id": "souvenir-739",
       "prefecture": "宮城県",
-      "name": "松島限定 宮城県記念コレクション",
+      "name": "石巻限定 金華さば缶詰",
       "category": "拠点限定・記念品",
       "description": "松島お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8482,7 +8928,7 @@
     {
       "id": "souvenir-740",
       "prefecture": "秋田県",
-      "name": "角館限定 秋田県記念コレクション",
+      "name": "大館限定 曲げわっぱ小物",
       "category": "拠点限定・記念品",
       "description": "角館お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8497,7 +8943,7 @@
     {
       "id": "souvenir-741",
       "prefecture": "山形県",
-      "name": "銀山温泉限定 山形県記念コレクション",
+      "name": "酒田限定 庄内麩",
       "category": "拠点限定・記念品",
       "description": "銀山温泉お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8512,7 +8958,7 @@
     {
       "id": "souvenir-742",
       "prefecture": "福島県",
-      "name": "会津若松限定 福島県記念コレクション",
+      "name": "いわき限定 めひかり加工品",
       "category": "拠点限定・記念品",
       "description": "会津若松お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8527,7 +8973,7 @@
     {
       "id": "souvenir-743",
       "prefecture": "茨城県",
-      "name": "つくば限定 茨城県記念コレクション",
+      "name": "日立限定 常陸牛カレー",
       "category": "拠点限定・記念品",
       "description": "つくばお土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8542,7 +8988,7 @@
     {
       "id": "souvenir-744",
       "prefecture": "栃木県",
-      "name": "日光限定 栃木県記念コレクション",
+      "name": "足利限定 足利銘仙小物",
       "category": "拠点限定・記念品",
       "description": "日光お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8557,7 +9003,7 @@
     {
       "id": "souvenir-745",
       "prefecture": "群馬県",
-      "name": "草津温泉限定 群馬県記念コレクション",
+      "name": "高崎限定 だるま最中",
       "category": "拠点限定・記念品",
       "description": "草津温泉お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8572,7 +9018,7 @@
     {
       "id": "souvenir-746",
       "prefecture": "埼玉県",
-      "name": "川越限定 埼玉県記念コレクション",
+      "name": "秩父限定 秩父メープルシロップ",
       "category": "拠点限定・記念品",
       "description": "川越お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8587,7 +9033,7 @@
     {
       "id": "souvenir-747",
       "prefecture": "千葉県",
-      "name": "成田限定 千葉県記念コレクション",
+      "name": "館山限定 房州びわジャム",
       "category": "拠点限定・記念品",
       "description": "成田お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8602,7 +9048,7 @@
     {
       "id": "souvenir-748",
       "prefecture": "東京都",
-      "name": "浅草限定 東京都記念コレクション",
+      "name": "新宿限定 東京染小紋手ぬぐい",
       "category": "拠点限定・記念品",
       "description": "浅草お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8617,7 +9063,7 @@
     {
       "id": "souvenir-749",
       "prefecture": "神奈川県",
-      "name": "鎌倉限定 神奈川県記念コレクション",
+      "name": "小田原限定 かまぼこ詰め合わせ",
       "category": "拠点限定・記念品",
       "description": "鎌倉お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8632,7 +9078,7 @@
     {
       "id": "souvenir-750",
       "prefecture": "新潟県",
-      "name": "長岡限定 新潟県記念コレクション",
+      "name": "直江津限定 するてん",
       "category": "拠点限定・記念品",
       "description": "長岡お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8647,7 +9093,7 @@
     {
       "id": "souvenir-751",
       "prefecture": "富山県",
-      "name": "立山限定 富山県記念コレクション",
+      "name": "高岡限定 ます寿司せんべい",
       "category": "拠点限定・記念品",
       "description": "立山お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8662,7 +9108,7 @@
     {
       "id": "souvenir-752",
       "prefecture": "石川県",
-      "name": "和倉温泉限定 石川県記念コレクション",
+      "name": "小松限定 加賀丸いも焼酎ケーキ",
       "category": "拠点限定・記念品",
       "description": "和倉温泉お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8677,7 +9123,7 @@
     {
       "id": "souvenir-753",
       "prefecture": "福井県",
-      "name": "小浜限定 福井県記念コレクション",
+      "name": "敦賀限定 越前がにせんべい",
       "category": "拠点限定・記念品",
       "description": "小浜お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8692,7 +9138,7 @@
     {
       "id": "souvenir-754",
       "prefecture": "山梨県",
-      "name": "河口湖限定 山梨県記念コレクション",
+      "name": "大月限定 甲州織小物",
       "category": "拠点限定・記念品",
       "description": "河口湖お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8707,7 +9153,7 @@
     {
       "id": "souvenir-755",
       "prefecture": "長野県",
-      "name": "松本限定 長野県記念コレクション",
+      "name": "軽井沢限定 白樺細工の小物",
       "category": "拠点限定・記念品",
       "description": "松本お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8722,7 +9168,7 @@
     {
       "id": "souvenir-756",
       "prefecture": "岐阜県",
-      "name": "飛騨高山限定 岐阜県記念コレクション",
+      "name": "下呂限定 栃の実せんべい",
       "category": "拠点限定・記念品",
       "description": "飛騨高山お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8737,7 +9183,7 @@
     {
       "id": "souvenir-757",
       "prefecture": "静岡県",
-      "name": "熱海限定 静岡県記念コレクション",
+      "name": "浜松限定 浜松餃子セット",
       "category": "拠点限定・記念品",
       "description": "熱海お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8752,7 +9198,7 @@
     {
       "id": "souvenir-758",
       "prefecture": "愛知県",
-      "name": "豊橋限定 愛知県記念コレクション",
+      "name": "中部国際空港限定 名古屋コーチン燻製",
       "category": "拠点限定・記念品",
       "description": "豊橋お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8767,7 +9213,7 @@
     {
       "id": "souvenir-759",
       "prefecture": "三重県",
-      "name": "伊勢限定 三重県記念コレクション",
+      "name": "四日市限定 こにゅうどうくんグッズ",
       "category": "拠点限定・記念品",
       "description": "伊勢お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8782,7 +9228,7 @@
     {
       "id": "souvenir-760",
       "prefecture": "滋賀県",
-      "name": "彦根限定 滋賀県記念コレクション",
+      "name": "草津限定 近江茶羊羹",
       "category": "拠点限定・記念品",
       "description": "彦根お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8797,7 +9243,7 @@
     {
       "id": "souvenir-761",
       "prefecture": "京都府",
-      "name": "宇治限定 京都府記念コレクション",
+      "name": "天橋立限定 智恵の餅",
       "category": "拠点限定・記念品",
       "description": "宇治お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8812,7 +9258,7 @@
     {
       "id": "souvenir-762",
       "prefecture": "大阪府",
-      "name": "なんば限定 大阪府記念コレクション",
+      "name": "天王寺限定 岩おこし",
       "category": "拠点限定・記念品",
       "description": "なんばお土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8827,7 +9273,7 @@
     {
       "id": "souvenir-763",
       "prefecture": "兵庫県",
-      "name": "姫路限定 兵庫県記念コレクション",
+      "name": "豊岡限定 但馬牛しぐれ煮",
       "category": "拠点限定・記念品",
       "description": "姫路お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8842,7 +9288,7 @@
     {
       "id": "souvenir-764",
       "prefecture": "奈良県",
-      "name": "法隆寺限定 奈良県記念コレクション",
+      "name": "橿原限定 吉野葛菓子",
       "category": "拠点限定・記念品",
       "description": "法隆寺お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
@@ -8857,7 +9303,7 @@
     {
       "id": "souvenir-765",
       "prefecture": "和歌山県",
-      "name": "熊野古道限定 和歌山県記念コレクション",
+      "name": "白浜限定 梅真鯛の加工品",
       "category": "拠点限定・記念品",
       "description": "熊野古道お土産処でのみ購入できる、旅の記念にぴったりな限定商品。",
       "price": 3400,
