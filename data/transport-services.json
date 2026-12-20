@@ -195,62 +195,6 @@
       "intervalMinutes": 240
     },
     {
-      "id": "iiyama-out-local-pref-1",
-      "routeId": "iiyama",
-      "name": "越後川口駅発・飯山駅行（普通）",
-      "kind": "local",
-      "stops": [
-        "echigo-kawaguchi-sta",
-        "tokamachi-sta",
-        "togari-nozawaonsen-sta",
-        "iiyama-sta"
-      ],
-      "direction": "out",
-      "startOffsetMinutes": 0,
-      "intervalMinutes": 120
-    },
-    {
-      "id": "iiyama-out-local-pref-2",
-      "routeId": "iiyama",
-      "name": "飯山駅発・長野駅行（普通）",
-      "kind": "local",
-      "stops": [
-        "iiyama-sta",
-        "nagano-sta"
-      ],
-      "direction": "out",
-      "startOffsetMinutes": 102,
-      "intervalMinutes": 60
-    },
-    {
-      "id": "iiyama-back-local-pref-1",
-      "routeId": "iiyama",
-      "name": "長野駅発・飯山駅行（普通）",
-      "kind": "local",
-      "stops": [
-        "nagano-sta",
-        "iiyama-sta"
-      ],
-      "direction": "back",
-      "startOffsetMinutes": 0,
-      "intervalMinutes": 60
-    },
-    {
-      "id": "iiyama-back-local-pref-2",
-      "routeId": "iiyama",
-      "name": "飯山駅発・越後川口駅行（普通）",
-      "kind": "local",
-      "stops": [
-        "iiyama-sta",
-        "togari-nozawaonsen-sta",
-        "tokamachi-sta",
-        "echigo-kawaguchi-sta"
-      ],
-      "direction": "back",
-      "startOffsetMinutes": 102,
-      "intervalMinutes": 120
-    },
-    {
       "id": "myoko-haneuma-out-local",
       "routeId": "myoko-haneuma",
       "name": "直江津駅発・妙高高原駅行（普通）",
@@ -1428,12 +1372,12 @@
     {
       "id": "shinano-line-out-local",
       "routeId": "shinano-line",
-      "name": "松本駅発・長野駅行（普通）",
+      "name": "長野駅発・塩尻駅行（普通）",
       "kind": "local",
       "stops": [
+        "nagano-sta",
         "matsumoto-sta",
-        "shiojiri-sta",
-        "nagano-sta"
+        "shiojiri-sta"
       ],
       "direction": "out",
       "intervalMinutes": 60
@@ -1441,12 +1385,12 @@
     {
       "id": "shinano-line-back-local",
       "routeId": "shinano-line",
-      "name": "長野駅発・松本駅行（普通）",
+      "name": "塩尻駅発・長野駅行（普通）",
       "kind": "local",
       "stops": [
-        "nagano-sta",
         "shiojiri-sta",
-        "matsumoto-sta"
+        "matsumoto-sta",
+        "nagano-sta"
       ],
       "direction": "back",
       "intervalMinutes": 60
@@ -15181,6 +15125,86 @@
       "direction": "back",
       "intervalMinutes": 120,
       "startOffsetMinutes": 15
+    },
+    {
+      "id": "iiyama-kawaguchi-tokamachi-out",
+      "routeId": "iiyama",
+      "name": "越後川口駅発・十日町駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "echigo-kawaguchi-sta",
+        "tokamachi-sta"
+      ],
+      "direction": "out",
+      "startOffsetMinutes": 0,
+      "intervalMinutes": 120
+    },
+    {
+      "id": "iiyama-kawaguchi-tokamachi-back",
+      "routeId": "iiyama",
+      "name": "十日町駅発・越後川口駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "tokamachi-sta",
+        "echigo-kawaguchi-sta"
+      ],
+      "direction": "back",
+      "startOffsetMinutes": 60,
+      "intervalMinutes": 120
+    },
+    {
+      "id": "iiyama-tokamachi-togari-out",
+      "routeId": "iiyama",
+      "name": "十日町駅発・戸狩野沢温泉駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "tokamachi-sta",
+        "togari-nozawaonsen-sta"
+      ],
+      "direction": "out",
+      "startOffsetMinutes": 120,
+      "intervalMinutes": 240
+    },
+    {
+      "id": "iiyama-tokamachi-togari-back",
+      "routeId": "iiyama",
+      "name": "戸狩野沢温泉駅発・十日町駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "togari-nozawaonsen-sta",
+        "tokamachi-sta"
+      ],
+      "direction": "back",
+      "startOffsetMinutes": 180,
+      "intervalMinutes": 240
+    },
+    {
+      "id": "iiyama-togari-nagano-out",
+      "routeId": "iiyama",
+      "name": "戸狩野沢温泉駅発・長野駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "togari-nozawaonsen-sta",
+        "iiyama-sta",
+        "nagano-sta"
+      ],
+      "direction": "out",
+      "startOffsetMinutes": 60,
+      "intervalMinutes": 120
+    },
+    {
+      "id": "iiyama-togari-nagano-back",
+      "routeId": "iiyama",
+      "name": "長野駅発・戸狩野沢温泉駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "nagano-sta",
+        "iiyama-sta",
+        "togari-nozawaonsen-sta"
+      ],
+      "direction": "back",
+      "startOffsetMinutes": 0,
+      "intervalMinutes": 120
     }
   ],
   "routeSchedules": {
@@ -15219,12 +15243,6 @@
     },
     "tadami_back": {
       "baseIntervalMinutes": 240
-    },
-    "iiyama_out": {
-      "baseIntervalMinutes": 60
-    },
-    "iiyama_back": {
-      "baseIntervalMinutes": 60
     },
     "myoko-haneuma_out": {
       "baseIntervalMinutes": 60
