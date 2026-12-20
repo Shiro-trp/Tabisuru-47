@@ -1061,14 +1061,92 @@ function renderFlagTargetsPanel() {
   return '<section class="game-panel flag-hub-panel"><div class="flag-hub-heading"><div><span class="mission-tag">FLAG CHALLENGE</span><h2>目的地</h2></div><strong>'+done+' / '+targets.length+' 達成</strong></div><p class="muted">訪問する順番は自由です。好きな目的地から向かいましょう。</p><div class="flag-target-list">'+targets.map((target,index)=>{const isDone=completed.has(target.id);return '<div class="flag-target-item '+(isDone?'is-complete':'')+'"><span>'+(isDone?'✓':index+1)+'</span><div><strong>'+escapeGameText(target.name)+'</strong><small>'+escapeGameText(target.prefecture)+'・'+escapeGameText(target.nodeName)+'</small></div><em>'+(isDone?'達成':'未達成')+'</em></div>';}).join("")+'</div></section>';
 }
 
+function renderEntertainmentScreen(){
+ const body='<div class="game-panel"><h2>ゲーム内の娯楽</h2><p>旅行中の所持金を使って楽しめる、ゲーム内限定の娯楽です。現実のお金は使用しません。</p><p>現在の所持金：<strong>¥'+Number(demoGame.money||0).toLocaleString("ja-JP")+'</strong></p></div><div class="game-action-grid"><button class="game-action-card game-primary-card" id="open-lottery"><strong>宝くじ</strong><span>1枚 ¥500 · 6等までの賞金</span></button><button class="game-action-card" id="open-horse-racing"><strong>競馬</strong><span>単勝馬券を購入してレースに挑戦</span></button></div>';
+ renderGameFrame("娯楽",body,"駅に戻る",renderStationScreen);
+ $("#open-lottery").addEventListener("click",renderLotteryScreen);
+ $("#open-horse-racing").addEventListener("click",renderHorseRacingScreen);
+}
+function renderLotteryScreen(resultMessage=""){
+ const prizes=[{rank:"1等",amount:1000000,threshold:1},{rank:"2等",amount:500000,threshold:5},{rank:"3等",amount:100000,threshold:50},{rank:"4等",amount:50000,threshold:200},{rank:"5等",amount:10000,threshold:1000},{rank:"6等",amount:3000,threshold:5000}];
+ const prizeRows=prizes.map(p=>'<div class="game-panel"><strong>'+p.rank+'</strong><span>　¥'+p.amount.toLocaleString("ja-JP")+'</span></div>').join("");
+ const last=demoGame.lastLotteryResult;
+ const lastPanel=last?'<div class="game-panel"><h3>前回の結果</h3><strong>'+escapeGameText(last.rank)+'</strong><p>'+(last.prize?'当選金：¥'+last.prize.toLocaleString("ja-JP"):'残念、ハズレ！')+'</p></div>':"";
+ const body='<div class="game-panel"><span class="game-eyebrow">LOTTERY</span><h2>旅する宝くじ</h2><p>1枚 ¥500。抽選は1枚ごとに行われます。</p><p>所持金：<strong>¥'+Number(demoGame.money||0).toLocaleString("ja-JP")+'</strong></p><button class="game-main-button" id="buy-lottery" '+(demoGame.money<500?'disabled':'')+'>宝くじを1枚購入する（¥500）</button></div><h3>当選金額</h3><div class="stamp-reward-list">'+prizeRows+'</div><p class="muted">当選確率は1等から順に 1/100,000・4/100,000・45/100,000・150/100,000・800/100,000・4,000/100,000。その他はハズレです。</p>'+lastPanel+(resultMessage?'<div class="game-panel">'+resultMessage+'</div>':"");
+ renderGameFrame("宝くじ",body,"娯楽に戻る",renderEntertainmentScreen);
+ $("#buy-lottery").addEventListener("click",()=>{
+  if(demoGame.money<500)return;
+  demoGame.money-=500;
+  const roll=Math.floor(Math.random()*100000);
+  const prize=prizes.find(p=>roll<p.threshold);
+  const result=prize?{rank:prize.rank,prize:prize.amount}:{rank:"ハズレ",prize:0};
+  demoGame.money+=result.prize;
+  demoGame.lastLotteryResult={...result,drawnAt:gameDateKey()};
+  if(!result.prize)playGameEffect("lose");
+  else if(result.rank==="1等"||result.rank==="2等")playGameEffect("bigachieve");
+  else playGameEffect("smallachieve");
+  saveCurrentTrip();
+  renderLotteryScreen();
+ });
+}
+const HORSE_RACE_FIELDS=[
+ {name:"あかつき",chance:.30,odds:2.5,style:"先行型"},
+ {name:"しらゆき",chance:.24,odds:3.1,style:"差し型"},
+ {name:"かぜのたより",chance:.18,odds:4.1,style:"逃げ型"},
+ {name:"みなも",chance:.13,odds:5.8,style:"追込型"},
+ {name:"ほしあかり",chance:.09,odds:8.4,style:"差し型"},
+ {name:"ゆきつばき",chance:.06,odds:12.5,style:"追込型"}
+];
+function createHorseRace(){
+ const number=(Number(demoGame.horseRaceNumber)||0)+1;
+ demoGame.horseRaceNumber=number;
+ demoGame.horseRacing={number,horses:HORSE_RACE_FIELDS.map((horse,index)=>({...horse,id:"horse-"+index})),ticket:null,winner:null,payout:0,finished:false};
+}
+function renderHorseRacingScreen(){
+ if(!demoGame.horseRacing||demoGame.horseRacing.finished)createHorseRace();
+ const race=demoGame.horseRacing;
+ const horses=race.horses.map(h=>'<option value="'+h.id+'">'+escapeGameText(h.name)+'（単勝 '+h.odds.toFixed(1)+'倍）</option>').join("");
+ let content='<div class="game-panel"><span class="game-eyebrow">HORSE RACING · RACE '+race.number+'</span><h2>旅する競馬場</h2><p>単勝：選んだ馬が1着になれば的中。オッズに応じて払戻しを受け取れます。</p><p>所持金：<strong>¥'+Number(demoGame.money||0).toLocaleString("ja-JP")+'</strong></p></div><h3>出走馬</h3><div class="stamp-reward-list">'+race.horses.map(h=>'<div class="game-panel"><strong>'+escapeGameText(h.name)+'</strong><p>'+escapeGameText(h.style)+' · 単勝 '+h.odds.toFixed(1)+'倍</p></div>').join("")+'</div>';
+ if(race.finished){
+  const winner=race.horses.find(h=>h.id===race.winner);
+  content+='<div class="game-panel"><h3>レース結果</h3><p>1着：<strong>'+escapeGameText(winner?.name||"不明")+'</strong></p><p>'+(race.ticket&&race.ticket.horseId===race.winner?'的中！ 払戻金：¥'+race.payout.toLocaleString("ja-JP"):'不的中。今回は残念！')+'</p></div><button class="game-main-button" id="next-horse-race">次のレースへ</button>';
+ }else if(race.ticket){
+  const selected=race.horses.find(h=>h.id===race.ticket.horseId);
+  content+='<div class="game-panel"><h3>購入済み馬券</h3><p>'+escapeGameText(selected?.name||"")+' の単勝</p><p>購入金額：¥'+race.ticket.amount.toLocaleString("ja-JP")+' · オッズ '+selected.odds.toFixed(1)+'倍</p><button class="game-main-button" id="start-horse-race">レースを開始する</button></div>';
+ }else{
+  content+='<div class="game-panel"><h3>単勝馬券を購入</h3><label class="form-row"><span>応援する馬</span><select class="game-select" id="horse-choice">'+horses+'</select></label><label class="form-row"><span>購入金額</span><select class="game-select" id="horse-bet-amount"><option value="100">¥100</option><option value="500" selected>¥500</option><option value="1000">¥1,000</option><option value="5000">¥5,000</option></select></label><button class="game-main-button" id="buy-horse-ticket" '+(demoGame.money<100?'disabled':'')+'>馬券を購入する</button></div>';
+ }
+ renderGameFrame("競馬",content,"娯楽に戻る",renderEntertainmentScreen);
+ $("#buy-horse-ticket")?.addEventListener("click",()=>{
+  const horseId=$("#horse-choice")?.value,amount=Number($("#horse-bet-amount")?.value||0),horse=race.horses.find(h=>h.id===horseId);
+  if(!horse||!Number.isFinite(amount)||amount<100||amount>5000||demoGame.money<amount)return;
+  demoGame.money-=amount;race.ticket={horseId,amount,odds:horse.odds};saveCurrentTrip();renderHorseRacingScreen();
+ });
+ $("#start-horse-race")?.addEventListener("click",()=>{
+  if(!race.ticket||race.finished)return;
+  let roll=Math.random(),winner=race.horses[race.horses.length-1];
+  for(const horse of race.horses){roll-=horse.chance;if(roll<0){winner=horse;break;}}
+  race.winner=winner.id;race.finished=true;
+  const ticketHorse=race.horses.find(h=>h.id===race.ticket.horseId);
+  if(race.winner===race.ticket.horseId){
+   race.payout=Math.floor(race.ticket.amount*ticketHorse.odds);
+   demoGame.money+=race.payout;
+   playGameEffect(race.payout>=100000?"bigachieve":"smallachieve");
+  }else{race.payout=0;playGameEffect("lose");}
+  saveCurrentTrip();renderHorseRacingScreen();
+ });
+ $("#next-horse-race")?.addEventListener("click",()=>{createHorseRace();saveCurrentTrip();renderHorseRacingScreen();});
+}
+
 function renderStationScreen(){
  const s=demoGame.station;
  const hasTransportToday=getStationTransportModes().length>0;
  showSubScreen('<div class="station-hero station-hero-fixed"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><h1>'+escapeGameText(s.name)+'</h1><p>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</p><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div>'+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+renderThemeStampNotice()+renderPlannedRoutePanel()+
  '<div class="station-primary-actions"><button class="game-main-button" id="open-boarding" '+(hasTransportToday?'':'disabled')+'>'+gameIcon("train",19)+' '+(hasTransportToday?'公共交通機関に乗る':'本日の公共交通機関は終了しました')+'</button><button class="game-outline-button" id="open-timetable">時刻表</button><button class="game-outline-button" id="open-transfer-guide">乗換案内</button></div>'+
- '<div class="game-action-grid"><button class="game-action-card" id="open-passes"><strong>フリーパス</strong><span>乗り放題パスを購入・確認</span></button><button class="game-action-card" id="open-map">'+gameIcon("map",25)+'<strong>全国マップ</strong><span>路線と都市のつながり</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",25)+'<strong>街へ行く</strong><span>'+escapeGameText(s.city)+'を観光する</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",25)+'<strong>旅の記録</strong><span>これまでの旅を確認</span></button><button class="game-action-card" id="open-stamp-rally">'+gameIcon("gift",25)+'<strong>スタンプラリー</strong><span>全国47都道府県のスタンプを集めよう</span></button><button class="game-action-card" id="open-rest">'+gameIcon("heart",25)+'<strong>休憩する</strong><span>拠点で時間を過ごす</span></button><button class="game-action-card" id="open-souvenir-collection">'+gameIcon("gift",25)+'<strong>お土産図鑑</strong><span>集めたお土産を確認</span></button><button class="game-action-card taxi-action-card" id="call-taxi">'+gameIcon("taxi",25)+'<strong>タクシーを呼ぶ</strong><span>50km圏内の拠点へ</span></button></div>');
+ '<div class="game-action-grid"><button class="game-action-card" id="open-passes"><strong>フリーパス</strong><span>乗り放題パスを購入・確認</span></button><button class="game-action-card" id="open-map">'+gameIcon("map",25)+'<strong>全国マップ</strong><span>路線と都市のつながり</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",25)+'<strong>街へ行く</strong><span>'+escapeGameText(s.city)+'を観光する</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",25)+'<strong>旅の記録</strong><span>これまでの旅を確認</span></button><button class="game-action-card" id="open-stamp-rally">'+gameIcon("gift",25)+'<strong>スタンプラリー</strong><span>全国47都道府県のスタンプを集めよう</span></button><button class="game-action-card" id="open-entertainment"><strong>娯楽</strong><span>宝くじ・競馬に挑戦</span></button><button class="game-action-card" id="open-rest">'+gameIcon("heart",25)+'<strong>休憩する</strong><span>拠点で時間を過ごす</span></button><button class="game-action-card" id="open-souvenir-collection">'+gameIcon("gift",25)+'<strong>お土産図鑑</strong><span>集めたお土産を確認</span></button><button class="game-action-card taxi-action-card" id="call-taxi">'+gameIcon("taxi",25)+'<strong>タクシーを呼ぶ</strong><span>50km圏内の拠点へ</span></button></div>');
  $("#open-boarding").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(()=>renderBoardingScreen()));
  $("#open-stamp-rally").addEventListener("click",renderStampRally);
+ $("#open-entertainment").addEventListener("click",renderEntertainmentScreen);
  $("#open-passes").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady,passCatalogReady]).then(renderPassShop));
  $("#open-timetable").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderDetailedTimetable));
  $("#open-transfer-guide").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderTransferGuide));
