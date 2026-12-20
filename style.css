@@ -675,5 +675,5 @@ body:has(.sub-content .prefecture-map-wrap){overflow:hidden}
 @media(max-width:420px){.travel-animation{min-height:48vh;padding:18px 12px}.travel-animation-route{grid-template-columns:minmax(65px,1fr) minmax(68px,1.5fr) minmax(65px,1fr);gap:4px}.travel-animation-place strong{font-size:11px}.travel-animation-track{height:66px}.travel-animation-vehicle{width:68px;height:54px}.travel-animation-info{flex-direction:column;gap:3px}}
 @media(prefers-reduced-motion:reduce){.travel-animation-vehicle,.travel-animation-progress span{animation-duration:.01ms;animation-iteration-count:1;animation-fill-mode:forwards}}
 
-.score-mission-target-list{display:block;margin-top:6px;padding:6px 8px;border-left:2px solid #c65d51;background:#f8f4f1;color:#6e5149!important;line-height:1.55!important}
+.score-mission-target-details{margin-top:5px;font-size:11px}.score-mission-target-details summary{display:inline-block;padding:3px 7px;border-radius:6px;background:#f3f0ed;color:#77584f;cursor:pointer;list-style-position:inside}.score-mission-target-list{display:block;max-height:104px;overflow-y:auto;margin-top:5px;padding:6px 8px;border-left:2px solid #c65d51;background:#f8f4f1;color:#6e5149!important;line-height:1.55!important}
 .place-mission-tag{display:inline-block;margin:3px 0 1px;padding:3px 6px;font-size:10px}
