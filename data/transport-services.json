@@ -12806,7 +12806,7 @@
       "kind": "bus",
       "direction": "out",
       "stops": [
-        "fukuchiyama-sta",
+        "rail-1161514",
         "nishi-maizuru-sta"
       ],
       "intervalMinutes": 60,
@@ -12820,7 +12820,7 @@
       "direction": "back",
       "stops": [
         "nishi-maizuru-sta",
-        "fukuchiyama-sta"
+        "rail-1161514"
       ],
       "intervalMinutes": 60,
       "travelMinutes": 45
