@@ -20172,34 +20172,6 @@
       ]
     },
     {
-      "nodeId": "rail-1190334",
-      "areaType": "rural",
-      "targetCount": 5,
-      "attractions": [],
-      "restaurants": [
-        {
-          "id": "food-1c1b7pt",
-          "name": "玉名市の洋食店",
-          "cuisine": "洋食",
-          "description": "地域で洋食を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
-          "source": "auto"
-        }
-      ],
-      "lodging": [
-        {
-          "id": "stay-9kwdvz",
-          "name": "玉名市の宿泊施設",
-          "lodgingType": "ビジネスホテル・旅館",
-          "cost": 7200,
-          "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 7200,
-          "weekendCost": 9000,
-          "checkInTime": "16:00",
-          "checkOutTime": "10:00"
-        }
-      ]
-    },
-    {
       "nodeId": "rail-1190344",
       "areaType": "rural",
       "targetCount": 5,
@@ -20217,34 +20189,6 @@
         {
           "id": "stay-1j37lam",
           "name": "宇城市の宿泊施設",
-          "lodgingType": "ビジネスホテル・旅館",
-          "cost": 7200,
-          "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 7200,
-          "weekendCost": 9000,
-          "checkInTime": "16:00",
-          "checkOutTime": "10:00"
-        }
-      ]
-    },
-    {
-      "nodeId": "rail-1190339",
-      "areaType": "rural",
-      "targetCount": 5,
-      "attractions": [],
-      "restaurants": [
-        {
-          "id": "food-1iyyd90",
-          "name": "熊本市のラーメン店",
-          "cuisine": "ラーメン",
-          "description": "地域でラーメンを楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
-          "source": "auto"
-        }
-      ],
-      "lodging": [
-        {
-          "id": "stay-1vraejq",
-          "name": "熊本市の宿泊施設",
           "lodgingType": "ビジネスホテル・旅館",
           "cost": 7200,
           "description": "地域での滞在に利用できる宿泊施設。",
@@ -20424,34 +20368,6 @@
       ]
     },
     {
-      "nodeId": "rail-1190707",
-      "areaType": "rural",
-      "targetCount": 5,
-      "attractions": [],
-      "restaurants": [
-        {
-          "id": "food-17f0q43",
-          "name": "延岡市の寿司店",
-          "cuisine": "寿司",
-          "description": "地域で寿司を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
-          "source": "auto"
-        }
-      ],
-      "lodging": [
-        {
-          "id": "stay-1l7hgg9",
-          "name": "延岡市の宿泊施設",
-          "lodgingType": "ビジネスホテル・旅館",
-          "cost": 7200,
-          "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 7200,
-          "weekendCost": 9000,
-          "checkInTime": "16:00",
-          "checkOutTime": "10:00"
-        }
-      ]
-    },
-    {
       "nodeId": "rail-1190723",
       "areaType": "rural",
       "targetCount": 5,
@@ -20469,62 +20385,6 @@
         {
           "id": "stay-d404ez",
           "name": "児湯郡高鍋町の宿泊施設",
-          "lodgingType": "ビジネスホテル・旅館",
-          "cost": 7200,
-          "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 7200,
-          "weekendCost": 9000,
-          "checkInTime": "16:00",
-          "checkOutTime": "10:00"
-        }
-      ]
-    },
-    {
-      "nodeId": "rail-1190735",
-      "areaType": "rural",
-      "targetCount": 5,
-      "attractions": [],
-      "restaurants": [
-        {
-          "id": "food-ttwnh8",
-          "name": "都城市のラーメン店",
-          "cuisine": "ラーメン",
-          "description": "地域でラーメンを楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
-          "source": "auto"
-        }
-      ],
-      "lodging": [
-        {
-          "id": "stay-w3u9jy",
-          "name": "都城市の宿泊施設",
-          "lodgingType": "ビジネスホテル・旅館",
-          "cost": 7200,
-          "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 7200,
-          "weekendCost": 9000,
-          "checkInTime": "16:00",
-          "checkOutTime": "10:00"
-        }
-      ]
-    },
-    {
-      "nodeId": "rail-1190742",
-      "areaType": "rural",
-      "targetCount": 5,
-      "attractions": [],
-      "restaurants": [
-        {
-          "id": "food-18dvvp6",
-          "name": "曽於市の郷土料理店",
-          "cuisine": "郷土料理",
-          "description": "地域で郷土料理を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
-          "source": "auto"
-        }
-      ],
-      "lodging": [
-        {
-          "id": "stay-14ip6s4",
-          "name": "曽於市の宿泊施設",
           "lodgingType": "ビジネスホテル・旅館",
           "cost": 7200,
           "description": "地域での滞在に利用できる宿泊施設。",
