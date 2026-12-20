@@ -2307,10 +2307,8 @@ document.addEventListener("visibilitychange", () => {
 
   window.addEventListener("popstate", () => {
     if (!subScreen.hidden) {
-      const returnToTitle = window.confirm("タイトル画面に戻りますか？\n現在の旅行データは自動保存されます。");
-      if (returnToTitle) {
-        goHome();
-      }
+      // Keep the current game/setup screen open. Returning to the title
+      // must be an intentional action through the in-game menu.
       history.pushState({ tabisuruGuard: true }, "", location.href);
       return;
     }
