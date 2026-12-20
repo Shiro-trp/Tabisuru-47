@@ -585,7 +585,6 @@ titleScreen.addEventListener("click",event=>{
 document.querySelectorAll("[data-mode]").forEach(button=>button.addEventListener("click",()=>{startGameBgm();openMode(button.dataset.mode);}));
 $("#ranking-open").addEventListener("click",()=>renderScoreRanking());
 $("#records-open").addEventListener("click",()=>renderScoreRecords());
-$("#back-home").addEventListener("click",()=>{ if(tripInProgress){ $("#game-menu-dialog").showModal(); } else { goHome(); } });
 $("#game-menu-close").addEventListener("click",()=>$("#game-menu-dialog").close());
 const freeTripEndButton=$("#free-trip-end");
 $("#back-home").addEventListener("click",()=>{ if(freeTripEndButton)freeTripEndButton.hidden=state.mode!=="free"; if(tripInProgress){ $("#game-menu-dialog").showModal(); } else { goHome(); } });
