@@ -644,7 +644,7 @@ let transportNodes = [];
 let transportRoutes = [];
 let transportServices = [];
 let transportServicesData = {};
-const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-30")
+const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-31")
   .then(response => {
     if (!response.ok) throw new Error("交通データを読み込めませんでした");
     return response.json();
@@ -658,7 +658,7 @@ const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-30")
     console.warn("交通データ:", error.message);
     return [];
   });
-const transportServicesReady = fetch("data/transport-services.json?v=20261220-50")
+const transportServicesReady = fetch("data/transport-services.json?v=20261220-51")
   .then(response => {
     if (!response.ok) throw new Error("運行サービスデータを読み込めませんでした");
     return response.json();
@@ -674,7 +674,7 @@ const transportServicesReady = fetch("data/transport-services.json?v=20261220-50
   });
 
 let placeDataByNodeId = {};
-const placesDataReady = fetch("data/places.json?v=20261220-26")
+const placesDataReady = fetch("data/places.json?v=20261220-27")
   .then(response => {
     if (!response.ok) throw new Error("施設データを読み込めませんでした");
     return response.json();
