@@ -696,3 +696,20 @@ body:has(.sub-content .prefecture-map-wrap){overflow:hidden}
 /* Refined ferry route map: quieter, clearer sea corridors. */
 .transport-route-line.route-ferry{stroke:#238da4;stroke-width:2.15;stroke-dasharray:5 4;stroke-opacity:.86;}
 .transport-map-marker.marker-port circle{fill:#d8f0e9;stroke:#246b5b;stroke-width:1.55;}
+
+
+/* National ferry map: calmer sea lanes and clearer route separation. */
+.transport-map-route-layer{isolation:isolate}
+.transport-route-line.route-ferry{
+  stroke:#238da4;
+  stroke-width:1.65;
+  stroke-dasharray:4 5;
+  stroke-opacity:.68;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.transport-map-marker.marker-port circle{
+  fill:#e1f3ed;
+  stroke:#246b5b;
+  stroke-width:1.6;
+}
