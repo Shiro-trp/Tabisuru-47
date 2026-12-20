@@ -10588,6 +10588,21 @@
       "targetCount": 10,
       "attractions": [
         {
+          "id": "facility-lottery-kokura-sta",
+          "name": "小倉駅前宝くじ売り場",
+          "category": "商業施設",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
+        },
+        {
           "id": "attr-k705kk",
           "name": "官営八幡製鐵所関連施設",
           "category": "観光地",
