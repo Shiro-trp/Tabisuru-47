@@ -17076,6 +17076,24 @@
           "closingTime": "24:00",
           "openingHours": "24時間",
           "priceClass": "free"
+        },
+        {
+          "id": "curated-kyushu-kushida-shrine",
+          "name": "櫛田神社",
+          "category": "神社・歴史",
+          "access": "博多駅から徒歩約15分、または地下鉄・バス利用",
+          "description": "博多の総鎮守として親しまれる神社。博多祇園山笠ゆかりの場所で、境内には一年を通して飾り山笠が展示されている。",
+          "duration": 40,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "accessMinutes": 15,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "04:00",
+          "closingTime": "22:00",
+          "openingHours": "開門4:00〜22:00・年中無休",
+          "priceClass": "free"
         }
       ],
       "restaurants": [
@@ -17226,6 +17244,24 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "curated-kyushu-kokura-castle",
+          "name": "小倉城",
+          "category": "城・歴史",
+          "access": "小倉駅から徒歩約15〜20分",
+          "description": "細川忠興が築いた城で、唐造りの天守や小倉の歴史展示、展望スペースを楽しめる。勝山公園や小倉城庭園と合わせて散策できる。",
+          "duration": 75,
+          "cost": 500,
+          "source": "curated",
+          "missionEligible": true,
+          "accessMinutes": 20,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "19:00",
+          "openingHours": "11〜3月 9:00〜19:00／4〜10月 9:00〜20:00・年中無休（最終入館は閉館30分前）",
+          "priceClass": "urban"
         }
       ],
       "restaurants": [
@@ -17609,6 +17645,42 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "urban"
+        },
+        {
+          "id": "curated-kyushu-dejima",
+          "name": "出島",
+          "category": "歴史・文化",
+          "access": "長崎駅から路面電車で約5分、出島電停すぐ",
+          "description": "江戸時代に長崎の海外交流の窓口となった人工島。復元建物や展示を通して、近世の国際交流の歴史を学べる。",
+          "duration": 75,
+          "cost": 1100,
+          "source": "curated",
+          "missionEligible": true,
+          "accessMinutes": 15,
+          "accessCost": 140,
+          "accessMode": "路面電車",
+          "openingTime": "08:00",
+          "closingTime": "21:00",
+          "openingHours": "8:00〜21:00（最終入場20分前）・年中無休",
+          "priceClass": "urban"
+        },
+        {
+          "id": "curated-kyushu-meganebashi",
+          "name": "眼鏡橋",
+          "category": "歴史・景観",
+          "access": "長崎駅から路面電車で市役所方面、下車後徒歩約4分",
+          "description": "中島川に架かる国指定重要文化財の石橋。水面に映る姿が眼鏡のように見えることで知られ、川沿いの町並み散策も楽しめる。",
+          "duration": 40,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "accessMinutes": 20,
+          "accessCost": 140,
+          "accessMode": "路面電車・徒歩",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "終日見学可（周辺散策は日中推奨）",
+          "priceClass": "free"
         }
       ],
       "restaurants": [
@@ -17842,6 +17914,24 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "curated-kyushu-suizenji",
+          "name": "水前寺成趣園",
+          "category": "庭園",
+          "access": "熊本駅から市電で水前寺公園電停、下車後徒歩約4分",
+          "description": "阿蘇の伏流水が湧く池を中心とした回遊式庭園。細川家ゆかりの歴史と、築山や池が織りなす景観を楽しめる。",
+          "duration": 75,
+          "cost": 500,
+          "source": "curated",
+          "missionEligible": true,
+          "accessMinutes": 35,
+          "accessCost": 180,
+          "accessMode": "市電・徒歩",
+          "openingTime": "08:30",
+          "closingTime": "17:00",
+          "openingHours": "8:30〜17:00（入園16:30まで）",
+          "priceClass": "urban"
         }
       ],
       "restaurants": [
@@ -18003,24 +18093,6 @@
           "openingTime": "00:00",
           "closingTime": "24:00",
           "openingHours": "24時間",
-          "priceClass": "free"
-        },
-        {
-          "id": "attr-18rp59k",
-          "name": "宇佐神宮",
-          "category": "観光地",
-          "access": "宇佐駅から路線バス",
-          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
-          "duration": 60,
-          "cost": 0,
-          "source": "curated",
-          "missionEligible": true,
-          "accessMinutes": 35,
-          "accessCost": 700,
-          "accessMode": "路線バス",
-          "openingTime": "06:00",
-          "closingTime": "17:00",
-          "openingHours": "06:00〜17:00",
           "priceClass": "free"
         },
         {
@@ -18201,6 +18273,24 @@
           "openingTime": "00:00",
           "closingTime": "24:00",
           "openingHours": "24時間",
+          "priceClass": "free"
+        },
+        {
+          "id": "curated-kyushu-aoshima-shrine",
+          "name": "青島神社・鬼の洗濯板",
+          "category": "神社・自然景観",
+          "access": "宮崎駅からJR日南線で青島方面、青島駅から徒歩約10分",
+          "description": "亜熱帯植物に囲まれた青島の中央に鎮座する神社。島を囲む波状岩「鬼の洗濯板」とあわせて、海辺の景観と神話ゆかりの地を巡れる。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "accessMinutes": 40,
+          "accessCost": 400,
+          "accessMode": "JR線・徒歩",
+          "openingTime": "06:00",
+          "closingTime": "18:00",
+          "openingHours": "参拝6:00〜日没（季節により変動）・年中参拝可",
           "priceClass": "free"
         }
       ],
@@ -38877,6 +38967,24 @@
           "closingTime": "24:00",
           "openingHours": "24時間",
           "priceClass": "free"
+        },
+        {
+          "id": "curated-kyushu-arita-uchiyama",
+          "name": "有田・内山地区の町並み",
+          "category": "街並み・文化",
+          "access": "有田駅から車・徒歩でアクセス（上有田駅から徒歩約20分）",
+          "description": "有田焼の歴史を育んだ町並み。江戸から昭和期の町屋や洋館、窯元のショールームが並ぶ重要伝統的建造物群保存地区。",
+          "duration": 90,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "accessMinutes": 25,
+          "accessCost": 0,
+          "accessMode": "徒歩・地域交通",
+          "openingTime": "06:00",
+          "closingTime": "18:00",
+          "openingHours": "町並み散策は日没まで。店舗・窯元の営業時間は各施設による",
+          "priceClass": "free"
         }
       ],
       "restaurants": [
@@ -49336,6 +49444,24 @@
           "openingTime": "00:00",
           "closingTime": "24:00",
           "openingHours": "24時間",
+          "priceClass": "free"
+        },
+        {
+          "id": "attr-18rp59k",
+          "name": "宇佐神宮",
+          "category": "観光地",
+          "access": "宇佐駅から路線バス",
+          "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "accessMinutes": 35,
+          "accessCost": 700,
+          "accessMode": "路線バス",
+          "openingTime": "06:00",
+          "closingTime": "17:00",
+          "openingHours": "06:00〜17:00",
           "priceClass": "free"
         }
       ],
