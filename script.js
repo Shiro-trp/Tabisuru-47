@@ -872,11 +872,47 @@ function removeWhiteIconBackground(img) {
       ctx.drawImage(img, 0, 0);
       const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
       const pixels = frame.data;
-      for (let i = 0; i < pixels.length; i += 4) {
+      const width = canvas.width;
+      const height = canvas.height;
+      const visited = new Uint8Array(width * height);
+      const queue = new Int32Array(width * height);
+      let head = 0;
+      let tail = 0;
+      const isBackgroundWhite = (pixelIndex) => {
+        const i = pixelIndex * 4;
+        return Math.min(pixels[i], pixels[i+1], pixels[i+2]) > 220;
+      };
+      const addBackgroundPixel = (pixelIndex) => {
+        if (visited[pixelIndex] || !isBackgroundWhite(pixelIndex)) return;
+        visited[pixelIndex] = 1;
+        queue[tail++] = pixelIndex;
+      };
+      // Only remove near-white pixels connected to the image edges.
+      // Enclosed white areas, such as vehicle windows, stay opaque.
+      for (let x = 0; x < width; x++) {
+        addBackgroundPixel(x);
+        addBackgroundPixel((height - 1) * width + x);
+      }
+      for (let y = 0; y < height; y++) {
+        addBackgroundPixel(y * width);
+        addBackgroundPixel(y * width + width - 1);
+      }
+      while (head < tail) {
+        const pixelIndex = queue[head++];
+        const x = pixelIndex % width;
+        const y = Math.floor(pixelIndex / width);
+        if (x > 0) addBackgroundPixel(pixelIndex - 1);
+        if (x < width - 1) addBackgroundPixel(pixelIndex + 1);
+        if (y > 0) addBackgroundPixel(pixelIndex - width);
+        if (y < height - 1) addBackgroundPixel(pixelIndex + width);
+      }
+      for (let n = 0; n < tail; n++) {
+        const i = queue[n] * 4;
         const whiteness = Math.min(pixels[i], pixels[i+1], pixels[i+2]);
-        if (whiteness > 220) {
-          pixels[i+3] = Math.round(pixels[i+3] * (255 - whiteness) / 35);
-        }
+        pixels[i+3] = Math.round(pixels[i+3] * (255 - whiteness) / 35);
+        pixels[i] = 0;
+        pixels[i+1] = 0;
+        pixels[i+2] = 0;
       }
       ctx.putImageData(frame, 0, 0);
       img.src = canvas.toDataURL("image/png");
