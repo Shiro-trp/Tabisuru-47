@@ -93,6 +93,27 @@ function applyAudioVolumes() {
   audioSettings.se = Math.max(0, Math.min(1, Number($("#se-volume")?.value ?? 70) / 100));
   gameAudio.bgm.volume = audioSettings.bgm;
 }
+
+function fadeOutGameBgm(duration=2200) {
+  return new Promise(resolve => {
+    const audio=gameAudio.bgm;
+    const startVolume=audio.volume;
+    if(audio.paused||startVolume<=0){audio.pause();audio.currentTime=0;resolve();return;}
+    const startedAt=Date.now();
+    const timer=window.setInterval(()=>{
+      const progress=Math.min(1,(Date.now()-startedAt)/duration);
+      audio.volume=startVolume*(1-progress);
+      if(progress>=1){
+        window.clearInterval(timer);
+        audio.pause();
+        audio.currentTime=0;
+        audio.volume=audioSettings.bgm;
+        resolve();
+      }
+    },50);
+  });
+}
+
 function startGameBgm() {
   applyAudioVolumes();
   if (bgmStarted && !gameAudio.bgm.paused) return;
@@ -1963,7 +1984,11 @@ function renderLodgingScreen(place) {
     renderRestResult({name:"温泉で日帰り入浴",place:place.name,time:60,recovery:recovered,cost:bathCost},recovered,true);
   });
   const confirm=$("#confirm-sleep");
-  if(confirm)confirm.addEventListener("click",()=>{
+  if(confirm)confirm.addEventListener("click",async()=>{
+    if(confirm.disabled)return;
+    confirm.disabled=true;
+    confirm.textContent="おやすみなさい…";
+    await fadeOutGameBgm(2600);
     const currentNow=demoGame.minutes%1440;
     if(currentNow<checkIn||demoGame.money<currentCost)return;
     const stayMinutes=(1440-currentNow)+checkOut;
@@ -1978,7 +2003,7 @@ function renderLodgingScreen(place) {
 }
 function renderSleepResult(place,plan,recovered) {
   renderGameFrame("チェックアウト",'<div class="game-panel sleep-result"><h2>'+escapeGameText(place.name)+'</h2><p>チェックイン：16:00 ／ チェックアウト：翌10:00</p><p>宿泊時間：'+(plan.sleepMinutes/60).toFixed(1)+'時間</p><p>体力回復：<strong>+'+recovered+'</strong></p>'+renderStatusBar()+'<p>現在時刻：'+gameDateLabel()+' '+gameTime()+'</p><button class="game-main-button" id="sleep-to-town">街に戻る</button></div>');
-  $("#sleep-to-town").addEventListener("click",renderTownScreen);
+  $("#sleep-to-town").addEventListener("click",()=>{startGameBgm();renderTownScreen();});
 }
 
 function getMealMenuForCuisine(cuisine,signatureDish="") {
