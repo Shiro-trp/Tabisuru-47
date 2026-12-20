@@ -658,7 +658,7 @@ const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-21")
     console.warn("交通データ:", error.message);
     return [];
   });
-const transportServicesReady = fetch("data/transport-services.json?v=20261220-30")
+const transportServicesReady = fetch("data/transport-services.json?v=20261220-31")
   .then(response => {
     if (!response.ok) throw new Error("運行サービスデータを読み込めませんでした");
     return response.json();
@@ -699,7 +699,7 @@ function getSouvenirCollection() {
 function saveSouvenirCollection(collection) {
   localStorage.setItem(souvenirCollectionKey,JSON.stringify(collection));
 }
-const souvenirDataReady = fetch("data/souvenirs.json?v=20261220-2")
+const souvenirDataReady = fetch("data/souvenirs.json?v=20261220-3")
   .then(response=>{if(!response.ok)throw new Error("お土産データを読み込めませんでした");return response.json();})
   .then(data=>{souvenirCatalog=data;return data;})
   .catch(error=>{console.warn("お土産データ:",error.message);return souvenirCatalog;});
