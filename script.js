@@ -1924,14 +1924,14 @@ function renderDetailedTimetable(){
    // 同じホームを使う別列車と発車時刻が重ならないよう、最低3分の間隔を確保する。
    const boardGroup=groups.get(key);
    for(let attempt=0;attempt<20;attempt++){
-    const conflict=boardGroup.departures.find(item=>Math.abs(item.departure-next.departure)<3&&!(item.service.coupledGroup&&item.service.coupledGroup===service.coupledGroup));
+    const conflict=boardGroup.departures.find(item=>Math.abs(item.departure-next.departure)<3&&!(item.service.coupledGroup&&item.service.coupledGroup===service.coupledGroup&&item.departure===next.departure));
     if(!conflict)break;
     cursor=conflict.departure+3;
     next=getNextDeparture(service,from,cursor,dayEnd);
     if(!next)break;
    }
    if(!next)break;
-   if(boardGroup.departures.some(item=>Math.abs(item.departure-next.departure)<3&&!(item.service.coupledGroup&&item.service.coupledGroup===service.coupledGroup)))continue;
+   if(boardGroup.departures.some(item=>Math.abs(item.departure-next.departure)<3&&!(item.service.coupledGroup&&item.service.coupledGroup===service.coupledGroup&&item.departure===next.departure)))continue;
    boardGroup.departures.push({service,...next,terminal:transportNodes.find(n=>n.id===service.stops[service.stops.length-1])});
    cursor=next.departure+1;
   }
