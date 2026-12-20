@@ -55,6 +55,7 @@ const translations = {
 
 let tripInProgress = false;
 const SAVE_KEY = "tabisuru-current-trip-v1";
+const TRAVEL_RECORDS_KEY = "tabisuru-travel-records-v1";
 
 const state = {
   language: localStorage.getItem("tabisuru-language") || "ja",
@@ -663,6 +664,42 @@ const demoGame = {
   mission: "新潟県内の観光地を1か所訪問する"
 };
 
+function saveCompletedTravelRecord(extra={}) {
+  const modeLabel=modeNames()[state.mode]||"旅行";
+  const startedAt=state.mode==="flag"?Number(demoGame.flagStartedAtMinutes):Number(demoGame.scoreStartedAt);
+  const record={
+    id:extra.id||"trip-"+Date.now(),
+    finishedAt:new Date().toISOString(),
+    status:"cleared",
+    mode:state.mode,
+    modeLabel,
+    days:Number(state.settings.days)||Math.max(1,Math.floor(demoGame.minutes/1440)+1),
+    startNode:demoGame.startNodeId||state.settings.startNode?.id||null,
+    finalNode:demoGame.station?.id||null,
+    startDate:demoGame.startDate||null,
+    elapsedMinutes:Number.isFinite(startedAt)?Math.max(0,demoGame.minutes-startedAt):Math.max(0,demoGame.minutes-360),
+    money:Number(demoGame.money)||0,
+    visitedCount:(demoGame.visitedPlaces||[]).length,
+    visitedPlaces:(demoGame.visitedPlaces||[]).slice(),
+    visitedStations:(demoGame.scoreVisitedStations||[demoGame.startNodeId,demoGame.station?.id].filter(Boolean)).slice(),
+    settings:{...state.settings},
+    ...extra
+  };
+  try {
+    const saved=JSON.parse(localStorage.getItem(TRAVEL_RECORDS_KEY)||"[]");
+    const records=Array.isArray(saved)?saved:[];
+    const withoutDuplicate=records.filter(item=>item.id!==record.id);
+    withoutDuplicate.push(record);
+    localStorage.setItem(TRAVEL_RECORDS_KEY,JSON.stringify(withoutDuplicate.slice(-50)));
+  } catch(error) {
+    console.warn("旅の記録を保存できませんでした:",error);
+  }
+  tripInProgress=false;
+  localStorage.removeItem(SAVE_KEY);
+  updateResumeButton();
+  return record;
+}
+
 function saveCurrentTrip() {
   if(state.mode==="score"&&checkScoreAttackDeadline())return;
   if (!tripInProgress) return;
@@ -1100,10 +1137,18 @@ function completeFlagVisit(place) {
     demoGame.flagCompleted=true;
     demoGame.flagFinishedMinutes=demoGame.minutes;
     demoGame.flagElapsedMinutes=Math.max(0,demoGame.flagFinishedMinutes-(Number(demoGame.flagStartedAtMinutes)||6*60));
+    const completedRecord=saveCompletedTravelRecord({
+      mode:"flag",modeLabel:"フラッグモード",flagType:state.settings.flagType,
+      flagTargets:targets.map(target=>({id:target.id,name:target.name,prefecture:target.prefecture,nodeName:target.nodeName})),
+      completedTargets:(demoGame.flagCompletedTargets||[]).slice(),
+      transportCost:Number(demoGame.flagTransportCost)||0,
+      elapsedMinutes:demoGame.flagElapsedMinutes
+    });
     playGameClearSound();
     setTimeout(()=>{
-      const elapsed=demoGame.flagElapsedMinutes||0;
-      renderGameFrame("フラッグチャレンジ達成",'<div class="game-panel"><span class="mission-tag">CHALLENGE CLEAR</span><h2>すべての目的地を制覇！</h2><p>訪問した目的地：'+targets.length+'か所</p><p>所要時間：約'+Math.floor(elapsed/60)+'時間'+(elapsed%60)+'分</p><p>交通費：¥'+(demoGame.flagTransportCost||0).toLocaleString("ja-JP")+'</p><p class="muted">時間と交通費をもとにした評価表示は、共通リザルト画面の実装時に追加します。</p></div>',"旅の記録へ戻る",renderMissionPanel);
+      const elapsed=completedRecord.elapsedMinutes||0;
+      renderGameFrame("フラッグチャレンジ達成",'<div class="game-panel score-result-panel"><span class="mission-tag">CHALLENGE CLEAR</span><h2>すべての目的地を制覇！</h2><p>訪問した目的地：'+targets.length+'か所</p><p>所要時間：約'+Math.floor(elapsed/60)+'時間'+(elapsed%60)+'分</p><p>交通費：¥'+(demoGame.flagTransportCost||0).toLocaleString("ja-JP")+'</p><p>この旅行は終了しました。保存データから再開することはできません。</p><button class="game-main-button" id="flag-result-home" type="button">タイトル画面へ</button></div>',"タイトル画面へ",goHome);
+      $("#flag-result-home")?.addEventListener("click",goHome);
     },0);
   }
 }
