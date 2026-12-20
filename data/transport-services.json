@@ -4676,6 +4676,7 @@
       "name": "大阪駅発・大阪環状線（内回り・普通）",
       "kind": "local",
       "stops": [
+        "osaka-sta",
         "loop-temma",
         "loop-sakuranomiya",
         "loop-kyobashi",
@@ -4694,7 +4695,6 @@
         "loop-nishikujo",
         "loop-noda",
         "loop-fukushima",
-        "osaka-sta",
         "osaka-sta"
       ],
       "direction": "back",
