@@ -762,3 +762,36 @@ body:has(.sub-content .prefecture-map-wrap){overflow:hidden}
 .ferry-route-stops span{color:var(--accent,#398b9c);padding:0 3px}
 .ferry-route-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}
 .ferry-directory-note{margin:20px 0}
+
+
+/* Transfer guidance */
+.transfer-search-panel{display:grid;gap:14px}
+.transfer-current{display:grid;gap:4px;padding:14px;border:1px solid var(--line);background:rgba(255,255,255,.65)}
+.transfer-current span,.transfer-field{font-size:12px;color:#64737b}
+.transfer-current strong{font-size:19px;color:var(--ink)}
+.transfer-current small{font-size:12px;color:#64737b}
+.transfer-field{display:grid;gap:7px;font-weight:600}
+.transfer-field input,.transfer-field select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);font:inherit}
+.transfer-note{font-size:11px;line-height:1.7;margin:0}
+.transfer-result{margin-top:14px}
+.transfer-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0;padding:12px;background:rgba(255,255,255,.65)}
+.transfer-summary>div{display:grid;gap:4px}
+.transfer-summary span{font-size:11px;color:#64737b}
+.transfer-summary strong{font-size:16px}
+.transfer-legs{display:grid;gap:0;margin:16px 0}
+.transfer-leg{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:start;padding:13px 0;border-bottom:1px solid var(--line)}
+.transfer-leg-index{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e8eee9;font:600 12px sans-serif}
+.transfer-leg-content{display:grid;gap:4px;min-width:0}
+.transfer-leg-content strong{font-size:14px}
+.transfer-leg-content span{font-size:13px}
+.transfer-leg-content small{font-size:11px;color:#64737b;line-height:1.5}
+.transfer-leg>b{font-size:12px;white-space:nowrap}
+.transfer-unavailable{margin-top:14px;border-left:3px solid #b46f43}
+.planned-route-panel{margin:14px 0;border-left:3px solid #b46f43}
+.planned-route-panel .game-outline-button{width:100%;margin-top:8px}
+@media(max-width:420px){
+ .transfer-summary{gap:8px}
+ .transfer-summary strong{font-size:14px}
+ .transfer-leg{grid-template-columns:24px minmax(0,1fr)}
+ .transfer-leg>b{grid-column:2}
+}
