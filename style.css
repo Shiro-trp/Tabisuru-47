@@ -677,3 +677,7 @@ body:has(.sub-content .prefecture-map-wrap){overflow:hidden}
 
 .score-mission-target-details{margin-top:5px;font-size:11px}.score-mission-target-details summary{display:inline-block;padding:3px 7px;border-radius:6px;background:#f3f0ed;color:#77584f;cursor:pointer;list-style-position:inside}.score-mission-target-list{display:block;max-height:104px;overflow-y:auto;margin-top:5px;padding:6px 8px;border-left:2px solid #c65d51;background:#f8f4f1;color:#6e5149!important;line-height:1.55!important}
 .place-mission-tag{display:inline-block;margin:3px 0 1px;padding:3px 6px;font-size:10px}
+
+
+/* Free mode trip ending action */
+.game-menu-end{width:100%;margin:0 0 9px;padding:13px 15px;border:1px solid #c98b7c;border-radius:9px;background:#fff1ed;color:#9a493a;font:inherit;font-weight:700;text-align:left;cursor:pointer}.game-menu-end[hidden]{display:none}
