@@ -2136,10 +2136,46 @@ function renderPrefectureTransportMap(prefecture){
  loadPrefectureSvg("map-prefecture-detail",prefecture,null,{zoom:true,onMapReady:map=>drawTransportMap(map,"land",prefecture,"map-prefecture-node-detail")});
 }
 function renderNationalTransportMap(mode){
- const sea=mode==="ferry",title=sea?"全国・航路マップ":"全国・空路マップ";
- renderGameFrame(title,'<button class="game-quiet-button" id="map-back-types">マップの種類へ戻る</button><p class="game-lead">'+(sea?"全国の港とフェリー航路":"全国の空港と航空路線")+'を表示します。拠点名はマーカーを選ぶと表示されます。</p><div class="prefecture-map-wrap start-national-wrap"><div class="prefecture-map prefecture-map--national" id="national-mode-map">地図を読み込み中…</div></div><div class="game-panel map-node-detail" id="national-route-detail">拠点を選択すると詳細が表示されます。</div>');
+ if(mode==="ferry"){renderFerryRouteDirectory();return;}
+ const title="全国・空路マップ";
+ renderGameFrame(title,'<button class="game-quiet-button" id="map-back-types">マップの種類へ戻る</button><p class="game-lead">全国の空港と航空路線を表示します。拠点名はマーカーを選ぶと表示されます。</p><div class="prefecture-map-wrap start-national-wrap"><div class="prefecture-map prefecture-map--national" id="national-mode-map">地図を読み込み中…</div></div><div class="game-panel map-node-detail" id="national-route-detail">拠点を選択すると詳細が表示されます。</div>');
  $("#map-back-types").addEventListener("click",renderTransportMapHome);
  loadPrefectureSvg("national-mode-map",null,null,{zoom:true,onMapReady:map=>drawTransportMap(map,mode,null,"national-route-detail")});
+}
+function formatFerryDuration(minutes){
+ if(!Number.isFinite(minutes)||minutes<=0)return "所要時間未設定";
+ const hours=Math.floor(minutes/60),mins=minutes%60;
+ return hours?("約"+hours+"時間"+(mins?mins+"分":"")):("約"+mins+"分");
+}
+function renderFerryRouteDirectory(){
+ const regions=["北海道","東北","関東","東海","北陸","近畿","中国","四国","九州","沖縄"];
+ const ferryRoutes=transportRoutes.filter(route=>route.type==="ferry");
+ const groups=new Map(regions.map(region=>[region,[]]));
+ ferryRoutes.forEach(route=>{
+  const first=transportNodes.find(node=>node.id===route.stops?.[0]);
+  const region=first?.region||"その他";
+  if(!groups.has(region))groups.set(region,[]);
+  const service=transportServices.find(item=>item.kind==="ferry"&&item.routeId===route.id&&item.direction!=="back")||
+   transportServices.find(item=>item.kind==="ferry"&&item.routeId===route.id);
+  const serviceStops=service?.stops||route.stops||[];
+  const names=serviceStops.map(id=>transportNodes.find(node=>node.id===id)?.name||id);
+  const duration=service?travelEstimate(service,0,Math.max(1,serviceStops.length-1)).minutes:null;
+  const operator=first?.operator||"";
+  groups.get(region).push({route,names,duration,operator});
+ });
+ let content='<button class="game-quiet-button" id="map-back-types">マップの種類へ戻る</button><p class="game-lead">全国のフェリー航路を地域別に整理しています。地図ではなく、発着港・経由地・所要時間を確認できます。</p><div class="ferry-directory-summary"><strong>'+ferryRoutes.length+'航路</strong><span>登録されているフェリー航路</span></div>';
+ regions.concat([...groups.keys()].filter(region=>!regions.includes(region))).forEach((region,index)=>{
+  const items=groups.get(region)||[];
+  if(!items.length)return;
+  content+='<section class="ferry-region-section"><h2>'+escapeGameText(region)+'</h2><div class="ferry-route-list">';
+  items.forEach(item=>{
+   content+='<article class="ferry-route-item"><h3>'+escapeGameText(item.route.name)+'</h3><p class="ferry-route-stops">'+item.names.map(escapeGameText).join(' <span aria-hidden="true">›</span> ')+'</p><div class="ferry-route-meta"><span>'+formatFerryDuration(item.duration)+'</span>'+(item.operator?'<span>'+escapeGameText(item.operator)+'</span>':'')+'</div></article>';
+  });
+  content+='</div></section>';
+ });
+ content+='<p class="muted ferry-directory-note">所要時間はゲーム内の推定値です。実際の運航時刻・運航日とは異なる場合があります。</p>';
+ renderGameFrame("全国フェリー航路一覧",content);
+ $("#map-back-types").addEventListener("click",renderTransportMapHome);
 }
 function renderTransportMapHome(){
  renderGameFrame("交通ネットワークマップ",'<p class="game-lead">表示する交通ネットワークを選択してください。</p><div class="transport-map-choices"><button class="transport-map-choice" id="map-land"><strong>バス＆鉄道マップ</strong><small>都道府県ごとに鉄道・バス路線を確認</small></button><button class="transport-map-choice" id="map-sea"><strong>航路マップ</strong><small>全国の港とフェリー航路</small></button><button class="transport-map-choice" id="map-air"><strong>空路マップ</strong><small>全国の空港と航空路線</small></button></div>');
