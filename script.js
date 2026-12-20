@@ -1416,7 +1416,9 @@ function serviceModeLabel(type) {
   return ({rail:"在来線",shinkansen:"新幹線",bus:"バス",ferry:"船",flight:"飛行機",taxi:"タクシー"})[type]||"交通機関";
 }
 function serviceKindLabel(kind,service=null) {
-  if(kind==="shinkansen"){return ({ "all-stop":"新幹線・各駅タイプ","semi-fast":"新幹線・準速達タイプ","fast":"新幹線・速達タイプ"})[service?.shinkansenType]||"新幹線";} return ({bus:"路線バス",ferry:"フェリー",flight:"航空便",lcc:"LCC",taxi:"タクシー",local:"普通",rapid:"快速","new-rapid":"新快速","rapid-airport":"快速エアポート","limited-express":"特急","sleeper-express":"寝台特急",shinkansen:"新幹線"})[kind]||"列車";
+  if(service?.displayName)return service.displayName;
+  if(kind==="shinkansen")return "新幹線";
+  return ({bus:"路線バス",ferry:"フェリー",flight:"航空便",lcc:"LCC",taxi:"タクシー",local:"普通",rapid:"快速","new-rapid":"新快速","rapid-airport":"快速エアポート","limited-express":"特急","sleeper-express":"寝台特急"})[kind]||"列車";
 }
 function serviceSpeedMultiplier(service) {
   const type=serviceMode(service);
@@ -1825,7 +1827,7 @@ function renderBoardingScreen(selectedMode=null){
  renderGameFrame("公共交通機関に乗る",body,"交通機関を選び直す",()=>renderBoardingScreen());document.querySelectorAll("[data-transport-mode]").forEach(b=>b.addEventListener("click",()=>renderBoardingScreen(b.dataset.transportMode)));
  document.querySelectorAll("[data-boarding-journey]").forEach(b=>b.addEventListener("click",()=>{const j=journeys[Number(b.dataset.boardingJourney)],sel=document.getElementById("boarding-destination-"+b.dataset.boardingJourney),to=Number(sel?.value),node=transportNodes.find(n=>n.id===j?.service.stops[to]);if(!j||!node||to>j.maxIndex)return;confirmJourney({service:j.service,destination:node,fromIndex:j.fromIndex,toIndex:to,...travelEstimate(j.service,j.fromIndex,to),departure:j.departure,waitMinutes:j.waitMinutes,interval:serviceIntervalMinutes(j.service,j.fromIndex)});}));
 }
-function serviceBadgeClass(kind){if(["limited-express","sleeper-express","shinkansen"].includes(kind))return "express";if(["new-rapid","rapid","rapid-airport"].includes(kind))return "rapid";if(kind==="bus")return "bus";if(kind==="ferry")return "ferry";if(kind==="flight"||kind==="lcc")return "flight";return "local";}
+function serviceBadgeClass(kind,service=null){const name=String(service?.displayName||"");const map={"のぞみ":"nozomi","ひかり":"hikari","こだま":"kodama","とき":"toki","たにがわ":"tanigawa","かがやき":"kagayaki","はくたか":"hakutaka","あさま":"asama","つるぎ":"tsurugi","はやぶさ":"hayabusa","やまびこ":"yamabiko","なすの":"nasuno","こまち":"komachi","つばさ":"tsubasa","あずさ":"azusa","ひたち・ときわ":"hitachi","しなの":"shinano","ひだ":"hida","いなほ":"inaho","しらさぎ":"shirasagi","サンダーバード":"thunderbird","南風":"nanpu","しおかぜ":"shiokaze","ソニック":"sonic","にちりん":"nichirin","きりしま":"kirishima","やくも":"yakumo","くろしお":"kuroshio","北斗":"hokuto","宗谷":"soya","オホーツク":"okhotsk","カムイ・ライラック":"kamui","成田エクスプレス":"nex","サンライズ瀬戸":"sunrise","サンライズ出雲":"sunrise"};const key=map[name];if(key)return "brand-"+key;if(["limited-express","sleeper-express","shinkansen"].includes(kind))return "express";if(["new-rapid","rapid","rapid-airport"].includes(kind))return "rapid";if(kind==="bus")return "bus";if(kind==="ferry")return "ferry";if(kind==="flight"||kind==="lcc")return "flight";return "local";}
 function renderDetailedTimetable(){
  const current=getCurrentNode();if(!current){renderTimetable();return;}
  const services=getTimetableServices().filter(s=>s.stops?.includes(current.id)),groups=new Map(),dayEnd=Math.floor(demoGame.minutes/1440)*1440+1440;
@@ -1932,7 +1934,7 @@ function renderDetailedTimetable(){
    }
    if(!next)break;
    if(boardGroup.departures.some(item=>Math.abs(item.departure-next.departure)<3&&!(item.service.coupledGroup&&item.service.coupledGroup===service.coupledGroup&&item.departure===next.departure)))continue;
-   boardGroup.departures.push({service,...next,terminal:transportNodes.find(n=>n.id===service.stops[service.stops.length-1])});
+   boardGroup.departures.push({service,...next,fromIndex:from,terminal:transportNodes.find(n=>n.id===service.stops[service.stops.length-1])});
    cursor=next.departure+1;
   }
  });
@@ -1953,15 +1955,13 @@ function renderDetailedTimetable(){
   const names={rail:group.platform+"番線",shinkansen:stationPlatformNames[current.id]?.[group.platform]||"新幹線 "+group.platform+"番線",bus:"バス "+group.platform+"番のりば",ferry:"フェリー "+group.platform+"番のりば",flight:"搭乗口 "+group.platform};
   const displayDepartures=[];
   group.departures.sort((a,b)=>a.departure-b.departure).forEach(item=>{
-   const mergeAtStation=item.service.coupledGroup&&(
-    item.service.coupledGroup==="hayabusa-komachi"&&(["tokyo-sta","omiya-sta","sendai-sta"].includes(current.id)||(current.id==="iwate-morioka-sta"&&serviceDirection(item.service)==="back"))||
-    item.service.coupledGroup==="yamabiko-tsubasa"&&(["tokyo-sta","omiya-sta","utsunomiya-sta"].includes(current.id)||(current.id==="fukushima-sta"&&serviceDirection(item.service)==="back"))
-   );
-   const existing=mergeAtStation?displayDepartures.find(x=>x.service.coupledGroup===item.service.coupledGroup&&x.departure===item.departure):null;
+   const nextStopId=item.service.stops?.[item.fromIndex+1];
+   const mergeAtStation=!!(item.service.coupledGroup&&nextStopId);
+   const existing=mergeAtStation?displayDepartures.find(x=>x.service.coupledGroup===item.service.coupledGroup&&x.departure===item.departure&&x.service.stops?.[x.fromIndex+1]===nextStopId):null;
    if(existing){existing.terminals.push(item.terminal?.name||"");existing.coupled=true;}
    else displayDepartures.push({...item,terminals:[item.terminal?.name||""],coupled:!!mergeAtStation});
   });
-  const rows=displayDepartures.slice(0,4).map(x=>{const route=transportRoutes.find(r=>r.id===x.service.routeId);const badge=x.coupled?x.service.coupledLabel:serviceKindLabel(x.service.kind,x.service);const line=x.coupled?(x.service.coupledGroup==="hayabusa-komachi"?"東北・秋田新幹線":"東北・山形新幹線"):(route?.name||serviceModeLabel(group.mode));return '<div class="departure-board-row"><strong class="departure-time">'+formatClock(x.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(x.service.kind)+'">'+escapeGameText(badge)+'</span><span class="departure-destination">'+escapeGameText([...new Set(x.terminals)].join("・"))+'</span><span class="departure-line">'+escapeGameText(line)+'</span></div>';}).join("")||'<div class="departure-board-row departure-board-empty">この方向の発車予定はありません</div>';
+  const rows=displayDepartures.slice(0,4).map(x=>{const route=transportRoutes.find(r=>r.id===x.service.routeId);const badge=x.coupled?x.service.coupledLabel:serviceKindLabel(x.service.kind,x.service);const line=x.coupled?(x.service.coupledGroup==="hayabusa-komachi"?"東北・秋田新幹線":"東北・山形新幹線"):(route?.name||serviceModeLabel(group.mode));return '<div class="departure-board-row"><strong class="departure-time">'+formatClock(x.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(x.service.kind,x.service)+'">'+escapeGameText(badge)+'</span><span class="departure-destination">'+escapeGameText([...new Set(x.terminals)].join("・"))+'</span><span class="departure-line">'+escapeGameText(line)+'</span></div>';}).join("")||'<div class="departure-board-row departure-board-empty">この方向の発車予定はありません</div>';
   return '<section class="platform-board platform-board-'+group.mode+'"><header><strong>'+names[group.mode]+'</strong><span class="platform-type platform-mode-'+group.mode+'">'+(group.mode==="rail"?"鉄道":group.mode==="shinkansen"?"新幹線":group.mode==="bus"?"バス":group.mode==="ferry"?"船":"航空")+'</span></header>'+rows+'</section>';
  }).join("");
  const closedNotice=isTrainServiceClosedToday(current,services)?'<div class="game-panel train-closed-notice"><strong>本日の列車は終了しました</strong></div>':"";
