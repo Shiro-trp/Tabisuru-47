@@ -673,7 +673,7 @@ const transportServicesReady = fetch("data/transport-services.json?v=20261220-28
   });
 
 let placeDataByNodeId = {};
-const placesDataReady = fetch("data/places.json?v=20261220-16")
+const placesDataReady = fetch("data/places.json?v=20261220-17")
   .then(response => {
     if (!response.ok) throw new Error("施設データを読み込めませんでした");
     return response.json();
