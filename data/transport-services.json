@@ -11922,5 +11922,1790 @@
         "yokohama-sta"
       ]
     }
-  ]
+  ],
+  "routeSchedules": {
+    "shinetsu_out": {
+      "baseIntervalMinutes": 60
+    },
+    "shinetsu_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hakushin_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hakushin_back": {
+      "baseIntervalMinutes": 60
+    },
+    "uetsu_out": {
+      "baseIntervalMinutes": 60
+    },
+    "uetsu_back": {
+      "baseIntervalMinutes": 60
+    },
+    "banetsusai_out": {
+      "baseIntervalMinutes": 60
+    },
+    "banetsusai_back": {
+      "baseIntervalMinutes": 60
+    },
+    "yahiko_out": {
+      "baseIntervalMinutes": 60
+    },
+    "yahiko_back": {
+      "baseIntervalMinutes": 60
+    },
+    "tadami_out": {
+      "baseIntervalMinutes": 60
+    },
+    "tadami_back": {
+      "baseIntervalMinutes": 60
+    },
+    "iiyama_out": {
+      "baseIntervalMinutes": 60
+    },
+    "iiyama_back": {
+      "baseIntervalMinutes": 60
+    },
+    "myoko-haneuma_out": {
+      "baseIntervalMinutes": 60
+    },
+    "myoko-haneuma_back": {
+      "baseIntervalMinutes": 60
+    },
+    "nihonkai-hisui_out": {
+      "baseIntervalMinutes": 60
+    },
+    "nihonkai-hisui_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hokuhoku_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokuhoku_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-hakodate_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-muroran_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-muroran_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-muroran-branch_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-muroran-branch_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-chitose_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-chitose_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-sekisho_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-sekisho_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-nemuro_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-soya_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-soya_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-sekihoku_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-sekihoku_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-furano_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-furano_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-senmou_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-senmou_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-hidaka_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-hidaka_back": {
+      "baseIntervalMinutes": 60
+    },
+    "tohoku-mainline_out": {
+      "baseIntervalMinutes": 60
+    },
+    "ou-mainline_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hachinohe-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hachinohe-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "ominato-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "ominato-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "gono-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "gono-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "yamada-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "yamada-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "kamaishi-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "kamaishi-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "sanriku-rail_out": {
+      "baseIntervalMinutes": 60
+    },
+    "sanriku-rail_back": {
+      "baseIntervalMinutes": 60
+    },
+    "senseki-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "senseki-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "ishinomaki-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "ishinomaki-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "rikuu-east_out": {
+      "baseIntervalMinutes": 60
+    },
+    "rikuu-east_back": {
+      "baseIntervalMinutes": 60
+    },
+    "rikuu-west_out": {
+      "baseIntervalMinutes": 60
+    },
+    "rikuu-west_back": {
+      "baseIntervalMinutes": 60
+    },
+    "banetsu-east_out": {
+      "baseIntervalMinutes": 60
+    },
+    "banetsu-east_back": {
+      "baseIntervalMinutes": 60
+    },
+    "joban-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "joban-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "sendai-airport-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "sendai-airport-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "yamanote_out": {
+      "baseIntervalMinutes": 60
+    },
+    "yamanote_back": {
+      "baseIntervalMinutes": 60
+    },
+    "chuo-kanto_out": {
+      "baseIntervalMinutes": 30
+    },
+    "joban-kanto_out": {
+      "baseIntervalMinutes": 60
+    },
+    "joban-kanto_back": {
+      "baseIntervalMinutes": 60
+    },
+    "tsukuba-express_out": {
+      "baseIntervalMinutes": 60
+    },
+    "tsukuba-express_back": {
+      "baseIntervalMinutes": 60
+    },
+    "takasaki-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "takasaki-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "sobu-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "sobu-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "narita-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "narita-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "haneda-access_out": {
+      "baseIntervalMinutes": 60
+    },
+    "haneda-access_back": {
+      "baseIntervalMinutes": 60
+    },
+    "takayama-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "shinano-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "shinano-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "chubu-airport-access_out": {
+      "baseIntervalMinutes": 60
+    },
+    "chubu-airport-access_back": {
+      "baseIntervalMinutes": 60
+    },
+    "ise-access_out": {
+      "baseIntervalMinutes": 60
+    },
+    "ise-access_back": {
+      "baseIntervalMinutes": 60
+    },
+    "kansai-airport-access_out": {
+      "baseIntervalMinutes": 60
+    },
+    "kansai-airport-access_back": {
+      "baseIntervalMinutes": 60
+    },
+    "sanin-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hakubi-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hakubi-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "seto-ohashi_out": {
+      "baseIntervalMinutes": 60
+    },
+    "seto-ohashi_back": {
+      "baseIntervalMinutes": 60
+    },
+    "kotoku-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "kotoku-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "yosan-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "dosan-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "kagoshima-mainline_out": {
+      "baseIntervalMinutes": 30
+    },
+    "nippo-line_out": {
+      "baseIntervalMinutes": 30
+    },
+    "nippo-line_back": {
+      "baseIntervalMinutes": 30
+    },
+    "hohi-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hohi-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "nagasaki-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "nagasaki-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "sasebo-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "sasebo-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "naha-monorail_out": {
+      "baseIntervalMinutes": 60
+    },
+    "naha-monorail_back": {
+      "baseIntervalMinutes": 60
+    },
+    "tohoku-mainline_back": {
+      "baseIntervalMinutes": 60
+    },
+    "ryomo-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "ryomo-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "tobu-isesaki_out": {
+      "baseIntervalMinutes": 60
+    },
+    "tobu-isesaki_back": {
+      "baseIntervalMinutes": 60
+    },
+    "tobu-noda_out": {
+      "baseIntervalMinutes": 60
+    },
+    "tobu-noda_back": {
+      "baseIntervalMinutes": 60
+    },
+    "seibu-chichibu_out": {
+      "baseIntervalMinutes": 60
+    },
+    "seibu-chichibu_back": {
+      "baseIntervalMinutes": 60
+    },
+    "chichibu-railway_out": {
+      "baseIntervalMinutes": 60
+    },
+    "chichibu-railway_back": {
+      "baseIntervalMinutes": 60
+    },
+    "tobu-nikko-kanto_out": {
+      "baseIntervalMinutes": 60
+    },
+    "tobu-nikko-kanto_back": {
+      "baseIntervalMinutes": 60
+    },
+    "mito-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "mito-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "sotobo-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "sotobo-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "uchibo-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "uchibo-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "ginza-line-east_out": {
+      "baseIntervalMinutes": 60
+    },
+    "ginza-line-east_back": {
+      "baseIntervalMinutes": 60
+    },
+    "yokosuka-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "yokosuka-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "enoden_out": {
+      "baseIntervalMinutes": 60
+    },
+    "enoden_back": {
+      "baseIntervalMinutes": 60
+    },
+    "agatsuma-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "agatsuma-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "tobu-kinugawa-aizu_out": {
+      "baseIntervalMinutes": 60
+    },
+    "tobu-kinugawa-aizu_back": {
+      "baseIntervalMinutes": 60
+    },
+    "karasuyama-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "karasuyama-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "ashio-railway_out": {
+      "baseIntervalMinutes": 60
+    },
+    "ashio-railway_back": {
+      "baseIntervalMinutes": 60
+    },
+    "shinetsu-line-kanto_out": {
+      "baseIntervalMinutes": 60
+    },
+    "shinetsu-line-kanto_back": {
+      "baseIntervalMinutes": 60
+    },
+    "joshin-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "joshin-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "kururi-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "kururi-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "kitakami-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "kitakami-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "nanao-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "nanao-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "tateyama-railway_out": {
+      "baseIntervalMinutes": 60
+    },
+    "tateyama-railway_back": {
+      "baseIntervalMinutes": 60
+    },
+    "fuji-kyuko_out": {
+      "baseIntervalMinutes": 60
+    },
+    "fuji-kyuko_back": {
+      "baseIntervalMinutes": 60
+    },
+    "chuo-tokai_out": {
+      "baseIntervalMinutes": 45
+    },
+    "nagano-electric-railway_out": {
+      "baseIntervalMinutes": 60
+    },
+    "nagano-electric-railway_back": {
+      "baseIntervalMinutes": 60
+    },
+    "minobu-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "minobu-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "izu-hakone-sunzu_out": {
+      "baseIntervalMinutes": 60
+    },
+    "izu-hakone-sunzu_back": {
+      "baseIntervalMinutes": 60
+    },
+    "mie-kansai-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "mie-kansai-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "mie-kisei-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "mie-kisei-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "mie-sangu-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "mie-sangu-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "mie-iga-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "mie-iga-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "nara-sakurai-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "nara-sakurai-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "nara-kashihara-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "nara-kashihara-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "nara-wakayama-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "nara-wakayama-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "nara-yoshino-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "nara-yoshino-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "wakayama-koya-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "wakayama-koya-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "wakayama-koyasan-cable_out": {
+      "baseIntervalMinutes": 60
+    },
+    "wakayama-koyasan-cable_back": {
+      "baseIntervalMinutes": 60
+    },
+    "fukui-obama-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "fukui-obama-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "fukui-katsuyama-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "fukui-katsuyama-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "tokaido-sanyo-mainline_out": {
+      "baseIntervalMinutes": 15
+    },
+    "tsuyama-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "tsuyama-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "kishin-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "kishin-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "inbi-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "inbi-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "geibi-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "geibi-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "kisuki-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "kisuki-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "yamaguchi-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "yamaguchi-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "kawagoe-line-game_out": {
+      "baseIntervalMinutes": 60
+    },
+    "kawagoe-line-game_back": {
+      "baseIntervalMinutes": 60
+    },
+    "ibusuki-line-game_out": {
+      "baseIntervalMinutes": 60
+    },
+    "ibusuki-line-game_back": {
+      "baseIntervalMinutes": 60
+    },
+    "kure-line-game_out": {
+      "baseIntervalMinutes": 60
+    },
+    "kure-line-game_back": {
+      "baseIntervalMinutes": 60
+    },
+    "yosan-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "nakamura-line-game_out": {
+      "baseIntervalMinutes": 60
+    },
+    "nakamura-line-game_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hita-line-game_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hita-line-game_back": {
+      "baseIntervalMinutes": 60
+    },
+    "uji-line-game_out": {
+      "baseIntervalMinutes": 60
+    },
+    "uji-line-game_back": {
+      "baseIntervalMinutes": 60
+    },
+    "miyazu-line-game_out": {
+      "baseIntervalMinutes": 60
+    },
+    "miyazu-line-game_back": {
+      "baseIntervalMinutes": 60
+    },
+    "ir-ishikawa_out": {
+      "baseIntervalMinutes": 60
+    },
+    "ir-ishikawa_back": {
+      "baseIntervalMinutes": 60
+    },
+    "ainokaze-toyama_out": {
+      "baseIntervalMinutes": 60
+    },
+    "ainokaze-toyama_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hapi-line-fukui_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hapi-line-fukui_back": {
+      "baseIntervalMinutes": 60
+    },
+    "jr-hokuriku-mainline_out": {
+      "baseIntervalMinutes": 30
+    },
+    "jr-hokuriku-mainline_back": {
+      "baseIntervalMinutes": 30
+    },
+    "nishitetsu-tenjin-omuta_out": {
+      "baseIntervalMinutes": 60
+    },
+    "nishitetsu-tenjin-omuta_back": {
+      "baseIntervalMinutes": 60
+    },
+    "fukuoka-chikuho_out": {
+      "baseIntervalMinutes": 60
+    },
+    "fukuoka-chikuho_back": {
+      "baseIntervalMinutes": 60
+    },
+    "fukuoka-subway-airport_out": {
+      "baseIntervalMinutes": 60
+    },
+    "fukuoka-subway-airport_back": {
+      "baseIntervalMinutes": 60
+    },
+    "gomen-nahari-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "gomen-nahari-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "jr-chikuhi-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "jr-chikuhi-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "sakai-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "sakai-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "osaka-loop-south_out": {
+      "baseIntervalMinutes": 60
+    },
+    "osaka-loop-south_back": {
+      "baseIntervalMinutes": 60
+    },
+    "osaka-midosuji_out": {
+      "baseIntervalMinutes": 60
+    },
+    "osaka-midosuji_back": {
+      "baseIntervalMinutes": 60
+    },
+    "tokaido-sanyo-mainline_back": {
+      "baseIntervalMinutes": 15
+    },
+    "shinano-railway-hokushin_out": {
+      "baseIntervalMinutes": 60
+    },
+    "shinano-railway-hokushin_back": {
+      "baseIntervalMinutes": 60
+    },
+    "noto-railway_out": {
+      "baseIntervalMinutes": 60
+    },
+    "noto-railway_back": {
+      "baseIntervalMinutes": 60
+    },
+    "tohoku-shinkansen-full_out": {
+      "baseIntervalMinutes": 30
+    },
+    "tohoku-shinkansen-full_back": {
+      "baseIntervalMinutes": 30
+    },
+    "tokaido-sanyo-shinkansen-full_out": {
+      "baseIntervalMinutes": 10
+    },
+    "tokaido-sanyo-shinkansen-full_back": {
+      "baseIntervalMinutes": 10
+    },
+    "hokuriku-shinkansen-full_out": {
+      "baseIntervalMinutes": 30
+    },
+    "hokuriku-shinkansen-full_back": {
+      "baseIntervalMinutes": 30
+    },
+    "kyushu-shinkansen-full_out": {
+      "baseIntervalMinutes": 30
+    },
+    "kyushu-shinkansen-full_back": {
+      "baseIntervalMinutes": 30
+    },
+    "limited-hokuto-route_out": {
+      "baseIntervalMinutes": 60
+    },
+    "limited-hokuto-route_back": {
+      "baseIntervalMinutes": 60
+    },
+    "limited-soya-route_out": {
+      "baseIntervalMinutes": 1440
+    },
+    "limited-soya-route_back": {
+      "baseIntervalMinutes": 1440
+    },
+    "limited-okhotsk-route_out": {
+      "baseIntervalMinutes": 360
+    },
+    "limited-okhotsk-route_back": {
+      "baseIntervalMinutes": 360
+    },
+    "limited-kamui-route_out": {
+      "baseIntervalMinutes": 30
+    },
+    "limited-kamui-route_back": {
+      "baseIntervalMinutes": 30
+    },
+    "limited-azusa-route_out": {
+      "baseIntervalMinutes": 60
+    },
+    "limited-azusa-route_back": {
+      "baseIntervalMinutes": 60
+    },
+    "limited-shinano-route_out": {
+      "baseIntervalMinutes": 60
+    },
+    "limited-shinano-route_back": {
+      "baseIntervalMinutes": 60
+    },
+    "limited-hitachi-route_out": {
+      "baseIntervalMinutes": 30
+    },
+    "limited-hitachi-route_back": {
+      "baseIntervalMinutes": 30
+    },
+    "limited-inaho-route_out": {
+      "baseIntervalMinutes": 120
+    },
+    "limited-inaho-route_back": {
+      "baseIntervalMinutes": 120
+    },
+    "limited-hida-route_out": {
+      "baseIntervalMinutes": 60
+    },
+    "limited-hida-route_back": {
+      "baseIntervalMinutes": 60
+    },
+    "sanin-line_back": {
+      "baseIntervalMinutes": 90
+    },
+    "dosan-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "joetsu-shinkansen-full_out": {
+      "baseIntervalMinutes": 30
+    },
+    "joetsu-shinkansen-full_back": {
+      "baseIntervalMinutes": 30
+    },
+    "igr-galaxy_out": {
+      "baseIntervalMinutes": 60
+    },
+    "igr-galaxy_back": {
+      "baseIntervalMinutes": 60
+    },
+    "aoimori-railway_out": {
+      "baseIntervalMinutes": 60
+    },
+    "aoimori-railway_back": {
+      "baseIntervalMinutes": 60
+    },
+    "senzan-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "senzan-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "senseki-tohoku-line_out": {
+      "baseIntervalMinutes": 30
+    },
+    "senseki-tohoku-line_back": {
+      "baseIntervalMinutes": 30
+    },
+    "rifu-branch_out": {
+      "baseIntervalMinutes": 60
+    },
+    "rifu-branch_back": {
+      "baseIntervalMinutes": 60
+    },
+    "kagoshima-mainline_back": {
+      "baseIntervalMinutes": 30
+    },
+    "niigata-airport-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "niigata-airport-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "niigata-port-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "niigata-port-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "naoetsu-port-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "naoetsu-port-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "ryotsu-sado-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "ryotsu-sado-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "ogi-sado-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "ogi-sado-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "niigata-ryotsu-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "niigata-ryotsu-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "naoetsu-ogi-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "naoetsu-ogi-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-furano-shintoku-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-furano-shintoku-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-kushiro-airport-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-kushiro-airport-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-soya-misaki-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-soya-misaki-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-wakkanai-port-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-wakkanai-port-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-rishiri-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-rishiri-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-shiretoko-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-shiretoko-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-erimo-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-erimo-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-chitose-airport-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-chitose-airport-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-otaru-port-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-otaru-port-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-hakodate-port-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-hakodate-port-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-muroran-port-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-muroran-port-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-tomakomai-port-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-tomakomai-port-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-otaru-akita-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-otaru-akita-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-hakodate-aomori-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-hakodate-aomori-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-hakodate-oma-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-hakodate-oma-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-tomakomai-hachinohe-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-tomakomai-hachinohe-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "aomori-airport-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "aomori-airport-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "sendai-port-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "sendai-port-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "towada-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "towada-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "zao-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "zao-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "sendai-tomakomai-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "sendai-tomakomai-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "aomori-port-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "aomori-port-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hachinohe-port-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hachinohe-port-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "akita-port-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "akita-port-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "nikko-access_out": {
+      "baseIntervalMinutes": 60
+    },
+    "nikko-access_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hakone-access_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hakone-access_back": {
+      "baseIntervalMinutes": 60
+    },
+    "fuji-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "fuji-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "shirakawa-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "shirakawa-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "kumano-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "kumano-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "miyajima-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "miyajima-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "konpira-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "konpira-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "kagoshima-airport-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "kagoshima-airport-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "takachiho-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "takachiho-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "yakushima-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "yakushima-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "sakurajima-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "sakurajima-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "naha-port-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "naha-port-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "okinawa-tour-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "okinawa-tour-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "ishigaki-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "ishigaki-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "miyako-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "miyako-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "komatsu-airport-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "komatsu-airport-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "echizen-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "echizen-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "kusatsu-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "kusatsu-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "karuizawa-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "karuizawa-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "ginzan-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "ginzan-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "ouchijuku-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "ouchijuku-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "kurobe-access_out": {
+      "baseIntervalMinutes": 60
+    },
+    "kurobe-access_back": {
+      "baseIntervalMinutes": 60
+    },
+    "shimizu-port-access_out": {
+      "baseIntervalMinutes": 60
+    },
+    "shimizu-port-access_back": {
+      "baseIntervalMinutes": 60
+    },
+    "shimizu-toi-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "shimizu-toi-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "nagoya-port-access_out": {
+      "baseIntervalMinutes": 60
+    },
+    "nagoya-port-access_back": {
+      "baseIntervalMinutes": 60
+    },
+    "nagoya-sendai-tomakomai-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "nagoya-sendai-tomakomai-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "tsuruga-port-access_out": {
+      "baseIntervalMinutes": 60
+    },
+    "tsuruga-port-access_back": {
+      "baseIntervalMinutes": 60
+    },
+    "tsuruga-tomakomai-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "tsuruga-tomakomai-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "fushiki-toyama-port-access_out": {
+      "baseIntervalMinutes": 60
+    },
+    "fushiki-toyama-port-access_back": {
+      "baseIntervalMinutes": 60
+    },
+    "kanazawa-port-access_out": {
+      "baseIntervalMinutes": 60
+    },
+    "kanazawa-port-access_back": {
+      "baseIntervalMinutes": 60
+    },
+    "kamikochi-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "kamikochi-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "togakushi-access_out": {
+      "baseIntervalMinutes": 60
+    },
+    "togakushi-access_back": {
+      "baseIntervalMinutes": 60
+    },
+    "shin-hotaka-access_out": {
+      "baseIntervalMinutes": 60
+    },
+    "shin-hotaka-access_back": {
+      "baseIntervalMinutes": 60
+    },
+    "iwami-ginzan-access_out": {
+      "baseIntervalMinutes": 60
+    },
+    "iwami-ginzan-access_back": {
+      "baseIntervalMinutes": 60
+    },
+    "yokohama-port-access_out": {
+      "baseIntervalMinutes": 60
+    },
+    "yokohama-port-access_back": {
+      "baseIntervalMinutes": 60
+    },
+    "osaka-port-access_out": {
+      "baseIntervalMinutes": 60
+    },
+    "osaka-port-access_back": {
+      "baseIntervalMinutes": 60
+    },
+    "shimonoseki-port-access_out": {
+      "baseIntervalMinutes": 60
+    },
+    "shimonoseki-port-access_back": {
+      "baseIntervalMinutes": 60
+    },
+    "takamatsu-port-access_out": {
+      "baseIntervalMinutes": 60
+    },
+    "takamatsu-port-access_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hakata-port-access_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hakata-port-access_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hiroshima-airport-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "hiroshima-airport-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "kagoshima-port-access_out": {
+      "baseIntervalMinutes": 60
+    },
+    "kagoshima-port-access_back": {
+      "baseIntervalMinutes": 60
+    },
+    "kagoshima-yakushima-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "kagoshima-yakushima-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "haneda-naha-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "haneda-naha-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "kansai-naha-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "kansai-naha-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "fukuoka-naha-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "fukuoka-naha-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-new-chitose-sendai-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-new-chitose-sendai-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-new-chitose-haneda-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-new-chitose-haneda-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-new-chitose-chubu-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-new-chitose-chubu-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-new-chitose-kansai-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-new-chitose-kansai-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-new-chitose-fukuoka-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-new-chitose-fukuoka-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-new-chitose-naha-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-new-chitose-naha-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-sendai-haneda-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-sendai-haneda-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-sendai-chubu-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-sendai-chubu-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-sendai-kansai-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-sendai-kansai-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-sendai-fukuoka-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-sendai-fukuoka-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-sendai-naha-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-sendai-naha-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-haneda-chubu-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-haneda-chubu-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-haneda-kansai-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-haneda-kansai-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-haneda-fukuoka-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-haneda-fukuoka-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-chubu-kansai-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-chubu-kansai-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-chubu-fukuoka-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-chubu-fukuoka-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-chubu-naha-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-chubu-naha-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-kansai-fukuoka-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-kansai-fukuoka-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-niigata-sendai-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-niigata-sendai-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-kushiro-new-chitose-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-kushiro-new-chitose-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-aomori-new-chitose-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-aomori-new-chitose-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-narita-haneda-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-narita-haneda-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-hiroshima-kansai-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-hiroshima-kansai-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-kagoshima-fukuoka-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-kagoshima-fukuoka-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-komatsu-chubu-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-komatsu-chubu-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "oito_out": {
+      "baseIntervalMinutes": 60
+    },
+    "oito_back": {
+      "baseIntervalMinutes": 60
+    },
+    "chuo-tatsuno_out": {
+      "baseIntervalMinutes": 60
+    },
+    "chuo-tatsuno_back": {
+      "baseIntervalMinutes": 60
+    },
+    "iida-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "iida-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "goto-nagasaki-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "goto-nagasaki-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "sakaiminato-oki-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "sakaiminato-oki-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "ishigaki-yonaguni-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "ishigaki-yonaguni-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "naha-tokashiki-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "naha-tokashiki-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "naha-kerama-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "naha-kerama-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "naha-kumejima-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "naha-kumejima-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "naha-tonaki-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "naha-tonaki-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "naha-aguni-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "naha-aguni-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "ishigaki-taketomi-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "ishigaki-taketomi-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "ishigaki-kohama-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "ishigaki-kohama-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "ishigaki-kuroshima-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "ishigaki-kuroshima-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "ishigaki-hateruma-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "ishigaki-hateruma-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "ishigaki-hatoma-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "ishigaki-hatoma-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "ishigaki-iriomote-ohara-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "ishigaki-iriomote-ohara-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "ishigaki-iriomote-uehara-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "ishigaki-iriomote-uehara-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "azama-kudaka-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "azama-kudaka-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "motobu-ie-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "motobu-ie-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "nagasaki-port-access_out": {
+      "baseIntervalMinutes": 60
+    },
+    "nagasaki-port-access_back": {
+      "baseIntervalMinutes": 60
+    },
+    "sakaiminato-port-access_out": {
+      "baseIntervalMinutes": 60
+    },
+    "sakaiminato-port-access_back": {
+      "baseIntervalMinutes": 60
+    },
+    "ishigaki-port-access_out": {
+      "baseIntervalMinutes": 60
+    },
+    "ishigaki-port-access_back": {
+      "baseIntervalMinutes": 60
+    },
+    "naha-tomari-access_out": {
+      "baseIntervalMinutes": 60
+    },
+    "naha-tomari-access_back": {
+      "baseIntervalMinutes": 60
+    },
+    "miyako-port-access_out": {
+      "baseIntervalMinutes": 60
+    },
+    "miyako-port-access_back": {
+      "baseIntervalMinutes": 60
+    },
+    "miyako-tarama-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "joetsu_out": {
+      "baseIntervalMinutes": 60,
+      "cycleMinutes": 240,
+      "pattern": "3 local + 1 through"
+    },
+    "joetsu_back": {
+      "baseIntervalMinutes": 60,
+      "cycleMinutes": 240,
+      "pattern": "1 through + 3 local"
+    },
+    "ou-mainline_back": {
+      "baseIntervalMinutes": 90
+    },
+    "chuo-kanto_back": {
+      "baseIntervalMinutes": 30
+    },
+    "chuo-tokai_back": {
+      "baseIntervalMinutes": 45
+    },
+    "hokkaido-hakodate_back": {
+      "baseIntervalMinutes": 60
+    },
+    "hokkaido-nemuro_back": {
+      "baseIntervalMinutes": 90
+    },
+    "takayama-line_back": {
+      "baseIntervalMinutes": 120
+    },
+    "air-hiroshima-fukuoka-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-hiroshima-fukuoka-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-yonago-hiroshima-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-yonago-hiroshima-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-kochi-hiroshima-flight_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-kochi-hiroshima-flight_back": {
+      "baseIntervalMinutes": 60
+    },
+    "rapid-airport_out": {
+      "baseIntervalMinutes": 15
+    },
+    "rapid-airport_back": {
+      "baseIntervalMinutes": 15
+    },
+    "naruto-line_out": {
+      "baseIntervalMinutes": 60
+    },
+    "naruto-line_back": {
+      "baseIntervalMinutes": 60
+    },
+    "kobe-awaji-naruto-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "kobe-awaji-naruto-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "takamatsu-shodoshima-ferry_out": {
+      "baseIntervalMinutes": 60
+    },
+    "takamatsu-shodoshima-ferry_back": {
+      "baseIntervalMinutes": 60
+    },
+    "kobe-awaji-access-bus_out": {
+      "baseIntervalMinutes": 60
+    },
+    "kobe-awaji-access-bus_back": {
+      "baseIntervalMinutes": 60
+    },
+    "awaji-island-access-bus_out": {
+      "baseIntervalMinutes": 30
+    },
+    "awaji-island-access-bus_back": {
+      "baseIntervalMinutes": 30
+    },
+    "naruto-station-access-bus_out": {
+      "baseIntervalMinutes": 20
+    },
+    "naruto-station-access-bus_back": {
+      "baseIntervalMinutes": 20
+    },
+    "shodoshima-island-access-bus_out": {
+      "baseIntervalMinutes": 30
+    },
+    "shodoshima-island-access-bus_back": {
+      "baseIntervalMinutes": 30
+    },
+    "narita-express_out": {
+      "baseIntervalMinutes": 60
+    },
+    "narita-express_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-narita-new-chitose_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-narita-new-chitose_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-narita-sendai_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-narita-sendai_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-narita-niigata_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-narita-niigata_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-narita-chubu_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-narita-chubu_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-narita-kansai_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-narita-kansai_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-narita-hiroshima_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-narita-hiroshima_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-narita-fukuoka_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-narita-fukuoka_back": {
+      "baseIntervalMinutes": 60
+    },
+    "air-narita-naha_out": {
+      "baseIntervalMinutes": 60
+    },
+    "air-narita-naha_back": {
+      "baseIntervalMinutes": 60
+    },
+    "narita-express-shinjuku_out": {
+      "baseIntervalMinutes": 60
+    },
+    "narita-express-shinjuku_back": {
+      "baseIntervalMinutes": 60
+    },
+    "narita-express-yokohama_out": {
+      "baseIntervalMinutes": 60
+    },
+    "narita-express-yokohama_back": {
+      "baseIntervalMinutes": 60
+    }
+  }
 }
