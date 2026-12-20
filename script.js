@@ -1011,7 +1011,7 @@ function beginTravelAnimation({from,to,mode="rail",minutes=0,detail=""},onArrive
     '<div class="travel-animation-progress"><span></span></div></section>';
   renderGameFrame("移動中",body);
   removeWhiteIconBackground(document.querySelector(".travel-animation-vehicle img"));
-  playGameEffect(mode);
+  if(["rail","shinkansen","bus","ferry","flight","taxi"].includes(mode))playGameEffect(mode);
   window.setTimeout(()=>{if(typeof onArrive==="function")onArrive();},3200);
 }
 function renderStatusBar() {
