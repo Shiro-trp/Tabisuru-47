@@ -1040,6 +1040,7 @@ function renderTaxiScreen() {
  renderGameFrame("タクシーを呼ぶ",'<div class="game-panel"><p>現在地：<strong>'+escapeGameText(current?.name||demoGame.station.name)+'</strong></p><p>半径50km以内の駅・観光拠点・空港・港まで、時間帯を問わず利用できます。</p><p class="muted">料金は距離に応じて変動し、最大7,500円です。配車待ち時間はありません。</p></div>'+(cards?'<div class="route-list">'+cards+'</div>':'<div class="game-panel"><p>50km圏内に利用できる拠点がありません。</p></div>'));
  document.querySelectorAll("[data-taxi-target]").forEach(button=>button.addEventListener("click",()=>{
   const item=targets[Number(button.dataset.taxiTarget)];if(!item||demoGame.money<item.fare)return;
+  playGameEffect("settlement");
   beginTravelAnimation({from:current.name,to:item.node.name,mode:"taxi",minutes:item.minutes,detail:"距離 約"+item.km.toFixed(1)+"km"},()=>{
     demoGame.money-=item.fare;
     if(state.mode==="flag")demoGame.flagTransportCost=(demoGame.flagTransportCost||0)+item.fare;
@@ -1669,6 +1670,8 @@ function confirmJourney(journey) {
   if(demoGame.money<fare){button.insertAdjacentHTML("afterend",'<p class="muted">所持金が足りません。</p>');return;}
   button.addEventListener("click",()=>{
     const fromName=demoGame.station.name;
+    if(demoGame.money<fare)return;
+    playGameEffect("settlement");
     beginTravelAnimation({from:fromName,to:destination.name,mode:type,minutes,detail:waitMinutes>0?"発車待ち約"+waitMinutes+"分を含む":"乗車時間"},()=>{
       demoGame.money-=fare;
       if(state.mode==="flag")demoGame.flagTransportCost=(demoGame.flagTransportCost||0)+fare;
@@ -2399,14 +2402,14 @@ function renderLodgingScreen(place) {
   const confirm=$("#confirm-sleep");
   if(confirm)confirm.addEventListener("click",async()=>{
     if(confirm.disabled)return;
-    confirm.disabled=true;
-    confirm.textContent="おやすみなさい…";
-    await fadeOutGameBgm(2600);
     const currentNow=demoGame.minutes%1440;
     if(currentNow<checkIn||demoGame.money<currentCost)return;
+    confirm.disabled=true;
+    confirm.textContent="おやすみなさい…";
+    playGameEffect("settlement");
+    await fadeOutGameBgm(2600);
     const stayMinutes=(1440-currentNow)+checkOut;
     demoGame.money-=currentCost;
-    playGameEffect("settlement");
     advanceGame(stayMinutes,{sleepMinutes:stayMinutes});
     if(demoGame.gameOver)return;
     const before=demoGame.stamina;demoGame.stamina=Math.min(100,demoGame.stamina+Math.min(100,Math.floor(stayMinutes/60*10)));
