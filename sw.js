@@ -1,4 +1,4 @@
-const CACHE_NAME = "tabisuru47-shell-v38";
+const CACHE_NAME = "tabisuru47-shell-v39";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -7,6 +7,12 @@ const APP_SHELL = [
   "./score-attack.js",
   "./manifest.json",
   "./assets/icons/tabisuru-icon.png",
+  "./assets/icons/taxi.png",
+  "./assets/icons/plane.png",
+  "./assets/icons/ferry.png",
+  "./assets/icons/bus.png",
+  "./assets/icons/sinkansen.png",
+  "./assets/icons/train.png",
   "./assets/sounds/bgm/bgm.mp3",
   "./assets/sounds/bgm/titlebgm.mp3",
   "./assets/sounds/effect/train.mp3",
