@@ -1,6 +1,6 @@
 {
-  "version": 25,
-  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。 空港・港の施設拡充：空港・港81拠点の飲食店を地域料理に合わせて整備し、全空港にゲーム内オリジナル展望デッキ、主要港に展望テラス・港のミュージアムを追加。 お土産コレクション追加：47都道府県の主要拠点にお土産ショップを設置。 北海道のお土産ショップを札幌駅に設置。 お土産ショップを各都道府県の第二拠点にも追加。 お土産ショップを地域ごとの主要拠点に分散配置。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 全交通拠点に飲食店・宿泊施設を最低1件ずつ配置するよう不足分を補完。 奄美大島観光拠点・名瀬港に観光施設、飲食店、宿泊施設を追加。 白石駅に白石城を観光地として追加。岩切駅・利府駅の拠点整理に伴い施設データを削除。 白石城の季節別開館時間・年末休館を公式情報に合わせて反映。 USJを桜島駅の街歩き観光地へ移管。桜島駅周辺に重複していた飲食店・宿泊施設は既存登録を維持し、USJ専用の重複施設レコードを削除。 スタンプラリー施設追加：主要駅前の宝くじ売り場からゲーム内通貨で抽選可能に変更。札幌・新潟・東京・中京（名古屋）・京都・小倉の6競馬場を街歩きモードから利用できるように追加・整備。 五泉駅にゲーム内オリジナルの飲食店・宿泊施設を追加。 観光分類を整理：観光施設・城郭・歴史・美術館・博物館系を観光地へ統合。商業施設をお土産ショップへ統合し、競馬場見学・宝くじ売り場・レジャー施設を娯楽に分類。",
+  "version": 26,
+  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。 空港・港の施設拡充：空港・港81拠点の飲食店を地域料理に合わせて整備し、全空港にゲーム内オリジナル展望デッキ、主要港に展望テラス・港のミュージアムを追加。 お土産コレクション追加：47都道府県の主要拠点にお土産ショップを設置。 北海道のお土産ショップを札幌駅に設置。 お土産ショップを各都道府県の第二拠点にも追加。 お土産ショップを地域ごとの主要拠点に分散配置。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 全交通拠点に飲食店・宿泊施設を最低1件ずつ配置するよう不足分を補完。 奄美大島観光拠点・名瀬港に観光施設、飲食店、宿泊施設を追加。 白石駅に白石城を観光地として追加。岩切駅・利府駅の拠点整理に伴い施設データを削除。 白石城の季節別開館時間・年末休館を公式情報に合わせて反映。 USJを桜島駅の街歩き観光地へ移管。桜島駅周辺に重複していた飲食店・宿泊施設は既存登録を維持し、USJ専用の重複施設レコードを削除。 スタンプラリー施設追加：主要駅前の宝くじ売り場からゲーム内通貨で抽選可能に変更。札幌・新潟・東京・中京（名古屋）・京都・小倉の6競馬場を街歩きモードから利用できるように追加・整備。 五泉駅にゲーム内オリジナルの飲食店・宿泊施設を追加。 観光分類を整理：観光施設・城郭・歴史・美術館・博物館系を観光地へ統合。商業施設をお土産ショップへ統合し、競馬場見学・宝くじ売り場・レジャー施設を娯楽に分類。 宝くじ売り場を全国60の主要都市・拠点駅に配置（既存売り場を含む）。スキー場は娯楽として扱い、温泉を含む名称でも宿泊施設に誤分類しない。",
   "places": [
     {
       "nodeId": "niigata-sta",
@@ -777,7 +777,8 @@
             5
           ],
           "seasonalOpeningLabel": "12月〜翌5月（積雪状況により変動）",
-          "priceClass": "urban"
+          "priceClass": "urban",
+          "facilityType": "ski-resort"
         }
       ],
       "restaurants": [
@@ -1059,7 +1060,8 @@
             3
           ],
           "seasonalOpeningLabel": "12月〜3月（積雪状況により変動）",
-          "priceClass": "rural"
+          "priceClass": "rural",
+          "facilityType": "ski-resort"
         }
       ],
       "restaurants": [
@@ -1709,7 +1711,7 @@
         {
           "id": "attr-13pr5bs",
           "name": "ニセコスキー場",
-          "category": "観光地",
+          "category": "娯楽",
           "access": "ニセコ駅周辺・スキー場シャトル等",
           "description": "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
           "duration": 60,
@@ -1737,7 +1739,8 @@
             "spring"
           ],
           "seasonalOpeningLabel": "11月〜翌5月（積雪状況により変動）",
-          "priceClass": "free"
+          "priceClass": "free",
+          "facilityType": "ski-resort"
         }
       ],
       "restaurants": [
@@ -2454,6 +2457,21 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "urban"
+        },
+        {
+          "id": "facility-lottery-asahikawa-sta",
+          "name": "旭川駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -3709,6 +3727,21 @@
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
           "priceClass": "rural"
+        },
+        {
+          "id": "facility-lottery-hirosaki-sta",
+          "name": "弘前駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -3750,7 +3783,23 @@
       "nodeId": "hachinohe-sta",
       "areaType": "urban",
       "targetCount": 10,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-lottery-hachinohe-sta",
+          "name": "八戸駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-b90905",
@@ -4096,6 +4145,21 @@
           "closingTime": "24:00",
           "openingHours": "24時間",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-iwate-morioka-sta",
+          "name": "盛岡駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -4746,6 +4810,21 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-akita-sta",
+          "name": "秋田駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -4994,6 +5073,21 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-yamagata-sta",
+          "name": "山形駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -5240,6 +5334,21 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-fukushima-sta",
+          "name": "福島駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -5317,6 +5426,21 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "food"
+        },
+        {
+          "id": "facility-lottery-koriyama-sta",
+          "name": "郡山駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -5761,6 +5885,21 @@
           "closingTime": "24:00",
           "openingHours": "24時間",
           "priceClass": "rural"
+        },
+        {
+          "id": "facility-lottery-mito-sta",
+          "name": "水戸駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -5915,6 +6054,21 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "urban"
+        },
+        {
+          "id": "facility-lottery-utsunomiya-sta",
+          "name": "宇都宮駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -6047,7 +6201,23 @@
       "nodeId": "maebashi-sta",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-lottery-maebashi-sta",
+          "name": "前橋駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-1j7dciw",
@@ -6087,7 +6257,23 @@
       "nodeId": "takasaki-sta",
       "areaType": "urban",
       "targetCount": 10,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-lottery-takasaki-sta",
+          "name": "高崎駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-1kx8pdv",
@@ -6163,6 +6349,21 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "urban"
+        },
+        {
+          "id": "facility-lottery-omiya-sta",
+          "name": "大宮駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -6317,7 +6518,23 @@
       "nodeId": "chiba-sta",
       "areaType": "urban",
       "targetCount": 10,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-lottery-chiba-sta",
+          "name": "千葉駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-11hphdd",
@@ -6634,6 +6851,21 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "amusement"
+        },
+        {
+          "id": "facility-lottery-shinjuku-sta",
+          "name": "新宿駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -7109,6 +7341,21 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-kofu-sta",
+          "name": "甲府駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -7186,6 +7433,21 @@
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
           "category": "観光地"
+        },
+        {
+          "id": "facility-lottery-matsumoto-sta",
+          "name": "松本駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -7281,6 +7543,21 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-nagano-sta",
+          "name": "長野駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -7398,7 +7675,23 @@
       "nodeId": "gifu-sta",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-lottery-gifu-sta",
+          "name": "岐阜駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-1j1cbdt",
@@ -7575,6 +7868,21 @@
           "closingTime": "24:00",
           "openingHours": "公園は常時散策可（有料施設は9:00〜16:30・月曜休館等）",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-shizuoka-sta",
+          "name": "静岡駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -7652,6 +7960,21 @@
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
           "category": "観光地"
+        },
+        {
+          "id": "facility-lottery-hamamatsu-sta",
+          "name": "浜松駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -7976,7 +8299,23 @@
       "nodeId": "tsu-sta",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-lottery-tsu-sta",
+          "name": "津駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-18u9vhw",
@@ -8183,6 +8522,21 @@
           "closingTime": "18:00",
           "openingHours": "参拝 6:00〜18:00（施設により異なる）",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-otsu-sta",
+          "name": "大津駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -8724,6 +9078,21 @@
           "closingTime": "17:00",
           "openingHours": "06:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-nara-sta",
+          "name": "奈良駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -8807,6 +9176,21 @@
           "closingTime": "17:00",
           "openingHours": "10:00〜17:00（季節・曜日で変動あり）",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-wakayama-sta",
+          "name": "和歌山駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -8908,6 +9292,21 @@
           "closingTime": "24:00",
           "openingHours": "街並み散策は終日可（各館は施設ごとに営業時間・入館料あり）",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-kobe-sta",
+          "name": "神戸駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -9003,6 +9402,21 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-himeji-sta",
+          "name": "姫路駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -9156,6 +9570,21 @@
           "openingHours": "24時間",
           "priceClass": "free",
           "category": "観光地"
+        },
+        {
+          "id": "facility-lottery-tottori-sta",
+          "name": "鳥取駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -9291,6 +9720,21 @@
           "openingHours": "24時間",
           "priceClass": "free",
           "category": "観光地"
+        },
+        {
+          "id": "facility-lottery-matsue-sta",
+          "name": "松江駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -9469,6 +9913,21 @@
           "closingTime": "17:30",
           "openingHours": "9:00〜17:30（最終入場17:00）・年末休館",
           "priceClass": "urban"
+        },
+        {
+          "id": "facility-lottery-okayama-sta",
+          "name": "岡山駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -9546,6 +10005,21 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-kurashiki-sta",
+          "name": "倉敷駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -9976,6 +10450,21 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-tokushima-sta",
+          "name": "徳島駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -10264,6 +10753,21 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-matsuyama-sta",
+          "name": "松山駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -10399,6 +10903,21 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-kochi-sta",
+          "name": "高知駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -10772,7 +11291,23 @@
       "nodeId": "saga-sta",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-lottery-saga-sta",
+          "name": "佐賀駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-kw5zm",
@@ -10938,6 +11473,21 @@
           "closingTime": "24:00",
           "openingHours": "終日見学可（周辺散策は日中推奨）",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-nagasaki-sta",
+          "name": "長崎駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -11128,6 +11678,21 @@
           "closingTime": "17:00",
           "openingHours": "8:30〜17:00（入園16:30まで）",
           "priceClass": "urban"
+        },
+        {
+          "id": "facility-lottery-kumamoto-sta",
+          "name": "熊本駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -11264,6 +11829,21 @@
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
           "priceClass": "rural"
+        },
+        {
+          "id": "facility-lottery-oita-sta",
+          "name": "大分駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -11341,6 +11921,21 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-beppu-sta",
+          "name": "別府駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -11400,6 +11995,21 @@
           "closingTime": "18:00",
           "openingHours": "参拝6:00〜日没（季節により変動）・年中参拝可",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-miyazaki-sta",
+          "name": "宮崎駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -11495,6 +12105,21 @@
           "closingTime": "24:00",
           "openingHours": "24時間",
           "priceClass": "urban"
+        },
+        {
+          "id": "facility-lottery-kagoshima-chuo-sta",
+          "name": "鹿児島駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -11648,6 +12273,21 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-naha-kencho-sta",
+          "name": "那覇駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -14116,6 +14756,21 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-toyama-sta",
+          "name": "富山駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -14265,6 +14920,21 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "urban"
+        },
+        {
+          "id": "facility-lottery-kanazawa-sta",
+          "name": "金沢駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -14400,6 +15070,21 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-lottery-fukui-sta",
+          "name": "福井駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -18463,7 +19148,8 @@
             5
           ],
           "seasonalOpeningLabel": "12月〜翌5月（積雪状況により変動）",
-          "priceClass": "urban"
+          "priceClass": "urban",
+          "facilityType": "ski-resort"
         },
         {
           "id": "curated-new-042",
@@ -25035,6 +25721,21 @@
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
           "category": "観光地"
+        },
+        {
+          "id": "facility-lottery-yamaguchi-sta",
+          "name": "山口駅前宝くじ売り場",
+          "category": "娯楽",
+          "facilityType": "lottery-counter",
+          "description": "駅前の宝くじ売り場。街歩き中に立ち寄ると、ゲーム内通貨で「旅する宝くじ」を購入・抽選できる。現実のお金は使用しない。",
+          "duration": 5,
+          "cost": 0,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "18:00",
+          "openingHours": "09:00〜18:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -30465,7 +31166,8 @@
             3
           ],
           "seasonalOpeningLabel": "12月〜3月（積雪状況により変動）",
-          "priceClass": "rural"
+          "priceClass": "rural",
+          "facilityType": "ski-resort"
         },
         {
           "id": "curated-new-058",
