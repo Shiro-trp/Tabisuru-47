@@ -1964,28 +1964,64 @@ const FERRY_SEA_LEG_WAYPOINTS = {
  "tsuruga-niigata-akita-tomakomai-ferry":[[[136.35,35.95],[137.15,36.55],[138.05,37.12],[138.82,37.55]],[[139.30,38.42],[139.60,39.30],[139.88,40.20],[140.05,41.10]],[[140.30,40.15],[140.78,40.90],[141.20,41.60],[141.55,42.20]]],
  "naha-kerama-ferry":[[[127.55,26.20],[127.40,26.20]],[[127.32,26.22]]]
 };
-function transportMapGeoPoint(map,lon,lat){
- const paths=[...map.querySelectorAll("[data-prefecture]")];
- let best=null,bestScore=Infinity,bounds=null;
- for(const path of paths){
-  const x0=Number(path.dataset.minLon),x1=Number(path.dataset.maxLon),y0=Number(path.dataset.minLat),y1=Number(path.dataset.maxLat);
-  if(![x0,x1,y0,y1].every(Number.isFinite)||x1===x0||y1===y0)continue;
-  const dx=lon<x0?x0-lon:lon>x1?lon-x1:0;
-  const dy=lat<y0?y0-lat:lat>y1?lat-y1:0;
-  // Longitude distances shrink toward the north; normalize the two axes
-  // before choosing the nearest prefecture projection.
-  const score=(dx*Math.cos(lat*Math.PI/180))**2+dy**2;
-  if(score<bestScore){bestScore=score;best=path;bounds={x0,x1,y0,y1};}
+const transportGeoProjectionCache=new WeakMap();
+function solveTransportProjection(matrix,values){
+ const a=matrix.map((row,i)=>[...row,values[i]]);
+ for(let col=0;col<3;col++){
+  let pivot=col;
+  for(let row=col+1;row<3;row++)if(Math.abs(a[row][col])>Math.abs(a[pivot][col]))pivot=row;
+  if(Math.abs(a[pivot][col])<1e-9)return null;
+  [a[col],a[pivot]]=[a[pivot],a[col]];
+  const divisor=a[col][col];
+  for(let j=col;j<4;j++)a[col][j]/=divisor;
+  for(let row=0;row<3;row++){
+   if(row===col)continue;
+   const factor=a[row][col];
+   for(let j=col;j<4;j++)a[row][j]-=factor*a[col][j];
+  }
  }
- if(!best||!bounds)return null;
- const {x0,x1,y0,y1}=bounds,b=best.getBBox();
- // Do not extrapolate a sea waypoint indefinitely from a tiny prefecture
- // bounding box. A limited extension keeps offshore points near the coast
- // instead of sending route lines far outside the Japanese archipelago.
- const lonPad=(x1-x0)*.16,latPad=(y1-y0)*.16;
- const safeLon=Math.max(x0-lonPad,Math.min(x1+lonPad,lon));
- const safeLat=Math.max(y0-latPad,Math.min(y1+latPad,lat));
- return {x:b.x+(safeLon-x0)/(x1-x0)*b.width,y:b.y+(y1-safeLat)/(y1-y0)*b.height};
+ return a.map(row=>row[3]);
+}
+function getTransportGeoProjection(map){
+ if(transportGeoProjectionCache.has(map))return transportGeoProjectionCache.get(map);
+ const sums=[[0,0,0],[0,0,0],[0,0,0]],sumX=[0,0,0],sumY=[0,0,0];
+ let count=0;
+ transportNodes.forEach(node=>{
+  if(!Number.isFinite(node.lon)||!Number.isFinite(node.lat))return;
+  const point=transportMapPoint(map,node);
+  if(!point)return;
+  const row=[1,node.lon,node.lat];
+  for(let i=0;i<3;i++){
+   sumX[i]+=row[i]*point.x;sumY[i]+=row[i]*point.y;
+   for(let j=0;j<3;j++)sums[i][j]+=row[i]*row[j];
+  }
+  count++;
+ });
+ const projection=count>=3?{x:solveTransportProjection(sums,sumX),y:solveTransportProjection(sums,sumY)}:null;
+ const result=projection?.x&&projection?.y?projection:null;
+ transportGeoProjectionCache.set(map,result);
+ return result;
+}
+function transportMapGeoPoint(map,lon,lat){
+ const projection=getTransportGeoProjection(map);
+ if(!projection)return null;
+ const row=[1,lon,lat];
+ return {
+  x:row.reduce((sum,value,index)=>sum+value*projection.x[index],0),
+  y:row.reduce((sum,value,index)=>sum+value*projection.y[index],0)
+ };
+}
+function transportMapSmoothPath(points){
+ if(points.length<2)return "";
+ const midpoint=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+ let d="M "+points[0].x+" "+points[0].y;
+ if(points.length===2)return d+" L "+points[1].x+" "+points[1].y;
+ d+=" L "+midpoint(points[0],points[1]).x+" "+midpoint(points[0],points[1]).y;
+ for(let i=1;i<points.length-1;i++){
+  const end=midpoint(points[i],points[i+1]);
+  d+=" Q "+points[i].x+" "+points[i].y+" "+end.x+" "+end.y;
+ }
+ return d+" L "+points[points.length-1].x+" "+points[points.length-1].y;
 }
 function ferryPointOnLand(map,x,y,landPaths){
  const screenPoint=map.createSVGPoint();screenPoint.x=x;screenPoint.y=y;
@@ -2054,7 +2090,7 @@ function drawTransportMap(map,mode,prefecture,detailId){
    if(points.length>=2)points=detourFerrySegments(map,points);
   }else points=nodes.map(n=>transportMapPoint(map,n)).filter(Boolean);
   if(points.length<2)return;
-  const line=document.createElementNS(ns,"polyline");line.setAttribute("points",points.map(p=>p.x+","+p.y).join(" "));line.setAttribute("class","transport-route-line route-"+route.type);
+  const line=document.createElementNS(ns,"path");line.setAttribute("d",mode==="ferry"&&!prefecture?transportMapSmoothPath(points):"M "+points.map(p=>p.x+" "+p.y).join(" L "));line.setAttribute("class","transport-route-line route-"+route.type);
   const title=document.createElementNS(ns,"title");title.textContent=route.name;line.appendChild(title);layer.appendChild(line);
  });
  const shapes=map.querySelector(".prefecture-shapes");if(shapes)map.insertBefore(layer,shapes.nextSibling);else map.appendChild(layer);
