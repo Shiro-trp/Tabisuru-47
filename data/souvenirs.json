@@ -52,8 +52,8 @@
   ],
   "shops": [
     {
-      "id": "souvenir-shop-hakodate-sta",
-      "nodeId": "hakodate-sta",
+      "id": "souvenir-shop-sapporo-sta",
+      "nodeId": "sapporo-sta",
       "prefecture": "北海道",
       "name": "北海道お土産処",
       "description": "北海道の定番銘菓や伝統工芸品を集めたお土産ショップ。",
@@ -530,8 +530,8 @@
       "category": "銘菓・名産品",
       "description": "北海道を代表する定番のお土産。旅の思い出に持ち帰ろう。",
       "price": 1200,
-      "shopId": "souvenir-shop-hakodate-sta",
-      "nodeId": "hakodate-sta",
+      "shopId": "souvenir-shop-sapporo-sta",
+      "nodeId": "sapporo-sta",
       "rarity": "定番"
     },
     {
@@ -541,8 +541,8 @@
       "category": "銘菓・名産品",
       "description": "北海道ならではの味わいを楽しめる名産品。",
       "price": 1800,
-      "shopId": "souvenir-shop-hakodate-sta",
-      "nodeId": "hakodate-sta",
+      "shopId": "souvenir-shop-sapporo-sta",
+      "nodeId": "sapporo-sta",
       "rarity": "定番"
     },
     {
@@ -552,8 +552,8 @@
       "category": "伝統工芸",
       "description": "北海道の伝統や技が感じられる工芸品。",
       "price": 3200,
-      "shopId": "souvenir-shop-hakodate-sta",
-      "nodeId": "hakodate-sta",
+      "shopId": "souvenir-shop-sapporo-sta",
+      "nodeId": "sapporo-sta",
       "rarity": "特産"
     },
     {
