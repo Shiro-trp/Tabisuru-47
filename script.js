@@ -1195,7 +1195,7 @@ function serviceModeLabel(type) {
   return ({rail:"在来線",shinkansen:"新幹線",bus:"バス",ferry:"船",flight:"飛行機",taxi:"タクシー"})[type]||"交通機関";
 }
 function serviceKindLabel(kind) {
-  return ({bus:"路線バス",ferry:"フェリー",flight:"航空便",lcc:"LCC",taxi:"タクシー",local:"普通",rapid:"快速","new-rapid":"新快速","rapid-airport":"快速エアポート","limited-express":"特急","sleeper-express":"寝台特急",shinkansen:"新幹線"})[kind]||"列車";
+  if(kind==="shinkansen"){const service=transportServices.find(item=>item.kind==="shinkansen"&&item.shinkansenType);return ({ "all-stop":"新幹線・各駅タイプ","semi-fast":"新幹線・準速達タイプ","fast":"新幹線・速達タイプ"})[service?.shinkansenType]||"新幹線";} return ({bus:"路線バス",ferry:"フェリー",flight:"航空便",lcc:"LCC",taxi:"タクシー",local:"普通",rapid:"快速","new-rapid":"新快速","rapid-airport":"快速エアポート","limited-express":"特急","sleeper-express":"寝台特急",shinkansen:"新幹線"})[kind]||"列車";
 }
 function serviceSpeedMultiplier(service) {
   const type=serviceMode(service);
@@ -1276,8 +1276,18 @@ function travelEstimate(service,fromIndex,toIndex) {
   }
   return {km,minutes,fare,type,multiplier,baseFare,surcharge,fareItems};
 }
+function shinkansenSectionSchedule(service,fromIndex=0) {
+  if(serviceMode(service)!=="shinkansen")return null;
+  const direction=serviceDirection(service),schedule=transportServicesData?.routeSchedules?.[String(service.routeId||service.id)+"_"+direction];
+  const sections=Array.isArray(schedule?.sections)?schedule.sections:[];
+  const route=transportRoutes.find(item=>item.id===service.routeId),routeStops=route?.stops||[];
+  const stationId=service.stops?.[Math.max(0,Math.min(fromIndex,(service.stops||[]).length-1))];
+  const stationIndex=routeStops.indexOf(stationId);
+  return sections.find(section=>{const a=routeStops.indexOf(section.from),b=routeStops.indexOf(section.to);return stationIndex>=0&&a>=0&&b>=0&&stationIndex>=Math.min(a,b)&&stationIndex<Math.max(a,b);})||null;
+}
 function serviceIntervalMinutes(service,fromIndex=0) {
   const type=serviceMode(service);
+  if(type==="shinkansen") {const section=shinkansenSectionSchedule(service,fromIndex),configured=Number(section?.intervalsByType?.[service.shinkansenType]);if(Number.isFinite(configured)&&configured>0)return configured;}
   if(Number.isFinite(Number(service.intervalMinutes))&&Number(service.intervalMinutes)>0)return Number(service.intervalMinutes);
   const stops=(service.stops||[]).map(id=>transportNodes.find(node=>node.id===id)).filter(Boolean);
   const routeName=transportRoutes.find(route=>route.id===service.routeId)?.name||"";
@@ -1340,8 +1350,10 @@ function serviceDirection(service) {
 function serviceDirectionLabel(service) {
   return serviceDirection(service)==="out"?"下り・方面A":"上り・方面B";
 }
-function routeBaseIntervalMinutes(service) {
+function routeBaseIntervalMinutes(service,fromIndex=0) {
   const direction=serviceDirection(service),schedule=transportServicesData?.routeSchedules?.[String(service.routeId||service.id)+"_"+direction];
+  const section=shinkansenSectionSchedule(service,fromIndex),sectionBase=Number(section?.baseIntervalMinutes);
+  if(Number.isFinite(sectionBase)&&sectionBase>0)return sectionBase;
   const configured=Number(schedule?.baseIntervalMinutes);
   if(Number.isFinite(configured)&&configured>0)return configured;
   const peers=transportServices.filter(item=>(item.routeId||item.id)===(service.routeId||service.id)&&serviceDirection(item)===direction&&serviceMode(item)===serviceMode(service));
@@ -1359,10 +1371,10 @@ function serviceStartOffset(service) {
   return frequent.length>1?Math.round(base*Math.max(0,index)/frequent.length):0;
 }
 function isRouteDepartureSlotTakenByLongerService(service,fromIndex,departure) {
-  const base=routeBaseIntervalMinutes(service),peers=servicePatternPeers(service);
+  const base=routeBaseIntervalMinutes(service,fromIndex),peers=servicePatternPeers(service);
   return peers.some(other=>{
-    const otherInterval=serviceIntervalMinutes(other,0);
-    if(other.id===service.id||otherInterval<=base||otherInterval<=serviceIntervalMinutes(service,0))return false;
+    const otherInterval=serviceIntervalMinutes(other,Math.max(0,(other.stops||[]).indexOf(service.stops?.[fromIndex])));
+    if(other.id===service.id||otherInterval<=base||otherInterval<=serviceIntervalMinutes(service,fromIndex))return false;
     const stopId=service.stops?.[fromIndex],otherFromIndex=(other.stops||[]).indexOf(stopId);
     if(otherFromIndex<0)return false;
     const otherOffset=(other.startOffsetMinutes!==undefined&&other.startOffsetMinutes!==null&&other.startOffsetMinutes!==""?Number(other.startOffsetMinutes)||0:otherInterval-base)+travelEstimate(other,0,otherFromIndex).minutes;
