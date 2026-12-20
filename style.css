@@ -663,7 +663,7 @@ body:has(.sub-content .prefecture-map-wrap){overflow:hidden}
 .travel-animation-pin{color:#477c68;font-size:19px;line-height:1}
 .travel-animation-track{position:relative;height:76px;display:flex;align-items:center}
 .travel-animation-line{width:100%;height:4px;border-radius:5px;background:repeating-linear-gradient(90deg,#8aa99a 0 9px,transparent 9px 15px)}
-.travel-animation-vehicle{position:absolute;left:0;top:50%;width:88px;height:70px;filter:drop-shadow(0 4px 3px rgba(28,48,50,.2));transform:translate(-50%,-50%);animation:travelVehicleMove 2.7s cubic-bezier(.35,.05,.25,1) forwards;display:flex;align-items:center;justify-content:center}.travel-animation-vehicle img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:darken;user-select:none;-webkit-user-drag:none}
+.travel-animation-vehicle{position:absolute;left:0;top:50%;width:88px;height:70px;filter:drop-shadow(0 4px 3px rgba(28,48,50,.2));transform:translate(-50%,-50%);animation:travelVehicleMove 2.7s cubic-bezier(.35,.05,.25,1) forwards;display:flex;align-items:center;justify-content:center}.travel-animation-vehicle img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:normal;user-select:none;-webkit-user-drag:none}
 .travel-animation-info{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:32px;color:#52666b}
 .travel-animation-info strong{font-size:20px;font-variant-numeric:tabular-nums}
 .travel-animation-info span{font-size:12px}
