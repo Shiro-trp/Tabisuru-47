@@ -2364,7 +2364,13 @@ function transportMapPoint(map,node){
  // Extrapolated points can create long stray lines toward a map corner.
  if(tx<0||tx>1||ty<0||ty>1)return null;
  const point={x:b.x+tx*b.width,y:b.y+ty*b.height};
- return Number.isFinite(point.x)&&Number.isFinite(point.y)?point:null;
+ if(!Number.isFinite(point.x)||!Number.isFinite(point.y))return null;
+ // A prefecture detail map may contain hidden neighboring prefecture shapes.
+ // Ignore far-off points so a neighboring route cannot draw a stray line to a corner.
+ const view=map.viewBox.baseVal;
+ const marginX=view.width*.35,marginY=view.height*.35;
+ if(point.x<view.x-marginX||point.x>view.x+view.width+marginX||point.y<view.y-marginY||point.y>view.y+view.height+marginY)return null;
+ return point;
 }
 const FERRY_SEA_WAYPOINTS = {
  "niigata-ryotsu-ferry":[[139.00,37.98],[138.78,38.08]],
