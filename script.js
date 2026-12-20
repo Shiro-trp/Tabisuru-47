@@ -1085,7 +1085,7 @@ function findTransferRoute(destinationId){
 }
 function renderTransferGuide(){
  const current=getCurrentNode();
- const destinations=transportNodes.filter(node=>node.id!==current?.id&&["station","destination","airport","port"].includes(node.type)).sort((a,b)=>(a.prefecture||"").localeCompare(b.prefecture||"ja")||a.name.localeCompare(b.name,"ja"));
+ const destinations=transportNodes.filter(node=>node.id!==current?.id&&["station","destination","airport","port"].includes(node.type)).sort((a,b)=>(a.prefecture||"").localeCompare(b.prefecture||"","ja")||a.name.localeCompare(b.name,"ja"));
  const options=destinations.map(node=>'<option value="'+escapeGameText(node.id)+'">'+escapeGameText(transferNodeLabel(node))+'</option>').join("");
  renderGameFrame("乗換案内",'<div class="game-panel transfer-search-panel"><p class="muted">全国の駅・港・空港・観光拠点を検索できます。出発地は現在地に設定されています。</p><div class="transfer-current"><span>出発地</span><strong>'+escapeGameText(current?.name||"現在地")+'</strong><small>'+escapeGameText(current?.prefecture||"")+' · '+gameDateLabel()+' '+gameTime()+'</small></div><label class="transfer-field">目的地<select id="transfer-destination"><option value="">目的地を選択</option>'+options+'</select></label><label class="transfer-field">目的地を絞り込む<input id="transfer-filter" type="search" placeholder="駅名・都道府県・市区町村"></label><button class="game-main-button" id="transfer-search" disabled>経路を検索</button><p class="muted transfer-note">検索結果はゲーム内の簡易ダイヤに基づく推定です。実際の運行時刻・運賃とは異なります。</p></div><div id="transfer-results"></div>',"拠点に戻る",renderStationScreen);
  const select=$("#transfer-destination"),filter=$("#transfer-filter"),search=$("#transfer-search");
