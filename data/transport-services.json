@@ -9590,9 +9590,12 @@
     {
       "id": "joetsu-yuzawa-minakami-out",
       "routeId": "joetsu",
-      "name": "越後湯沢駅発・水上駅行（普通）",
+      "name": "長岡駅発・水上駅行（普通）",
       "kind": "local",
       "stops": [
+        "nagaoka-sta",
+        "echigo-kawaguchi-sta",
+        "koide-sta",
         "echigoyuzawa-sta",
         "minakami-sta"
       ],
@@ -13550,12 +13553,12 @@
     "joetsu_out": {
       "baseIntervalMinutes": 60,
       "cycleMinutes": 240,
-      "pattern": "3 local + 1 through"
+      "pattern": "3 越後湯沢行 + 1 水上行"
     },
     "joetsu_back": {
       "baseIntervalMinutes": 60,
       "cycleMinutes": 240,
-      "pattern": "1 through + 3 local"
+      "pattern": "1 水上発長岡行 + 3 越後湯沢発長岡行"
     },
     "ou-mainline_back": {
       "baseIntervalMinutes": 90
