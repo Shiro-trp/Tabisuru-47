@@ -930,3 +930,12 @@ body:has(.sub-content .prefecture-map-wrap){overflow:hidden}
 .kind-brand-mizuho{background:#dce9f5;color:#2c5d8b}.kind-brand-sakura{background:#f6e1e9;color:#a03d62}.kind-brand-tsubame{background:#e1edf3;color:#3c6680}.kind-brand-kamome{background:#dceff1;color:#2b6c73}
 .kind-brand-hashidate{background:#f2e6d8;color:#8b5a2e}.kind-brand-superhakuto{background:#e4e9df;color:#4d6b43}.kind-brand-nanki{background:#e8e4f1;color:#66528c}
 .kind-brand-midori{background:#e1eee3;color:#3c7049}.kind-brand-relaykamome{background:#e2edf4;color:#3c6583}.kind-brand-inaji{background:#f0e5d9;color:#84582f}
+
+/* National prefecture stamp rally */
+.stamp-reward-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:12px 0 22px}
+.stamp-reward-list .game-panel{padding:12px}
+.stamp-reward-list .game-panel p{margin:5px 0;font-size:13px}
+.stamp-prefecture-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:7px;margin:12px 0 24px}
+.stamp-prefecture-grid .game-panel{display:flex;flex-direction:column;gap:5px;padding:10px}
+.stamp-prefecture-grid .game-panel strong{font-size:12px}
+.stamp-prefecture-grid .game-panel small{font-size:10px;color:#718087}
