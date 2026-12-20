@@ -9983,8 +9983,8 @@
       "stops": [
         "echigo-kawaguchi-sta",
         "tokamachi-sta",
-        "iiyama-sta",
         "togari-nozawaonsen-sta",
+        "iiyama-sta",
         "nagano-sta"
       ],
       "speedClass": "local"
