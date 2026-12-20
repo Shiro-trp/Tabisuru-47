@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "jrPasses": [
     {
       "company": "JR東日本",
@@ -44,8 +44,6 @@
         "tsuruga-sta",
         "hiroshima-sta",
         "okayama-sta",
-        "hakata-sta",
-        "kokura-sta",
         "tennoji-sta",
         "kure-sta",
         "shimonoseki-sta",
