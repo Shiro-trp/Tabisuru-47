@@ -1205,8 +1205,8 @@ function renderTransferGuide(options={}){
     saveCurrentTrip();launchPlannedRouteLeg();
    });
   }));
-  if(options.autoSearch&&originId&&destinationId)search.click();
  });
+ if(options.autoSearch&&originId&&destinationId)search.click();
 }
 function renderPlannedRoutePanel(){
  const plan=demoGame?.plannedRoute;
