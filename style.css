@@ -713,3 +713,24 @@ body:has(.sub-content .prefecture-map-wrap){overflow:hidden}
   stroke:#246b5b;
   stroke-width:1.6;
 }
+
+
+/* Refined national ferry map styling. */
+.transport-route-line.route-ferry{
+  stroke:#27899d;
+  stroke-width:1.75;
+  stroke-dasharray:5 5;
+  stroke-opacity:.68;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.transport-map-markers .transport-map-marker.marker-port circle{
+  fill:#f4fbf8;
+  stroke:#286b60;
+  stroke-width:1.7;
+}
+.transport-map-markers .transport-map-marker.is-chosen circle{
+  fill:#f0b45b;
+  stroke:#8c5920;
+  stroke-width:2.4;
+}
