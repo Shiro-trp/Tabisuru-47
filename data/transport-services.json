@@ -4548,6 +4548,7 @@
       "kind": "shinkansen",
       "stops": [
         "tokyo-sta",
+        "ueno-sta",
         "omiya-sta",
         "sendai-sta",
         "iwate-morioka-sta",
@@ -4560,7 +4561,9 @@
       "startOffsetMinutes": 0,
       "coupledGroup": "hayabusa-komachi",
       "coupledLabel": "はやぶさ＋こまち",
-      "displayName": "はやぶさ"
+      "displayName": "はやぶさ",
+      "coupledFromStop": "tokyo-sta",
+      "coupledToStop": "ueno-sta"
     },
     {
       "id": "hayabusa-up",
@@ -4573,6 +4576,7 @@
         "iwate-morioka-sta",
         "sendai-sta",
         "omiya-sta",
+        "ueno-sta",
         "tokyo-sta"
       ],
       "direction": "up",
@@ -4581,7 +4585,9 @@
       "startOffsetMinutes": 0,
       "coupledGroup": "hayabusa-komachi",
       "coupledLabel": "はやぶさ＋こまち",
-      "displayName": "はやぶさ"
+      "displayName": "はやぶさ",
+      "coupledFromStop": "shin-aomori-sta",
+      "coupledToStop": "hachinohe-sta"
     },
     {
       "id": "yamabiko-down",
@@ -4606,7 +4612,9 @@
       "startOffsetMinutes": 10,
       "coupledGroup": "yamabiko-tsubasa",
       "coupledLabel": "やまびこ＋つばさ",
-      "displayName": "やまびこ"
+      "displayName": "やまびこ",
+      "coupledFromStop": "tokyo-sta",
+      "coupledToStop": "fukushima-sta"
     },
     {
       "id": "yamabiko-up",
@@ -4631,7 +4639,9 @@
       "startOffsetMinutes": 10,
       "coupledGroup": "yamabiko-tsubasa",
       "coupledLabel": "やまびこ＋つばさ",
-      "displayName": "やまびこ"
+      "displayName": "やまびこ",
+      "coupledFromStop": "fukushima-sta",
+      "coupledToStop": "tokyo-sta"
     },
     {
       "id": "nasuno-down",
@@ -12870,7 +12880,9 @@
         "20:00",
         "21:00"
       ],
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "coupledFromStop": "tokyo-sta",
+      "coupledToStop": "narita-airport"
     },
     {
       "id": "narita-express-back",
@@ -12905,7 +12917,9 @@
         "20:00",
         "21:00"
       ],
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "coupledFromStop": "narita-airport",
+      "coupledToStop": "tokyo-sta"
     },
     {
       "id": "air-narita-new-chitose-out",
@@ -13149,7 +13163,9 @@
         "19:50",
         "20:50"
       ],
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "coupledFromStop": "tokyo-sta",
+      "coupledToStop": "narita-airport"
     },
     {
       "id": "narita-express-shinjuku-back",
@@ -13185,7 +13201,9 @@
         "20:00",
         "21:00"
       ],
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "coupledFromStop": "narita-airport",
+      "coupledToStop": "tokyo-sta"
     },
     {
       "id": "narita-express-yokohama-out",
@@ -13221,7 +13239,9 @@
         "19:38",
         "20:38"
       ],
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "coupledFromStop": "tokyo-sta",
+      "coupledToStop": "narita-airport"
     },
     {
       "id": "narita-express-yokohama-back",
@@ -13257,7 +13277,9 @@
         "20:00",
         "21:00"
       ],
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "coupledFromStop": "narita-airport",
+      "coupledToStop": "tokyo-sta"
     },
     {
       "id": "sunrise-seto-down",
@@ -13291,7 +13313,9 @@
       "sleeper": true,
       "displayName": "サンライズ瀬戸",
       "coupledGroup": "sunrise-twin",
-      "coupledLabel": "サンライズ瀬戸・出雲"
+      "coupledLabel": "サンライズ瀬戸・出雲",
+      "coupledFromStop": "tokyo-sta",
+      "coupledToStop": "okayama-sta"
     },
     {
       "id": "sunrise-seto-up",
@@ -13325,7 +13349,9 @@
       "sleeper": true,
       "displayName": "サンライズ瀬戸",
       "coupledGroup": "sunrise-twin",
-      "coupledLabel": "サンライズ瀬戸・出雲"
+      "coupledLabel": "サンライズ瀬戸・出雲",
+      "coupledFromStop": "okayama-sta",
+      "coupledToStop": "tokyo-sta"
     },
     {
       "id": "sunrise-izumo-down",
@@ -13362,7 +13388,9 @@
       "sleeper": true,
       "displayName": "サンライズ出雲",
       "coupledGroup": "sunrise-twin",
-      "coupledLabel": "サンライズ瀬戸・出雲"
+      "coupledLabel": "サンライズ瀬戸・出雲",
+      "coupledFromStop": "tokyo-sta",
+      "coupledToStop": "okayama-sta"
     },
     {
       "id": "sunrise-izumo-up",
@@ -13399,7 +13427,9 @@
       "sleeper": true,
       "displayName": "サンライズ出雲",
       "coupledGroup": "sunrise-twin",
-      "coupledLabel": "サンライズ瀬戸・出雲"
+      "coupledLabel": "サンライズ瀬戸・出雲",
+      "coupledFromStop": "okayama-sta",
+      "coupledToStop": "tokyo-sta"
     },
     {
       "id": "hikari-sanyo-down",
@@ -13505,7 +13535,9 @@
       "startOffsetMinutes": 0,
       "coupledGroup": "hayabusa-komachi",
       "coupledLabel": "はやぶさ＋こまち",
-      "displayName": "こまち"
+      "displayName": "こまち",
+      "coupledFromStop": "tokyo-sta",
+      "coupledToStop": "ueno-sta"
     },
     {
       "id": "komachi-up",
@@ -13529,7 +13561,9 @@
       "startOffsetMinutes": 0,
       "coupledGroup": "hayabusa-komachi",
       "coupledLabel": "はやぶさ＋こまち",
-      "displayName": "こまち"
+      "displayName": "こまち",
+      "coupledFromStop": "akita-sta",
+      "coupledToStop": "omagari-sta"
     },
     {
       "id": "tsubasa-down",
@@ -13551,7 +13585,9 @@
       "startOffsetMinutes": 10,
       "coupledGroup": "yamabiko-tsubasa",
       "coupledLabel": "やまびこ＋つばさ",
-      "displayName": "つばさ"
+      "displayName": "つばさ",
+      "coupledFromStop": "tokyo-sta",
+      "coupledToStop": "fukushima-sta"
     },
     {
       "id": "tsubasa-up",
@@ -13573,7 +13609,9 @@
       "startOffsetMinutes": 10,
       "coupledGroup": "yamabiko-tsubasa",
       "coupledLabel": "やまびこ＋つばさ",
-      "displayName": "つばさ"
+      "displayName": "つばさ",
+      "coupledFromStop": "fukushima-sta",
+      "coupledToStop": "tokyo-sta"
     },
     {
       "id": "kamome-down",
