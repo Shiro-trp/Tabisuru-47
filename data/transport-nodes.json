@@ -10229,6 +10229,10 @@
       "name": "秋田新幹線",
       "type": "shinkansen",
       "stops": [
+        "tokyo-sta",
+        "ueno-sta",
+        "omiya-sta",
+        "sendai-sta",
         "iwate-morioka-sta",
         "tazawako-sta",
         "kakunodate-sta",
@@ -10242,6 +10246,9 @@
       "name": "山形新幹線",
       "type": "shinkansen",
       "stops": [
+        "tokyo-sta",
+        "omiya-sta",
+        "utsunomiya-sta",
         "fukushima-sta",
         "yonezawa-sta",
         "yamagata-sta",
@@ -13258,6 +13265,16 @@
         "izumoshi-sta"
       ],
       "speedClass": "express"
+    },
+    {
+      "id": "hokkaido-shinkansen-full",
+      "name": "北海道新幹線（新青森〜新函館北斗）",
+      "type": "shinkansen",
+      "stops": [
+        "shin-aomori-sta",
+        "shin-hakodate-hokuto-sta"
+      ],
+      "speedClass": "trunk"
     }
   ],
   "coordinateNote": "緯度・経度は地図表示用の概略座標。観光拠点は代表位置。 追加駅の座標はstation_databaseの駅データを参照。",
