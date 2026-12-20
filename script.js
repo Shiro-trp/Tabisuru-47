@@ -707,7 +707,7 @@ let transportServices = [];
 let transportServicesData = {};
 let passCatalog = {version:1,jrPasses:[],prefecturePasses:[]};
 const passCatalogReady = fetch("data/passes.json?v=20261220-2").then(r=>{if(!r.ok)throw new Error("フリーパスデータを読み込めませんでした");return r.json();}).then(data=>{passCatalog=data;return data;}).catch(error=>{console.warn("フリーパス:",error.message);return passCatalog;});
-const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-39")
+const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-40")
   .then(response => {
     if (!response.ok) throw new Error("交通データを読み込めませんでした");
     return response.json();
@@ -721,7 +721,7 @@ const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-39")
     console.warn("交通データ:", error.message);
     return [];
   });
-const transportServicesReady = fetch("data/transport-services.json?v=20261220-58")
+const transportServicesReady = fetch("data/transport-services.json?v=20261220-59")
   .then(response => {
     if (!response.ok) throw new Error("運行サービスデータを読み込めませんでした");
     return response.json();
@@ -737,7 +737,7 @@ const transportServicesReady = fetch("data/transport-services.json?v=20261220-58
   });
 
 let placeDataByNodeId = {};
-const placesDataReady = fetch("data/places.json?v=20261220-29")
+const placesDataReady = fetch("data/places.json?v=20261220-30")
   .then(response => {
     if (!response.ok) throw new Error("施設データを読み込めませんでした");
     return response.json();
@@ -1123,23 +1123,31 @@ function renderLotteryScreen(resultMessage="",returnAction=renderTownScreen){
  const prizes=[{rank:"1等",amount:1000000,threshold:1},{rank:"2等",amount:500000,threshold:5},{rank:"3等",amount:100000,threshold:50},{rank:"4等",amount:50000,threshold:200},{rank:"5等",amount:10000,threshold:1000},{rank:"6等",amount:3000,threshold:5000}];
  const prizeRows=prizes.map(p=>'<div class="game-panel"><strong>'+p.rank+'</strong><span>　¥'+p.amount.toLocaleString("ja-JP")+'</span></div>').join("");
  const last=demoGame.lastLotteryResult;
- const lastPanel=last?'<div class="game-panel"><h3>前回の結果</h3><strong>'+escapeGameText(last.rank)+'</strong><p>'+(last.prize?'当選金：¥'+last.prize.toLocaleString("ja-JP"):'残念、ハズレ！')+'</p></div>':"";
- const body=lastPanel+(resultMessage?'<div class="game-panel lottery-result-message">'+resultMessage+'</div>':"")+'<div class="game-panel"><span class="game-eyebrow">LOTTERY</span><h2>旅する宝くじ</h2><p>1枚 ¥500。抽選は1枚ごとに行われます。</p><p>所持金：<strong>¥'+Number(demoGame.money||0).toLocaleString("ja-JP")+'</strong></p><button class="game-main-button" id="buy-lottery" '+(demoGame.money<500?'disabled':'')+'>宝くじを1枚購入する（¥500）</button></div><h3>当選金額</h3><div class="stamp-reward-list lottery-prize-grid">'+prizeRows+'</div><p class="muted">当選確率は1等から順に 1/100,000・4/100,000・45/100,000・150/100,000・800/100,000・4,000/100,000。その他はハズレです。</p>';
+ const lastPanel=last?'<div class="game-panel"><h3>前回の結果</h3><strong>'+escapeGameText(last.rank)+'</strong><p>'+(last.prize?'払戻総額：¥'+last.prize.toLocaleString("ja-JP"):'残念、ハズレ！')+(last.count?'（'+last.count+'枚）':'')+'</p></div>':"";
+ const purchaseOptions=[1,10,50,100].map(count=>'<button class="game-outline-button lottery-buy-option" data-lottery-count="'+count+'" '+(demoGame.money<count*500?'disabled':'')+'>'+count+'枚購入<br><small>¥'+(count*500).toLocaleString("ja-JP")+'</small></button>').join("");
+ const body=lastPanel+(resultMessage?'<div class="game-panel lottery-result-message">'+resultMessage+'</div>':"")+'<div class="game-panel"><span class="game-eyebrow">LOTTERY</span><h2>旅する宝くじ</h2><p>1枚 ¥500。複数枚購入すると、1枚ずつ独立して抽選されます。</p><p>所持金：<strong>¥'+Number(demoGame.money||0).toLocaleString("ja-JP")+'</strong></p><div class="lottery-purchase-options">'+purchaseOptions+'</div></div><h3>当選金額</h3><div class="stamp-reward-list lottery-prize-grid">'+prizeRows+'</div><p class="muted">当選確率は1等から順に 1/100,000・4/100,000・45/100,000・150/100,000・800/100,000・4,000/100,000。その他はハズレです。</p>';
  renderGameFrame("宝くじ",body,"街に戻る",returnAction);
- $("#buy-lottery").addEventListener("click",()=>{
-  if(demoGame.money<500)return;
-  demoGame.money-=500;
-  const roll=Math.floor(Math.random()*100000);
-  const prize=prizes.find(p=>roll<p.threshold);
-  const result=prize?{rank:prize.rank,prize:prize.amount}:{rank:"ハズレ",prize:0};
-  demoGame.money+=result.prize;
-  demoGame.lastLotteryResult={...result,drawnAt:gameDateKey()};
-  if(!result.prize)playGameEffect("lose");
-  else if(result.prize>=100000)playGameEffect("bigachieve");
+ document.querySelectorAll("[data-lottery-count]").forEach(button=>button.addEventListener("click",()=>{
+  const count=Number(button.dataset.lotteryCount),cost=count*500;
+  if(![1,10,50,100].includes(count)||demoGame.money<cost)return;
+  demoGame.money-=cost;
+  const counts=Object.fromEntries(prizes.map(p=>[p.rank,0]));
+  let totalPrize=0;
+  for(let i=0;i<count;i++){
+   const roll=Math.floor(Math.random()*100000);
+   const prize=prizes.find(p=>roll<p.threshold);
+   if(prize){counts[prize.rank]++;totalPrize+=prize.amount;}
+  }
+  demoGame.money+=totalPrize;
+  demoGame.lastLotteryResult={rank:count+"枚まとめ買い",prize:totalPrize,count,prizeCounts:counts,drawnAt:gameDateKey()};
+  const detail=prizes.map(p=>'<p>'+p.rank+'：'+counts[p.rank]+'本（'+(counts[p.rank]*p.amount).toLocaleString("ja-JP")+'円）</p>').join("");
+  const result='<h3>'+count+'枚の抽選結果</h3>'+detail+'<hr><p><strong>購入金額：¥'+cost.toLocaleString("ja-JP")+'</strong></p><p><strong>払戻総額：¥'+totalPrize.toLocaleString("ja-JP")+'</strong></p><p><strong>差引：'+(totalPrize-cost>=0?'+':'−')+'¥'+Math.abs(totalPrize-cost).toLocaleString("ja-JP")+'</strong></p>';
+  if(totalPrize===0)playGameEffect("lose");
+  else if(totalPrize>=100000)playGameEffect("bigachieve");
   else playGameEffect("smallachieve");
   saveCurrentTrip();
-  renderLotteryScreen("",returnAction);
- });
+  renderLotteryScreen(result,returnAction);
+ }));
 }
 const HORSE_RACECOURSES={
  "sapporo-sta":{name:"札幌競馬場",placeId:"facility-racecourse-sapporo-sta"},
