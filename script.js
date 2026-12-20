@@ -1528,27 +1528,33 @@ function generateFlagTargets(startNode,flagType,count) {
       candidates.push({id:"visit:"+record.nodeId+":"+place.id,name:place.name,prefecture:node.prefecture,nodeId:node.id,nodeName:node.name,region:node.region,lat:node.lat,lon:node.lon});
     });
   });
-  const distant=candidates.filter(item=>distanceKm(startNode,item)>=100);
   if(flagType==="single"){
+    const distant=candidates.filter(item=>distanceKm(startNode,item)>=100);
     const pool=distant.length?distant:candidates.filter(item=>distanceKm(startNode,item)>=50);
     if(!pool.length)return [];
     return [pool[Math.floor(Math.random()*pool.length)]];
   }
-  const remaining=[...(distant.length?distant:candidates.filter(item=>distanceKm(startNode,item)>=50))],chosen=[];
+  const remaining=candidates.filter(item=>distanceKm(startNode,item)>=30),chosen=[],usedPrefectures=new Set();
   while(chosen.length<wanted&&remaining.length){
-    const ranked=remaining.map(item=>{
-      const separation=chosen.length?Math.min(distanceKm(item,startNode),...chosen.map(target=>distanceKm(item,target))):distanceKm(item,startNode);
-      const newRegion=chosen.every(target=>target.region!==item.region);
-      return {item,score:separation+(newRegion?120:0)+Math.random()*35};
-    }).sort((a,b)=>b.score-a.score);
-    const top=ranked.slice(0,Math.max(1,Math.ceil(ranked.length*0.18)));
-    const selected=top[Math.floor(Math.random()*top.length)].item;
+    const eligible=remaining.filter(item=>!usedPrefectures.has(item.prefecture));
+    if(!eligible.length)break;
+    const weighted=eligible.map(item=>{
+      const distance=distanceKm(startNode,item);
+      // 近距離を優先しつつ、遠方の目的地も一定確率で残す。
+      const weight=1/Math.pow(1+distance/100,1.25);
+      return {item,weight};
+    });
+    const total=weighted.reduce((sum,entry)=>sum+entry.weight,0);
+    let draw=Math.random()*total,selected=weighted[weighted.length-1].item;
+    for(const entry of weighted){draw-=entry.weight;if(draw<=0){selected=entry.item;break;}}
     chosen.push(selected);
-    remaining.splice(remaining.findIndex(item=>item.id===selected.id),1);
+    usedPrefectures.add(selected.prefecture);
+    for(let i=remaining.length-1;i>=0;i--){
+      if(remaining[i].prefecture===selected.prefecture)remaining.splice(i,1);
+    }
   }
   return chosen;
 }
-
 function completeFlagVisit(place) {
   const targets=demoGame.flagTargets||[];
   if(!targets.some(target=>target.id===place.id))return;
