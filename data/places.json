@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。",
+  "version": 4,
+  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。",
   "places": [
     {
       "nodeId": "niigata-sta",
@@ -53864,6 +53864,555 @@
       ],
       "restaurants": [],
       "lodging": []
+    },
+    {
+      "nodeId": "futami-port",
+      "areaType": "rural",
+      "targetCount": 6,
+      "attractions": [
+        {
+          "id": "ogasawara-visitor-center",
+          "name": "小笠原ビジターセンター",
+          "category": "博物館",
+          "access": "二見港から徒歩約5分",
+          "description": "小笠原の自然・歴史・文化を紹介する施設。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 5,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "08:30",
+          "closingTime": "17:00",
+          "openingHours": "08:30〜17:00",
+          "priceClass": "free"
+        },
+        {
+          "id": "ogasawara-omura-beach",
+          "name": "大村海岸",
+          "category": "海岸",
+          "access": "二見港から徒歩約5分",
+          "description": "集落に隣接する父島の代表的な海岸。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 5,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間",
+          "priceClass": "free"
+        },
+        {
+          "id": "ogasawara-weather-station",
+          "name": "ウェザーステーション展望台",
+          "category": "展望台",
+          "access": "二見港から徒歩・バス",
+          "description": "夕景や海を望む展望スポット。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 35,
+          "accessCost": 0,
+          "accessMode": "徒歩・路線バス",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間",
+          "priceClass": "free"
+        },
+        {
+          "id": "ogasawara-kominato-beach",
+          "name": "小港海岸",
+          "category": "海岸",
+          "access": "二見港からバス・徒歩",
+          "description": "父島南部の自然豊かな海岸。",
+          "duration": 90,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 45,
+          "accessCost": 500,
+          "accessMode": "路線バス",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間",
+          "priceClass": "free"
+        },
+        {
+          "id": "ogasawara-minamijima",
+          "name": "南島",
+          "category": "自然景勝地",
+          "access": "二見港からツアー船",
+          "description": "独特の地形と美しい海で知られる無人島。",
+          "duration": 120,
+          "cost": 2500,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 60,
+          "accessCost": 2500,
+          "accessMode": "ツアー船",
+          "openingTime": "08:00",
+          "closingTime": "16:00",
+          "openingHours": "08:00〜16:00",
+          "priceClass": "urban"
+        },
+        {
+          "id": "ogasawara-whale-watching",
+          "name": "小笠原ホエールウォッチング",
+          "category": "自然体験",
+          "access": "二見港周辺から出港",
+          "description": "季節に応じてクジラなどの海洋生物を観察するツアー。",
+          "duration": 180,
+          "cost": 8000,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 20,
+          "accessCost": 8000,
+          "accessMode": "観光船",
+          "openingTime": "08:00",
+          "closingTime": "16:00",
+          "openingHours": "08:00〜16:00",
+          "priceClass": "urban"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "ogasawara-food-1",
+          "name": "父島の島料理店",
+          "cuisine": "郷土料理",
+          "description": "島の食材を使った料理。",
+          "source": "curated"
+        },
+        {
+          "id": "ogasawara-food-2",
+          "name": "父島のカフェ",
+          "cuisine": "カフェ",
+          "description": "海辺や集落で休憩できる。",
+          "source": "curated"
+        }
+      ],
+      "lodging": [
+        {
+          "id": "ogasawara-stay-1",
+          "name": "父島の民宿",
+          "lodgingType": "民宿",
+          "cost": 11000,
+          "weekdayCost": 11000,
+          "weekendCost": 13800,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00",
+          "description": "島内観光の拠点となる宿。"
+        },
+        {
+          "id": "ogasawara-stay-2",
+          "name": "父島のペンション",
+          "lodgingType": "ペンション",
+          "cost": 15000,
+          "weekdayCost": 15000,
+          "weekendCost": 18800,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00",
+          "description": "父島でゆっくり滞在できる宿。"
+        }
+      ]
+    },
+    {
+      "nodeId": "izuhara-port",
+      "areaType": "rural",
+      "targetCount": 6,
+      "attractions": [
+        {
+          "id": "tsushima-manzeki",
+          "name": "万関橋",
+          "category": "橋",
+          "access": "厳原からバス・車",
+          "description": "対馬の南北を結ぶ運河に架かる橋。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 35,
+          "accessCost": 500,
+          "accessMode": "路線バス",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間",
+          "priceClass": "free"
+        },
+        {
+          "id": "tsushima-watatsumi",
+          "name": "和多都美神社",
+          "category": "神社",
+          "access": "厳原からバス・車",
+          "description": "浅茅湾に面した対馬を代表する神社。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 60,
+          "accessCost": 1000,
+          "accessMode": "路線バス",
+          "openingTime": "06:00",
+          "closingTime": "17:00",
+          "openingHours": "06:00〜17:00",
+          "priceClass": "free"
+        },
+        {
+          "id": "tsushima-kaneda",
+          "name": "金田城跡",
+          "category": "史跡",
+          "access": "厳原からバス・徒歩",
+          "description": "古代の山城跡と自然を楽しむ。",
+          "duration": 120,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 60,
+          "accessCost": 500,
+          "accessMode": "路線バス・徒歩",
+          "openingTime": "06:00",
+          "closingTime": "17:00",
+          "openingHours": "06:00〜17:00",
+          "priceClass": "free"
+        },
+        {
+          "id": "tsushima-miuda",
+          "name": "三宇田浜",
+          "category": "海岸",
+          "access": "厳原からバス・車",
+          "description": "上対馬にある透明度の高い海岸。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 90,
+          "accessCost": 1500,
+          "accessMode": "路線バス",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間",
+          "priceClass": "free"
+        },
+        {
+          "id": "tsushima-izuhara-town",
+          "name": "厳原城下町",
+          "category": "街並み",
+          "access": "厳原港から徒歩",
+          "description": "対馬藩ゆかりの街並みや史跡を巡る。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間",
+          "priceClass": "free"
+        },
+        {
+          "id": "tsushima-sekiheki",
+          "name": "対馬野生生物保護センター",
+          "category": "自然施設",
+          "access": "厳原からバス・車",
+          "description": "対馬固有の自然やツシマヤマネコについて学ぶ。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 90,
+          "accessCost": 1500,
+          "accessMode": "路線バス",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "tsushima-food-1",
+          "name": "対馬の郷土料理店",
+          "cuisine": "郷土料理",
+          "description": "対馬の海産物や郷土料理。",
+          "source": "curated"
+        },
+        {
+          "id": "tsushima-food-2",
+          "name": "対馬のそば店",
+          "cuisine": "そば",
+          "description": "地元の食文化を楽しめる。",
+          "source": "curated"
+        }
+      ],
+      "lodging": [
+        {
+          "id": "tsushima-stay-1",
+          "name": "厳原のビジネスホテル",
+          "lodgingType": "ビジネスホテル",
+          "cost": 8000,
+          "weekdayCost": 8000,
+          "weekendCost": 10000,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00",
+          "description": "厳原市街の宿。"
+        },
+        {
+          "id": "tsushima-stay-2",
+          "name": "対馬の旅館",
+          "lodgingType": "旅館",
+          "cost": 11000,
+          "weekdayCost": 11000,
+          "weekendCost": 13800,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00",
+          "description": "島内観光の拠点となる宿。"
+        }
+      ]
+    },
+    {
+      "nodeId": "nishinoomote-port",
+      "areaType": "rural",
+      "targetCount": 5,
+      "attractions": [
+        {
+          "id": "tanegashima-space-center",
+          "name": "種子島宇宙センター",
+          "category": "科学施設",
+          "access": "西之表港からバス・車",
+          "description": "ロケット打上げ施設や宇宙開発の展示を見学できる。",
+          "duration": 120,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 70,
+          "accessCost": 1800,
+          "accessMode": "路線バス・車",
+          "openingTime": "09:30",
+          "closingTime": "17:00",
+          "openingHours": "09:30〜17:00",
+          "priceClass": "free"
+        },
+        {
+          "id": "tanegashima-teppokan",
+          "name": "種子島開発総合センター鉄砲館",
+          "category": "博物館",
+          "access": "西之表港から徒歩",
+          "description": "種子島の歴史や火縄銃伝来について学べる。",
+          "duration": 60,
+          "cost": 440,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "08:30",
+          "closingTime": "17:00",
+          "openingHours": "08:30〜17:00",
+          "priceClass": "rural"
+        },
+        {
+          "id": "tanegashima-chikura",
+          "name": "千座の岩屋",
+          "category": "自然景勝地",
+          "access": "西之表港からバス・車",
+          "description": "干潮時に内部を歩ける海食洞。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 60,
+          "accessCost": 1200,
+          "accessMode": "路線バス・車",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間",
+          "priceClass": "free"
+        },
+        {
+          "id": "tanegashima-homan",
+          "name": "宝満神社",
+          "category": "神社",
+          "access": "西之表港からバス・車",
+          "description": "種子島の歴史と信仰にゆかりのある神社。",
+          "duration": 45,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 50,
+          "accessCost": 1000,
+          "accessMode": "路線バス・車",
+          "openingTime": "06:00",
+          "closingTime": "17:00",
+          "openingHours": "06:00〜17:00",
+          "priceClass": "free"
+        },
+        {
+          "id": "tanegashima-kumano",
+          "name": "浦田海水浴場",
+          "category": "海岸",
+          "access": "西之表港からバス・車",
+          "description": "白い砂浜と海の景観を楽しめる海岸。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 35,
+          "accessCost": 800,
+          "accessMode": "路線バス・車",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "tanegashima-food-1",
+          "name": "種子島の郷土料理店",
+          "cuisine": "郷土料理",
+          "description": "島の食材を使った料理。",
+          "source": "curated"
+        },
+        {
+          "id": "tanegashima-food-2",
+          "name": "西之表の食堂",
+          "cuisine": "定食",
+          "description": "港周辺で食事ができる。",
+          "source": "curated"
+        }
+      ],
+      "lodging": [
+        {
+          "id": "tanegashima-stay-1",
+          "name": "西之表のビジネスホテル",
+          "lodgingType": "ビジネスホテル",
+          "cost": 7800,
+          "weekdayCost": 7800,
+          "weekendCost": 9800,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00",
+          "description": "港や市街地に近い宿。"
+        },
+        {
+          "id": "tanegashima-stay-2",
+          "name": "種子島の民宿",
+          "lodgingType": "民宿",
+          "cost": 9000,
+          "weekdayCost": 9000,
+          "weekendCost": 11300,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00",
+          "description": "島内観光に便利な宿。"
+        }
+      ]
     }
   ]
 }
