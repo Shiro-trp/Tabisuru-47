@@ -1,6 +1,6 @@
 {
-  "version": 5,
-  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。 空港・港の施設拡充：空港・港81拠点の飲食店を地域料理に合わせて整備し、全空港にゲーム内オリジナル展望デッキ、主要港に展望テラス・港のミュージアムを追加。",
+  "version": 6,
+  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。 空港・港の施設拡充：空港・港81拠点の飲食店を地域料理に合わせて整備し、全空港にゲーム内オリジナル展望デッキ、主要港に展望テラス・港のミュージアムを追加。 お土産コレクション追加：47都道府県の主要拠点にお土産ショップを設置。",
   "places": [
     {
       "nodeId": "niigata-sta",
@@ -100,6 +100,18 @@
           "weekendCost": 12300,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-niigata-sta",
+          "nodeId": "niigata-sta",
+          "prefecture": "新潟県",
+          "name": "新潟県お土産処",
+          "description": "新潟県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -1485,6 +1497,18 @@
           "weekendCost": 9000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-hakodate-sta",
+          "nodeId": "hakodate-sta",
+          "prefecture": "北海道",
+          "name": "北海道お土産処",
+          "description": "北海道の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -3398,6 +3422,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-aomori-sta",
+          "nodeId": "aomori-sta",
+          "prefecture": "青森県",
+          "name": "青森県お土産処",
+          "description": "青森県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -3909,6 +3945,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-iwate-morioka-sta",
+          "nodeId": "iwate-morioka-sta",
+          "prefecture": "岩手県",
+          "name": "岩手県お土産処",
+          "description": "岩手県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -4177,6 +4225,18 @@
           "weekendCost": 12300,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-sendai-sta",
+          "nodeId": "sendai-sta",
+          "prefecture": "宮城県",
+          "name": "宮城県お土産処",
+          "description": "宮城県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -4484,6 +4544,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-akita-sta",
+          "nodeId": "akita-sta",
+          "prefecture": "秋田県",
+          "name": "秋田県お土産処",
+          "description": "秋田県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -4720,6 +4792,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-yamagata-sta",
+          "nodeId": "yamagata-sta",
+          "prefecture": "山形県",
+          "name": "山形県お土産処",
+          "description": "山形県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -4941,6 +5025,18 @@
           "weekendCost": 12300,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-fukushima-sta",
+          "nodeId": "fukushima-sta",
+          "prefecture": "福島県",
+          "name": "福島県お土産処",
+          "description": "福島県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -5409,6 +5505,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-mito-sta",
+          "nodeId": "mito-sta",
+          "prefecture": "茨城県",
+          "name": "茨城県お土産処",
+          "description": "茨城県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -5557,6 +5665,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-utsunomiya-sta",
+          "nodeId": "utsunomiya-sta",
+          "prefecture": "栃木県",
+          "name": "栃木県お土産処",
+          "description": "栃木県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -5657,6 +5777,18 @@
           "weekendCost": 9000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-maebashi-sta",
+          "nodeId": "maebashi-sta",
+          "prefecture": "群馬県",
+          "name": "群馬県お土産処",
+          "description": "群馬県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -5768,6 +5900,18 @@
           "weekendCost": 12300,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-omiya-sta",
+          "nodeId": "omiya-sta",
+          "prefecture": "埼玉県",
+          "name": "埼玉県お土産処",
+          "description": "埼玉県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -5897,6 +6041,18 @@
           "weekendCost": 12300,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-chiba-sta",
+          "nodeId": "chiba-sta",
+          "prefecture": "千葉県",
+          "name": "千葉県お土産処",
+          "description": "千葉県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -6045,6 +6201,18 @@
           "weekendCost": 12300,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-tokyo-sta",
+          "nodeId": "tokyo-sta",
+          "prefecture": "東京都",
+          "name": "東京都お土産処",
+          "description": "東京都の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -6442,6 +6610,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-yokohama-sta",
+          "nodeId": "yokohama-sta",
+          "prefecture": "神奈川県",
+          "name": "神奈川県お土産処",
+          "description": "神奈川県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -6552,6 +6732,18 @@
           "weekendCost": 9000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-kofu-sta",
+          "nodeId": "kofu-sta",
+          "prefecture": "山梨県",
+          "name": "山梨県お土産処",
+          "description": "山梨県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -6719,6 +6911,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-nagano-sta",
+          "nodeId": "nagano-sta",
+          "prefecture": "長野県",
+          "name": "長野県お土産処",
+          "description": "長野県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -6792,6 +6996,18 @@
           "weekendCost": 9000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-gifu-sta",
+          "nodeId": "gifu-sta",
+          "prefecture": "岐阜県",
+          "name": "岐阜県お土産処",
+          "description": "岐阜県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -6964,6 +7180,18 @@
           "weekendCost": 12300,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-shizuoka-sta",
+          "nodeId": "shizuoka-sta",
+          "prefecture": "静岡県",
+          "name": "静岡県お土産処",
+          "description": "静岡県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -7167,6 +7395,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-nagoya-sta",
+          "nodeId": "nagoya-sta",
+          "prefecture": "愛知県",
+          "name": "愛知県お土産処",
+          "description": "愛知県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -7265,6 +7505,18 @@
           "weekendCost": 9000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-tsu-sta",
+          "nodeId": "tsu-sta",
+          "prefecture": "三重県",
+          "name": "三重県お土産処",
+          "description": "三重県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -7450,6 +7702,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-otsu-sta",
+          "nodeId": "otsu-sta",
+          "prefecture": "滋賀県",
+          "name": "滋賀県お土産処",
+          "description": "滋賀県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -7605,6 +7869,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-kyoto-sta",
+          "nodeId": "kyoto-sta",
+          "prefecture": "京都府",
+          "name": "京都府お土産処",
+          "description": "京都府の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -7741,6 +8017,18 @@
           "weekendCost": 12300,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-osaka-sta",
+          "nodeId": "osaka-sta",
+          "prefecture": "大阪府",
+          "name": "大阪府お土産処",
+          "description": "大阪府の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -7889,6 +8177,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-nara-sta",
+          "nodeId": "nara-sta",
+          "prefecture": "奈良県",
+          "name": "奈良県お土産処",
+          "description": "奈良県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -7959,6 +8259,18 @@
           "weekendCost": 9000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-wakayama-sta",
+          "nodeId": "wakayama-sta",
+          "prefecture": "和歌山県",
+          "name": "和歌山県お土産処",
+          "description": "和歌山県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -8066,6 +8378,18 @@
           "weekendCost": 12300,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-kobe-sta",
+          "nodeId": "kobe-sta",
+          "prefecture": "兵庫県",
+          "name": "兵庫県お土産処",
+          "description": "兵庫県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -8261,6 +8585,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-tottori-sta",
+          "nodeId": "tottori-sta",
+          "prefecture": "鳥取県",
+          "name": "鳥取県お土産処",
+          "description": "鳥取県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -8371,6 +8707,18 @@
           "weekendCost": 9000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-matsue-sta",
+          "nodeId": "matsue-sta",
+          "prefecture": "島根県",
+          "name": "島根県お土産処",
+          "description": "島根県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -8544,6 +8892,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-okayama-sta",
+          "nodeId": "okayama-sta",
+          "prefecture": "岡山県",
+          "name": "岡山県お土産処",
+          "description": "岡山県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -8692,6 +9052,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-hiroshima-sta",
+          "nodeId": "hiroshima-sta",
+          "prefecture": "広島県",
+          "name": "広島県お土産処",
+          "description": "広島県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -8834,6 +9206,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-shimonoseki-sta",
+          "nodeId": "shimonoseki-sta",
+          "prefecture": "山口県",
+          "name": "山口県お土産処",
+          "description": "山口県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -8964,6 +9348,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-tokushima-sta",
+          "nodeId": "tokushima-sta",
+          "prefecture": "徳島県",
+          "name": "徳島県お土産処",
+          "description": "徳島県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -9046,6 +9442,18 @@
           "weekendCost": 12300,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-takamatsu-sta",
+          "nodeId": "takamatsu-sta",
+          "prefecture": "香川県",
+          "name": "香川県お土産処",
+          "description": "香川県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -9183,6 +9591,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-matsuyama-sta",
+          "nodeId": "matsuyama-sta",
+          "prefecture": "愛媛県",
+          "name": "愛媛県お土産処",
+          "description": "愛媛県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -9293,6 +9713,18 @@
           "weekendCost": 9000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-kochi-sta",
+          "nodeId": "kochi-sta",
+          "prefecture": "高知県",
+          "name": "高知県お土産処",
+          "description": "高知県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -9412,6 +9844,18 @@
           "weekendCost": 12300,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-hakata-sta",
+          "nodeId": "hakata-sta",
+          "prefecture": "福岡県",
+          "name": "福岡県お土産処",
+          "description": "福岡県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -9569,6 +10013,18 @@
           "weekendCost": 9000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-saga-sta",
+          "nodeId": "saga-sta",
+          "prefecture": "佐賀県",
+          "name": "佐賀県お土産処",
+          "description": "佐賀県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -9743,6 +10199,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-nagasaki-sta",
+          "nodeId": "nagasaki-sta",
+          "prefecture": "長崎県",
+          "name": "長崎県お土産処",
+          "description": "長崎県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -9909,6 +10377,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-kumamoto-sta",
+          "nodeId": "kumamoto-sta",
+          "prefecture": "熊本県",
+          "name": "熊本県お土産処",
+          "description": "熊本県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -10002,6 +10482,18 @@
           "weekendCost": 9000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-oita-sta",
+          "nodeId": "oita-sta",
+          "prefecture": "大分県",
+          "name": "大分県お土産処",
+          "description": "大分県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -10115,6 +10607,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-miyazaki-sta",
+          "nodeId": "miyazaki-sta",
+          "prefecture": "宮崎県",
+          "name": "宮崎県お土産処",
+          "description": "宮崎県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -10215,6 +10719,18 @@
           "weekendCost": 12300,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-kagoshima-chuo-sta",
+          "nodeId": "kagoshima-chuo-sta",
+          "prefecture": "鹿児島県",
+          "name": "鹿児島県お土産処",
+          "description": "鹿児島県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -10326,6 +10842,18 @@
           "weekendCost": 9000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-naha-kencho-sta",
+          "nodeId": "naha-kencho-sta",
+          "prefecture": "沖縄県",
+          "name": "沖縄県お土産処",
+          "description": "沖縄県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
@@ -12666,6 +13194,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-toyama-sta",
+          "nodeId": "toyama-sta",
+          "prefecture": "富山県",
+          "name": "富山県お土産処",
+          "description": "富山県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -12803,6 +13343,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-kanazawa-sta",
+          "nodeId": "kanazawa-sta",
+          "prefecture": "石川県",
+          "name": "石川県お土産処",
+          "description": "石川県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
+        }
       ]
     },
     {
@@ -12913,6 +13465,18 @@
           "weekendCost": 12300,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": [
+        {
+          "id": "souvenir-shop-fukui-sta",
+          "nodeId": "fukui-sta",
+          "prefecture": "福井県",
+          "name": "福井県お土産処",
+          "description": "福井県の定番銘菓や伝統工芸品を集めたお土産ショップ。",
+          "openingTime": "09:00",
+          "closingTime": "20:00",
+          "openingHours": "09:00〜20:00"
         }
       ]
     },
