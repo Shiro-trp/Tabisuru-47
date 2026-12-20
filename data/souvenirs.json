@@ -2233,7 +2233,9 @@
         "souvenir-shop-local-nagaoka-sta",
         "souvenir-shop-region-naoetsu-sta",
         "souvenir-shop-region-sado-area",
-        "souvenir-shop-region-echigoyuzawa-sta"
+        "souvenir-shop-region-echigoyuzawa-sta",
+        "souvenir-shop-region-tsubamesanjo-sta",
+        "souvenir-shop-region-murakami-sta"
       ]
     },
     {
@@ -2252,7 +2254,9 @@
         "souvenir-shop-local-nagaoka-sta",
         "souvenir-shop-region-naoetsu-sta",
         "souvenir-shop-region-sado-area",
-        "souvenir-shop-region-echigoyuzawa-sta"
+        "souvenir-shop-region-echigoyuzawa-sta",
+        "souvenir-shop-region-tsubamesanjo-sta",
+        "souvenir-shop-region-murakami-sta"
       ]
     },
     {
@@ -2271,7 +2275,9 @@
         "souvenir-shop-local-nagaoka-sta",
         "souvenir-shop-region-naoetsu-sta",
         "souvenir-shop-region-sado-area",
-        "souvenir-shop-region-echigoyuzawa-sta"
+        "souvenir-shop-region-echigoyuzawa-sta",
+        "souvenir-shop-region-tsubamesanjo-sta",
+        "souvenir-shop-region-murakami-sta"
       ]
     },
     {
@@ -6613,6 +6619,66 @@
       "category": "銘菓・名産品",
       "description": "村上茶を使った、村上地域のお土産菓子。",
       "price": 1200,
+      "shopId": "souvenir-shop-region-murakami-sta",
+      "nodeId": "murakami-sta",
+      "shopIds": [
+        "souvenir-shop-region-murakami-sta"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-761",
+      "prefecture": "新潟県",
+      "name": "長岡限定 栃尾の油揚げ",
+      "category": "長岡の名産品",
+      "description": "長岡市栃尾地域の名物として知られる、大きな油揚げ。",
+      "price": 1400,
+      "shopId": "souvenir-shop-local-nagaoka-sta",
+      "nodeId": "nagaoka-sta",
+      "shopIds": [
+        "souvenir-shop-local-nagaoka-sta"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-762",
+      "prefecture": "新潟県",
+      "name": "長岡限定 長岡生姜醤油ラーメン",
+      "category": "ご当地食品",
+      "description": "長岡のご当地グルメとして知られる生姜醤油ラーメンのお土産セット。",
+      "price": 1600,
+      "shopId": "souvenir-shop-local-nagaoka-sta",
+      "nodeId": "nagaoka-sta",
+      "shopIds": [
+        "souvenir-shop-local-nagaoka-sta"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-763",
+      "prefecture": "新潟県",
+      "name": "燕三条限定 鎚起銅器の小物",
+      "category": "伝統工芸・工芸品",
+      "description": "燕に伝わる鎚起銅器の技術で作られた工芸品。",
+      "price": 4500,
+      "shopId": "souvenir-shop-region-tsubamesanjo-sta",
+      "nodeId": "tsubamesanjo-sta",
+      "shopIds": [
+        "souvenir-shop-region-tsubamesanjo-sta"
+      ],
+      "availability": "exclusive",
+      "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-764",
+      "prefecture": "新潟県",
+      "name": "村上限定 塩引き鮭",
+      "category": "水産加工品",
+      "description": "村上の鮭文化を代表する伝統的な鮭加工品。",
+      "price": 3200,
       "shopId": "souvenir-shop-region-murakami-sta",
       "nodeId": "murakami-sta",
       "shopIds": [
