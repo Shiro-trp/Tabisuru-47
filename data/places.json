@@ -1,6 +1,6 @@
 {
-  "version": 4,
-  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。",
+  "version": 5,
+  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。 空港・港の施設拡充：空港・港81拠点の飲食店を地域料理に合わせて整備し、全空港にゲーム内オリジナル展望デッキ、主要港に展望テラス・港のミュージアムを追加。",
   "places": [
     {
       "nodeId": "niigata-sta",
@@ -1174,13 +1174,32 @@
       "nodeId": "niigata-airport",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-niigata-airport-deck",
+          "name": "新潟空港 展望デッキ",
+          "category": "空港施設",
+          "access": "ターミナル内",
+          "description": "滑走路や駐機場を眺めながら、飛行機の離着陸を楽しめるゲーム内オリジナルの展望施設。",
+          "duration": 40,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "08:00",
+          "closingTime": "20:00",
+          "openingHours": "08:00〜20:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-1yvlcva",
-          "name": "新潟市東区の蕎麦店",
-          "cuisine": "蕎麦",
-          "description": "地域で蕎麦を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "空港ターミナルレストラン・軽食店",
+          "cuisine": "新潟の郷土料理",
+          "description": "新潟市東区周辺の食材や新潟の郷土料理を楽しめる、ゲーム内オリジナルの空港内レストラン。",
           "source": "auto"
         }
       ],
@@ -1202,13 +1221,32 @@
       "nodeId": "niigata-port",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-niigata-port-terrace",
+          "name": "新潟港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-l8vx58",
-          "name": "新潟市中央区のラーメン店",
-          "cuisine": "ラーメン",
-          "description": "地域でラーメンを楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "新潟の郷土料理",
+          "description": "新潟市中央区周辺の食材や新潟の郷土料理を楽しめる、ゲーム内オリジナルの港の飲食店。",
           "source": "auto"
         }
       ],
@@ -1230,13 +1268,32 @@
       "nodeId": "ryotsu-port",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-ryotsu-port-terrace",
+          "name": "両津港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-55g1ev",
-          "name": "佐渡市の中華料理店",
-          "cuisine": "中華料理",
-          "description": "地域で中華料理を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "新潟の郷土料理",
+          "description": "佐渡市周辺の食材や新潟の郷土料理を楽しめる、ゲーム内オリジナルの港の飲食店。",
           "source": "auto"
         }
       ],
@@ -1258,13 +1315,32 @@
       "nodeId": "ogi-port",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-ogi-port-terrace",
+          "name": "小木港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-1gavcty",
-          "name": "佐渡市の蕎麦店",
-          "cuisine": "蕎麦",
-          "description": "地域で蕎麦を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "新潟の郷土料理",
+          "description": "佐渡市周辺の食材や新潟の郷土料理を楽しめる、ゲーム内オリジナルの港の飲食店。",
           "source": "auto"
         }
       ],
@@ -1286,13 +1362,32 @@
       "nodeId": "naoetsu-port",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-naoetsu-port-terrace",
+          "name": "直江津港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-1yve99w",
-          "name": "上越市のラーメン店",
-          "cuisine": "ラーメン",
-          "description": "地域でラーメンを楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "新潟の郷土料理",
+          "description": "上越市周辺の食材や新潟の郷土料理を楽しめる、ゲーム内オリジナルの港の飲食店。",
           "source": "auto"
         }
       ],
@@ -1904,13 +1999,32 @@
       "nodeId": "new-chitose-airport",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-new-chitose-airport-deck",
+          "name": "新千歳空港 展望デッキ",
+          "category": "空港施設",
+          "access": "ターミナル内",
+          "description": "滑走路や駐機場を眺めながら、飛行機の離着陸を楽しめるゲーム内オリジナルの展望施設。",
+          "duration": 40,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "08:00",
+          "closingTime": "20:00",
+          "openingHours": "08:00〜20:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-yc455v",
-          "name": "千歳市の寿司店",
-          "cuisine": "寿司",
-          "description": "地域で寿司を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "空港ターミナルレストラン・軽食店",
+          "cuisine": "海鮮丼・スープカレー",
+          "description": "千歳市周辺の食材や海鮮丼・スープカレーを楽しめる、ゲーム内オリジナルの空港内レストラン。",
           "source": "auto"
         }
       ],
@@ -2576,13 +2690,32 @@
       "nodeId": "kushiro-airport",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-kushiro-airport-deck",
+          "name": "釧路空港 展望デッキ",
+          "category": "空港施設",
+          "access": "ターミナル内",
+          "description": "滑走路や駐機場を眺めながら、飛行機の離着陸を楽しめるゲーム内オリジナルの展望施設。",
+          "duration": 40,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "08:00",
+          "closingTime": "20:00",
+          "openingHours": "08:00〜20:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-1tr6rsw",
-          "name": "釧路市の定食店",
-          "cuisine": "定食",
-          "description": "地域で定食を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "空港ターミナルレストラン・軽食店",
+          "cuisine": "海鮮丼・スープカレー",
+          "description": "釧路市周辺の食材や海鮮丼・スープカレーを楽しめる、ゲーム内オリジナルの空港内レストラン。",
           "source": "auto"
         }
       ],
@@ -2604,13 +2737,32 @@
       "nodeId": "wakkanai-port",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-wakkanai-port-terrace",
+          "name": "稚内港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-9s74m",
-          "name": "稚内市の蕎麦店",
-          "cuisine": "蕎麦",
-          "description": "地域で蕎麦を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "海鮮丼・スープカレー",
+          "description": "稚内市周辺の食材や海鮮丼・スープカレーを楽しめる、ゲーム内オリジナルの港の飲食店。",
           "source": "auto"
         }
       ],
@@ -2632,13 +2784,32 @@
       "nodeId": "otaru-port",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-otaru-port-terrace",
+          "name": "小樽港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-1bndue4",
-          "name": "小樽市のラーメン店",
-          "cuisine": "ラーメン",
-          "description": "地域でラーメンを楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "海鮮丼・スープカレー",
+          "description": "小樽市周辺の食材や海鮮丼・スープカレーを楽しめる、ゲーム内オリジナルの港の飲食店。",
           "source": "auto"
         }
       ],
@@ -2660,13 +2831,32 @@
       "nodeId": "hakodate-port",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-hakodate-port-terrace",
+          "name": "函館港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-y2ucpo",
-          "name": "函館市のラーメン店",
-          "cuisine": "ラーメン",
-          "description": "地域でラーメンを楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "海鮮丼・スープカレー",
+          "description": "函館市周辺の食材や海鮮丼・スープカレーを楽しめる、ゲーム内オリジナルの港の飲食店。",
           "source": "auto"
         }
       ],
@@ -2692,9 +2882,9 @@
       "restaurants": [
         {
           "id": "food-1awydfd",
-          "name": "室蘭市の洋食店",
-          "cuisine": "洋食",
-          "description": "地域で洋食を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "海鮮丼・スープカレー",
+          "description": "室蘭市周辺の食材や海鮮丼・スープカレーを楽しめる、ゲーム内オリジナルの港の飲食店。",
           "source": "auto"
         }
       ],
@@ -2716,13 +2906,32 @@
       "nodeId": "tomakomai-port",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-tomakomai-port-terrace",
+          "name": "苫小牧港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-1r0x89",
-          "name": "苫小牧市の洋食店",
-          "cuisine": "洋食",
-          "description": "地域で洋食を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "海鮮丼・スープカレー",
+          "description": "苫小牧市周辺の食材や海鮮丼・スープカレーを楽しめる、ゲーム内オリジナルの港の飲食店。",
           "source": "auto"
         }
       ],
@@ -3399,13 +3608,32 @@
       "nodeId": "aomori-port",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-aomori-port-terrace",
+          "name": "青森港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-1e4rm3w",
-          "name": "青森市のラーメン店",
-          "cuisine": "ラーメン",
-          "description": "地域でラーメンを楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "青森の郷土料理",
+          "description": "青森市周辺の食材や青森の郷土料理を楽しめる、ゲーム内オリジナルの港の飲食店。",
           "source": "auto"
         }
       ],
@@ -3468,9 +3696,9 @@
       "restaurants": [
         {
           "id": "food-1mw68fg",
-          "name": "大間町のラーメン店",
-          "cuisine": "ラーメン",
-          "description": "地域でラーメンを楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "青森の郷土料理",
+          "description": "大間町周辺の食材や青森の郷土料理を楽しめる、ゲーム内オリジナルの港の飲食店。",
           "source": "auto"
         }
       ],
@@ -3492,13 +3720,32 @@
       "nodeId": "hachinohe-port",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-hachinohe-port-terrace",
+          "name": "八戸港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-nca65o",
-          "name": "八戸市のラーメン店",
-          "cuisine": "ラーメン",
-          "description": "地域でラーメンを楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "青森の郷土料理",
+          "description": "八戸市周辺の食材や青森の郷土料理を楽しめる、ゲーム内オリジナルの港の飲食店。",
           "source": "auto"
         }
       ],
@@ -3520,13 +3767,32 @@
       "nodeId": "aomori-airport",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-aomori-airport-deck",
+          "name": "青森空港 展望デッキ",
+          "category": "空港施設",
+          "access": "ターミナル内",
+          "description": "滑走路や駐機場を眺めながら、飛行機の離着陸を楽しめるゲーム内オリジナルの展望施設。",
+          "duration": 40,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "08:00",
+          "closingTime": "20:00",
+          "openingHours": "08:00〜20:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-w9lqfa",
-          "name": "青森市の蕎麦店",
-          "cuisine": "蕎麦",
-          "description": "地域で蕎麦を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "空港ターミナルレストラン・軽食店",
+          "cuisine": "青森の郷土料理",
+          "description": "青森市周辺の食材や青森の郷土料理を楽しめる、ゲーム内オリジナルの空港内レストラン。",
           "source": "auto"
         }
       ],
@@ -4029,13 +4295,32 @@
       "nodeId": "sendai-port",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-sendai-port-terrace",
+          "name": "仙台塩釜港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-1wu4a9t",
-          "name": "仙台市・塩竈市の洋食店",
-          "cuisine": "洋食",
-          "description": "地域で洋食を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "牛たん・海鮮料理",
+          "description": "仙台市・塩竈市周辺の食材や牛たん・海鮮料理を楽しめる、ゲーム内オリジナルの港の飲食店。",
           "source": "auto"
         }
       ],
@@ -4057,13 +4342,32 @@
       "nodeId": "sendai-airport",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-sendai-airport-deck",
+          "name": "仙台空港 展望デッキ",
+          "category": "空港施設",
+          "access": "ターミナル内",
+          "description": "滑走路や駐機場を眺めながら、飛行機の離着陸を楽しめるゲーム内オリジナルの展望施設。",
+          "duration": 40,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "08:00",
+          "closingTime": "20:00",
+          "openingHours": "08:00〜20:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-gta8t1",
-          "name": "名取市のうどん店",
-          "cuisine": "うどん",
-          "description": "地域でうどんを楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "空港ターミナルレストラン・軽食店",
+          "cuisine": "牛たん・海鮮料理",
+          "description": "名取市周辺の食材や牛たん・海鮮料理を楽しめる、ゲーム内オリジナルの空港内レストラン。",
           "source": "auto"
         }
       ],
@@ -4310,13 +4614,32 @@
       "nodeId": "akita-port",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-akita-port-terrace",
+          "name": "秋田港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-cwlbhj",
-          "name": "秋田市の中華料理店",
-          "cuisine": "中華料理",
-          "description": "地域で中華料理を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "きりたんぽ・郷土料理",
+          "description": "秋田市周辺の食材やきりたんぽ・郷土料理を楽しめる、ゲーム内オリジナルの港の飲食店。",
           "source": "auto"
         }
       ],
@@ -10028,14 +10351,32 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "rural"
+        },
+        {
+          "id": "facility-narita-airport-deck",
+          "name": "成田空港 展望デッキ",
+          "category": "空港施設",
+          "access": "ターミナル内",
+          "description": "滑走路や駐機場を眺めながら、飛行機の離着陸を楽しめるゲーム内オリジナルの展望施設。",
+          "duration": 40,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "08:00",
+          "closingTime": "20:00",
+          "openingHours": "08:00〜20:00",
+          "priceClass": "free"
         }
       ],
       "restaurants": [
         {
           "id": "food-60hlx4",
-          "name": "成田市の定食店",
-          "cuisine": "定食",
-          "description": "地域で定食を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "空港ターミナルレストラン・軽食店",
+          "cuisine": "海鮮丼・房総料理",
+          "description": "成田市周辺の食材や海鮮丼・房総料理を楽しめる、ゲーム内オリジナルの空港内レストラン。",
           "source": "auto"
         }
       ],
@@ -10057,13 +10398,32 @@
       "nodeId": "haneda-airport",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-haneda-airport-deck",
+          "name": "羽田空港 展望デッキ",
+          "category": "空港施設",
+          "access": "ターミナル内",
+          "description": "滑走路や駐機場を眺めながら、飛行機の離着陸を楽しめるゲーム内オリジナルの展望施設。",
+          "duration": 40,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "08:00",
+          "closingTime": "20:00",
+          "openingHours": "08:00〜20:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-194vrzu",
-          "name": "大田区の郷土料理店",
-          "cuisine": "郷土料理",
-          "description": "地域で郷土料理を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "空港ターミナルレストラン・軽食店",
+          "cuisine": "江戸前料理・軽食",
+          "description": "大田区周辺の食材や江戸前料理・軽食を楽しめる、ゲーム内オリジナルの空港内レストラン。",
           "source": "auto"
         }
       ],
@@ -10085,13 +10445,32 @@
       "nodeId": "yokohama-port",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-yokohama-port-museum",
+          "name": "横浜港 港のミュージアム",
+          "category": "ミュージアム",
+          "access": "港・ターミナル周辺",
+          "description": "港の歴史や船の文化を紹介する、ゲーム内オリジナルの展示施設。",
+          "duration": 60,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-1r3zvfu",
-          "name": "横浜市の郷土料理店",
-          "cuisine": "郷土料理",
-          "description": "地域で郷土料理を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "横浜中華・海鮮料理",
+          "description": "横浜市周辺の食材や横浜中華・海鮮料理を楽しめる、ゲーム内オリジナルの港の飲食店。",
           "source": "auto"
         }
       ],
@@ -10315,13 +10694,32 @@
       "nodeId": "chubu-airport",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-chubu-airport-deck",
+          "name": "中部国際空港 展望デッキ",
+          "category": "空港施設",
+          "access": "ターミナル内",
+          "description": "滑走路や駐機場を眺めながら、飛行機の離着陸を楽しめるゲーム内オリジナルの展望施設。",
+          "duration": 40,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "08:00",
+          "closingTime": "20:00",
+          "openingHours": "08:00〜20:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-1dco6bm",
-          "name": "常滑市の郷土料理店",
-          "cuisine": "郷土料理",
-          "description": "地域で郷土料理を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "空港ターミナルレストラン・軽食店",
+          "cuisine": "味噌カツ・きしめん",
+          "description": "常滑市周辺の食材や味噌カツ・きしめんを楽しめる、ゲーム内オリジナルの空港内レストラン。",
           "source": "auto"
         }
       ],
@@ -10527,13 +10925,32 @@
       "nodeId": "kansai-airport",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-kansai-airport-deck",
+          "name": "関西国際空港 展望デッキ",
+          "category": "空港施設",
+          "access": "ターミナル内",
+          "description": "滑走路や駐機場を眺めながら、飛行機の離着陸を楽しめるゲーム内オリジナルの展望施設。",
+          "duration": 40,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "08:00",
+          "closingTime": "20:00",
+          "openingHours": "08:00〜20:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-1uwe1l2",
-          "name": "泉佐野市の蕎麦店",
-          "cuisine": "蕎麦",
-          "description": "地域で蕎麦を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "空港ターミナルレストラン・軽食店",
+          "cuisine": "大阪の粉もの",
+          "description": "泉佐野市周辺の食材や大阪の粉ものを楽しめる、ゲーム内オリジナルの空港内レストラン。",
           "source": "auto"
         }
       ],
@@ -10555,13 +10972,32 @@
       "nodeId": "osaka-port",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-osaka-port-terrace",
+          "name": "大阪港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-16e5zha",
-          "name": "大阪市の蕎麦店",
-          "cuisine": "蕎麦",
-          "description": "地域で蕎麦を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "大阪の粉もの",
+          "description": "大阪市周辺の食材や大阪の粉ものを楽しめる、ゲーム内オリジナルの港の飲食店。",
           "source": "auto"
         }
       ],
@@ -10886,13 +11322,32 @@
       "nodeId": "hiroshima-airport",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-hiroshima-airport-deck",
+          "name": "広島空港 展望デッキ",
+          "category": "空港施設",
+          "access": "ターミナル内",
+          "description": "滑走路や駐機場を眺めながら、飛行機の離着陸を楽しめるゲーム内オリジナルの展望施設。",
+          "duration": 40,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "08:00",
+          "closingTime": "20:00",
+          "openingHours": "08:00〜20:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-1jhzkuz",
-          "name": "三原市の寿司店",
-          "cuisine": "寿司",
-          "description": "地域で寿司を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "空港ターミナルレストラン・軽食店",
+          "cuisine": "広島焼き・牡蠣料理",
+          "description": "三原市周辺の食材や広島焼き・牡蠣料理を楽しめる、ゲーム内オリジナルの空港内レストラン。",
           "source": "auto"
         }
       ],
@@ -10914,13 +11369,32 @@
       "nodeId": "shimonoseki-port",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-shimonoseki-port-terrace",
+          "name": "下関港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-14b7kq6",
-          "name": "下関市の蕎麦店",
-          "cuisine": "蕎麦",
-          "description": "地域で蕎麦を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "ふぐ・瓦そば",
+          "description": "下関市周辺の食材やふぐ・瓦そばを楽しめる、ゲーム内オリジナルの港の飲食店。",
           "source": "auto"
         }
       ],
@@ -11043,13 +11517,32 @@
       "nodeId": "takamatsu-port",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-takamatsu-port-terrace",
+          "name": "高松港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-1u9rsnk",
-          "name": "高松市の定食店",
-          "cuisine": "定食",
-          "description": "地域で定食を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "讃岐うどん",
+          "description": "高松市周辺の食材や讃岐うどんを楽しめる、ゲーム内オリジナルの港の飲食店。",
           "source": "auto"
         }
       ],
@@ -11172,13 +11665,32 @@
       "nodeId": "fukuoka-airport",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-fukuoka-airport-deck",
+          "name": "福岡空港 展望デッキ",
+          "category": "空港施設",
+          "access": "ターミナル内",
+          "description": "滑走路や駐機場を眺めながら、飛行機の離着陸を楽しめるゲーム内オリジナルの展望施設。",
+          "duration": 40,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "08:00",
+          "closingTime": "20:00",
+          "openingHours": "08:00〜20:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-17ncxp",
-          "name": "福岡市のうどん店",
-          "cuisine": "うどん",
-          "description": "地域でうどんを楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "空港ターミナルレストラン・軽食店",
+          "cuisine": "博多ラーメン・もつ鍋",
+          "description": "福岡市周辺の食材や博多ラーメン・もつ鍋を楽しめる、ゲーム内オリジナルの空港内レストラン。",
           "source": "auto"
         }
       ],
@@ -11200,13 +11712,32 @@
       "nodeId": "kagoshima-airport",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-kagoshima-airport-deck",
+          "name": "鹿児島空港 展望デッキ",
+          "category": "空港施設",
+          "access": "ターミナル内",
+          "description": "滑走路や駐機場を眺めながら、飛行機の離着陸を楽しめるゲーム内オリジナルの展望施設。",
+          "duration": 40,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "08:00",
+          "closingTime": "20:00",
+          "openingHours": "08:00〜20:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-1yz8zvl",
-          "name": "霧島市の洋食店",
-          "cuisine": "洋食",
-          "description": "地域で洋食を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "空港ターミナルレストラン・軽食店",
+          "cuisine": "黒豚料理・さつま揚げ",
+          "description": "霧島市周辺の食材や黒豚料理・さつま揚げを楽しめる、ゲーム内オリジナルの空港内レストラン。",
           "source": "auto"
         }
       ],
@@ -11228,13 +11759,32 @@
       "nodeId": "hakata-port",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-hakata-port-terrace",
+          "name": "博多港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-3ynjkd",
-          "name": "福岡市のうどん店",
-          "cuisine": "うどん",
-          "description": "地域でうどんを楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "博多ラーメン・もつ鍋",
+          "description": "福岡市周辺の食材や博多ラーメン・もつ鍋を楽しめる、ゲーム内オリジナルの港の飲食店。",
           "source": "auto"
         }
       ],
@@ -11256,13 +11806,32 @@
       "nodeId": "kagoshima-port",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-kagoshima-port-terrace",
+          "name": "鹿児島港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-spvtv9",
-          "name": "鹿児島市のうどん店",
-          "cuisine": "うどん",
-          "description": "地域でうどんを楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "黒豚料理・さつま揚げ",
+          "description": "鹿児島市周辺の食材や黒豚料理・さつま揚げを楽しめる、ゲーム内オリジナルの港の飲食店。",
           "source": "auto"
         }
       ],
@@ -11724,14 +12293,32 @@
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
           "category": "観光地"
+        },
+        {
+          "id": "facility-naha-airport-deck",
+          "name": "那覇空港 展望デッキ",
+          "category": "空港施設",
+          "access": "ターミナル内",
+          "description": "滑走路や駐機場を眺めながら、飛行機の離着陸を楽しめるゲーム内オリジナルの展望施設。",
+          "duration": 40,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "08:00",
+          "closingTime": "20:00",
+          "openingHours": "08:00〜20:00",
+          "priceClass": "free"
         }
       ],
       "restaurants": [
         {
           "id": "food-2t2tcb",
-          "name": "那覇市の寿司店",
-          "cuisine": "寿司",
-          "description": "地域で寿司を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "空港ターミナルレストラン・軽食店",
+          "cuisine": "沖縄そば・タコライス",
+          "description": "那覇市周辺の食材や沖縄そば・タコライスを楽しめる、ゲーム内オリジナルの空港内レストラン。",
           "source": "auto"
         }
       ],
@@ -11753,13 +12340,32 @@
       "nodeId": "naha-port",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-naha-port-terrace",
+          "name": "那覇港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-11y3wdr",
-          "name": "那覇市の中華料理店",
-          "cuisine": "中華料理",
-          "description": "地域で中華料理を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "沖縄そば・タコライス",
+          "description": "那覇市周辺の食材や沖縄そば・タコライスを楽しめる、ゲーム内オリジナルの港の飲食店。",
           "source": "auto"
         }
       ],
@@ -12360,13 +12966,32 @@
       "nodeId": "komatsu-airport",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "facility-komatsu-airport-deck",
+          "name": "小松空港 展望デッキ",
+          "category": "空港施設",
+          "access": "ターミナル内",
+          "description": "滑走路や駐機場を眺めながら、飛行機の離着陸を楽しめるゲーム内オリジナルの展望施設。",
+          "duration": 40,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "08:00",
+          "closingTime": "20:00",
+          "openingHours": "08:00〜20:00",
+          "priceClass": "free"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-1tcclgf",
-          "name": "小松市の中華料理店",
-          "cuisine": "中華料理",
-          "description": "地域で中華料理を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "空港ターミナルレストラン・軽食店",
+          "cuisine": "金沢カレー・海鮮料理",
+          "description": "小松市周辺の食材や金沢カレー・海鮮料理を楽しめる、ゲーム内オリジナルの空港内レストラン。",
           "source": "auto"
         }
       ],
@@ -15838,9 +16463,9 @@
       "restaurants": [
         {
           "id": "food-1pf6bxy",
-          "name": "敦賀市の蕎麦店",
-          "cuisine": "蕎麦",
-          "description": "地域で蕎麦を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "越前そば・海鮮料理",
+          "description": "敦賀市周辺の食材や越前そば・海鮮料理を楽しめる、ゲーム内オリジナルの港の飲食店。",
           "source": "auto"
         }
       ],
@@ -15866,9 +16491,9 @@
       "restaurants": [
         {
           "id": "food-17kp4kk",
-          "name": "高岡市・射水市のラーメン店",
-          "cuisine": "ラーメン",
-          "description": "地域でラーメンを楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "ます寿司・海鮮料理",
+          "description": "高岡市・射水市周辺の食材やます寿司・海鮮料理を楽しめる、ゲーム内オリジナルの港の飲食店。",
           "source": "auto"
         }
       ],
@@ -15894,9 +16519,9 @@
       "restaurants": [
         {
           "id": "food-i8zaf5",
-          "name": "金沢市の洋食店",
-          "cuisine": "洋食",
-          "description": "地域で洋食を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "金沢カレー・海鮮料理",
+          "description": "金沢市周辺の食材や金沢カレー・海鮮料理を楽しめる、ゲーム内オリジナルの港の飲食店。",
           "source": "auto"
         }
       ],
@@ -16781,9 +17406,9 @@
       "restaurants": [
         {
           "id": "food-1vbik4y",
-          "name": "静岡市清水区の郷土料理店",
-          "cuisine": "郷土料理",
-          "description": "地域で郷土料理を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "静岡おでん・海鮮料理",
+          "description": "静岡市清水区周辺の食材や静岡おでん・海鮮料理を楽しめる、ゲーム内オリジナルの港の飲食店。",
           "source": "auto"
         }
       ],
@@ -16809,9 +17434,9 @@
       "restaurants": [
         {
           "id": "food-h9vs3n",
-          "name": "伊豆市の寿司店",
-          "cuisine": "寿司",
-          "description": "地域で寿司を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "静岡おでん・海鮮料理",
+          "description": "伊豆市周辺の食材や静岡おでん・海鮮料理を楽しめる、ゲーム内オリジナルの港の飲食店。",
           "source": "auto"
         }
       ],
@@ -16837,9 +17462,9 @@
       "restaurants": [
         {
           "id": "food-1q6dkd4",
-          "name": "名古屋市の定食店",
-          "cuisine": "定食",
-          "description": "地域で定食を楽しめる飲食店。料理の種類に合わせて食事内容を選べる。",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "味噌カツ・きしめん",
+          "description": "名古屋市周辺の食材や味噌カツ・きしめんを楽しめる、ゲーム内オリジナルの港の飲食店。",
           "source": "auto"
         }
       ],
@@ -27241,9 +27866,35 @@
           "closingTime": "24:00",
           "openingHours": "24時間",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-goto-fukue-port-terrace",
+          "name": "五島列島・福江港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
         }
       ],
-      "restaurants": [],
+      "restaurants": [
+        {
+          "id": "food-goto-fukue-port-terminal",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "長崎ちゃんぽん・海鮮料理",
+          "description": "五島市周辺の食材や長崎ちゃんぽん・海鮮料理を楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
       "lodging": []
     },
     {
@@ -27340,9 +27991,35 @@
           "closingTime": "24:00",
           "openingHours": "24時間",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-oki-saigo-port-terrace",
+          "name": "隠岐・西郷港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
         }
       ],
-      "restaurants": [],
+      "restaurants": [
+        {
+          "id": "food-oki-saigo-port-terminal",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "出雲そば・郷土料理",
+          "description": "隠岐の島町周辺の食材や出雲そば・郷土料理を楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
       "lodging": []
     },
     {
@@ -27441,7 +28118,15 @@
           "priceClass": "free"
         }
       ],
-      "restaurants": [],
+      "restaurants": [
+        {
+          "id": "food-yonaguni-kubura-port-terminal",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "沖縄そば・タコライス",
+          "description": "与那国町周辺の食材や沖縄そば・タコライスを楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
       "lodging": []
     },
     {
@@ -28103,6 +28788,24 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-izuhara-port-terrace",
+          "name": "対馬・厳原港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
         }
       ],
       "restaurants": [
@@ -28270,6 +28973,24 @@
           "closingTime": "24:00",
           "openingHours": "24時間",
           "priceClass": "free"
+        },
+        {
+          "id": "facility-nishinoomote-port-terrace",
+          "name": "種子島・西之表港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
         }
       ],
       "restaurants": [
@@ -28312,6 +29033,816 @@
           "description": "島内観光に便利な宿。"
         }
       ]
+    },
+    {
+      "nodeId": "nagasaki-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "facility-nagasaki-port-museum",
+          "name": "長崎港 港のミュージアム",
+          "category": "ミュージアム",
+          "access": "港・ターミナル周辺",
+          "description": "港の歴史や船の文化を紹介する、ゲーム内オリジナルの展示施設。",
+          "duration": 60,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-nagasaki-port-terminal",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "長崎ちゃんぽん・海鮮料理",
+          "description": "長崎市周辺の食材や長崎ちゃんぽん・海鮮料理を楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "sakaiminato-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "facility-sakaiminato-port-terrace",
+          "name": "境港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-sakaiminato-port-terminal",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "鳥取の海鮮料理",
+          "description": "境港市周辺の食材や鳥取の海鮮料理を楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "ishigaki-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "facility-ishigaki-port-terrace",
+          "name": "石垣港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-ishigaki-port-terminal",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "沖縄そば・タコライス",
+          "description": "石垣市周辺の食材や沖縄そば・タコライスを楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "naha-tomari-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "facility-naha-tomari-port-terrace",
+          "name": "那覇・泊港（とまりん） 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-naha-tomari-port-terminal",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "沖縄そば・タコライス",
+          "description": "那覇市周辺の食材や沖縄そば・タコライスを楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "tokashiki-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-tokashiki-port-terminal",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "沖縄そば・タコライス",
+          "description": "渡嘉敷村周辺の食材や沖縄そば・タコライスを楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "aka-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-aka-port-terminal",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "沖縄そば・タコライス",
+          "description": "座間味村周辺の食材や沖縄そば・タコライスを楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "zamami-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-zamami-port-terminal",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "沖縄そば・タコライス",
+          "description": "座間味村周辺の食材や沖縄そば・タコライスを楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "kume-kanegusuku-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-kume-kanegusuku-port-terminal",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "沖縄そば・タコライス",
+          "description": "久米島町周辺の食材や沖縄そば・タコライスを楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "tonaki-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-tonaki-port-terminal",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "沖縄そば・タコライス",
+          "description": "渡名喜村周辺の食材や沖縄そば・タコライスを楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "aguni-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-aguni-port-terminal",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "沖縄そば・タコライス",
+          "description": "粟国村周辺の食材や沖縄そば・タコライスを楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "taketomi-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-taketomi-port-terminal",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "沖縄そば・タコライス",
+          "description": "竹富町周辺の食材や沖縄そば・タコライスを楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "kohama-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-kohama-port-terminal",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "沖縄そば・タコライス",
+          "description": "竹富町周辺の食材や沖縄そば・タコライスを楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "kuroshima-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-kuroshima-port-terminal",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "沖縄そば・タコライス",
+          "description": "竹富町周辺の食材や沖縄そば・タコライスを楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "hateruma-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-hateruma-port-terminal",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "沖縄そば・タコライス",
+          "description": "竹富町周辺の食材や沖縄そば・タコライスを楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "hatoma-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-hatoma-port-terminal",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "沖縄そば・タコライス",
+          "description": "竹富町周辺の食材や沖縄そば・タコライスを楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "iriomote-ohara-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-iriomote-ohara-port-terminal",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "沖縄そば・タコライス",
+          "description": "竹富町周辺の食材や沖縄そば・タコライスを楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "iriomote-uehara-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-iriomote-uehara-port-terminal",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "沖縄そば・タコライス",
+          "description": "竹富町周辺の食材や沖縄そば・タコライスを楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "azama-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-azama-port-terminal",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "沖縄そば・タコライス",
+          "description": "南城市周辺の食材や沖縄そば・タコライスを楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "kudaka-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-kudaka-port-terminal",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "沖縄そば・タコライス",
+          "description": "南城市周辺の食材や沖縄そば・タコライスを楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "motobu-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-motobu-port-terminal",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "沖縄そば・タコライス",
+          "description": "本部町周辺の食材や沖縄そば・タコライスを楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "ie-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-ie-port-terminal",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "沖縄そば・タコライス",
+          "description": "伊江村周辺の食材や沖縄そば・タコライスを楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "miyako-hirara-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-miyako-hirara-port-terminal",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "沖縄そば・タコライス",
+          "description": "宮古島市周辺の食材や沖縄そば・タコライスを楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "tarama-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-tarama-port-terminal",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "沖縄そば・タコライス",
+          "description": "多良間村周辺の食材や沖縄そば・タコライスを楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "yonago-airport",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "facility-yonago-airport-deck",
+          "name": "米子鬼太郎空港 展望デッキ",
+          "category": "空港施設",
+          "access": "ターミナル内",
+          "description": "滑走路や駐機場を眺めながら、飛行機の離着陸を楽しめるゲーム内オリジナルの展望施設。",
+          "duration": 40,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "08:00",
+          "closingTime": "20:00",
+          "openingHours": "08:00〜20:00",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-yonago-airport-terminal",
+          "name": "空港ターミナルレストラン・軽食店",
+          "cuisine": "鳥取の海鮮料理",
+          "description": "境港市周辺の食材や鳥取の海鮮料理を楽しめる、ゲーム内オリジナルの空港内レストラン。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "kochi-airport",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "facility-kochi-airport-deck",
+          "name": "高知龍馬空港 展望デッキ",
+          "category": "空港施設",
+          "access": "ターミナル内",
+          "description": "滑走路や駐機場を眺めながら、飛行機の離着陸を楽しめるゲーム内オリジナルの展望施設。",
+          "duration": 40,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "08:00",
+          "closingTime": "20:00",
+          "openingHours": "08:00〜20:00",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-kochi-airport-terminal",
+          "name": "空港ターミナルレストラン・軽食店",
+          "cuisine": "カツオ料理",
+          "description": "南国市周辺の食材やカツオ料理を楽しめる、ゲーム内オリジナルの空港内レストラン。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "tonosho-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "facility-tonosho-port-terrace",
+          "name": "土庄港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-tonosho-port-terminal",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "讃岐うどん",
+          "description": "土庄町周辺の食材や讃岐うどんを楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "takeshiba-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "facility-takeshiba-port-museum",
+          "name": "東京・竹芝客船ターミナル 港のミュージアム",
+          "category": "ミュージアム",
+          "access": "港・ターミナル周辺",
+          "description": "港の歴史や船の文化を紹介する、ゲーム内オリジナルの展示施設。",
+          "duration": 60,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-takeshiba-port-terminal",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "江戸前料理・軽食",
+          "description": "港区周辺の食材や江戸前料理・軽食を楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "hitakatsu-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [],
+      "restaurants": [
+        {
+          "id": "food-hitakatsu-port-terminal",
+          "name": "港の食堂・軽食コーナー",
+          "cuisine": "長崎ちゃんぽん・海鮮料理",
+          "description": "対馬市周辺の食材や長崎ちゃんぽん・海鮮料理を楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "maizuru-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "facility-maizuru-port-terrace",
+          "name": "舞鶴港（新日本海フェリー） 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-maizuru-port-terminal",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "京料理・軽食",
+          "description": "舞鶴市周辺の食材や京料理・軽食を楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "tomakomai-east-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "facility-tomakomai-east-port-terrace",
+          "name": "苫小牧東港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-tomakomai-east-port-terminal",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "海鮮丼・スープカレー",
+          "description": "苫小牧市周辺の食材や海鮮丼・スープカレーを楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "matsuyama-kanko-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "facility-matsuyama-kanko-port-terrace",
+          "name": "松山観光港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-matsuyama-kanko-port-terminal",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "鯛めし・じゃこ天",
+          "description": "松山市周辺の食材や鯛めし・じゃこ天を楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "kure-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "facility-kure-port-museum",
+          "name": "呉港 港のミュージアム",
+          "category": "ミュージアム",
+          "access": "港・ターミナル周辺",
+          "description": "港の歴史や船の文化を紹介する、ゲーム内オリジナルの展示施設。",
+          "duration": 60,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-kure-port-terminal",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "広島焼き・牡蠣料理",
+          "description": "呉市周辺の食材や広島焼き・牡蠣料理を楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "yawatahama-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "facility-yawatahama-port-terrace",
+          "name": "八幡浜港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-yawatahama-port-terminal",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "鯛めし・じゃこ天",
+          "description": "八幡浜市周辺の食材や鯛めし・じゃこ天を楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
+    },
+    {
+      "nodeId": "beppu-port",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "facility-beppu-port-terrace",
+          "name": "別府国際観光港 展望テラス",
+          "category": "港湾景観",
+          "access": "港・ターミナル周辺",
+          "description": "船の往来や海辺の景色を楽しめる、ゲーム内オリジナルの展望スポット。",
+          "duration": 30,
+          "cost": 0,
+          "source": "original",
+          "missionEligible": true,
+          "accessMinutes": 0,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-beppu-port-terminal",
+          "name": "港の海鮮食堂・郷土料理店",
+          "cuisine": "とり天・だんご汁",
+          "description": "別府市周辺の食材やとり天・だんご汁を楽しめる、ゲーム内オリジナルの港の飲食店。",
+          "source": "original"
+        }
+      ],
+      "lodging": []
     }
   ]
 }
