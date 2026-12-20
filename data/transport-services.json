@@ -10776,6 +10776,7 @@
       "kind": "local",
       "stops": [
         "uwajima-sta",
+        "yawatahama-sta",
         "iyo-ozu-sta",
         "matsuyama-sta"
       ],
@@ -12742,7 +12743,7 @@
       "stopoverMinutes": [
         0,
         60,
-        990,
+        120,
         0
       ]
     },
