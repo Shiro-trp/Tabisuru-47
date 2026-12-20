@@ -1834,6 +1834,8 @@ function renderDetailedTimetable(){
  // 在来線は路線系統ごとに上下ホームを分ける。特急は走行する在来線系統のホームを共用する。
  const platformLineAliases={
   "limited-azusa-route":"chuo-kanto","limited-hitachi-route":"tokyo-ueno-tokyo",
+  "narita-express":"narita-access","narita-express-shinjuku":"narita-access","narita-express-yokohama":"narita-access",
+  "sunrise-seto":"tokaido-sanyo-mainline","sunrise-izumo":"tokaido-sanyo-mainline",
   "limited-hida-route":"takayama-line","limited-inaho-route":"uetsu","limited-shirasagi-route":"tokaido-sanyo-mainline",
   "limited-thunderbird-route":"tokyo-ueno-tokyo","jr-hokuriku-mainline":"tokyo-ueno-tokyo",
   "tohoku-mainline":"tokyo-ueno-tokyo","tokaido-sanyo-mainline":"tokyo-ueno-tokyo","joban-kanto":"tokyo-ueno-tokyo",
