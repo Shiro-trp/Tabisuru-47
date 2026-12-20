@@ -1011,3 +1011,8 @@ body:has(.sub-content .prefecture-map-wrap){overflow:hidden}
 .feedback-status.is-error{color:#a33d35}
 .feedback-status.is-success{color:#286b4b}
 @media(max-width:480px){.feedback-counter{font-size:9px}.feedback-panel textarea{min-height:125px}}
+
+
+/* Clear two-hour departure wait warning and centered stamp overlay. */
+.wait-time-alert{border:1px solid #d39a45;background:#fff8e8;color:#674716;margin-bottom:14px}.wait-time-alert strong{display:block;font-size:15px}.wait-time-alert p{margin:6px 0 0;font-size:13px;line-height:1.55}.lottery-result-message{border:2px solid #b7443f;background:#fff8f6}.lottery-result-message strong{font-size:18px}
+.stamp-notice-overlay{position:fixed;inset:0;z-index:1500;display:grid;place-items:center;padding:20px;background:rgba(15,25,30,.66);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}.stamp-notice-modal{width:min(100%,440px);max-width:440px;margin:0;padding:22px;background:#fff;border:1px solid rgba(255,255,255,.75);border-radius:18px;box-shadow:0 18px 60px rgba(0,0,0,.28);animation:stamp-modal-in .28s cubic-bezier(.2,.8,.25,1) both}.stamp-notice-modal .stamp-press-wrap{width:88px;height:88px}.stamp-notice-modal .stamp-ink{width:78px;height:78px;font-size:27px}.stamp-notice-modal .stamp-notice-copy{flex:1}.stamp-notice-dismiss{width:100%;margin-top:14px}@keyframes stamp-modal-in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}@media(prefers-reduced-motion:reduce){.stamp-notice-modal{animation:none}}
