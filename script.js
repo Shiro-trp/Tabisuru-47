@@ -68,6 +68,13 @@ const subScreen = $("#sub-screen");
 const subContent = $("#sub-content");
 const settingsDialog = $("#settings-dialog");
 
+// Restore saved slider values before any BGM is started.
+["bgm","se"].forEach(key => {
+  const saved = localStorage.getItem(`tabisuru-${key}-volume`);
+  const input = $(`#${key}-volume`);
+  if (saved !== null && input) input.value = saved;
+});
+
 const audioSettings = {
   bgm: Number(localStorage.getItem("tabisuru-bgm-volume") ?? 70) / 100,
   se: Number(localStorage.getItem("tabisuru-se-volume") ?? 70) / 100
