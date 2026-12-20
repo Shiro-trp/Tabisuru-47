@@ -270,11 +270,12 @@ function checkScoreAttackDeadline(){
 
 async function renderScoreRecords(){
   await Promise.all([transportNodesReady,placesDataReady]);
-  let records=[],legacy=[];
+  let records=[],legacy=[],legacyExhausted=[];
   try{const saved=JSON.parse(localStorage.getItem("tabisuru-travel-records-v1")||"[]");records=Array.isArray(saved)?saved:[];}catch(error){}
   try{const saved=JSON.parse(localStorage.getItem(SCORE_RECORDS_KEY)||"[]");legacy=Array.isArray(saved)?saved:[];}catch(error){}
+  try{const saved=JSON.parse(localStorage.getItem("tabisuru-exhausted-trips-v1")||"[]");legacyExhausted=Array.isArray(saved)?saved:[];}catch(error){}
   const merged=new Map();
-  [...legacy,...records].forEach(record=>{if(record&&record.id)merged.set(record.id,record);});
+  [...legacy,...legacyExhausted,...records].forEach(record=>{if(record&&record.id)merged.set(record.id,record);});
   records=Array.from(merged.values()).sort((a,b)=>new Date(b.finishedAt||0)-new Date(a.finishedAt||0)).slice(0,50);
   const attractionNames=new Map(getScoreAttractionPool().map(item=>[item.id,item.name]));
   const modeOf=record=>record.mode||((record.score!==undefined)?"score":"free");
