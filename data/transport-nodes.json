@@ -6534,21 +6534,6 @@
       "source": "https://github.com/Seo-4d696b75/station_database"
     },
     {
-      "id": "rail-1190334",
-      "name": "肥後伊倉駅",
-      "type": "station",
-      "prefecture": "熊本県",
-      "city": "玉名市",
-      "region": "九州",
-      "operator": "JR九州",
-      "lines": [
-        "JR鹿児島本線(博多～八代)"
-      ],
-      "lat": 32.913233,
-      "lon": 130.586803,
-      "source": "https://github.com/Seo-4d696b75/station_database"
-    },
-    {
       "id": "rail-1190344",
       "name": "松橋駅",
       "type": "station",
@@ -6561,21 +6546,6 @@
       ],
       "lat": 32.652324,
       "lon": 130.670588,
-      "source": "https://github.com/Seo-4d696b75/station_database"
-    },
-    {
-      "id": "rail-1190339",
-      "name": "崇城大学前駅",
-      "type": "station",
-      "prefecture": "熊本県",
-      "city": "熊本市",
-      "region": "九州",
-      "operator": "JR九州",
-      "lines": [
-        "JR鹿児島本線(博多～八代)"
-      ],
-      "lat": 32.83102,
-      "lon": 130.694895,
       "source": "https://github.com/Seo-4d696b75/station_database"
     },
     {
@@ -6669,21 +6639,6 @@
       "source": "https://github.com/Seo-4d696b75/station_database"
     },
     {
-      "id": "rail-1190707",
-      "name": "市棚駅",
-      "type": "station",
-      "prefecture": "宮崎県",
-      "city": "延岡市",
-      "region": "九州",
-      "operator": "JR九州",
-      "lines": [
-        "JR日豊本線(佐伯～鹿児島中央)"
-      ],
-      "lat": 32.728336,
-      "lon": 131.710255,
-      "source": "https://github.com/Seo-4d696b75/station_database"
-    },
-    {
       "id": "rail-1190723",
       "name": "高鍋駅",
       "type": "station",
@@ -6696,36 +6651,6 @@
       ],
       "lat": 32.122866,
       "lon": 131.533927,
-      "source": "https://github.com/Seo-4d696b75/station_database"
-    },
-    {
-      "id": "rail-1190735",
-      "name": "青井岳駅",
-      "type": "station",
-      "prefecture": "宮崎県",
-      "city": "都城市",
-      "region": "九州",
-      "operator": "JR九州",
-      "lines": [
-        "JR日豊本線(佐伯～鹿児島中央)"
-      ],
-      "lat": 31.827922,
-      "lon": 131.218153,
-      "source": "https://github.com/Seo-4d696b75/station_database"
-    },
-    {
-      "id": "rail-1190742",
-      "name": "財部駅",
-      "type": "station",
-      "prefecture": "鹿児島県",
-      "city": "曽於市",
-      "region": "九州",
-      "operator": "JR九州",
-      "lines": [
-        "JR日豊本線(佐伯～鹿児島中央)"
-      ],
-      "lat": 31.728796,
-      "lon": 130.991374,
       "source": "https://github.com/Seo-4d696b75/station_database"
     },
     {
@@ -11087,9 +11012,7 @@
         "rail-1190328",
         "rail-1190329",
         "rail-1190333",
-        "rail-1190334",
         "kumamoto-sta",
-        "rail-1190339",
         "rail-1190344",
         "rail-1190349",
         "rail-101010",
@@ -11115,13 +11038,10 @@
         "rail-1190660",
         "rail-1190706",
         "rail-1190711",
-        "rail-1190707",
         "rail-1190716",
         "rail-1190723",
         "miyazaki-sta",
-        "rail-1190735",
         "rail-1190739",
-        "rail-1190742",
         "kirishima-jingu-sta",
         "kagoshima-chuo-sta"
       ],
