@@ -1352,12 +1352,14 @@ function serviceStartOffset(service) {
   const frequent=peers.filter(item=>serviceIntervalMinutes(item,0)<=base),index=frequent.findIndex(item=>item.id===service.id);
   return frequent.length>1?Math.round(base*Math.max(0,index)/frequent.length):0;
 }
-function isRouteDepartureSlotTakenByLongerService(service,departure) {
+function isRouteDepartureSlotTakenByLongerService(service,fromIndex,departure) {
   const base=routeBaseIntervalMinutes(service),peers=servicePatternPeers(service);
   return peers.some(other=>{
     const otherInterval=serviceIntervalMinutes(other,0);
     if(other.id===service.id||otherInterval<=base||otherInterval<=serviceIntervalMinutes(service,0))return false;
-    const otherOffset=other.startOffsetMinutes!==undefined&&other.startOffsetMinutes!==null&&other.startOffsetMinutes!==""?Number(other.startOffsetMinutes)||0:otherInterval-base;
+    const stopId=service.stops?.[fromIndex],otherFromIndex=(other.stops||[]).indexOf(stopId);
+    if(otherFromIndex<0)return false;
+    const otherOffset=(other.startOffsetMinutes!==undefined&&other.startOffsetMinutes!==null&&other.startOffsetMinutes!==""?Number(other.startOffsetMinutes)||0:otherInterval-base)+travelEstimate(other,0,otherFromIndex).minutes;
     const first=Math.floor(departure/1440)*1440+serviceStartMinute(other)+otherOffset,delta=departure-first;
     return delta>=0&&Math.abs(delta/otherInterval-Math.round(delta/otherInterval))<0.0001;
   });
@@ -1404,7 +1406,7 @@ function getNextDeparture(service,fromIndex,nowMinutes) {
   }else{
    const index=Math.max(0,Math.ceil((nowMinutes-first)/interval));
    let departure=first+index*interval;
-   while(departure<=last&&isRouteDepartureSlotTakenByLongerService(service,departure))departure+=interval;
+   while(departure<=last&&isRouteDepartureSlotTakenByLongerService(service,fromIndex,departure))departure+=interval;
    if(departure<=last&&departure>=nowMinutes&&getMaxServiceStopIndex(service,fromIndex,departure)>fromIndex)
     return {departure,waitMinutes:departure-nowMinutes,interval,operatingDays};
   }
