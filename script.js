@@ -587,6 +587,18 @@ $("#ranking-open").addEventListener("click",()=>renderScoreRanking());
 $("#records-open").addEventListener("click",()=>renderScoreRecords());
 $("#back-home").addEventListener("click",()=>{ if(tripInProgress){ $("#game-menu-dialog").showModal(); } else { goHome(); } });
 $("#game-menu-close").addEventListener("click",()=>$("#game-menu-dialog").close());
+const freeTripEndButton=$("#free-trip-end");
+$("#back-home").addEventListener("click",()=>{ if(freeTripEndButton)freeTripEndButton.hidden=state.mode!=="free"; if(tripInProgress){ $("#game-menu-dialog").showModal(); } else { goHome(); } });
+freeTripEndButton?.addEventListener("click",()=>{
+  $("#game-menu-dialog").close();
+  if(state.mode!=="free"||!tripInProgress)return;
+  const elapsedMinutes=Math.max(0,Number(demoGame.minutes)-360);
+  const days=Math.max(1,Math.floor(elapsedMinutes/1440)+1);
+  if(!window.confirm("この旅行を終了しますか？\n終了すると、この旅行データから再開することはできません。\n旅の記録には保存されます。"))return;
+  const record=saveCompletedTravelRecord({status:"completed",endReason:"manual",days,elapsedMinutes});
+  renderGameFrame("旅の終了",'<div class="game-panel score-result-panel"><span class="mission-tag">TRIP FINISHED</span><h2>旅行お疲れさまでした！</h2><p>旅行日数：'+record.days+'日間</p><p>訪問した観光地：'+record.visitedCount+'か所</p><p>所要時間：約'+Math.floor(record.elapsedMinutes/60)+'時間'+(record.elapsedMinutes%60)+'分</p><p>最終地点：'+escapeGameText(demoGame.station?.name||"不明")+'</p><p>残金：¥'+record.money.toLocaleString("ja-JP")+'</p><p>この旅行は終了しました。旅の記録から内容を確認できます。</p><button class="game-main-button" id="free-trip-finished-home" type="button">タイトル画面へ</button></div>',"タイトル画面へ",goHome);
+  $("#free-trip-finished-home")?.addEventListener("click",goHome);
+});
 $("#game-menu-return").addEventListener("click",()=>{ $("#game-menu-dialog").close(); if(window.confirm("タイトル画面に戻りますか？\n現在の旅行データは自動保存されます。"))goHome(); });
 $("#resume-button").addEventListener("click",()=>{startGameBgm();resumeSavedTrip();});
 $("#settings-open").addEventListener("click",()=>settingsDialog.showModal());
