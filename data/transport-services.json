@@ -9602,11 +9602,14 @@
     {
       "id": "joetsu-yuzawa-minakami-back",
       "routeId": "joetsu",
-      "name": "水上駅発・越後湯沢駅行（普通）",
+      "name": "水上駅発・長岡駅行（普通）",
       "kind": "local",
       "stops": [
         "minakami-sta",
-        "echigoyuzawa-sta"
+        "echigoyuzawa-sta",
+        "koide-sta",
+        "echigo-kawaguchi-sta",
+        "nagaoka-sta"
       ],
       "direction": "back",
       "intervalMinutes": 240
