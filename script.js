@@ -1088,9 +1088,14 @@ function findTransferRoutes(destinationId,allowedModes){
     )))continue;
     const survivors=nodeLabels.filter(item=>!dominates(next,item));
     if(survivors.length>=8){
-     survivors.sort((a,b)=>a.arrival-b.arrival||a.fare-b.fare||a.transfers-b.transfers);
-     if(survivors.every(item=>!dominates(next,item))&&next.arrival>=survivors[survivors.length-1].arrival) return;
-     survivors.pop();
+     const pool=[...survivors,next];
+     const minArrival=Math.min(...pool.map(item=>item.arrival)),maxArrival=Math.max(...pool.map(item=>item.arrival));
+     const minFare=Math.min(...pool.map(item=>item.fare)),maxFare=Math.max(...pool.map(item=>item.fare));
+     const minTransfers=Math.min(...pool.map(item=>item.transfers)),maxTransfers=Math.max(...pool.map(item=>item.transfers));
+     const score=item=>(item.arrival-minArrival)/Math.max(1,maxArrival-minArrival)+(item.fare-minFare)/Math.max(1,maxFare-minFare)+(item.transfers-minTransfers)/Math.max(1,maxTransfers-minTransfers);
+     const worst=pool.reduce((a,b)=>score(a)>=score(b)?a:b);
+     if(worst===next)return;
+     survivors.splice(survivors.indexOf(worst),1);
     }
     survivors.push(next);
     labels.set(node.id,survivors);
@@ -1098,7 +1103,15 @@ function findTransferRoutes(destinationId,allowedModes){
    }
   });
  }
- return destinations.sort((a,b)=>a.arrival-b.arrival||a.fare-b.fare||a.transfers-b.transfers).slice(0,8);
+ const ranked=[...destinations].sort((a,b)=>a.arrival-b.arrival||a.fare-b.fare||a.transfers-b.transfers);
+ if(ranked.length<=8)return ranked;
+ const chosen=[];
+ const add=route=>{if(route&&!chosen.includes(route)&&chosen.length<8)chosen.push(route);};
+ [...ranked].sort((a,b)=>a.arrival-b.arrival).slice(0,3).forEach(add);
+ [...ranked].sort((a,b)=>a.fare-b.fare||a.arrival-b.arrival).slice(0,3).forEach(add);
+ [...ranked].sort((a,b)=>a.transfers-b.transfers||a.arrival-b.arrival).slice(0,2).forEach(add);
+ ranked.forEach(add);
+ return chosen;
 }
 function renderTransferGuide(){
  const current=getCurrentNode();
