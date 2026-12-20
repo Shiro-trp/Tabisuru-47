@@ -887,7 +887,9 @@ function advanceGame(minutes,travel={}) {
   demoGame.fullnessDistanceKm=0;
 
   // 体力：1日の活動で夜に消耗しきる水準。休憩・睡眠中は体力が減らない。
-  let staminaLoad=(Number(demoGame.staminaLoad)||0)+(elapsed-sleepMinutes-staminaRecoveryMinutes)/12+waitMinutes/30+travelMinutes/20+distance/60;
+  const activeTravelMinutes=Math.max(0,travelMinutes-sleepMinutes);
+  const activeTravelRatio=travelMinutes>0?activeTravelMinutes/travelMinutes:0;
+  let staminaLoad=(Number(demoGame.staminaLoad)||0)+(elapsed-sleepMinutes-staminaRecoveryMinutes)/12+waitMinutes/30+activeTravelMinutes/20+distance*activeTravelRatio/60;
   const staminaLoss=Math.floor(staminaLoad);
   demoGame.stamina=Math.max(0,demoGame.stamina-staminaLoss);
   demoGame.staminaLoad=staminaLoad-staminaLoss;
