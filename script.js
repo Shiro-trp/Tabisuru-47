@@ -1143,7 +1143,8 @@ function launchPlannedRouteLeg(){
  const fromIndex=service?.stops.indexOf(getCurrentNode()?.id)??-1,toIndex=service?.stops.indexOf(leg.toId)??-1;
  if(!service||fromIndex<0||toIndex<=fromIndex){renderGameFrame("乗換案内",'<div class="game-panel"><p>次の区間を現在地から利用できません。経路を再検索してください。</p></div>',"拠点に戻る",renderStationScreen);return;}
  const dayEnd=Math.floor(demoGame.minutes/1440)*1440+1440;
- const departure=getNextDeparture(service,fromIndex,demoGame.minutes,dayEnd);
+ const readyTime=demoGame.minutes+(plan.currentLeg>0?5:0);
+ const departure=getNextDeparture(service,fromIndex,readyTime,dayEnd);
  if(!departure){renderGameFrame("乗換案内",'<div class="game-panel"><h2>本日の便は終了しました</h2><p>翌日の始発便は表示せず、翌日になってから経路を再検索できます。</p></div>',"拠点に戻る",renderStationScreen);return;}
  const estimate=travelEstimate(service,fromIndex,toIndex);
  confirmJourney({service,destination:transportNodes.find(node=>node.id===leg.toId),fromIndex,toIndex,...estimate,departure:departure.departure,waitMinutes:departure.waitMinutes,interval:serviceIntervalMinutes(service,fromIndex)});
