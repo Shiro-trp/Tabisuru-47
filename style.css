@@ -965,3 +965,33 @@ body:has(.sub-content .prefecture-map-wrap){overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.stamp-ink{animation:none;opacity:1;transform:rotate(-13deg)}}
 @media(max-width:380px){.stamp-notice-card{gap:10px;padding:12px}.stamp-press-wrap{width:64px;height:64px}.stamp-ink{width:58px;height:58px;font-size:20px}}
+
+
+/* Compact stamp rally and entertainment screens. */
+.stamp-reward-list{grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:6px;margin:8px 0 14px}
+.stamp-reward-list .game-panel{padding:8px 9px;min-width:0}
+.stamp-reward-list .game-panel strong{font-size:12px}
+.stamp-reward-list .game-panel p{margin:3px 0;font-size:11px;line-height:1.4}
+.stamp-reward-list .game-panel small{font-size:10px;line-height:1.35}
+.stamp-prefecture-grid{grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:5px;margin:8px 0 16px;max-height:320px;overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 2px 0}
+.stamp-prefecture-grid .game-panel{gap:3px;padding:7px 8px;min-width:0}
+.stamp-prefecture-grid .game-panel strong{font-size:11px;line-height:1.35}
+.stamp-prefecture-grid .game-panel small{font-size:9px;line-height:1.35}
+.theme-stamp-sheet{margin:12px 0 18px}
+.theme-stamp-sheet>.game-panel{margin-bottom:8px;padding:12px}
+.theme-stamp-sheet h3{margin:5px 0;font-size:17px}
+.theme-stamp-sheet h4{margin:10px 0 6px;font-size:14px}
+.theme-stamp-sheet>.game-panel>p{margin:5px 0;font-size:12px;line-height:1.5}
+.theme-stamp-sheet .stamp-prefecture-grid{max-height:250px}
+.lottery-prize-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin:7px 0 10px}
+.lottery-prize-grid .game-panel{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:8px 10px}
+.lottery-prize-grid .game-panel span{font-size:12px;font-weight:700}
+.horse-field-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:7px 0 10px}
+.horse-field-grid .game-panel{padding:8px}
+.horse-field-grid .game-panel strong{font-size:12px}
+.horse-field-grid .game-panel p{font-size:10px;line-height:1.35}
+@media(max-width:420px){
+ .stamp-reward-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stamp-prefecture-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-height:280px}
+ .horse-field-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
