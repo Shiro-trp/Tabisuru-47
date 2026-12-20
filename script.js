@@ -1950,6 +1950,19 @@ const FERRY_SEA_WAYPOINTS = {
  "azama-kudaka-ferry":[[127.82,26.16],[127.86,26.15]],
  "motobu-ie-ferry":[[127.84,26.68],[127.82,26.70]],
  "miyako-tarama-ferry":[[125.05,24.95],[124.85,24.82]],
+ "maizuru-otaru-ferry":[[135.45,35.72],[136.5,36.2],[137.65,37],[138.75,38.05],[139.75,39.25],[140.45,40.55],[140.7,41.75],[140.92,42.7]],
+ "niigata-otaru-ferry":[[139.35,38.35],[139.65,39.25],[140,40.2],[140.35,41.15],[140.65,42.05],[140.9,42.85]],
+ "takeshiba-ogasawara-ferry":[[139.55,34.75],[140.05,33.65],[140.55,32.4],[141,31.1],[141.45,29.8],[141.85,28.45],[142.1,27.55]],
+ "hakata-tsushima-izuhara-ferry":[[129.95,33.45],[129.75,33.1],[129.55,32.8]],
+ "hakata-tsushima-hitakatsu-ferry":[[130,33.6],[129.95,33.95],[129.75,34.3],[129.55,34.55]],
+ "kagoshima-tanegashima-ferry":[[130.48,31.25],[130.65,30.95],[130.9,30.78]],
+ "matsuyama-kure-ferry":[[132.85,33.9],[132.65,34.05],[132.5,34.18]],
+ "yawatahama-beppu-ferry":[[132.2,33.38],[131.95,33.32],[131.72,33.29]],
+};
+const FERRY_SEA_LEG_WAYPOINTS = {
+ "nagoya-sendai-tomakomai-ferry":[[[136.98,35.12],[138.05,36.10],[139.25,37.10],[140.45,38.10]],[[141.20,39.10],[141.40,40.20],[141.55,41.35]]],
+ "tsuruga-niigata-akita-tomakomai-ferry":[[[136.35,35.95],[137.15,36.55],[138.05,37.12],[138.82,37.55]],[[139.30,38.42],[139.60,39.30],[139.88,40.20],[140.05,41.10]],[[140.30,40.15],[140.78,40.90],[141.20,41.60],[141.55,42.20]]],
+ "naha-kerama-ferry":[[[127.55,26.20],[127.40,26.20]],[[127.32,26.22]]]
 };
 function transportMapGeoPoint(map,lon,lat){
  const paths=[...map.querySelectorAll("[data-prefecture]")];
@@ -2013,15 +2026,25 @@ function drawTransportMap(map,mode,prefecture,detailId){
   const nodes=(route.stops||[]).map(id=>transportNodes.find(n=>n.id===id)).filter(n=>n&&(!prefecture||n.prefecture===prefecture));
   if(nodes.length<2)return;
   let points=[];
-  if(mode==="ferry"&&!prefecture){
+  if(mode==="ferry"&&!prefecture&&FERRY_SEA_LEG_WAYPOINTS[route.id]){
+   const legs=FERRY_SEA_LEG_WAYPOINTS[route.id];
+   for(let legIndex=0;legIndex<nodes.length-1;legIndex++){
+    const start=transportMapPoint(map,nodes[legIndex]),finish=transportMapPoint(map,nodes[legIndex+1]);
+    if(!start||!finish)continue;
+    const segment=[start,...(legs[legIndex]||[]).map(([lon,lat])=>transportMapGeoPoint(map,lon,lat)).filter(Boolean),finish];
+    const routed=detourFerrySegments(map,segment);
+    if(points.length)routed.shift();
+    points.push(...routed);
+   }
+  }else if(mode==="ferry"&&!prefecture){
    const waypoints=FERRY_SEA_WAYPOINTS[route.id]||[];
    const first=transportMapPoint(map,nodes[0]),last=transportMapPoint(map,nodes[nodes.length-1]);
    if(first)points.push(first);
    waypoints.forEach(([lon,lat])=>{const p=transportMapGeoPoint(map,lon,lat);if(p)points.push(p);});
    if(last)points.push(last);
+   if(points.length>=2)points=detourFerrySegments(map,points);
   }else points=nodes.map(n=>transportMapPoint(map,n)).filter(Boolean);
   if(points.length<2)return;
-  if(mode==="ferry"&&!prefecture)points=detourFerrySegments(map,points);
   const line=document.createElementNS(ns,"polyline");line.setAttribute("points",points.map(p=>p.x+","+p.y).join(" "));line.setAttribute("class","transport-route-line route-"+route.type);
   const title=document.createElementNS(ns,"title");title.textContent=route.name;line.appendChild(title);layer.appendChild(line);
  });
