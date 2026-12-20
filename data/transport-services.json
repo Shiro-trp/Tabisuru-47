@@ -12258,7 +12258,6 @@
       ],
       "operatingDays": [
         0,
-        1,
         2,
         3,
         4,
@@ -12283,7 +12282,6 @@
         "maizuru-port"
       ],
       "operatingDays": [
-        0,
         1,
         2,
         3,
@@ -12310,7 +12308,6 @@
       ],
       "operatingDays": [
         0,
-        1,
         2,
         3,
         4,
@@ -12335,7 +12332,6 @@
         "niigata-port"
       ],
       "operatingDays": [
-        0,
         1,
         2,
         3,
@@ -12362,19 +12358,16 @@
       ],
       "operatingDays": [
         0,
-        1,
         2,
-        3,
         4,
-        5,
         6
       ],
-      "departureTimes": [],
+      "departureTimes": [
+        "11:00"
+      ],
       "travelMinutesByLeg": [
         1440
-      ],
-      "intervalMinutes": 2880,
-      "startOffsetMinutes": 360
+      ]
     },
     {
       "id": "takeshiba-ogasawara-back",
@@ -12388,19 +12381,16 @@
       ],
       "operatingDays": [
         0,
-        1,
         2,
-        3,
         4,
-        5,
         6
       ],
-      "departureTimes": [],
+      "departureTimes": [
+        "15:00"
+      ],
       "travelMinutesByLeg": [
         1440
-      ],
-      "intervalMinutes": 2880,
-      "startOffsetMinutes": 600
+      ]
     },
     {
       "id": "hakata-tsushima-izuhara-out",
