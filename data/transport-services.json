@@ -1,6 +1,6 @@
 {
-  "version": 14,
-  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。 離島フェリーターミナルへの接続バスおよび宮古〜多良間航路を追加。 広島・福岡ハブ空港を中心に航空便を整理し、快速エアポート・鳴門方面直通列車・神戸〜鳴門高速バス・小豆島フェリーを追加。 快速エアポート・鳴門線直通・神戸三宮〜高速鳴門バス・小豆島土庄港フェリーの停車駅を実際の接続に合わせて修正。 成田線・成田エクスプレスと成田空港ハブ発着の国内線を追加。 成田エクスプレスの新宿・横浜方面直通系統を追加し、旧重複アクセス経路を整理。 列車種別を普通・快速・新快速・快速エアポート・特急・寝台特急・新幹線に整理し、区間運転は普通列車として統合。サンライズ瀬戸・出雲を唯一の夜行列車として追加。 新幹線は各駅・準速達・速達の3タイプに分類し、路線・区間別の運行間隔と停車パターンを設定。東海道・山陽新幹線は新大阪を境に区間別本数を管理。 同一区間の列車種別は発車オフセットを設定し、同時刻への集中を抑制。 秋田・山形・北海道・西九州新幹線にも種別と運行サービスを追加。 山陽新幹線の各駅タイプは新大阪〜博多間で60分間隔を基本とする。 小笠原・対馬・種子島・松山〜呉・八幡浜〜別府と新日本海フェリー主要航路を追加。長距離船はtravelMinutesByLegとstopoverMinutesで所要時間・寄港時間を管理。 種子島フェリーはプリンセスわかさの鹿児島08:40発・西之表12:10着／西之表13:45発・鹿児島17:25着を採用。 沖縄本島から安座真港・本部港へのアクセスバスを追加。 小浜線の運行区間を東舞鶴駅まで延長。 東舞鶴駅〜西舞鶴駅の市内連絡バスを追加し、舞鶴港方面への接続を補完。 全国の同一路線・同一始発駅で行先が分かれる列車は、原則として短距離3本＋長距離直通1本の4本サイクルに統一。 東京・大宮・高崎・福島・盛岡の新幹線ホームを駅別に再編。はやぶさ＋こまち、やまびこ＋つばさの併結運転を発車案内に反映。",
+  "version": 15,
+  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。 離島フェリーターミナルへの接続バスおよび宮古〜多良間航路を追加。 広島・福岡ハブ空港を中心に航空便を整理し、快速エアポート・鳴門方面直通列車・神戸〜鳴門高速バス・小豆島フェリーを追加。 快速エアポート・鳴門線直通・神戸三宮〜高速鳴門バス・小豆島土庄港フェリーの停車駅を実際の接続に合わせて修正。 成田線・成田エクスプレスと成田空港ハブ発着の国内線を追加。 成田エクスプレスの新宿・横浜方面直通系統を追加し、旧重複アクセス経路を整理。 列車種別を普通・快速・新快速・快速エアポート・特急・寝台特急・新幹線に整理し、区間運転は普通列車として統合。サンライズ瀬戸・出雲を唯一の夜行列車として追加。 新幹線は各駅・準速達・速達の3タイプに分類し、路線・区間別の運行間隔と停車パターンを設定。東海道・山陽新幹線は新大阪を境に区間別本数を管理。 同一区間の列車種別は発車オフセットを設定し、同時刻への集中を抑制。 秋田・山形・北海道・西九州新幹線にも種別と運行サービスを追加。 山陽新幹線の各駅タイプは新大阪〜博多間で60分間隔を基本とする。 小笠原・対馬・種子島・松山〜呉・八幡浜〜別府と新日本海フェリー主要航路を追加。長距離船はtravelMinutesByLegとstopoverMinutesで所要時間・寄港時間を管理。 種子島フェリーはプリンセスわかさの鹿児島08:40発・西之表12:10着／西之表13:45発・鹿児島17:25着を採用。 沖縄本島から安座真港・本部港へのアクセスバスを追加。 小浜線の運行区間を東舞鶴駅まで延長。 東舞鶴駅〜西舞鶴駅の市内連絡バスを追加し、舞鶴港方面への接続を補完。 全国の同一路線・同一始発駅で行先が分かれる列車は、原則として短距離3本＋長距離直通1本の4本サイクルに統一。 東京・大宮・高崎・福島・盛岡の新幹線ホームを駅別に再編。はやぶさ＋こまち、やまびこ＋つばさの併結運転を発車案内に反映。 在来線普通列車は都市圏外の県境を基本的に運転区間の境界として分割。サンライズ・成田エクスプレスの連結表示を追加。",
   "services": [
     {
       "id": "shinetsu-out-local",
@@ -71,36 +71,60 @@
       "direction": "back"
     },
     {
-      "id": "uetsu-out-local",
+      "id": "uetsu-out-local-pref-1",
       "routeId": "uetsu",
-      "name": "新津駅発・酒田駅行（普通）",
+      "name": "新津駅発・あつみ温泉駅行（普通）",
       "kind": "local",
       "stops": [
         "niitsu-sta",
         "shibata-sta",
         "murakami-sta",
+        "rail-1121425"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 180
+    },
+    {
+      "id": "uetsu-out-local-pref-2",
+      "routeId": "uetsu",
+      "name": "あつみ温泉駅発・酒田駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1121425",
         "tsuruoka-sta",
         "sakata-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 240,
-      "startOffsetMinutes": 180
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 339
     },
     {
-      "id": "uetsu-back-local",
+      "id": "uetsu-back-local-pref-1",
       "routeId": "uetsu",
-      "name": "酒田駅発・新津駅行（普通）",
+      "name": "酒田駅発・村上駅行（普通）",
       "kind": "local",
       "stops": [
         "sakata-sta",
         "tsuruoka-sta",
         "rail-1121425",
+        "murakami-sta"
+      ],
+      "direction": "back",
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "uetsu-back-local-pref-2",
+      "routeId": "uetsu",
+      "name": "村上駅発・新津駅行（普通）",
+      "kind": "local",
+      "stops": [
         "murakami-sta",
         "shibata-sta",
         "niitsu-sta"
       ],
-      "direction": "back"
+      "direction": "back",
+      "startOffsetMinutes": 142
     },
     {
       "id": "uetsu-short-out",
@@ -118,34 +142,58 @@
       "startOffsetMinutes": 0
     },
     {
-      "id": "banetsusai-out-local",
+      "id": "banetsusai-out-local-pref-1",
       "routeId": "banetsusai",
-      "name": "新津駅発・郡山駅行（普通）",
+      "name": "新津駅発・会津若松駅行（普通）",
       "kind": "local",
       "stops": [
         "niitsu-sta",
         "rail-1122624",
         "tsugawa-sta",
+        "aizuwakamatsu-sta"
+      ],
+      "direction": "out",
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "banetsusai-out-local-pref-2",
+      "routeId": "banetsusai",
+      "name": "会津若松駅発・郡山駅行（普通）",
+      "kind": "local",
+      "stops": [
         "aizuwakamatsu-sta",
         "inawashiro-sta",
         "koriyama-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "startOffsetMinutes": 126
     },
     {
-      "id": "banetsusai-back-local",
+      "id": "banetsusai-back-local-pref-1",
       "routeId": "banetsusai",
-      "name": "郡山駅発・新津駅行（普通）",
+      "name": "郡山駅発・津川駅行（普通）",
       "kind": "local",
       "stops": [
         "koriyama-sta",
         "inawashiro-sta",
         "aizuwakamatsu-sta",
+        "tsugawa-sta"
+      ],
+      "direction": "back",
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "banetsusai-back-local-pref-2",
+      "routeId": "banetsusai",
+      "name": "津川駅発・新津駅行（普通）",
+      "kind": "local",
+      "stops": [
         "tsugawa-sta",
         "rail-1122624",
         "niitsu-sta"
       ],
-      "direction": "back"
+      "direction": "back",
+      "startOffsetMinutes": 142
     },
     {
       "id": "yahiko-out-local",
@@ -196,32 +244,56 @@
       "direction": "back"
     },
     {
-      "id": "iiyama-out-local",
+      "id": "iiyama-out-local-pref-1",
       "routeId": "iiyama",
-      "name": "越後川口駅発・長野駅行（普通）",
+      "name": "越後川口駅発・飯山駅行（普通）",
       "kind": "local",
       "stops": [
         "echigo-kawaguchi-sta",
         "tokamachi-sta",
+        "iiyama-sta"
+      ],
+      "direction": "out",
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "iiyama-out-local-pref-2",
+      "routeId": "iiyama",
+      "name": "飯山駅発・長野駅行（普通）",
+      "kind": "local",
+      "stops": [
         "iiyama-sta",
         "togari-nozawaonsen-sta",
         "nagano-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "startOffsetMinutes": 102
     },
     {
-      "id": "iiyama-back-local",
+      "id": "iiyama-back-local-pref-1",
       "routeId": "iiyama",
-      "name": "長野駅発・越後川口駅行（普通）",
+      "name": "長野駅発・十日町駅行（普通）",
       "kind": "local",
       "stops": [
         "nagano-sta",
         "togari-nozawaonsen-sta",
         "iiyama-sta",
+        "tokamachi-sta"
+      ],
+      "direction": "back",
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "iiyama-back-local-pref-2",
+      "routeId": "iiyama",
+      "name": "十日町駅発・越後川口駅行（普通）",
+      "kind": "local",
+      "stops": [
         "tokamachi-sta",
         "echigo-kawaguchi-sta"
       ],
-      "direction": "back"
+      "direction": "back",
+      "startOffsetMinutes": 143
     },
     {
       "id": "myoko-haneuma-out-local",
@@ -589,23 +661,35 @@
       "direction": "out"
     },
     {
-      "id": "ou-mainline-short-out",
+      "id": "ou-mainline-short-out-pref-1",
       "routeId": "ou-mainline",
-      "name": "青森駅発・大曲駅行（普通）",
+      "name": "青森駅発・大館駅行（普通）",
       "kind": "local",
       "stops": [
         "aomori-sta",
         "shin-aomori-sta",
         "hirosaki-sta",
         "kawabe-sta",
+        "odate-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 180
+    },
+    {
+      "id": "ou-mainline-short-out-pref-2",
+      "routeId": "ou-mainline",
+      "name": "大館駅発・大曲駅行（普通）",
+      "kind": "local",
+      "stops": [
         "odate-sta",
         "rail-1120241",
         "akita-sta",
         "omagari-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 240,
-      "startOffsetMinutes": 180
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 317
     },
     {
       "id": "hachinohe-line-out-local",
@@ -798,32 +882,56 @@
       "direction": "back"
     },
     {
-      "id": "rikuu-east-out-local",
+      "id": "rikuu-east-out-local-pref-1",
       "routeId": "rikuu-east",
-      "name": "古川駅発・新庄駅行（普通）",
+      "name": "古川駅発・赤倉温泉駅行（普通）",
       "kind": "local",
       "stops": [
         "furukawa-sta",
         "naruko-onsen-sta",
+        "rail-1122118"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 180
+    },
+    {
+      "id": "rikuu-east-out-local-pref-2",
+      "routeId": "rikuu-east",
+      "name": "赤倉温泉駅発・新庄駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1122118",
         "shinjo-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 240,
-      "startOffsetMinutes": 180
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 252
     },
     {
-      "id": "rikuu-east-back-local",
+      "id": "rikuu-east-back-local-pref-1",
       "routeId": "rikuu-east",
-      "name": "新庄駅発・古川駅行（普通）",
+      "name": "新庄駅発・鳴子温泉駅行（普通）",
       "kind": "local",
       "stops": [
         "shinjo-sta",
         "rail-1122118",
+        "naruko-onsen-sta"
+      ],
+      "direction": "back",
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "rikuu-east-back-local-pref-2",
+      "routeId": "rikuu-east",
+      "name": "鳴子温泉駅発・古川駅行（普通）",
+      "kind": "local",
+      "stops": [
         "naruko-onsen-sta",
         "furukawa-sta"
       ],
-      "direction": "back"
+      "direction": "back",
+      "startOffsetMinutes": 62
     },
     {
       "id": "rikuu-east-short-out",
@@ -862,32 +970,56 @@
       "direction": "back"
     },
     {
-      "id": "uetsu-tohoku-out-local",
+      "id": "uetsu-tohoku-out-local-pref-1",
       "routeId": "uetsu",
-      "name": "秋田駅発・鶴岡駅行（普通）",
+      "name": "秋田駅発・酒田駅行（普通）",
       "kind": "local",
       "stops": [
         "akita-sta",
         "rail-1121450",
+        "sakata-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 180
+    },
+    {
+      "id": "uetsu-tohoku-out-local-pref-2",
+      "routeId": "uetsu",
+      "name": "酒田駅発・鶴岡駅行（普通）",
+      "kind": "local",
+      "stops": [
         "sakata-sta",
         "tsuruoka-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 240,
-      "startOffsetMinutes": 180
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 320
     },
     {
-      "id": "uetsu-tohoku-back-local",
+      "id": "uetsu-tohoku-back-local-pref-1",
       "routeId": "uetsu",
-      "name": "鶴岡駅発・秋田駅行（普通）",
+      "name": "鶴岡駅発・羽後本荘駅行（普通）",
       "kind": "local",
       "stops": [
         "tsuruoka-sta",
         "sakata-sta",
+        "rail-1121450"
+      ],
+      "direction": "back",
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "uetsu-tohoku-back-local-pref-2",
+      "routeId": "uetsu",
+      "name": "羽後本荘駅発・秋田駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1121450",
         "akita-sta"
       ],
-      "direction": "back"
+      "direction": "back",
+      "startOffsetMinutes": 116
     },
     {
       "id": "uetsu-tohoku-short-out",
@@ -1022,59 +1154,118 @@
       "direction": "back"
     },
     {
-      "id": "chuo-kanto-short-out",
+      "id": "chuo-kanto-short-out-pref-1",
       "routeId": "chuo-kanto",
-      "name": "東京駅発・石和温泉駅行（普通）",
+      "name": "東京駅発・相模湖駅行（普通）",
       "kind": "local",
       "stops": [
         "tokyo-sta",
         "shinjuku-sta",
         "hachioji-sta",
-        "rail-1131113",
-        "otsuki-sta",
-        "rail-1131129"
+        "rail-1131113"
       ],
       "direction": "out",
       "intervalMinutes": 120,
       "startOffsetMinutes": 90
     },
     {
-      "id": "joban-kanto-out-local",
+      "id": "chuo-kanto-short-out-pref-2",
+      "routeId": "chuo-kanto",
+      "name": "相模湖駅発・石和温泉駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "rail-1131113",
+        "otsuki-sta",
+        "rail-1131129"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 179
+    },
+    {
+      "id": "joban-kanto-out-local-pref-1",
       "routeId": "joban-kanto",
-      "name": "東京駅発・日立駅行（普通）",
+      "name": "東京駅発・柏駅行（普通）",
       "kind": "local",
       "stops": [
         "tokyo-sta",
         "ueno-sta",
         "kitasenju-sta",
+        "kashiwa-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 180
+    },
+    {
+      "id": "joban-kanto-out-local-pref-2",
+      "routeId": "joban-kanto",
+      "name": "柏駅発・取手駅行（普通）",
+      "kind": "local",
+      "stops": [
         "kashiwa-sta",
         "abiko-sta",
+        "toride-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 233
+    },
+    {
+      "id": "joban-kanto-out-local-pref-3",
+      "routeId": "joban-kanto",
+      "name": "取手駅発・日立駅行（普通）",
+      "kind": "local",
+      "stops": [
         "toride-sta",
         "tsuchiura-sta",
         "mito-sta",
         "hitachi-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 240,
-      "startOffsetMinutes": 180
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 252
     },
     {
-      "id": "joban-kanto-back-local",
+      "id": "joban-kanto-back-local-pref-1",
       "routeId": "joban-kanto",
-      "name": "日立駅発・東京駅行（普通）",
+      "name": "日立駅発・我孫子駅行（普通）",
       "kind": "local",
       "stops": [
         "hitachi-sta",
         "mito-sta",
         "tsuchiura-sta",
         "toride-sta",
+        "abiko-sta"
+      ],
+      "direction": "back",
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "joban-kanto-back-local-pref-2",
+      "routeId": "joban-kanto",
+      "name": "我孫子駅発・北千住駅行（普通）",
+      "kind": "local",
+      "stops": [
         "abiko-sta",
         "kashiwa-sta",
+        "kitasenju-sta"
+      ],
+      "direction": "back",
+      "startOffsetMinutes": 156
+    },
+    {
+      "id": "joban-kanto-back-local-pref-3",
+      "routeId": "joban-kanto",
+      "name": "北千住駅発・東京駅行（普通）",
+      "kind": "local",
+      "stops": [
         "kitasenju-sta",
         "ueno-sta",
         "tokyo-sta"
       ],
-      "direction": "back"
+      "direction": "back",
+      "startOffsetMinutes": 194
     },
     {
       "id": "joban-kanto-short-out",
@@ -1093,32 +1284,56 @@
       "startOffsetMinutes": 0
     },
     {
-      "id": "tsukuba-express-out-local",
+      "id": "tsukuba-express-out-local-pref-1",
       "routeId": "tsukuba-express",
-      "name": "秋葉原駅発・つくば駅行（普通）",
+      "name": "秋葉原駅発・流山おおたかの森駅行（普通）",
       "kind": "local",
       "stops": [
         "akihabara-sta",
         "kitasenju-sta",
+        "nagareyama-otakanomori-sta"
+      ],
+      "direction": "out",
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "tsukuba-express-out-local-pref-2",
+      "routeId": "tsukuba-express",
+      "name": "流山おおたかの森駅発・つくば駅行（普通）",
+      "kind": "local",
+      "stops": [
         "nagareyama-otakanomori-sta",
         "moriya-sta",
         "tsukuba-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "startOffsetMinutes": 44
     },
     {
-      "id": "tsukuba-express-back-local",
+      "id": "tsukuba-express-back-local-pref-1",
       "routeId": "tsukuba-express",
-      "name": "つくば駅発・秋葉原駅行（普通）",
+      "name": "つくば駅発・流山おおたかの森駅行（普通）",
       "kind": "local",
       "stops": [
         "tsukuba-sta",
         "moriya-sta",
+        "nagareyama-otakanomori-sta"
+      ],
+      "direction": "back",
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "tsukuba-express-back-local-pref-2",
+      "routeId": "tsukuba-express",
+      "name": "流山おおたかの森駅発・秋葉原駅行（普通）",
+      "kind": "local",
+      "stops": [
         "nagareyama-otakanomori-sta",
         "kitasenju-sta",
         "akihabara-sta"
       ],
-      "direction": "back"
+      "direction": "back",
+      "startOffsetMinutes": 52
     },
     {
       "id": "takasaki-line-out-local",
@@ -1338,20 +1553,44 @@
       "startOffsetMinutes": 0
     },
     {
-      "id": "sanin-line-short-out",
+      "id": "sanin-line-short-out-pref-1",
       "routeId": "sanin-line",
-      "name": "京都駅発・安来駅行（普通）",
+      "name": "京都駅発・和田山駅行（普通）",
       "kind": "local",
       "stops": [
         "kyoto-sta",
         "kameoka-sta",
         "rail-1161514",
+        "rail-1161519"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 180
+    },
+    {
+      "id": "sanin-line-short-out-pref-2",
+      "routeId": "sanin-line",
+      "name": "和田山駅発・鳥取駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1161519",
         "rail-1161521",
         "toyooka-sta",
         "rail-1161603",
         "rail-1161608",
         "rail-1161612",
+        "tottori-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 325
+    },
+    {
+      "id": "sanin-line-short-out-pref-3",
+      "routeId": "sanin-line",
+      "name": "鳥取駅発・安来駅行（普通）",
+      "kind": "local",
+      "stops": [
         "tottori-sta",
         "kurayoshi-sta",
         "rail-1161630",
@@ -1359,8 +1598,8 @@
         "rail-1170102"
       ],
       "direction": "out",
-      "intervalMinutes": 240,
-      "startOffsetMinutes": 180
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 471
     },
     {
       "id": "hakubi-line-out-local",
@@ -1413,34 +1652,58 @@
       "direction": "back"
     },
     {
-      "id": "kotoku-line-out-local",
+      "id": "kotoku-line-out-local-pref-1",
       "routeId": "kotoku-line",
-      "name": "高松駅発・徳島駅行（普通）",
+      "name": "高松駅発・板野駅行（普通）",
       "kind": "local",
       "stops": [
         "takamatsu-sta",
         "rail-1180214",
+        "rail-1180222"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 180
+    },
+    {
+      "id": "kotoku-line-out-local-pref-2",
+      "routeId": "kotoku-line",
+      "name": "板野駅発・徳島駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1180222",
         "rail-1180225",
         "tokushima-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 240,
-      "startOffsetMinutes": 180
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 255
     },
     {
-      "id": "kotoku-line-back-local",
+      "id": "kotoku-line-back-local-pref-1",
       "routeId": "kotoku-line",
-      "name": "徳島駅発・高松駅行（普通）",
+      "name": "徳島駅発・讃岐津田駅行（普通）",
       "kind": "local",
       "stops": [
         "tokushima-sta",
         "rail-1180225",
         "rail-1180222",
+        "rail-1180214"
+      ],
+      "direction": "back",
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "kotoku-line-back-local-pref-2",
+      "routeId": "kotoku-line",
+      "name": "讃岐津田駅発・高松駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1180214",
         "takamatsu-sta"
       ],
-      "direction": "back"
+      "direction": "back",
+      "startOffsetMinutes": 71
     },
     {
       "id": "kotoku-line-short-out",
@@ -1457,9 +1720,9 @@
       "startOffsetMinutes": 0
     },
     {
-      "id": "yosan-line-short-out",
+      "id": "yosan-line-short-out-pref-1",
       "routeId": "yosan-line",
-      "name": "高松駅発・新居浜駅行（普通）",
+      "name": "高松駅発・川之江駅行（普通）",
       "kind": "local",
       "stops": [
         "takamatsu-sta",
@@ -1467,12 +1730,24 @@
         "marugame-sta",
         "tadotsu-sta",
         "rail-1180621",
+        "rail-1180624"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 180
+    },
+    {
+      "id": "yosan-line-short-out-pref-2",
+      "routeId": "yosan-line",
+      "name": "川之江駅発・新居浜駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1180624",
         "rail-1180631"
       ],
       "direction": "out",
-      "intervalMinutes": 240,
-      "startOffsetMinutes": 180
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 286
     },
     {
       "id": "dosan-line-short-out",
@@ -1491,9 +1766,9 @@
       "startOffsetMinutes": 180
     },
     {
-      "id": "kagoshima-mainline-short-out",
+      "id": "kagoshima-mainline-short-out-pref-1",
       "routeId": "kagoshima-mainline",
-      "name": "門司港駅発・玉名駅行（普通）",
+      "name": "門司港駅発・基山駅行（普通）",
       "kind": "local",
       "stops": [
         "rail-1190202",
@@ -1501,58 +1776,152 @@
         "kurosaki-sta",
         "orio-sta",
         "hakata-sta",
+        "rail-1190313"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 90
+    },
+    {
+      "id": "kagoshima-mainline-short-out-pref-2",
+      "routeId": "kagoshima-mainline",
+      "name": "基山駅発・久留米駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1190313",
         "tosu-sta",
+        "kurume-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 233
+    },
+    {
+      "id": "kagoshima-mainline-short-out-pref-3",
+      "routeId": "kagoshima-mainline",
+      "name": "久留米駅発・荒尾（熊本）駅行（普通）",
+      "kind": "local",
+      "stops": [
         "kurume-sta",
         "rail-1190328",
+        "rail-1190329"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 256
+    },
+    {
+      "id": "kagoshima-mainline-short-out-pref-4",
+      "routeId": "kagoshima-mainline",
+      "name": "荒尾（熊本）駅発・玉名駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1190329",
         "rail-1190333"
       ],
       "direction": "out",
       "intervalMinutes": 120,
-      "startOffsetMinutes": 90
+      "startOffsetMinutes": 313
     },
     {
-      "id": "nippo-line-out-local",
+      "id": "nippo-line-out-local-pref-1",
       "routeId": "nippo-line",
-      "name": "小倉駅発・鹿児島中央駅行（普通）",
+      "name": "小倉駅発・豊前善光寺駅行（普通）",
       "kind": "local",
       "stops": [
         "kokura-sta",
         "yukuhashi-sta",
-        "rail-1190626",
-        "rail-1190629",
-        "rail-1190632",
-        "beppu-sta",
-        "oita-sta",
-        "rail-1190657",
-        "rail-1190660",
-        "rail-1190706",
-        "rail-1190711",
-        "rail-1190716",
-        "rail-1190723",
-        "miyazaki-sta",
-        "rail-1190739",
-        "kirishima-jingu-sta",
-        "kagoshima-chuo-sta"
+        "rail-1190626"
       ],
       "direction": "out",
       "intervalMinutes": 120,
       "startOffsetMinutes": 90
     },
     {
-      "id": "nippo-line-back-local",
+      "id": "nippo-line-out-local-pref-2",
       "routeId": "nippo-line",
-      "name": "鹿児島中央駅発・小倉駅行（普通）",
+      "name": "豊前善光寺駅発・延岡駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "rail-1190626",
+        "rail-1190629",
+        "rail-1190632",
+        "beppu-sta",
+        "oita-sta",
+        "rail-1190657",
+        "rail-1190660",
+        "rail-1190706",
+        "rail-1190711"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 180
+    },
+    {
+      "id": "nippo-line-out-local-pref-3",
+      "routeId": "nippo-line",
+      "name": "延岡駅発・霧島神宮駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "rail-1190711",
+        "rail-1190716",
+        "rail-1190723",
+        "miyazaki-sta",
+        "rail-1190739",
+        "kirishima-jingu-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 408
+    },
+    {
+      "id": "nippo-line-out-local-pref-4",
+      "routeId": "nippo-line",
+      "name": "霧島神宮駅発・鹿児島中央駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "kirishima-jingu-sta",
+        "kagoshima-chuo-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 621
+    },
+    {
+      "id": "nippo-line-back-local-pref-1",
+      "routeId": "nippo-line",
+      "name": "鹿児島中央駅発・都城駅行（普通）",
       "kind": "local",
       "stops": [
         "kagoshima-chuo-sta",
         "kirishima-jingu-sta",
+        "rail-1190739"
+      ],
+      "direction": "back",
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "nippo-line-back-local-pref-2",
+      "routeId": "nippo-line",
+      "name": "都城駅発・宗太郎駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1190739",
         "miyazaki-sta",
         "rail-1190723",
         "rail-1190716",
         "rail-1190711",
+        "rail-1190706"
+      ],
+      "direction": "back",
+      "startOffsetMinutes": 98
+    },
+    {
+      "id": "nippo-line-back-local-pref-3",
+      "routeId": "nippo-line",
+      "name": "宗太郎駅発・行橋駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1190706",
         "rail-1190660",
         "rail-1190657",
@@ -1561,19 +1930,43 @@
         "rail-1190632",
         "rail-1190629",
         "rail-1190626",
+        "yukuhashi-sta"
+      ],
+      "direction": "back",
+      "startOffsetMinutes": 309
+    },
+    {
+      "id": "nippo-line-back-local-pref-4",
+      "routeId": "nippo-line",
+      "name": "行橋駅発・小倉駅行（普通）",
+      "kind": "local",
+      "stops": [
         "yukuhashi-sta",
         "kokura-sta"
       ],
-      "direction": "back"
+      "direction": "back",
+      "startOffsetMinutes": 558
     },
     {
-      "id": "nippo-line-short-out",
+      "id": "nippo-line-short-out-pref-1",
       "routeId": "nippo-line",
-      "name": "小倉駅発・延岡駅行（普通）",
+      "name": "小倉駅発・豊前善光寺駅行（普通）",
       "kind": "local",
       "stops": [
         "kokura-sta",
         "yukuhashi-sta",
+        "rail-1190626"
+      ],
+      "direction": "out",
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "nippo-line-short-out-pref-2",
+      "routeId": "nippo-line",
+      "name": "豊前善光寺駅発・延岡駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1190626",
         "rail-1190629",
         "rail-1190632",
@@ -1586,39 +1979,63 @@
       ],
       "direction": "out",
       "intervalMinutes": 30,
-      "startOffsetMinutes": 0
+      "startOffsetMinutes": 90
     },
     {
-      "id": "hohi-line-out-local",
+      "id": "hohi-line-out-local-pref-1",
       "routeId": "hohi-line",
-      "name": "熊本駅発・大分駅行（普通）",
+      "name": "熊本駅発・豊後荻駅行（普通）",
       "kind": "local",
       "stops": [
         "kumamoto-sta",
         "aso-sta",
         "rail-1192322",
+        "rail-1192323"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 180
+    },
+    {
+      "id": "hohi-line-out-local-pref-2",
+      "routeId": "hohi-line",
+      "name": "豊後荻駅発・大分駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1192323",
         "rail-1192329",
         "oita-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 240,
-      "startOffsetMinutes": 180
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 279
     },
     {
-      "id": "hohi-line-back-local",
+      "id": "hohi-line-back-local-pref-1",
       "routeId": "hohi-line",
-      "name": "大分駅発・熊本駅行（普通）",
+      "name": "大分駅発・滝水駅行（普通）",
       "kind": "local",
       "stops": [
         "oita-sta",
         "rail-1192329",
         "rail-1192323",
+        "rail-1192322"
+      ],
+      "direction": "back",
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "hohi-line-back-local-pref-2",
+      "routeId": "hohi-line",
+      "name": "滝水駅発・熊本駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1192322",
         "aso-sta",
         "kumamoto-sta"
       ],
-      "direction": "back"
+      "direction": "back",
+      "startOffsetMinutes": 99
     },
     {
       "id": "hohi-line-short-out",
@@ -1636,9 +2053,9 @@
       "startOffsetMinutes": 0
     },
     {
-      "id": "nagasaki-line-out-local",
+      "id": "nagasaki-line-out-local-pref-1",
       "routeId": "nagasaki-line",
-      "name": "鳥栖駅発・長崎駅行（普通）",
+      "name": "鳥栖駅発・湯江駅行（普通）",
       "kind": "local",
       "stops": [
         "tosu-sta",
@@ -1646,6 +2063,18 @@
         "saga-sta",
         "rail-1190516",
         "rail-1190520",
+        "rail-1190523"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 180
+    },
+    {
+      "id": "nagasaki-line-out-local-pref-2",
+      "routeId": "nagasaki-line",
+      "name": "湯江駅発・長崎駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1190523",
         "rail-101204",
         "rail-1190534",
@@ -1654,13 +2083,13 @@
         "nagasaki-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 240,
-      "startOffsetMinutes": 180
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 305
     },
     {
-      "id": "nagasaki-line-back-local",
+      "id": "nagasaki-line-back-local-pref-1",
       "routeId": "nagasaki-line",
-      "name": "長崎駅発・鳥栖駅行（普通）",
+      "name": "長崎駅発・肥前大浦駅行（普通）",
       "kind": "local",
       "stops": [
         "nagasaki-sta",
@@ -1669,13 +2098,25 @@
         "rail-1190534",
         "rail-101204",
         "rail-1190523",
+        "rail-1190520"
+      ],
+      "direction": "back",
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "nagasaki-line-back-local-pref-2",
+      "routeId": "nagasaki-line",
+      "name": "肥前大浦駅発・鳥栖駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1190520",
         "rail-1190516",
         "saga-sta",
         "rail-1190504",
         "tosu-sta"
       ],
-      "direction": "back"
+      "direction": "back",
+      "startOffsetMinutes": 97
     },
     {
       "id": "nagasaki-line-short-out",
@@ -1695,36 +2136,60 @@
       "startOffsetMinutes": 0
     },
     {
-      "id": "sasebo-line-out-local",
+      "id": "sasebo-line-out-local-pref-1",
       "routeId": "sasebo-line",
-      "name": "江北（佐賀）駅発・佐世保駅行（普通）",
+      "name": "江北（佐賀）駅発・三河内駅行（普通）",
       "kind": "local",
       "stops": [
         "rail-1190512",
         "takeo-onsen-sta",
         "rail-1191809",
+        "rail-1191810"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 180
+    },
+    {
+      "id": "sasebo-line-out-local-pref-2",
+      "routeId": "sasebo-line",
+      "name": "三河内駅発・佐世保駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1191810",
         "rail-1191811",
         "sasebo-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 240,
-      "startOffsetMinutes": 180
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 239
     },
     {
-      "id": "sasebo-line-back-local",
+      "id": "sasebo-line-back-local-pref-1",
       "routeId": "sasebo-line",
-      "name": "佐世保駅発・江北（佐賀）駅行（普通）",
+      "name": "佐世保駅発・有田駅行（普通）",
       "kind": "local",
       "stops": [
         "sasebo-sta",
         "rail-1191811",
         "rail-1191810",
+        "rail-1191809"
+      ],
+      "direction": "back",
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "sasebo-line-back-local-pref-2",
+      "routeId": "sasebo-line",
+      "name": "有田駅発・江北（佐賀）駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1191809",
         "takeo-onsen-sta",
         "rail-1190512"
       ],
-      "direction": "back"
+      "direction": "back",
+      "startOffsetMinutes": 38
     },
     {
       "id": "sasebo-line-short-out",
@@ -1764,32 +2229,56 @@
       "direction": "back"
     },
     {
-      "id": "utsunomiya-line-kanto-out-local",
+      "id": "utsunomiya-line-kanto-out-local-pref-1",
       "routeId": "tohoku-mainline",
-      "name": "東京駅発・宇都宮駅行（普通）",
+      "name": "東京駅発・小山駅行（普通）",
       "kind": "local",
       "stops": [
         "tokyo-sta",
         "omiya-sta",
+        "oyama-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 180
+    },
+    {
+      "id": "utsunomiya-line-kanto-out-local-pref-2",
+      "routeId": "tohoku-mainline",
+      "name": "小山駅発・宇都宮駅行（普通）",
+      "kind": "local",
+      "stops": [
         "oyama-sta",
         "utsunomiya-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 240,
-      "startOffsetMinutes": 180
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 298
     },
     {
-      "id": "utsunomiya-line-kanto-back-local",
+      "id": "utsunomiya-line-kanto-back-local-pref-1",
       "routeId": "tohoku-mainline",
-      "name": "宇都宮駅発・東京駅行（普通）",
+      "name": "宇都宮駅発・大宮駅行（普通）",
       "kind": "local",
       "stops": [
         "utsunomiya-sta",
         "oyama-sta",
+        "omiya-sta"
+      ],
+      "direction": "back",
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "utsunomiya-line-kanto-back-local-pref-2",
+      "routeId": "tohoku-mainline",
+      "name": "大宮駅発・東京駅行（普通）",
+      "kind": "local",
+      "stops": [
         "omiya-sta",
         "tokyo-sta"
       ],
-      "direction": "back"
+      "direction": "back",
+      "startOffsetMinutes": 118
     },
     {
       "id": "utsunomiya-line-kanto-short-out",
@@ -1806,40 +2295,64 @@
       "startOffsetMinutes": 0
     },
     {
-      "id": "ryomo-line-out-local",
+      "id": "ryomo-line-out-local-pref-1",
       "routeId": "ryomo-line",
-      "name": "小山駅発・高崎駅行（普通）",
+      "name": "小山駅発・桐生駅行（普通）",
       "kind": "local",
       "stops": [
         "oyama-sta",
         "tochigi-sta",
         "sano-sta",
         "ashikaga-sta",
+        "kiryu-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 180
+    },
+    {
+      "id": "ryomo-line-out-local-pref-2",
+      "routeId": "ryomo-line",
+      "name": "桐生駅発・高崎駅行（普通）",
+      "kind": "local",
+      "stops": [
         "kiryu-sta",
         "isesaki-sta",
         "maebashi-sta",
         "takasaki-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 240,
-      "startOffsetMinutes": 180
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 266
     },
     {
-      "id": "ryomo-line-back-local",
+      "id": "ryomo-line-back-local-pref-1",
       "routeId": "ryomo-line",
-      "name": "高崎駅発・小山駅行（普通）",
+      "name": "高崎駅発・足利駅行（普通）",
       "kind": "local",
       "stops": [
         "takasaki-sta",
         "maebashi-sta",
         "isesaki-sta",
         "kiryu-sta",
+        "ashikaga-sta"
+      ],
+      "direction": "back",
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "ryomo-line-back-local-pref-2",
+      "routeId": "ryomo-line",
+      "name": "足利駅発・小山駅行（普通）",
+      "kind": "local",
+      "stops": [
         "ashikaga-sta",
         "sano-sta",
         "tochigi-sta",
         "oyama-sta"
       ],
-      "direction": "back"
+      "direction": "back",
+      "startOffsetMinutes": 88
     },
     {
       "id": "ryomo-line-short-out",
@@ -1857,34 +2370,58 @@
       "startOffsetMinutes": 0
     },
     {
-      "id": "tobu-isesaki-out-local",
+      "id": "tobu-isesaki-out-local-pref-1",
       "routeId": "tobu-isesaki",
-      "name": "浅草駅発・伊勢崎駅行（普通）",
+      "name": "浅草駅発・春日部駅行（普通）",
       "kind": "local",
       "stops": [
         "asakusa-sta",
         "kitasenju-sta",
+        "kasukabe-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 180
+    },
+    {
+      "id": "tobu-isesaki-out-local-pref-2",
+      "routeId": "tobu-isesaki",
+      "name": "春日部駅発・伊勢崎駅行（普通）",
+      "kind": "local",
+      "stops": [
         "kasukabe-sta",
         "tatebayashi-sta",
         "isesaki-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 240,
-      "startOffsetMinutes": 180
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 233
     },
     {
-      "id": "tobu-isesaki-back-local",
+      "id": "tobu-isesaki-back-local-pref-1",
       "routeId": "tobu-isesaki",
-      "name": "伊勢崎駅発・浅草駅行（普通）",
+      "name": "伊勢崎駅発・春日部駅行（普通）",
       "kind": "local",
       "stops": [
         "isesaki-sta",
         "tatebayashi-sta",
+        "kasukabe-sta"
+      ],
+      "direction": "back",
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "tobu-isesaki-back-local-pref-2",
+      "routeId": "tobu-isesaki",
+      "name": "春日部駅発・浅草駅行（普通）",
+      "kind": "local",
+      "stops": [
         "kasukabe-sta",
         "kitasenju-sta",
         "asakusa-sta"
       ],
-      "direction": "back"
+      "direction": "back",
+      "startOffsetMinutes": 105
     },
     {
       "id": "tobu-isesaki-short-out",
@@ -2238,32 +2775,56 @@
       "direction": "back"
     },
     {
-      "id": "tobu-kinugawa-aizu-out-local",
+      "id": "tobu-kinugawa-aizu-out-local-pref-1",
       "routeId": "tobu-kinugawa-aizu",
-      "name": "日光駅発・会津若松駅行（普通）",
+      "name": "日光駅発・会津高原尾瀬口駅行（普通）",
       "kind": "local",
       "stops": [
         "nikko-sta",
         "kinugawa-onsen-sta",
+        "rail-9921621"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 180
+    },
+    {
+      "id": "tobu-kinugawa-aizu-out-local-pref-2",
+      "routeId": "tobu-kinugawa-aizu",
+      "name": "会津高原尾瀬口駅発・会津若松駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-9921621",
         "aizuwakamatsu-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 240,
-      "startOffsetMinutes": 180
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 249
     },
     {
-      "id": "tobu-kinugawa-aizu-back-local",
+      "id": "tobu-kinugawa-aizu-back-local-pref-1",
       "routeId": "tobu-kinugawa-aizu",
-      "name": "会津若松駅発・日光駅行（普通）",
+      "name": "会津若松駅発・鬼怒川温泉駅行（普通）",
       "kind": "local",
       "stops": [
         "aizuwakamatsu-sta",
         "rail-9921621",
+        "kinugawa-onsen-sta"
+      ],
+      "direction": "back",
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "tobu-kinugawa-aizu-back-local-pref-2",
+      "routeId": "tobu-kinugawa-aizu",
+      "name": "鬼怒川温泉駅発・日光駅行（普通）",
+      "kind": "local",
+      "stops": [
         "kinugawa-onsen-sta",
         "nikko-sta"
       ],
-      "direction": "back"
+      "direction": "back",
+      "startOffsetMinutes": 123
     },
     {
       "id": "tobu-kinugawa-aizu-short-out",
@@ -2610,9 +3171,9 @@
       "direction": "back"
     },
     {
-      "id": "mie-kansai-line-out-local",
+      "id": "mie-kansai-line-out-local-pref-1",
       "routeId": "mie-kansai-line",
-      "name": "名古屋駅発・大阪駅行（普通）",
+      "name": "名古屋駅発・奈良駅行（普通）",
       "kind": "local",
       "stops": [
         "nagoya-sta",
@@ -2620,32 +3181,56 @@
         "rail-1150812",
         "rail-1150818",
         "rail-1150907",
+        "nara-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 180
+    },
+    {
+      "id": "mie-kansai-line-out-local-pref-2",
+      "routeId": "mie-kansai-line",
+      "name": "奈良駅発・大阪駅行（普通）",
+      "kind": "local",
+      "stops": [
         "nara-sta",
         "rail-1160707",
         "rail-1160708",
         "osaka-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 240,
-      "startOffsetMinutes": 180
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 362
     },
     {
-      "id": "mie-kansai-line-back-local",
+      "id": "mie-kansai-line-back-local-pref-1",
       "routeId": "mie-kansai-line",
-      "name": "大阪駅発・名古屋駅行（普通）",
+      "name": "大阪駅発・伊賀上野駅行（普通）",
       "kind": "local",
       "stops": [
         "osaka-sta",
         "rail-1160708",
         "rail-1160707",
         "nara-sta",
+        "rail-1150907"
+      ],
+      "direction": "back",
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "mie-kansai-line-back-local-pref-2",
+      "routeId": "mie-kansai-line",
+      "name": "伊賀上野駅発・名古屋駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1150907",
         "rail-1150818",
         "rail-1150812",
         "rail-1150808",
         "nagoya-sta"
       ],
-      "direction": "back"
+      "direction": "back",
+      "startOffsetMinutes": 111
     },
     {
       "id": "mie-kansai-line-short-out",
@@ -3008,19 +3593,43 @@
       "direction": "back"
     },
     {
-      "id": "tokaido-sanyo-mainline-short-out",
+      "id": "tokaido-sanyo-mainline-short-out-pref-1",
       "routeId": "tokaido-sanyo-mainline",
-      "name": "東京駅発・名古屋駅行（普通）",
+      "name": "東京駅発・川崎駅行（普通）",
       "kind": "local",
       "stops": [
         "tokyo-sta",
         "shinagawa-sta",
+        "kawasaki-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 45
+    },
+    {
+      "id": "tokaido-sanyo-mainline-short-out-pref-2",
+      "routeId": "tokaido-sanyo-mainline",
+      "name": "川崎駅発・熱海駅行（普通）",
+      "kind": "local",
+      "stops": [
         "kawasaki-sta",
         "yokohama-sta",
         "ofuna-sta",
         "fujisawa-sta",
         "odawara-sta",
         "rail-1130120",
+        "atami-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 81
+    },
+    {
+      "id": "tokaido-sanyo-mainline-short-out-pref-3",
+      "routeId": "tokaido-sanyo-mainline",
+      "name": "熱海駅発・豊橋駅行（普通）",
+      "kind": "local",
+      "stops": [
         "atami-sta",
         "mishima-sta",
         "rail-1150104",
@@ -3030,6 +3639,18 @@
         "kakegawa-sta",
         "hamamatsu-sta",
         "rail-1150208",
+        "toyohashi-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 210
+    },
+    {
+      "id": "tokaido-sanyo-mainline-short-out-pref-4",
+      "routeId": "tokaido-sanyo-mainline",
+      "name": "豊橋駅発・名古屋駅行（普通）",
+      "kind": "local",
+      "stops": [
         "toyohashi-sta",
         "rail-1150219",
         "rail-1150221",
@@ -3039,7 +3660,7 @@
       ],
       "direction": "out",
       "intervalMinutes": 60,
-      "startOffsetMinutes": 45
+      "startOffsetMinutes": 478
     },
     {
       "id": "tsuyama-line-out-local",
@@ -3064,32 +3685,56 @@
       "direction": "back"
     },
     {
-      "id": "kishin-line-out-local",
+      "id": "kishin-line-out-local-pref-1",
       "routeId": "kishin-line",
-      "name": "姫路駅発・新見駅行（普通）",
+      "name": "姫路駅発・津山駅行（普通）",
       "kind": "local",
       "stops": [
         "himeji-sta",
         "rail-1163312",
+        "tsuyama-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 180
+    },
+    {
+      "id": "kishin-line-out-local-pref-2",
+      "routeId": "kishin-line",
+      "name": "津山駅発・新見駅行（普通）",
+      "kind": "local",
+      "stops": [
         "tsuyama-sta",
         "rail-1163425"
       ],
       "direction": "out",
-      "intervalMinutes": 240,
-      "startOffsetMinutes": 180
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 287
     },
     {
-      "id": "kishin-line-back-local",
+      "id": "kishin-line-back-local-pref-1",
       "routeId": "kishin-line",
-      "name": "新見駅発・姫路駅行（普通）",
+      "name": "新見駅発・佐用駅行（普通）",
       "kind": "local",
       "stops": [
         "rail-1163425",
         "tsuyama-sta",
+        "rail-1163312"
+      ],
+      "direction": "back",
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "kishin-line-back-local-pref-2",
+      "routeId": "kishin-line",
+      "name": "佐用駅発・姫路駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1163312",
         "himeji-sta"
       ],
-      "direction": "back"
+      "direction": "back",
+      "startOffsetMinutes": 127
     },
     {
       "id": "kishin-line-short-out",
@@ -3176,32 +3821,56 @@
       "direction": "back"
     },
     {
-      "id": "yamaguchi-line-out-local",
+      "id": "yamaguchi-line-out-local-pref-1",
       "routeId": "yamaguchi-line",
-      "name": "新山口駅発・益田駅行（普通）",
+      "name": "新山口駅発・津和野駅行（普通）",
       "kind": "local",
       "stops": [
         "shin-yamaguchi-sta",
         "yamaguchi-sta",
+        "tsuwano-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 180
+    },
+    {
+      "id": "yamaguchi-line-out-local-pref-2",
+      "routeId": "yamaguchi-line",
+      "name": "津和野駅発・益田駅行（普通）",
+      "kind": "local",
+      "stops": [
         "tsuwano-sta",
         "masuda-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 240,
-      "startOffsetMinutes": 180
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 267
     },
     {
-      "id": "yamaguchi-line-back-local",
+      "id": "yamaguchi-line-back-local-pref-1",
       "routeId": "yamaguchi-line",
-      "name": "益田駅発・新山口駅行（普通）",
+      "name": "益田駅発・山口駅行（普通）",
       "kind": "local",
       "stops": [
         "masuda-sta",
         "tsuwano-sta",
+        "yamaguchi-sta"
+      ],
+      "direction": "back",
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "yamaguchi-line-back-local-pref-2",
+      "routeId": "yamaguchi-line",
+      "name": "山口駅発・新山口駅行（普通）",
+      "kind": "local",
+      "stops": [
         "yamaguchi-sta",
         "shin-yamaguchi-sta"
       ],
-      "direction": "back"
+      "direction": "back",
+      "startOffsetMinutes": 104
     },
     {
       "id": "yamaguchi-line-short-out",
@@ -3553,32 +4222,56 @@
       "startOffsetMinutes": 0
     },
     {
-      "id": "jr-hokuriku-mainline-out-local",
+      "id": "jr-hokuriku-mainline-out-local-pref-1",
       "routeId": "jr-hokuriku-mainline",
-      "name": "米原駅発・敦賀駅行（普通）",
+      "name": "米原駅発・新疋田駅行（普通）",
       "kind": "local",
       "stops": [
         "rail-100215",
         "rail-1141510",
-        "rail-1141511",
-        "tsuruga-sta"
+        "rail-1141511"
       ],
       "direction": "out",
       "intervalMinutes": 120,
       "startOffsetMinutes": 90
     },
     {
-      "id": "jr-hokuriku-mainline-back-local",
+      "id": "jr-hokuriku-mainline-out-local-pref-2",
       "routeId": "jr-hokuriku-mainline",
-      "name": "敦賀駅発・米原駅行（普通）",
+      "name": "新疋田駅発・敦賀駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "rail-1141511",
+        "tsuruga-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 151
+    },
+    {
+      "id": "jr-hokuriku-mainline-back-local-pref-1",
+      "routeId": "jr-hokuriku-mainline",
+      "name": "敦賀駅発・近江塩津駅行（普通）",
       "kind": "local",
       "stops": [
         "tsuruga-sta",
         "rail-1141511",
+        "rail-1141510"
+      ],
+      "direction": "back",
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "jr-hokuriku-mainline-back-local-pref-2",
+      "routeId": "jr-hokuriku-mainline",
+      "name": "近江塩津駅発・米原駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1141510",
         "rail-100215"
       ],
-      "direction": "back"
+      "direction": "back",
+      "startOffsetMinutes": 30
     },
     {
       "id": "jr-hokuriku-mainline-short-out",
@@ -3866,7 +4559,8 @@
       "shinkansenType": "fast",
       "startOffsetMinutes": 0,
       "coupledGroup": "hayabusa-komachi",
-      "coupledLabel": "はやぶさ＋こまち"
+      "coupledLabel": "はやぶさ＋こまち",
+      "displayName": "はやぶさ"
     },
     {
       "id": "hayabusa-up",
@@ -3886,7 +4580,8 @@
       "shinkansenType": "fast",
       "startOffsetMinutes": 0,
       "coupledGroup": "hayabusa-komachi",
-      "coupledLabel": "はやぶさ＋こまち"
+      "coupledLabel": "はやぶさ＋こまち",
+      "displayName": "はやぶさ"
     },
     {
       "id": "yamabiko-down",
@@ -3910,7 +4605,8 @@
       "shinkansenType": "semi-fast",
       "startOffsetMinutes": 10,
       "coupledGroup": "yamabiko-tsubasa",
-      "coupledLabel": "やまびこ＋つばさ"
+      "coupledLabel": "やまびこ＋つばさ",
+      "displayName": "やまびこ"
     },
     {
       "id": "yamabiko-up",
@@ -3934,7 +4630,8 @@
       "shinkansenType": "semi-fast",
       "startOffsetMinutes": 10,
       "coupledGroup": "yamabiko-tsubasa",
-      "coupledLabel": "やまびこ＋つばさ"
+      "coupledLabel": "やまびこ＋つばさ",
+      "displayName": "やまびこ"
     },
     {
       "id": "nasuno-down",
@@ -3952,7 +4649,8 @@
       "direction": "down",
       "intervalMinutes": 60,
       "shinkansenType": "all-stop",
-      "startOffsetMinutes": 20
+      "startOffsetMinutes": 20,
+      "displayName": "なすの"
     },
     {
       "id": "nasuno-up",
@@ -3970,7 +4668,8 @@
       "direction": "up",
       "intervalMinutes": 60,
       "shinkansenType": "all-stop",
-      "startOffsetMinutes": 20
+      "startOffsetMinutes": 20,
+      "displayName": "なすの"
     },
     {
       "id": "nozomi-down",
@@ -3991,7 +4690,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 10,
-      "shinkansenType": "fast"
+      "shinkansenType": "fast",
+      "displayName": "のぞみ"
     },
     {
       "id": "nozomi-up",
@@ -4012,7 +4712,8 @@
       ],
       "direction": "up",
       "intervalMinutes": 10,
-      "shinkansenType": "fast"
+      "shinkansenType": "fast",
+      "displayName": "のぞみ"
     },
     {
       "id": "hikari-down",
@@ -4032,7 +4733,8 @@
       "direction": "down",
       "intervalMinutes": 30,
       "shinkansenType": "semi-fast",
-      "startOffsetMinutes": 5
+      "startOffsetMinutes": 5,
+      "displayName": "ひかり"
     },
     {
       "id": "hikari-up",
@@ -4052,7 +4754,8 @@
       "direction": "up",
       "intervalMinutes": 30,
       "shinkansenType": "semi-fast",
-      "startOffsetMinutes": 5
+      "startOffsetMinutes": 5,
+      "displayName": "ひかり"
     },
     {
       "id": "kodama-down",
@@ -4077,7 +4780,8 @@
       "direction": "down",
       "intervalMinutes": 30,
       "shinkansenType": "all-stop",
-      "startOffsetMinutes": 15
+      "startOffsetMinutes": 15,
+      "displayName": "こだま"
     },
     {
       "id": "kodama-up",
@@ -4102,7 +4806,8 @@
       "direction": "up",
       "intervalMinutes": 30,
       "shinkansenType": "all-stop",
-      "startOffsetMinutes": 15
+      "startOffsetMinutes": 15,
+      "displayName": "こだま"
     },
     {
       "id": "kagayaki-down",
@@ -4121,7 +4826,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 60,
-      "shinkansenType": "fast"
+      "shinkansenType": "fast",
+      "displayName": "かがやき"
     },
     {
       "id": "kagayaki-up",
@@ -4140,7 +4846,8 @@
       ],
       "direction": "up",
       "intervalMinutes": 60,
-      "shinkansenType": "fast"
+      "shinkansenType": "fast",
+      "displayName": "かがやき"
     },
     {
       "id": "hakutaka-down",
@@ -4170,7 +4877,8 @@
       "direction": "down",
       "intervalMinutes": 60,
       "shinkansenType": "semi-fast",
-      "startOffsetMinutes": 20
+      "startOffsetMinutes": 20,
+      "displayName": "はくたか"
     },
     {
       "id": "hakutaka-up",
@@ -4200,7 +4908,8 @@
       "direction": "up",
       "intervalMinutes": 60,
       "shinkansenType": "semi-fast",
-      "startOffsetMinutes": 20
+      "startOffsetMinutes": 20,
+      "displayName": "はくたか"
     },
     {
       "id": "asama-down",
@@ -4220,7 +4929,8 @@
       "direction": "down",
       "intervalMinutes": 60,
       "shinkansenType": "all-stop",
-      "startOffsetMinutes": 40
+      "startOffsetMinutes": 40,
+      "displayName": "あさま"
     },
     {
       "id": "asama-up",
@@ -4240,7 +4950,8 @@
       "direction": "up",
       "intervalMinutes": 60,
       "shinkansenType": "all-stop",
-      "startOffsetMinutes": 40
+      "startOffsetMinutes": 40,
+      "displayName": "あさま"
     },
     {
       "id": "tsurugi-down",
@@ -4258,7 +4969,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 30,
-      "shinkansenType": "all-stop"
+      "shinkansenType": "all-stop",
+      "displayName": "つるぎ"
     },
     {
       "id": "tsurugi-up",
@@ -4276,7 +4988,8 @@
       ],
       "direction": "up",
       "intervalMinutes": 30,
-      "shinkansenType": "all-stop"
+      "shinkansenType": "all-stop",
+      "displayName": "つるぎ"
     },
     {
       "id": "mizuho-down",
@@ -4290,7 +5003,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 60,
-      "shinkansenType": "fast"
+      "shinkansenType": "fast",
+      "displayName": "みずほ"
     },
     {
       "id": "mizuho-up",
@@ -4304,7 +5018,8 @@
       ],
       "direction": "up",
       "intervalMinutes": 60,
-      "shinkansenType": "fast"
+      "shinkansenType": "fast",
+      "displayName": "みずほ"
     },
     {
       "id": "sakura-down",
@@ -4321,7 +5036,8 @@
       "direction": "down",
       "intervalMinutes": 30,
       "shinkansenType": "semi-fast",
-      "startOffsetMinutes": 10
+      "startOffsetMinutes": 10,
+      "displayName": "さくら"
     },
     {
       "id": "sakura-up",
@@ -4338,7 +5054,8 @@
       "direction": "up",
       "intervalMinutes": 30,
       "shinkansenType": "semi-fast",
-      "startOffsetMinutes": 10
+      "startOffsetMinutes": 10,
+      "displayName": "さくら"
     },
     {
       "id": "tsubame-down",
@@ -4354,7 +5071,8 @@
       "direction": "down",
       "intervalMinutes": 30,
       "shinkansenType": "all-stop",
-      "startOffsetMinutes": 20
+      "startOffsetMinutes": 20,
+      "displayName": "つばめ"
     },
     {
       "id": "tsubame-up",
@@ -4370,7 +5088,8 @@
       "direction": "up",
       "intervalMinutes": 30,
       "shinkansenType": "all-stop",
-      "startOffsetMinutes": 20
+      "startOffsetMinutes": 20,
+      "displayName": "つばめ"
     },
     {
       "id": "limited-hokuto-down",
@@ -4386,7 +5105,8 @@
         "hakodate-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "北斗"
     },
     {
       "id": "limited-hokuto-up",
@@ -4402,7 +5122,8 @@
         "sapporo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "北斗"
     },
     {
       "id": "limited-soya-down",
@@ -4416,7 +5137,8 @@
         "wakkanai-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 1440
+      "intervalMinutes": 1440,
+      "displayName": "宗谷"
     },
     {
       "id": "limited-soya-up",
@@ -4430,7 +5152,8 @@
         "sapporo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 1440
+      "intervalMinutes": 1440,
+      "displayName": "宗谷"
     },
     {
       "id": "limited-okhotsk-down",
@@ -4445,7 +5168,8 @@
         "abashiri-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 360
+      "intervalMinutes": 360,
+      "displayName": "オホーツク"
     },
     {
       "id": "limited-okhotsk-up",
@@ -4460,7 +5184,8 @@
         "sapporo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 360
+      "intervalMinutes": 360,
+      "displayName": "オホーツク"
     },
     {
       "id": "limited-kamui-down",
@@ -4472,7 +5197,8 @@
         "asahikawa-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "displayName": "カムイ・ライラック"
     },
     {
       "id": "limited-kamui-up",
@@ -4484,7 +5210,8 @@
         "sapporo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "displayName": "カムイ・ライラック"
     },
     {
       "id": "limited-azusa-down",
@@ -4503,7 +5230,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 240,
-      "startOffsetMinutes": 180
+      "startOffsetMinutes": 180,
+      "displayName": "あずさ"
     },
     {
       "id": "limited-azusa-up",
@@ -4521,7 +5249,8 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "あずさ"
     },
     {
       "id": "limited-shinano-down",
@@ -4539,7 +5268,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 240,
-      "startOffsetMinutes": 180
+      "startOffsetMinutes": 180,
+      "displayName": "しなの"
     },
     {
       "id": "limited-shinano-up",
@@ -4556,7 +5286,8 @@
         "nagoya-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "しなの"
     },
     {
       "id": "limited-hitachi-down",
@@ -4574,7 +5305,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 120,
-      "startOffsetMinutes": 90
+      "startOffsetMinutes": 90,
+      "displayName": "ひたち・ときわ"
     },
     {
       "id": "limited-hitachi-up",
@@ -4591,7 +5323,8 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "displayName": "ひたち・ときわ"
     },
     {
       "id": "limited-inaho-down",
@@ -4610,7 +5343,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 480,
-      "startOffsetMinutes": 360
+      "startOffsetMinutes": 360,
+      "displayName": "いなほ"
     },
     {
       "id": "limited-inaho-up",
@@ -4628,7 +5362,8 @@
         "niigata-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 120
+      "intervalMinutes": 120,
+      "displayName": "いなほ"
     },
     {
       "id": "limited-shirasagi-down",
@@ -4643,7 +5378,8 @@
         "tsuruga-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "しらさぎ"
     },
     {
       "id": "limited-shirasagi-up",
@@ -4658,7 +5394,8 @@
         "nagoya-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "しらさぎ"
     },
     {
       "id": "limited-thunderbird-down",
@@ -4671,7 +5408,8 @@
         "tsuruga-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "displayName": "サンダーバード"
     },
     {
       "id": "limited-thunderbird-up",
@@ -4684,7 +5422,8 @@
         "osaka-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "displayName": "サンダーバード"
     },
     {
       "id": "limited-hida-down",
@@ -4700,7 +5439,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 240,
-      "startOffsetMinutes": 180
+      "startOffsetMinutes": 180,
+      "displayName": "ひだ"
     },
     {
       "id": "limited-hida-up",
@@ -4715,7 +5455,8 @@
         "nagoya-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "ひだ"
     },
     {
       "id": "limited-nanki-down",
@@ -4732,7 +5473,8 @@
         "rail-1151041"
       ],
       "direction": "down",
-      "intervalMinutes": 180
+      "intervalMinutes": 180,
+      "displayName": "南紀"
     },
     {
       "id": "limited-nanki-up",
@@ -4749,7 +5491,8 @@
         "nagoya-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 180
+      "intervalMinutes": 180,
+      "displayName": "南紀"
     },
     {
       "id": "limited-kuroshio-down",
@@ -4769,7 +5512,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 240,
-      "startOffsetMinutes": 180
+      "startOffsetMinutes": 180,
+      "displayName": "くろしお"
     },
     {
       "id": "limited-kuroshio-up",
@@ -4788,7 +5532,8 @@
         "shin-osaka-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "くろしお"
     },
     {
       "id": "limited-yakumo-down",
@@ -4808,7 +5553,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 240,
-      "startOffsetMinutes": 180
+      "startOffsetMinutes": 180,
+      "displayName": "やくも"
     },
     {
       "id": "limited-yakumo-up",
@@ -4827,7 +5573,8 @@
         "okayama-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "やくも"
     },
     {
       "id": "limited-superhakuto-down",
@@ -4843,7 +5590,8 @@
         "kurayoshi-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 120
+      "intervalMinutes": 120,
+      "displayName": "スーパーはくと"
     },
     {
       "id": "limited-superhakuto-up",
@@ -4859,7 +5607,8 @@
         "kyoto-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 120
+      "intervalMinutes": 120,
+      "displayName": "スーパーはくと"
     },
     {
       "id": "limited-shiokaze-down",
@@ -4878,7 +5627,8 @@
         "matsuyama-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "しおかぜ"
     },
     {
       "id": "limited-shiokaze-up",
@@ -4897,7 +5647,8 @@
         "okayama-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "しおかぜ"
     },
     {
       "id": "limited-nanpu-down",
@@ -4916,7 +5667,8 @@
         "kochi-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "南風"
     },
     {
       "id": "limited-nanpu-up",
@@ -4935,7 +5687,8 @@
         "okayama-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "南風"
     },
     {
       "id": "limited-sonic-down",
@@ -4950,7 +5703,8 @@
         "oita-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "displayName": "ソニック"
     },
     {
       "id": "limited-sonic-up",
@@ -4965,7 +5719,8 @@
         "hakata-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "displayName": "ソニック"
     },
     {
       "id": "limited-nichirin-down",
@@ -4983,7 +5738,8 @@
         "miyazaki-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "にちりん"
     },
     {
       "id": "limited-nichirin-up",
@@ -5001,7 +5757,8 @@
         "kokura-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "にちりん"
     },
     {
       "id": "limited-kirishima-down",
@@ -5015,7 +5772,8 @@
         "miyazaki-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "きりしま"
     },
     {
       "id": "limited-kirishima-up",
@@ -5029,7 +5787,8 @@
         "kagoshima-chuo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "きりしま"
     },
     {
       "id": "limited-relay-kamome-down",
@@ -5043,7 +5802,8 @@
         "takeo-onsen-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "リレーかもめ"
     },
     {
       "id": "limited-relay-kamome-up",
@@ -5057,7 +5817,8 @@
         "hakata-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "リレーかもめ"
     },
     {
       "id": "limited-midori-down",
@@ -5074,7 +5835,8 @@
         "sasebo-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "みどり"
     },
     {
       "id": "limited-midori-up",
@@ -5091,7 +5853,8 @@
         "hakata-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "みどり"
     },
     {
       "id": "joetsu-toki-down",
@@ -5109,7 +5872,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 30,
-      "shinkansenType": "semi-fast"
+      "shinkansenType": "semi-fast",
+      "displayName": "とき"
     },
     {
       "id": "joetsu-toki-up",
@@ -5127,7 +5891,8 @@
       ],
       "direction": "up",
       "intervalMinutes": 30,
-      "shinkansenType": "semi-fast"
+      "shinkansenType": "semi-fast",
+      "displayName": "とき"
     },
     {
       "id": "joetsu-tanigawa-down",
@@ -5143,7 +5908,8 @@
       "direction": "down",
       "intervalMinutes": 60,
       "shinkansenType": "all-stop",
-      "startOffsetMinutes": 15
+      "startOffsetMinutes": 15,
+      "displayName": "たにがわ"
     },
     {
       "id": "joetsu-tanigawa-up",
@@ -5159,7 +5925,8 @@
       "direction": "up",
       "intervalMinutes": 60,
       "shinkansenType": "all-stop",
-      "startOffsetMinutes": 15
+      "startOffsetMinutes": 15,
+      "displayName": "たにがわ"
     },
     {
       "id": "igr-morioka-metoki-local",
@@ -5216,32 +5983,56 @@
       "direction": "back"
     },
     {
-      "id": "senzan-line-out-local",
+      "id": "senzan-line-out-local-pref-1",
       "routeId": "senzan-line",
-      "name": "仙台駅発・山形駅行（普通）",
+      "name": "仙台駅発・山寺駅行（普通）",
       "kind": "local",
       "stops": [
         "sendai-sta",
         "ayashi-sta",
         "sakunami-sta",
+        "yamadera-sta"
+      ],
+      "direction": "out",
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "senzan-line-out-local-pref-2",
+      "routeId": "senzan-line",
+      "name": "山寺駅発・山形駅行（普通）",
+      "kind": "local",
+      "stops": [
         "yamadera-sta",
         "yamagata-sta"
       ],
-      "direction": "out"
+      "direction": "out",
+      "startOffsetMinutes": 70
     },
     {
-      "id": "senzan-line-back-local",
+      "id": "senzan-line-back-local-pref-1",
       "routeId": "senzan-line",
-      "name": "山形駅発・仙台駅行（普通）",
+      "name": "山形駅発・作並駅行（普通）",
       "kind": "local",
       "stops": [
         "yamagata-sta",
         "yamadera-sta",
+        "sakunami-sta"
+      ],
+      "direction": "back",
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "senzan-line-back-local-pref-2",
+      "routeId": "senzan-line",
+      "name": "作並駅発・仙台駅行（普通）",
+      "kind": "local",
+      "stops": [
         "sakunami-sta",
         "ayashi-sta",
         "sendai-sta"
       ],
-      "direction": "back"
+      "direction": "back",
+      "startOffsetMinutes": 52
     },
     {
       "id": "senseki-tohoku-out-rapid",
@@ -8574,7 +9365,8 @@
         "tenryukyo-sta",
         "iida-sta"
       ],
-      "intervalMinutes": 240
+      "intervalMinutes": 240,
+      "displayName": "伊那路"
     },
     {
       "id": "iida-inaji-back",
@@ -8587,7 +9379,8 @@
         "tenryukyo-sta",
         "toyohashi-sta"
       ],
-      "intervalMinutes": 240
+      "intervalMinutes": 240,
+      "displayName": "伊那路"
     },
     {
       "id": "limited-hashidate-down",
@@ -8602,7 +9395,8 @@
         "amanohashidate-area"
       ],
       "direction": "out",
-      "intervalMinutes": 120
+      "intervalMinutes": 120,
+      "displayName": "はしだて"
     },
     {
       "id": "limited-hashidate-up",
@@ -8617,7 +9411,8 @@
         "kyoto-sta"
       ],
       "direction": "back",
-      "intervalMinutes": 120
+      "intervalMinutes": 120,
+      "displayName": "はしだて"
     },
     {
       "id": "goto-nagasaki-ferry-out",
@@ -9790,13 +10585,25 @@
       "intervalMinutes": 60
     },
     {
-      "id": "tokaido-sanyo-mainline-section-01-out",
+      "id": "tokaido-sanyo-mainline-section-01-out-pref-1",
       "routeId": "tokaido-sanyo-mainline",
-      "name": "東京駅発・熱海駅行（普通）",
+      "name": "東京駅発・川崎駅行（普通）",
       "kind": "local",
       "stops": [
         "tokyo-sta",
         "shinagawa-sta",
+        "kawasaki-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 15,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "tokaido-sanyo-mainline-section-01-out-pref-2",
+      "routeId": "tokaido-sanyo-mainline",
+      "name": "川崎駅発・熱海駅行（普通）",
+      "kind": "local",
+      "stops": [
         "kawasaki-sta",
         "yokohama-sta",
         "ofuna-sta",
@@ -9807,12 +10614,12 @@
       ],
       "direction": "out",
       "intervalMinutes": 15,
-      "startOffsetMinutes": 0
+      "startOffsetMinutes": 36
     },
     {
-      "id": "tokaido-sanyo-mainline-section-01-back",
+      "id": "tokaido-sanyo-mainline-section-01-back-pref-1",
       "routeId": "tokaido-sanyo-mainline",
-      "name": "熱海駅発・東京駅行（普通）",
+      "name": "熱海駅発・品川駅行（普通）",
       "kind": "local",
       "stops": [
         "atami-sta",
@@ -9822,11 +10629,24 @@
         "ofuna-sta",
         "yokohama-sta",
         "kawasaki-sta",
+        "shinagawa-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "tokaido-sanyo-mainline-section-01-back-pref-2",
+      "routeId": "tokaido-sanyo-mainline",
+      "name": "品川駅発・東京駅行（普通）",
+      "kind": "local",
+      "stops": [
         "shinagawa-sta",
         "tokyo-sta"
       ],
       "direction": "back",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 153
     },
     {
       "id": "tokaido-sanyo-mainline-section-02-out",
@@ -10045,14 +10865,26 @@
       "intervalMinutes": 60
     },
     {
-      "id": "tokaido-sanyo-mainline-section-09-out",
+      "id": "tokaido-sanyo-mainline-section-09-out-pref-1",
       "routeId": "tokaido-sanyo-mainline",
-      "name": "岡山駅発・広島駅行（普通）",
+      "name": "岡山駅発・福山駅行（普通）",
       "kind": "local",
       "stops": [
         "okayama-sta",
         "kurashiki-sta",
         "rail-1161011",
+        "fukuyama-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "tokaido-sanyo-mainline-section-09-out-pref-2",
+      "routeId": "tokaido-sanyo-mainline",
+      "name": "福山駅発・広島駅行（普通）",
+      "kind": "local",
+      "stops": [
         "fukuyama-sta",
         "onomichi-sta",
         "mihara-sta",
@@ -10060,12 +10892,13 @@
         "hiroshima-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 91
     },
     {
-      "id": "tokaido-sanyo-mainline-section-09-back",
+      "id": "tokaido-sanyo-mainline-section-09-back-pref-1",
       "routeId": "tokaido-sanyo-mainline",
-      "name": "広島駅発・岡山駅行（普通）",
+      "name": "広島駅発・笠岡駅行（普通）",
       "kind": "local",
       "stops": [
         "hiroshima-sta",
@@ -10073,21 +10906,46 @@
         "mihara-sta",
         "onomichi-sta",
         "fukuyama-sta",
+        "rail-1161011"
+      ],
+      "direction": "back",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "tokaido-sanyo-mainline-section-09-back-pref-2",
+      "routeId": "tokaido-sanyo-mainline",
+      "name": "笠岡駅発・岡山駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1161011",
         "kurashiki-sta",
         "okayama-sta"
       ],
       "direction": "back",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 157
     },
     {
-      "id": "tokaido-sanyo-mainline-section-10-out",
+      "id": "tokaido-sanyo-mainline-section-10-out-pref-1",
       "routeId": "tokaido-sanyo-mainline",
-      "name": "広島駅発・下関駅行（普通）",
+      "name": "広島駅発・岩国駅行（普通）",
       "kind": "local",
       "stops": [
         "hiroshima-sta",
         "rail-1161119",
+        "rail-1161128"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "tokaido-sanyo-mainline-section-10-out-pref-2",
+      "routeId": "tokaido-sanyo-mainline",
+      "name": "岩国駅発・下関駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1161128",
         "rail-1161208",
         "rail-1161215",
@@ -10098,12 +10956,13 @@
         "shimonoseki-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 120
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 61
     },
     {
-      "id": "tokaido-sanyo-mainline-section-10-back",
+      "id": "tokaido-sanyo-mainline-section-10-back-pref-1",
       "routeId": "tokaido-sanyo-mainline",
-      "name": "下関駅発・広島駅行（普通）",
+      "name": "下関駅発・五日市駅行（普通）",
       "kind": "local",
       "stops": [
         "shimonoseki-sta",
@@ -10114,11 +10973,24 @@
         "rail-1161215",
         "rail-1161208",
         "rail-1161128",
+        "rail-1161119"
+      ],
+      "direction": "back",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "tokaido-sanyo-mainline-section-10-back-pref-2",
+      "routeId": "tokaido-sanyo-mainline",
+      "name": "五日市駅発・広島駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1161119",
         "hiroshima-sta"
       ],
       "direction": "back",
-      "intervalMinutes": 120
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 261
     },
     {
       "id": "tohoku-mainline-section-01-out",
@@ -10582,40 +11454,90 @@
       "intervalMinutes": 60
     },
     {
-      "id": "kagoshima-mainline-section-02-out",
+      "id": "kagoshima-mainline-section-02-out-pref-1",
       "routeId": "kagoshima-mainline",
-      "name": "博多駅発・熊本駅行（普通）",
+      "name": "博多駅発・久留米駅行（普通）",
       "kind": "local",
       "stops": [
         "hakata-sta",
         "rail-1190313",
         "tosu-sta",
+        "kurume-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "kagoshima-mainline-section-02-out-pref-2",
+      "routeId": "kagoshima-mainline",
+      "name": "久留米駅発・荒尾（熊本）駅行（普通）",
+      "kind": "local",
+      "stops": [
         "kurume-sta",
         "rail-1190328",
+        "rail-1190329"
+      ],
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 60
+    },
+    {
+      "id": "kagoshima-mainline-section-02-out-pref-3",
+      "routeId": "kagoshima-mainline",
+      "name": "荒尾（熊本）駅発・熊本駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1190329",
         "rail-1190333",
         "kumamoto-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 118
     },
     {
-      "id": "kagoshima-mainline-section-02-back",
+      "id": "kagoshima-mainline-section-02-back-pref-1",
       "routeId": "kagoshima-mainline",
-      "name": "熊本駅発・博多駅行（普通）",
+      "name": "熊本駅発・大牟田駅行（普通）",
       "kind": "local",
       "stops": [
         "kumamoto-sta",
         "rail-1190333",
         "rail-1190329",
+        "rail-1190328"
+      ],
+      "direction": "back",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "kagoshima-mainline-section-02-back-pref-2",
+      "routeId": "kagoshima-mainline",
+      "name": "大牟田駅発・鳥栖駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1190328",
         "kurume-sta",
+        "tosu-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 66
+    },
+    {
+      "id": "kagoshima-mainline-section-02-back-pref-3",
+      "routeId": "kagoshima-mainline",
+      "name": "鳥栖駅発・博多駅行（普通）",
+      "kind": "local",
+      "stops": [
         "tosu-sta",
         "rail-1190313",
         "hakata-sta"
       ],
       "direction": "back",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 127
     },
     {
       "id": "kagoshima-mainline-section-03-out",
@@ -10701,64 +11623,116 @@
       "intervalMinutes": 30
     },
     {
-      "id": "chuo-kanto-section-02-out",
+      "id": "chuo-kanto-section-02-out-pref-1",
       "routeId": "chuo-kanto",
-      "name": "八王子駅発・甲府駅行（普通）",
+      "name": "八王子駅発・大月駅行（普通）",
       "kind": "local",
       "stops": [
         "hachioji-sta",
         "rail-1131113",
+        "otsuki-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "chuo-kanto-section-02-out-pref-2",
+      "routeId": "chuo-kanto",
+      "name": "大月駅発・甲府駅行（普通）",
+      "kind": "local",
+      "stops": [
         "otsuki-sta",
         "rail-1131129",
         "kofu-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 62
     },
     {
-      "id": "chuo-kanto-section-02-back",
+      "id": "chuo-kanto-section-02-back-pref-1",
       "routeId": "chuo-kanto",
-      "name": "甲府駅発・八王子駅行（普通）",
+      "name": "甲府駅発・相模湖駅行（普通）",
       "kind": "local",
       "stops": [
         "kofu-sta",
         "rail-1131129",
         "otsuki-sta",
+        "rail-1131113"
+      ],
+      "direction": "back",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "chuo-kanto-section-02-back-pref-2",
+      "routeId": "chuo-kanto",
+      "name": "相模湖駅発・八王子駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1131113",
         "hachioji-sta"
       ],
       "direction": "back",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 93
     },
     {
-      "id": "chuo-kanto-section-03-out",
+      "id": "chuo-kanto-section-03-out-pref-1",
       "routeId": "chuo-kanto",
-      "name": "甲府駅発・塩尻駅行（普通）",
+      "name": "甲府駅発・上諏訪駅行（普通）",
       "kind": "local",
       "stops": [
         "kofu-sta",
         "rail-1131139",
+        "kamisuwa-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 90,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "chuo-kanto-section-03-out-pref-2",
+      "routeId": "chuo-kanto",
+      "name": "上諏訪駅発・塩尻駅行（普通）",
+      "kind": "local",
+      "stops": [
         "kamisuwa-sta",
         "okaya-sta",
         "shiojiri-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 90
+      "intervalMinutes": 90,
+      "startOffsetMinutes": 93
     },
     {
-      "id": "chuo-kanto-section-03-back",
+      "id": "chuo-kanto-section-03-back-pref-1",
       "routeId": "chuo-kanto",
-      "name": "塩尻駅発・甲府駅行（普通）",
+      "name": "塩尻駅発・小淵沢駅行（普通）",
       "kind": "local",
       "stops": [
         "shiojiri-sta",
         "okaya-sta",
         "kamisuwa-sta",
+        "rail-1131139"
+      ],
+      "direction": "back",
+      "intervalMinutes": 90,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "chuo-kanto-section-03-back-pref-2",
+      "routeId": "chuo-kanto",
+      "name": "小淵沢駅発・甲府駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1131139",
         "kofu-sta"
       ],
       "direction": "back",
-      "intervalMinutes": 90
+      "intervalMinutes": 90,
+      "startOffsetMinutes": 76
     },
     {
       "id": "chuo-tokai-section-01-out",
@@ -10846,34 +11820,60 @@
       "intervalMinutes": 60
     },
     {
-      "id": "yosan-line-section-02-out",
+      "id": "yosan-line-section-02-out-pref-1",
       "routeId": "yosan-line",
-      "name": "多度津駅発・伊予西条駅行（普通）",
+      "name": "多度津駅発・川之江駅行（普通）",
       "kind": "local",
       "stops": [
         "tadotsu-sta",
         "rail-1180621",
+        "rail-1180624"
+      ],
+      "direction": "out",
+      "intervalMinutes": 90,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "yosan-line-section-02-out-pref-2",
+      "routeId": "yosan-line",
+      "name": "川之江駅発・伊予西条駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1180624",
         "rail-1180631",
         "rail-1180633"
       ],
       "direction": "out",
-      "intervalMinutes": 90
+      "intervalMinutes": 90,
+      "startOffsetMinutes": 57
     },
     {
-      "id": "yosan-line-section-02-back",
+      "id": "yosan-line-section-02-back-pref-1",
       "routeId": "yosan-line",
-      "name": "伊予西条駅発・多度津駅行（普通）",
+      "name": "伊予西条駅発・観音寺（香川）駅行（普通）",
       "kind": "local",
       "stops": [
         "rail-1180633",
         "rail-1180631",
         "rail-1180624",
+        "rail-1180621"
+      ],
+      "direction": "back",
+      "intervalMinutes": 90,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "yosan-line-section-02-back-pref-2",
+      "routeId": "yosan-line",
+      "name": "観音寺（香川）駅発・多度津駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1180621",
         "tadotsu-sta"
       ],
       "direction": "back",
-      "intervalMinutes": 90
+      "intervalMinutes": 90,
+      "startOffsetMinutes": 87
     },
     {
       "id": "yosan-line-section-03-out",
@@ -10977,36 +11977,62 @@
       "intervalMinutes": 90
     },
     {
-      "id": "dosan-line-section-02-out",
+      "id": "dosan-line-section-02-out-pref-1",
       "routeId": "dosan-line",
-      "name": "阿波池田駅発・高知駅行（普通）",
+      "name": "阿波池田駅発・土佐山田駅行（普通）",
       "kind": "local",
       "stops": [
         "rail-1180111",
         "rail-1180110",
         "rail-1180116",
+        "tosayamada-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "dosan-line-section-02-out-pref-2",
+      "routeId": "dosan-line",
+      "name": "土佐山田駅発・高知駅行（普通）",
+      "kind": "local",
+      "stops": [
         "tosayamada-sta",
         "gomen-sta",
         "kochi-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 120
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 91
     },
     {
-      "id": "dosan-line-section-02-back",
+      "id": "dosan-line-section-02-back-pref-1",
       "routeId": "dosan-line",
-      "name": "高知駅発・阿波池田駅行（普通）",
+      "name": "高知駅発・大歩危駅行（普通）",
       "kind": "local",
       "stops": [
         "kochi-sta",
         "gomen-sta",
         "tosayamada-sta",
+        "rail-1180116"
+      ],
+      "direction": "back",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "dosan-line-section-02-back-pref-2",
+      "routeId": "dosan-line",
+      "name": "大歩危駅発・阿波池田駅行（普通）",
+      "kind": "local",
+      "stops": [
         "rail-1180116",
         "rail-1180110",
         "rail-1180111"
       ],
       "direction": "back",
-      "intervalMinutes": 120
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 78
     },
     {
       "id": "dosan-line-section-03-out",
@@ -11254,7 +12280,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 60,
-      "startOffsetMinutes": 0
+      "startOffsetMinutes": 0,
+      "displayName": "あずさ"
     },
     {
       "id": "limited-azusa-kofu-up",
@@ -11269,7 +12296,8 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "あずさ"
     },
     {
       "id": "limited-hitachi-mito-down",
@@ -11285,7 +12313,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 30,
-      "startOffsetMinutes": 0
+      "startOffsetMinutes": 0,
+      "displayName": "ひたち"
     },
     {
       "id": "limited-hitachi-mito-up",
@@ -11300,7 +12329,8 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "displayName": "ひたち"
     },
     {
       "id": "limited-shinano-matsumoto-down",
@@ -11317,7 +12347,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 60,
-      "startOffsetMinutes": 0
+      "startOffsetMinutes": 0,
+      "displayName": "しなの"
     },
     {
       "id": "limited-shinano-matsumoto-up",
@@ -11333,7 +12364,8 @@
         "nagoya-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "しなの"
     },
     {
       "id": "limited-hida-gero-down",
@@ -11348,7 +12380,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 60,
-      "startOffsetMinutes": 0
+      "startOffsetMinutes": 0,
+      "displayName": "ひだ"
     },
     {
       "id": "limited-hida-gero-up",
@@ -11362,7 +12395,8 @@
         "nagoya-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "ひだ"
     },
     {
       "id": "limited-kuroshio-shirahama-down",
@@ -11380,7 +12414,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 60,
-      "startOffsetMinutes": 0
+      "startOffsetMinutes": 0,
+      "displayName": "くろしお"
     },
     {
       "id": "limited-kuroshio-shirahama-up",
@@ -11397,7 +12432,8 @@
         "shin-osaka-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "くろしお"
     },
     {
       "id": "limited-inaho-sakata-down",
@@ -11414,7 +12450,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 120,
-      "startOffsetMinutes": 0
+      "startOffsetMinutes": 0,
+      "displayName": "いなほ"
     },
     {
       "id": "limited-inaho-sakata-up",
@@ -11430,7 +12467,8 @@
         "niigata-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 120
+      "intervalMinutes": 120,
+      "displayName": "いなほ"
     },
     {
       "id": "limited-yakumo-matsue-down",
@@ -11448,7 +12486,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 60,
-      "startOffsetMinutes": 0
+      "startOffsetMinutes": 0,
+      "displayName": "やくも"
     },
     {
       "id": "limited-yakumo-matsue-up",
@@ -11465,7 +12504,8 @@
         "okayama-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "やくも"
     },
     {
       "id": "air-hiroshima-fukuoka-flight-out",
@@ -11808,7 +12848,29 @@
         "chiba-sta",
         "narita-sta",
         "narita-airport"
-      ]
+      ],
+      "displayName": "成田エクスプレス",
+      "coupledGroup": "narita-express",
+      "coupledLabel": "成田エクスプレス",
+      "departureTimes": [
+        "06:00",
+        "07:00",
+        "08:00",
+        "09:00",
+        "10:00",
+        "11:00",
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "18:00",
+        "19:00",
+        "20:00",
+        "21:00"
+      ],
+      "intervalMinutes": 60
     },
     {
       "id": "narita-express-back",
@@ -11821,7 +12883,29 @@
         "narita-sta",
         "chiba-sta",
         "tokyo-sta"
-      ]
+      ],
+      "displayName": "成田エクスプレス",
+      "coupledGroup": "narita-express",
+      "coupledLabel": "成田エクスプレス",
+      "departureTimes": [
+        "06:00",
+        "07:00",
+        "08:00",
+        "09:00",
+        "10:00",
+        "11:00",
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "18:00",
+        "19:00",
+        "20:00",
+        "21:00"
+      ],
+      "intervalMinutes": 60
     },
     {
       "id": "air-narita-new-chitose-out",
@@ -12043,7 +13127,29 @@
         "chiba-sta",
         "narita-sta",
         "narita-airport"
-      ]
+      ],
+      "displayName": "新宿方面",
+      "coupledGroup": "narita-express",
+      "coupledLabel": "成田エクスプレス",
+      "departureTimes": [
+        "05:10",
+        "06:10",
+        "07:10",
+        "08:10",
+        "09:10",
+        "10:10",
+        "11:10",
+        "12:10",
+        "13:10",
+        "14:10",
+        "15:10",
+        "16:10",
+        "17:10",
+        "18:10",
+        "19:10",
+        "20:10"
+      ],
+      "intervalMinutes": 60
     },
     {
       "id": "narita-express-shinjuku-back",
@@ -12057,7 +13163,29 @@
         "chiba-sta",
         "tokyo-sta",
         "shinjuku-sta"
-      ]
+      ],
+      "displayName": "新宿方面",
+      "coupledGroup": "narita-express",
+      "coupledLabel": "成田エクスプレス",
+      "departureTimes": [
+        "06:00",
+        "07:00",
+        "08:00",
+        "09:00",
+        "10:00",
+        "11:00",
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "18:00",
+        "19:00",
+        "20:00",
+        "21:00"
+      ],
+      "intervalMinutes": 60
     },
     {
       "id": "narita-express-yokohama-out",
@@ -12071,7 +13199,29 @@
         "chiba-sta",
         "narita-sta",
         "narita-airport"
-      ]
+      ],
+      "displayName": "横浜方面",
+      "coupledGroup": "narita-express",
+      "coupledLabel": "成田エクスプレス",
+      "departureTimes": [
+        "05:22",
+        "06:22",
+        "07:22",
+        "08:22",
+        "09:22",
+        "10:22",
+        "11:22",
+        "12:22",
+        "13:22",
+        "14:22",
+        "15:22",
+        "16:22",
+        "17:22",
+        "18:22",
+        "19:22",
+        "20:22"
+      ],
+      "intervalMinutes": 60
     },
     {
       "id": "narita-express-yokohama-back",
@@ -12085,7 +13235,29 @@
         "chiba-sta",
         "tokyo-sta",
         "yokohama-sta"
-      ]
+      ],
+      "displayName": "横浜方面",
+      "coupledGroup": "narita-express",
+      "coupledLabel": "成田エクスプレス",
+      "departureTimes": [
+        "06:00",
+        "07:00",
+        "08:00",
+        "09:00",
+        "10:00",
+        "11:00",
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "18:00",
+        "19:00",
+        "20:00",
+        "21:00"
+      ],
+      "intervalMinutes": 60
     },
     {
       "id": "sunrise-seto-down",
@@ -12116,7 +13288,10 @@
         5,
         6
       ],
-      "sleeper": true
+      "sleeper": true,
+      "displayName": "サンライズ瀬戸",
+      "coupledGroup": "sunrise-twin",
+      "coupledLabel": "サンライズ瀬戸・出雲"
     },
     {
       "id": "sunrise-seto-up",
@@ -12136,7 +13311,7 @@
       "direction": "back",
       "intervalMinutes": 1440,
       "departureTimes": [
-        "21:26"
+        "21:11"
       ],
       "operatingDays": [
         0,
@@ -12147,7 +13322,10 @@
         5,
         6
       ],
-      "sleeper": true
+      "sleeper": true,
+      "displayName": "サンライズ瀬戸",
+      "coupledGroup": "sunrise-twin",
+      "coupledLabel": "サンライズ瀬戸・出雲"
     },
     {
       "id": "sunrise-izumo-down",
@@ -12181,7 +13359,10 @@
         5,
         6
       ],
-      "sleeper": true
+      "sleeper": true,
+      "displayName": "サンライズ出雲",
+      "coupledGroup": "sunrise-twin",
+      "coupledLabel": "サンライズ瀬戸・出雲"
     },
     {
       "id": "sunrise-izumo-up",
@@ -12215,7 +13396,10 @@
         5,
         6
       ],
-      "sleeper": true
+      "sleeper": true,
+      "displayName": "サンライズ出雲",
+      "coupledGroup": "sunrise-twin",
+      "coupledLabel": "サンライズ瀬戸・出雲"
     },
     {
       "id": "hikari-sanyo-down",
@@ -12234,7 +13418,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 30,
-      "startOffsetMinutes": 5
+      "startOffsetMinutes": 5,
+      "displayName": "ひかり"
     },
     {
       "id": "hikari-sanyo-up",
@@ -12253,7 +13438,8 @@
       ],
       "direction": "up",
       "intervalMinutes": 30,
-      "startOffsetMinutes": 5
+      "startOffsetMinutes": 5,
+      "displayName": "ひかり"
     },
     {
       "id": "kodama-sanyo-down",
@@ -12273,7 +13459,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 60,
-      "startOffsetMinutes": 10
+      "startOffsetMinutes": 10,
+      "displayName": "こだま"
     },
     {
       "id": "kodama-sanyo-up",
@@ -12293,7 +13480,8 @@
       ],
       "direction": "up",
       "intervalMinutes": 60,
-      "startOffsetMinutes": 10
+      "startOffsetMinutes": 10,
+      "displayName": "こだま"
     },
     {
       "id": "komachi-down",
@@ -12316,7 +13504,8 @@
       "intervalMinutes": 60,
       "startOffsetMinutes": 0,
       "coupledGroup": "hayabusa-komachi",
-      "coupledLabel": "はやぶさ＋こまち"
+      "coupledLabel": "はやぶさ＋こまち",
+      "displayName": "こまち"
     },
     {
       "id": "komachi-up",
@@ -12339,7 +13528,8 @@
       "intervalMinutes": 60,
       "startOffsetMinutes": 0,
       "coupledGroup": "hayabusa-komachi",
-      "coupledLabel": "はやぶさ＋こまち"
+      "coupledLabel": "はやぶさ＋こまち",
+      "displayName": "こまち"
     },
     {
       "id": "tsubasa-down",
@@ -12360,7 +13550,8 @@
       "intervalMinutes": 60,
       "startOffsetMinutes": 10,
       "coupledGroup": "yamabiko-tsubasa",
-      "coupledLabel": "やまびこ＋つばさ"
+      "coupledLabel": "やまびこ＋つばさ",
+      "displayName": "つばさ"
     },
     {
       "id": "tsubasa-up",
@@ -12381,7 +13572,8 @@
       "intervalMinutes": 60,
       "startOffsetMinutes": 10,
       "coupledGroup": "yamabiko-tsubasa",
-      "coupledLabel": "やまびこ＋つばさ"
+      "coupledLabel": "やまびこ＋つばさ",
+      "displayName": "つばさ"
     },
     {
       "id": "kamome-down",
@@ -12394,7 +13586,8 @@
         "nagasaki-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "displayName": "かもめ"
     },
     {
       "id": "kamome-up",
@@ -12407,7 +13600,8 @@
         "takeo-onsen-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "displayName": "かもめ"
     },
     {
       "id": "hayabusa-hokkaido-down",
@@ -12420,7 +13614,8 @@
         "shin-hakodate-hokuto-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "はやぶさ"
     },
     {
       "id": "hayabusa-hokkaido-up",
@@ -12433,7 +13628,8 @@
         "shin-aomori-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "displayName": "はやぶさ"
     },
     {
       "id": "maizuru-otaru-out",
