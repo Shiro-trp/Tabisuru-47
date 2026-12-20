@@ -13004,6 +13004,32 @@
       ],
       "intervalMinutes": 20,
       "travelMinutes": 15
+    },
+    {
+      "id": "tohoku-mainline-section-05-out",
+      "routeId": "tohoku-mainline",
+      "name": "黒磯駅発・郡山駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "kuroiso-sta",
+        "shin-shirakawa-sta",
+        "koriyama-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 60
+    },
+    {
+      "id": "tohoku-mainline-section-05-back",
+      "routeId": "tohoku-mainline",
+      "name": "郡山駅発・黒磯駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "koriyama-sta",
+        "shin-shirakawa-sta",
+        "kuroiso-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 60
     }
   ],
   "routeSchedules": {
