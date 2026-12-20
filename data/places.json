@@ -15554,6 +15554,30 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "urban"
+        },
+        {
+          "id": "curated-chugoku-okayama-castle",
+          "name": "岡山城",
+          "category": "城・歴史",
+          "access": "岡山駅から路線バス・徒歩",
+          "description": "黒い外観から「烏城」とも呼ばれる岡山城。天守から旭川や後楽園を望み、岡山の城下町の歴史を学べる。",
+          "duration": 60,
+          "cost": 500,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 20,
+          "accessCost": 170,
+          "accessMode": "路線バス・徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:30",
+          "openingHours": "9:00〜17:30（最終入場17:00）・年末休館",
+          "priceClass": "urban"
         }
       ],
       "restaurants": [
@@ -15953,6 +15977,30 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "curated-chugoku-fukuyama-castle",
+          "name": "福山城博物館・福山城公園",
+          "category": "城・歴史",
+          "access": "福山駅北口から徒歩約5分",
+          "description": "新幹線ホームからも望める福山城。天守内の博物館展示と、伏見櫓など城郭遺構を巡ることができる。",
+          "duration": 60,
+          "cost": 500,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 5,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "9:00〜17:00（最終入館16:30）・月曜休館（祝日の場合は翌日）・年末休館",
+          "priceClass": "urban"
         }
       ],
       "restaurants": [
@@ -16051,6 +16099,30 @@
           "openingTime": "09:00",
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
+          "priceClass": "free"
+        },
+        {
+          "id": "curated-chugoku-karato-market",
+          "name": "唐戸市場",
+          "category": "市場・食文化",
+          "access": "下関駅から路線バス約10分",
+          "description": "関門海峡に面した市場。新鮮な魚介類や寿司など、下関の海の食文化に触れられる。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 15,
+          "accessCost": 240,
+          "accessMode": "路線バス",
+          "openingTime": "05:00",
+          "closingTime": "15:00",
+          "openingHours": "市場・飲食店の営業は曜日や店舗により異なる。週末・祝日は活きいき馬関街を開催",
           "priceClass": "free"
         }
       ],
@@ -16583,6 +16655,30 @@
           "closingTime": "24:00",
           "openingHours": "24時間",
           "priceClass": "free"
+        },
+        {
+          "id": "curated-shikoku-marugame-castle",
+          "name": "丸亀城",
+          "category": "城・歴史",
+          "access": "丸亀駅から徒歩約10分",
+          "description": "高さ約60メートルの石垣が重なる「石垣の名城」。現存十二天守の一つで、天守から讃岐平野と瀬戸内海を望める。",
+          "duration": 60,
+          "cost": 400,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "09:00",
+          "closingTime": "16:30",
+          "openingHours": "天守 9:00〜16:30（最終入城16:00）・年中無休",
+          "priceClass": "urban"
         }
       ],
       "restaurants": [
@@ -36872,6 +36968,30 @@
           "closingTime": "24:00",
           "openingHours": "24時間",
           "priceClass": "free"
+        },
+        {
+          "id": "curated-chugoku-adachi-museum",
+          "name": "足立美術館",
+          "category": "美術館・庭園",
+          "access": "安来駅から無料シャトルバス約20分",
+          "description": "横山大観をはじめとする近代日本画と、米国の日本庭園専門誌で長年高く評価されてきた日本庭園を鑑賞できる美術館。",
+          "duration": 150,
+          "cost": 2500,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 20,
+          "accessCost": 0,
+          "accessMode": "無料送迎バス",
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "10〜3月 9:00〜17:00／4〜9月 9:00〜17:30・年中無休（新館は展示替え休館あり）",
+          "priceClass": "urban"
         }
       ],
       "restaurants": [
@@ -38153,6 +38273,30 @@
           "openingTime": "00:00",
           "closingTime": "24:00",
           "openingHours": "24時間",
+          "priceClass": "free"
+        },
+        {
+          "id": "curated-shikoku-chichibugahama",
+          "name": "父母ヶ浜",
+          "category": "自然・景観",
+          "access": "観音寺駅から路線バス・徒歩",
+          "description": "干潮時に砂浜にできる潮だまりが空を映し、幻想的な写真を撮れる海岸。美しい景色を見るには潮位と風の条件が重要。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 35,
+          "accessCost": 500,
+          "accessMode": "路線バス・徒歩",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "終日散策可。鏡のような景色は干潮時・風の弱い時間帯が目安",
           "priceClass": "free"
         }
       ],
@@ -50682,6 +50826,30 @@
           "openingTime": "00:00",
           "closingTime": "24:00",
           "openingHours": "24時間",
+          "priceClass": "free"
+        },
+        {
+          "id": "curated-chugoku-mizuki-road",
+          "name": "水木しげるロード",
+          "category": "街並み・文化",
+          "access": "境港駅から徒歩すぐ",
+          "description": "妖怪ブロンズ像や記念館、妖怪にちなんだ店が並ぶ境港の観光通り。漫画家・水木しげるの世界観に触れられる。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "accessMinutes": 3,
+          "accessCost": 0,
+          "accessMode": "徒歩",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "通りの散策は終日可（店舗・記念館は各施設の営業時間による）",
           "priceClass": "free"
         }
       ],
