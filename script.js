@@ -1614,7 +1614,22 @@ function renderDetailedTimetable(){
    platform=nonRailPlatformNumbers[mode]?.get(routeKey)||1;
   }
   const key=mode+":"+platform;if(!groups.has(key))groups.set(key,{mode,platform,departures:[]});
-  let cursor=demoGame.minutes;for(let i=0;i<4;i++){const next=getNextDeparture(service,from,cursor);if(!next)break;groups.get(key).departures.push({service,...next,terminal:transportNodes.find(n=>n.id===service.stops[service.stops.length-1])});cursor=next.departure+1;}
+  let cursor=demoGame.minutes;for(let i=0;i<4;i++){
+   let next=getNextDeparture(service,from,cursor);if(!next)break;
+   // 同じホームを使う別列車と発車時刻が重ならないよう、最低3分の間隔を確保する。
+   const boardGroup=groups.get(key);
+   for(let attempt=0;attempt<20;attempt++){
+    const conflict=boardGroup.departures.find(item=>Math.abs(item.departure-next.departure)<3);
+    if(!conflict)break;
+    cursor=conflict.departure+3;
+    next=getNextDeparture(service,from,cursor);
+    if(!next)break;
+   }
+   if(!next)break;
+   if(boardGroup.departures.some(item=>Math.abs(item.departure-next.departure)<3))continue;
+   boardGroup.departures.push({service,...next,terminal:transportNodes.find(n=>n.id===service.stops[service.stops.length-1])});
+   cursor=next.departure+1;
+  }
  });
  // 新幹線のある駅は、発車方向に便がない場合も11・12番線を表示して設備番号を統一する。
  if(services.some(service=>serviceMode(service)==="shinkansen"&&service.stops.includes(current.id))){
