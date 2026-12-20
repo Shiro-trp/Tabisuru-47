@@ -1095,7 +1095,10 @@ function findTransferRoutes(originId,destinationId,allowedModes){
   services.forEach(service=>{
    const fromIndex=service.stops.indexOf(current.nodeId);
    if(fromIndex<0||fromIndex>=service.stops.length-1)return;
-   const ready=current.arrival+(current.legs.length?5:0);
+   const incomingLeg=current.legs[current.legs.length-1];
+   const incomingService=incomingLeg?getTimetableServices().find(item=>item.id===incomingLeg.serviceId):null;
+   const transferNode=transportNodes.find(node=>node.id===current.nodeId);
+   const ready=current.arrival+(incomingLeg?getTransferBufferMinutes(transferNode,incomingService,service):0);
    const departure=getNextDeparture(service,fromIndex,ready,dayEnd);
    if(!departure)return;
    // Respect the service's actual last reachable stop for this departure.
@@ -1241,7 +1244,10 @@ function launchPlannedRouteLeg(){
  const fromIndex=service?.stops.indexOf(getCurrentNode()?.id)??-1,toIndex=service?.stops.indexOf(leg.toId)??-1;
  if(!service||fromIndex<0||toIndex<=fromIndex){renderGameFrame("乗換案内",'<div class="game-panel"><p>次の区間を現在地から利用できません。経路を再検索してください。</p></div>',"拠点に戻る",renderStationScreen);return;}
  const dayEnd=Math.floor(demoGame.minutes/1440)*1440+1440;
- const readyTime=demoGame.minutes+(plan.currentLeg>0?5:0);
+ const previousLeg=plan.legs[plan.currentLeg-1];
+ const previousService=previousLeg?getTimetableServices().find(item=>item.id===previousLeg.serviceId):null;
+ const transferNode=getCurrentNode();
+ const readyTime=demoGame.minutes+(previousLeg?getTransferBufferMinutes(transferNode,previousService,service):0);
  const departure=getNextDeparture(service,fromIndex,readyTime,dayEnd);
  if(!departure){renderGameFrame("乗換案内",'<div class="game-panel"><h2>本日の便は終了しました</h2><p>翌日の始発便は表示せず、翌日になってから経路を再検索できます。</p></div>',"拠点に戻る",renderStationScreen);return;}
  const estimate=travelEstimate(service,fromIndex,toIndex);
@@ -1411,6 +1417,17 @@ function serviceMode(service) {
   if(service.mode)return service.mode;
   const route=transportRoutes.find(item=>item.id===service.routeId);
   return route?.type||"rail";
+}
+function getTransferBufferMinutes(node,incomingService,outgoingService) {
+  let minutes=5;
+  const lineCount=(node?.lines||[]).length;
+  if(lineCount>=4)minutes=8;
+  else if(lineCount>=2)minutes=6;
+  const incomingMode=incomingService?serviceMode(incomingService):null;
+  const outgoingMode=outgoingService?serviceMode(outgoingService):null;
+  if(incomingMode&&outgoingMode&&incomingMode!==outgoingMode)minutes=Math.max(minutes,10);
+  if(incomingMode==="shinkansen"||outgoingMode==="shinkansen")minutes=Math.max(minutes,8);
+  return minutes;
 }
 function serviceModeLabel(type) {
   return ({rail:"在来線",shinkansen:"新幹線",bus:"バス",ferry:"船",flight:"飛行機",taxi:"タクシー"})[type]||"交通機関";
