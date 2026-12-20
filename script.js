@@ -891,6 +891,9 @@ function advanceGame(minutes,travel={}) {
   const staminaLoss=Math.floor(staminaLoad);
   demoGame.stamina=Math.max(0,demoGame.stamina-staminaLoss);
   demoGame.staminaLoad=staminaLoad-staminaLoss;
+  // 船内休息など、移動完了時の回復をゲームオーバー判定より先に反映する。
+  const directStaminaRecovery=Math.max(0,Number(travel.staminaRecovery)||0);
+  if(directStaminaRecovery>0)demoGame.stamina=Math.min(100,demoGame.stamina+directStaminaRecovery);
   if(demoGame.stamina<=0)triggerStaminaGameOver();
 }
 function triggerStaminaGameOver(){
@@ -1657,7 +1660,8 @@ function confirmJourney(journey) {
   const stops=journeyStopNames(journey).map(escapeGameText).join(" → ");
   const fareItems=(journey.fareItems||[{label:"運賃",amount:fare}]).map(item=>escapeGameText(item.label)+" ¥"+Number(item.amount).toLocaleString("ja-JP")).join(" ＋ ");
   const sleeperRecovery=service.kind==="sleeper-express"?Math.min(50,Math.floor(minutes/60*5)):0;
-  const body='<div class="game-panel"><span class="route-type">'+serviceModeLabel(type)+' · '+serviceKindLabel(service.kind,service)+'</span><h2>'+escapeGameText(demoGame.station.name)+' → '+escapeGameText(destination.name)+'</h2><p>次の発車：'+formatClock(departure)+'</p><p>出発まで：約'+waitMinutes+'分</p><p>乗車時間：約'+minutes+'分</p><p>到着予定：'+formatClock(departure+minutes)+'</p>'+(service.kind==="sleeper-express"?'<p>車内で休息：体力回復 約+'+sleeperRecovery+'（ホテルより少なめ）</p>':'')+'<p>運賃内訳：'+fareItems+'</p><p><strong>合計：¥'+fare.toLocaleString("ja-JP")+'</strong></p><div class="route-meta"><span>経由</span><strong>'+stops+'</strong></div><p class="muted">所要時間・運賃はゲーム内の推定値です。</p><button class="game-main-button" id="confirm-board" '+(demoGame.money<fare?'disabled':'')+'>乗車する</button></div>';
+  const ferryRecovery=service.kind==="ferry"?Math.min(70,Math.floor(minutes/60*8)):0;
+  const body='<div class="game-panel"><span class="route-type">'+serviceModeLabel(type)+' · '+serviceKindLabel(service.kind,service)+'</span><h2>'+escapeGameText(demoGame.station.name)+' → '+escapeGameText(destination.name)+'</h2><p>次の発車：'+formatClock(departure)+'</p><p>出発まで：約'+waitMinutes+'分</p><p>乗船時間：約'+minutes+'分</p><p>到着予定：'+formatClock(departure+minutes)+'</p>'+(service.kind==="ferry"?'<p>船内で休息：体力消費なし・体力回復 約+'+ferryRecovery+'</p>':service.kind==="sleeper-express"?'<p>車内で休息：体力回復 約+'+sleeperRecovery+'（ホテルより少なめ）</p>':'')+'<p>運賃内訳：'+fareItems+'</p><p><strong>合計：¥'+fare.toLocaleString("ja-JP")+'</strong></p><div class="route-meta"><span>経由</span><strong>'+stops+'</strong></div><p class="muted">所要時間・運賃はゲーム内の推定値です。</p><button class="game-main-button" id="confirm-board" '+(demoGame.money<fare?'disabled':'')+'>乗車する</button></div>';
   renderGameFrame("移動の確認",body,"時刻表へ戻る",renderTimetable);
   const button=$("#confirm-board");
   if(demoGame.money<fare){button.insertAdjacentHTML("afterend",'<p class="muted">所持金が足りません。</p>');return;}
@@ -1666,8 +1670,14 @@ function confirmJourney(journey) {
     beginTravelAnimation({from:fromName,to:destination.name,mode:type,minutes,detail:waitMinutes>0?"発車待ち約"+waitMinutes+"分を含む":"乗車時間"},()=>{
       demoGame.money-=fare;
       if(state.mode==="flag")demoGame.flagTransportCost=(demoGame.flagTransportCost||0)+fare;
-      advanceGame(waitMinutes+minutes,{waitMinutes,travelMinutes:minutes,distanceKm:journey.km,sleepMinutes:service.kind==="sleeper-express"?minutes:0});
-      if(service.kind==="sleeper-express")demoGame.stamina=Math.min(100,demoGame.stamina+Math.min(50,Math.floor(minutes/60*5)));
+      advanceGame(waitMinutes+minutes,{
+        waitMinutes,
+        travelMinutes:minutes,
+        distanceKm:journey.km,
+        sleepMinutes:(service.kind==="sleeper-express"||service.kind==="ferry")?minutes:0,
+        staminaRecovery:service.kind==="ferry"?ferryRecovery:0
+      });
+      if(service.kind==="sleeper-express")demoGame.stamina=Math.min(100,demoGame.stamina+sleeperRecovery);
       demoGame.station={
         id:destination.id,name:destination.name,prefecture:destination.prefecture,
         city:destination.city,region:destination.region,
