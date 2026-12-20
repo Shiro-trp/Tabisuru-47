@@ -643,7 +643,7 @@ let transportNodes = [];
 let transportRoutes = [];
 let transportServices = [];
 let transportServicesData = {};
-const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-19")
+const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-20")
   .then(response => {
     if (!response.ok) throw new Error("交通データを読み込めませんでした");
     return response.json();
@@ -657,7 +657,7 @@ const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-19")
     console.warn("交通データ:", error.message);
     return [];
   });
-const transportServicesReady = fetch("data/transport-services.json?v=20261220-28")
+const transportServicesReady = fetch("data/transport-services.json?v=20261220-29")
   .then(response => {
     if (!response.ok) throw new Error("運行サービスデータを読み込めませんでした");
     return response.json();
@@ -2363,11 +2363,15 @@ function drawTransportMap(map,mode,prefecture,detailId){
  routes.forEach(route=>{
   // Keep the complete route sequence. For prefecture maps, draw every segment
   // touching the selected prefecture so cross-border track sections remain visible.
-  const nodes=(route.stops||[]).map(id=>transportNodes.find(n=>n.id===id)).filter(Boolean);
+  // Keep missing stops as null placeholders. Filtering them before drawing
+  // would incorrectly connect the stations on either side of a missing node.
+  const routeNodeSequence=(route.stops||[]).map(id=>transportNodes.find(n=>n.id===id)||null);
+  const nodes=routeNodeSequence.filter(Boolean);
   if(nodes.length<2)return;
   if(prefecture&&mode!=="ferry"){
-   for(let i=0;i<nodes.length-1;i++){
-    const from=nodes[i],to=nodes[i+1];
+   for(let i=0;i<routeNodeSequence.length-1;i++){
+    const from=routeNodeSequence[i],to=routeNodeSequence[i+1];
+    if(!from||!to)continue;
     if(from.prefecture!==prefecture&&to.prefecture!==prefecture)continue;
     const a=transportMapPoint(map,from),b=transportMapPoint(map,to);
     if(!a||!b)continue;
@@ -2397,9 +2401,23 @@ function drawTransportMap(map,mode,prefecture,detailId){
    waypoints.forEach(([lon,lat])=>{const p=transportMapGeoPoint(map,lon,lat);if(p)points.push(p);});
    if(last)points.push(last);
    if(points.length>=2)points=detourFerrySegments(map,points);
-  }else points=nodes.map(n=>transportMapPoint(map,n)).filter(Boolean);
+  }else{
+   // Draw only consecutive, valid stop pairs; never bridge a missing stop.
+   for(let i=0;i<routeNodeSequence.length-1;i++){
+    const from=routeNodeSequence[i],to=routeNodeSequence[i+1];
+    if(!from||!to)continue;
+    const a=transportMapPoint(map,from),b=transportMapPoint(map,to);
+    if(!a||!b)continue;
+    const segment=document.createElementNS(ns,"path");
+    segment.setAttribute("d","M "+a.x+" "+a.y+" L "+b.x+" "+b.y);
+    segment.setAttribute("class","transport-route-line route-"+route.type);
+    const title=document.createElementNS(ns,"title");title.textContent=route.name;segment.appendChild(title);
+    layer.appendChild(segment);
+   }
+   return;
+  }
   if(points.length<2)return;
-  const line=document.createElementNS(ns,"path");line.setAttribute("d",mode==="ferry"&&!prefecture?transportMapSmoothPath(points):"M "+points.map(p=>p.x+" "+p.y).join(" L "));line.setAttribute("class","transport-route-line route-"+route.type);
+  const line=document.createElementNS(ns,"path");line.setAttribute("d",transportMapSmoothPath(points));line.setAttribute("class","transport-route-line route-"+route.type);
   const title=document.createElementNS(ns,"title");title.textContent=route.name;line.appendChild(title);layer.appendChild(line);
  });
  const shapes=map.querySelector(".prefecture-shapes");if(shapes)map.insertBefore(layer,shapes.nextSibling);else map.appendChild(layer);
@@ -2693,9 +2711,9 @@ function renderLodgingScreen(place) {
   const canPay=demoGame.money>=currentCost,bathCost=1200;
   const canStay=canCheckIn&&canPay&&wakeOptions.length>0;
   const defaultWake=wakeOptions.length?wakeOptions[wakeOptions.length-1]:checkoutAbsolute;
-  const defaultSleepHours=Math.max(0,(defaultWake-demoGame.minutes)/60);
+  const defaultSleepHours=Math.floor(Math.max(0,(defaultWake-demoGame.minutes)/60));
   const summary=canCheckIn?"起床予定："+formatSleepTime(defaultWake%1440)+" ／ 睡眠 "+defaultSleepHours+"時間":"チェックインは16:00〜翌2:00です。現在は受付時間外です。";
-  const wakeSelect='<label class="sleep-wake-label" for="sleep-wake-time">起床時刻を選択（最低4時間睡眠）</label><select id="sleep-wake-time" class="game-select">'+wakeOptions.map(minute=>'<option value="'+minute+'" '+(minute===defaultWake?'selected':'')+'>'+formatSleepTime(minute%1440)+'（'+((minute-demoGame.minutes)/60)+'時間睡眠）</option>').join("")+'</select>';
+  const wakeSelect='<label class="sleep-wake-label" for="sleep-wake-time">起床時刻を選択（最低4時間睡眠）</label><select id="sleep-wake-time" class="game-select">'+wakeOptions.map(minute=>'<option value="'+minute+'" '+(minute===defaultWake?'selected':'')+'>'+formatSleepTime(minute%1440)+'（'+Math.floor((minute-demoGame.minutes)/60)+'時間睡眠）</option>').join("")+'</select>';
   showSubScreen('<div class="game-topbar"><div><span class="game-eyebrow">'+(place.isOnsen?"温泉宿泊施設":"宿泊施設")+'</span><h1>'+escapeGameText(place.name)+'</h1></div><div class="game-clock">'+gameIcon("clock",17)+' '+gameTime()+'</div></div><div class="game-panel sleep-panel"><p>'+escapeGameText(place.description)+'</p>'+
     (place.isOnsen?'<div class="route-meta"><span>日帰り入浴 ¥'+bathCost.toLocaleString("ja-JP")+'</span><span>宿泊 ¥'+currentCost.toLocaleString("ja-JP")+'</span></div><button class="game-outline-button" id="onsen-bath" '+(demoGame.money>=bathCost?'':'disabled')+'>日帰り入浴する（60分・体力+20）</button>':'')+
     '<p>平日料金：¥'+rates.weekdayCost.toLocaleString("ja-JP")+' ／ 休日料金：¥'+rates.weekendCost.toLocaleString("ja-JP")+'</p><p>今夜の宿泊料金：<strong>¥'+currentCost.toLocaleString("ja-JP")+'</strong>（'+(rates.isWeekend?"休日料金":"平日料金")+'）</p><p>チェックイン：16:00〜翌2:00 ／ チェックアウト：10:00まで</p>'+wakeSelect+'<div class="sleep-summary" id="sleep-summary">'+summary+'</div><p class="muted">起床時刻は1時間単位で選択できます。4時間以上眠り、10:00までにチェックアウトします。</p>'+(canStay?'<button class="game-main-button" id="confirm-sleep">宿泊して選択した時刻に起床</button>':!canCheckIn?'<p class="muted">チェックインは16:00から翌2:00までです。</p>':!canPay?'<p class="muted">所持金が足りません。</p>':'<p class="muted">選択できる起床時刻がありません。</p>')+'</div><button class="game-quiet-button" id="place-back">街に戻る</button>');
@@ -2704,7 +2722,7 @@ function renderLodgingScreen(place) {
   const summaryElement=$("#sleep-summary");
   if(wakeSelectElement&&summaryElement)wakeSelectElement.addEventListener("change",()=>{
     const wakeAbsolute=Number(wakeSelectElement.value);
-    const hours=(wakeAbsolute-demoGame.minutes)/60;
+    const hours=Math.floor((wakeAbsolute-demoGame.minutes)/60);
     summaryElement.textContent="起床予定："+formatSleepTime(wakeAbsolute%1440)+" ／ 睡眠 "+hours+"時間";
   });
   const bath=$("#onsen-bath");
@@ -2737,7 +2755,7 @@ function renderLodgingScreen(place) {
   });
 }
 function renderSleepResult(place,plan,recovered) {
-  renderGameFrame("チェックアウト",'<div class="game-panel sleep-result"><h2>'+escapeGameText(place.name)+'</h2><p>チェックイン：'+formatGameClockMinute(plan.bedMinute)+' ／ チェックアウト：'+formatSleepTime(plan.wakeMinute)+'</p><p>宿泊時間：'+(plan.sleepMinutes/60).toFixed(1)+'時間</p><p>体力回復：<strong>+'+recovered+'</strong></p>'+renderStatusBar()+'<p>現在時刻：'+gameDateLabel()+' '+gameTime()+'</p><button class="game-main-button" id="sleep-to-town">街に戻る</button></div>');
+  renderGameFrame("チェックアウト",'<div class="game-panel sleep-result"><h2>'+escapeGameText(place.name)+'</h2><p>チェックイン：'+formatGameClockMinute(plan.bedMinute)+' ／ チェックアウト：'+formatSleepTime(plan.wakeMinute)+'</p><p>宿泊時間：'+Math.floor(plan.sleepMinutes/60)+'時間</p><p>体力回復：<strong>+'+recovered+'</strong></p>'+renderStatusBar()+'<p>現在時刻：'+gameDateLabel()+' '+gameTime()+'</p><button class="game-main-button" id="sleep-to-town">街に戻る</button></div>');
   $("#sleep-to-town").addEventListener("click",()=>{startGameBgm();renderTownScreen();});
 }
 
