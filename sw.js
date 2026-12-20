@@ -1,4 +1,4 @@
-const CACHE_NAME = "tabisuru47-shell-v139";
+const CACHE_NAME = "tabisuru47-shell-v140";
 const APP_SHELL = [
   "./",
   "./index.html",
