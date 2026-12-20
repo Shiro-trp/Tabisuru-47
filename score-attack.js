@@ -230,16 +230,17 @@ function finishScoreAttack(status){
   demoGame.scoreStatus=status;
   if(status==="completed")playGameClearSound();
   const record={id:"score-"+Date.now(),finishedAt:new Date().toISOString(),status:status,score:Number(demoGame.score)||0,days:Number(state.settings.days)||5,money:Number(demoGame.money)||0,visitedCount:(demoGame.visitedPlaces||[]).length,startNode:demoGame.startNodeId,finalNode:demoGame.station?.id,elapsedMinutes:Math.max(0,demoGame.minutes-(Number(demoGame.scoreStartedAt)||0)),visitedPlaces:(demoGame.visitedPlaces||[]).slice(),visitedStations:(demoGame.scoreVisitedStations||[]).slice(),visitedRestaurants:(demoGame.scoreVisitedRestaurants||[]).slice(),visitedRestaurantCount:(demoGame.scoreVisitedRestaurants||[]).length,visitedStationCount:(demoGame.scoreVisitedStations||[]).length,completedMissionCount:(demoGame.scoreMissionHistory||[]).length,completedDestinations:(demoGame.scoreCompletedDestinations||[]).slice(),missionHistory:(demoGame.scoreMissionHistory||[]).slice(),retired:status==="retired"};
-  if(status==="completed") {
-    saveCompletedTravelRecord({
-      id:record.id,mode:"score",modeLabel:"スコアアタック",
-      score:record.score,completedMissionCount:record.completedMissionCount,
-      visitedStations:record.visitedStations,visitedRestaurants:record.visitedRestaurants,
-      visitedRestaurantCount:record.visitedRestaurantCount,visitedStationCount:record.visitedStationCount,
-      completedDestinations:record.completedDestinations,missionHistory:record.missionHistory,
-      elapsedMinutes:record.elapsedMinutes
-    });
-  }
+  saveCompletedTravelRecord({
+    ...record,
+    status:status==="completed"?"completed":status,
+    mode:"score",modeLabel:"スコアアタック",
+    endReason:status,
+    score:record.score,completedMissionCount:record.completedMissionCount,
+    visitedStations:record.visitedStations,visitedRestaurants:record.visitedRestaurants,
+    visitedRestaurantCount:record.visitedRestaurantCount,visitedStationCount:record.visitedStationCount,
+    completedDestinations:record.completedDestinations,missionHistory:record.missionHistory,
+    elapsedMinutes:record.elapsedMinutes
+  });
   try{
     const records=JSON.parse(localStorage.getItem(SCORE_RECORDS_KEY)||"[]");
     records.push(record);
@@ -274,11 +275,14 @@ async function renderScoreRecords(){
   try{const saved=JSON.parse(localStorage.getItem(SCORE_RECORDS_KEY)||"[]");legacy=Array.isArray(saved)?saved:[];}catch(error){}
   const merged=new Map();
   [...legacy,...records].forEach(record=>{if(record&&record.id)merged.set(record.id,record);});
-  records=Array.from(merged.values()).sort((a,b)=>new Date(a.finishedAt||0)-new Date(b.finishedAt||0)).slice(-50).reverse();
+  records=Array.from(merged.values()).sort((a,b)=>new Date(b.finishedAt||0)-new Date(a.finishedAt||0)).slice(0,50);
   const attractionNames=new Map(getScoreAttractionPool().map(item=>[item.id,item.name]));
-  const cards=records.map(record=>{
+  const modeOf=record=>record.mode||((record.score!==undefined)?"score":"free");
+  const modeLabelOf=record=>record.modeLabel||({free:"フリーモード",flag:"フラッグモード",score:"スコアアタック"}[modeOf(record)]||"旅行");
+  const statusLabel=record=>({completed:"旅行終了",cleared:"クリア",exhausted:"体力切れ",retired:"リタイア"}[record.status]||"終了");
+  const renderCards=list=>list.map(record=>{
     const date=record.finishedAt?new Date(record.finishedAt).toLocaleString("ja-JP"):"日時不明";
-    const mode=record.modeLabel||((record.mode==="score"||record.score!==undefined)?"スコアアタック":record.mode==="flag"?"フラッグモード":"旅行");
+    const mode=modeLabelOf(record);
     const start=transportNodes.find(node=>node.id===record.startNode)?.name||record.startNode||"不明";
     const finish=transportNodes.find(node=>node.id===record.finalNode)?.name||record.finalNode||"不明";
     const visited=(record.visitedPlaces||[]).map(id=>attractionNames.get(id)||id);
@@ -287,11 +291,18 @@ async function renderScoreRecords(){
     const targets=(record.flagTargets||[]).map(item=>item.name+"（"+(item.nodeName||item.prefecture||"")+"）");
     const missions=(record.missionHistory||[]).map(item=>item.title);
     const detail='<details><summary>旅行の詳細を表示</summary><h3>訪問した観光地</h3><p>'+escapeGameText(visited.join("、")||"記録なし")+'</p><h3>立ち寄った駅・拠点</h3><p>'+escapeGameText(stations.join("、")||"記録なし")+'</p>'+(targets.length?'<h3>フラッグ目的地</h3><p>'+escapeGameText(targets.join("、"))+'</p>':'')+(missions.length?'<h3>達成したミッション</h3><ul>'+missions.map(item=>'<li>'+escapeGameText(item)+'</li>').join("")+'</ul>':'')+'</details>';
-    return '<article class="game-panel score-record-card"><div class="score-panel-heading"><div><span class="mission-tag">'+escapeGameText(mode)+'</span><h2>'+(record.mode==="score"?score.toLocaleString("ja-JP")+' pt':"旅行完了")+'</h2></div><strong>'+Number(record.days||0)+'日間</strong></div><p>'+date+'</p><p>開始：'+escapeGameText(start)+' ／ 最終地点：'+escapeGameText(finish)+'</p><p>観光地 '+Number(record.visitedCount||0)+'か所 ／ 残金 ¥'+Number(record.money||0).toLocaleString("ja-JP")+'</p><p>所要時間：約'+Math.floor(Number(record.elapsedMinutes||0)/60)+'時間'+(Number(record.elapsedMinutes||0)%60)+'分</p>'+detail+'</article>';
+    const resultTitle=modeOf(record)==="score"?score.toLocaleString("ja-JP")+' pt':statusLabel(record);
+    return '<article class="game-panel score-record-card"><div class="score-panel-heading"><div><span class="mission-tag">'+escapeGameText(mode)+'</span><h2>'+resultTitle+'</h2></div><strong>'+Number(record.days||0)+'日間</strong></div><p>'+date+' ／ '+statusLabel(record)+'</p><p>開始：'+escapeGameText(start)+' ／ 最終地点：'+escapeGameText(finish)+'</p><p>観光地 '+Number(record.visitedCount||0)+'か所 ／ 残金 ¥'+Number(record.money||0).toLocaleString("ja-JP")+'</p><p>所要時間：約'+Math.floor(Number(record.elapsedMinutes||0)/60)+'時間'+(Number(record.elapsedMinutes||0)%60)+'分</p>'+detail+'</article>';
   }).join("");
-  showSubScreen('<h1>旅の記録</h1><p class="muted">クリアした旅行の記録を新しい順に最大50件保存します。記録から旅行を再開することはできません。</p>'+(cards?'<div class="score-record-list">'+cards+'</div>':'<div class="panel"><p>クリアした旅行の記録はまだありません。</p></div>'));
+  showSubScreen('<h1>旅の記録</h1><p class="muted">全モードの旅行記録を新しい順に最大50件保存します。クリア・終了・リタイア・体力切れの記録を確認できます。記録から旅行を再開することはできません。</p><div class="travel-record-filter"><label for="travel-record-mode">モードで絞り込む</label><select id="travel-record-mode"><option value="all">すべてのモード</option><option value="free">フリーモード</option><option value="flag">フラッグモード</option><option value="score">スコアアタック</option></select></div><div id="travel-record-results">'+(records.length?renderCards(records):'<div class="panel"><p>旅行の記録はまだありません。</p></div>')+'</div>');
+  const filter=document.querySelector("#travel-record-mode");
+  const results=document.querySelector("#travel-record-results");
+  filter?.addEventListener("change",()=>{
+    const selected=filter.value;
+    const filtered=selected==="all"?records:records.filter(record=>modeOf(record)===selected);
+    results.innerHTML=filtered.length?renderCards(filtered):'<div class="panel"><p>このモードの旅行記録はまだありません。</p></div>';
+  });
 }
-
 
 async function renderScoreRanking(){
   await transportNodesReady;
