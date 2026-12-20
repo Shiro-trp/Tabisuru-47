@@ -1966,17 +1966,26 @@ const FERRY_SEA_LEG_WAYPOINTS = {
 };
 function transportMapGeoPoint(map,lon,lat){
  const paths=[...map.querySelectorAll("[data-prefecture]")];
- let best=null,bestScore=Infinity;
+ let best=null,bestScore=Infinity,bounds=null;
  for(const path of paths){
   const x0=Number(path.dataset.minLon),x1=Number(path.dataset.maxLon),y0=Number(path.dataset.minLat),y1=Number(path.dataset.maxLat);
   if(![x0,x1,y0,y1].every(Number.isFinite)||x1===x0||y1===y0)continue;
-  const dx=lon<x0?x0-lon:lon>x1?lon-x1:0,dy=lat<y0?y0-lat:lat>y1?lat-y1:0;
-  const score=dx*dx+dy*dy;
-  if(score<bestScore){bestScore=score;best=path;}
+  const dx=lon<x0?x0-lon:lon>x1?lon-x1:0;
+  const dy=lat<y0?y0-lat:lat>y1?lat-y1:0;
+  // Longitude distances shrink toward the north; normalize the two axes
+  // before choosing the nearest prefecture projection.
+  const score=(dx*Math.cos(lat*Math.PI/180))**2+dy**2;
+  if(score<bestScore){bestScore=score;best=path;bounds={x0,x1,y0,y1};}
  }
- if(!best)return null;
- const x0=Number(best.dataset.minLon),x1=Number(best.dataset.maxLon),y0=Number(best.dataset.minLat),y1=Number(best.dataset.maxLat),b=best.getBBox();
- return {x:b.x+(lon-x0)/(x1-x0)*b.width,y:b.y+(y1-lat)/(y1-y0)*b.height};
+ if(!best||!bounds)return null;
+ const {x0,x1,y0,y1}=bounds,b=best.getBBox();
+ // Do not extrapolate a sea waypoint indefinitely from a tiny prefecture
+ // bounding box. A limited extension keeps offshore points near the coast
+ // instead of sending route lines far outside the Japanese archipelago.
+ const lonPad=(x1-x0)*.16,latPad=(y1-y0)*.16;
+ const safeLon=Math.max(x0-lonPad,Math.min(x1+lonPad,lon));
+ const safeLat=Math.max(y0-latPad,Math.min(y1+latPad,lat));
+ return {x:b.x+(safeLon-x0)/(x1-x0)*b.width,y:b.y+(y1-safeLat)/(y1-y0)*b.height};
 }
 function ferryPointOnLand(map,x,y,landPaths){
  const screenPoint=map.createSVGPoint();screenPoint.x=x;screenPoint.y=y;
