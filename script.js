@@ -1176,8 +1176,10 @@ async function renderGamePlaceholder() {
   demoGame.money = state.settings.money;
   demoGame.passes = [];
   demoGame.stamina = 100;
+  demoGame.staminaMax = 100;
   demoGame.gameOver = false;
   demoGame.fullness = 10;
+  demoGame.fullnessMax = 10;
   demoGame.minutes = 6 * 60;
   demoGame.startDate = seasonStartDate(state.settings.startSeason||"spring");
   demoGame.mode = state.mode;
@@ -1372,7 +1374,7 @@ const souvenirDataReady = fetch("data/souvenirs.json?v=20261220-9")
 /* Playable station/town prototype */
 const demoGame = {
   station: { id:null, name:"開始地点未設定", prefecture:"", city:"", region:"", type:"" },
-  money: 100000, stamina: 100, fullness: 10, minutes: 6 * 60, passes: [],
+  money: 100000, stamina: 100, staminaMax: 100, fullness: 10, fullnessMax: 10, minutes: 6 * 60, passes: [],
   selectedRegion: "北陸",
   mission: "新潟県内の観光地を1か所訪問する"
 };
@@ -1585,7 +1587,7 @@ function advanceGame(minutes,travel={}) {
   demoGame.staminaLoad=staminaLoad-staminaLoss;
   // 船内休息など、移動完了時の回復をゲームオーバー判定より先に反映する。
   const directStaminaRecovery=Math.max(0,Number(travel.staminaRecovery)||0);
-  if(directStaminaRecovery>0)demoGame.stamina=Math.min(100,demoGame.stamina+directStaminaRecovery);
+  if(directStaminaRecovery>0)demoGame.stamina=Math.min(getStaminaMax(),demoGame.stamina+directStaminaRecovery);
   if(demoGame.stamina<=0)triggerStaminaGameOver();
 }
 function triggerStaminaGameOver(){
@@ -1700,8 +1702,10 @@ function beginTravelAnimation({from,to,mode="rail",minutes=0,detail=""},onArrive
   if(["rail","shinkansen","bus","ferry","flight","taxi"].includes(mode))playGameEffect(mode);
   window.setTimeout(()=>{if(typeof onArrive==="function")onArrive();},3200);
 }
+function getStaminaMax(){return Math.max(100,Number(demoGame.staminaMax)||100);}
+function getFullnessMax(){return Math.max(10,Number(demoGame.fullnessMax)||10);}
 function renderStatusBar() {
-  return '<div class="travel-status"><div><span>所持金</span><strong>¥'+demoGame.money.toLocaleString("ja-JP")+'</strong></div><div><span>体力</span><strong>'+gameIcon("heart",15)+' '+demoGame.stamina+'/100</strong></div><div><span>満腹度</span><strong>'+gameIcon("meal",15)+' '+demoGame.fullness+'/10</strong></div></div>';
+  return '<div class="travel-status"><div><span>所持金</span><strong>¥'+demoGame.money.toLocaleString("ja-JP")+'</strong></div><div><span>体力</span><strong>'+gameIcon("heart",15)+' '+demoGame.stamina+'/'+getStaminaMax()+'</strong></div><div><span>満腹度</span><strong>'+gameIcon("meal",15)+' '+demoGame.fullness+'/'+getFullnessMax()+'</strong></div></div>';
 }
 function renderFlagTargetsPanel() {
   if(state.mode!=="flag"||!Array.isArray(demoGame.flagTargets)||!demoGame.flagTargets.length)return "";
@@ -2062,27 +2066,33 @@ function renderTaxiScreen() {
 function renderRestScreen(origin="station") {
   const isTown=origin==="town";
   const placeLabel=isTown?"街の休憩スポット":"駅の休憩スペース";
+  const freeHours=isTown?{open:8*60,close:21*60,label:"08:00〜21:00"}:{open:6*60,close:23*60,label:"06:00〜23:00"};
+  const loungeHours={open:9*60,close:22*60,label:"09:00〜22:00"};
   const options=[
-    {name:"ひと休み",place:placeLabel,time:30,recovery:15,cost:0,description:"短時間の休憩。体力を少し回復します。"},
-    {name:"ゆっくり休む",place:placeLabel,time:60,recovery:30,cost:0,description:"1時間かけて体力をしっかり回復します。"},
-    {name:"しっかり休む",place:placeLabel,time:120,recovery:50,cost:0,description:"長めに休み、体力を大きく回復します。"},
-    {name:"休憩ラウンジ",place:"有料休憩スペース",time:30,recovery:22,cost:500,description:"設備の整った場所で効率よく体力を回復します。"},
-    {name:"ラウンジでゆっくり",place:"有料休憩スペース",time:60,recovery:38,cost:800,description:"落ち着いた空間で、より多くの体力を回復します。"}
+    {name:"ひと休み",place:placeLabel,time:30,recovery:8,cost:0,hours:freeHours,description:"短時間の休憩。体力を少し回復します。"},
+    {name:"ゆっくり休む",place:placeLabel,time:60,recovery:16,cost:0,hours:freeHours,description:"1時間かけて体力を回復します。"},
+    {name:"しっかり休む",place:placeLabel,time:120,recovery:28,cost:0,hours:freeHours,description:"長めに休み、体力を回復します。"},
+    {name:"休憩ラウンジ",place:"有料休憩スペース",time:30,recovery:24,cost:500,hours:loungeHours,description:"設備の整った場所で効率よく体力を回復します。"},
+    {name:"ラウンジでゆっくり",place:"有料休憩スペース",time:60,recovery:42,cost:800,hours:loungeHours,description:"落ち着いた空間で、より多くの体力を回復します。"}
   ];
   const cards=options.map((option,index)=>{
     const canPay=demoGame.money>=option.cost;
-    return '<article class="route-card rest-option"><div class="route-card-head"><div><span class="route-type">'+escapeGameText(option.place)+'</span><h2>'+escapeGameText(option.name)+'</h2><p>'+escapeGameText(option.description)+'</p></div><div class="next-time"><strong>+'+option.recovery+'</strong><span>体力回復</span></div></div><div class="route-meta"><span>'+option.time+'分</span><span>'+(option.cost?'¥'+option.cost.toLocaleString("ja-JP"):"無料")+'</span></div><button class="game-main-button" data-rest="'+index+'" '+(canPay?'':'disabled')+'>'+(canPay?'この休憩を選ぶ':'所持金不足')+'</button></article>';
+    const now=demoGame.minutes%1440;
+    const canStart=now>=option.hours.open&&now+option.time<=option.hours.close;
+    const status=canStart?"この休憩を選ぶ":now<option.hours.open?"営業開始前":"受付終了";
+    return '<article class="route-card rest-option"><div class="route-card-head"><div><span class="route-type">'+escapeGameText(option.place)+'</span><h2>'+escapeGameText(option.name)+'</h2><p>'+escapeGameText(option.description)+'</p><small class="muted">営業時間 '+option.hours.label+'</small></div><div class="next-time"><strong>+'+option.recovery+'</strong><span>体力回復</span></div></div><div class="route-meta"><span>'+option.time+'分</span><span>'+(option.cost?'¥'+option.cost.toLocaleString("ja-JP"):"無料")+'</span></div><button class="game-main-button" data-rest="'+index+'" '+(canPay&&canStart?'':'disabled')+'>'+(canPay?status:'所持金不足')+'</button></article>';
   }).join("");
-  renderGameFrame("休憩",'<div class="game-panel"><p>現在の体力：<strong>'+demoGame.stamina+'/100</strong></p><p class="muted">休憩中も時間経過による疲労は発生しますが、休憩内容に応じて体力が回復します。体力は100を超えません。</p></div><div class="route-list rest-list">'+cards+'</div>',isTown?"街に戻る":"駅に戻る",isTown?renderTownScreen:renderStationScreen);
+  renderGameFrame("休憩",'<div class="game-panel"><p>現在の体力：<strong>'+demoGame.stamina+'/'+getStaminaMax()+'</strong></p><p class="muted">休憩中も時間経過による疲労が発生します。営業時間内に終了する休憩を選択してください。</p></div><div class="route-list rest-list">'+cards+'</div>',isTown?"街に戻る":"駅に戻る",isTown?renderTownScreen:renderStationScreen);
   document.querySelectorAll("[data-rest]").forEach(button=>button.addEventListener("click",()=>{
     const option=options[Number(button.dataset.rest)];
-    if(!option||demoGame.money<option.cost)return;
+    const now=demoGame.minutes%1440;
+    if(!option||demoGame.money<option.cost||now<option.hours.open||now+option.time>option.hours.close)return;
     demoGame.money-=option.cost;
     if(option.cost>0)playGameEffect("settlement");
     advanceGame(option.time,{staminaRecoveryMinutes:option.time});
     if(demoGame.gameOver)return;
     const before=demoGame.stamina;
-    demoGame.stamina=Math.min(100,demoGame.stamina+option.recovery);
+    demoGame.stamina=Math.min(getStaminaMax(),demoGame.stamina+option.recovery);
     const recovered=demoGame.stamina-before;
     demoGame.lastRest={place:option.place,name:option.name,minutes:option.time,recovered,cost:option.cost};
     saveCurrentTrip();
