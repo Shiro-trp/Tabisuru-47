@@ -3564,9 +3564,9 @@ function isWeekendOrHoliday(date=currentGameDate()) {
 }
 function getLodgingRecovery(place){
  const type=String(place.lodgingType||"");
- const price=Number(place.weekdayCost??place.cost)||0;
+ const price=Math.max(Number(place.weekdayCost)||0,Number(place.weekendCost)||0,Number(place.cost)||0);
  if(/リゾート|ペンション|高級|プレミアム/.test(type)||price>=14000)return {stamina:150,fullness:10,staminaMax:200,fullnessMax:20,label:"上質な宿"};
- if(/旅館|温泉/.test(type)||price>=10000)return {stamina:115,fullness:8,staminaMax:100,fullnessMax:10,label:"旅館・温泉宿"};
+ if((/旅館|温泉/.test(type)&&!/ビジネスホテル/.test(type))||price>=10000)return {stamina:115,fullness:8,staminaMax:100,fullnessMax:10,label:"旅館・温泉宿"};
  if(/シティホテル/.test(type)||price>=9000)return {stamina:95,fullness:6,staminaMax:100,fullnessMax:10,label:"シティホテル"};
  return {stamina:80,fullness:4,staminaMax:100,fullnessMax:10,label:"標準宿泊施設"};
 }
@@ -3947,7 +3947,7 @@ function visitPlace(index) {
   const opening=getPlaceOpeningStatus(place);
   const totalMinutes=accessMinutes+(opening.waitMinutes||0)+visitMinutes,totalCost=accessCost+visitCost;
   const canPay=demoGame.money>=totalCost;
-  const message=!opening.available?'<p>'+escapeGameText(opening.label)+'</p><p>営業時間：'+escapeGameText(place.openingHours||"09:00〜17:00")+'</p>':canPay?'<p>'+escapeGameText(place.description)+'</p><div class="place-cost-breakdown"><p>営業時間：'+escapeGameText(place.openingHours||"09:00〜17:00")+'</p><p>アクセス：'+escapeGameText(place.accessMode||"徒歩・周辺交通")+' ／ 約'+accessMinutes+'分 ／ ¥'+accessCost.toLocaleString("ja-JP")+'</p><p>現地での観光：約'+visitMinutes+'分 ／ '+(visitCost?'¥'+visitCost.toLocaleString("ja-JP"):"無料")+'</p><p><strong>合計：約'+totalMinutes+'分 ／ ¥'+totalCost.toLocaleString("ja-JP")+'</strong></p></div><button class="game-main-button" id="confirm-visit">移動して観光する</button>':'<p>所持金が足りません。必要額：¥'+totalCost.toLocaleString("ja-JP")+'（所持金：¥'+demoGame.money.toLocaleString("ja-JP")+'）</p>';
+  const message=!opening.available?'<p>'+escapeGameText(opening.label)+'</p><p>営業時間：'+escapeGameText(place.openingHours||"09:00〜17:00")+'</p>':canPay?'<p>'+escapeGameText(place.description)+'</p><div class="place-cost-breakdown"><p>営業時間・受付：'+escapeGameText(place.openingHours||"09:00〜17:00")+'</p><p>受付案内：'+escapeGameText(opening.label)+'</p><p>アクセス：'+escapeGameText(place.accessMode||"徒歩・周辺交通")+' ／ 約'+accessMinutes+'分 ／ ¥'+accessCost.toLocaleString("ja-JP")+'</p><p>現地での観光：約'+visitMinutes+'分 ／ '+(visitCost?'¥'+visitCost.toLocaleString("ja-JP"):"無料")+'</p><p><strong>合計：約'+totalMinutes+'分 ／ ¥'+totalCost.toLocaleString("ja-JP")+'</strong></p></div><button class="game-main-button" id="confirm-visit">移動して観光する</button>':'<p>所持金が足りません。必要額：¥'+totalCost.toLocaleString("ja-JP")+'（所持金：¥'+demoGame.money.toLocaleString("ja-JP")+'）</p>';
   showSubScreen('<div class="game-topbar"><div><span class="game-eyebrow">'+escapeGameText(place.category)+'</span><h1>'+escapeGameText(place.name)+'</h1></div></div><div class="game-panel place-detail">'+gameIcon(place.icon,34)+message+'</div><button class="game-quiet-button" id="place-back">街に戻る</button>');
   $("#place-back").addEventListener("click",renderTownScreen);
   const action=$("#confirm-visit");
