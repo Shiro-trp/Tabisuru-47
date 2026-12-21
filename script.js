@@ -618,11 +618,11 @@ Object.assign(uiTextEn, {
 "観光拠点":"Travel Hub",
 "検索中…":"Searching…",
 "経路を検索":"Search Routes",
-"から":"from",
+
 "最速":"Fastest",
 "最安":"Cheapest",
 "乗換なし":"No Transfers",
-"時間":"Time",
+"時間":" hours",
 " 発 → ":" departs → ",
 "分 ／ 乗換 ":" min / Transfers: ",
 "乗換経路の確認":"Review Route",
@@ -750,7 +750,7 @@ Object.assign(uiTextEn, {
 
 let uiTextEnKeys = Object.keys(uiTextEn).sort((a,b)=>b.length-a.length);
 let englishDictionaryLoaded = false;
-const englishDictionaryReady = fetch("data/i18n-en.json?v=20261221-196")
+const englishDictionaryReady = fetch("data/i18n-en.json?v=20261221-197")
   .then(response => { if(!response.ok) throw new Error("English dictionary unavailable"); return response.json(); })
   .then(dictionary => {
     Object.assign(uiTextEn, dictionary);
