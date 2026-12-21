@@ -37016,11 +37016,11 @@
       "restaurants": [
         {
           "id": "tsushima-food-2",
-          "name": "対馬のそば店",
+          "name": "対州そばの専門店",
           "cuisine": "そば",
-          "description": "地元の食文化を楽しめる。",
+          "description": "地元の名物料理「対州そば」を味わえる店。",
           "source": "curated",
-          "signatureDish": "トルコライス",
+          "signatureDish": "対州そば",
           "missionEligible": true
         }
       ],
@@ -39637,20 +39637,20 @@
       "restaurants": [
         {
           "id": "amami-keihan-dining",
-          "name": "奄美鶏飯と島料理の店",
-          "cuisine": "スイーツ・軽食",
-          "description": "奄美の郷土料理・鶏飯や島の食材を使った料理を味わえるゲーム内オリジナルの飲食店。",
+          "name": "奄美鶏飯の専門店",
+          "cuisine": "郷土料理",
+          "description": "地元の名物料理「鶏飯」を味わえる店。",
           "source": "original",
-          "signatureDish": "白くま",
+          "signatureDish": "鶏飯",
           "missionEligible": true
         },
         {
           "id": "amami-naze-cafe",
-          "name": "名瀬の島ごはん食堂",
+          "name": "奄美島野菜定食の店",
           "cuisine": "定食",
-          "description": "島野菜や地元食材を使った定食を楽しめるゲーム内オリジナルの食堂。",
+          "description": "地元の名物料理「島野菜定食」を味わえる店。",
           "source": "original",
-          "signatureDish": "白くま",
+          "signatureDish": "島野菜定食",
           "missionEligible": true
         }
       ],
