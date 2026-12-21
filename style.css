@@ -1377,7 +1377,7 @@ input, select, textarea { max-width: 100%; }
 }
 
 
-/* v0.7.8 — consistent desktop layouts for core gameplay screens */
+/* v0.8.0 — refined travel screens and facility systems for core gameplay screens */
 @media (min-width: 900px) {
   .sub-content:has(.station-hero),
   .sub-content:has(.town-hero),
