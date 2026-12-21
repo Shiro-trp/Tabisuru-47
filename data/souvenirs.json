@@ -1,6 +1,6 @@
 {
   "version": 12,
-  "note": "v0.4.6 nationwide deduplication: removed same-specialty duplicate listings and generic assortment variants; retained prefecture-wide and shop-exclusive limits. v0.8.0: add one distinctive regional souvenir for each prefecture with shop availability. v0.8.7: classify 24 locally rooted specialties as region-exclusive and restrict purchase to their matching regional shops.",
+  "note": "v0.4.6 nationwide deduplication: removed same-specialty duplicate listings and generic assortment variants; retained prefecture-wide and shop-exclusive limits. v0.8.0: add one distinctive regional souvenir for each prefecture with shop availability. v0.8.7: classify 23 locally rooted specialties as region-exclusive and restrict purchase to their matching regional shops.",
   "prefectures": [
     "北海道",
     "青森県",
