@@ -766,6 +766,11 @@ const englishDictionaryReady = fetch("data/i18n-en.json?v=20261221-201")
 const uiTextOriginals = new WeakMap();
 const uiAttributeOriginals = new WeakMap();
 const uiTranslatingNodes = new WeakSet();
+Object.assign(uiTextEn, {
+ "普通・快速列車に加え、特急・新幹線の乗車運賃も対象。特急料金・寝台料金は別途必要。":"Covers local, rapid and the base fare for limited express and Shinkansen. Surcharges are extra.",
+ "購入したパスは、この旅行中のみ有効です。":"Purchased passes are valid only for this trip.",
+ "（乗車運賃適用）":" (base fare covered)"
+});
 function translateUiValue(value) {
   if (state.language !== "en" || !value) return value;
   const original=String(value);
@@ -1167,6 +1172,7 @@ async function renderGamePlaceholder() {
   state.settings.startNode=selectedStart;
   tripInProgress = true;
   demoGame.money = state.settings.money;
+  demoGame.passes = [];
   demoGame.stamina = 100;
   demoGame.gameOver = false;
   demoGame.fullness = 10;
@@ -1700,7 +1706,8 @@ function renderFlagTargetsPanel() {
   const completed=new Set(demoGame.flagCompletedTargets||[]);
   const targets=demoGame.flagTargets;
   const done=targets.filter(target=>completed.has(target.id)).length;
-  return '<section class="game-panel flag-hub-panel"><div class="flag-hub-heading"><div><span class="mission-tag">FLAG CHALLENGE</span><h2>目的地</h2></div><strong>'+done+' / '+targets.length+' 達成</strong></div><p class="muted">訪問する順番は自由です。好きな目的地から向かいましょう。</p><div class="flag-target-list">'+targets.map((target,index)=>{const isDone=completed.has(target.id);return '<div class="flag-target-item '+(isDone?'is-complete':'')+'"><span>'+(isDone?'✓':index+1)+'</span><div><strong>'+escapeGameText(target.name)+'</strong><small>'+escapeGameText(target.prefecture)+'・'+escapeGameText(target.nodeName)+'</small></div><em>'+(isDone?'達成':'未達成')+'</em></div>';}).join("")+'</div></section>';
+  const percent=Math.round(done/targets.length*100);
+  return '<section class="game-panel flag-hub-panel"><div class="flag-hub-heading"><div><span class="mission-tag">FLAG CHALLENGE</span><h2>目的地</h2></div><strong>'+done+' / '+targets.length+' 達成</strong></div><div class="flag-progress-track"><span style="width:'+percent+'%"></span></div><div class="flag-target-list">'+targets.map((target,index)=>{const isDone=completed.has(target.id);return '<div class="flag-target-item '+(isDone?'is-complete':'')+'"><span>'+(isDone?'✓':index+1)+'</span><div><strong>'+escapeGameText(target.name)+'</strong><small>'+escapeGameText(target.prefecture)+'</small></div><em>'+(isDone?'達成':'未達成')+'</em></div>';}).join("")+'</div></section>';
 }
 
 function renderLotteryScreen(resultMessage="",returnAction=renderTownScreen){
@@ -1795,10 +1802,16 @@ function renderHorseRacingScreen(){
  $("#next-horse-race")?.addEventListener("click",()=>{createHorseRace();saveCurrentTrip();renderHorseRacingScreen();});
 }
 
+function getHubSceneryClass(station){
+ if(station.type==="空港")return "scenery-airport";
+ if(station.type==="港")return "scenery-port";
+ const urban=(station.lines||[]).length>=3||/東京|大阪|名古屋|横浜|札幌|仙台|福岡|京都|神戸|広島|新潟/.test(station.city||"");
+ return urban?"scenery-urban":"scenery-rural";
+}
 function renderStationScreen(){
  const s=demoGame.station;
  const hasTransportToday=getStationTransportModes().length>0;
- showSubScreen('<div class="station-hero station-hero-fixed"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><h1>'+escapeGameText(s.name)+'</h1><p>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</p><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div>'+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+renderThemeStampNotice()+renderPlannedRoutePanel()+
+ showSubScreen('<div class="station-hero station-hero-fixed '+getHubSceneryClass(s)+'"><div class="station-scenery aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><h1>'+escapeGameText(s.name)+'</h1><p>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</p><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div>'+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+renderThemeStampNotice()+renderPlannedRoutePanel()+
  '<div class="station-primary-actions"><button class="game-main-button" id="open-boarding" '+(hasTransportToday?'':'disabled')+'>'+gameIcon("train",19)+' '+(hasTransportToday?'公共交通機関に乗る':'本日の公共交通機関は終了しました')+'</button><button class="game-outline-button" id="open-timetable">時刻表</button><button class="game-outline-button" id="open-transfer-guide">乗換案内</button></div>'+
  '<div class="game-action-grid"><button class="game-action-card" id="open-passes"><strong>フリーパス</strong><span>乗り放題パスを購入・確認</span></button><button class="game-action-card" id="open-map">'+gameIcon("map",25)+'<strong>全国マップ</strong><span>路線と都市のつながり</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",25)+'<strong>街へ行く</strong><span>'+escapeGameText(s.city)+'を観光する</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",25)+'<strong>旅の記録</strong><span>これまでの旅を確認</span></button><button class="game-action-card" id="open-stamp-rally">'+gameIcon("gift",25)+'<strong>スタンプラリー</strong><span>全国47都道府県のスタンプを集めよう</span></button><button class="game-action-card" id="open-rest">'+gameIcon("heart",25)+'<strong>休憩する</strong><span>拠点で時間を過ごす</span></button><button class="game-action-card" id="open-souvenir-collection">'+gameIcon("gift",25)+'<strong>お土産図鑑</strong><span>集めたお土産を確認</span></button><button class="game-action-card taxi-action-card" id="call-taxi">'+gameIcon("taxi",25)+'<strong>タクシーを呼ぶ</strong><span>50km圏内の拠点へ</span></button></div>');
  $("#stamp-notice-close")?.addEventListener("click",()=>$("#stamp-notice-overlay")?.remove());
@@ -2200,11 +2213,16 @@ function serviceKindLabel(kind,service=null) {
   return ({bus:"路線バス",ferry:"フェリー",flight:"航空便",lcc:"LCC",taxi:"タクシー",walk:"徒歩連絡",local:"普通",rapid:"快速","new-rapid":"新快速","rapid-airport":"快速エアポート","limited-express":"特急","sleeper-express":"寝台特急"})[kind]||"列車";
 }
 function serviceSpeedMultiplier(service) {
-  const type=serviceMode(service);
+  const type=serviceMode(service),name=String(service.displayName||service.name||"");
   if(type==="walk")return 0.08;
   if(type==="flight")return 14;
   if(type==="taxi")return 0.75;
-  if(type==="shinkansen")return 3.5;
+  if(type==="shinkansen"){
+    if(/のぞみ|みずほ|かがやき|はやぶさ/.test(name))return 4.25;
+    if(/ひかり|さくら|やまびこ|とき|こまち|つばさ|はくたか/.test(name))return 3.75;
+    if(/こだま|つばめ|なすの|たにがわ|あさま|つるぎ/.test(name))return 3.25;
+    return 3.6;
+  }
   if(service.kind==="sleeper-express")return 1.2;
   if(service.kind==="limited-express")return 1.6;
   if(service.kind==="new-rapid")return 1.4;
@@ -2226,7 +2244,10 @@ function travelEstimate(service,fromIndex,toIndex) {
   const legMinutes=Array.isArray(service.travelMinutesByLeg)?service.travelMinutesByLeg.slice(fromIndex,toIndex).reduce((sum,value)=>sum+(Number(value)||0),0):null;
   const stopoverMinutes=Array.isArray(service.stopoverMinutes)?service.stopoverMinutes.slice(fromIndex+1,toIndex).reduce((sum,value)=>sum+(Number(value)||0),0):0;
   const explicitMinutes=legMinutes!==null?legMinutes+stopoverMinutes:Number(service.travelMinutes);
-  const minutes=Number.isFinite(explicitMinutes)&&explicitMinutes>0?Math.round(explicitMinutes):Math.max(type==="flight"?45:10,Math.round(km/multiplier+(toIndex-fromIndex)*3+terminalMinutes));
+  const speedBaseline=type==="shinkansen"?3.6:type==="rail"?1:multiplier;
+  const minutes=Number.isFinite(explicitMinutes)&&explicitMinutes>0
+    ?Math.max(1,Math.round(explicitMinutes*speedBaseline/multiplier))
+    :Math.max(type==="flight"?45:10,Math.round(km/multiplier+(toIndex-fromIndex)*3+terminalMinutes));
   const round10=value=>Math.round(value/10)*10;
   const round100=value=>Math.round(value/100)*100;
   const route=transportRoutes.find(item=>item.id===service.routeId);
@@ -2256,7 +2277,9 @@ function travelEstimate(service,fromIndex,toIndex) {
     }
   }else if(type==="shinkansen"){
     baseFare=Math.max(300,round10(km*22));
-    surcharge=round100(1000+km*10);
+    const expressName=String(service.displayName||service.name||"");
+    const surchargeMultiplier=/のぞみ|みずほ|かがやき|はやぶさ/.test(expressName)?1.25:/ひかり|さくら|やまびこ|とき|こまち|つばさ|はくたか/.test(expressName)?1.08:0.9;
+    surcharge=round100((1000+km*10)*surchargeMultiplier);
     fare=baseFare+surcharge;
     fareItems=[{label:"乗車運賃",amount:baseFare},{label:"新幹線特急料金",amount:surcharge}];
   }else if(type==="ferry"){
@@ -2282,9 +2305,9 @@ function travelEstimate(service,fromIndex,toIndex) {
     baseFare=fare;
     fareItems=[{label:"運賃",amount:fare}];
   }
-  const passAdjustment=getPassFareAdjustment(service,fromIndex,toIndex,fare);
+  const passAdjustment=getPassFareAdjustment(service,fromIndex,toIndex,baseFare,surcharge);
   fare=passAdjustment.fare;
-  if(passAdjustment.discount>0)fareItems=[{label:passAdjustment.label,amount:-passAdjustment.discount},...fareItems];
+  if(passAdjustment.discount>0)fareItems=[{label:passAdjustment.label+"（乗車運賃適用）",amount:-passAdjustment.discount},...fareItems];
   return {km,minutes,fare,type,multiplier,baseFare,surcharge,fareItems,passDiscount:passAdjustment.discount};
 }
 function shinkansenSectionSchedule(service,fromIndex=0) {
@@ -2509,26 +2532,36 @@ function getCurrentNode() {
 function gameDateKey(date=currentGameDate()){return date.toISOString().slice(0,10);}
 function addDateDays(key,days){const d=new Date(key+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10);}
 function isPassActive(p,key=gameDateKey()){return p.type==="jr"?key>=p.validFrom&&key<=p.validUntil:p.type==="prefecture"&&key===p.validDate;}
-function getPassFareAdjustment(service,fromIndex,toIndex,fare){
- const type=serviceMode(service),stops=(service.stops||[]).slice(fromIndex,toIndex+1).map(id=>transportNodes.find(n=>n.id===id)).filter(Boolean);if(fare<=0||stops.length<2)return {fare,discount:0,label:""};
+function getPassFareAdjustment(service,fromIndex,toIndex,baseFare,surcharge=0){
+ const type=serviceMode(service),stops=(service.stops||[]).slice(fromIndex,toIndex+1).map(id=>transportNodes.find(n=>n.id===id)).filter(Boolean);
+ if(baseFare<=0||stops.length<2)return {fare:baseFare+surcharge,discount:0,label:""};
  let total=0,covered=0,label="";
- for(let i=1;i<stops.length;i++){const a=stops[i-1],b=stops[i],km=distanceKm(a,b);total+=km;
+ for(let i=1;i<stops.length;i++){
+  const a=stops[i-1],b=stops[i],km=distanceKm(a,b);total+=km;
   const pp=(demoGame.passes||[]).find(p=>p.type==="prefecture"&&isPassActive(p)&&a.prefecture===p.prefecture&&b.prefecture===p.prefecture);
   if(type!=="flight"&&type!=="taxi"&&pp){covered+=km;label=prefecturePassLabel(pp.prefecture);continue;}
-  if(type==="rail"&&["local","rapid","new-rapid","rapid-airport"].includes(service.kind)){const jp=(demoGame.passes||[]).find(p=>p.type==="jr"&&isPassActive(p)&&[a.operator,b.operator].some(op=>String(op||"").includes(p.company)));if(jp){covered+=km;label=jp.company+" JRパス";}}
+  if(["rail","shinkansen"].includes(type)){
+   const jp=(demoGame.passes||[]).find(p=>p.type==="jr"&&isPassActive(p)&&[a.operator,b.operator].some(op=>String(op||"").includes(p.company)));
+   if(jp){covered+=km;label=jp.company+" JRパス";}
+  }
  }
- const discount=total>0?Math.min(fare,Math.round(fare*Math.min(1,covered/total))):0;return {fare:fare-discount,discount,label};
+ const discount=total>0?Math.min(baseFare,Math.round(baseFare*Math.min(1,covered/total))):0;
+ return {fare:baseFare-discount+surcharge,discount,label};
 }
 function prefecturePassLabel(pref){return pref+"ワンデーパス";}
-function getPassPurchaseOptions(){const n=getCurrentNode();return n?{jr:passCatalog.jrPasses.filter(p=>p.purchaseNodeIds.includes(n.id)),prefecture:passCatalog.prefecturePasses.filter(p=>p.purchaseNodeId===n.id)}:{jr:[],prefecture:[]};}
+function getPassPurchaseOptions(){
+ const n=getCurrentNode();if(!n)return {jr:[],prefecture:[]};
+ const jr=passCatalog.jrPasses.filter(p=>p.purchaseNodeIds.includes(n.id)||(n.type==="station"&&String(n.operator||"").includes(p.company)));
+ const largePrefectures=["北海道","岩手県","秋田県","福島県","新潟県","長野県","岐阜県","静岡県","兵庫県","島根県","広島県","鹿児島県","沖縄県"];
+ const prefecture=passCatalog.prefecturePasses.filter(p=>p.purchaseNodeId===n.id||(n.type==="station"&&largePrefectures.includes(p.prefecture)&&n.prefecture===p.prefecture));
+ return {jr,prefecture};
+}
 function renderPassShop(){
  const n=getCurrentNode(),opts=getPassPurchaseOptions(),owned=demoGame.passes||[];
- const latestPurchasedPass=[...owned].reverse().find(p=>p.purchaseStationName);
- const purchaseStationName=latestPurchasedPass?.purchaseStationName||(owned.length?"旧データのため記録なし":n?.name||"未記録");
- const jr=opts.jr.map(p=>'<article class="route-card"><span class="route-type">JR PASS</span><h2>'+escapeGameText(p.company)+'パス</h2><p>普通・快速列車が対象。特急・新幹線・寝台特急は対象外。</p><div class="route-meta">'+[1,3,5].map(d=>'<label><input type="radio" name="jr-pass-days" value="'+d+'" '+(d===1?'checked':'')+'> '+d+'日 ¥'+Number(p.prices[d]).toLocaleString("ja-JP")+'</label>').join("")+'</div><button class="game-main-button" data-buy-jr-pass="'+p.company+'">購入する</button></article>').join("");
+ const jr=opts.jr.map(p=>'<article class="route-card"><span class="route-type">JR PASS</span><h2>'+escapeGameText(p.company)+'パス</h2><p>普通・快速列車に加え、特急・新幹線の乗車運賃も対象。特急料金・寝台料金は別途必要。</p><div class="route-meta">'+[1,3,5].map(d=>'<label><input type="radio" name="jr-pass-days" value="'+d+'" '+(d===1?'checked':'')+'> '+d+'日 ¥'+Number(p.prices[d]).toLocaleString("ja-JP")+'</label>').join("")+'</div><button class="game-main-button" data-buy-jr-pass="'+p.company+'">購入する</button></article>').join("");
  const pref=opts.prefecture.map(p=>'<article class="route-card"><span class="route-type">PREFECTURE PASS</span><h2>'+p.prefecture+'ワンデーパス</h2><p>県内の飛行機・タクシー以外の公共交通機関が対象。</p><strong>¥'+Number(p.price).toLocaleString("ja-JP")+'</strong><label class="route-destination-label">利用日<input class="game-select" type="date" id="pref-pass-date" min="'+gameDateKey()+'" value="'+gameDateKey()+'"></label><button class="game-main-button" data-buy-pref-pass="'+p.prefecture+'">購入する</button></article>').join("");
  const active=owned.filter(p=>isPassActive(p)).map(p=>'<p>'+escapeGameText(p.name)+'：'+(p.type==="jr"?p.validFrom+"〜"+p.validUntil:p.validDate)+'<br>購入駅：'+escapeGameText(p.purchaseStationName||"購入駅の記録なし")+'</p>').join("");
- const body='<div class="game-panel"><p>購入駅：'+escapeGameText(purchaseStationName)+'</p><p class="muted">購入駅はパスごとに記録されます。有効期限は最終日の終電までです。</p></div>'+(active?'<div class="game-panel"><h2>有効なパス</h2>'+active+'</div>':'')+(jr?'<h2>JRパス</h2><div class="route-list">'+jr+'</div>':'')+(pref?'<h2>都道府県ワンデーパス</h2><div class="route-list">'+pref+'</div>':'')+(!jr&&!pref?'<div class="game-panel"><p>この駅ではフリーパスを購入できません。</p></div>':"");
+ const body='<div class="game-panel pass-shop-intro"><p>現在地：'+escapeGameText(n?.name||"")+'</p><p class="muted">購入したパスは、この旅行中のみ有効です。</p></div>'+(active?'<div class="game-panel"><h2>有効なパス</h2>'+active+'</div>':'')+(jr?'<h2>JRパス</h2><div class="route-list">'+jr+'</div>':'')+(pref?'<h2>都道府県ワンデーパス</h2><div class="route-list">'+pref+'</div>':'')+(!jr&&!pref?'<div class="game-panel"><p>この駅ではフリーパスを購入できません。</p></div>':"");
  renderGameFrame("フリーパス",body,"駅に戻る",renderStationScreen);
  document.querySelectorAll("[data-buy-jr-pass]").forEach(b=>b.addEventListener("click",()=>{const p=passCatalog.jrPasses.find(x=>x.company===b.dataset.buyJrPass),days=Number(document.querySelector('input[name="jr-pass-days"]:checked')?.value||1),price=Number(p?.prices?.[days]);if(!p||!price||demoGame.money<price)return;const start=gameDateKey(),purchaseNode=getCurrentNode();demoGame.money-=price;demoGame.passes=demoGame.passes||[];demoGame.passes.push({id:"jr-"+p.company+"-"+Date.now(),type:"jr",company:p.company,name:p.company+" "+days+"日間パス",validFrom:start,validUntil:addDateDays(start,days-1),days,price,purchaseStationId:purchaseNode?.id||null,purchaseStationName:purchaseNode?.name||"不明"});playGameEffect("settlement");saveCurrentTrip();renderPassShop();}));
  document.querySelectorAll("[data-buy-pref-pass]").forEach(b=>b.addEventListener("click",()=>{const p=passCatalog.prefecturePasses.find(x=>x.prefecture===b.dataset.buyPrefPass),date=$("#pref-pass-date")?.value;if(!p||!date||date<gameDateKey()||demoGame.money<p.price)return;const purchaseNode=getCurrentNode();demoGame.money-=p.price;demoGame.passes=demoGame.passes||[];demoGame.passes.push({id:"pref-"+p.prefecture+"-"+date+"-"+Date.now(),type:"prefecture",prefecture:p.prefecture,name:prefecturePassLabel(p.prefecture),validDate:date,price:p.price,purchaseStationId:purchaseNode?.id||null,purchaseStationName:purchaseNode?.name||"不明"});playGameEffect("settlement");saveCurrentTrip();renderPassShop();}));
