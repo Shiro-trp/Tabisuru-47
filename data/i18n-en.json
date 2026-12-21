@@ -6726,5 +6726,8 @@
   "分 ／ ¥": " min / ¥",
   "分 ／ ": " min / ",
   " · 行先：": " · Destination: ",
-  "：約": " : approx. "
+  "：約": " : approx. ",
+  "普通・快速列車に加え、特急・新幹線の乗車運賃も対象。特急料金・寝台料金は別途必要。": "Covers local, rapid and the base fare for limited express and Shinkansen. Surcharges are extra.",
+  "購入したパスは、この旅行中のみ有効です。": "Purchased passes are valid only for this trip.",
+  "（乗車運賃適用）": " (base fare covered)"
 }
