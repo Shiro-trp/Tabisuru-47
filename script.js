@@ -752,7 +752,7 @@ Object.assign(uiTextEn, {
 
 let uiTextEnKeys = Object.keys(uiTextEn).sort((a,b)=>b.length-a.length);
 let englishDictionaryLoaded = false;
-const englishDictionaryReady = fetch("data/i18n-en.json?v=20261221-232")
+const englishDictionaryReady = fetch("data/i18n-en.json?v=20261221-233")
   .then(response => { if(!response.ok) throw new Error("English dictionary unavailable"); return response.json(); })
   .then(dictionary => {
     Object.assign(uiTextEn, dictionary);
@@ -3768,7 +3768,7 @@ function getSleepPlan(bedtime,wakeTime) {
   const waitMinutes=(bedMinute-now+1440)%1440;
   const sleepMinutes=(wakeMinute-bedMinute+1440)%1440;
   if(sleepMinutes===0||sleepMinutes>18*60)return null;
-  return {waitMinutes,sleepMinutes,totalMinutes:waitMinutes+sleepMinutes,bedMinute,wakeMinute,recovery:Math.min(100,Math.floor(sleepMinutes/60*10))};
+  return {waitMinutes,sleepMinutes,totalMinutes:waitMinutes+sleepMinutes,bedMinute,wakeMinute,recovery:Math.min(getStaminaMax(),Math.floor(sleepMinutes/60*10))};
 }
 function getLodgingCheckoutAbsolute(now=demoGame.minutes%1440) {
   const dayStart=Math.floor(demoGame.minutes/1440)*1440;
