@@ -1018,3 +1018,134 @@ body:has(.sub-content .prefecture-map-wrap){overflow:hidden}
 .stamp-notice-overlay{position:fixed;inset:0;z-index:1500;display:grid;place-items:center;padding:20px;background:rgba(15,25,30,.66);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}.stamp-notice-modal{width:min(100%,440px);max-width:440px;margin:0;padding:22px;background:#fff;border:1px solid rgba(255,255,255,.75);border-radius:18px;box-shadow:0 18px 60px rgba(0,0,0,.28);animation:stamp-modal-in .28s cubic-bezier(.2,.8,.25,1) both}.stamp-notice-modal .stamp-press-wrap{width:88px;height:88px}.stamp-notice-modal .stamp-ink{width:78px;height:78px;font-size:27px}.stamp-notice-modal .stamp-notice-copy{flex:1}.stamp-notice-dismiss{width:100%;margin-top:14px}@keyframes stamp-modal-in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}@media(prefers-reduced-motion:reduce){.stamp-notice-modal{animation:none}}
 
 .lottery-purchase-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.lottery-buy-option{min-height:58px;font-weight:700;line-height:1.45}.lottery-buy-option small{font-size:12px;font-weight:500}.lottery-buy-option:disabled{opacity:.42;cursor:not-allowed}
+
+
+/* Cross-device foundation: consistent controls, safe areas and responsive canvas. */
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans", Meiryo, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  color-scheme: light;
+}
+html {
+  min-height: 100%;
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+body {
+  min-height: 100%;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+}
+button, input, select, textarea, summary, a, [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button, input, select, textarea {
+  -webkit-appearance: none;
+  appearance: none;
+}
+button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, summary:focus-visible, a:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid #b46f43;
+  outline-offset: 3px;
+}
+.settings-button { display: grid; place-items: center; }
+.settings-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.game-icon { flex: none; width: 1.25em; height: 1.25em; }
+.sub-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: max(18px, env(safe-area-inset-top));
+  padding-right: max(16px, env(safe-area-inset-right));
+  padding-bottom: max(48px, env(safe-area-inset-bottom));
+  padding-left: max(16px, env(safe-area-inset-left));
+}
+.title-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: max(24px, env(safe-area-inset-top));
+  padding-right: max(18px, env(safe-area-inset-right));
+  padding-bottom: max(52px, env(safe-area-inset-bottom));
+  padding-left: max(18px, env(safe-area-inset-left));
+}
+.settings-dialog, .game-menu-dialog {
+  max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sub-content {
+  width: min(100%, 960px);
+  min-width: 0;
+}
+.panel, .game-panel, .route-card, .place-card, .souvenir-card {
+  min-width: 0;
+}
+img, svg, canvas, video { max-width: 100%; }
+input, select, textarea { max-width: 100%; }
+@supports (height: 100dvh) {
+  .sub-content:has(.prefecture-map-wrap) {
+    height: calc(100dvh - 84px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    max-height: calc(100dvh - 84px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+}
+@media (min-width: 900px) {
+  .sub-content { width: min(100%, 1120px); }
+  .game-topbar { margin-bottom: 24px; }
+  .game-action-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .region-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .place-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .souvenir-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1280px) {
+  .sub-content { width: min(100%, 1240px); }
+  .place-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .souvenir-card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .game-action-card:hover, .region-card:hover, .place-card:hover,
+  .prefecture-node:hover, .transport-map-choice:hover {
+    border-color: #bd8b4d;
+    background-color: #fffaf2;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  button, .game-action-card, .region-card, .map-node, .place-action {
+    transition: none;
+  }
+  button:active, .game-action-card:active, .region-card:active {
+    transform: scale(.99);
+  }
+}
+@media (max-width: 560px) {
+  .sub-screen { padding-bottom: max(32px, env(safe-area-inset-bottom)); }
+  .sub-content { width: 100%; }
+  .settings-button { top: max(13px, env(safe-area-inset-top)); left: max(13px, env(safe-area-inset-left)); }
+  .game-action-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 360px) {
+  .game-action-grid, .travel-status { grid-template-columns: 1fr; }
+  .game-topbar { align-items: flex-start; gap: 8px; }
+  .game-clock { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
