@@ -1,6 +1,6 @@
 const translations = {
   ja: {
-    kicker:"日本全国ひとり旅シミュレーション", free:"フリーモード", flag:"フラッグモード",
+    kicker:"日本全国ひとり旅シミュレーション", feedbackTitle:"お問い合わせ・改善要望", souvenirTitle:"お土産図鑑", menu:"メニュー", endTrip:"旅を終了する", free:"フリーモード", flag:"フラッグモード",
     score:"スコアアタック", ranking:"ランキング", records:"旅行記録", resume:"つづきから",
     back:"← タイトルへ戻る", settings:"設定", sound:"サウンド", bgm:"BGM音量",
     se:"効果音音量", language:"言語", appInfo:"アプリ情報", version:"バージョン", lastUpdated:"最終更新", "audio-note":"BGMと交通機関の効果音を再生します。音量はいつでも変更できます。",
@@ -26,7 +26,7 @@ const translations = {
     "easy-name":"EASY", "normal-name":"NORMAL", "hard-name":"HARD"
   },
   en: {
-    kicker:"A SOLO TRAVEL SIMULATION ACROSS JAPAN", free:"Free Travel", flag:"Flag Challenge",
+    kicker:"A SOLO TRAVEL SIMULATION ACROSS JAPAN", feedbackTitle:"Feedback & Suggestions", souvenirTitle:"Souvenir Collection", menu:"Menu", endTrip:"End Trip", free:"Free Travel", flag:"Flag Challenge",
     score:"Score Attack", ranking:"Rankings", records:"Travel Records", resume:"Continue",
     back:"← Back to Title", settings:"Settings", sound:"Sound", bgm:"BGM Volume",
     se:"Sound Effects", language:"Language", appInfo:"App Info", version:"Version", lastUpdated:"Last updated", "audio-note":"Background music and transport sound effects are enabled. Adjust their volume at any time.",
