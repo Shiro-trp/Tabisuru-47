@@ -1854,6 +1854,7 @@ function transferNodeLabel(node){
  return node.name+"（"+(node.prefecture||"")+(node.city?"・"+node.city:"")+"）";
 }
 function findTransferRoutes(originId,destinationId,allowedModes){
+ if(isTrainServiceClosedToday(getCurrentNode(),getTimetableServices()))return [];
  const origin=transportNodes.find(node=>node.id===originId);
  if(!origin||origin.id===destinationId)return [];
  const dayEnd=Math.floor(demoGame.minutes/1440)*1440+1440;
@@ -2026,6 +2027,7 @@ function renderPlannedRoutePanel(){
  return '<section class="game-panel planned-route-panel"><span class="mission-tag">PLANNED ROUTE</span><h2>目的地：'+escapeGameText(transportNodes.find(node=>node.id===plan.destinationId)?.name||"目的地")+'</h2><p>次の区間：'+escapeGameText(from?.name||"")+' → '+escapeGameText(to?.name||"")+'</p><p class="muted">区間 '+(plan.currentLeg+1)+' / '+plan.legs.length+'</p><button class="game-main-button" id="planned-route-next">次の交通機関を確認</button><button class="game-outline-button" id="planned-route-cancel">経路案内を終了</button></section>';
 }
 function launchPlannedRouteLeg(){
+ if(isTrainServiceClosedToday(getCurrentNode(),getTimetableServices())){renderStationScreen();return;}
  const plan=demoGame?.plannedRoute;
  if(!plan||!plan.legs||plan.currentLeg>=plan.legs.length){demoGame.plannedRoute=null;renderStationScreen();return;}
  const leg=plan.legs[plan.currentLeg],service=getTimetableServices().find(item=>item.id===leg.serviceId);
@@ -2044,6 +2046,7 @@ function launchPlannedRouteLeg(){
 
 function renderTaxiScreen() {
  const current=getCurrentNode();
+ if(isTrainServiceClosedToday(current,getTimetableServices())){renderGameFrame("タクシー",'<div class="game-panel"><p>本日の列車は終了しました。始発の1時間前まで移動できません。</p></div>',"駅に戻る",renderStationScreen);return;}
  const targets=transportNodes.filter(n=>n.id!==current?.id&&["station","destination","airport","port"].includes(n.type)&&Number.isFinite(n.lat)&&Number.isFinite(n.lon)&&current&&Number.isFinite(current.lat)&&Number.isFinite(current.lon)&&distanceKm(current,n)<=50)
   .map(node=>{const km=distanceKm(current,node),fare=Math.min(7500,Math.round((800+km*134)/100)*100),minutes=Math.max(5,Math.round(km/0.75+5));return {node,km,fare,minutes};}).sort((a,b)=>a.km-b.km);
  const cards=targets.map((x,i)=>'<article class="route-card taxi-destination-card"><div class="route-card-head"><div><span class="route-type">'+(x.node.type==="station"?"駅":x.node.type==="destination"?"観光拠点":x.node.type==="airport"?"空港":"港")+'</span><h2>'+escapeGameText(x.node.name)+'</h2><p>'+escapeGameText(x.node.prefecture)+' · '+escapeGameText(x.node.city)+'</p></div><div class="next-time"><strong>¥'+x.fare.toLocaleString("ja-JP")+'</strong><span>タクシー料金</span></div></div><div class="route-meta"><span>距離 約'+x.km.toFixed(1)+'km</span><span>所要 約'+x.minutes+'分</span></div><button class="game-main-button" data-taxi-target="'+i+'" '+(demoGame.money<x.fare?"disabled":"")+'>'+(demoGame.money<x.fare?"所持金不足":"ここまで乗車する")+'</button></article>').join("");
@@ -2661,8 +2664,10 @@ function getTimetableServices() {
   return transportServices.flatMap(splitLongLocalService);
 }
 function getAvailableRouteGroups() {
- const current=getCurrentNode();if(!current)return [];const groups=new Map(),dayEnd=Math.floor(demoGame.minutes/1440)*1440+1440;
- getTimetableServices().forEach(service=>{
+ const current=getCurrentNode();if(!current)return [];
+ const services=getTimetableServices();if(isTrainServiceClosedToday(current,services))return [];
+ const groups=new Map(),dayEnd=Math.floor(demoGame.minutes/1440)*1440+1440;
+ services.forEach(service=>{
   if(serviceMode(service)==="taxi")return;
   const fromIndex=service.stops.indexOf(current.id);if(fromIndex<0||fromIndex>=service.stops.length-1)return;
   const route=transportRoutes.find(x=>x.id===service.routeId),name=route?.name||service.name,type=serviceMode(service),key=type+":"+name;
@@ -2887,7 +2892,7 @@ function renderTimetable() {
  }));
 }
 function confirmJourney(journey) {
-  if(!journey)return;
+  if(!journey||isTrainServiceClosedToday(getCurrentNode(),getTimetableServices()))return;
   const {service,destination,minutes,fare,type,waitMinutes,departure}=journey;
   const stops=journeyStopNames(journey).map(escapeGameText).join(" → ");
   const fareItems=(journey.fareItems||[{label:"運賃",amount:fare}]).map(item=>escapeGameText(item.label)+" ¥"+Number(item.amount).toLocaleString("ja-JP")).join(" ＋ ");
