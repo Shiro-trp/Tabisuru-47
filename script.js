@@ -2803,13 +2803,13 @@ function hasKnownTransportOperator(node){
  const operator=String(node?.operator||"").trim();
  return !!operator&&!/^(各鉄道事業者|鉄道事業者|観光エリア|観光地|観光・|港湾施設|空港|港湾|施設)/.test(operator);
 }
-function isJrPassCoveredLeg(service,a,b,company,routeNodes,fromIndex,toIndex){
+function isJrPassCoveredLeg(service,a,b,company,contextNodes,fromIndex,toIndex){
  const anchors=[a,b];
  for(let i=fromIndex-1;i>=0;i--){
-  if(hasKnownTransportOperator(routeNodes[i])){anchors.push(routeNodes[i]);break;}
+  if(hasKnownTransportOperator(contextNodes[i])){anchors.push(contextNodes[i]);break;}
  }
- for(let i=toIndex+1;i<routeNodes.length;i++){
-  if(hasKnownTransportOperator(routeNodes[i])){anchors.push(routeNodes[i]);break;}
+ for(let i=toIndex+1;i<contextNodes.length;i++){
+  if(hasKnownTransportOperator(contextNodes[i])){anchors.push(contextNodes[i]);break;}
  }
  const known=anchors.filter(hasKnownTransportOperator);
  return known.length>0&&known.every(node=>getNodeJrOperators(node).includes(company));
@@ -2849,7 +2849,9 @@ function getPassFareAdjustment(service,fromIndex,toIndex,baseFare,surcharge=0){
     continue;
    }
    if(["rail","shinkansen"].includes(type)){
-    const jrPass=passes.find(pass=>pass.type==="jr"&&isJrPassCoveredLeg(service,segmentA,segmentB,pass.company,segmentNodes,j-1,j));
+    const coverageNodes=routeFrom>=0&&routeTo>=0?routeNodes:serviceStops.map(id=>transportNodes.find(node=>node.id===id)).filter(Boolean);
+    const coverageStart=routeFrom>=0&&routeTo>=0?Math.min(routeFrom,routeTo)+j-1:i;
+    const jrPass=passes.find(pass=>pass.type==="jr"&&isJrPassCoveredLeg(service,segmentA,segmentB,pass.company,coverageNodes,coverageStart,coverageStart+1));
     if(jrPass){
      covered+=weight;
      label=jrPass.company+" JRパス";
