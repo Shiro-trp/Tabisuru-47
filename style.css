@@ -1594,3 +1594,7 @@ body:has(#title-screen:not([hidden])) {
 .line-departure-next-action{display:flex;justify-content:flex-end}
 .line-departure-next-action .line-departure-wait{min-height:32px;padding:6px 10px}
 @media(max-width:430px){.line-departure-next-main{grid-template-columns:44px 52px auto minmax(0,1fr);gap:5px}.line-departure-next-main small{grid-column:1/-1;margin-left:49px}}
+
+/* Boarding screen navigation back to the station and free exploration */
+.boarding-return-row{display:flex;justify-content:flex-start;margin:12px 0 4px}
+.boarding-return-row button{min-height:38px;padding:8px 14px}
