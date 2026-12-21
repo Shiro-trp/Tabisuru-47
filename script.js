@@ -87,6 +87,7 @@ const gameAudio = {
   gameClear: new Audio("assets/sounds/effect/gameclear.mp3"),
   missionClear: new Audio("assets/sounds/effect/missionclear.mp3"),
   settlement: new Audio("assets/sounds/effect/settlement.mp3"),
+  click: new Audio("assets/sounds/effect/click.mp3"),
   effects: {
     click: "assets/sounds/effect/click.mp3",
     rail: "assets/sounds/effect/train.mp3",
@@ -111,6 +112,7 @@ gameAudio.gameClear.preload = "auto";
 gameAudio.gameClear.volume = audioSettings.se;
 gameAudio.missionClear.preload = "auto";
 gameAudio.missionClear.volume = audioSettings.se;
+gameAudio.click.preload = "auto";
 let bgmStarted = false;
 let titleBgmStarted = false;
 
@@ -182,14 +184,14 @@ function playGameEffect(name) {
   const source = gameAudio.effects[name];
   if ((!source && name !== "settlement") || audioSettings.se <= 0) return;
   // 精算音は共有Audioを使い、毎回の生成・読み込み遅延を避ける。
-  const effect = name === "settlement" ? gameAudio.settlement : new Audio(source);
+  const effect = name === "settlement" ? gameAudio.settlement : name === "click" ? gameAudio.click : new Audio(source);
   effect.pause();
   effect.currentTime = 0;
   effect.volume = audioSettings.se * (name === "click" ? 0.5 : 1);
   effect.preload = "auto";
   // 精算音は画面遷移後も最後まで再生するため、画面切替時の停止対象から除外する。
-  if (name !== "settlement") activeGameEffects.add(effect);
-  effect.onended = () => activeGameEffects.delete(effect);
+  if (name !== "settlement" && name !== "click") activeGameEffects.add(effect);
+  effect.onended = () => { if (name !== "click") activeGameEffects.delete(effect); };
   effect.play().catch(error => {
     activeGameEffects.delete(effect);
     console.info("Sound effect playback was blocked:", error);
@@ -2506,23 +2508,19 @@ function getServiceDayDepartureBounds(service,fromIndex,dayStart) {
  const firstDeparture=first+firstIndex*interval,lastDeparture=first+lastIndex*interval;
  return firstDeparture<=lastDeparture?{first:firstDeparture,last:lastDeparture}:null;
 }
-function isTrainServiceClosedToday(current,services) {
+function isTrainServiceClosedToday(current,services){
  if(!current)return false;
- const now=demoGame.minutes,dayStart=Math.floor(now/1440)*1440;
  const trains=services.filter(service=>["rail","shinkansen"].includes(serviceMode(service))&&service.stops?.includes(current.id));
- let firstToday=Infinity,lastToday=-Infinity,nextDeparture=Infinity;
+ if(!trains.length)return false;
+ const now=demoGame.minutes;
+ let nextDeparture=Infinity;
  trains.forEach(service=>{
   const from=service.stops.indexOf(current.id);
   if(from<0||from>=service.stops.length-1)return;
-  const bounds=getServiceDayDepartureBounds(service,from,dayStart);
-  if(bounds){firstToday=Math.min(firstToday,bounds.first);lastToday=Math.max(lastToday,bounds.last);}
   const next=getNextDeparture(service,from,now);
   if(next)nextDeparture=Math.min(nextDeparture,next.departure);
  });
- if(firstToday!==Infinity&&now<firstToday-60)return true;
- if(lastToday!==-Infinity&&now>lastToday&&nextDeparture!==Infinity&&nextDeparture-now>60)return true;
- if(firstToday===Infinity&&nextDeparture!==Infinity&&nextDeparture-now>60)return true;
- return false;
+ return !Number.isFinite(nextDeparture)||nextDeparture-now>60;
 }
 function getCurrentNode() {
   return transportNodes.find(node=>node.id===demoGame.station.id)
@@ -2551,7 +2549,10 @@ function getPassFareAdjustment(service,fromIndex,toIndex,baseFare,surcharge=0){
 function prefecturePassLabel(pref){return pref+"ワンデーパス";}
 function getPassPurchaseOptions(){
  const n=getCurrentNode();if(!n)return {jr:[],prefecture:[]};
- const jr=passCatalog.jrPasses.filter(p=>p.purchaseNodeIds.includes(n.id)||(n.type==="station"&&String(n.operator||"").includes(p.company)));
+ const fastestStops=new Set(transportServices.filter(service=>serviceMode(service)==="shinkansen"&&/のぞみ|みずほ|かがやき|はやぶさ/.test(String(service.name||""))).flatMap(service=>service.stops||[]));
+ const majorStations=new Set(["東京駅","新宿駅","上野駅","品川駅","大宮駅","前橋駅","仙台駅","新潟駅","長野駅","金沢駅","名古屋駅","京都駅","新大阪駅","岡山駅","広島駅","博多駅","熊本駅","鹿児島中央駅","札幌駅"]);
+ const isCapital=!!PREFECTURAL_CAPITALS[n.prefecture]&&String(n.city||"").includes(PREFECTURAL_CAPITALS[n.prefecture]);
+ const jr=passCatalog.jrPasses.filter(p=>p.purchaseNodeIds.includes(n.id)||(n.type==="station"&&String(n.operator||"").includes(p.company)&&(fastestStops.has(n.id)||(n.lines||[]).length>=3||isCapital||majorStations.has(n.name))));
  const largePrefectures=["北海道","岩手県","秋田県","福島県","新潟県","長野県","岐阜県","静岡県","兵庫県","島根県","広島県","鹿児島県","沖縄県"];
  const prefecture=passCatalog.prefecturePasses.filter(p=>p.purchaseNodeId===n.id||(n.type==="station"&&largePrefectures.includes(p.prefecture)&&n.prefecture===p.prefecture));
  return {jr,prefecture};
@@ -2658,8 +2659,9 @@ function journeyStopNames(journey) {
 function transportModeIcon(type){return ({rail:"train",shinkansen:"train",bus:"bus",ferry:"ship",flight:"plane"})[type]||"train";}
 function getStationTransportModes(){
  const n=getCurrentNode();if(!n)return [];
- const dayEnd=Math.floor(demoGame.minutes/1440)*1440+1440;
  const services=getTimetableServices();
+ if(isTrainServiceClosedToday(n,services))return [];
+ const dayEnd=Math.floor(demoGame.minutes/1440)*1440+1440;
  return [...new Set(services.filter(s=>s.stops?.includes(n.id)).map(serviceMode).filter(t=>["rail","shinkansen","bus","ferry","flight","walk"].includes(t)))].filter(mode=>
   services.some(service=>{
    if(serviceMode(service)!==mode)return false;
