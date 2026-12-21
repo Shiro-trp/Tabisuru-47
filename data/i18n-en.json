@@ -6682,5 +6682,16 @@
   "秋田新幹線（東京方面）14番線": "Akita Shinkansen (Tokyo) · Platform 14",
   "東北・秋田新幹線": "Tohoku / Akita Shinkansen",
   "東北・山形新幹線": "Tohoku / Yamagata Shinkansen",
-  "東海道・山陽本線": "Tokaido / Sanyo Main Line"
+  "東海道・山陽本線": "Tokaido / Sanyo Main Line",
+  "旅する47 | TABISURU 47": "Tabisuru 47 | TABISURU 47",
+  "旅する": "Travel",
+  "音源・効果音は今後追加予定です。": "Music and sound effects will be added in a future update.",
+  "日本語": "Japanese",
+  "旅の記録を保存できませんでした:": "Could not save travel record: ",
+  "旅行データを保存できませんでした:": "Could not save trip data: ",
+  "保存データを読み込めませんでした:": "Could not load saved data: ",
+  "営業時間外（到着 ": "Closed (arrival ",
+  "／所要 ": " / duration ",
+  "分）": " min)",
+  "（所持金：¥": " (Money: ¥"
 }
