@@ -1149,3 +1149,73 @@ input, select, textarea { max-width: 100%; }
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Desktop transfer guidance: use available width without stretching text. */
+@media (min-width: 900px) {
+  .transfer-search-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 14px 18px;
+    padding: 18px;
+  }
+  .transfer-search-panel > p:first-child,
+  .transfer-search-panel > .transfer-mode-filter,
+  .transfer-search-panel > #transfer-search,
+  .transfer-search-panel > .transfer-note {
+    grid-column: 1 / -1;
+  }
+  .transfer-search-panel > .transfer-field {
+    min-width: 0;
+  }
+  .transfer-search-panel > #transfer-search {
+    justify-self: start;
+    min-width: 220px;
+  }
+  .transfer-results-section {
+    margin-top: 22px;
+  }
+  .transfer-route-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 14px;
+  }
+  .transfer-route-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 16px;
+  }
+  .transfer-route-card .game-outline-button {
+    margin-top: auto;
+  }
+  .transfer-sort-field {
+    max-width: 420px;
+  }
+  .transfer-legs {
+    max-width: 900px;
+  }
+}
+@media (min-width: 1280px) {
+  .transfer-search-panel {
+    column-gap: 24px;
+    padding: 22px;
+  }
+  .transfer-route-list {
+    gap: 18px;
+  }
+  .transfer-route-card {
+    padding: 18px;
+  }
+}
+
+/* Use the same vector icon on every platform for warning indicators. */
+.wait-time-alert > strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.wait-time-alert .game-icon {
+  flex: 0 0 auto;
+  color: #a65d35;
+}
