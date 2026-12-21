@@ -41,19 +41,18 @@ function buildScoreMissionCandidates(difficulty,startNode){
     });
   }
   if(difficulty==="normal"){
-    const eligibleNodes=transportNodes.filter(node=>
-      node.prefecture&&(!startNode||distanceKm(startNode,node)<=reachKm)
-    );
-    [...new Set(eligibleNodes.map(node=>node.prefecture))].forEach(prefecture=>{
+    const eligibleNodes=transportNodes.filter(node=>node.prefecture&&(!startNode||distanceKm(startNode,node)<=reachKm));
+    const cuisineTypes=["ラーメン","うどん","そば","焼きそば","丼もの","カレー","粉もの","餃子","肉料理","鍋・汁物","揚げ物","寿司・海鮮","洋食","バーガー","スイーツ・軽食","郷土料理","麺類","定食","軽食・ご飯もの"];
+    cuisineTypes.forEach(cuisine=>{
       const restaurantIds=new Set();
       Object.values(placeDataByNodeId||{}).forEach(record=>{
         const node=transportNodes.find(item=>item.id===record.nodeId);
-        if(!node||node.prefecture!==prefecture||startNode&&distanceKm(startNode,node)>reachKm)return;
-        (record.restaurants||[]).filter(restaurant=>restaurant.cuisine==="ラーメン").forEach(restaurant=>{
+        if(!node||!eligibleNodes.some(item=>item.id===node.id))return;
+        (record.restaurants||[]).filter(restaurant=>restaurant.cuisine===cuisine).forEach(restaurant=>{
           restaurantIds.add(record.nodeId+":"+restaurant.id);
         });
       });
-      if(restaurantIds.size>=3)candidates.push({type:"prefecture_ramen",key:"ramen:"+prefecture,target:prefecture,targetCount:3,title:prefecture+"のラーメン店を3店舗訪問",description:prefecture+"内の異なるラーメン店を3店舗訪問しよう。"});
+      if(restaurantIds.size>=3)candidates.push({type:"cuisine_visits",key:"cuisine:"+cuisine,target:cuisine,targetCount:3,title:cuisine+"のご当地グルメを3店舗で味わう",description:"ジャンル「"+cuisine+"」のご当地グルメを3店舗で味わおう。"});
     });
   }
   if(difficulty==="hard"){
@@ -121,6 +120,14 @@ function getScoreMissionProgress(mission){
   }
   if(mission.type==="iconic_attractions"){
     return getScoreAttractionPool().filter(item=>visited.has(item.id)&&item.source==="curated").length;
+  }
+  if(mission.type==="cuisine_visits"){
+    const visitedIds=new Set(demoGame.scoreVisitedRestaurants||[]);
+    let count=0;
+    Object.values(placeDataByNodeId||{}).forEach(record=>{
+      (record.restaurants||[]).filter(r=>r.cuisine===mission.target&&visitedIds.has(record.nodeId+":"+r.id)).forEach(()=>count++);
+    });
+    return count;
   }
   if(mission.type==="prefecture_ramen"){
     const visitedIds=new Set(demoGame.scoreVisitedRestaurants||[]);
