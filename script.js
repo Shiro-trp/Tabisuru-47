@@ -3569,16 +3569,24 @@ function formatGameClockMinute(value) {
 function getPlaceOpeningStatus(place) {
   if(!isPlaceAvailableOnDate(place,currentGameDate())){
     const label=place.eventSchedule?"開催日外："+(place.eventSchedule.label||"開催日のみ営業"): "季節営業期間外："+(place.seasonalOpeningLabel||"指定された季節のみ営業");
-    return {available:false,label};
+    return {available:false,label,waitMinutes:0};
   }
   const open=String(place.openingTime||"09:00"),close=String(place.closingTime||"17:00");
-  if(open==="00:00"&&close==="24:00")return {available:true,label:"24時間利用可能"};
+  if(open==="00:00"&&close==="24:00")return {available:true,label:"24時間利用可能",waitMinutes:0};
   const toMinutes=value=>{const parts=value.split(":").map(Number);return parts[0]*60+(parts[1]||0);};
-  const openMinute=toMinutes(open),closeMinute=close==="24:00"?1440:toMinutes(close);
-  const arrival=(demoGame.minutes+Math.max(0,Number(place.accessMinutes)||0))%1440;
-  const finish=arrival+Math.max(0,Number(place.duration)||45);
-  const available=arrival>=openMinute&&finish<=closeMinute;
-  return {available,label:available?"訪問可能":"営業時間外（到着 "+formatGameClockMinute(arrival)+"／所要 "+(Number(place.duration)||45)+"分）"};
+  const arrivalAbsolute=demoGame.minutes+Math.max(0,Number(place.accessMinutes)||0);
+  const dayStart=Math.floor(arrivalAbsolute/1440)*1440;
+  const openAbsolute=dayStart+toMinutes(open);
+  let closeAbsolute=dayStart+(close==="24:00"?1440:toMinutes(close));
+  if(closeAbsolute<=openAbsolute)closeAbsolute+=1440;
+  if(arrivalAbsolute>closeAbsolute)return {available:false,label:"本日の受付終了（到着 "+formatGameClockMinute(arrivalAbsolute%1440)+"）",waitMinutes:0};
+  const visitStart=Math.max(arrivalAbsolute,openAbsolute);
+  const duration=Math.max(0,Number(place.duration)||45);
+  const finish=visitStart+duration;
+  const waitMinutes=visitStart-arrivalAbsolute;
+  const lastReception=closeAbsolute-duration;
+  if(finish<=closeAbsolute)return {available:true,waitMinutes,label:waitMinutes>0?"営業開始待ち："+formatGameClockMinute(visitStart%1440)+"から訪問可能（最終受付 "+formatGameClockMinute(lastReception%1440)+"）":"訪問可能（最終受付 "+formatGameClockMinute(lastReception%1440)+"）"};
+  return {available:false,waitMinutes:0,label:"受付終了（最終受付 "+formatGameClockMinute(lastReception%1440)+"／到着 "+formatGameClockMinute(arrivalAbsolute%1440)+"）"};
 }
 function getTownPlaces() {
   const station=demoGame.station||{};
@@ -3676,7 +3684,7 @@ function renderTownScreen() {
     const opening=place.isAttraction?getPlaceOpeningStatus(place):null;
     const lodging=place.category==="宿泊施設"?getLodgingRates(place):null;
     const scoreMissionTarget=place.isAttraction&&typeof isScoreMissionTargetPlace==="function"&&isScoreMissionTargetPlace(place.id);
-    const hours=place.isAttraction?'<p class="muted place-hours">営業時間：'+escapeGameText(place.openingHours||"09:00〜17:00")+(opening.available?"":" · "+escapeGameText(opening.label))+'</p>':"";
+    const hours=place.isAttraction?'<p class="muted place-hours">営業時間・受付：'+escapeGameText(place.openingHours||"09:00〜17:00")+(opening.label==="訪問可能"?"":" · "+escapeGameText(opening.label))+'</p>':"";
     const rates=lodging?'<p class="muted place-hours">平日 ¥'+lodging.weekdayCost.toLocaleString("ja-JP")+' ／ 休日 ¥'+lodging.weekendCost.toLocaleString("ja-JP")+' · IN 16:00 / OUT 翌10:00</p>':"";
     const price=place.category==="飲食店"?(place.signatureDish?"名物："+escapeGameText(place.signatureDish):"料理："+escapeGameText(place.cuisine||"各種料理")):place.isAttraction?'合計 ¥'+(place.totalCost??place.cost??0).toLocaleString("ja-JP"):place.cost?'今夜 ¥'+place.cost.toLocaleString("ja-JP"):"無料";
     const detail=place.category==="飲食店"?"メニューから選択":place.category==="宿泊施設"?"チェックイン 16:00":place.category==="お土産ショップ"?((souvenirCatalog.items.filter(item=>item.availability==="prefecture"?item.prefecture===place.prefecture:(item.shopIds||[item.shopId]).includes(place.shopId)).length||3)+"種類のお土産"):place.isAttraction?'合計約'+(place.totalDuration??place.duration??0)+'分':place.duration+'分';
@@ -3922,18 +3930,20 @@ function visitPlace(index) {
   if(place.isAttraction&&visited.has(place.id)){renderTownScreen();return;}
   const accessMinutes=Number(place.accessMinutes)||0,accessCost=Number(place.accessCost)||0;
   const visitMinutes=Number(place.duration)||45,visitCost=Number(place.cost)||0;
-  const totalMinutes=accessMinutes+visitMinutes,totalCost=accessCost+visitCost;
-  const canPay=demoGame.money>=totalCost;
   const opening=getPlaceOpeningStatus(place);
+  const totalMinutes=accessMinutes+(opening.waitMinutes||0)+visitMinutes,totalCost=accessCost+visitCost;
+  const canPay=demoGame.money>=totalCost;
   const message=!opening.available?'<p>'+escapeGameText(opening.label)+'</p><p>営業時間：'+escapeGameText(place.openingHours||"09:00〜17:00")+'</p>':canPay?'<p>'+escapeGameText(place.description)+'</p><div class="place-cost-breakdown"><p>営業時間：'+escapeGameText(place.openingHours||"09:00〜17:00")+'</p><p>アクセス：'+escapeGameText(place.accessMode||"徒歩・周辺交通")+' ／ 約'+accessMinutes+'分 ／ ¥'+accessCost.toLocaleString("ja-JP")+'</p><p>現地での観光：約'+visitMinutes+'分 ／ '+(visitCost?'¥'+visitCost.toLocaleString("ja-JP"):"無料")+'</p><p><strong>合計：約'+totalMinutes+'分 ／ ¥'+totalCost.toLocaleString("ja-JP")+'</strong></p></div><button class="game-main-button" id="confirm-visit">移動して観光する</button>':'<p>所持金が足りません。必要額：¥'+totalCost.toLocaleString("ja-JP")+'（所持金：¥'+demoGame.money.toLocaleString("ja-JP")+'）</p>';
   showSubScreen('<div class="game-topbar"><div><span class="game-eyebrow">'+escapeGameText(place.category)+'</span><h1>'+escapeGameText(place.name)+'</h1></div></div><div class="game-panel place-detail">'+gameIcon(place.icon,34)+message+'</div><button class="game-quiet-button" id="place-back">街に戻る</button>');
   $("#place-back").addEventListener("click",renderTownScreen);
   const action=$("#confirm-visit");
   if(action)action.addEventListener("click",()=>{
-    if(!getPlaceOpeningStatus(place).available||demoGame.money<totalCost)return;
+    const currentOpening=getPlaceOpeningStatus(place);
+    if(!currentOpening.available||demoGame.money<totalCost)return;
+    const elapsed=accessMinutes+(currentOpening.waitMinutes||0)+visitMinutes;
     demoGame.money-=totalCost;
     if(totalCost>0)playGameEffect("settlement");
-    advanceGame(totalMinutes);
+    advanceGame(elapsed);
     demoGame.stamina=Math.max(0,Math.min(getStaminaMax(),demoGame.stamina-place.stamina));
     if(demoGame.stamina<=0)triggerStaminaGameOver();
     if(place.isAttraction){
