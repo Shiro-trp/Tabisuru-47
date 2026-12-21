@@ -3969,7 +3969,7 @@ async function renderSouvenirShop(place){
  const items=souvenirCatalog.items.filter(item=>item.availability==="prefecture"?item.prefecture===place.prefecture:(item.shopIds||[item.shopId]).includes(place.shopId));
  const cards=items.map(item=>{
   const owned=!!collection[item.id],canPay=demoGame.money>=item.price;
-  return '<article class="souvenir-shop-item"><div><span class="souvenir-card-category">'+escapeGameText(item.category)+'</span><h3>'+escapeGameText(item.name)+'</h3><p>'+escapeGameText(item.description)+'</p><strong>¥'+item.price.toLocaleString("ja-JP")+'</strong></div><button class="place-action souvenir-buy-button" data-buy-souvenir="'+item.id+'" '+(owned||!canPay?'disabled':'')+'>'+(owned?'入手済み':canPay?'購入する':'所持金不足')+'</button></article>';
+  return '<article class="souvenir-shop-item"><div><span class="souvenir-card-category">'+escapeGameText(item.category)+'</span>'+(item.availability==="region"?'<span class="souvenir-card-category">地域限定</span>':'')+'<h3>'+escapeGameText(item.name)+'</h3><p>'+escapeGameText(item.description)+'</p><strong>¥'+item.price.toLocaleString("ja-JP")+'</strong></div><button class="place-action souvenir-buy-button" data-buy-souvenir="'+item.id+'" '+(owned||!canPay?'disabled':'')+'>'+(owned?'入手済み':canPay?'購入する':'所持金不足')+'</button></article>';
  }).join("");
  renderGameFrame(place.name,'<p class="game-lead">'+escapeGameText(place.description)+'</p>'+renderStatusBar()+'<div class="souvenir-shop-list">'+(cards||'<p>このショップの商品データがありません。</p>')+'</div><button class="game-outline-button" id="open-shop-collection">お土産図鑑を見る</button>',"街に戻る",renderTownScreen);
  $("#open-shop-collection").addEventListener("click",()=>renderSouvenirEncyclopedia(()=>renderSouvenirShop(place)));
