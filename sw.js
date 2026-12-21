@@ -1,10 +1,11 @@
-const CACHE_NAME = "tabisuru47-shell-v185";
+const CACHE_NAME = "tabisuru47-shell-v186";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./style.css",
   "./script.js",
   "./data/passes.json",
+  "./data/i18n-en.json",
   "./score-attack.js",
   "./manifest.json",
   "./assets/icons/tabisuru-icon.png",
