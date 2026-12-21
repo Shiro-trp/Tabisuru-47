@@ -2617,7 +2617,7 @@
         {
           "id": "curated-akkeshi-oyster",
           "name": "厚岸の生牡蠣を味わう店",
-          "cuisine": "海鮮",
+          "cuisine": "寿司・海鮮",
           "signatureDish": "厚岸産生牡蠣",
           "description": "厚岸の名産である牡蠣を味わえる飲食店。提供状況や食べ方は店舗・季節によって異なる。",
           "source": "curated",
@@ -39856,7 +39856,7 @@
         {
           "id": "food-tsuruhashi-01",
           "name": "鶴橋の焼肉店",
-          "cuisine": "焼肉",
+          "cuisine": "肉料理",
           "description": "鶴橋周辺で親しまれる焼肉を楽しめる店。",
           "source": "curated",
           "signatureDish": "大阪たこ焼き",
