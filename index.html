@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="./assets/icons/tabisuru-icon.png">
   <title>旅する47 | TABISURU 47</title>
   <link rel="stylesheet" href="style.css?v=20261221-59">
-  <script src="script.js?v=20261221-192" defer></script>
+  <script src="script.js?v=20261221-193" defer></script>
   <script src="score-attack.js?v=20261220-22" defer></script>
   <script>
     if ("serviceWorker" in navigator) {
@@ -93,13 +93,13 @@
           <h3 data-i18n="sound">サウンド</h3>
           <label class="setting-row">
             <span data-i18n="bgm">BGM音量</span>
-            <input id="bgm-volume" type="range" min="0" max="100" value="70">
-            <output id="bgm-value">70%</output>
+            <input id="bgm-volume" type="range" min="0" max="10" step="1" value="7">
+            <output id="bgm-value">7 / 10</output>
           </label>
           <label class="setting-row">
             <span data-i18n="se">効果音音量</span>
-            <input id="se-volume" type="range" min="0" max="100" value="70">
-            <output id="se-value">70%</output>
+            <input id="se-volume" type="range" min="0" max="10" step="1" value="7">
+            <output id="se-value">7 / 10</output>
           </label>
           <p class="setting-note" data-i18n="audio-note">音源・効果音は今後追加予定です。</p>
         </section>
