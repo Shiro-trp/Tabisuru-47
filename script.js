@@ -910,7 +910,8 @@ const iconPaths = {
   meal:'<path d="M4 3v8m4-8v8M4 7h4m-2 4v10m9-18v18m0-18c4 3 4 8 0 10"/>',
   target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
   taxi:'<path d="M5 16h14l-1-6H6l-1 6zm2-6 1-4h8l1 4M7 16v2m10-2v2M7 12h.01M17 12h.01"/>',
-  back:'<path d="m15 18-6-6 6-6M9 12h12"/>'
+  back:'<path d="m15 18-6-6 6-6M9 12h12"/>',
+  alert:'<path d="M12 3 2.8 20h18.4L12 3z"/><path d="M12 9v5m0 3h.01"/>'
 };
 function gameIcon(name, size=22) {
   return '<svg class="game-icon" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(iconPaths[name]||iconPaths.info)+'</svg>';
@@ -2248,7 +2249,7 @@ function confirmJourney(journey) {
   const fareItems=(journey.fareItems||[{label:"運賃",amount:fare}]).map(item=>escapeGameText(item.label)+" ¥"+Number(item.amount).toLocaleString("ja-JP")).join(" ＋ ");
   const sleeperRecovery=service.kind==="sleeper-express"?Math.min(50,Math.floor(minutes/60*5)):0;
   const ferryRecovery=service.kind==="ferry"?Math.min(70,Math.floor(minutes/60*8)):0;
-  const waitAlert=waitMinutes>=120?'<div class="game-panel wait-time-alert" role="alert"><strong>⚠ 発車まで2時間以上あります</strong><p>待ち時間は約'+waitMinutes+'分です。休憩や食事をしてから乗車することもできます。</p></div>':"";
+  const waitAlert=waitMinutes>=120?'<div class="game-panel wait-time-alert" role="alert"><strong>'+gameIcon("alert",18)+' 発車まで2時間以上あります</strong><p>待ち時間は約'+waitMinutes+'分です。休憩や食事をしてから乗車することもできます。</p></div>':"";
   const body=waitAlert+'<div class="game-panel"><span class="route-type">'+serviceModeLabel(type)+' · '+serviceKindLabel(service.kind,service)+'</span><h2>'+escapeGameText(demoGame.station.name)+' → '+escapeGameText(destination.name)+'</h2><p>次の発車：'+formatClock(departure)+'</p><p>出発まで：約'+waitMinutes+'分</p><p>'+(service.kind==="ferry"?"乗船時間":"乗車時間")+'：約'+minutes+'分</p><p>到着予定：'+formatClock(departure+minutes)+'</p>'+(service.kind==="ferry"?'<p>船内で休息：体力消費なし・体力回復 約+'+ferryRecovery+'</p>':service.kind==="sleeper-express"?'<p>車内で休息：体力回復 約+'+sleeperRecovery+'（ホテルより少なめ）</p>':'')+'<p>運賃内訳：'+fareItems+'</p><p><strong>合計：¥'+fare.toLocaleString("ja-JP")+'</strong></p><div class="route-meta"><span>経由</span><strong>'+stops+'</strong></div><p class="muted">所要時間・運賃はゲーム内の推定値です。</p><button class="game-main-button" id="confirm-board" '+(demoGame.money<fare?'disabled':'')+'>乗車する</button></div>';
   renderGameFrame("移動の確認",body,"時刻表へ戻る",renderTimetable);
   const button=$("#confirm-board");
