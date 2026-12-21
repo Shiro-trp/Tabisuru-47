@@ -942,7 +942,7 @@ Object.assign(uiTextEn, {"厚岸産生牡蠣":"Akkeshi Raw Oyster","厚岸の生
 Object.assign(uiTextEn, {"各方面で最も早い列車に乗車できます。次発・次々発は種別と時刻のみ表示します。":"The earliest train for each direction can be boarded. Later departures show only their type and time.","この列車まで待つ":"Wait for This Train","まもなく発車":"Departing soon","次発":"Next","次々発":"Following","降車駅":"Get off at","行先 ":"Destination ","交通機関を選び直す":"Choose Another Transport Mode"});
 let uiTextEnKeys = Object.keys(uiTextEn).sort((a,b)=>b.length-a.length);
 let englishDictionaryLoaded = false;
-const englishDictionaryReady = fetch("data/i18n-en.json?v=20261221-234")
+const englishDictionaryReady = fetch("data/i18n-en.json?v=20261222-005")
   .then(response => { if(!response.ok) throw new Error("English dictionary unavailable"); return response.json(); })
   .then(dictionary => {
     Object.assign(uiTextEn, dictionary);
