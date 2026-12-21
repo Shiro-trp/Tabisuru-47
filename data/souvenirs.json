@@ -1,6 +1,6 @@
 {
-  "version": 9,
-  "note": "v0.4.6 nationwide deduplication: removed same-specialty duplicate listings and generic assortment variants; retained prefecture-wide and shop-exclusive limits.",
+  "version": 10,
+  "note": "v0.4.6 nationwide deduplication: removed same-specialty duplicate listings and generic assortment variants; retained prefecture-wide and shop-exclusive limits. v0.8.0: add one distinctive regional souvenir for each prefecture with shop availability.",
   "prefectures": [
     "北海道",
     "青森県",
@@ -6281,6 +6281,125 @@
       ],
       "availability": "exclusive",
       "rarity": "拠点限定"
+    },
+    {
+      "id": "souvenir-v080-300",
+      "prefecture": "北海道",
+      "name": "じゃがポックル",
+      "category": "菓子・食品",
+      "description": "北海道産じゃがいもの風味を生かした、軽い食感のスナック。",
+      "price": 1100,
+      "shopId": "souvenir-shop-sapporo-sta",
+      "nodeId": "sapporo-sta",
+      "rarity": "地域限定",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-sapporo-sta",
+        "souvenir-shop-local-hakodate-sta",
+        "souvenir-shop-region-otaru-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v080-301",
+      "prefecture": "群馬県",
+      "name": "旅がらす",
+      "category": "銘菓・名産品",
+      "description": "鉱泉せんべいでクリームを挟んだ群馬の銘菓。",
+      "price": 1000,
+      "shopId": "souvenir-shop-maebashi-sta",
+      "nodeId": "maebashi-sta",
+      "rarity": "地域限定",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-maebashi-sta",
+        "souvenir-shop-local-kusatsu-area",
+        "souvenir-shop-region-takasaki-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v080-302",
+      "prefecture": "埼玉県",
+      "name": "十万石まんじゅう",
+      "category": "銘菓・名産品",
+      "description": "山芋入りの生地でこしあんを包んだ埼玉の和菓子。",
+      "price": 1000,
+      "shopId": "souvenir-shop-omiya-sta",
+      "nodeId": "omiya-sta",
+      "rarity": "地域限定",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-omiya-sta",
+        "souvenir-shop-local-kawagoe-sta",
+        "souvenir-shop-region-chichibu-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v080-303",
+      "prefecture": "富山県",
+      "name": "しろえび紀行",
+      "category": "菓子・食品",
+      "description": "富山湾の白えびの風味を生かした香ばしい米菓。",
+      "price": 900,
+      "shopId": "souvenir-shop-toyama-sta",
+      "nodeId": "toyama-sta",
+      "rarity": "地域限定",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-toyama-sta",
+        "souvenir-shop-local-tateyama-area",
+        "souvenir-shop-region-takaoka-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v080-304",
+      "prefecture": "山梨県",
+      "name": "桔梗信玄餅",
+      "category": "銘菓・名産品",
+      "description": "きな粉をまぶした餅に黒蜜をかけて味わう山梨の銘菓。",
+      "price": 1200,
+      "shopId": "souvenir-shop-kofu-sta",
+      "nodeId": "kofu-sta",
+      "rarity": "地域限定",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kofu-sta",
+        "souvenir-shop-local-kawaguchiko-sta",
+        "souvenir-shop-region-otsuki-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v080-305",
+      "prefecture": "滋賀県",
+      "name": "あも",
+      "category": "銘菓・名産品",
+      "description": "やわらかな羽二重餅を粒あんで包んだ滋賀の和菓子。",
+      "price": 1400,
+      "shopId": "souvenir-shop-otsu-sta",
+      "nodeId": "otsu-sta",
+      "rarity": "地域限定",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-otsu-sta",
+        "souvenir-shop-local-rail-1160102",
+        "souvenir-shop-region-rail-1151111"
+      ]
+    },
+    {
+      "id": "souvenir-v080-306",
+      "prefecture": "長崎県",
+      "name": "長崎カステラ",
+      "category": "銘菓・名産品",
+      "description": "卵と砂糖の風味が豊かな長崎伝統のカステラ。",
+      "price": 1200,
+      "shopId": "souvenir-shop-nagasaki-sta",
+      "nodeId": "nagasaki-sta",
+      "rarity": "地域限定",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-nagasaki-sta",
+        "souvenir-shop-local-sasebo-sta",
+        "souvenir-shop-region-goto-fukue-port"
+      ]
     }
   ]
 }
