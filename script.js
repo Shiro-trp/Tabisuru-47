@@ -185,7 +185,7 @@ function playGameEffect(name) {
   const effect = name === "settlement" ? gameAudio.settlement : new Audio(source);
   effect.pause();
   effect.currentTime = 0;
-  effect.volume = audioSettings.se;
+  effect.volume = audioSettings.se * (name === "click" ? 0.5 : 1);
   effect.preload = "auto";
   // 精算音は画面遷移後も最後まで再生するため、画面切替時の停止対象から除外する。
   if (name !== "settlement") activeGameEffects.add(effect);
@@ -197,9 +197,9 @@ function playGameEffect(name) {
 }
 
 
-// Play one short UI click sound for interactive controls across static and dynamic screens.
+// Click sounds are limited to the title menu and the station hub's main menu.
 document.addEventListener("click", event => {
-  const control = event.target.closest('button, a, input[type="button"], input[type="submit"], select, [role="button"], .map-node, .prefecture-node, .place-action, .place-card, .game-action-card, .region-card, .transport-map-choice');
+  const control = event.target.closest("#title-screen button, #sub-content .station-primary-actions button, #sub-content .station-primary-actions a, #sub-content .game-action-grid button");
   if (!control || control.disabled || control.getAttribute("aria-disabled") === "true") return;
   playGameEffect("click");
 }, true);
@@ -252,12 +252,196 @@ function t(key) {
   return translations[state.language][key] || translations.ja[key] || key;
 }
 
+const uiTextEn = {
+  "お問い合わせ・改善要望":"Feedback & Suggestions",
+  "お土産図鑑":"Souvenir Collection",
+  "メニュー":"Menu",
+  "閉じる":"Close",
+  "旅する47":"Tabisuru 47",
+  "旅の準備":"Trip Setup",
+  "開始地点を選ぶ":"Choose Starting Point",
+  "開始地点の選択":"Starting Point Selection",
+  "開始地点から選ぶ":"Choose Starting Point",
+  "地図を読み込み中…":"Loading map…",
+  "地図を拡大・縮小し、都道府県を選択してください。":"Zoom the map and select a prefecture.",
+  "都道府県を選択するとオレンジ色で表示されます。":"The selected prefecture will be highlighted in orange.",
+  "この都道府県から選ぶ":"Choose this prefecture",
+  "ランダムに決める":"Choose Randomly",
+  "ランダムに選べる交通拠点がありません。":"No eligible transport hubs are available.",
+  "の交通拠点":" — Transport Hubs",
+  "地図を拡大・縮小できます。地点のマーカーを選択してください。":"Zoom the map and select a location marker.",
+  "全国マップへ戻る":"Back to National Map",
+  "この県からランダム":"Random Location in This Prefecture",
+  "には登録地点がありません。":" has no registered locations.",
+  "地図上の点を押すと地点の詳細が表示されます。":"Select a point on the map to view location details.",
+  "ここに決定":"Select This Location",
+  "開始地点はランダム、または駅・港・空港から選べます。":"Choose a random starting point or select a station, port, or airport.",
+  "本日の公共交通機関は終了しました":"Public transport has finished for today",
+  "公共交通機関に乗る":"Take Public Transport",
+  "時刻表":"Timetable",
+  "乗換案内":"Route Search",
+  "フリーパス":"Travel Passes",
+  "乗り放題パスを購入・確認":"Purchase and manage unlimited travel passes",
+  "全国マップ":"National Map",
+  "路線と都市のつながり":"Routes and connections between cities",
+  "街へ行く":"Explore Town",
+  "を観光する":" — Explore the City",
+  "旅の記録":"Travel Log",
+  "これまでの旅を確認":"Review your journey so far",
+  "スタンプラリー":"Stamp Rally",
+  "全国47都道府県のスタンプを集めよう":"Collect stamps from all 47 prefectures",
+  "休憩する":"Take a Break",
+  "拠点で時間を過ごす":"Spend time at this hub",
+  "集めたお土産を確認":"View collected souvenirs",
+  "タクシーを呼ぶ":"Call a Taxi",
+  "50km圏内の拠点へ":"Travel to a hub within 50 km",
+  "所持金":"Money",
+  "体力":"Stamina",
+  "満腹度":"Fullness",
+  "目的地":"Destination",
+  "訪問する順番は自由です。好きな目的地から向かいましょう。":"Visit destinations in any order you like.",
+  "達成":"Completed",
+  "未達成":"Not Completed",
+  "出発地":"Origin",
+  "目的地を検索（駅名・都道府県など）":"Search destination (station, prefecture, etc.)",
+  "出発地を検索（駅名・都道府県など）":"Search origin (station, prefecture, etc.)",
+  "経路を検索":"Search Routes",
+  "検索結果":"Search Results",
+  "検索中…":"Searching…",
+  "並び替え":"Sort By",
+  "最速":"Fastest",
+  "最安":"Cheapest",
+  "乗換なし":"No Transfers",
+  "拠点に戻る":"Back to Hub",
+  "街に戻る":"Back to Town",
+  "駅に戻る":"Back to Station",
+  "移動中":"In Transit",
+  "出発":"Departure",
+  "到着予定":"Estimated Arrival",
+  "車窓の景色を楽しみながら、目的地へ向かっています…":"Enjoy the scenery as you travel to your destination…",
+  "乗り物アイコンの背景透過に失敗しました":"Could not remove the vehicle icon background",
+  "旅の終了":"Trip Finished",
+  "旅行お疲れさまでした！":"Your journey is complete!",
+  "旅行日数：":"Trip Duration: ",
+  "訪問した観光地：":"Places Visited: ",
+  "所要時間：約":"Elapsed Time: approx. ",
+  "最終地点：":"Final Location: ",
+  "残金：¥":"Remaining Money: ¥",
+  "この旅行は終了しました。旅の記録から内容を確認できます。":"This trip has ended. You can review it in Travel Records.",
+  "タイトル画面へ":"Back to Title",
+  "ゲームオーバー":"Game Over",
+  "体力が尽きた":"Out of Stamina",
+  "体力が0になったため、旅行は強制終了しました。":"Your trip ended because your stamina reached zero.",
+  "ゲーム内通貨を使う架空のレースです。単勝：選んだ馬が1着になれば的中。オッズに応じて払戻しを受け取れます。":"This is a fictional race using in-game currency. Win by selecting the horse that finishes first. Payouts depend on the odds.",
+  "出走馬":"Runners",
+  "レース結果":"Race Results",
+  "購入済み馬券":"Purchased Ticket",
+  "単勝馬券を購入":"Buy a Win Ticket",
+  "応援する馬":"Choose a Horse",
+  "購入金額":"Bet Amount",
+  "馬券を購入する":"Place Bet",
+  "レースを開始する":"Start Race",
+  "次のレースへ":"Next Race",
+  "競馬場が設置された拠点で利用できます。":"Available at hubs with a racecourse.",
+  "競馬":"Horse Racing",
+  "宝くじ":"Lottery",
+  "旅する宝くじ":"Tabisuru Lottery",
+  "当選金額":"Prize Amounts",
+  "前回の結果":"Previous Result",
+  "払戻総額：¥":"Total Payout: ¥",
+  "残念、ハズレ！":"Sorry, no win!",
+  "枚購入":" tickets",
+  "枚の抽選結果":"-Ticket Draw Results",
+  "購入金額：¥":"Purchase Cost: ¥",
+  "差引：":"Net: ",
+  "お問い合わせ・改善要望":"Feedback & Suggestions",
+  "ゲーム内で気づいた不具合や、追加してほしい機能などを教えてください。":"Tell us about bugs you noticed or features you'd like to see.",
+  "投稿内容":"Message",
+  "投稿はAIが内容を確認します。ゲームと無関係な文章や、修正対象が分からない曖昧な文章は受け付けられません。個人情報は入力しないでください。":"Submissions are reviewed by AI. Unrelated or unclear messages may be rejected. Do not include personal information.",
+  "ゲームに関する内容を具体的に書いてください。":"Please describe your game-related feedback clearly.",
+  "投稿内容を確認して送信":"Review and Submit",
+  "投稿内容を確認中…":"Reviewing your submission…",
+  "AIが投稿内容を確認しています。":"AI is reviewing your submission.",
+  "内容をもう少し詳しく書いてください（8文字以上）。":"Please provide more detail (at least 8 characters).",
+  "投稿は500文字以内にしてください。":"Your message must be 500 characters or fewer.",
+  "送信に失敗しました。通信環境を確認して、もう一度お試しください。":"Submission failed. Check your connection and try again.",
+  "地元の食堂":"Local Restaurant",
+  "駅前ビジネスホテル":"Station Business Hotel",
+  "駅ビル・お土産店":"Station Shopping & Souvenirs",
+  "観光案内所":"Tourist Information Center",
+  "観光地":"Sightseeing",
+  "飲食店":"Restaurants",
+  "宿泊施設":"Accommodation",
+  "商業施設":"Shopping",
+  "その他":"Other",
+  "北海道":"Hokkaido","青森県":"Aomori","岩手県":"Iwate","宮城県":"Miyagi","秋田県":"Akita","山形県":"Yamagata","福島県":"Fukushima",
+  "茨城県":"Ibaraki","栃木県":"Tochigi","群馬県":"Gunma","埼玉県":"Saitama","千葉県":"Chiba","東京都":"Tokyo","神奈川県":"Kanagawa",
+  "新潟県":"Niigata","富山県":"Toyama","石川県":"Ishikawa","福井県":"Fukui","山梨県":"Yamanashi","長野県":"Nagano","岐阜県":"Gifu","静岡県":"Shizuoka","愛知県":"Aichi",
+  "三重県":"Mie","滋賀県":"Shiga","京都府":"Kyoto","大阪府":"Osaka","兵庫県":"Hyogo","奈良県":"Nara","和歌山県":"Wakayama",
+  "鳥取県":"Tottori","島根県":"Shimane","岡山県":"Okayama","広島県":"Hiroshima","山口県":"Yamaguchi",
+  "徳島県":"Tokushima","香川県":"Kagawa","愛媛県":"Ehime","高知県":"Kochi",
+  "福岡県":"Fukuoka","佐賀県":"Saga","長崎県":"Nagasaki","熊本県":"Kumamoto","大分県":"Oita","宮崎県":"Miyazaki","鹿児島県":"Kagoshima","沖縄県":"Okinawa",
+  "北海道地方":"Hokkaido","東北":"Tohoku","関東":"Kanto","北陸":"Hokuriku","中部":"Chubu","近畿":"Kinki","中国":"Chugoku","四国":"Shikoku","九州":"Kyushu","沖縄":"Okinawa",
+  "駅":"Station","港":"Port","空港":"Airport","観光拠点":"Tourism Hub","鉄道":"Rail","新幹線":"Shinkansen","バス":"Bus","フェリー":"Ferry","飛行機":"Airplane","タクシー":"Taxi",
+  "春":"Spring","夏":"Summer","秋":"Autumn","冬":"Winter","日間":"days","日":"day","分":"min","時間":"hr","円":"JPY"
+};
+const uiTextOriginals = new WeakMap();
+function translateUiValue(value) {
+  if (state.language !== "en" || !value) return value;
+  if (Object.prototype.hasOwnProperty.call(uiTextEn,value)) return uiTextEn[value];
+  let translated=value;
+  Object.keys(uiTextEn).sort((a,b)=>b.length-a.length).forEach(source=>{
+    if(source.length>=2 && translated.includes(source)) translated=translated.split(source).join(uiTextEn[source]);
+  });
+  return translated;
+}
+function translateUiDom(root=document) {
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  const nodes=[];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node=>{
+    if(!uiTextOriginals.has(node)) uiTextOriginals.set(node,node.nodeValue);
+    const original=uiTextOriginals.get(node);
+    const translated=state.language==="en"?translateUiValue(original):original;
+    if(node.nodeValue!==translated) node.nodeValue=translated;
+  });
+  if(root.nodeType===Node.ELEMENT_NODE || root===document){
+    const elements=root===document?[...document.querySelectorAll("[placeholder],[aria-label],[title]")]:[root,...root.querySelectorAll?.("[placeholder],[aria-label],[title]")||[]];
+    elements.forEach(element=>["placeholder","aria-label","title"].forEach(attribute=>{
+      const value=element.getAttribute(attribute);
+      if(value===null)return;
+      const key="__tabisuruOriginal_"+attribute;
+      if(!element.dataset[key]) element.dataset[key]=value;
+      const original=element.dataset[key];
+      const translated=state.language==="en"?translateUiValue(original):original;
+      if(value!==translated)element.setAttribute(attribute,translated);
+    }));
+  }
+}
+let languageObserverBusy=false;
+const languageObserver=new MutationObserver(records=>{
+  if(languageObserverBusy)return;
+  languageObserverBusy=true;
+  records.forEach(record=>{
+    record.addedNodes?.forEach(node=>{
+      if(node.nodeType===Node.TEXT_NODE){
+        if(!uiTextOriginals.has(node))uiTextOriginals.set(node,node.nodeValue);
+        const original=uiTextOriginals.get(node);
+        const translated=state.language==="en"?translateUiValue(original):original;
+        if(node.nodeValue!==translated)node.nodeValue=translated;
+      }else if(node.nodeType===Node.ELEMENT_NODE)translateUiDom(node);
+    });
+  });
+  languageObserverBusy=false;
+});
+languageObserver.observe(document.body,{childList:true,subtree:true});
 function applyLanguage() {
   document.documentElement.lang = state.language;
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     element.textContent = t(element.dataset.i18n);
   });
   $("#language-select").value = state.language;
+  translateUiDom(document);
 }
 
 function showSubScreen(content) {
