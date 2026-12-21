@@ -1,6 +1,6 @@
 {
-  "version": 26,
-  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。 空港・港の施設拡充：空港・港81拠点の飲食店を地域料理に合わせて整備し、全空港にゲーム内オリジナル展望デッキ、主要港に展望テラス・港のミュージアムを追加。 お土産コレクション追加：47都道府県の主要拠点にお土産ショップを設置。 北海道のお土産ショップを札幌駅に設置。 お土産ショップを各都道府県の第二拠点にも追加。 お土産ショップを地域ごとの主要拠点に分散配置。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 全交通拠点に飲食店・宿泊施設を最低1件ずつ配置するよう不足分を補完。 奄美大島観光拠点・名瀬港に観光施設、飲食店、宿泊施設を追加。 白石駅に白石城を観光地として追加。岩切駅・利府駅の拠点整理に伴い施設データを削除。 白石城の季節別開館時間・年末休館を公式情報に合わせて反映。 USJを桜島駅の街歩き観光地へ移管。桜島駅周辺に重複していた飲食店・宿泊施設は既存登録を維持し、USJ専用の重複施設レコードを削除。 スタンプラリー施設追加：主要駅前の宝くじ売り場からゲーム内通貨で抽選可能に変更。札幌・新潟・東京・中京（名古屋）・京都・小倉の6競馬場を街歩きモードから利用できるように追加・整備。 五泉駅にゲーム内オリジナルの飲食店・宿泊施設を追加。 観光分類を整理：観光施設・城郭・歴史・美術館・博物館系を観光地へ統合。商業施設をお土産ショップへ統合し、競馬場見学・宝くじ売り場・レジャー施設を娯楽に分類。 宝くじ売り場を全国60の主要都市・拠点駅に配置（既存売り場を含む）。スキー場は娯楽として扱い、温泉を含む名称でも宿泊施設に誤分類しない。",
+  "version": 27,
+  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。 空港・港の施設拡充：空港・港81拠点の飲食店を地域料理に合わせて整備し、全空港にゲーム内オリジナル展望デッキ、主要港に展望テラス・港のミュージアムを追加。 お土産コレクション追加：47都道府県の主要拠点にお土産ショップを設置。 北海道のお土産ショップを札幌駅に設置。 お土産ショップを各都道府県の第二拠点にも追加。 お土産ショップを地域ごとの主要拠点に分散配置。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 全交通拠点に飲食店・宿泊施設を最低1件ずつ配置するよう不足分を補完。 奄美大島観光拠点・名瀬港に観光施設、飲食店、宿泊施設を追加。 白石駅に白石城を観光地として追加。岩切駅・利府駅の拠点整理に伴い施設データを削除。 白石城の季節別開館時間・年末休館を公式情報に合わせて反映。 USJを桜島駅の街歩き観光地へ移管。桜島駅周辺に重複していた飲食店・宿泊施設は既存登録を維持し、USJ専用の重複施設レコードを削除。 スタンプラリー施設追加：主要駅前の宝くじ売り場からゲーム内通貨で抽選可能に変更。札幌・新潟・東京・中京（名古屋）・京都・小倉の6競馬場を街歩きモードから利用できるように追加・整備。 五泉駅にゲーム内オリジナルの飲食店・宿泊施設を追加。 観光分類を整理：観光施設・城郭・歴史・美術館・博物館系を観光地へ統合。商業施設をお土産ショップへ統合し、競馬場見学・宝くじ売り場・レジャー施設を娯楽に分類。 宝くじ売り場を全国60の主要都市・拠点駅に配置（既存売り場を含む）。スキー場は娯楽として扱い、温泉を含む名称でも宿泊施設に誤分類しない。 v0.8.0: add curated prefectural local-food specialties at capital-city hubs; limit displayed restaurant and lodging choices to three each.",
   "places": [
     {
       "nodeId": "niigata-sta",
@@ -92,6 +92,22 @@
           "openingHours": "10:00〜16:00",
           "priceClass": "free",
           "missionEligible": true,
+          "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-新潟",
+          "name": "へぎそば",
+          "category": "食文化体験",
+          "cuisine": "蕎麦",
+          "description": "布海苔をつなぎに使い、ひと口ずつ盛り付ける新潟のそば。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
           "source": "curated"
         }
       ],
@@ -1952,6 +1968,22 @@
           "priceClass": "free",
           "missionEligible": true,
           "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-北海道",
+          "name": "札幌らーめん",
+          "category": "食文化体験",
+          "cuisine": "ラーメン",
+          "description": "札幌を代表する味噌味などの濃厚なスープが特徴のご当地ラーメン。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -3567,6 +3599,22 @@
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
           "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-青森",
+          "name": "せんべい汁",
+          "category": "食文化体験",
+          "cuisine": "郷土料理",
+          "description": "南部せんべいを野菜や肉と一緒に煮込む青森の郷土料理。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -4480,6 +4528,22 @@
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
           "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-宮城",
+          "name": "牛タン焼き",
+          "category": "食文化体験",
+          "cuisine": "郷土料理",
+          "description": "厚切りの牛タンを香ばしく焼き上げる仙台名物。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -5087,6 +5151,22 @@
           "openingTime": "09:00",
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
+          "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-山形",
+          "name": "芋煮",
+          "category": "食文化体験",
+          "cuisine": "郷土料理",
+          "description": "里芋や肉、野菜を煮込む山形の秋の郷土料理。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
           "source": "curated"
         }
       ],
@@ -5900,6 +5980,22 @@
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
           "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-茨城",
+          "name": "あんこう鍋",
+          "category": "食文化体験",
+          "cuisine": "郷土料理",
+          "description": "あんこうと野菜を煮込む茨城の冬の味覚。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -6216,6 +6312,22 @@
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
           "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-群馬",
+          "name": "水沢うどん",
+          "category": "食文化体験",
+          "cuisine": "うどん",
+          "description": "つるりとしたのどごしとコシが特徴の群馬の名物うどん。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -6363,6 +6475,22 @@
           "openingTime": "09:00",
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
+          "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-埼玉",
+          "name": "みそポテト",
+          "category": "食文化体験",
+          "cuisine": "郷土料理",
+          "description": "揚げたじゃがいもに甘めの味噌だれをかけた秩父の郷土料理。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
           "source": "curated"
         }
       ],
@@ -6532,6 +6660,22 @@
           "openingTime": "09:00",
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
+          "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-千葉",
+          "name": "なめろう",
+          "category": "食文化体験",
+          "cuisine": "郷土料理",
+          "description": "魚と薬味、味噌をたたいて合わせる房総の郷土料理。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
           "source": "curated"
         }
       ],
@@ -6866,6 +7010,22 @@
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
           "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-東京都",
+          "name": "深川めし",
+          "category": "食文化体験",
+          "cuisine": "郷土料理",
+          "description": "あさりの旨味を生かした江戸の漁師町由来のご飯料理。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -7188,6 +7348,22 @@
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
           "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-神奈川",
+          "name": "サンマーメン",
+          "category": "食文化体験",
+          "cuisine": "ラーメン",
+          "description": "野菜のあんをのせた横浜発祥のご当地麺料理。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -7355,6 +7531,22 @@
           "openingTime": "09:00",
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
+          "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-山梨",
+          "name": "ほうとう",
+          "category": "食文化体験",
+          "cuisine": "郷土料理",
+          "description": "幅広の麺と野菜を味噌仕立ての汁で煮込む山梨の郷土料理。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
           "source": "curated"
         }
       ],
@@ -7558,6 +7750,22 @@
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
           "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-長野",
+          "name": "おやき",
+          "category": "食文化体験",
+          "cuisine": "郷土料理",
+          "description": "野菜や小豆などの具を小麦粉生地で包んで焼いた信州の郷土食。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -7689,6 +7897,22 @@
           "openingTime": "09:00",
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
+          "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-岐阜",
+          "name": "鶏ちゃん",
+          "category": "食文化体験",
+          "cuisine": "郷土料理",
+          "description": "鶏肉を味噌や醤油だれに漬け、野菜と焼く岐阜の郷土料理。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
           "source": "curated"
         }
       ],
@@ -7882,6 +8106,22 @@
           "openingTime": "09:00",
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
+          "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-静岡",
+          "name": "富士宮やきそば",
+          "category": "食文化体験",
+          "cuisine": "郷土料理",
+          "description": "独特のコシのある麺と肉かすなどを使う富士宮の名物。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
           "source": "curated"
         }
       ],
@@ -8157,6 +8397,22 @@
           "priceClass": "free",
           "missionEligible": true,
           "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-愛知",
+          "name": "味噌カツ",
+          "category": "食文化体験",
+          "cuisine": "郷土料理",
+          "description": "揚げたカツにコクのある味噌だれをかける名古屋名物。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -8313,6 +8569,22 @@
           "openingTime": "09:00",
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
+          "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-三重",
+          "name": "伊勢うどん",
+          "category": "食文化体験",
+          "cuisine": "うどん",
+          "description": "太く柔らかな麺にたまり醤油ベースのたれを絡める伊勢名物。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
           "source": "curated"
         }
       ],
@@ -8537,6 +8809,22 @@
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
           "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-滋賀",
+          "name": "近江牛料理",
+          "category": "食文化体験",
+          "cuisine": "郷土料理",
+          "description": "滋賀が誇る近江牛をすき焼きやステーキなどで味わう。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -8719,6 +9007,22 @@
           "priceClass": "free",
           "missionEligible": true,
           "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-京都",
+          "name": "湯豆腐",
+          "category": "食文化体験",
+          "cuisine": "郷土料理",
+          "description": "昆布だしで温めた豆腐を薬味やたれで味わう京都の名物。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -8900,6 +9204,22 @@
           "openingHours": "10:00〜16:00",
           "priceClass": "free",
           "missionEligible": true,
+          "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-大阪",
+          "name": "たこ焼き",
+          "category": "食文化体験",
+          "cuisine": "郷土料理",
+          "description": "だしの効いた生地でたこを包み、丸く焼き上げる大阪名物。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
           "source": "curated"
         }
       ],
@@ -9191,6 +9511,22 @@
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
           "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-和歌山",
+          "name": "和歌山ラーメン",
+          "category": "食文化体験",
+          "cuisine": "ラーメン",
+          "description": "豚骨醤油などのスープで知られる和歌山のご当地ラーメン。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -9306,6 +9642,22 @@
           "openingTime": "09:00",
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
+          "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-兵庫",
+          "name": "明石焼",
+          "category": "食文化体験",
+          "cuisine": "郷土料理",
+          "description": "ふんわり焼いた生地をだしにつけて味わう明石の名物。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
           "source": "curated"
         }
       ],
@@ -9585,6 +9937,22 @@
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
           "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-鳥取",
+          "name": "牛骨ラーメン",
+          "category": "食文化体験",
+          "cuisine": "ラーメン",
+          "description": "牛骨だしの香ばしさと旨味が特徴の鳥取のご当地ラーメン。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -9734,6 +10102,22 @@
           "openingTime": "09:00",
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
+          "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-島根",
+          "name": "出雲そば",
+          "category": "食文化体験",
+          "cuisine": "蕎麦",
+          "description": "そばの実を甘皮ごと挽くことで色と香りが豊かな出雲名物。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
           "source": "curated"
         }
       ],
@@ -9927,6 +10311,22 @@
           "openingTime": "09:00",
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
+          "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-岡山",
+          "name": "デミカツ丼",
+          "category": "食文化体験",
+          "cuisine": "郷土料理",
+          "description": "ご飯にカツをのせ、デミグラスソースをかけた岡山の名物。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
           "source": "curated"
         }
       ],
@@ -10373,6 +10773,22 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free"
+        },
+        {
+          "id": "food-specialty-v080-山口",
+          "name": "瓦そば",
+          "category": "食文化体験",
+          "cuisine": "蕎麦",
+          "description": "熱した瓦の上で茶そばや具材を焼き、温かいつゆで味わう名物。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -10464,6 +10880,22 @@
           "openingTime": "09:00",
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
+          "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-徳島",
+          "name": "徳島ラーメン",
+          "category": "食文化体験",
+          "cuisine": "ラーメン",
+          "description": "甘辛い豚バラ肉や生卵をのせるスタイルで知られる徳島名物。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
           "source": "curated"
         }
       ],
@@ -11306,6 +11738,22 @@
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
           "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-佐賀",
+          "name": "佐賀牛料理",
+          "category": "食文化体験",
+          "cuisine": "郷土料理",
+          "description": "きめ細かな肉質が特徴の佐賀牛を使ったご当地料理。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -11844,6 +12292,22 @@
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
           "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-大分",
+          "name": "とり天",
+          "category": "食文化体験",
+          "cuisine": "郷土料理",
+          "description": "鶏肉に衣をつけて揚げ、ぽん酢やからしで味わう大分名物。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -12010,6 +12474,22 @@
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
           "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-宮崎",
+          "name": "チキン南蛮",
+          "category": "食文化体験",
+          "cuisine": "郷土料理",
+          "description": "揚げた鶏肉を甘酢にくぐらせ、タルタルソースなどで味わう宮崎名物。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -12119,6 +12599,22 @@
           "openingTime": "09:00",
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
+          "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-鹿児島",
+          "name": "黒豚とんかつ",
+          "category": "食文化体験",
+          "cuisine": "郷土料理",
+          "description": "鹿児島の黒豚を使い、旨味と食感を楽しむとんかつ。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
           "source": "curated"
         }
       ],
@@ -14771,6 +15267,22 @@
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
           "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-富山",
+          "name": "ます寿司",
+          "category": "食文化体験",
+          "cuisine": "寿司",
+          "description": "鱒を酢飯にのせ、笹で包んで押した富山の郷土寿司。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -14935,6 +15447,22 @@
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
           "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-石川",
+          "name": "金沢カレー",
+          "category": "食文化体験",
+          "cuisine": "郷土料理",
+          "description": "濃厚なルーと千切りキャベツなどが特徴の金沢のご当地カレー。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
+          "source": "curated"
         }
       ],
       "restaurants": [
@@ -15084,6 +15612,22 @@
           "openingTime": "09:00",
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
+          "source": "curated"
+        },
+        {
+          "id": "food-specialty-v080-福井",
+          "name": "ソースカツ丼",
+          "category": "食文化体験",
+          "cuisine": "郷土料理",
+          "description": "薄めのカツを特製ソースにくぐらせてご飯にのせる福井名物。",
+          "duration": 45,
+          "cost": 0,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・周辺交通",
+          "openingTime": "10:00",
+          "closingTime": "21:00",
+          "openingHours": "10:00〜21:00",
           "source": "curated"
         }
       ],
