@@ -947,6 +947,7 @@ Object.assign(uiTextEn, {
   "沖縄そば": "Okinawa Soba",
   "ゴーヤーチャンプルー": "Goya Champuru"
 });
+Object.assign(uiTextEn, {"鶏飯":"Keihan Chicken Rice","島野菜定食":"Amami Island Vegetable Set Meal","対州そば":"Taishu Soba"});
 let uiTextEnKeys = Object.keys(uiTextEn).sort((a,b)=>b.length-a.length);
 let englishDictionaryLoaded = false;
 const englishDictionaryReady = fetch("data/i18n-en.json?v=20261221-234")
