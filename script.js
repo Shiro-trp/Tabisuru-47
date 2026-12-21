@@ -1495,7 +1495,7 @@ let transportServices = [];
 let transportServicesData = {};
 let passCatalog = {version:1,jrPasses:[],prefecturePasses:[]};
 const passCatalogReady = fetch("data/passes.json?v=20261220-2").then(r=>{if(!r.ok)throw new Error("フリーパスデータを読み込めませんでした");return r.json();}).then(data=>{passCatalog=data;return data;}).catch(error=>{console.warn("フリーパス:",error.message);return passCatalog;});
-const transportNodesReady = fetch("data/transport-nodes.json?v=20261221-41")
+const transportNodesReady = fetch("data/transport-nodes.json?v=20261222-001")
   .then(response => {
     if (!response.ok) throw new Error("交通データを読み込めませんでした");
     return response.json();
@@ -1509,7 +1509,7 @@ const transportNodesReady = fetch("data/transport-nodes.json?v=20261221-41")
     console.warn("交通データ:", error.message);
     return [];
   });
-const transportServicesReady = fetch("data/transport-services.json?v=20261221-60")
+const transportServicesReady = fetch("data/transport-services.json?v=20261222-001")
   .then(response => {
     if (!response.ok) throw new Error("運行サービスデータを読み込めませんでした");
     return response.json();
