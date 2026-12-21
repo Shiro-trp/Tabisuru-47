@@ -750,7 +750,7 @@ Object.assign(uiTextEn, {
 
 let uiTextEnKeys = Object.keys(uiTextEn).sort((a,b)=>b.length-a.length);
 let englishDictionaryLoaded = false;
-const englishDictionaryReady = fetch("data/i18n-en.json?v=20261221-201")
+const englishDictionaryReady = fetch("data/i18n-en.json?v=20261221-220")
   .then(response => { if(!response.ok) throw new Error("English dictionary unavailable"); return response.json(); })
   .then(dictionary => {
     Object.assign(uiTextEn, dictionary);
