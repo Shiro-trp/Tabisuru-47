@@ -3276,7 +3276,7 @@ function renderTimetable() {
   return '<article class="route-card route-line-card"><div class="route-card-head"><div><span class="route-type">'+serviceModeLabel(group.type)+'</span><h2>'+escapeGameText(group.name)+'</h2></div><span class="route-direction-count">'+count+'方面</span></div>'+sections+'</article>';
  }).join("");
  const closed=isTrainServiceClosedToday(getCurrentNode(),getTimetableServices());
- const body=groups.length?'<p class="game-lead">'+escapeGameText(demoGame.station.name)+'から利用できる路線</p><div class="demo-note">方面ごとに次発・次発便の行先、降車駅、運賃を確認できます。</div><div class="route-list">'+rows+'</div>':closed?'<div class="game-panel"><h2>本日の列車は終了しました</h2></div>':'<div class="game-panel"><h2>移動できる交通機関がありません</h2></div>';
+ const body=groups.length?'<p class="game-lead">'+escapeGameText(demoGame.station.name)+'から利用できる路線</p><div class="demo-note">方面ごとに次発・次々発の行先、降車駅、運賃を確認できます。</div><div class="route-list">'+rows+'</div>':closed?'<div class="game-panel"><h2>本日の列車は終了しました</h2></div>':'<div class="game-panel"><h2>移動できる交通機関がありません</h2></div>';
  renderGameFrame("路線別時刻表",body);
  document.querySelectorAll("[data-route-journey]").forEach(button=>button.addEventListener("click",()=>{
   const journey=journeys[Number(button.dataset.routeJourney)];
