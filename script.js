@@ -1817,7 +1817,7 @@ function getHubSceneryClass(station){
 function renderStationDeparturePreview(){
  const current=getCurrentNode();if(!current)return "";
  const services=getTimetableServices().filter(service=>["rail","shinkansen"].includes(serviceMode(service))&&service.stops?.includes(current.id));
- const dayEnd=Math.floor(demoGame.minutes/1440)*1440+1440;
+ const dayEnd=getTrainServiceDisplayEnd(current,services);
  const closed=isTrainServiceClosedToday(current,services);
  const rows=services.map(service=>{
   const from=service.stops.indexOf(current.id);if(from<0||from>=service.stops.length-1)return null;
@@ -1857,8 +1857,9 @@ function findTransferRoutes(originId,destinationId,allowedModes){
  if(isTrainServiceClosedToday(getCurrentNode(),getTimetableServices()))return [];
  const origin=transportNodes.find(node=>node.id===originId);
  if(!origin||origin.id===destinationId)return [];
- const dayEnd=Math.floor(demoGame.minutes/1440)*1440+1440;
- const services=getTimetableServices().filter(service=>allowedModes.includes(serviceMode(service))&&serviceMode(service)!=="taxi");
+ const allServices=getTimetableServices();
+ const dayEnd=getTrainServiceDisplayEnd(origin,allServices);
+ const services=allServices.filter(service=>allowedModes.includes(serviceMode(service))&&serviceMode(service)!=="taxi");
  const queue=[{nodeId:origin.id,arrival:demoGame.minutes,legs:[],fare:0,transfers:0,visited:[origin.id]}];
  const labels=new Map([[origin.id,[queue[0]]]]);
  const destinations=[];
@@ -2536,19 +2537,45 @@ function getServiceDayDepartureBounds(service,fromIndex,dayStart) {
  const firstDeparture=first+firstIndex*interval,lastDeparture=first+lastIndex*interval;
  return firstDeparture<=lastDeparture?{first:firstDeparture,last:lastDeparture}:null;
 }
+function getTrainServiceDisplayEnd(current,services){
+ const now=demoGame.minutes,dayStart=Math.floor(now/1440)*1440,todayEnd=dayStart+1440;
+ if(!current)return todayEnd;
+ const trains=services.filter(service=>["rail","shinkansen"].includes(serviceMode(service))&&service.stops?.includes(current.id));
+ if(!trains.length)return todayEnd;
+ let firstToday=Infinity,nextToday=Infinity,nextAny=Infinity;
+ trains.forEach(service=>{
+  const from=service.stops.indexOf(current.id);
+  if(from<0||from>=service.stops.length-1)return;
+  const first=getNextDeparture(service,from,dayStart,todayEnd);
+  if(first)firstToday=Math.min(firstToday,first.departure);
+  const today=getNextDeparture(service,from,now,todayEnd);
+  if(today)nextToday=Math.min(nextToday,today.departure);
+  const any=getNextDeparture(service,from,now);
+  if(any)nextAny=Math.min(nextAny,any.departure);
+ });
+ if(nextToday!==Infinity)return todayEnd;
+ if(nextAny!==Infinity&&nextAny-now<=60)return now+60+1;
+ return todayEnd;
+}
 function isTrainServiceClosedToday(current,services){
  if(!current)return false;
  const trains=services.filter(service=>["rail","shinkansen"].includes(serviceMode(service))&&service.stops?.includes(current.id));
  if(!trains.length)return false;
- const now=demoGame.minutes;
- let nextDeparture=Infinity;
+ const now=demoGame.minutes,dayStart=Math.floor(now/1440)*1440,todayEnd=dayStart+1440;
+ let firstToday=Infinity,nextToday=Infinity,nextAny=Infinity;
  trains.forEach(service=>{
   const from=service.stops.indexOf(current.id);
   if(from<0||from>=service.stops.length-1)return;
-  const next=getNextDeparture(service,from,now);
-  if(next)nextDeparture=Math.min(nextDeparture,next.departure);
+  const first=getNextDeparture(service,from,dayStart,todayEnd);
+  if(first)firstToday=Math.min(firstToday,first.departure);
+  const today=getNextDeparture(service,from,now,todayEnd);
+  if(today)nextToday=Math.min(nextToday,today.departure);
+  const any=getNextDeparture(service,from,now);
+  if(any)nextAny=Math.min(nextAny,any.departure);
  });
- return !Number.isFinite(nextDeparture)||nextDeparture-now>60;
+ if(firstToday!==Infinity&&now<firstToday-60)return true;
+ if(nextToday!==Infinity)return false;
+ return !Number.isFinite(nextAny)||nextAny-now>60;
 }
 function getCurrentNode() {
   return transportNodes.find(node=>node.id===demoGame.station.id)
@@ -2675,7 +2702,7 @@ function getTimetableServices() {
 function getAvailableRouteGroups() {
  const current=getCurrentNode();if(!current)return [];
  const services=getTimetableServices();if(isTrainServiceClosedToday(current,services))return [];
- const groups=new Map(),dayEnd=Math.floor(demoGame.minutes/1440)*1440+1440;
+ const groups=new Map(),dayEnd=getTrainServiceDisplayEnd(current,services);
  services.forEach(service=>{
   if(serviceMode(service)==="taxi")return;
   const fromIndex=service.stops.indexOf(current.id);if(fromIndex<0||fromIndex>=service.stops.length-1)return;
@@ -2732,7 +2759,7 @@ function isWithinCoupledSection(service,fromIndex) {
 }
 function renderDetailedTimetable(){
  const current=getCurrentNode();if(!current){renderTimetable();return;}
- const services=getTimetableServices().filter(s=>s.stops?.includes(current.id)),groups=new Map(),dayEnd=Math.floor(demoGame.minutes/1440)*1440+1440;
+ const services=getTimetableServices().filter(s=>s.stops?.includes(current.id)),groups=new Map(),dayEnd=getTrainServiceDisplayEnd(current,services);
  // 在来線は路線系統ごとに上下ホームを分ける。特急は走行する在来線系統のホームを共用する。
  const platformLineAliases={
   "limited-azusa-route":"chuo-kanto","limited-hitachi-route":"tokyo-ueno-tokyo",
