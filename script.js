@@ -2803,47 +2803,57 @@ function hasKnownTransportOperator(node){
  const operator=String(node?.operator||"").trim();
  return !!operator&&!/^(各鉄道事業者|鉄道事業者|観光エリア|観光地|観光・|港湾施設|空港|港湾|施設)/.test(operator);
 }
-function routeHasJrCompany(service,company){
- const route=transportRoutes.find(item=>item.id===service.routeId);
- const routeStops=route?.stops?.length?route.stops:(service.stops||[]);
- const nodes=routeStops.map(id=>transportNodes.find(node=>node.id===id)).filter(Boolean);
- if(nodes.length<2)return false;
- const known=nodes.filter(hasKnownTransportOperator);
- if(known.length<2)return false;
- const matching=known.filter(node=>getNodeJrOperators(node).includes(company)).length;
- return matching>=2&&matching/known.length>=0.6;
-}
-function isJrPassCoveredLeg(service,a,b,company){
- const aKnown=hasKnownTransportOperator(a),bKnown=hasKnownTransportOperator(b);
- const aOperators=getNodeJrOperators(a),bOperators=getNodeJrOperators(b);
- if(aKnown&&!aOperators.includes(company))return false;
- if(bKnown&&!bOperators.includes(company))return false;
- if(aKnown&&bKnown)return true;
- return routeHasJrCompany(service,company);
+function isJrPassCoveredLeg(service,a,b,company,routeNodes,fromIndex,toIndex){
+ const anchors=[a,b];
+ for(let i=fromIndex-1;i>=0;i--){
+  if(hasKnownTransportOperator(routeNodes[i])){anchors.push(routeNodes[i]);break;}
+ }
+ for(let i=toIndex+1;i<routeNodes.length;i++){
+  if(hasKnownTransportOperator(routeNodes[i])){anchors.push(routeNodes[i]);break;}
+ }
+ const known=anchors.filter(hasKnownTransportOperator);
+ return known.length>0&&known.every(node=>getNodeJrOperators(node).includes(company));
 }
 function getPassFareAdjustment(service,fromIndex,toIndex,baseFare,surcharge=0){
- const type=serviceMode(service),stopIds=service.stops||[];
+ const type=serviceMode(service),serviceStops=service.stops||[];
  if(baseFare<=0||toIndex<=fromIndex)return {fare:baseFare+surcharge,discount:0,label:""};
  let total=0,covered=0,label="";
  const passes=(demoGame.passes||[]).filter(pass=>isPassActive(pass));
+ const route=transportRoutes.find(item=>item.id===service.routeId);
+ const routeStopIds=route?.stops?.length?route.stops:serviceStops;
+ const routeNodes=routeStopIds.map(id=>transportNodes.find(node=>node.id===id)).filter(Boolean);
  for(let i=fromIndex;i<toIndex;i++){
-  const a=transportNodes.find(node=>node.id===stopIds[i]);
-  const b=transportNodes.find(node=>node.id===stopIds[i+1]);
+  const a=transportNodes.find(node=>node.id===serviceStops[i]);
+  const b=transportNodes.find(node=>node.id===serviceStops[i+1]);
   if(!a||!b)continue;
-  const km=distanceKm(a,b);
-  if(!Number.isFinite(km)||km<=0)continue;
-  total+=km;
-  const prefecturePass=passes.find(pass=>pass.type==="prefecture"&&type!=="flight"&&type!=="taxi"&&a.prefecture===pass.prefecture&&b.prefecture===pass.prefecture);
-  if(prefecturePass){
-   covered+=km;
-   label=prefecturePassLabel(prefecturePass.prefecture);
-   continue;
+  const serviceLegKm=distanceKm(a,b);
+  if(!Number.isFinite(serviceLegKm)||serviceLegKm<=0)continue;
+  let segmentNodes=[a,b],routeFrom=routeNodes.findIndex(node=>node.id===a.id),routeTo=routeNodes.findIndex(node=>node.id===b.id);
+  if(routeFrom>=0&&routeTo>=0&&routeFrom!==routeTo){
+   const path=routeNodes.slice(Math.min(routeFrom,routeTo),Math.max(routeFrom,routeTo)+1);
+   if(path.length>=2&&path.every(node=>Number.isFinite(node.lat)&&Number.isFinite(node.lon)))segmentNodes=path;
   }
-  if(["rail","shinkansen"].includes(type)){
-   const jrPass=passes.find(pass=>pass.type==="jr"&&isJrPassCoveredLeg(service,a,b,pass.company));
-   if(jrPass){
-    covered+=km;
-    label=jrPass.company+" JRパス";
+  const segmentDistances=[];
+  for(let j=1;j<segmentNodes.length;j++)segmentDistances.push(distanceKm(segmentNodes[j-1],segmentNodes[j]));
+  const pathKm=segmentDistances.reduce((sum,value)=>sum+value,0);
+  if(pathKm<=0){segmentNodes=[a,b];segmentDistances.splice(0,segmentDistances.length,distanceKm(a,b));}
+  const usablePathKm=segmentDistances.reduce((sum,value)=>sum+value,0);
+  for(let j=1;j<segmentNodes.length;j++){
+   const segmentA=segmentNodes[j-1],segmentB=segmentNodes[j];
+   const weight=serviceLegKm*(segmentDistances[j-1]/usablePathKm);
+   total+=weight;
+   const prefecturePass=passes.find(pass=>pass.type==="prefecture"&&type!=="flight"&&type!=="taxi"&&segmentA.prefecture===pass.prefecture&&segmentB.prefecture===pass.prefecture);
+   if(prefecturePass){
+    covered+=weight;
+    label=prefecturePassLabel(prefecturePass.prefecture);
+    continue;
+   }
+   if(["rail","shinkansen"].includes(type)){
+    const jrPass=passes.find(pass=>pass.type==="jr"&&isJrPassCoveredLeg(service,segmentA,segmentB,pass.company,segmentNodes,j-1,j));
+    if(jrPass){
+     covered+=weight;
+     label=jrPass.company+" JRパス";
+    }
    }
   }
  }
