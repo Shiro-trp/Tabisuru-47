@@ -964,6 +964,7 @@ Object.assign(uiTextEn, {
  "（乗車運賃適用）":" (base fare covered)",
  "各方面の次発・次々発の行き先も確認できます。街で観光や買い物をしてから戻ることも、発車時刻まで時間を進めることもできます。":"Check the destinations of the next and following departures in each direction. You can explore or shop in town and return, or advance time to the departure.",
  "発車時刻まで進む":"Advance to Departure",
+ "駅・街へ戻る":"Return to Station & Town",
  "行先 ":"Destination "
 });
 uiTextEnKeys = Object.keys(uiTextEn).sort((a,b)=>b.length-a.length);
@@ -3016,8 +3017,9 @@ function renderBoardingScreen(selectedMode=null){
   return '<section class="line-departure-group"><header><strong>'+directionLabel+'</strong><span>'+escapeGameText(group.name)+'</span></header>'+main+(later?'<div class="line-departure-following">'+later+'</div>':"")+'</section>';
  }).join("");
  const emptyMessage=["rail","shinkansen"].includes(selectedMode)&&isTrainServiceClosedToday(current,allServices)?"本日の列車は終了しました":"現在の時刻以降に利用できる便がありません。";
- const body='<p class="game-lead">'+escapeGameText(current?.name||demoGame.station.name)+' 発 · '+serviceModeLabel(selectedMode)+'</p><div class="boarding-guidance">各方面で最も早い列車に乗車できます。次発・次々発は種別と時刻のみ表示します。</div>'+(groupCards?'<div class="line-departure-groups">'+groupCards+'</div>':'<div class="game-panel"><p>'+emptyMessage+'</p></div>');
+ const body='<p class="game-lead">'+escapeGameText(current?.name||demoGame.station.name)+' 発 · '+serviceModeLabel(selectedMode)+'</p><div class="boarding-guidance">各方面の次発・次々発の行き先も確認できます。街で観光や買い物をしてから戻ることも、発車時刻まで時間を進めることもできます。</div>'+(groupCards?'<div class="line-departure-groups">'+groupCards+'</div>':'<div class="game-panel"><p>'+emptyMessage+'</p></div>')+'<div class="boarding-return-row"><button class="game-outline-button" id="boarding-return-station">駅・街へ戻る</button></div>';
  renderGameFrame("公共交通機関に乗る",body,"交通機関を選び直す",()=>renderBoardingScreen());
+ $("#boarding-return-station")?.addEventListener("click",renderStationScreen);
  document.querySelectorAll("[data-transport-mode]").forEach(button=>button.addEventListener("click",()=>renderBoardingScreen(button.dataset.transportMode)));
  document.querySelectorAll("[data-boarding-journey]").forEach(button=>button.addEventListener("click",()=>{
   const index=Number(button.dataset.boardingJourney),journey=journeys[index],select=document.getElementById("boarding-destination-"+index),to=Number(select?.value),node=transportNodes.find(item=>item.id===journey?.service.stops[to]);
