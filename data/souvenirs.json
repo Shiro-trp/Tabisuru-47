@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "note": "v0.4.6 nationwide deduplication: removed same-specialty duplicate listings and generic assortment variants; retained prefecture-wide and shop-exclusive limits. v0.8.0: add one distinctive regional souvenir for each prefecture with shop availability.",
   "prefectures": [
     "北海道",
@@ -1965,7 +1965,7 @@
     {
       "id": "souvenir-028",
       "prefecture": "群馬県",
-      "name": "グーテ・デ・ロワ",
+      "name": "グーテ・デ・ロワ（ガトーフェスタ ハラダ）",
       "category": "銘菓・名産品",
       "description": "群馬県を代表する名物。県内のお土産ショップで購入できる。",
       "price": 1200,
@@ -2436,7 +2436,7 @@
     {
       "id": "souvenir-055",
       "prefecture": "山梨県",
-      "name": "信玄餅",
+      "name": "桔梗信玄餅",
       "category": "銘菓・名産品",
       "description": "山梨県を代表する名物。県内のお土産ショップで購入できる。",
       "price": 1200,
@@ -3609,7 +3609,7 @@
     {
       "id": "souvenir-124",
       "prefecture": "長崎県",
-      "name": "カステラ",
+      "name": "長崎カステラ",
       "category": "銘菓・名産品",
       "description": "長崎県を代表する名物。県内のお土産ショップで購入できる。",
       "price": 1200,
@@ -5295,25 +5295,10 @@
     {
       "id": "souvenir-529",
       "prefecture": "山形県",
-      "name": "酒田限定 酒田庄内麩",
+      "name": "庄内麩",
       "category": "地域限定・名産品",
       "description": "酒田お土産処でのみ購入できる、山形県・酒田の地域限定商品。",
       "price": 900,
-      "shopId": "souvenir-shop-region-sakata-sta",
-      "nodeId": "sakata-sta",
-      "shopIds": [
-        "souvenir-shop-region-sakata-sta"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
-      "id": "souvenir-741",
-      "prefecture": "山形県",
-      "name": "酒田限定 庄内麩",
-      "category": "拠点限定・記念品",
-      "description": "酒田お土産処でのみ購入できる、山形県・酒田の地域限定商品。",
-      "price": 3400,
       "shopId": "souvenir-shop-region-sakata-sta",
       "nodeId": "sakata-sta",
       "shopIds": [
@@ -5389,21 +5374,6 @@
       "category": "地域限定・名産品",
       "description": "高崎お土産処でのみ購入できる、群馬県・高崎の地域限定商品。",
       "price": 900,
-      "shopId": "souvenir-shop-region-takasaki-sta",
-      "nodeId": "takasaki-sta",
-      "shopIds": [
-        "souvenir-shop-region-takasaki-sta"
-      ],
-      "availability": "exclusive",
-      "rarity": "拠点限定"
-    },
-    {
-      "id": "souvenir-550",
-      "prefecture": "群馬県",
-      "name": "高崎限定 ガトーフェスタラスク",
-      "category": "地域限定・名産品",
-      "description": "高崎お土産処でのみ購入できる、群馬県・高崎の地域限定商品。",
-      "price": 2600,
       "shopId": "souvenir-shop-region-takasaki-sta",
       "nodeId": "takasaki-sta",
       "shopIds": [
@@ -6351,23 +6321,6 @@
       ]
     },
     {
-      "id": "souvenir-v080-304",
-      "prefecture": "山梨県",
-      "name": "桔梗信玄餅",
-      "category": "銘菓・名産品",
-      "description": "きな粉をまぶした餅に黒蜜をかけて味わう山梨の銘菓。",
-      "price": 1200,
-      "shopId": "souvenir-shop-kofu-sta",
-      "nodeId": "kofu-sta",
-      "rarity": "地域限定",
-      "availability": "prefecture",
-      "shopIds": [
-        "souvenir-shop-kofu-sta",
-        "souvenir-shop-local-kawaguchiko-sta",
-        "souvenir-shop-region-otsuki-sta"
-      ]
-    },
-    {
       "id": "souvenir-v080-305",
       "prefecture": "滋賀県",
       "name": "あも",
@@ -6385,20 +6338,3369 @@
       ]
     },
     {
-      "id": "souvenir-v080-306",
-      "prefecture": "長崎県",
-      "name": "長崎カステラ",
+      "id": "souvenir-v084-001",
+      "prefecture": "北海道",
+      "name": "札幌農学校 北海道ミルククッキー",
       "category": "銘菓・名産品",
-      "description": "卵と砂糖の風味が豊かな長崎伝統のカステラ。",
+      "description": "北海道産の牛乳を使った、ミルクの風味豊かな札幌土産。",
+      "price": 900,
+      "shopId": "souvenir-shop-sapporo-sta",
+      "nodeId": "sapporo-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-sapporo-sta",
+        "souvenir-shop-local-hakodate-sta",
+        "souvenir-shop-region-otaru-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-002",
+      "prefecture": "北海道",
+      "name": "三方六",
+      "category": "銘菓・名産品",
+      "description": "白樺の木肌を模したチョコレートをまとわせた北海道のバウムクーヘン。",
+      "price": 1400,
+      "shopId": "souvenir-shop-sapporo-sta",
+      "nodeId": "sapporo-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-sapporo-sta",
+        "souvenir-shop-local-hakodate-sta",
+        "souvenir-shop-region-otaru-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-003",
+      "prefecture": "北海道",
+      "name": "夕張メロンピュアゼリー",
+      "category": "銘菓・名産品",
+      "description": "夕張メロンの芳醇な香りと果汁感を楽しめる北海道銘菓。",
+      "price": 1300,
+      "shopId": "souvenir-shop-sapporo-sta",
+      "nodeId": "sapporo-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-sapporo-sta",
+        "souvenir-shop-local-hakodate-sta",
+        "souvenir-shop-region-otaru-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-004",
+      "prefecture": "青森県",
+      "name": "パティシエのりんごスティック",
+      "category": "銘菓・名産品",
+      "description": "青森県産りんごを使った果肉入りのスティック型アップルパイ。",
       "price": 1200,
+      "shopId": "souvenir-shop-aomori-sta",
+      "nodeId": "aomori-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-aomori-sta",
+        "souvenir-shop-local-hirosaki-sta",
+        "souvenir-shop-region-hachinohe-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-005",
+      "prefecture": "青森県",
+      "name": "いのち",
+      "category": "銘菓・名産品",
+      "description": "ふんわり生地で青森りんごのソースとカスタードを包んだ菓子。",
+      "price": 1000,
+      "shopId": "souvenir-shop-aomori-sta",
+      "nodeId": "aomori-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-aomori-sta",
+        "souvenir-shop-local-hirosaki-sta",
+        "souvenir-shop-region-hachinohe-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-006",
+      "prefecture": "青森県",
+      "name": "ねぶた漬",
+      "category": "加工食品",
+      "description": "数の子や昆布、するめなどを漬け込んだ青森の郷土の味。",
+      "price": 1100,
+      "shopId": "souvenir-shop-aomori-sta",
+      "nodeId": "aomori-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-aomori-sta",
+        "souvenir-shop-local-hirosaki-sta",
+        "souvenir-shop-region-hachinohe-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-007",
+      "prefecture": "青森県",
+      "name": "スタミナ源たれ",
+      "category": "加工食品",
+      "description": "青森県産りんごやにんにくを使った、焼肉などに合う万能たれ。",
+      "price": 600,
+      "shopId": "souvenir-shop-aomori-sta",
+      "nodeId": "aomori-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-aomori-sta",
+        "souvenir-shop-local-hirosaki-sta",
+        "souvenir-shop-region-hachinohe-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-008",
+      "prefecture": "青森県",
+      "name": "青森りんごジュース",
+      "category": "飲料",
+      "description": "青森県産りんごの甘みと酸味を生かした果汁飲料。",
+      "price": 800,
+      "shopId": "souvenir-shop-aomori-sta",
+      "nodeId": "aomori-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-aomori-sta",
+        "souvenir-shop-local-hirosaki-sta",
+        "souvenir-shop-region-hachinohe-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-009",
+      "prefecture": "岩手県",
+      "name": "ごま摺り団子",
+      "category": "銘菓・名産品",
+      "description": "もちの中から香ばしいごまだれが広がる岩手の団子。",
+      "price": 1000,
+      "shopId": "souvenir-shop-iwate-morioka-sta",
+      "nodeId": "iwate-morioka-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-iwate-morioka-sta",
+        "souvenir-shop-local-ichinoseki-sta",
+        "souvenir-shop-region-miyako-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-010",
+      "prefecture": "岩手県",
+      "name": "岩谷堂羊羹",
+      "category": "銘菓・名産品",
+      "description": "江刺地域で作られる、伝統ある岩手の練り羊羹。",
+      "price": 1300,
+      "shopId": "souvenir-shop-iwate-morioka-sta",
+      "nodeId": "iwate-morioka-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-iwate-morioka-sta",
+        "souvenir-shop-local-ichinoseki-sta",
+        "souvenir-shop-region-miyako-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-011",
+      "prefecture": "岩手県",
+      "name": "盛岡冷麺",
+      "category": "郷土食品",
+      "description": "弾力のある麺とコクのあるスープを楽しむ盛岡名物。",
+      "price": 1200,
+      "shopId": "souvenir-shop-iwate-morioka-sta",
+      "nodeId": "iwate-morioka-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-iwate-morioka-sta",
+        "souvenir-shop-local-ichinoseki-sta",
+        "souvenir-shop-region-miyako-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-012",
+      "prefecture": "岩手県",
+      "name": "福田パン あんバターサンド",
+      "category": "銘菓・名産品",
+      "description": "盛岡で親しまれるコッペパンにあんことバターを合わせた味。",
+      "price": 500,
+      "shopId": "souvenir-shop-iwate-morioka-sta",
+      "nodeId": "iwate-morioka-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-iwate-morioka-sta",
+        "souvenir-shop-local-ichinoseki-sta",
+        "souvenir-shop-region-miyako-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-013",
+      "prefecture": "岩手県",
+      "name": "瓶ドン",
+      "category": "銘菓・名産品",
+      "description": "三陸の海産物を瓶に詰め、ご飯にのせて味わう宮古の名物。",
+      "price": 1800,
+      "shopId": "souvenir-shop-iwate-morioka-sta",
+      "nodeId": "iwate-morioka-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-iwate-morioka-sta",
+        "souvenir-shop-local-ichinoseki-sta",
+        "souvenir-shop-region-miyako-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-014",
+      "prefecture": "宮城県",
+      "name": "喜久福",
+      "category": "銘菓・名産品",
+      "description": "やわらかな餅で餡とクリームを包んだ仙台の生菓子。",
+      "price": 1000,
+      "shopId": "souvenir-shop-sendai-sta",
+      "nodeId": "sendai-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-sendai-sta",
+        "souvenir-shop-local-matsushima-kaigan-sta",
+        "souvenir-shop-region-ishinomaki-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-015",
+      "prefecture": "宮城県",
+      "name": "白松がモナカ",
+      "category": "銘菓・名産品",
+      "description": "香ばしい最中皮に餡を詰めた仙台の老舗銘菓。",
+      "price": 1200,
+      "shopId": "souvenir-shop-sendai-sta",
+      "nodeId": "sendai-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-sendai-sta",
+        "souvenir-shop-local-matsushima-kaigan-sta",
+        "souvenir-shop-region-ishinomaki-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-016",
+      "prefecture": "宮城県",
+      "name": "仙台駄菓子",
+      "category": "銘菓・名産品",
+      "description": "きなこねじりや黒糖菓子などを詰め合わせた昔ながらの駄菓子。",
+      "price": 900,
+      "shopId": "souvenir-shop-sendai-sta",
+      "nodeId": "sendai-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-sendai-sta",
+        "souvenir-shop-local-matsushima-kaigan-sta",
+        "souvenir-shop-region-ishinomaki-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-017",
+      "prefecture": "宮城県",
+      "name": "牛たん真空パック",
+      "category": "銘菓・名産品",
+      "description": "仙台名物の牛たんを家庭で味わえるよう加工した土産品。",
+      "price": 2200,
+      "shopId": "souvenir-shop-sendai-sta",
+      "nodeId": "sendai-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-sendai-sta",
+        "souvenir-shop-local-matsushima-kaigan-sta",
+        "souvenir-shop-region-ishinomaki-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-018",
+      "prefecture": "秋田県",
+      "name": "稲庭うどん",
+      "category": "郷土食品",
+      "description": "細くなめらかな喉ごしが特徴の秋田の伝統的な手延べうどん。",
+      "price": 1500,
+      "shopId": "souvenir-shop-akita-sta",
+      "nodeId": "akita-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-akita-sta",
+        "souvenir-shop-local-kakunodate-sta",
+        "souvenir-shop-region-odate-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-019",
+      "prefecture": "秋田県",
+      "name": "バター餅",
+      "category": "銘菓・名産品",
+      "description": "北秋田地域で親しまれる、バター入りのやわらかな餅菓子。",
+      "price": 800,
+      "shopId": "souvenir-shop-akita-sta",
+      "nodeId": "akita-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-akita-sta",
+        "souvenir-shop-local-kakunodate-sta",
+        "souvenir-shop-region-odate-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-020",
+      "prefecture": "秋田県",
+      "name": "いぶりがっこタルタル",
+      "category": "銘菓・名産品",
+      "description": "燻製たくあんの風味と食感を生かした秋田発のタルタルソース。",
+      "price": 700,
+      "shopId": "souvenir-shop-akita-sta",
+      "nodeId": "akita-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-akita-sta",
+        "souvenir-shop-local-kakunodate-sta",
+        "souvenir-shop-region-odate-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-021",
+      "prefecture": "秋田県",
+      "name": "比内地鶏スープ",
+      "category": "加工食品",
+      "description": "比内地鶏の旨みを生かした、鍋や麺料理に使えるスープ。",
+      "price": 800,
+      "shopId": "souvenir-shop-akita-sta",
+      "nodeId": "akita-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-akita-sta",
+        "souvenir-shop-local-kakunodate-sta",
+        "souvenir-shop-region-odate-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-022",
+      "prefecture": "秋田県",
+      "name": "ハタハタ寿司",
+      "category": "銘菓・名産品",
+      "description": "ハタハタを米や麹と漬け込んで作る秋田の伝統食品。",
+      "price": 1500,
+      "shopId": "souvenir-shop-akita-sta",
+      "nodeId": "akita-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-akita-sta",
+        "souvenir-shop-local-kakunodate-sta",
+        "souvenir-shop-region-odate-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-023",
+      "prefecture": "山形県",
+      "name": "だだちゃ豆せんべい",
+      "category": "銘菓・名産品",
+      "description": "鶴岡特産のだだちゃ豆の香ばしさを生かした米菓。",
+      "price": 800,
+      "shopId": "souvenir-shop-yamagata-sta",
+      "nodeId": "yamagata-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-yamagata-sta",
+        "souvenir-shop-local-ginzan-area",
+        "souvenir-shop-region-sakata-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-024",
+      "prefecture": "山形県",
+      "name": "オランダせんべい",
+      "category": "銘菓・名産品",
+      "description": "庄内米を使った薄焼きのサラダ味せんべい。",
+      "price": 700,
+      "shopId": "souvenir-shop-yamagata-sta",
+      "nodeId": "yamagata-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-yamagata-sta",
+        "souvenir-shop-local-ginzan-area",
+        "souvenir-shop-region-sakata-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-025",
+      "prefecture": "山形県",
+      "name": "古鏡",
+      "category": "銘菓・名産品",
+      "description": "鶴岡の老舗が作る、餅入りの上品な和菓子。",
+      "price": 900,
+      "shopId": "souvenir-shop-yamagata-sta",
+      "nodeId": "yamagata-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-yamagata-sta",
+        "souvenir-shop-local-ginzan-area",
+        "souvenir-shop-region-sakata-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-026",
+      "prefecture": "山形県",
+      "name": "玉こんにゃく",
+      "category": "銘菓・名産品",
+      "description": "醤油味で煮込んだ丸いこんにゃく。山形の祭りや行事で親しまれる。",
+      "price": 600,
+      "shopId": "souvenir-shop-yamagata-sta",
+      "nodeId": "yamagata-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-yamagata-sta",
+        "souvenir-shop-local-ginzan-area",
+        "souvenir-shop-region-sakata-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-027",
+      "prefecture": "山形県",
+      "name": "米沢牛しぐれ煮",
+      "category": "加工食品",
+      "description": "米沢牛を甘辛く煮含めた、ご飯のお供に合う一品。",
+      "price": 1600,
+      "shopId": "souvenir-shop-yamagata-sta",
+      "nodeId": "yamagata-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-yamagata-sta",
+        "souvenir-shop-local-ginzan-area",
+        "souvenir-shop-region-sakata-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-028",
+      "prefecture": "福島県",
+      "name": "エキソンパイ",
+      "category": "銘菓・名産品",
+      "description": "くるみ入りの餡をパイ生地で包んで焼き上げた福島銘菓。",
+      "price": 1100,
+      "shopId": "souvenir-shop-fukushima-sta",
+      "nodeId": "fukushima-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-fukushima-sta",
+        "souvenir-shop-local-aizuwakamatsu-sta",
+        "souvenir-shop-region-iwaki-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-029",
+      "prefecture": "福島県",
+      "name": "檸檬",
+      "category": "銘菓・名産品",
+      "description": "レモン風味のチーズ餡を使った、郡山で親しまれる焼き菓子。",
+      "price": 1000,
+      "shopId": "souvenir-shop-fukushima-sta",
+      "nodeId": "fukushima-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-fukushima-sta",
+        "souvenir-shop-local-aizuwakamatsu-sta",
+        "souvenir-shop-region-iwaki-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-030",
+      "prefecture": "福島県",
+      "name": "喜多方ラーメン",
+      "category": "郷土食品",
+      "description": "平打ち熟成多加水麺と醤油スープが特徴のご当地ラーメン。",
+      "price": 1200,
+      "shopId": "souvenir-shop-fukushima-sta",
+      "nodeId": "fukushima-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-fukushima-sta",
+        "souvenir-shop-local-aizuwakamatsu-sta",
+        "souvenir-shop-region-iwaki-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-031",
+      "prefecture": "福島県",
+      "name": "会津山塩せんべい",
+      "category": "銘菓・名産品",
+      "description": "会津山塩のまろやかな塩味を生かしたせんべい。",
+      "price": 700,
+      "shopId": "souvenir-shop-fukushima-sta",
+      "nodeId": "fukushima-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-fukushima-sta",
+        "souvenir-shop-local-aizuwakamatsu-sta",
+        "souvenir-shop-region-iwaki-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-032",
+      "prefecture": "茨城県",
+      "name": "吉原殿中",
+      "category": "銘菓・名産品",
+      "description": "もち米を使った生地にきな粉をまぶした水戸の伝統菓子。",
+      "price": 900,
+      "shopId": "souvenir-shop-mito-sta",
+      "nodeId": "mito-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-mito-sta",
+        "souvenir-shop-local-tsukuba-sta",
+        "souvenir-shop-region-hitachi-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-033",
+      "prefecture": "茨城県",
+      "name": "水戸納豆",
+      "category": "銘菓・名産品",
+      "description": "水戸の名物として知られる納豆を土産用に仕立てた商品。",
+      "price": 800,
+      "shopId": "souvenir-shop-mito-sta",
+      "nodeId": "mito-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-mito-sta",
+        "souvenir-shop-local-tsukuba-sta",
+        "souvenir-shop-region-hitachi-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-034",
+      "prefecture": "茨城県",
+      "name": "常陸牛カレー",
+      "category": "加工食品",
+      "description": "茨城県産ブランド牛・常陸牛を使ったレトルトカレー。",
+      "price": 1200,
+      "shopId": "souvenir-shop-mito-sta",
+      "nodeId": "mito-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-mito-sta",
+        "souvenir-shop-local-tsukuba-sta",
+        "souvenir-shop-region-hitachi-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-035",
+      "prefecture": "茨城県",
+      "name": "メロンバウム",
+      "category": "銘菓・名産品",
+      "description": "茨城県産メロンの風味を生かしたバウムクーヘン。",
+      "price": 1300,
+      "shopId": "souvenir-shop-mito-sta",
+      "nodeId": "mito-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-mito-sta",
+        "souvenir-shop-local-tsukuba-sta",
+        "souvenir-shop-region-hitachi-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-036",
+      "prefecture": "茨城県",
+      "name": "奥久慈茶",
+      "category": "飲料",
+      "description": "県北の奥久慈地域で育まれた香り豊かな煎茶。",
+      "price": 1000,
+      "shopId": "souvenir-shop-mito-sta",
+      "nodeId": "mito-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-mito-sta",
+        "souvenir-shop-local-tsukuba-sta",
+        "souvenir-shop-region-hitachi-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-037",
+      "prefecture": "栃木県",
+      "name": "日光甚五郎煎餅",
+      "category": "銘菓・名産品",
+      "description": "日光で親しまれる、軽い食感と塩味の米菓。",
+      "price": 800,
+      "shopId": "souvenir-shop-utsunomiya-sta",
+      "nodeId": "utsunomiya-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-utsunomiya-sta",
+        "souvenir-shop-local-nikko-area",
+        "souvenir-shop-region-ashikaga-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-038",
+      "prefecture": "栃木県",
+      "name": "佐野ラーメン",
+      "category": "郷土食品",
+      "description": "青竹打ちの平たい麺が特徴の佐野のご当地ラーメン。",
+      "price": 1100,
+      "shopId": "souvenir-shop-utsunomiya-sta",
+      "nodeId": "utsunomiya-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-utsunomiya-sta",
+        "souvenir-shop-local-nikko-area",
+        "souvenir-shop-region-ashikaga-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-039",
+      "prefecture": "栃木県",
+      "name": "宇都宮餃子せんべい",
+      "category": "銘菓・名産品",
+      "description": "宇都宮餃子の風味をイメージした香ばしいせんべい。",
+      "price": 700,
+      "shopId": "souvenir-shop-utsunomiya-sta",
+      "nodeId": "utsunomiya-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-utsunomiya-sta",
+        "souvenir-shop-local-nikko-area",
+        "souvenir-shop-region-ashikaga-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-040",
+      "prefecture": "栃木県",
+      "name": "かんぴょううどん",
+      "category": "郷土食品",
+      "description": "栃木名産のかんぴょうを練り込んだ乾麺。",
+      "price": 900,
+      "shopId": "souvenir-shop-utsunomiya-sta",
+      "nodeId": "utsunomiya-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-utsunomiya-sta",
+        "souvenir-shop-local-nikko-area",
+        "souvenir-shop-region-ashikaga-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-041",
+      "prefecture": "栃木県",
+      "name": "大麦ダクワーズ",
+      "category": "銘菓・名産品",
+      "description": "栃木県産大麦を使った、軽い食感の焼き菓子。",
+      "price": 1000,
+      "shopId": "souvenir-shop-utsunomiya-sta",
+      "nodeId": "utsunomiya-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-utsunomiya-sta",
+        "souvenir-shop-local-nikko-area",
+        "souvenir-shop-region-ashikaga-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-042",
+      "prefecture": "栃木県",
+      "name": "きぶな最中",
+      "category": "銘菓・名産品",
+      "description": "宇都宮の郷土玩具・黄ぶなをかたどった最中。",
+      "price": 900,
+      "shopId": "souvenir-shop-utsunomiya-sta",
+      "nodeId": "utsunomiya-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-utsunomiya-sta",
+        "souvenir-shop-local-nikko-area",
+        "souvenir-shop-region-ashikaga-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-043",
+      "prefecture": "栃木県",
+      "name": "那須高原チーズケーキ",
+      "category": "銘菓・名産品",
+      "description": "那須高原の乳製品を生かした濃厚なチーズケーキ。",
+      "price": 1500,
+      "shopId": "souvenir-shop-utsunomiya-sta",
+      "nodeId": "utsunomiya-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-utsunomiya-sta",
+        "souvenir-shop-local-nikko-area",
+        "souvenir-shop-region-ashikaga-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-044",
+      "prefecture": "群馬県",
+      "name": "水沢うどん",
+      "category": "郷土食品",
+      "description": "伊香保近郊の水沢地域で作られる、つるりとしたうどん。",
+      "price": 1300,
+      "shopId": "souvenir-shop-maebashi-sta",
+      "nodeId": "maebashi-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-maebashi-sta",
+        "souvenir-shop-local-kusatsu-area",
+        "souvenir-shop-region-takasaki-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-045",
+      "prefecture": "群馬県",
+      "name": "下仁田ねぎ味噌",
+      "category": "加工食品",
+      "description": "下仁田ねぎの甘みを生かした、ご飯や料理に合う味噌。",
+      "price": 800,
+      "shopId": "souvenir-shop-maebashi-sta",
+      "nodeId": "maebashi-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-maebashi-sta",
+        "souvenir-shop-local-kusatsu-area",
+        "souvenir-shop-region-takasaki-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-046",
+      "prefecture": "群馬県",
+      "name": "高崎だるま最中",
+      "category": "銘菓・名産品",
+      "description": "高崎だるまをかたどった皮に餡を詰めた最中。",
+      "price": 900,
+      "shopId": "souvenir-shop-maebashi-sta",
+      "nodeId": "maebashi-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-maebashi-sta",
+        "souvenir-shop-local-kusatsu-area",
+        "souvenir-shop-region-takasaki-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-047",
+      "prefecture": "群馬県",
+      "name": "こんにゃくゼリー",
+      "category": "銘菓・名産品",
+      "description": "群馬県の特産品・こんにゃくを使った一口サイズのゼリー。",
+      "price": 700,
+      "shopId": "souvenir-shop-maebashi-sta",
+      "nodeId": "maebashi-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-maebashi-sta",
+        "souvenir-shop-local-kusatsu-area",
+        "souvenir-shop-region-takasaki-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-048",
+      "prefecture": "埼玉県",
+      "name": "彩果の宝石",
+      "category": "銘菓・名産品",
+      "description": "果物の形と風味を楽しめる、埼玉で作られるフルーツゼリー。",
+      "price": 1200,
+      "shopId": "souvenir-shop-omiya-sta",
+      "nodeId": "omiya-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-omiya-sta",
+        "souvenir-shop-local-kawagoe-sta",
+        "souvenir-shop-region-chichibu-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-049",
+      "prefecture": "埼玉県",
+      "name": "狭山茶",
+      "category": "飲料",
+      "description": "香りとコクが特徴の埼玉県産の日本茶。",
+      "price": 1000,
+      "shopId": "souvenir-shop-omiya-sta",
+      "nodeId": "omiya-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-omiya-sta",
+        "souvenir-shop-local-kawagoe-sta",
+        "souvenir-shop-region-chichibu-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-050",
+      "prefecture": "埼玉県",
+      "name": "いがまんじゅう",
+      "category": "銘菓・名産品",
+      "description": "赤飯で包んだまんじゅう。埼玉県北部で親しまれる郷土菓子。",
+      "price": 800,
+      "shopId": "souvenir-shop-omiya-sta",
+      "nodeId": "omiya-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-omiya-sta",
+        "souvenir-shop-local-kawagoe-sta",
+        "souvenir-shop-region-chichibu-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-051",
+      "prefecture": "千葉県",
+      "name": "ぬれ煎餅",
+      "category": "銘菓・名産品",
+      "description": "醤油だれをしみ込ませた、しっとり食感の銚子名物せんべい。",
+      "price": 700,
+      "shopId": "souvenir-shop-chiba-sta",
+      "nodeId": "chiba-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-chiba-sta",
+        "souvenir-shop-local-narita-sta",
+        "souvenir-shop-region-tateyama-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-052",
+      "prefecture": "千葉県",
+      "name": "勝浦タンタンメン",
+      "category": "銘菓・名産品",
+      "description": "ラー油の辛みと玉ねぎの甘みが特徴の勝浦ご当地麺。",
+      "price": 1100,
+      "shopId": "souvenir-shop-chiba-sta",
+      "nodeId": "chiba-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-chiba-sta",
+        "souvenir-shop-local-narita-sta",
+        "souvenir-shop-region-tateyama-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-053",
+      "prefecture": "千葉県",
+      "name": "房総びわゼリー",
+      "category": "銘菓・名産品",
+      "description": "房総産びわの風味を閉じ込めた果実ゼリー。",
+      "price": 1000,
+      "shopId": "souvenir-shop-chiba-sta",
+      "nodeId": "chiba-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-chiba-sta",
+        "souvenir-shop-local-narita-sta",
+        "souvenir-shop-region-tateyama-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-054",
+      "prefecture": "千葉県",
+      "name": "醤油サブレ",
+      "category": "銘菓・名産品",
+      "description": "千葉県の醤油文化にちなんだ、香ばしいサブレ。",
+      "price": 800,
+      "shopId": "souvenir-shop-chiba-sta",
+      "nodeId": "chiba-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-chiba-sta",
+        "souvenir-shop-local-narita-sta",
+        "souvenir-shop-region-tateyama-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-055",
+      "prefecture": "東京都",
+      "name": "ごまたまご",
+      "category": "銘菓・名産品",
+      "description": "黒ごま餡とホワイトチョコを組み合わせた東京土産。",
+      "price": 1000,
+      "shopId": "souvenir-shop-tokyo-sta",
+      "nodeId": "tokyo-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-tokyo-sta",
+        "souvenir-shop-local-asakusa-sta",
+        "souvenir-shop-region-shinjuku-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-056",
+      "prefecture": "東京都",
+      "name": "舟和 芋ようかん",
+      "category": "銘菓・名産品",
+      "description": "さつまいもの風味を生かした、舟和の定番和菓子。",
+      "price": 900,
+      "shopId": "souvenir-shop-tokyo-sta",
+      "nodeId": "tokyo-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-tokyo-sta",
+        "souvenir-shop-local-asakusa-sta",
+        "souvenir-shop-region-shinjuku-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-057",
+      "prefecture": "東京都",
+      "name": "東京カンパネラ",
+      "category": "銘菓・名産品",
+      "description": "ラングドシャ生地を重ねた、軽やかな食感の東京菓子。",
+      "price": 1200,
+      "shopId": "souvenir-shop-tokyo-sta",
+      "nodeId": "tokyo-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-tokyo-sta",
+        "souvenir-shop-local-asakusa-sta",
+        "souvenir-shop-region-shinjuku-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-058",
+      "prefecture": "東京都",
+      "name": "銀座ウエスト ドライケーキ",
+      "category": "銘菓・名産品",
+      "description": "バターの風味を生かした焼き菓子の詰め合わせ。",
+      "price": 1800,
+      "shopId": "souvenir-shop-tokyo-sta",
+      "nodeId": "tokyo-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-tokyo-sta",
+        "souvenir-shop-local-asakusa-sta",
+        "souvenir-shop-region-shinjuku-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-059",
+      "prefecture": "神奈川県",
+      "name": "崎陽軒 シウマイ",
+      "category": "銘菓・名産品",
+      "description": "横浜名物として知られる、崎陽軒の一口サイズのシウマイ。",
+      "price": 1300,
+      "shopId": "souvenir-shop-yokohama-sta",
+      "nodeId": "yokohama-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-yokohama-sta",
+        "souvenir-shop-local-kamakura-sta",
+        "souvenir-shop-region-odawara-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-060",
+      "prefecture": "神奈川県",
+      "name": "鎌倉紅谷 クルミッ子",
+      "category": "銘菓・名産品",
+      "description": "キャラメルとくるみをバター生地で挟んだ鎌倉銘菓。",
+      "price": 1400,
+      "shopId": "souvenir-shop-yokohama-sta",
+      "nodeId": "yokohama-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-yokohama-sta",
+        "souvenir-shop-local-kamakura-sta",
+        "souvenir-shop-region-odawara-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-061",
+      "prefecture": "神奈川県",
+      "name": "横濱煉瓦",
+      "category": "銘菓・名産品",
+      "description": "濃厚なチョコレートの風味を楽しむ横浜の焼き菓子。",
+      "price": 1200,
+      "shopId": "souvenir-shop-yokohama-sta",
+      "nodeId": "yokohama-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-yokohama-sta",
+        "souvenir-shop-local-kamakura-sta",
+        "souvenir-shop-region-odawara-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-062",
+      "prefecture": "神奈川県",
+      "name": "江の島タコせんべい",
+      "category": "銘菓・名産品",
+      "description": "タコの旨みを生かした、江の島名物の大判せんべい。",
+      "price": 700,
+      "shopId": "souvenir-shop-yokohama-sta",
+      "nodeId": "yokohama-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-yokohama-sta",
+        "souvenir-shop-local-kamakura-sta",
+        "souvenir-shop-region-odawara-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-063",
+      "prefecture": "富山県",
+      "name": "ます寿司",
+      "category": "水産加工品",
+      "description": "酢飯を笹で包み、鱒をのせて押した富山の郷土料理。",
+      "price": 1800,
+      "shopId": "souvenir-shop-toyama-sta",
+      "nodeId": "toyama-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-toyama-sta",
+        "souvenir-shop-local-tateyama-area",
+        "souvenir-shop-region-takaoka-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-064",
+      "prefecture": "富山県",
+      "name": "甘金丹",
+      "category": "銘菓・名産品",
+      "description": "ふんわり生地でカスタードクリームを包んだ富山銘菓。",
+      "price": 900,
+      "shopId": "souvenir-shop-toyama-sta",
+      "nodeId": "toyama-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-toyama-sta",
+        "souvenir-shop-local-tateyama-area",
+        "souvenir-shop-region-takaoka-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-065",
+      "prefecture": "富山県",
+      "name": "T五",
+      "category": "銘菓・名産品",
+      "description": "五色の和三盆を薄く仕上げた、富山の伝統菓子。",
+      "price": 1000,
+      "shopId": "souvenir-shop-toyama-sta",
+      "nodeId": "toyama-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-toyama-sta",
+        "souvenir-shop-local-tateyama-area",
+        "souvenir-shop-region-takaoka-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-066",
+      "prefecture": "富山県",
+      "name": "富山ブラックラーメン",
+      "category": "郷土食品",
+      "description": "濃い醤油スープが特徴の富山ご当地ラーメン。",
+      "price": 1100,
+      "shopId": "souvenir-shop-toyama-sta",
+      "nodeId": "toyama-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-toyama-sta",
+        "souvenir-shop-local-tateyama-area",
+        "souvenir-shop-region-takaoka-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-067",
+      "prefecture": "富山県",
+      "name": "昆布巻き",
+      "category": "銘菓・名産品",
+      "description": "昆布を魚などと一緒に巻いて炊き上げた富山の保存食。",
+      "price": 1200,
+      "shopId": "souvenir-shop-toyama-sta",
+      "nodeId": "toyama-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-toyama-sta",
+        "souvenir-shop-local-tateyama-area",
+        "souvenir-shop-region-takaoka-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-068",
+      "prefecture": "石川県",
+      "name": "柴舟",
+      "category": "銘菓・名産品",
+      "description": "生姜蜜を塗った薄焼きせんべい。金沢で親しまれる和菓子。",
+      "price": 800,
+      "shopId": "souvenir-shop-kanazawa-sta",
+      "nodeId": "kanazawa-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kanazawa-sta",
+        "souvenir-shop-local-wakuraonsen-sta",
+        "souvenir-shop-region-komatsu-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-069",
+      "prefecture": "石川県",
+      "name": "ふくさ",
+      "category": "銘菓・名産品",
+      "description": "ふんわりした生地で餡を包んだ金沢の和菓子。",
+      "price": 900,
+      "shopId": "souvenir-shop-kanazawa-sta",
+      "nodeId": "kanazawa-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kanazawa-sta",
+        "souvenir-shop-local-wakuraonsen-sta",
+        "souvenir-shop-region-komatsu-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-070",
+      "prefecture": "石川県",
+      "name": "金沢カレー",
+      "category": "加工食品",
+      "description": "濃厚なルーが特徴の金沢ご当地カレー。",
+      "price": 1100,
+      "shopId": "souvenir-shop-kanazawa-sta",
+      "nodeId": "kanazawa-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kanazawa-sta",
+        "souvenir-shop-local-wakuraonsen-sta",
+        "souvenir-shop-region-komatsu-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-071",
+      "prefecture": "石川県",
+      "name": "能登牛カレー",
+      "category": "加工食品",
+      "description": "石川県のブランド牛・能登牛を使ったレトルトカレー。",
+      "price": 1400,
+      "shopId": "souvenir-shop-kanazawa-sta",
+      "nodeId": "kanazawa-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kanazawa-sta",
+        "souvenir-shop-local-wakuraonsen-sta",
+        "souvenir-shop-region-komatsu-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-072",
+      "prefecture": "石川県",
+      "name": "五郎島金時スイートポテト",
+      "category": "銘菓・名産品",
+      "description": "金沢特産の五郎島金時の甘みを生かした焼き菓子。",
+      "price": 1000,
+      "shopId": "souvenir-shop-kanazawa-sta",
+      "nodeId": "kanazawa-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kanazawa-sta",
+        "souvenir-shop-local-wakuraonsen-sta",
+        "souvenir-shop-region-komatsu-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-073",
+      "prefecture": "福井県",
+      "name": "羽二重くるみ",
+      "category": "銘菓・名産品",
+      "description": "羽二重餅とくるみを組み合わせた福井の銘菓。",
+      "price": 1000,
+      "shopId": "souvenir-shop-fukui-sta",
+      "nodeId": "fukui-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-fukui-sta",
+        "souvenir-shop-local-rail-1142210",
+        "souvenir-shop-region-tsuruga-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-074",
+      "prefecture": "福井県",
+      "name": "越前そば",
+      "category": "郷土食品",
+      "description": "そばの風味とコシを楽しむ福井の郷土そば。",
+      "price": 1200,
+      "shopId": "souvenir-shop-fukui-sta",
+      "nodeId": "fukui-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-fukui-sta",
+        "souvenir-shop-local-rail-1142210",
+        "souvenir-shop-region-tsuruga-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-075",
+      "prefecture": "福井県",
+      "name": "水ようかん",
+      "category": "銘菓・名産品",
+      "description": "冬にこたつで味わう習慣でも知られる福井の水ようかん。",
+      "price": 900,
+      "shopId": "souvenir-shop-fukui-sta",
+      "nodeId": "fukui-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-fukui-sta",
+        "souvenir-shop-local-rail-1142210",
+        "souvenir-shop-region-tsuruga-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-076",
+      "prefecture": "福井県",
+      "name": "越前がにせんべい",
+      "category": "銘菓・名産品",
+      "description": "越前がにの風味を生かした香ばしいせんべい。",
+      "price": 800,
+      "shopId": "souvenir-shop-fukui-sta",
+      "nodeId": "fukui-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-fukui-sta",
+        "souvenir-shop-local-rail-1142210",
+        "souvenir-shop-region-tsuruga-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-077",
+      "prefecture": "福井県",
+      "name": "恐竜サブレ",
+      "category": "銘菓・名産品",
+      "description": "恐竜王国・福井にちなんだ形の焼き菓子。",
+      "price": 900,
+      "shopId": "souvenir-shop-fukui-sta",
+      "nodeId": "fukui-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-fukui-sta",
+        "souvenir-shop-local-rail-1142210",
+        "souvenir-shop-region-tsuruga-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-078",
+      "prefecture": "山梨県",
+      "name": "月の雫",
+      "category": "銘菓・名産品",
+      "description": "生ぶどうを砂糖で包んだ、甲州の季節の和菓子。",
+      "price": 1000,
+      "shopId": "souvenir-shop-kofu-sta",
+      "nodeId": "kofu-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kofu-sta",
+        "souvenir-shop-local-kawaguchiko-sta",
+        "souvenir-shop-region-otsuki-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-079",
+      "prefecture": "山梨県",
+      "name": "澤田屋 くろ玉",
+      "category": "銘菓・名産品",
+      "description": "青えんどう豆の餡を黒糖羊羹で包んだ山梨銘菓。",
+      "price": 900,
+      "shopId": "souvenir-shop-kofu-sta",
+      "nodeId": "kofu-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kofu-sta",
+        "souvenir-shop-local-kawaguchiko-sta",
+        "souvenir-shop-region-otsuki-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-080",
+      "prefecture": "山梨県",
+      "name": "甲州ぶどうジュース",
+      "category": "飲料",
+      "description": "甲州ぶどうの風味を楽しめる山梨の特産飲料。",
+      "price": 1200,
+      "shopId": "souvenir-shop-kofu-sta",
+      "nodeId": "kofu-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kofu-sta",
+        "souvenir-shop-local-kawaguchiko-sta",
+        "souvenir-shop-region-otsuki-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-081",
+      "prefecture": "山梨県",
+      "name": "ほうとう乾麺",
+      "category": "郷土食品",
+      "description": "幅広麺をかぼちゃなどの野菜と煮込む山梨の郷土料理用麺。",
+      "price": 1000,
+      "shopId": "souvenir-shop-kofu-sta",
+      "nodeId": "kofu-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kofu-sta",
+        "souvenir-shop-local-kawaguchiko-sta",
+        "souvenir-shop-region-otsuki-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-082",
+      "prefecture": "長野県",
+      "name": "小布施栗鹿ノ子",
+      "category": "銘菓・名産品",
+      "description": "栗の実を栗餡で包んだ、小布施を代表する栗菓子。",
+      "price": 1600,
+      "shopId": "souvenir-shop-nagano-sta",
+      "nodeId": "nagano-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-nagano-sta",
+        "souvenir-shop-local-matsumoto-sta",
+        "souvenir-shop-region-karuizawa-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-083",
+      "prefecture": "長野県",
+      "name": "八幡屋礒五郎 七味唐からし",
+      "category": "調味料・食品",
+      "description": "善光寺門前で親しまれる、香り豊かな七味唐辛子。",
+      "price": 700,
+      "shopId": "souvenir-shop-nagano-sta",
+      "nodeId": "nagano-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-nagano-sta",
+        "souvenir-shop-local-matsumoto-sta",
+        "souvenir-shop-region-karuizawa-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-084",
+      "prefecture": "長野県",
+      "name": "野沢菜漬",
+      "category": "加工食品",
+      "description": "信州の食卓で親しまれる野沢菜の漬物。",
+      "price": 800,
+      "shopId": "souvenir-shop-nagano-sta",
+      "nodeId": "nagano-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-nagano-sta",
+        "souvenir-shop-local-matsumoto-sta",
+        "souvenir-shop-region-karuizawa-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-085",
+      "prefecture": "長野県",
+      "name": "信州りんごバター",
+      "category": "銘菓・名産品",
+      "description": "長野県産りんごの風味を生かした、パンに合うスプレッド。",
+      "price": 900,
+      "shopId": "souvenir-shop-nagano-sta",
+      "nodeId": "nagano-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-nagano-sta",
+        "souvenir-shop-local-matsumoto-sta",
+        "souvenir-shop-region-karuizawa-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-086",
+      "prefecture": "岐阜県",
+      "name": "水まんじゅう",
+      "category": "銘菓・名産品",
+      "description": "大垣で親しまれる、葛やわらび粉を使った涼やかな和菓子。",
+      "price": 800,
+      "shopId": "souvenir-shop-gifu-sta",
+      "nodeId": "gifu-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-gifu-sta",
+        "souvenir-shop-local-takayama-sta",
+        "souvenir-shop-region-gero-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-087",
+      "prefecture": "岐阜県",
+      "name": "朴葉味噌",
+      "category": "加工食品",
+      "description": "朴の葉に味噌や具材をのせて焼く飛騨の郷土料理。",
+      "price": 900,
+      "shopId": "souvenir-shop-gifu-sta",
+      "nodeId": "gifu-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-gifu-sta",
+        "souvenir-shop-local-takayama-sta",
+        "souvenir-shop-region-gero-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-088",
+      "prefecture": "岐阜県",
+      "name": "五平餅",
+      "category": "銘菓・名産品",
+      "description": "つぶした米にたれを塗って焼く中部山間部の郷土食。",
+      "price": 700,
+      "shopId": "souvenir-shop-gifu-sta",
+      "nodeId": "gifu-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-gifu-sta",
+        "souvenir-shop-local-takayama-sta",
+        "souvenir-shop-region-gero-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-089",
+      "prefecture": "岐阜県",
+      "name": "飛騨牛乳ラングドシャ",
+      "category": "銘菓・名産品",
+      "description": "飛騨地域の牛乳の風味を生かしたラングドシャ。",
+      "price": 1000,
+      "shopId": "souvenir-shop-gifu-sta",
+      "nodeId": "gifu-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-gifu-sta",
+        "souvenir-shop-local-takayama-sta",
+        "souvenir-shop-region-gero-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-090",
+      "prefecture": "静岡県",
+      "name": "こっこ",
+      "category": "銘菓・名産品",
+      "description": "ミルククリームを包んだ、静岡で親しまれる蒸し菓子。",
+      "price": 900,
+      "shopId": "souvenir-shop-shizuoka-sta",
+      "nodeId": "shizuoka-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-shizuoka-sta",
+        "souvenir-shop-local-atami-sta",
+        "souvenir-shop-region-hamamatsu-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-091",
+      "prefecture": "静岡県",
+      "name": "黒はんぺん",
+      "category": "水産加工品",
+      "description": "魚の旨みを丸ごと味わう、静岡の黒い半月形の練り物。",
+      "price": 800,
+      "shopId": "souvenir-shop-shizuoka-sta",
+      "nodeId": "shizuoka-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-shizuoka-sta",
+        "souvenir-shop-local-atami-sta",
+        "souvenir-shop-region-hamamatsu-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-092",
+      "prefecture": "静岡県",
+      "name": "田子の月 もなか",
+      "category": "銘菓・名産品",
+      "description": "餅入りの餡を香ばしい皮で包んだ静岡の和菓子。",
+      "price": 1000,
+      "shopId": "souvenir-shop-shizuoka-sta",
+      "nodeId": "shizuoka-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-shizuoka-sta",
+        "souvenir-shop-local-atami-sta",
+        "souvenir-shop-region-hamamatsu-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-093",
+      "prefecture": "静岡県",
+      "name": "追分羊かん",
+      "category": "銘菓・名産品",
+      "description": "竹の皮に包んで蒸し上げる、静岡の伝統的な羊羹。",
+      "price": 900,
+      "shopId": "souvenir-shop-shizuoka-sta",
+      "nodeId": "shizuoka-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-shizuoka-sta",
+        "souvenir-shop-local-atami-sta",
+        "souvenir-shop-region-hamamatsu-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-094",
+      "prefecture": "静岡県",
+      "name": "静岡茶バウム",
+      "category": "銘菓・名産品",
+      "description": "静岡県産茶葉の香りを生かしたバウムクーヘン。",
+      "price": 1200,
+      "shopId": "souvenir-shop-shizuoka-sta",
+      "nodeId": "shizuoka-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-shizuoka-sta",
+        "souvenir-shop-local-atami-sta",
+        "souvenir-shop-region-hamamatsu-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-095",
+      "prefecture": "愛知県",
+      "name": "なごやん",
+      "category": "銘菓・名産品",
+      "description": "黄味餡をカステラ生地で包んだ名古屋の定番菓子。",
+      "price": 800,
+      "shopId": "souvenir-shop-nagoya-sta",
+      "nodeId": "nagoya-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-nagoya-sta",
+        "souvenir-shop-local-toyohashi-sta",
+        "souvenir-shop-region-chubu-airport"
+      ]
+    },
+    {
+      "id": "souvenir-v084-096",
+      "prefecture": "愛知県",
+      "name": "しるこサンド",
+      "category": "銘菓・名産品",
+      "description": "あんの風味をビスケットで挟んだ愛知の定番菓子。",
+      "price": 500,
+      "shopId": "souvenir-shop-nagoya-sta",
+      "nodeId": "nagoya-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-nagoya-sta",
+        "souvenir-shop-local-toyohashi-sta",
+        "souvenir-shop-region-chubu-airport"
+      ]
+    },
+    {
+      "id": "souvenir-v084-097",
+      "prefecture": "愛知県",
+      "name": "守口漬",
+      "category": "加工食品",
+      "description": "守口大根を酒粕などで漬け込んだ愛知の伝統漬物。",
+      "price": 1200,
+      "shopId": "souvenir-shop-nagoya-sta",
+      "nodeId": "nagoya-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-nagoya-sta",
+        "souvenir-shop-local-toyohashi-sta",
+        "souvenir-shop-region-chubu-airport"
+      ]
+    },
+    {
+      "id": "souvenir-v084-098",
+      "prefecture": "愛知県",
+      "name": "小倉トーストラングドシャ",
+      "category": "銘菓・名産品",
+      "description": "名古屋名物の小倉トーストをイメージした焼き菓子。",
+      "price": 900,
+      "shopId": "souvenir-shop-nagoya-sta",
+      "nodeId": "nagoya-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-nagoya-sta",
+        "souvenir-shop-local-toyohashi-sta",
+        "souvenir-shop-region-chubu-airport"
+      ]
+    },
+    {
+      "id": "souvenir-v084-099",
+      "prefecture": "三重県",
+      "name": "シェルレーヌ",
+      "category": "銘菓・名産品",
+      "description": "真珠貝をかたどった、しっとりしたマドレーヌ。",
+      "price": 1000,
+      "shopId": "souvenir-shop-tsu-sta",
+      "nodeId": "tsu-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-tsu-sta",
+        "souvenir-shop-local-ise-sta",
+        "souvenir-shop-region-rail-1150808"
+      ]
+    },
+    {
+      "id": "souvenir-v084-100",
+      "prefecture": "三重県",
+      "name": "へんば餅",
+      "category": "銘菓・名産品",
+      "description": "伊勢参りの道中で親しまれてきた、香ばしい焼き目の餅菓子。",
+      "price": 800,
+      "shopId": "souvenir-shop-tsu-sta",
+      "nodeId": "tsu-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-tsu-sta",
+        "souvenir-shop-local-ise-sta",
+        "souvenir-shop-region-rail-1150808"
+      ]
+    },
+    {
+      "id": "souvenir-v084-101",
+      "prefecture": "三重県",
+      "name": "伊勢海老せんべい",
+      "category": "銘菓・名産品",
+      "description": "伊勢志摩の海の幸をイメージした香ばしいせんべい。",
+      "price": 900,
+      "shopId": "souvenir-shop-tsu-sta",
+      "nodeId": "tsu-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-tsu-sta",
+        "souvenir-shop-local-ise-sta",
+        "souvenir-shop-region-rail-1150808"
+      ]
+    },
+    {
+      "id": "souvenir-v084-102",
+      "prefecture": "三重県",
+      "name": "松阪牛しぐれ煮",
+      "category": "加工食品",
+      "description": "松阪牛を甘辛く煮含めた、ご飯のお供に合う一品。",
+      "price": 1800,
+      "shopId": "souvenir-shop-tsu-sta",
+      "nodeId": "tsu-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-tsu-sta",
+        "souvenir-shop-local-ise-sta",
+        "souvenir-shop-region-rail-1150808"
+      ]
+    },
+    {
+      "id": "souvenir-v084-103",
+      "prefecture": "三重県",
+      "name": "真珠漬",
+      "category": "加工食品",
+      "description": "伊勢志摩で作られる、あこや貝の貝柱を使った珍味。",
+      "price": 1400,
+      "shopId": "souvenir-shop-tsu-sta",
+      "nodeId": "tsu-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-tsu-sta",
+        "souvenir-shop-local-ise-sta",
+        "souvenir-shop-region-rail-1150808"
+      ]
+    },
+    {
+      "id": "souvenir-v084-104",
+      "prefecture": "滋賀県",
+      "name": "丁稚羊羹",
+      "category": "銘菓・名産品",
+      "description": "竹皮などに包んで蒸し上げる滋賀の素朴な羊羹。",
+      "price": 800,
+      "shopId": "souvenir-shop-otsu-sta",
+      "nodeId": "otsu-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-otsu-sta",
+        "souvenir-shop-local-rail-1160102",
+        "souvenir-shop-region-rail-1151111"
+      ]
+    },
+    {
+      "id": "souvenir-v084-105",
+      "prefecture": "滋賀県",
+      "name": "走井餅",
+      "category": "銘菓・名産品",
+      "description": "大津で親しまれる、こし餡を包んだ餅菓子。",
+      "price": 900,
+      "shopId": "souvenir-shop-otsu-sta",
+      "nodeId": "otsu-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-otsu-sta",
+        "souvenir-shop-local-rail-1160102",
+        "souvenir-shop-region-rail-1151111"
+      ]
+    },
+    {
+      "id": "souvenir-v084-106",
+      "prefecture": "滋賀県",
+      "name": "近江牛せんべい",
+      "category": "銘菓・名産品",
+      "description": "近江牛の旨みをイメージした香ばしいせんべい。",
+      "price": 800,
+      "shopId": "souvenir-shop-otsu-sta",
+      "nodeId": "otsu-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-otsu-sta",
+        "souvenir-shop-local-rail-1160102",
+        "souvenir-shop-region-rail-1151111"
+      ]
+    },
+    {
+      "id": "souvenir-v084-107",
+      "prefecture": "滋賀県",
+      "name": "鮒ずし",
+      "category": "銘菓・名産品",
+      "description": "鮒を米と塩で発酵させた滋賀の伝統的な保存食。",
+      "price": 2200,
+      "shopId": "souvenir-shop-otsu-sta",
+      "nodeId": "otsu-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-otsu-sta",
+        "souvenir-shop-local-rail-1160102",
+        "souvenir-shop-region-rail-1151111"
+      ]
+    },
+    {
+      "id": "souvenir-v084-108",
+      "prefecture": "京都府",
+      "name": "京ばあむ",
+      "category": "銘菓・名産品",
+      "description": "宇治抹茶と豆乳を使った層が特徴の京都のバウムクーヘン。",
+      "price": 1400,
+      "shopId": "souvenir-shop-kyoto-sta",
+      "nodeId": "kyoto-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kyoto-sta",
+        "souvenir-shop-local-uji-sta",
+        "souvenir-shop-region-amanohashidate-area"
+      ]
+    },
+    {
+      "id": "souvenir-v084-109",
+      "prefecture": "京都府",
+      "name": "茶の菓",
+      "category": "銘菓・名産品",
+      "description": "宇治茶の香りを生かしたラングドシャにホワイトチョコを挟んだ菓子。",
+      "price": 1200,
+      "shopId": "souvenir-shop-kyoto-sta",
+      "nodeId": "kyoto-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kyoto-sta",
+        "souvenir-shop-local-uji-sta",
+        "souvenir-shop-region-amanohashidate-area"
+      ]
+    },
+    {
+      "id": "souvenir-v084-110",
+      "prefecture": "京都府",
+      "name": "ちりめん山椒",
+      "category": "銘菓・名産品",
+      "description": "ちりめんじゃこと山椒を炊き合わせた京都のご飯のお供。",
+      "price": 1000,
+      "shopId": "souvenir-shop-kyoto-sta",
+      "nodeId": "kyoto-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kyoto-sta",
+        "souvenir-shop-local-uji-sta",
+        "souvenir-shop-region-amanohashidate-area"
+      ]
+    },
+    {
+      "id": "souvenir-v084-111",
+      "prefecture": "京都府",
+      "name": "千枚漬",
+      "category": "加工食品",
+      "description": "聖護院かぶらを薄切りにして漬けた京都の冬の漬物。",
+      "price": 1000,
+      "shopId": "souvenir-shop-kyoto-sta",
+      "nodeId": "kyoto-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kyoto-sta",
+        "souvenir-shop-local-uji-sta",
+        "souvenir-shop-region-amanohashidate-area"
+      ]
+    },
+    {
+      "id": "souvenir-v084-112",
+      "prefecture": "大阪府",
+      "name": "月化粧",
+      "category": "銘菓・名産品",
+      "description": "ミルク風味の餡を生地で包んだ大阪の焼き菓子。",
+      "price": 900,
+      "shopId": "souvenir-shop-osaka-sta",
+      "nodeId": "osaka-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-osaka-sta",
+        "souvenir-shop-local-namba-sta",
+        "souvenir-shop-region-tennoji-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-113",
+      "prefecture": "大阪府",
+      "name": "たこ昌 たこ焼",
+      "category": "郷土食品",
+      "description": "大阪名物のたこ焼きを冷凍などで持ち帰れる商品。",
+      "price": 1200,
+      "shopId": "souvenir-shop-osaka-sta",
+      "nodeId": "osaka-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-osaka-sta",
+        "souvenir-shop-local-namba-sta",
+        "souvenir-shop-region-tennoji-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-114",
+      "prefecture": "大阪府",
+      "name": "岩おこし",
+      "category": "銘菓・名産品",
+      "description": "米を固めて作る、歯ごたえのある大阪の伝統菓子。",
+      "price": 700,
+      "shopId": "souvenir-shop-osaka-sta",
+      "nodeId": "osaka-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-osaka-sta",
+        "souvenir-shop-local-namba-sta",
+        "souvenir-shop-region-tennoji-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-115",
+      "prefecture": "大阪府",
+      "name": "みるく饅頭",
+      "category": "銘菓・名産品",
+      "description": "ミルク風味の餡をしっとりした生地で包んだ焼き菓子。",
+      "price": 800,
+      "shopId": "souvenir-shop-osaka-sta",
+      "nodeId": "osaka-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-osaka-sta",
+        "souvenir-shop-local-namba-sta",
+        "souvenir-shop-region-tennoji-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-116",
+      "prefecture": "兵庫県",
+      "name": "炭酸せんべい",
+      "category": "銘菓・名産品",
+      "description": "有馬温泉で親しまれる、軽くて薄い炭酸せんべい。",
+      "price": 700,
+      "shopId": "souvenir-shop-kobe-sta",
+      "nodeId": "kobe-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kobe-sta",
+        "souvenir-shop-local-himeji-sta",
+        "souvenir-shop-region-toyooka-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-117",
+      "prefecture": "兵庫県",
+      "name": "いかなごくぎ煮",
+      "category": "水産加工品",
+      "description": "いかなごを醤油や砂糖、生姜で甘辛く炊いた瀬戸内の郷土食。",
+      "price": 1200,
+      "shopId": "souvenir-shop-kobe-sta",
+      "nodeId": "kobe-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kobe-sta",
+        "souvenir-shop-local-himeji-sta",
+        "souvenir-shop-region-toyooka-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-118",
+      "prefecture": "兵庫県",
+      "name": "播磨屋おかき",
+      "category": "銘菓・名産品",
+      "description": "国産もち米を使った香ばしいおかきの詰め合わせ。",
+      "price": 1100,
+      "shopId": "souvenir-shop-kobe-sta",
+      "nodeId": "kobe-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kobe-sta",
+        "souvenir-shop-local-himeji-sta",
+        "souvenir-shop-region-toyooka-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-119",
+      "prefecture": "兵庫県",
+      "name": "明石焼き粉",
+      "category": "郷土食品",
+      "description": "卵たっぷりの生地をだしで味わう明石焼き用の粉セット。",
+      "price": 800,
+      "shopId": "souvenir-shop-kobe-sta",
+      "nodeId": "kobe-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kobe-sta",
+        "souvenir-shop-local-himeji-sta",
+        "souvenir-shop-region-toyooka-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-120",
+      "prefecture": "兵庫県",
+      "name": "丹波黒豆甘納豆",
+      "category": "銘菓・名産品",
+      "description": "丹波黒大豆の風味と食感を楽しむ甘納豆。",
+      "price": 1200,
+      "shopId": "souvenir-shop-kobe-sta",
+      "nodeId": "kobe-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kobe-sta",
+        "souvenir-shop-local-himeji-sta",
+        "souvenir-shop-region-toyooka-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-121",
+      "prefecture": "奈良県",
+      "name": "みむろ最中",
+      "category": "銘菓・名産品",
+      "description": "三輪山の形をかたどった、奈良・桜井の最中。",
+      "price": 900,
+      "shopId": "souvenir-shop-nara-sta",
+      "nodeId": "nara-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-nara-sta",
+        "souvenir-shop-local-rail-1160707",
+        "souvenir-shop-region-rail-3100217"
+      ]
+    },
+    {
+      "id": "souvenir-v084-122",
+      "prefecture": "奈良県",
+      "name": "奈良漬",
+      "category": "加工食品",
+      "description": "白瓜などを酒粕に漬け込んだ奈良の伝統漬物。",
+      "price": 1100,
+      "shopId": "souvenir-shop-nara-sta",
+      "nodeId": "nara-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-nara-sta",
+        "souvenir-shop-local-rail-1160707",
+        "souvenir-shop-region-rail-3100217"
+      ]
+    },
+    {
+      "id": "souvenir-v084-123",
+      "prefecture": "奈良県",
+      "name": "吉野葛餅",
+      "category": "銘菓・名産品",
+      "description": "吉野本葛を使った、なめらかな口当たりの和菓子。",
+      "price": 1000,
+      "shopId": "souvenir-shop-nara-sta",
+      "nodeId": "nara-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-nara-sta",
+        "souvenir-shop-local-rail-1160707",
+        "souvenir-shop-region-rail-3100217"
+      ]
+    },
+    {
+      "id": "souvenir-v084-124",
+      "prefecture": "奈良県",
+      "name": "大和茶",
+      "category": "飲料",
+      "description": "奈良県で栽培される、香り豊かな日本茶。",
+      "price": 900,
+      "shopId": "souvenir-shop-nara-sta",
+      "nodeId": "nara-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-nara-sta",
+        "souvenir-shop-local-rail-1160707",
+        "souvenir-shop-region-rail-3100217"
+      ]
+    },
+    {
+      "id": "souvenir-v084-125",
+      "prefecture": "奈良県",
+      "name": "鹿のふんチョコ",
+      "category": "銘菓・名産品",
+      "description": "奈良公園の鹿にちなんだ、ユニークな形のチョコレート菓子。",
+      "price": 600,
+      "shopId": "souvenir-shop-nara-sta",
+      "nodeId": "nara-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-nara-sta",
+        "souvenir-shop-local-rail-1160707",
+        "souvenir-shop-region-rail-3100217"
+      ]
+    },
+    {
+      "id": "souvenir-v084-126",
+      "prefecture": "和歌山県",
+      "name": "柚もなか",
+      "category": "銘菓・名産品",
+      "description": "柚子の香りを餡に生かした和歌山の最中。",
+      "price": 800,
+      "shopId": "souvenir-shop-wakayama-sta",
+      "nodeId": "wakayama-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-wakayama-sta",
+        "souvenir-shop-local-kumano-area",
+        "souvenir-shop-region-rail-1163926"
+      ]
+    },
+    {
+      "id": "souvenir-v084-127",
+      "prefecture": "和歌山県",
+      "name": "有田みかんジュース",
+      "category": "飲料",
+      "description": "有田地域で育ったみかんの甘みを楽しめる果汁飲料。",
+      "price": 1000,
+      "shopId": "souvenir-shop-wakayama-sta",
+      "nodeId": "wakayama-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-wakayama-sta",
+        "souvenir-shop-local-kumano-area",
+        "souvenir-shop-region-rail-1163926"
+      ]
+    },
+    {
+      "id": "souvenir-v084-128",
+      "prefecture": "和歌山県",
+      "name": "紀州梅干し",
+      "category": "銘菓・名産品",
+      "description": "紀州産の梅を漬け込んだ、和歌山を代表する保存食。",
+      "price": 1200,
+      "shopId": "souvenir-shop-wakayama-sta",
+      "nodeId": "wakayama-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-wakayama-sta",
+        "souvenir-shop-local-kumano-area",
+        "souvenir-shop-region-rail-1163926"
+      ]
+    },
+    {
+      "id": "souvenir-v084-129",
+      "prefecture": "和歌山県",
+      "name": "ごま豆腐",
+      "category": "銘菓・名産品",
+      "description": "高野山周辺で親しまれる、ごまの風味豊かな精進料理。",
+      "price": 900,
+      "shopId": "souvenir-shop-wakayama-sta",
+      "nodeId": "wakayama-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-wakayama-sta",
+        "souvenir-shop-local-kumano-area",
+        "souvenir-shop-region-rail-1163926"
+      ]
+    },
+    {
+      "id": "souvenir-v084-130",
+      "prefecture": "鳥取県",
+      "name": "大風呂敷",
+      "category": "銘菓・名産品",
+      "description": "きな粉をまぶした餅に梨みつをかけて味わう鳥取銘菓。",
+      "price": 900,
+      "shopId": "souvenir-shop-tottori-sta",
+      "nodeId": "tottori-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-tottori-sta",
+        "souvenir-shop-local-sakaiminato-sta",
+        "souvenir-shop-region-yonago-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-131",
+      "prefecture": "鳥取県",
+      "name": "とうふちくわ",
+      "category": "水産加工品",
+      "description": "豆腐と魚のすり身を合わせた鳥取の伝統的な練り物。",
+      "price": 800,
+      "shopId": "souvenir-shop-tottori-sta",
+      "nodeId": "tottori-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-tottori-sta",
+        "souvenir-shop-local-sakaiminato-sta",
+        "souvenir-shop-region-yonago-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-132",
+      "prefecture": "鳥取県",
+      "name": "砂丘らっきょう",
+      "category": "銘菓・名産品",
+      "description": "鳥取砂丘周辺で栽培されるらっきょうの甘酢漬け。",
+      "price": 900,
+      "shopId": "souvenir-shop-tottori-sta",
+      "nodeId": "tottori-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-tottori-sta",
+        "souvenir-shop-local-sakaiminato-sta",
+        "souvenir-shop-region-yonago-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-133",
+      "prefecture": "鳥取県",
+      "name": "白バラ牛乳サブレ",
+      "category": "銘菓・名産品",
+      "description": "鳥取県産生乳の風味を生かしたサブレ。",
+      "price": 800,
+      "shopId": "souvenir-shop-tottori-sta",
+      "nodeId": "tottori-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-tottori-sta",
+        "souvenir-shop-local-sakaiminato-sta",
+        "souvenir-shop-region-yonago-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-134",
+      "prefecture": "島根県",
+      "name": "どじょう掬いまんじゅう",
+      "category": "銘菓・名産品",
+      "description": "安来節の踊りに登場するひょっとこ面をかたどった饅頭。",
+      "price": 900,
+      "shopId": "souvenir-shop-matsue-sta",
+      "nodeId": "matsue-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-matsue-sta",
+        "souvenir-shop-local-tsuwano-sta",
+        "souvenir-shop-region-izumoshi-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-135",
+      "prefecture": "島根県",
+      "name": "出雲ぜんざい",
+      "category": "銘菓・名産品",
+      "description": "出雲地方にゆかりのある、小豆を使った甘味。",
+      "price": 1000,
+      "shopId": "souvenir-shop-matsue-sta",
+      "nodeId": "matsue-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-matsue-sta",
+        "souvenir-shop-local-tsuwano-sta",
+        "souvenir-shop-region-izumoshi-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-136",
+      "prefecture": "島根県",
+      "name": "赤てん",
+      "category": "銘菓・名産品",
+      "description": "魚のすり身に唐辛子を練り込んで揚げた浜田の名物。",
+      "price": 800,
+      "shopId": "souvenir-shop-matsue-sta",
+      "nodeId": "matsue-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-matsue-sta",
+        "souvenir-shop-local-tsuwano-sta",
+        "souvenir-shop-region-izumoshi-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-137",
+      "prefecture": "島根県",
+      "name": "しじみ佃煮",
+      "category": "加工食品",
+      "description": "宍道湖のしじみを甘辛く炊き上げたご飯のお供。",
+      "price": 1000,
+      "shopId": "souvenir-shop-matsue-sta",
+      "nodeId": "matsue-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-matsue-sta",
+        "souvenir-shop-local-tsuwano-sta",
+        "souvenir-shop-region-izumoshi-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-138",
+      "prefecture": "岡山県",
+      "name": "大手まんぢゅう",
+      "category": "銘菓・名産品",
+      "description": "薄い甘酒風味の生地でこし餡を包んだ岡山銘菓。",
+      "price": 900,
+      "shopId": "souvenir-shop-okayama-sta",
+      "nodeId": "okayama-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-okayama-sta",
+        "souvenir-shop-local-kurashiki-sta",
+        "souvenir-shop-region-tsuyama-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-139",
+      "prefecture": "岡山県",
+      "name": "きび田楽",
+      "category": "銘菓・名産品",
+      "description": "きな粉をまぶした餅に串を通した岡山の和菓子。",
+      "price": 800,
+      "shopId": "souvenir-shop-okayama-sta",
+      "nodeId": "okayama-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-okayama-sta",
+        "souvenir-shop-local-kurashiki-sta",
+        "souvenir-shop-region-tsuyama-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-140",
+      "prefecture": "岡山県",
+      "name": "蒜山ジャージーヨーグルト",
+      "category": "乳製品",
+      "description": "蒜山高原のジャージー牛乳を使った濃厚なヨーグルト。",
+      "price": 700,
+      "shopId": "souvenir-shop-okayama-sta",
+      "nodeId": "okayama-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-okayama-sta",
+        "souvenir-shop-local-kurashiki-sta",
+        "souvenir-shop-region-tsuyama-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-141",
+      "prefecture": "岡山県",
+      "name": "えびめしの素",
+      "category": "加工食品",
+      "description": "岡山名物のえびめしを家庭で作れる調味料セット。",
+      "price": 800,
+      "shopId": "souvenir-shop-okayama-sta",
+      "nodeId": "okayama-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-okayama-sta",
+        "souvenir-shop-local-kurashiki-sta",
+        "souvenir-shop-region-tsuyama-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-142",
+      "prefecture": "広島県",
+      "name": "はっさく大福",
+      "category": "銘菓・名産品",
+      "description": "はっさくの果肉と白餡を餅で包んだ広島の和菓子。",
+      "price": 1000,
+      "shopId": "souvenir-shop-hiroshima-sta",
+      "nodeId": "hiroshima-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-hiroshima-sta",
+        "souvenir-shop-local-miyajima-area",
+        "souvenir-shop-region-fukuyama-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-143",
+      "prefecture": "広島県",
+      "name": "レモスコ",
+      "category": "銘菓・名産品",
+      "description": "瀬戸内レモンの酸味と唐辛子の辛みを合わせた調味料。",
+      "price": 600,
+      "shopId": "souvenir-shop-hiroshima-sta",
+      "nodeId": "hiroshima-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-hiroshima-sta",
+        "souvenir-shop-local-miyajima-area",
+        "souvenir-shop-region-fukuyama-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-144",
+      "prefecture": "広島県",
+      "name": "広島菜漬",
+      "category": "加工食品",
+      "description": "広島菜を漬け込んだ、広島の代表的な漬物。",
+      "price": 800,
+      "shopId": "souvenir-shop-hiroshima-sta",
+      "nodeId": "hiroshima-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-hiroshima-sta",
+        "souvenir-shop-local-miyajima-area",
+        "souvenir-shop-region-fukuyama-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-145",
+      "prefecture": "広島県",
+      "name": "川通り餅",
+      "category": "銘菓・名産品",
+      "description": "くるみ入りの求肥にきな粉をまぶした広島の餅菓子。",
+      "price": 900,
+      "shopId": "souvenir-shop-hiroshima-sta",
+      "nodeId": "hiroshima-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-hiroshima-sta",
+        "souvenir-shop-local-miyajima-area",
+        "souvenir-shop-region-fukuyama-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-146",
+      "prefecture": "山口県",
+      "name": "瓦そばセット",
+      "category": "郷土食品",
+      "description": "茶そばと具材を熱した瓦で焼く山口の郷土料理セット。",
+      "price": 1400,
+      "shopId": "souvenir-shop-shimonoseki-sta",
+      "nodeId": "shimonoseki-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-shimonoseki-sta",
+        "souvenir-shop-local-hagi-sta",
+        "souvenir-shop-region-shin-yamaguchi-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-147",
+      "prefecture": "山口県",
+      "name": "夏みかん菓子",
+      "category": "銘菓・名産品",
+      "description": "萩特産の夏みかんの爽やかな香りを生かした菓子。",
+      "price": 900,
+      "shopId": "souvenir-shop-shimonoseki-sta",
+      "nodeId": "shimonoseki-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-shimonoseki-sta",
+        "souvenir-shop-local-hagi-sta",
+        "souvenir-shop-region-shin-yamaguchi-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-148",
+      "prefecture": "山口県",
+      "name": "ふぐせんべい",
+      "category": "銘菓・名産品",
+      "description": "山口名物のふぐの風味をイメージしたせんべい。",
+      "price": 800,
+      "shopId": "souvenir-shop-shimonoseki-sta",
+      "nodeId": "shimonoseki-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-shimonoseki-sta",
+        "souvenir-shop-local-hagi-sta",
+        "souvenir-shop-region-shin-yamaguchi-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-149",
+      "prefecture": "山口県",
+      "name": "白銀かまぼこ",
+      "category": "水産加工品",
+      "description": "山口県で作られる、歯ごたえのよい伝統的な蒲鉾。",
+      "price": 1200,
+      "shopId": "souvenir-shop-shimonoseki-sta",
+      "nodeId": "shimonoseki-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-shimonoseki-sta",
+        "souvenir-shop-local-hagi-sta",
+        "souvenir-shop-region-shin-yamaguchi-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-150",
+      "prefecture": "徳島県",
+      "name": "鳴門金時ポテト",
+      "category": "銘菓・名産品",
+      "description": "鳴門金時の甘みを生かした、しっとりした芋菓子。",
+      "price": 1000,
+      "shopId": "souvenir-shop-tokushima-sta",
+      "nodeId": "tokushima-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-tokushima-sta",
+        "souvenir-shop-local-rail-1180116",
+        "souvenir-shop-region-rail-1180111"
+      ]
+    },
+    {
+      "id": "souvenir-v084-151",
+      "prefecture": "徳島県",
+      "name": "すだちポン酢",
+      "category": "加工食品",
+      "description": "徳島県産すだちの爽やかな酸味を生かしたポン酢。",
+      "price": 700,
+      "shopId": "souvenir-shop-tokushima-sta",
+      "nodeId": "tokushima-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-tokushima-sta",
+        "souvenir-shop-local-rail-1180116",
+        "souvenir-shop-region-rail-1180111"
+      ]
+    },
+    {
+      "id": "souvenir-v084-152",
+      "prefecture": "徳島県",
+      "name": "竹ちくわ",
+      "category": "水産加工品",
+      "description": "竹に魚のすり身を巻き付けて焼く徳島の名物。",
+      "price": 800,
+      "shopId": "souvenir-shop-tokushima-sta",
+      "nodeId": "tokushima-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-tokushima-sta",
+        "souvenir-shop-local-rail-1180116",
+        "souvenir-shop-region-rail-1180111"
+      ]
+    },
+    {
+      "id": "souvenir-v084-153",
+      "prefecture": "徳島県",
+      "name": "半田そうめん",
+      "category": "郷土食品",
+      "description": "太めでコシの強い麺が特徴の徳島県の手延べそうめん。",
+      "price": 1000,
+      "shopId": "souvenir-shop-tokushima-sta",
+      "nodeId": "tokushima-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-tokushima-sta",
+        "souvenir-shop-local-rail-1180116",
+        "souvenir-shop-region-rail-1180111"
+      ]
+    },
+    {
+      "id": "souvenir-v084-154",
+      "prefecture": "香川県",
+      "name": "しょうゆ豆",
+      "category": "銘菓・名産品",
+      "description": "炒ったそら豆を醤油だれに漬け込んだ香川の郷土食。",
+      "price": 700,
+      "shopId": "souvenir-shop-takamatsu-sta",
+      "nodeId": "takamatsu-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-takamatsu-sta",
+        "souvenir-shop-local-marugame-sta",
+        "souvenir-shop-region-shodoshima-area"
+      ]
+    },
+    {
+      "id": "souvenir-v084-155",
+      "prefecture": "香川県",
+      "name": "和三盆",
+      "category": "調味料・食品",
+      "description": "香川県などで作られる、口どけのよい伝統的な砂糖菓子。",
+      "price": 1000,
+      "shopId": "souvenir-shop-takamatsu-sta",
+      "nodeId": "takamatsu-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-takamatsu-sta",
+        "souvenir-shop-local-marugame-sta",
+        "souvenir-shop-region-shodoshima-area"
+      ]
+    },
+    {
+      "id": "souvenir-v084-156",
+      "prefecture": "香川県",
+      "name": "灸まん",
+      "category": "銘菓・名産品",
+      "description": "灸の形をかたどった、黄味餡入りの香川の銘菓。",
+      "price": 800,
+      "shopId": "souvenir-shop-takamatsu-sta",
+      "nodeId": "takamatsu-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-takamatsu-sta",
+        "souvenir-shop-local-marugame-sta",
+        "souvenir-shop-region-shodoshima-area"
+      ]
+    },
+    {
+      "id": "souvenir-v084-157",
+      "prefecture": "香川県",
+      "name": "骨付鳥せんべい",
+      "category": "銘菓・名産品",
+      "description": "丸亀名物の骨付鳥の味わいをイメージしたせんべい。",
+      "price": 800,
+      "shopId": "souvenir-shop-takamatsu-sta",
+      "nodeId": "takamatsu-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-takamatsu-sta",
+        "souvenir-shop-local-marugame-sta",
+        "souvenir-shop-region-shodoshima-area"
+      ]
+    },
+    {
+      "id": "souvenir-v084-158",
+      "prefecture": "愛媛県",
+      "name": "母恵夢",
+      "category": "銘菓・名産品",
+      "description": "黄味餡を生地で包んだ、愛媛で親しまれる焼き菓子。",
+      "price": 900,
+      "shopId": "souvenir-shop-matsuyama-sta",
+      "nodeId": "matsuyama-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-matsuyama-sta",
+        "souvenir-shop-local-imabari-sta",
+        "souvenir-shop-region-uwajima-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-159",
+      "prefecture": "愛媛県",
+      "name": "霧の森大福",
+      "category": "銘菓・名産品",
+      "description": "新宮茶を使った餅で餡とクリームを包んだ大福。",
+      "price": 1300,
+      "shopId": "souvenir-shop-matsuyama-sta",
+      "nodeId": "matsuyama-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-matsuyama-sta",
+        "souvenir-shop-local-imabari-sta",
+        "souvenir-shop-region-uwajima-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-160",
+      "prefecture": "愛媛県",
+      "name": "みかんジュース",
+      "category": "飲料",
+      "description": "愛媛県産みかんの甘みと酸味を楽しめる果汁飲料。",
+      "price": 900,
+      "shopId": "souvenir-shop-matsuyama-sta",
+      "nodeId": "matsuyama-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-matsuyama-sta",
+        "souvenir-shop-local-imabari-sta",
+        "souvenir-shop-region-uwajima-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-161",
+      "prefecture": "愛媛県",
+      "name": "じゃこ天",
+      "category": "水産加工品",
+      "description": "小魚を骨ごとすり身にして揚げた愛媛の郷土食品。",
+      "price": 900,
+      "shopId": "souvenir-shop-matsuyama-sta",
+      "nodeId": "matsuyama-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-matsuyama-sta",
+        "souvenir-shop-local-imabari-sta",
+        "souvenir-shop-region-uwajima-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-162",
+      "prefecture": "高知県",
+      "name": "土佐日記",
+      "category": "銘菓・名産品",
+      "description": "小豆餡を求肥で包み、そぼろをまぶした高知の和菓子。",
+      "price": 900,
+      "shopId": "souvenir-shop-kochi-sta",
+      "nodeId": "kochi-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kochi-sta",
+        "souvenir-shop-local-nakamura-sta",
+        "souvenir-shop-region-aki-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-163",
+      "prefecture": "高知県",
+      "name": "青のり佃煮",
+      "category": "加工食品",
+      "description": "四万十川流域の青のりを使った風味豊かな佃煮。",
+      "price": 800,
+      "shopId": "souvenir-shop-kochi-sta",
+      "nodeId": "kochi-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kochi-sta",
+        "souvenir-shop-local-nakamura-sta",
+        "souvenir-shop-region-aki-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-164",
+      "prefecture": "高知県",
+      "name": "土佐文旦ゼリー",
+      "category": "銘菓・名産品",
+      "description": "土佐文旦の爽やかな香りと果汁を生かしたゼリー。",
+      "price": 900,
+      "shopId": "souvenir-shop-kochi-sta",
+      "nodeId": "kochi-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kochi-sta",
+        "souvenir-shop-local-nakamura-sta",
+        "souvenir-shop-region-aki-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-165",
+      "prefecture": "高知県",
+      "name": "鰹のたたき",
+      "category": "水産加工品",
+      "description": "高知名物の鰹を表面だけ焼き上げた郷土料理。",
+      "price": 1800,
+      "shopId": "souvenir-shop-kochi-sta",
+      "nodeId": "kochi-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kochi-sta",
+        "souvenir-shop-local-nakamura-sta",
+        "souvenir-shop-region-aki-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-166",
+      "prefecture": "福岡県",
+      "name": "筑紫もち",
+      "category": "銘菓・名産品",
+      "description": "きな粉をまぶした餅に黒蜜をかけて味わう福岡の和菓子。",
+      "price": 1000,
+      "shopId": "souvenir-shop-hakata-sta",
+      "nodeId": "hakata-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-hakata-sta",
+        "souvenir-shop-local-kokura-sta",
+        "souvenir-shop-region-kurume-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-167",
+      "prefecture": "福岡県",
+      "name": "梅ヶ枝餅",
+      "category": "銘菓・名産品",
+      "description": "太宰府名物の、餡を包んで焼いた香ばしい餅菓子。",
+      "price": 900,
+      "shopId": "souvenir-shop-hakata-sta",
+      "nodeId": "hakata-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-hakata-sta",
+        "souvenir-shop-local-kokura-sta",
+        "souvenir-shop-region-kurume-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-168",
+      "prefecture": "福岡県",
+      "name": "博多ぶらぶら",
+      "category": "銘菓・名産品",
+      "description": "餅を小豆餡で包んだ、博多で親しまれる和菓子。",
+      "price": 900,
+      "shopId": "souvenir-shop-hakata-sta",
+      "nodeId": "hakata-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-hakata-sta",
+        "souvenir-shop-local-kokura-sta",
+        "souvenir-shop-region-kurume-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-169",
+      "prefecture": "佐賀県",
+      "name": "さが錦",
+      "category": "銘菓・名産品",
+      "description": "小豆や栗を織り込んだ生地を重ねた佐賀銘菓。",
+      "price": 1000,
+      "shopId": "souvenir-shop-saga-sta",
+      "nodeId": "saga-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-saga-sta",
+        "souvenir-shop-local-rail-1191809",
+        "souvenir-shop-region-takeo-onsen-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-170",
+      "prefecture": "佐賀県",
+      "name": "松露饅頭",
+      "category": "銘菓・名産品",
+      "description": "小さな丸い形にこし餡を包んだ唐津の和菓子。",
+      "price": 900,
+      "shopId": "souvenir-shop-saga-sta",
+      "nodeId": "saga-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-saga-sta",
+        "souvenir-shop-local-rail-1191809",
+        "souvenir-shop-region-takeo-onsen-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-171",
+      "prefecture": "佐賀県",
+      "name": "呼子いかしゅうまい",
+      "category": "水産加工品",
+      "description": "呼子のイカを使った、ふんわりした食感のしゅうまい。",
+      "price": 1400,
+      "shopId": "souvenir-shop-saga-sta",
+      "nodeId": "saga-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-saga-sta",
+        "souvenir-shop-local-rail-1191809",
+        "souvenir-shop-region-takeo-onsen-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-172",
+      "prefecture": "佐賀県",
+      "name": "ブラックモンブラン",
+      "category": "銘菓・名産品",
+      "description": "チョコレートとクランチで覆った九州で親しまれるアイス菓子。",
+      "price": 600,
+      "shopId": "souvenir-shop-saga-sta",
+      "nodeId": "saga-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-saga-sta",
+        "souvenir-shop-local-rail-1191809",
+        "souvenir-shop-region-takeo-onsen-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-173",
+      "prefecture": "長崎県",
+      "name": "長崎角煮まんじゅう",
+      "category": "銘菓・名産品",
+      "description": "甘辛く煮た豚の角煮をふわふわの生地で挟んだ長崎名物。",
+      "price": 1300,
       "shopId": "souvenir-shop-nagasaki-sta",
       "nodeId": "nagasaki-sta",
-      "rarity": "地域限定",
+      "rarity": "県内共通",
       "availability": "prefecture",
       "shopIds": [
         "souvenir-shop-nagasaki-sta",
         "souvenir-shop-local-sasebo-sta",
         "souvenir-shop-region-goto-fukue-port"
+      ]
+    },
+    {
+      "id": "souvenir-v084-174",
+      "prefecture": "長崎県",
+      "name": "九十九島せんぺい",
+      "category": "銘菓・名産品",
+      "description": "ピーナッツを散りばめて焼いた長崎・佐世保のせんべい。",
+      "price": 800,
+      "shopId": "souvenir-shop-nagasaki-sta",
+      "nodeId": "nagasaki-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-nagasaki-sta",
+        "souvenir-shop-local-sasebo-sta",
+        "souvenir-shop-region-goto-fukue-port"
+      ]
+    },
+    {
+      "id": "souvenir-v084-175",
+      "prefecture": "長崎県",
+      "name": "かんころ餅",
+      "category": "銘菓・名産品",
+      "description": "干し芋と餅を合わせて作る五島列島の郷土菓子。",
+      "price": 900,
+      "shopId": "souvenir-shop-nagasaki-sta",
+      "nodeId": "nagasaki-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-nagasaki-sta",
+        "souvenir-shop-local-sasebo-sta",
+        "souvenir-shop-region-goto-fukue-port"
+      ]
+    },
+    {
+      "id": "souvenir-v084-176",
+      "prefecture": "長崎県",
+      "name": "ちゃんぽん麺セット",
+      "category": "郷土食品",
+      "description": "野菜や魚介と煮込む長崎ちゃんぽんを家庭で楽しめるセット。",
+      "price": 1200,
+      "shopId": "souvenir-shop-nagasaki-sta",
+      "nodeId": "nagasaki-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-nagasaki-sta",
+        "souvenir-shop-local-sasebo-sta",
+        "souvenir-shop-region-goto-fukue-port"
+      ]
+    },
+    {
+      "id": "souvenir-v084-177",
+      "prefecture": "熊本県",
+      "name": "武者がえし",
+      "category": "銘菓・名産品",
+      "description": "小豆餡をパイ生地で包んだ熊本の焼き菓子。",
+      "price": 1000,
+      "shopId": "souvenir-shop-kumamoto-sta",
+      "nodeId": "kumamoto-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kumamoto-sta",
+        "souvenir-shop-local-aso-sta",
+        "souvenir-shop-region-rail-1190349"
+      ]
+    },
+    {
+      "id": "souvenir-v084-178",
+      "prefecture": "熊本県",
+      "name": "黒糖ドーナツ棒",
+      "category": "銘菓・名産品",
+      "description": "黒糖の風味を生かした、しっとり食感の揚げ菓子。",
+      "price": 800,
+      "shopId": "souvenir-shop-kumamoto-sta",
+      "nodeId": "kumamoto-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kumamoto-sta",
+        "souvenir-shop-local-aso-sta",
+        "souvenir-shop-region-rail-1190349"
+      ]
+    },
+    {
+      "id": "souvenir-v084-179",
+      "prefecture": "熊本県",
+      "name": "デコポンゼリー",
+      "category": "銘菓・名産品",
+      "description": "熊本県産デコポンの果肉と果汁を楽しめるゼリー。",
+      "price": 1000,
+      "shopId": "souvenir-shop-kumamoto-sta",
+      "nodeId": "kumamoto-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kumamoto-sta",
+        "souvenir-shop-local-aso-sta",
+        "souvenir-shop-region-rail-1190349"
+      ]
+    },
+    {
+      "id": "souvenir-v084-180",
+      "prefecture": "熊本県",
+      "name": "からし蓮根",
+      "category": "銘菓・名産品",
+      "description": "蓮根の穴に辛子味噌を詰めて揚げた熊本の郷土料理。",
+      "price": 1100,
+      "shopId": "souvenir-shop-kumamoto-sta",
+      "nodeId": "kumamoto-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kumamoto-sta",
+        "souvenir-shop-local-aso-sta",
+        "souvenir-shop-region-rail-1190349"
+      ]
+    },
+    {
+      "id": "souvenir-v084-181",
+      "prefecture": "大分県",
+      "name": "臼杵せんべい",
+      "category": "銘菓・名産品",
+      "description": "生姜風味の蜜を塗った、大分・臼杵の伝統菓子。",
+      "price": 800,
+      "shopId": "souvenir-shop-oita-sta",
+      "nodeId": "oita-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-oita-sta",
+        "souvenir-shop-local-yufuin-area",
+        "souvenir-shop-region-beppu-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-182",
+      "prefecture": "大分県",
+      "name": "やせうま",
+      "category": "郷土食品",
+      "description": "小麦粉の生地にきな粉をまぶして食べる大分の郷土菓子。",
+      "price": 700,
+      "shopId": "souvenir-shop-oita-sta",
+      "nodeId": "oita-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-oita-sta",
+        "souvenir-shop-local-yufuin-area",
+        "souvenir-shop-region-beppu-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-183",
+      "prefecture": "大分県",
+      "name": "とり天の素",
+      "category": "加工食品",
+      "description": "大分名物の鶏天を家庭で作れる下味・衣のセット。",
+      "price": 700,
+      "shopId": "souvenir-shop-oita-sta",
+      "nodeId": "oita-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-oita-sta",
+        "souvenir-shop-local-yufuin-area",
+        "souvenir-shop-region-beppu-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-184",
+      "prefecture": "大分県",
+      "name": "関あじせんべい",
+      "category": "銘菓・名産品",
+      "description": "佐賀関のブランド魚・関あじの旨みを生かしたせんべい。",
+      "price": 900,
+      "shopId": "souvenir-shop-oita-sta",
+      "nodeId": "oita-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-oita-sta",
+        "souvenir-shop-local-yufuin-area",
+        "souvenir-shop-region-beppu-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-185",
+      "prefecture": "宮崎県",
+      "name": "青島ういろう",
+      "category": "銘菓・名産品",
+      "description": "米粉や砂糖を使った、宮崎・青島で親しまれる蒸し菓子。",
+      "price": 700,
+      "shopId": "souvenir-shop-miyazaki-sta",
+      "nodeId": "miyazaki-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-miyazaki-sta",
+        "souvenir-shop-local-takachiho-area",
+        "souvenir-shop-region-rail-1190711"
+      ]
+    },
+    {
+      "id": "souvenir-v084-186",
+      "prefecture": "宮崎県",
+      "name": "日向夏ドレッシング",
+      "category": "加工食品",
+      "description": "宮崎特産の日向夏の爽やかな酸味を生かしたドレッシング。",
+      "price": 800,
+      "shopId": "souvenir-shop-miyazaki-sta",
+      "nodeId": "miyazaki-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-miyazaki-sta",
+        "souvenir-shop-local-takachiho-area",
+        "souvenir-shop-region-rail-1190711"
+      ]
+    },
+    {
+      "id": "souvenir-v084-187",
+      "prefecture": "宮崎県",
+      "name": "鶏炭火焼",
+      "category": "銘菓・名産品",
+      "description": "鶏肉を炭火で香ばしく焼き上げた宮崎の名物。",
+      "price": 1000,
+      "shopId": "souvenir-shop-miyazaki-sta",
+      "nodeId": "miyazaki-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-miyazaki-sta",
+        "souvenir-shop-local-takachiho-area",
+        "souvenir-shop-region-rail-1190711"
+      ]
+    },
+    {
+      "id": "souvenir-v084-188",
+      "prefecture": "宮崎県",
+      "name": "なんじゃこら大福",
+      "category": "銘菓・名産品",
+      "description": "いちごや栗、クリームチーズなどを包んだ大きな大福。",
+      "price": 1200,
+      "shopId": "souvenir-shop-miyazaki-sta",
+      "nodeId": "miyazaki-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-miyazaki-sta",
+        "souvenir-shop-local-takachiho-area",
+        "souvenir-shop-region-rail-1190711"
+      ]
+    },
+    {
+      "id": "souvenir-v084-189",
+      "prefecture": "宮崎県",
+      "name": "冷や汁の素",
+      "category": "加工食品",
+      "description": "焼き魚や味噌の風味を生かした宮崎の冷たい郷土汁の素。",
+      "price": 800,
+      "shopId": "souvenir-shop-miyazaki-sta",
+      "nodeId": "miyazaki-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-miyazaki-sta",
+        "souvenir-shop-local-takachiho-area",
+        "souvenir-shop-region-rail-1190711"
+      ]
+    },
+    {
+      "id": "souvenir-v084-190",
+      "prefecture": "宮崎県",
+      "name": "宮崎マンゴーゼリー",
+      "category": "銘菓・名産品",
+      "description": "宮崎県産マンゴーの濃厚な香りを楽しめる果実ゼリー。",
+      "price": 1000,
+      "shopId": "souvenir-shop-miyazaki-sta",
+      "nodeId": "miyazaki-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-miyazaki-sta",
+        "souvenir-shop-local-takachiho-area",
+        "souvenir-shop-region-rail-1190711"
+      ]
+    },
+    {
+      "id": "souvenir-v084-191",
+      "prefecture": "鹿児島県",
+      "name": "かすたどん",
+      "category": "銘菓・名産品",
+      "description": "ふんわりした生地でカスタードクリームを包んだ鹿児島銘菓。",
+      "price": 1000,
+      "shopId": "souvenir-shop-kagoshima-chuo-sta",
+      "nodeId": "kagoshima-chuo-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kagoshima-chuo-sta",
+        "souvenir-shop-local-yakushima-area",
+        "souvenir-shop-region-ibusuki-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-192",
+      "prefecture": "鹿児島県",
+      "name": "薩摩芋タルト",
+      "category": "銘菓・名産品",
+      "description": "鹿児島特産のさつまいもを使ったタルト菓子。",
+      "price": 1000,
+      "shopId": "souvenir-shop-kagoshima-chuo-sta",
+      "nodeId": "kagoshima-chuo-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kagoshima-chuo-sta",
+        "souvenir-shop-local-yakushima-area",
+        "souvenir-shop-region-ibusuki-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-193",
+      "prefecture": "鹿児島県",
+      "name": "黒豚味噌",
+      "category": "加工食品",
+      "description": "鹿児島黒豚の旨みを味噌に合わせた、ご飯のお供。",
+      "price": 900,
+      "shopId": "souvenir-shop-kagoshima-chuo-sta",
+      "nodeId": "kagoshima-chuo-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kagoshima-chuo-sta",
+        "souvenir-shop-local-yakushima-area",
+        "souvenir-shop-region-ibusuki-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-194",
+      "prefecture": "鹿児島県",
+      "name": "あくまき",
+      "category": "加工食品",
+      "description": "灰汁に浸したもち米を竹皮で包んで炊く鹿児島の伝統食。",
+      "price": 900,
+      "shopId": "souvenir-shop-kagoshima-chuo-sta",
+      "nodeId": "kagoshima-chuo-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-kagoshima-chuo-sta",
+        "souvenir-shop-local-yakushima-area",
+        "souvenir-shop-region-ibusuki-sta"
+      ]
+    },
+    {
+      "id": "souvenir-v084-195",
+      "prefecture": "沖縄県",
+      "name": "サーターアンダギー",
+      "category": "銘菓・名産品",
+      "description": "外はさっくり、中はふんわりとした沖縄の揚げ菓子。",
+      "price": 700,
+      "shopId": "souvenir-shop-naha-kencho-sta",
+      "nodeId": "naha-kencho-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-naha-kencho-sta",
+        "souvenir-shop-local-ishigaki-area",
+        "souvenir-shop-region-miyakojima-area"
+      ]
+    },
+    {
+      "id": "souvenir-v084-196",
+      "prefecture": "沖縄県",
+      "name": "沖縄そばセット",
+      "category": "郷土食品",
+      "description": "豚や鰹のだしを使った沖縄そばを家庭で楽しめるセット。",
+      "price": 1200,
+      "shopId": "souvenir-shop-naha-kencho-sta",
+      "nodeId": "naha-kencho-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-naha-kencho-sta",
+        "souvenir-shop-local-ishigaki-area",
+        "souvenir-shop-region-miyakojima-area"
+      ]
+    },
+    {
+      "id": "souvenir-v084-197",
+      "prefecture": "沖縄県",
+      "name": "海ぶどう",
+      "category": "水産加工品",
+      "description": "ぷちぷちとした食感が特徴の沖縄の海藻。",
+      "price": 1000,
+      "shopId": "souvenir-shop-naha-kencho-sta",
+      "nodeId": "naha-kencho-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-naha-kencho-sta",
+        "souvenir-shop-local-ishigaki-area",
+        "souvenir-shop-region-miyakojima-area"
+      ]
+    },
+    {
+      "id": "souvenir-v084-198",
+      "prefecture": "沖縄県",
+      "name": "黒糖ピーナッツ",
+      "category": "菓子・食品",
+      "description": "沖縄県産黒糖をからめた香ばしいピーナッツ菓子。",
+      "price": 700,
+      "shopId": "souvenir-shop-naha-kencho-sta",
+      "nodeId": "naha-kencho-sta",
+      "rarity": "県内共通",
+      "availability": "prefecture",
+      "shopIds": [
+        "souvenir-shop-naha-kencho-sta",
+        "souvenir-shop-local-ishigaki-area",
+        "souvenir-shop-region-miyakojima-area"
       ]
     }
   ]
