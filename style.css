@@ -1467,3 +1467,15 @@ input, select, textarea { max-width: 100%; }
     display: block;
   }
 }
+
+
+@media (min-width: 900px) {
+  .sub-content:has(.departure-board) { width: min(100%, 1440px); }
+  .sub-content:has(.departure-board) .departure-board { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .sub-content:has(.departure-board) .platform-board { min-width: 0; }
+  .sub-content:has(.route-list) > .route-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .sub-content:has(.route-list) > .route-list > .route-card { min-width: 0; }
+}
+@media (min-width: 1280px) {
+  .sub-content:has(.route-list) > .route-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
