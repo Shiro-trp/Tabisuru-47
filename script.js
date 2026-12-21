@@ -949,6 +949,7 @@ Object.assign(uiTextEn, {
 });
 Object.assign(uiTextEn, {"鶏飯":"Keihan Chicken Rice","島野菜定食":"Amami Island Vegetable Set Meal","対州そば":"Taishu Soba"});
 Object.assign(uiTextEn, {"厚岸産生牡蠣":"Akkeshi Raw Oyster","厚岸の生牡蠣を味わう店":"Akkeshi Oyster Specialty Restaurant"});
+Object.assign(uiTextEn, {"各方面で最も早い列車に乗車できます。次発・次々発は種別と時刻のみ表示します。":"The earliest train for each direction can be boarded. Later departures show only their type and time.","この列車まで待つ":"Wait for This Train","まもなく発車":"Departing soon","次発":"Next","次々発":"Following","降車駅":"Get off at","行先 ":"Destination ","交通機関を選び直す":"Choose Another Transport Mode"});
 let uiTextEnKeys = Object.keys(uiTextEn).sort((a,b)=>b.length-a.length);
 let englishDictionaryLoaded = false;
 const englishDictionaryReady = fetch("data/i18n-en.json?v=20261221-234")
@@ -1529,7 +1530,7 @@ const transportServicesReady = fetch("data/transport-services.json?v=20261221-60
   });
 
 let placeDataByNodeId = {};
-const placesDataReady = fetch("data/places.json?v=20261222-002")
+const placesDataReady = fetch("data/places.json?v=20261222-003")
   .then(response => {
     if (!response.ok) throw new Error("施設データを読み込めませんでした");
     return response.json();
@@ -2948,15 +2949,15 @@ function getStationTransportModes(){
   })
  );
 }
-function renderBoardingScreen(selectedMode=null,compact=false){
+function renderBoardingScreen(selectedMode=null){
  const modes=getStationTransportModes(),buttons=modes.map(type=>'<button class="transport-mode-choice '+(selectedMode===type?'is-selected':'')+'" data-transport-mode="'+type+'">'+gameIcon(transportModeIcon(type),24)+'<strong>'+serviceModeLabel(type)+'</strong></button>').join("");
  if(!modes.length){
   renderGameFrame("公共交通機関に乗る",'<div class="game-panel"><p>本日の公共交通機関はすべて終了しました。</p><p class="muted">翌日の始発便は表示されません。翌朝まで休むか、タクシーなどを利用してください。</p></div>',"駅に戻る",renderStationScreen);
   return;
  }
  if(!selectedMode||!modes.includes(selectedMode)){
-  renderGameFrame("公共交通機関に乗る",'<p class="game-lead">本日利用できる交通機関を選択してください。</p><div class="transport-mode-grid">'+buttons+'</div>');
-  document.querySelectorAll("[data-transport-mode]").forEach(b=>b.addEventListener("click",()=>renderBoardingScreen(b.dataset.transportMode)));
+  renderGameFrame("公共交通機関に乗る",'<p class="game-lead">利用する交通機関を選択してください。</p><div class="transport-mode-grid">'+buttons+'</div>');
+  document.querySelectorAll("[data-transport-mode]").forEach(button=>button.addEventListener("click",()=>renderBoardingScreen(button.dataset.transportMode)));
   return;
  }
  const current=getCurrentNode(),allServices=getTimetableServices(),dayEnd=getTrainServiceDisplayEnd(current,allServices);
@@ -2974,9 +2975,7 @@ function renderBoardingScreen(selectedMode=null,compact=false){
    const maxIndex=getMaxServiceStopIndex(service,fromIndex,next.departure);
    if(maxIndex>fromIndex){
     const terminal=transportNodes.find(node=>node.id===service.stops[maxIndex]);
-    const item={service,fromIndex,...next,maxIndex,terminal,routeName:route?.name||service.name,groupKey};
-    groups.get(groupKey).items.push(item);
-    journeys.push(item);
+    groups.get(groupKey).items.push({service,fromIndex,...next,maxIndex,terminal,routeName:route?.name||service.name,groupKey});
    }
    cursor=next.departure+1;
   }
@@ -2991,40 +2990,43 @@ function renderBoardingScreen(selectedMode=null,compact=false){
   }).slice(0,3);
  });
  const orderedGroups=[...groups.values()].filter(group=>group.items.length).sort((a,b)=>compare(a.items[0],b.items[0]));
- journeys.sort(compare);
- const earliest=journeys[0]||null;
- const earliestKey=earliest?earliest.departure+":"+earliest.service.id:null;
- let journeyIndex=-1;
  const groupCards=orderedGroups.map(group=>{
-  const rows=(compact?group.items.slice(0,1):group.items).map(item=>{
-   const isBoardable=!!earliest&&item.departure+":"+item.service.id===earliestKey;
-   const j=isBoardable?(journeyIndex=journeys.indexOf(item),journeyIndex):-1;
-   const from=item.fromIndex,to=item.maxIndex;
-   const destinations=item.service.stops.slice(from+1,to+1).map((id,index)=>({node:transportNodes.find(node=>node.id===id),index:from+index+1})).filter(entry=>entry.node);
-   const estimate=travelEstimate(item.service,from,to);
-   const destinationOptions=destinations.map(entry=>'<option value="'+entry.index+'">'+escapeGameText(entry.node.name)+'</option>').join("");
-   return '<div class="line-departure-item '+(isBoardable?'is-boardable':'')+'"><div class="line-departure-main"><strong class="line-departure-time">'+formatClock(item.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(item.service.kind,item.service)+'">'+escapeGameText(serviceKindLabel(item.service.kind,item.service))+'</span><span class="line-departure-train">'+escapeGameText(item.service.name)+'</span><span class="line-departure-destination">行先 '+escapeGameText(item.terminal?.name||"")+'</span></div>'+(isBoardable?'<div class="line-departure-action"><label for="boarding-destination-'+j+'">降車駅</label><select class="route-destination-select" id="boarding-destination-'+j+'">'+destinationOptions+'</select><button class="route-select" data-boarding-journey="'+j+'">この列車に乗る</button><small>所要 約'+estimate.minutes+'分 · ¥'+estimate.fare.toLocaleString("ja-JP")+'</small></div>':'')+'</div>';
-  }).join("");
-  const hiddenCount=group.items.length-1;
-  return '<section class="line-departure-group"><header><strong>'+escapeGameText(group.name)+'</strong><span>'+(group.direction==="out"?"下り・方面A":"上り・方面B")+'</span></header>'+rows+(compact&&hiddenCount>0?'<p class="line-departure-more">ほか '+hiddenCount+' 本の列車</p>':"")+'</section>';
+  const first=group.items[0],journeyIndex=journeys.push(first)-1;
+  const from=first.fromIndex,to=first.maxIndex;
+  const destinations=first.service.stops.slice(from+1,to+1).map((id,index)=>({node:transportNodes.find(node=>node.id===id),index:from+index+1})).filter(entry=>entry.node);
+  const estimate=travelEstimate(first.service,from,to);
+  const destinationOptions=destinations.map(entry=>'<option value="'+entry.index+'">'+escapeGameText(entry.node.name)+'</option>').join("");
+  const directionTarget=transportNodes.find(node=>node.id===first.service.stops[first.service.stops.length-1]);
+  const directionLabel=state.language==="en"?"Toward "+escapeGameText(directionTarget?.name||first.terminal?.name||"") : escapeGameText((directionTarget?.name||first.terminal?.name||"この方面").replace(/駅$/,"")+"方面");
+  const trainName=first.service.displayName||serviceKindLabel(first.service.kind,first.service);
+  const waitButton=first.waitMinutes>0
+   ?'<button class="game-outline-button line-departure-wait" data-boarding-wait="'+journeyIndex+'">この列車まで待つ（約'+first.waitMinutes+'分）</button>'
+   :'<span class="line-departure-ready">まもなく発車</span>';
+  const main='<div class="line-departure-item is-boardable"><div class="line-departure-main"><strong class="line-departure-time">'+formatClock(first.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(first.service.kind,first.service)+'">'+escapeGameText(serviceKindLabel(first.service.kind,first.service))+'</span><span class="line-departure-train">'+escapeGameText(trainName)+'</span><span class="line-departure-destination">行先 '+escapeGameText(first.terminal?.name||"")+'</span></div><div class="line-departure-action"><label for="boarding-destination-'+journeyIndex+'">降車駅</label><select class="route-destination-select" id="boarding-destination-'+journeyIndex+'">'+destinationOptions+'</select><button class="route-select" data-boarding-journey="'+journeyIndex+'">この列車に乗る</button><small>所要 約'+estimate.minutes+'分 · ¥'+estimate.fare.toLocaleString("ja-JP")+'</small></div><div class="line-departure-wait-row">'+waitButton+'</div></div>';
+  const later=group.items.slice(1).map((item,index)=>'<div class="line-departure-next"><span>'+(index===0?"次発":"次々発")+'</span><strong>'+formatClock(item.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(item.service.kind,item.service)+'">'+escapeGameText(serviceKindLabel(item.service.kind,item.service))+'</span></div>').join("");
+  return '<section class="line-departure-group"><header><strong>'+directionLabel+'</strong><span>'+escapeGameText(group.name)+'</span></header>'+main+(later?'<div class="line-departure-following">'+later+'</div>':"")+'</section>';
  }).join("");
  const emptyMessage=["rail","shinkansen"].includes(selectedMode)&&isTrainServiceClosedToday(current,allServices)?"本日の列車は終了しました":"現在の時刻以降に利用できる便がありません。";
- const waitPanel='<section class="boarding-wait-panel"><div><strong>待ち時間を過ごす</strong><p>選択画面で時間を進めて、次の列車を待つことができます。</p></div><div class="boarding-wait-controls"><label for="boarding-wait-choice">進める時間</label><select id="boarding-wait-choice"><option value="5">5分</option><option value="10" selected>10分</option><option value="15">15分</option><option value="30">30分</option><option value="60">1時間</option><option value="120">2時間</option></select><button class="game-outline-button" id="boarding-wait">時間を進める</button></div></section>';
- const body='<div class="transport-mode-tabs">'+buttons+'</div><div class="boarding-list-heading"><p class="game-lead">'+escapeGameText(current?.name||demoGame.station.name)+' 発 · '+serviceModeLabel(selectedMode)+'</p><button type="button" class="game-quiet-button boarding-compact-toggle" id="boarding-compact-toggle">'+(compact?'↓ 全列車を表示':'↑ 簡易表示')+'</button></div>'+waitPanel+(groupCards?'<div class="line-departure-groups">'+groupCards+'</div>':'<div class="game-panel"><p>'+emptyMessage+'</p></div>')+'<p class="muted boarding-ride-note">乗車できるのは、全路線の中で最も早く発車する1本だけです。後続列車は時刻確認用です。</p>';
+ const body='<p class="game-lead">'+escapeGameText(current?.name||demoGame.station.name)+' 発 · '+serviceModeLabel(selectedMode)+'</p><div class="boarding-guidance">各方面で最も早い列車に乗車できます。次発・次々発は種別と時刻のみ表示します。</div>'+(groupCards?'<div class="line-departure-groups">'+groupCards+'</div>':'<div class="game-panel"><p>'+emptyMessage+'</p></div>');
  renderGameFrame("公共交通機関に乗る",body,"交通機関を選び直す",()=>renderBoardingScreen());
  document.querySelectorAll("[data-transport-mode]").forEach(button=>button.addEventListener("click",()=>renderBoardingScreen(button.dataset.transportMode)));
- $("#boarding-compact-toggle")?.addEventListener("click",()=>renderBoardingScreen(selectedMode,!compact));
- $("#boarding-wait")?.addEventListener("click",()=>{
-  const minutes=Math.max(1,Number($("#boarding-wait-choice")?.value)||10);
-  advanceGame(minutes,{waitMinutes:minutes});
-  if(demoGame.gameOver)return;
-  saveCurrentTrip();
-  renderBoardingScreen(selectedMode,compact);
- });
  document.querySelectorAll("[data-boarding-journey]").forEach(button=>button.addEventListener("click",()=>{
   const index=Number(button.dataset.boardingJourney),journey=journeys[index],select=document.getElementById("boarding-destination-"+index),to=Number(select?.value),node=transportNodes.find(item=>item.id===journey?.service.stops[to]);
   if(!journey||!node||to>journey.maxIndex)return;
   confirmJourney({service:journey.service,destination:node,fromIndex:journey.fromIndex,toIndex:to,...travelEstimate(journey.service,journey.fromIndex,to),departure:journey.departure,waitMinutes:journey.waitMinutes,interval:serviceIntervalMinutes(journey.service,journey.fromIndex)});
+ }));
+ document.querySelectorAll("[data-boarding-wait]").forEach(button=>button.addEventListener("click",()=>{
+  const journey=journeys[Number(button.dataset.boardingWait)];
+  if(!journey||journey.waitMinutes<=0)return;
+  const kind=escapeGameText(serviceKindLabel(journey.service.kind,journey.service)),time=formatClock(journey.departure);
+  const message=state.language==="en"
+   ?"Wait "+journey.waitMinutes+" minutes for the "+kind+" departing at "+time+"? Your stamina and fullness will also decrease while waiting."
+   :kind+"（"+time+"発）が出発するまで約"+journey.waitMinutes+"分待ちますか？\n待ち時間中は体力・満腹度も消費します。";
+  if(!window.confirm(message))return;
+  advanceGame(journey.waitMinutes,{waitMinutes:journey.waitMinutes});
+  if(demoGame.gameOver)return;
+  saveCurrentTrip();
+  renderBoardingScreen(selectedMode);
  }));
 }
 function serviceBadgeClass(kind,service=null){const name=String(service?.displayName||"");const map={"のぞみ":"nozomi","ひかり":"hikari","こだま":"kodama","みずほ":"mizuho","さくら":"sakura","つばめ":"tsubame","かもめ":"kamome","とき":"toki","たにがわ":"tanigawa","かがやき":"kagayaki","はくたか":"hakutaka","あさま":"asama","つるぎ":"tsurugi","はやぶさ":"hayabusa","やまびこ":"yamabiko","なすの":"nasuno","こまち":"komachi","つばさ":"tsubasa","あずさ":"azusa","ひたち":"hitachi","ひたち・ときわ":"hitachi","しなの":"shinano","ひだ":"hida","いなほ":"inaho","しらさぎ":"shirasagi","サンダーバード":"thunderbird","南風":"nanpu","しおかぜ":"shiokaze","ソニック":"sonic","にちりん":"nichirin","きりしま":"kirishima","やくも":"yakumo","くろしお":"kuroshio","はしだて":"hashidate","スーパーはくと":"superhakuto","南紀":"nanki","みどり":"midori","リレーかもめ":"relaykamome","伊那路":"inaji","北斗":"hokuto","宗谷":"soya","オホーツク":"okhotsk","カムイ・ライラック":"kamui","成田エクスプレス":"nex","サンライズ瀬戸":"sunrise","サンライズ出雲":"sunrise"};const key=map[name];if(key)return "brand-"+key;if(["limited-express","sleeper-express","shinkansen"].includes(kind))return "express";if(["new-rapid","rapid","rapid-airport"].includes(kind))return "rapid";if(kind==="bus")return "bus";if(kind==="ferry")return "ferry";if(kind==="flight"||kind==="lcc")return "flight";return "local";}
