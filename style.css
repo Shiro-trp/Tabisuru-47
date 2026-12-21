@@ -1583,3 +1583,14 @@ body:has(#title-screen:not([hidden])) {
 
 /* v0.8.6: direction-based boarding and exact-departure waiting */
 .boarding-guidance{margin:8px 0 12px;padding:10px 12px;border-left:3px solid var(--accent,#648a78);background:var(--surface-soft);color:var(--muted);font-size:12px;line-height:1.6}.line-departure-group>header{align-items:flex-start}.line-departure-group>header strong{font-size:15px}.line-departure-group>header span{max-width:42%;text-align:right}.line-departure-wait-row{display:flex;justify-content:flex-end;margin-top:9px}.line-departure-wait{min-height:36px;padding:7px 12px;font-size:12px}.line-departure-ready{align-self:center;color:var(--muted);font-size:11px}.line-departure-following{border-top:1px solid var(--line);background:var(--surface-soft)}.line-departure-next{display:grid;grid-template-columns:54px 58px minmax(0,1fr);align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:11px}.line-departure-next:last-child{border-bottom:0}.line-departure-next>span:first-child{color:var(--muted)}.line-departure-next strong{font-size:14px;font-variant-numeric:tabular-nums}.line-departure-next .service-kind-badge{justify-self:start}@media(max-width:430px){.line-departure-group>header span{max-width:48%}.line-departure-next{grid-template-columns:48px 55px minmax(0,1fr);gap:6px}}
+
+/* v0.8.9: destination details and departure time-skip controls for later departures */
+.line-departure-next{grid-template-columns:minmax(0,1fr);gap:8px;padding:10px 12px}
+.line-departure-next-main{display:grid;grid-template-columns:48px 56px auto minmax(0,1fr);align-items:center;gap:6px}
+.line-departure-next-main>span:first-child{color:var(--muted)}
+.line-departure-next-main strong{font-size:14px;font-variant-numeric:tabular-nums}
+.line-departure-next-main b{font-size:11px;overflow-wrap:anywhere}
+.line-departure-next-main small{grid-column:4;font-size:11px;color:var(--muted)}
+.line-departure-next-action{display:flex;justify-content:flex-end}
+.line-departure-next-action .line-departure-wait{min-height:32px;padding:6px 10px}
+@media(max-width:430px){.line-departure-next-main{grid-template-columns:44px 52px auto minmax(0,1fr);gap:5px}.line-departure-next-main small{grid-column:1/-1;margin-left:49px}}
