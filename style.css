@@ -1522,3 +1522,31 @@ body:has(#title-screen:not([hidden])) {
   .main-menu { width: min(100%, 340px); gap: 4px; }
   .menu-button { min-height: 31px; }
 }
+
+
+/* Compact travel hub and distinct regional scenery */
+.flag-hub-panel{margin:0 0 8px;padding:8px 10px}
+.flag-hub-heading h2{font-size:16px;margin:2px 0}
+.flag-hub-panel .flag-progress-track{height:4px;margin:6px 0 7px;overflow:hidden;border-radius:8px;background:rgba(70,90,90,.15)}
+.flag-progress-track span{display:block;height:100%;border-radius:8px;background:#4f956b;transition:width .25s ease}
+.flag-hub-panel .flag-target-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0}
+.flag-hub-panel .flag-target-item{grid-template-columns:18px minmax(0,1fr);gap:5px;min-height:36px;padding:5px 6px;border-radius:8px}
+.flag-hub-panel .flag-target-item>span{width:17px;height:17px;font-size:9px}
+.flag-hub-panel .flag-target-item strong{display:block;overflow:hidden;font-size:10px;line-height:1.25;text-overflow:ellipsis;white-space:nowrap}
+.flag-hub-panel .flag-target-item small{margin-top:1px;font-size:9px;line-height:1.2}
+.flag-hub-panel .flag-target-item em{grid-column:2;font-size:8px;line-height:1.1}
+.station-hero-fixed.scenery-rural{background:linear-gradient(180deg,#b8d4d5 0%,#e9d9b2 54%,#8ca27b 55%,#526f58 100%)}
+.station-hero-fixed.scenery-rural .station-ridge{background:#6d8b70;clip-path:polygon(0 70%,17% 25%,33% 63%,50% 15%,69% 65%,84% 29%,100% 60%,100% 100%,0 100%)}
+.station-hero-fixed.scenery-rural .station-platform,.station-hero-fixed.scenery-rural .station-track{opacity:.45}
+.station-hero-fixed.scenery-urban{background:linear-gradient(180deg,#9bb9c9 0%,#d9c7ad 58%,#687a83 59%,#354a55 100%)}
+.station-hero-fixed.scenery-urban .station-ridge{background:linear-gradient(90deg,#526a78,#788b91);clip-path:polygon(0 55%,8% 55%,8% 28%,15% 28%,15% 45%,22% 45%,22% 12%,31% 12%,31% 58%,39% 58%,39% 34%,48% 34%,48% 3%,58% 3%,58% 53%,68% 53%,68% 24%,78% 24%,78% 48%,88% 48%,88% 17%,96% 17%,96% 60%,100% 60%,100% 100%,0 100%)}
+.station-hero-fixed.scenery-port{background:linear-gradient(180deg,#9cc8d5 0%,#d9e0d4 48%,#4d9ba9 49%,#286b80 100%)}
+.station-hero-fixed.scenery-port .station-ridge{background:#657e7b;clip-path:polygon(0 67%,18% 47%,33% 61%,49% 35%,67% 59%,82% 40%,100% 62%,100% 100%,0 100%)}
+.station-hero-fixed.scenery-port .station-platform{bottom:0;height:24%;background:repeating-linear-gradient(90deg,rgba(240,240,225,.8) 0 3px,transparent 3px 28px),linear-gradient(#718b8c,#344f58)}
+.station-hero-fixed.scenery-port .station-track{display:none}
+.station-hero-fixed.scenery-airport{background:linear-gradient(180deg,#a9d1e2 0%,#e5e5d5 55%,#778c99 56%,#425967 100%)}
+.station-hero-fixed.scenery-airport .station-ridge{background:linear-gradient(90deg,#748c9b,#9aabb0);clip-path:polygon(0 72%,16% 66%,16% 50%,22% 50%,22% 65%,42% 65%,42% 35%,46% 35%,46% 65%,70% 65%,70% 48%,77% 48%,77% 66%,100% 66%,100% 100%,0 100%)}
+.station-hero-fixed.scenery-airport .station-platform{bottom:0;height:22%;background:linear-gradient(170deg,#aeb9bd,#697e88)}
+.station-hero-fixed.scenery-airport .station-track{display:none}
+.pass-shop-intro{padding:10px 12px}.pass-shop-intro p{margin:3px 0}
+@media(max-width:480px){.flag-hub-panel .flag-target-list{grid-template-columns:repeat(2,minmax(0,1fr))}.station-hero-fixed{height:145px;min-height:145px}.station-hero-fixed .station-overlay{min-height:145px}}
