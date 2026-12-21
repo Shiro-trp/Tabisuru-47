@@ -88,6 +88,7 @@ const gameAudio = {
   missionClear: new Audio("assets/sounds/effect/missionclear.mp3"),
   settlement: new Audio("assets/sounds/effect/settlement.mp3"),
   effects: {
+    click: "assets/sounds/effect/click.mp3",
     rail: "assets/sounds/effect/train.mp3",
     shinkansen: "assets/sounds/effect/train.mp3",
     bus: "assets/sounds/effect/bus.mp3",
@@ -194,6 +195,14 @@ function playGameEffect(name) {
     console.info("Sound effect playback was blocked:", error);
   });
 }
+
+
+// Play one short UI click sound for interactive controls across static and dynamic screens.
+document.addEventListener("click", event => {
+  const control = event.target.closest('button, a, input[type="button"], input[type="submit"], select, [role="button"], .map-node, .prefecture-node, .place-action, .place-card, .game-action-card, .region-card, .transport-map-choice');
+  if (!control || control.disabled || control.getAttribute("aria-disabled") === "true") return;
+  playGameEffect("click");
+}, true);
 
 
 function playGameClearSound() {
