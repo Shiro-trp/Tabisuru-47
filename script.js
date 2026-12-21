@@ -2322,9 +2322,12 @@ function isYearRoundAttraction(place) {
   if(place.eventSchedule||place.seasonalOpeningLabel)return false;
   if(/季節|イベント|スキー場/.test(String(place.category||"")))return false;
   if(/花火|紅葉|桜まつり|海水浴|スキー場|流氷|イルミネーション|雪まつり|祭り|花見/.test(String(place.name||"")))return false;
-  if(Array.isArray(place.availableMonths)&&place.availableMonths.length<12)return false;
-  if(Array.isArray(place.availableSeasons)&&place.availableSeasons.length<4)return false;
+  if(Array.isArray(place.availableMonths)&&place.availableMonths.length!==12)return false;
+  if(Array.isArray(place.availableSeasons)&&place.availableSeasons.length!==4)return false;
   return true;
+}
+function getFlagRegion(prefecture,fallback="") {
+  return regions.find(region=>region.prefectures.includes(prefecture))?.name||fallback||"その他";
 }
 
 function generateFlagTargets(startNode,flagType,count) {
@@ -2335,7 +2338,7 @@ function generateFlagTargets(startNode,flagType,count) {
     const node=transportNodes.find(item=>item.id===record.nodeId);
     if(!node||node.id===startNode.id||!Number.isFinite(node.lat)||!Number.isFinite(node.lon))return;
     (record.attractions||[]).filter(place=>place.missionEligible&&isYearRoundAttraction(place)).forEach(place=>{
-      candidates.push({id:"visit:"+record.nodeId+":"+place.id,name:place.name,prefecture:node.prefecture,nodeId:node.id,nodeName:node.name,region:node.region,lat:node.lat,lon:node.lon});
+      candidates.push({id:"visit:"+record.nodeId+":"+place.id,name:place.name,prefecture:node.prefecture,nodeId:node.id,nodeName:node.name,region:getFlagRegion(node.prefecture,node.region),lat:node.lat,lon:node.lon});
     });
   });
   if(flagType==="single"){
@@ -2344,9 +2347,9 @@ function generateFlagTargets(startNode,flagType,count) {
     if(!pool.length)return [];
     return [pool[Math.floor(Math.random()*pool.length)]];
   }
-  const remaining=candidates.filter(item=>distanceKm(startNode,item)>=30),chosen=[],usedPrefectures=new Set();
+  const remaining=candidates.filter(item=>distanceKm(startNode,item)>=30),chosen=[],usedRegions=new Set();
   while(chosen.length<wanted&&remaining.length){
-    const eligible=remaining.filter(item=>!usedPrefectures.has(item.prefecture));
+    const eligible=remaining.filter(item=>!usedRegions.has(item.region));
     if(!eligible.length)break;
     const weighted=eligible.map(item=>{
       const distance=distanceKm(startNode,item);
@@ -2358,9 +2361,9 @@ function generateFlagTargets(startNode,flagType,count) {
     let draw=Math.random()*total,selected=weighted[weighted.length-1].item;
     for(const entry of weighted){draw-=entry.weight;if(draw<=0){selected=entry.item;break;}}
     chosen.push(selected);
-    usedPrefectures.add(selected.prefecture);
+    usedRegions.add(selected.region);
     for(let i=remaining.length-1;i>=0;i--){
-      if(remaining[i].prefecture===selected.prefecture)remaining.splice(i,1);
+      if(remaining[i].region===selected.region)remaining.splice(i,1);
     }
   }
   return chosen;
