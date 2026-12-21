@@ -1825,8 +1825,10 @@ function renderStationDeparturePreview(){
   const destination=transportNodes.find(node=>node.id===service.stops[service.stops.length-1]);
   return {service,departure:next.departure,destination};
  }).filter(Boolean).sort((a,b)=>a.departure-b.departure).slice(0,3);
- const body=rows.length?'<div class="station-departure-rows">'+rows.map(item=>'<div class="station-departure-row"><strong>'+formatClock(item.departure)+'</strong><span>'+escapeGameText(serviceKindLabel(item.service.kind,item.service))+'</span><span>'+escapeGameText(item.service.name)+'</span><small>行先 '+escapeGameText(item.destination?.name||"")+'</small></div>').join("")+'</div>':closed?'<p class="muted">本日の列車は終了しました。始発の1時間前から移動できます。</p>':'<p class="muted">現在表示できる列車はありません。</p>';
- return '<section class="game-panel station-departure-preview"><div class="station-departure-heading"><strong>駅の発車案内</strong><span>'+gameTime()+' 現在</span></div>'+body+'</section>';
+ const body=rows.length
+  ?'<div class="station-board-columns" aria-hidden="true"><span>発車時刻</span><span>列車・種別</span><span>行先</span></div><div class="station-departure-rows">'+rows.map(item=>'<div class="station-departure-row"><strong class="board-time">'+formatClock(item.departure)+'</strong><span class="board-train"><b>'+escapeGameText(item.service.name)+'</b><small>'+escapeGameText(serviceKindLabel(item.service.kind,item.service))+'</small></span><span class="board-destination">'+escapeGameText(item.destination?.name||"")+'</span></div>').join("")+'</div>'
+  :'<div class="station-board-empty"><span class="board-status-dot"></span><strong>'+(closed?'本日の列車は終了しました':'現在、発車する列車はありません')+'</strong><small>'+(closed?'翌日の始発列車の1時間前からご利用いただけます':'次の列車をご確認ください')+'</small></div>';
+ return '<section class="station-departure-preview" aria-label="駅の発車案内"><div class="station-departure-heading"><div><span class="board-kicker">DEPARTURES</span><strong>発車案内</strong></div><span class="board-clock"><i class="board-live-dot"></i>'+gameTime()+' 現在</span></div><div class="station-departure-display">'+body+'</div><div class="station-board-footer"><span>ご乗車の際は発車時刻をご確認ください</span><span>TRAIN INFORMATION</span></div></section>';
 }
 function renderStationScreen(){
  const s=demoGame.station;
