@@ -73,12 +73,12 @@ const settingsDialog = $("#settings-dialog");
 ["bgm","se"].forEach(key => {
   const saved = localStorage.getItem(`tabisuru-${key}-volume`);
   const input = $(`#${key}-volume`);
-  if (saved !== null && input) input.value = saved;
+  if (saved !== null && input) { const stored=Number(saved); input.value=stored>10?Math.round(stored/10):stored; }
 });
 
 const audioSettings = {
-  bgm: Number(localStorage.getItem("tabisuru-bgm-volume") ?? 70) / 100,
-  se: Number(localStorage.getItem("tabisuru-se-volume") ?? 70) / 100
+  bgm: Math.max(0,Math.min(10,Number(localStorage.getItem("tabisuru-bgm-volume") ?? 7)>10?Math.round(Number(localStorage.getItem("tabisuru-bgm-volume"))/10):Number(localStorage.getItem("tabisuru-bgm-volume") ?? 7)))/10,
+  se: Math.max(0,Math.min(10,Number(localStorage.getItem("tabisuru-se-volume") ?? 7)>10?Math.round(Number(localStorage.getItem("tabisuru-se-volume"))/10):Number(localStorage.getItem("tabisuru-se-volume") ?? 7)))/10
 };
 const gameAudio = {
   bgm: new Audio("assets/sounds/bgm/bgm.mp3"),
@@ -115,8 +115,8 @@ let bgmStarted = false;
 let titleBgmStarted = false;
 
 function applyAudioVolumes() {
-  audioSettings.bgm = Math.max(0, Math.min(1, Number($("#bgm-volume")?.value ?? 70) / 100));
-  audioSettings.se = Math.max(0, Math.min(1, Number($("#se-volume")?.value ?? 70) / 100));
+  audioSettings.bgm = Math.max(0, Math.min(10, Number($("#bgm-volume")?.value ?? 7))) / 10;
+  audioSettings.se = Math.max(0, Math.min(10, Number($("#se-volume")?.value ?? 7))) / 10;
   gameAudio.bgm.volume = audioSettings.bgm;
   gameAudio.titleBgm.volume = audioSettings.bgm;
   gameAudio.gameOver.volume = audioSettings.se;
@@ -694,9 +694,9 @@ $("#settings-open").addEventListener("click",()=>settingsDialog.showModal());
 ["bgm","se"].forEach(key=>{
   const input=$(`#${key}-volume`),output=$(`#${key}-value`);
   const saved=localStorage.getItem(`tabisuru-${key}-volume`);
-  if(saved!==null) input.value=saved;
-  output.value=`${input.value}%`;
-  input.addEventListener("input",()=>{output.value=`${input.value}%`;localStorage.setItem(`tabisuru-${key}-volume`,input.value);applyAudioVolumes();});
+  if(saved!==null) { const stored=Number(saved); input.value=stored>10?Math.round(stored/10):stored; }
+  output.value=`${input.value} / 10`;
+  input.addEventListener("input",()=>{const level=Math.max(0,Math.min(10,Number(input.value)));output.value=`${level} / 10`;localStorage.setItem(`tabisuru-${key}-volume`,String(level));applyAudioVolumes();});
 });
 
 $("#language-select").addEventListener("change",event=>{
