@@ -939,7 +939,7 @@ Object.assign(uiTextEn, {
 });
 Object.assign(uiTextEn, {"鶏飯":"Keihan Chicken Rice","島野菜定食":"Amami Island Vegetable Set Meal","対州そば":"Taishu Soba"});
 Object.assign(uiTextEn, {"厚岸産生牡蠣":"Akkeshi Raw Oyster","厚岸の生牡蠣を味わう店":"Akkeshi Oyster Specialty Restaurant"});
-Object.assign(uiTextEn, {"各方面で最も早い列車に乗車できます。次発・次々発は種別と時刻のみ表示します。":"The earliest train for each direction can be boarded. Later departures show only their type and time.","この列車まで待つ":"Wait for This Train","まもなく発車":"Departing soon","次発":"Next","次々発":"Following","降車駅":"Get off at","行先 ":"Destination ","交通機関を選び直す":"Choose Another Transport Mode"});
+Object.assign(uiTextEn, {"各方面の次発・次々発の行き先も確認できます。街で観光や買い物をしてから戻ることも、発車時刻まで時間を進めることもできます。":"The earliest train for each direction can be boarded. Later departures show only their type and time.","この列車まで待つ":"Wait for This Train","まもなく発車":"Departing soon","次発":"Next","次々発":"Following","降車駅":"Get off at","行先 ":"Destination ","交通機関を選び直す":"Choose Another Transport Mode"});
 let uiTextEnKeys = Object.keys(uiTextEn).sort((a,b)=>b.length-a.length);
 let englishDictionaryLoaded = false;
 const englishDictionaryReady = fetch("data/i18n-en.json?v=20261222-005")
@@ -961,7 +961,10 @@ const uiTranslatingNodes = new WeakSet();
 Object.assign(uiTextEn, {
  "普通・快速列車に加え、特急・新幹線の乗車運賃も対象。特急料金・寝台料金は別途必要。":"Covers local, rapid and the base fare for limited express and Shinkansen. Surcharges are extra.",
  "購入したパスは、この旅行中のみ有効です。":"Purchased passes are valid only for this trip.",
- "（乗車運賃適用）":" (base fare covered)"
+ "（乗車運賃適用）":" (base fare covered)",
+ "各方面の次発・次々発の行き先も確認できます。街で観光や買い物をしてから戻ることも、発車時刻まで時間を進めることもできます。":"Check the destinations of the next and following departures in each direction. You can explore or shop in town and return, or advance time to the departure.",
+ "発車時刻まで進む":"Advance to Departure",
+ "行先 ":"Destination "
 });
 function translateUiValue(value) {
   if (state.language !== "en" || !value) return value;
@@ -2999,7 +3002,15 @@ function renderBoardingScreen(selectedMode=null){
    ?'<button class="game-outline-button line-departure-wait" data-boarding-wait="'+journeyIndex+'">'+escapeGameText(waitLabel)+'</button>'
    :'<span class="line-departure-ready">まもなく発車</span>';
   const main='<div class="line-departure-item is-boardable"><div class="line-departure-main"><strong class="line-departure-time">'+formatClock(first.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(first.service.kind,first.service)+'">'+escapeGameText(serviceKindLabel(first.service.kind,first.service))+'</span><span class="line-departure-train">'+escapeGameText(trainName)+'</span><span class="line-departure-destination">行先 '+escapeGameText(first.terminal?.name||"")+'</span></div><div class="line-departure-action"><label for="boarding-destination-'+journeyIndex+'">降車駅</label><select class="route-destination-select" id="boarding-destination-'+journeyIndex+'">'+destinationOptions+'</select><button class="route-select" data-boarding-journey="'+journeyIndex+'">この列車に乗る</button><small>所要 約'+estimate.minutes+'分 · ¥'+estimate.fare.toLocaleString("ja-JP")+'</small></div><div class="line-departure-wait-row">'+waitButton+'</div></div>';
-  const later=group.items.slice(1).map((item,index)=>'<div class="line-departure-next"><span>'+(index===0?"次発":"次々発")+'</span><strong>'+formatClock(item.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(item.service.kind,item.service)+'">'+escapeGameText(serviceKindLabel(item.service.kind,item.service))+'</span></div>').join("");
+  const later=group.items.slice(1).map((item,index)=>{
+   const laterIndex=journeys.push(item)-1;
+   const laterTrainName=item.service.displayName||serviceKindLabel(item.service.kind,item.service);
+   const laterWaitLabel=state.language==="en"?"Advance to departure · "+item.waitMinutes+" min":"発車時刻まで進む（約"+item.waitMinutes+"分）";
+   const laterAction=item.waitMinutes>0
+    ?'<button class="game-outline-button line-departure-wait" data-boarding-wait="'+laterIndex+'">'+escapeGameText(laterWaitLabel)+'</button>'
+    :'<span class="line-departure-ready">まもなく発車</span>';
+   return '<div class="line-departure-next"><div class="line-departure-next-main"><span>'+(index===0?"次発":"次々発")+'</span><strong>'+formatClock(item.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(item.service.kind,item.service)+'">'+escapeGameText(serviceKindLabel(item.service.kind,item.service))+'</span><b>'+escapeGameText(laterTrainName)+'</b><small>行先 '+escapeGameText(item.terminal?.name||"")+'</small></div><div class="line-departure-next-action">'+laterAction+'</div></div>';
+  }).join("");
   return '<section class="line-departure-group"><header><strong>'+directionLabel+'</strong><span>'+escapeGameText(group.name)+'</span></header>'+main+(later?'<div class="line-departure-following">'+later+'</div>':"")+'</section>';
  }).join("");
  const emptyMessage=["rail","shinkansen"].includes(selectedMode)&&isTrainServiceClosedToday(current,allServices)?"本日の列車は終了しました":"現在の時刻以降に利用できる便がありません。";
