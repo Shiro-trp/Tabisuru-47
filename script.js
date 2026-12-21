@@ -3003,10 +3003,11 @@ function renderBoardingScreen(selectedMode=null){
    :'<span class="line-departure-ready">まもなく発車</span>';
   const main='<div class="line-departure-item is-boardable"><div class="line-departure-main"><strong class="line-departure-time">'+formatClock(first.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(first.service.kind,first.service)+'">'+escapeGameText(serviceKindLabel(first.service.kind,first.service))+'</span><span class="line-departure-train">'+escapeGameText(trainName)+'</span><span class="line-departure-destination">行先 '+escapeGameText(first.terminal?.name||"")+'</span></div><div class="line-departure-action"><label for="boarding-destination-'+journeyIndex+'">降車駅</label><select class="route-destination-select" id="boarding-destination-'+journeyIndex+'">'+destinationOptions+'</select><button class="route-select" data-boarding-journey="'+journeyIndex+'">この列車に乗る</button><small>所要 約'+estimate.minutes+'分 · ¥'+estimate.fare.toLocaleString("ja-JP")+'</small></div><div class="line-departure-wait-row">'+waitButton+'</div></div>';
   const later=group.items.slice(1).map((item,index)=>{
-   const laterIndex=journeys.push(item)-1;
+   const laterWaitMinutes=Math.max(0,item.departure-demoGame.minutes);
+   const laterIndex=journeys.push({...item,waitMinutes:laterWaitMinutes})-1;
    const laterTrainName=item.service.displayName||serviceKindLabel(item.service.kind,item.service);
-   const laterWaitLabel=state.language==="en"?"Advance to departure · "+item.waitMinutes+" min":"発車時刻まで進む（約"+item.waitMinutes+"分）";
-   const laterAction=item.waitMinutes>0
+   const laterWaitLabel=state.language==="en"?"Advance to departure · "+laterWaitMinutes+" min":"発車時刻まで進む（約"+laterWaitMinutes+"分）";
+   const laterAction=laterWaitMinutes>0
     ?'<button class="game-outline-button line-departure-wait" data-boarding-wait="'+laterIndex+'">'+escapeGameText(laterWaitLabel)+'</button>'
     :'<span class="line-departure-ready">まもなく発車</span>';
    return '<div class="line-departure-next"><div class="line-departure-next-main"><span>'+(index===0?"次発":"次々発")+'</span><strong>'+formatClock(item.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(item.service.kind,item.service)+'">'+escapeGameText(serviceKindLabel(item.service.kind,item.service))+'</span><b>'+escapeGameText(laterTrainName)+'</b><small>行先 '+escapeGameText(item.terminal?.name||"")+'</small></div><div class="line-departure-next-action">'+laterAction+'</div></div>';
