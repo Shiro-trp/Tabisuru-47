@@ -939,7 +939,7 @@ Object.assign(uiTextEn, {
 });
 Object.assign(uiTextEn, {"鶏飯":"Keihan Chicken Rice","島野菜定食":"Amami Island Vegetable Set Meal","対州そば":"Taishu Soba"});
 Object.assign(uiTextEn, {"厚岸産生牡蠣":"Akkeshi Raw Oyster","厚岸の生牡蠣を味わう店":"Akkeshi Oyster Specialty Restaurant"});
-Object.assign(uiTextEn, {"各方面の次発・次々発の行き先も確認できます。街で観光や買い物をしてから戻ることも、発車時刻まで時間を進めることもできます。":"The earliest train for each direction can be boarded. Later departures show only their type and time.","この列車まで待つ":"Wait for This Train","まもなく発車":"Departing soon","次発":"Next","次々発":"Following","降車駅":"Get off at","行先 ":"Destination ","交通機関を選び直す":"Choose Another Transport Mode"});
+Object.assign(uiTextEn, {"各方面の次発・次々発の行き先も確認できます。街で観光や買い物をしてから戻ることも、発車時刻まで時間を進めることもできます。":"Check the destinations of the next and following departures in each direction. You can explore or shop in town and return, or advance time to the departure.","この列車まで待つ":"Wait for This Train","まもなく発車":"Departing soon","次発":"Next","次々発":"Following","降車駅":"Get off at","行先 ":"Destination ","交通機関を選び直す":"Choose Another Transport Mode"});
 let uiTextEnKeys = Object.keys(uiTextEn).sort((a,b)=>b.length-a.length);
 let englishDictionaryLoaded = false;
 const englishDictionaryReady = fetch("data/i18n-en.json?v=20261222-005")
@@ -966,6 +966,7 @@ Object.assign(uiTextEn, {
  "発車時刻まで進む":"Advance to Departure",
  "行先 ":"Destination "
 });
+uiTextEnKeys = Object.keys(uiTextEn).sort((a,b)=>b.length-a.length);
 function translateUiValue(value) {
   if (state.language !== "en" || !value) return value;
   const original=String(value);
