@@ -386,6 +386,8 @@ const uiTextEn = {
   "春":"Spring","夏":"Summer","秋":"Autumn","冬":"Winter","日間":"days","日":"day","分":"min","時間":"hr","円":"JPY"
 };
 const uiTextOriginals = new WeakMap();
+const uiAttributeOriginals = new WeakMap();
+const uiTranslatingNodes = new WeakSet();
 function translateUiValue(value) {
   if (state.language !== "en" || !value) return value;
   if (Object.prototype.hasOwnProperty.call(uiTextEn,value)) return uiTextEn[value];
@@ -403,16 +405,17 @@ function translateUiDom(root=document) {
     if(!uiTextOriginals.has(node)) uiTextOriginals.set(node,node.nodeValue);
     const original=uiTextOriginals.get(node);
     const translated=state.language==="en"?translateUiValue(original):original;
-    if(node.nodeValue!==translated) node.nodeValue=translated;
+    if(node.nodeValue!==translated){uiTranslatingNodes.add(node);node.nodeValue=translated;}
   });
   if(root.nodeType===Node.ELEMENT_NODE || root===document){
     const elements=root===document?[...document.querySelectorAll("[placeholder],[aria-label],[title]")]:[root,...root.querySelectorAll?.("[placeholder],[aria-label],[title]")||[]];
     elements.forEach(element=>["placeholder","aria-label","title"].forEach(attribute=>{
       const value=element.getAttribute(attribute);
       if(value===null)return;
-      const key="__tabisuruOriginal_"+attribute;
-      if(!element.dataset[key]) element.dataset[key]=value;
-      const original=element.dataset[key];
+      let originals=uiAttributeOriginals.get(element);
+      if(!originals){originals={};uiAttributeOriginals.set(element,originals);}
+      if(!(attribute in originals)) originals[attribute]=value;
+      const original=originals[attribute];
       const translated=state.language==="en"?translateUiValue(original):original;
       if(value!==translated)element.setAttribute(attribute,translated);
     }));
@@ -423,18 +426,24 @@ const languageObserver=new MutationObserver(records=>{
   if(languageObserverBusy)return;
   languageObserverBusy=true;
   records.forEach(record=>{
+    if(record.type==="characterData"){
+      const node=record.target;
+      if(uiTranslatingNodes.has(node)){uiTranslatingNodes.delete(node);return;}
+      uiTextOriginals.set(node,node.nodeValue);
+      const translated=state.language==="en"?translateUiValue(node.nodeValue):node.nodeValue;
+      if(node.nodeValue!==translated){uiTranslatingNodes.add(node);node.nodeValue=translated;}
+    }
     record.addedNodes?.forEach(node=>{
       if(node.nodeType===Node.TEXT_NODE){
-        if(!uiTextOriginals.has(node))uiTextOriginals.set(node,node.nodeValue);
-        const original=uiTextOriginals.get(node);
-        const translated=state.language==="en"?translateUiValue(original):original;
-        if(node.nodeValue!==translated)node.nodeValue=translated;
+        uiTextOriginals.set(node,node.nodeValue);
+        const translated=state.language==="en"?translateUiValue(node.nodeValue):node.nodeValue;
+        if(node.nodeValue!==translated){uiTranslatingNodes.add(node);node.nodeValue=translated;}
       }else if(node.nodeType===Node.ELEMENT_NODE)translateUiDom(node);
     });
   });
   languageObserverBusy=false;
 });
-languageObserver.observe(document.body,{childList:true,subtree:true});
+languageObserver.observe(document.body,{childList:true,characterData:true,subtree:true});
 function applyLanguage() {
   document.documentElement.lang = state.language;
   document.querySelectorAll("[data-i18n]").forEach((element) => {
