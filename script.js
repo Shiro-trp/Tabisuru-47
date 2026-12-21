@@ -787,8 +787,8 @@ function translateUiDom(root=document) {
     if(node.nodeValue!==translated){uiTranslatingNodes.add(node);node.nodeValue=translated;}
   });
   if(root.nodeType===Node.ELEMENT_NODE || root===document){
-    const elements=root===document?[...document.querySelectorAll("[placeholder],[aria-label],[title]")]:[root,...root.querySelectorAll?.("[placeholder],[aria-label],[title]")||[]];
-    elements.forEach(element=>["placeholder","aria-label","title"].forEach(attribute=>{
+    const elements=root===document?[...document.querySelectorAll("[placeholder],[aria-label],[title]")]:[root,...root.querySelectorAll?.("[placeholder],[aria-label],[title],meta[name=\"description\"],meta[name=\"apple-mobile-web-app-title\"]")||[]];
+    elements.forEach(element=>["placeholder","aria-label","title","content"].forEach(attribute=>{
       const value=element.getAttribute(attribute);
       if(value===null)return;
       let originals=uiAttributeOriginals.get(element);
