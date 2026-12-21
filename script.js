@@ -2577,10 +2577,19 @@ function getPassFareAdjustment(service,fromIndex,toIndex,baseFare,surcharge=0){
 function prefecturePassLabel(pref){return pref+"ワンデーパス";}
 function getPassPurchaseOptions(){
  const n=getCurrentNode();if(!n)return {jr:[],prefecture:[]};
- const fastestStops=new Set(transportServices.filter(service=>serviceMode(service)==="shinkansen"&&/のぞみ|みずほ|かがやき|はやぶさ/.test(String(service.name||""))).flatMap(service=>service.stops||[]));
+ const fastestServices=transportServices.filter(service=>serviceMode(service)==="shinkansen"&&/のぞみ|みずほ|かがやき|はやぶさ/.test(String(service.name||""))&&service.stops?.includes(n.id));
+ const fastestStops=new Set(fastestServices.flatMap(service=>service.stops||[]));
  const majorStations=new Set(["東京駅","新宿駅","上野駅","品川駅","大宮駅","前橋駅","仙台駅","新潟駅","長野駅","金沢駅","名古屋駅","京都駅","新大阪駅","岡山駅","広島駅","博多駅","熊本駅","鹿児島中央駅","札幌駅"]);
  const isCapital=!!PREFECTURAL_CAPITALS[n.prefecture]&&String(n.city||"").includes(PREFECTURAL_CAPITALS[n.prefecture]);
- const jr=passCatalog.jrPasses.filter(p=>p.purchaseNodeIds.includes(n.id)||(n.type==="station"&&String(n.operator||"").includes(p.company)&&(fastestStops.has(n.id)||(n.lines||[]).length>=3||isCapital||majorStations.has(n.name))));
+ const companyByPrefecture={"北海道":"JR北海道","青森県":"JR東日本","岩手県":"JR東日本","宮城県":"JR東日本","秋田県":"JR東日本","山形県":"JR東日本","福島県":"JR東日本","茨城県":"JR東日本","栃木県":"JR東日本","群馬県":"JR東日本","埼玉県":"JR東日本","千葉県":"JR東日本","東京都":"JR東日本","神奈川県":"JR東日本","新潟県":"JR東日本","長野県":"JR東日本","富山県":"JR西日本","石川県":"JR西日本","福井県":"JR西日本","山梨県":"JR東日本","岐阜県":"JR東海","静岡県":"JR東海","愛知県":"JR東海","三重県":"JR東海","滋賀県":"JR西日本","京都府":"JR西日本","大阪府":"JR西日本","兵庫県":"JR西日本","奈良県":"JR西日本","和歌山県":"JR西日本","鳥取県":"JR西日本","島根県":"JR西日本","岡山県":"JR西日本","広島県":"JR西日本","山口県":"JR西日本","徳島県":"JR四国","香川県":"JR四国","愛媛県":"JR四国","高知県":"JR四国","福岡県":"JR九州","佐賀県":"JR九州","長崎県":"JR九州","熊本県":"JR九州","大分県":"JR九州","宮崎県":"JR九州","鹿児島県":"JR九州","沖縄県":""};
+ const saleCompanies=new Set([companyByPrefecture[n.prefecture]].filter(Boolean));
+ if(fastestServices.some(service=>service.routeId==="tokaido-sanyo-shinkansen-full")){
+  if(["東京都","神奈川県","静岡県","愛知県","岐阜県","三重県"].includes(n.prefecture))saleCompanies.add("JR東海");
+  if(["京都府","大阪府","兵庫県","岡山県","広島県","山口県","福岡県"].includes(n.prefecture))saleCompanies.add("JR西日本");
+ }
+ if(fastestServices.some(service=>service.routeId==="kyushu-shinkansen-full"))saleCompanies.add("JR九州");
+ if(fastestServices.some(service=>service.routeId==="hokkaido-shinkansen-full"))saleCompanies.add("JR北海道");
+ const jr=passCatalog.jrPasses.filter(p=>p.purchaseNodeIds.includes(n.id)||(n.type==="station"&&saleCompanies.has(p.company)&&(fastestStops.has(n.id)||(n.lines||[]).length>=3||isCapital||majorStations.has(n.name))));
  const largePrefectures=["北海道","岩手県","秋田県","福島県","新潟県","長野県","岐阜県","静岡県","兵庫県","島根県","広島県","鹿児島県","沖縄県"];
  const prefecture=passCatalog.prefecturePasses.filter(p=>p.purchaseNodeId===n.id||(n.type==="station"&&largePrefectures.includes(p.prefecture)&&n.prefecture===p.prefecture));
  return {jr,prefecture};
