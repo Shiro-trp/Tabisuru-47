@@ -1819,7 +1819,7 @@ function renderStationDeparturePreview(){
  const services=getTimetableServices().filter(service=>["rail","shinkansen"].includes(serviceMode(service))&&service.stops?.includes(current.id));
  const dayEnd=getTrainServiceDisplayEnd(current,services);
  const closed=isTrainServiceClosedToday(current,services);
- const rows=services.map(service=>{
+ const rows=closed?[]:services.map(service=>{
   const from=service.stops.indexOf(current.id);if(from<0||from>=service.stops.length-1)return null;
   const next=getNextDeparture(service,from,demoGame.minutes,dayEnd);if(!next)return null;
   const destination=transportNodes.find(node=>node.id===service.stops[service.stops.length-1]);
@@ -2759,7 +2759,9 @@ function isWithinCoupledSection(service,fromIndex) {
 }
 function renderDetailedTimetable(){
  const current=getCurrentNode();if(!current){renderTimetable();return;}
- const services=getTimetableServices().filter(s=>s.stops?.includes(current.id)),groups=new Map(),dayEnd=getTrainServiceDisplayEnd(current,services);
+ const allServices=getTimetableServices();
+ if(isTrainServiceClosedToday(current,allServices)){renderGameFrame("駅・交通拠点の発車案内",'<div class="game-panel train-closed-notice"><strong>本日の列車は終了しました</strong><p class="muted">始発列車の1時間前から時刻表と移動が利用できます。</p></div>');return;}
+ const services=allServices.filter(s=>s.stops?.includes(current.id)),groups=new Map(),dayEnd=getTrainServiceDisplayEnd(current,services);
  // 在来線は路線系統ごとに上下ホームを分ける。特急は走行する在来線系統のホームを共用する。
  const platformLineAliases={
   "limited-azusa-route":"chuo-kanto","limited-hitachi-route":"tokyo-ueno-tokyo",
