@@ -279,18 +279,8 @@ const uiTextEn = {
   "ここに決定":"Select This Location",
   "開始地点はランダム、または駅・港・空港から選べます。":"Choose a random starting point or select a station, port, or airport.",
   "本日の公共交通機関は終了しました":"Public transport has finished for today",
-  "待ち時間を過ごす":"Spend Time Waiting",
-  "選択画面で時間を進めて、次の列車を待つことができます。":"Advance time here while waiting for the next departure.",
-  "進める時間":"Time to Advance",
-  "時間を進める":"Advance Time",
-  "↑ 簡易表示":"↑ Compact View",
-  "↓ 全列車を表示":"↓ Show All Departures",
-  "乗車できるのは、全路線の中で最も早く発車する1本だけです。後続列車は時刻確認用です。":"Only the earliest departure across all routes can be boarded. Later trains are shown for reference.",
-  "ほか ":"More: ",
   "降車駅":"Get off at",
   "この列車に乗る":"Board This Train",
-  "全列車を表示":"Show All Departures",
-  "簡易表示":"Compact View",
   "公共交通機関に乗る":"Take Public Transport",
   "時刻表":"Timetable",
   "乗換案内":"Route Search",
@@ -2996,11 +2986,17 @@ function renderBoardingScreen(selectedMode=null){
   const destinations=first.service.stops.slice(from+1,to+1).map((id,index)=>({node:transportNodes.find(node=>node.id===id),index:from+index+1})).filter(entry=>entry.node);
   const estimate=travelEstimate(first.service,from,to);
   const destinationOptions=destinations.map(entry=>'<option value="'+entry.index+'">'+escapeGameText(entry.node.name)+'</option>').join("");
-  const directionTarget=transportNodes.find(node=>node.id===first.service.stops[first.service.stops.length-1]);
+  const directionSequences=group.items.map(item=>item.service.stops.slice(item.fromIndex+1));
+  let commonDirectionStops=directionSequences[0]||[];
+  for(let stopIndex=0;stopIndex<commonDirectionStops.length;stopIndex++){
+   if(!directionSequences.every(sequence=>sequence[stopIndex]===commonDirectionStops[stopIndex])){commonDirectionStops=commonDirectionStops.slice(0,stopIndex);break;}
+  }
+  const directionTarget=transportNodes.find(node=>node.id===(commonDirectionStops.at(-1)||first.service.stops[first.service.stops.length-1]));
   const directionLabel=state.language==="en"?"Toward "+escapeGameText(directionTarget?.name||first.terminal?.name||"") : escapeGameText((directionTarget?.name||first.terminal?.name||"この方面").replace(/駅$/,"")+"方面");
   const trainName=first.service.displayName||serviceKindLabel(first.service.kind,first.service);
+  const waitLabel=state.language==="en"?"Wait for this train · "+first.waitMinutes+" min":"この列車まで待つ（約"+first.waitMinutes+"分）";
   const waitButton=first.waitMinutes>0
-   ?'<button class="game-outline-button line-departure-wait" data-boarding-wait="'+journeyIndex+'">この列車まで待つ（約'+first.waitMinutes+'分）</button>'
+   ?'<button class="game-outline-button line-departure-wait" data-boarding-wait="'+journeyIndex+'">'+escapeGameText(waitLabel)+'</button>'
    :'<span class="line-departure-ready">まもなく発車</span>';
   const main='<div class="line-departure-item is-boardable"><div class="line-departure-main"><strong class="line-departure-time">'+formatClock(first.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(first.service.kind,first.service)+'">'+escapeGameText(serviceKindLabel(first.service.kind,first.service))+'</span><span class="line-departure-train">'+escapeGameText(trainName)+'</span><span class="line-departure-destination">行先 '+escapeGameText(first.terminal?.name||"")+'</span></div><div class="line-departure-action"><label for="boarding-destination-'+journeyIndex+'">降車駅</label><select class="route-destination-select" id="boarding-destination-'+journeyIndex+'">'+destinationOptions+'</select><button class="route-select" data-boarding-journey="'+journeyIndex+'">この列車に乗る</button><small>所要 約'+estimate.minutes+'分 · ¥'+estimate.fare.toLocaleString("ja-JP")+'</small></div><div class="line-departure-wait-row">'+waitButton+'</div></div>';
   const later=group.items.slice(1).map((item,index)=>'<div class="line-departure-next"><span>'+(index===0?"次発":"次々発")+'</span><strong>'+formatClock(item.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(item.service.kind,item.service)+'">'+escapeGameText(serviceKindLabel(item.service.kind,item.service))+'</span></div>').join("");
