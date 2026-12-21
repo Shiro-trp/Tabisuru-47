@@ -1375,3 +1375,95 @@ input, select, textarea { max-width: 100%; }
     text-align: right;
   }
 }
+
+
+/* v0.7.8 — consistent desktop layouts for core gameplay screens */
+@media (min-width: 900px) {
+  .sub-content:has(.station-hero),
+  .sub-content:has(.town-hero),
+  .sub-content:has(.boarding-service-card),
+  .sub-content:has(.transport-mode-grid),
+  .sub-content:has(.transfer-search-panel),
+  .sub-content:has(.route-list) {
+    width: min(100%, 1320px);
+  }
+
+  /* Station hub: location and status side by side, actions below. */
+  .sub-content:has(.station-hero) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);
+    align-items: start;
+    gap: 14px 18px;
+  }
+  .sub-content:has(.station-hero) > .station-hero { grid-column: 1; grid-row: 1; }
+  .sub-content:has(.station-hero) > .travel-status { grid-column: 2; grid-row: 1; align-self: stretch; }
+  .sub-content:has(.station-hero) > .flag-hub-panel,
+  .sub-content:has(.station-hero) > .score-attack-panel,
+  .sub-content:has(.station-hero) > .planned-route-panel,
+  .sub-content:has(.station-hero) > .station-primary-actions,
+  .sub-content:has(.station-hero) > .game-action-grid {
+    grid-column: 1 / -1;
+  }
+  .sub-content:has(.station-hero) > .station-hero { margin: 0; min-height: 210px; }
+  .sub-content:has(.station-hero) .station-hero-fixed,
+  .sub-content:has(.station-hero) .station-hero-fixed .station-overlay { min-height: 210px; height: 100%; }
+  .sub-content:has(.station-hero) > .travel-status { grid-template-columns: 1fr; gap: 8px; margin: 0; }
+  .sub-content:has(.station-hero) > .travel-status > div { justify-content: center; min-height: 58px; padding: 12px 18px; }
+  .sub-content:has(.station-hero) > .station-primary-actions { grid-template-columns: minmax(240px, 1.5fr) repeat(2, minmax(150px, .7fr)); }
+  .sub-content:has(.station-hero) > .game-action-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .sub-content:has(.station-hero) .game-action-card { min-height: 118px; padding: 18px; }
+
+  /* Town: keep context panels compact and give facilities a readable grid. */
+  .sub-content:has(.town-hero) { width: min(100%, 1440px); }
+  .sub-content:has(.town-hero) > .town-hero,
+  .sub-content:has(.town-hero) > .town-game-topbar,
+  .sub-content:has(.town-hero) > .travel-status,
+  .sub-content:has(.town-hero) > .stamp-notice-overlay,
+  .sub-content:has(.town-hero) > .town-heading,
+  .sub-content:has(.town-hero) > .town-tabs,
+  .sub-content:has(.town-hero) > .seasonal-notice,
+  .sub-content:has(.town-hero) > .place-list {
+    width: 100%;
+  }
+  .sub-content:has(.town-hero) > .town-hero { padding: 22px 28px; }
+  .sub-content:has(.town-hero) > .town-hero h1 { font-size: 30px; }
+  .sub-content:has(.town-hero) > .game-panel { min-width: 0; }
+  .sub-content:has(.town-hero) > .game-panel:has(ul),
+  .sub-content:has(.town-hero) > .game-panel:has(+ .travel-status) { max-height: 230px; overflow-y: auto; }
+  .sub-content:has(.town-hero) > .place-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .sub-content:has(.town-hero) .place-card { min-height: 150px; grid-template-columns: 46px minmax(0, 1fr) auto; padding: 15px; }
+  .sub-content:has(.town-hero) .place-info p { line-height: 1.55; }
+
+  /* Transport mode picker and departures. */
+  .sub-content:has(.transport-mode-grid) .transport-mode-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .sub-content:has(.transport-mode-grid) .transport-mode-choice { min-height: 92px; justify-content: flex-start; padding: 18px; }
+  .sub-content:has(.boarding-service-card) .transport-mode-tabs { flex-wrap: wrap; overflow: visible; }
+  .sub-content:has(.boarding-service-card) .transport-mode-tabs .transport-mode-choice { min-width: 150px; }
+  .sub-content:has(.boarding-service-card) .route-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 14px; }
+  .sub-content:has(.boarding-service-card) .boarding-service-card { display: flex; flex-direction: column; margin: 0; padding: 18px; }
+  .sub-content:has(.boarding-service-card) .boarding-service-card .route-select { margin-top: auto; min-height: 42px; }
+  .sub-content:has(.boarding-service-card) .boarding-service-card .route-destination-select { min-height: 42px; }
+
+  .sub-content:has(.transfer-search-panel) #transfer-results .route-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sub-content:has(.transfer-search-panel) #transfer-results > .game-panel { margin-top: 14px; }
+  .sub-content:has(.transport-map-choices) .transport-map-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sub-content:has(.transport-map-choices) .transport-map-choice { min-height: 130px; padding: 22px; }
+}
+
+@media (min-width: 1280px) {
+  .sub-content:has(.town-hero) > .place-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sub-content:has(.boarding-service-card) .route-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sub-content:has(.station-hero) > .game-action-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sub-content:has(.transport-mode-grid) .transport-mode-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+@media (max-width: 899px) {
+  .sub-content:has(.station-hero),
+  .sub-content:has(.town-hero),
+  .sub-content:has(.boarding-service-card),
+  .sub-content:has(.transport-mode-grid),
+  .sub-content:has(.transfer-search-panel),
+  .sub-content:has(.route-list) {
+    display: block;
+  }
+}
