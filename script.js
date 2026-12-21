@@ -279,6 +279,18 @@ const uiTextEn = {
   "ここに決定":"Select This Location",
   "開始地点はランダム、または駅・港・空港から選べます。":"Choose a random starting point or select a station, port, or airport.",
   "本日の公共交通機関は終了しました":"Public transport has finished for today",
+  "待ち時間を過ごす":"Spend Time Waiting",
+  "選択画面で時間を進めて、次の列車を待つことができます。":"Advance time here while waiting for the next departure.",
+  "進める時間":"Time to Advance",
+  "時間を進める":"Advance Time",
+  "↑ 簡易表示":"↑ Compact View",
+  "↓ 全列車を表示":"↓ Show All Departures",
+  "乗車できるのは、全路線の中で最も早く発車する1本だけです。後続列車は時刻確認用です。":"Only the earliest departure across all routes can be boarded. Later trains are shown for reference.",
+  "ほか ":"More: ",
+  "降車駅":"Get off at",
+  "この列車に乗る":"Board This Train",
+  "全列車を表示":"Show All Departures",
+  "簡易表示":"Compact View",
   "公共交通機関に乗る":"Take Public Transport",
   "時刻表":"Timetable",
   "乗換案内":"Route Search",
@@ -1814,27 +1826,11 @@ function getHubSceneryClass(station){
  const urban=(station.lines||[]).length>=3||/東京|大阪|名古屋|横浜|札幌|仙台|福岡|京都|神戸|広島|新潟/.test(station.city||"");
  return urban?"scenery-urban":"scenery-rural";
 }
-function renderStationDeparturePreview(){
- const current=getCurrentNode();if(!current)return "";
- const services=getTimetableServices().filter(service=>["rail","shinkansen"].includes(serviceMode(service))&&service.stops?.includes(current.id));
- const dayEnd=getTrainServiceDisplayEnd(current,services);
- const closed=isTrainServiceClosedToday(current,services);
- const rows=closed?[]:services.map(service=>{
-  const from=service.stops.indexOf(current.id);if(from<0||from>=service.stops.length-1)return null;
-  const next=getNextDeparture(service,from,demoGame.minutes,dayEnd);if(!next)return null;
-  const destination=transportNodes.find(node=>node.id===service.stops[service.stops.length-1]);
-  return {service,departure:next.departure,destination};
- }).filter(Boolean).sort((a,b)=>a.departure-b.departure).slice(0,3);
- const body=rows.length
-  ?'<div class="station-board-columns" aria-hidden="true"><span>発車時刻</span><span>列車・種別</span><span>行先</span></div><div class="station-departure-rows">'+rows.map(item=>'<div class="station-departure-row"><strong class="board-time">'+formatClock(item.departure)+'</strong><span class="board-train"><b>'+escapeGameText(item.service.name)+'</b><small>'+escapeGameText(serviceKindLabel(item.service.kind,item.service))+'</small></span><span class="board-destination">'+escapeGameText(item.destination?.name||"")+'</span></div>').join("")+'</div>'
-  :'<div class="station-board-empty"><span class="board-status-dot"></span><strong>'+(closed?'本日の列車は終了しました':'現在、発車する列車はありません')+'</strong><small>'+(closed?'翌日の始発列車の1時間前からご利用いただけます':'次の列車をご確認ください')+'</small></div>';
- return '<section class="station-departure-preview" aria-label="駅の発車案内"><div class="station-departure-heading"><div><span class="board-kicker">DEPARTURES</span><strong>発車案内</strong></div><span class="board-clock"><i class="board-live-dot"></i>'+gameTime()+' 現在</span></div><div class="station-departure-display">'+body+'</div><div class="station-board-footer"><span>ご乗車の際は発車時刻をご確認ください</span><span>TRAIN INFORMATION</span></div></section>';
-}
 function renderStationScreen(){
  const s=demoGame.station;
  const hasTransportToday=getStationTransportModes().length>0;
  const trainsClosed=isTrainServiceClosedToday(getCurrentNode(),getTimetableServices());
- showSubScreen('<div class="station-hero station-hero-fixed '+getHubSceneryClass(s)+'"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><h1>'+escapeGameText(s.name)+'</h1><p>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</p><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div>'+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+renderThemeStampNotice()+renderPlannedRoutePanel()+renderStationDeparturePreview()+
+ showSubScreen('<div class="station-hero station-hero-fixed '+getHubSceneryClass(s)+'"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><h1>'+escapeGameText(s.name)+'</h1><p>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</p><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div>'+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+renderThemeStampNotice()+renderPlannedRoutePanel()+
  '<div class="station-primary-actions"><button class="game-main-button" id="open-boarding" '+(hasTransportToday?'':'disabled')+'>'+gameIcon("train",19)+' '+(hasTransportToday?'公共交通機関に乗る':trainsClosed?'本日の列車は終了しました':'本日の公共交通機関は終了しました')+'</button><button class="game-outline-button" id="open-timetable">時刻表</button><button class="game-outline-button" id="open-transfer-guide">乗換案内</button></div>'+
  '<div class="game-action-grid"><button class="game-action-card" id="open-passes"><strong>フリーパス</strong><span>乗り放題パスを購入・確認</span></button><button class="game-action-card" id="open-map">'+gameIcon("map",25)+'<strong>全国マップ</strong><span>路線と都市のつながり</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",25)+'<strong>街へ行く</strong><span>'+escapeGameText(s.city)+'を観光する</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",25)+'<strong>旅の記録</strong><span>これまでの旅を確認</span></button><button class="game-action-card" id="open-stamp-rally">'+gameIcon("gift",25)+'<strong>スタンプラリー</strong><span>全国47都道府県のスタンプを集めよう</span></button><button class="game-action-card" id="open-rest">'+gameIcon("heart",25)+'<strong>休憩する</strong><span>拠点で時間を過ごす</span></button><button class="game-action-card" id="open-souvenir-collection">'+gameIcon("gift",25)+'<strong>お土産図鑑</strong><span>集めたお土産を確認</span></button><button class="game-action-card taxi-action-card" id="call-taxi">'+gameIcon("taxi",25)+'<strong>タクシーを呼ぶ</strong><span>50km圏内の拠点へ</span></button></div>');
  $("#stamp-notice-close")?.addEventListener("click",()=>$("#stamp-notice-overlay")?.remove());
@@ -2765,19 +2761,84 @@ function getStationTransportModes(){
   })
  );
 }
-function renderBoardingScreen(selectedMode=null){
+function renderBoardingScreen(selectedMode=null,compact=false){
  const modes=getStationTransportModes(),buttons=modes.map(type=>'<button class="transport-mode-choice '+(selectedMode===type?'is-selected':'')+'" data-transport-mode="'+type+'">'+gameIcon(transportModeIcon(type),24)+'<strong>'+serviceModeLabel(type)+'</strong></button>').join("");
  if(!modes.length){
   renderGameFrame("公共交通機関に乗る",'<div class="game-panel"><p>本日の公共交通機関はすべて終了しました。</p><p class="muted">翌日の始発便は表示されません。翌朝まで休むか、タクシーなどを利用してください。</p></div>',"駅に戻る",renderStationScreen);
   return;
  }
- if(!selectedMode||!modes.includes(selectedMode)){renderGameFrame("公共交通機関に乗る",'<p class="game-lead">本日利用できる交通機関を選択してください。</p><div class="transport-mode-grid">'+buttons+'</div>');document.querySelectorAll("[data-transport-mode]").forEach(b=>b.addEventListener("click",()=>renderBoardingScreen(b.dataset.transportMode)));return;}
- const current=getCurrentNode(),allServices=getTimetableServices(),dayEnd=getTrainServiceDisplayEnd(current,allServices),services=allServices.filter(s=>serviceMode(s)===selectedMode&&s.stops?.includes(current.id)).sort((a,b)=>{const ai=a.stops.indexOf(current.id),bi=b.stops.indexOf(current.id);return (getNextDeparture(a,ai,demoGame.minutes,dayEnd)?.departure??Infinity)-(getNextDeparture(b,bi,demoGame.minutes,dayEnd)?.departure??Infinity);}),journeys=[];let cards="";
- services.forEach(service=>{const fromIndex=service.stops.indexOf(current.id);if(fromIndex<0||fromIndex>=service.stops.length-1)return;const next=getNextDeparture(service,fromIndex,demoGame.minutes,dayEnd);if(!next)return;const maxIndex=getMaxServiceStopIndex(service,fromIndex,next.departure);if(maxIndex<=fromIndex)return;const dests=service.stops.slice(fromIndex+1,maxIndex+1).map((id,i)=>({node:transportNodes.find(n=>n.id===id),index:fromIndex+i+1})).filter(x=>x.node);if(!dests.length)return;const j=journeys.push({service,fromIndex,...next,maxIndex})-1,est=travelEstimate(service,fromIndex,maxIndex),terminal=transportNodes.find(n=>n.id===service.stops[maxIndex]),options=dests.map(x=>'<option value="'+x.index+'">'+escapeGameText(x.node.name)+'</option>').join("");cards+='<article class="route-card boarding-service-card"><div class="route-card-head"><div><span class="service-kind-badge kind-'+serviceBadgeClass(service.kind,service)+'">'+escapeGameText(serviceKindLabel(service.kind,service))+'</span><h2>'+escapeGameText(service.name)+'</h2><p>'+escapeGameText(transportRoutes.find(r=>r.id===service.routeId)?.name||"")+'</p></div><div class="next-time"><strong>'+formatClock(next.departure)+'</strong><span>次の発車</span></div></div><div class="route-meta"><span>行先 '+escapeGameText(terminal?.name||"")+'</span><span>約'+est.minutes+'分</span><span>¥'+est.fare.toLocaleString("ja-JP")+'</span></div><label class="route-destination-label" for="boarding-destination-'+j+'">降車する駅・地点</label><select class="route-destination-select" id="boarding-destination-'+j+'">'+options+'</select><button class="route-select" data-boarding-journey="'+j+'">この便に乗る</button></article>';});
- const emptyMessage=["rail","shinkansen"].includes(selectedMode)&&isTrainServiceClosedToday(current,services)?"本日の列車は終了しました":"現在の時刻以降に利用できる便がありません。";
-  const body='<div class="transport-mode-tabs">'+buttons+'</div><p class="game-lead">'+escapeGameText(current?.name||demoGame.station.name)+'から出発する'+serviceModeLabel(selectedMode)+'の便</p>'+(cards?'<div class="route-list">'+cards+'</div>':'<div class="game-panel"><p>'+emptyMessage+'</p></div>');
- renderGameFrame("公共交通機関に乗る",body,"交通機関を選び直す",()=>renderBoardingScreen());document.querySelectorAll("[data-transport-mode]").forEach(b=>b.addEventListener("click",()=>renderBoardingScreen(b.dataset.transportMode)));
- document.querySelectorAll("[data-boarding-journey]").forEach(b=>b.addEventListener("click",()=>{const j=journeys[Number(b.dataset.boardingJourney)],sel=document.getElementById("boarding-destination-"+b.dataset.boardingJourney),to=Number(sel?.value),node=transportNodes.find(n=>n.id===j?.service.stops[to]);if(!j||!node||to>j.maxIndex)return;confirmJourney({service:j.service,destination:node,fromIndex:j.fromIndex,toIndex:to,...travelEstimate(j.service,j.fromIndex,to),departure:j.departure,waitMinutes:j.waitMinutes,interval:serviceIntervalMinutes(j.service,j.fromIndex)});}));
+ if(!selectedMode||!modes.includes(selectedMode)){
+  renderGameFrame("公共交通機関に乗る",'<p class="game-lead">本日利用できる交通機関を選択してください。</p><div class="transport-mode-grid">'+buttons+'</div>');
+  document.querySelectorAll("[data-transport-mode]").forEach(b=>b.addEventListener("click",()=>renderBoardingScreen(b.dataset.transportMode)));
+  return;
+ }
+ const current=getCurrentNode(),allServices=getTimetableServices(),dayEnd=getTrainServiceDisplayEnd(current,allServices);
+ const groups=new Map(),journeys=[];
+ allServices.filter(service=>serviceMode(service)===selectedMode&&service.stops?.includes(current.id)).forEach(service=>{
+  const fromIndex=service.stops.indexOf(current.id);
+  if(fromIndex<0||fromIndex>=service.stops.length-1)return;
+  const route=transportRoutes.find(item=>item.id===service.routeId);
+  const groupKey=String(service.routeId||service.id)+":"+serviceDirection(service);
+  if(!groups.has(groupKey))groups.set(groupKey,{key:groupKey,name:route?.name||service.name,direction:serviceDirection(service),items:[]});
+  let cursor=demoGame.minutes;
+  for(let count=0;count<3;count++){
+   const next=getNextDeparture(service,fromIndex,cursor,dayEnd);
+   if(!next)break;
+   const maxIndex=getMaxServiceStopIndex(service,fromIndex,next.departure);
+   if(maxIndex>fromIndex){
+    const terminal=transportNodes.find(node=>node.id===service.stops[maxIndex]);
+    const item={service,fromIndex,...next,maxIndex,terminal,routeName:route?.name||service.name,groupKey};
+    groups.get(groupKey).items.push(item);
+    journeys.push(item);
+   }
+   cursor=next.departure+1;
+  }
+ });
+ const compare=(a,b)=>a.departure-b.departure||String(a.service.name).localeCompare(String(b.service.name),"ja");
+ groups.forEach(group=>{
+  const seen=new Set();
+  group.items=group.items.sort(compare).filter(item=>{
+   const key=item.departure+":"+item.service.id;
+   if(seen.has(key))return false;
+   seen.add(key);return true;
+  }).slice(0,3);
+ });
+ const orderedGroups=[...groups.values()].filter(group=>group.items.length).sort((a,b)=>compare(a.items[0],b.items[0]));
+ journeys.sort(compare);
+ const earliest=journeys[0]||null;
+ const earliestKey=earliest?earliest.departure+":"+earliest.service.id:null;
+ let journeyIndex=-1;
+ const groupCards=orderedGroups.map(group=>{
+  const rows=(compact?group.items.slice(0,1):group.items).map(item=>{
+   const isBoardable=!!earliest&&item.departure+":"+item.service.id===earliestKey;
+   const j=isBoardable?(journeyIndex=journeys.indexOf(item),journeyIndex):-1;
+   const from=item.fromIndex,to=item.maxIndex;
+   const destinations=item.service.stops.slice(from+1,to+1).map((id,index)=>({node:transportNodes.find(node=>node.id===id),index:from+index+1})).filter(entry=>entry.node);
+   const estimate=travelEstimate(item.service,from,to);
+   const destinationOptions=destinations.map(entry=>'<option value="'+entry.index+'">'+escapeGameText(entry.node.name)+'</option>').join("");
+   return '<div class="line-departure-item '+(isBoardable?'is-boardable':'')+'"><div class="line-departure-main"><strong class="line-departure-time">'+formatClock(item.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(item.service.kind,item.service)+'">'+escapeGameText(serviceKindLabel(item.service.kind,item.service))+'</span><span class="line-departure-train">'+escapeGameText(item.service.name)+'</span><span class="line-departure-destination">行先 '+escapeGameText(item.terminal?.name||"")+'</span></div>'+(isBoardable?'<div class="line-departure-action"><label for="boarding-destination-'+j+'">降車駅</label><select class="route-destination-select" id="boarding-destination-'+j+'">'+destinationOptions+'</select><button class="route-select" data-boarding-journey="'+j+'">この列車に乗る</button><small>所要 約'+estimate.minutes+'分 · ¥'+estimate.fare.toLocaleString("ja-JP")+'</small></div>':'')+'</div>';
+  }).join("");
+  const hiddenCount=group.items.length-1;
+  return '<section class="line-departure-group"><header><strong>'+escapeGameText(group.name)+'</strong><span>'+(group.direction==="out"?"下り・方面A":"上り・方面B")+'</span></header>'+rows+(compact&&hiddenCount>0?'<p class="line-departure-more">ほか '+hiddenCount+' 本の列車</p>':"")+'</section>';
+ }).join("");
+ const emptyMessage=["rail","shinkansen"].includes(selectedMode)&&isTrainServiceClosedToday(current,allServices)?"本日の列車は終了しました":"現在の時刻以降に利用できる便がありません。";
+ const waitPanel='<section class="boarding-wait-panel"><div><strong>待ち時間を過ごす</strong><p>選択画面で時間を進めて、次の列車を待つことができます。</p></div><div class="boarding-wait-controls"><label for="boarding-wait-choice">進める時間</label><select id="boarding-wait-choice"><option value="5">5分</option><option value="10" selected>10分</option><option value="15">15分</option><option value="30">30分</option><option value="60">1時間</option><option value="120">2時間</option></select><button class="game-outline-button" id="boarding-wait">時間を進める</button></div></section>';
+ const body='<div class="transport-mode-tabs">'+buttons+'</div><div class="boarding-list-heading"><p class="game-lead">'+escapeGameText(current?.name||demoGame.station.name)+' 発 · '+serviceModeLabel(selectedMode)+'</p><button type="button" class="game-quiet-button boarding-compact-toggle" id="boarding-compact-toggle">'+(compact?'↓ 全列車を表示':'↑ 簡易表示')+'</button></div>'+waitPanel+(groupCards?'<div class="line-departure-groups">'+groupCards+'</div>':'<div class="game-panel"><p>'+emptyMessage+'</p></div>')+'<p class="muted boarding-ride-note">乗車できるのは、全路線の中で最も早く発車する1本だけです。後続列車は時刻確認用です。</p>';
+ renderGameFrame("公共交通機関に乗る",body,"交通機関を選び直す",()=>renderBoardingScreen());
+ document.querySelectorAll("[data-transport-mode]").forEach(button=>button.addEventListener("click",()=>renderBoardingScreen(button.dataset.transportMode)));
+ $("#boarding-compact-toggle")?.addEventListener("click",()=>renderBoardingScreen(selectedMode,!compact));
+ $("#boarding-wait")?.addEventListener("click",()=>{
+  const minutes=Math.max(1,Number($("#boarding-wait-choice")?.value)||10);
+  advanceGame(minutes,{waitMinutes:minutes});
+  if(demoGame.gameOver)return;
+  saveCurrentTrip();
+  renderBoardingScreen(selectedMode,compact);
+ });
+ document.querySelectorAll("[data-boarding-journey]").forEach(button=>button.addEventListener("click",()=>{
+  const index=Number(button.dataset.boardingJourney),journey=journeys[index],select=document.getElementById("boarding-destination-"+index),to=Number(select?.value),node=transportNodes.find(item=>item.id===journey?.service.stops[to]);
+  if(!journey||!node||to>journey.maxIndex)return;
+  confirmJourney({service:journey.service,destination:node,fromIndex:journey.fromIndex,toIndex:to,...travelEstimate(journey.service,journey.fromIndex,to),departure:journey.departure,waitMinutes:journey.waitMinutes,interval:serviceIntervalMinutes(journey.service,journey.fromIndex)});
+ }));
 }
 function serviceBadgeClass(kind,service=null){const name=String(service?.displayName||"");const map={"のぞみ":"nozomi","ひかり":"hikari","こだま":"kodama","みずほ":"mizuho","さくら":"sakura","つばめ":"tsubame","かもめ":"kamome","とき":"toki","たにがわ":"tanigawa","かがやき":"kagayaki","はくたか":"hakutaka","あさま":"asama","つるぎ":"tsurugi","はやぶさ":"hayabusa","やまびこ":"yamabiko","なすの":"nasuno","こまち":"komachi","つばさ":"tsubasa","あずさ":"azusa","ひたち":"hitachi","ひたち・ときわ":"hitachi","しなの":"shinano","ひだ":"hida","いなほ":"inaho","しらさぎ":"shirasagi","サンダーバード":"thunderbird","南風":"nanpu","しおかぜ":"shiokaze","ソニック":"sonic","にちりん":"nichirin","きりしま":"kirishima","やくも":"yakumo","くろしお":"kuroshio","はしだて":"hashidate","スーパーはくと":"superhakuto","南紀":"nanki","みどり":"midori","リレーかもめ":"relaykamome","伊那路":"inaji","北斗":"hokuto","宗谷":"soya","オホーツク":"okhotsk","カムイ・ライラック":"kamui","成田エクスプレス":"nex","サンライズ瀬戸":"sunrise","サンライズ出雲":"sunrise"};const key=map[name];if(key)return "brand-"+key;if(["limited-express","sleeper-express","shinkansen"].includes(kind))return "express";if(["new-rapid","rapid","rapid-airport"].includes(kind))return "rapid";if(kind==="bus")return "bus";if(kind==="ferry")return "ferry";if(kind==="flight"||kind==="lcc")return "flight";return "local";}
 function isWithinCoupledSection(service,fromIndex) {
