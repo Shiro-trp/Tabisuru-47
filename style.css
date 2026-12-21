@@ -1550,3 +1550,20 @@ body:has(#title-screen:not([hidden])) {
 .station-hero-fixed.scenery-airport .station-track{display:none}
 .pass-shop-intro{padding:10px 12px}.pass-shop-intro p{margin:3px 0}
 @media(max-width:480px){.flag-hub-panel .flag-target-list{grid-template-columns:repeat(2,minmax(0,1fr))}.station-hero-fixed{height:145px;min-height:145px}.station-hero-fixed .station-overlay{min-height:145px}}
+
+
+/* Global game-screen density: preserve readability while reducing vertical scroll */
+.game-topbar{margin-bottom:12px;padding-bottom:10px}
+.game-panel{padding:14px}
+.game-panel p{line-height:1.5}
+.route-list{gap:8px}
+.route-card{padding:12px}
+.route-card h2{font-size:16px}
+.route-meta{margin:9px 0 7px;padding-top:8px}
+.travel-status{gap:6px;margin-bottom:12px}
+.travel-status>div{padding:9px}
+.game-action-grid{gap:8px}
+.game-action-card{min-height:88px;padding:12px;gap:5px}
+.game-action-card strong{font-size:15px}
+.game-footer{margin-top:16px}
+@media(max-width:480px){.game-topbar{gap:8px}.game-clock{font-size:13px}.game-panel{padding:12px}.route-card{padding:10px}.game-action-card{min-height:82px;padding:10px}.game-action-card strong{font-size:14px}}
