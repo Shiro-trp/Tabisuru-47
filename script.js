@@ -2799,20 +2799,27 @@ function isPassActive(p,key=gameDateKey()){return p.type==="jr"?key>=p.validFrom
 function getNodeJrOperators(node){
  return String(node?.operator||"").split(/[・、,/／]/).map(value=>value.trim()).filter(value=>/^JR北海道$|^JR東日本$|^JR東海$|^JR西日本$|^JR四国$|^JR九州$/.test(value));
 }
+function hasKnownTransportOperator(node){
+ const operator=String(node?.operator||"").trim();
+ return !!operator&&!/^(各鉄道事業者|鉄道事業者|観光エリア|観光地|観光・|港湾施設|空港|港湾|施設)/.test(operator);
+}
 function routeHasJrCompany(service,company){
  const route=transportRoutes.find(item=>item.id===service.routeId);
  const routeStops=route?.stops?.length?route.stops:(service.stops||[]);
  const nodes=routeStops.map(id=>transportNodes.find(node=>node.id===id)).filter(Boolean);
  if(nodes.length<2)return false;
- const known=nodes.filter(node=>getNodeJrOperators(node).length>0);
+ const known=nodes.filter(hasKnownTransportOperator);
  if(known.length<2)return false;
  const matching=known.filter(node=>getNodeJrOperators(node).includes(company)).length;
  return matching>=2&&matching/known.length>=0.6;
 }
 function isJrPassCoveredLeg(service,a,b,company){
+ const aKnown=hasKnownTransportOperator(a),bKnown=hasKnownTransportOperator(b);
  const aOperators=getNodeJrOperators(a),bOperators=getNodeJrOperators(b);
- if(aOperators.length&&bOperators.length)return aOperators.includes(company)&&bOperators.includes(company);
- return routeHasJrCompany(service,company)&&(!aOperators.length||aOperators.includes(company))&&(!bOperators.length||bOperators.includes(company));
+ if(aKnown&&!aOperators.includes(company))return false;
+ if(bKnown&&!bOperators.includes(company))return false;
+ if(aKnown&&bKnown)return true;
+ return routeHasJrCompany(service,company);
 }
 function getPassFareAdjustment(service,fromIndex,toIndex,baseFare,surcharge=0){
  const type=serviceMode(service),stopIds=service.stops||[];
