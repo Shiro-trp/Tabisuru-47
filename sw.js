@@ -1,4 +1,4 @@
-const CACHE_NAME = "tabisuru47-shell-v181";
+const CACHE_NAME = "tabisuru47-shell-v182";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -16,6 +16,7 @@ const APP_SHELL = [
   "./assets/icons/train.png",
   "./assets/sounds/bgm/bgm.mp3",
   "./assets/sounds/bgm/titlebgm.mp3",
+  "./assets/sounds/effect/click.mp3",
   "./assets/sounds/effect/train.mp3",
   "./assets/sounds/effect/bus.mp3",
   "./assets/sounds/effect/ferry.mp3",
