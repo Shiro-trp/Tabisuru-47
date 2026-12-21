@@ -560,16 +560,32 @@ Object.assign(uiTextEn, {
   "言語":"Language"
 });
 
+let uiTextEnKeys = Object.keys(uiTextEn).sort((a,b)=>b.length-a.length);
+let englishDictionaryLoaded = false;
+const englishDictionaryReady = fetch("data/i18n-en.json?v=20261221-196")
+  .then(response => { if(!response.ok) throw new Error("English dictionary unavailable"); return response.json(); })
+  .then(dictionary => {
+    Object.assign(uiTextEn, dictionary);
+    uiTextEnKeys = Object.keys(uiTextEn).sort((a,b)=>b.length-a.length);
+    englishDictionaryLoaded = true;
+    if(state.language === "en") {
+      applyLanguage();
+      translateUiDom(document);
+    }
+  })
+  .catch(error => console.warn("English localization data could not be loaded:", error));
+
 const uiTextOriginals = new WeakMap();
 const uiAttributeOriginals = new WeakMap();
 const uiTranslatingNodes = new WeakSet();
 function translateUiValue(value) {
   if (state.language !== "en" || !value) return value;
-  if (Object.prototype.hasOwnProperty.call(uiTextEn,value)) return uiTextEn[value];
-  let translated=value;
-  Object.keys(uiTextEn).sort((a,b)=>b.length-a.length).forEach(source=>{
+  const original=String(value);
+  if (Object.prototype.hasOwnProperty.call(uiTextEn,original)) return uiTextEn[original];
+  let translated=original;
+  for(const source of uiTextEnKeys) {
     if(source.length>=2 && translated.includes(source)) translated=translated.split(source).join(uiTextEn[source]);
-  });
+  }
   return translated;
 }
 function translateUiDom(root=document) {
@@ -1885,7 +1901,8 @@ function renderMissionPanel() {
 }
 function formatClock(total) { const h=Math.floor(total/60)%24,m=total%60; return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0"); }
 function escapeGameText(value) {
-  return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+  const text=state.language==="en"?translateUiValue(String(value??"")):String(value??"");
+  return text.replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 }
 function isYearRoundAttraction(place) {
   if(!place||typeof place!=="object")return false;
