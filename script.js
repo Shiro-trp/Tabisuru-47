@@ -752,7 +752,7 @@ Object.assign(uiTextEn, {
 
 let uiTextEnKeys = Object.keys(uiTextEn).sort((a,b)=>b.length-a.length);
 let englishDictionaryLoaded = false;
-const englishDictionaryReady = fetch("data/i18n-en.json?v=20261221-222")
+const englishDictionaryReady = fetch("data/i18n-en.json?v=20261221-231")
   .then(response => { if(!response.ok) throw new Error("English dictionary unavailable"); return response.json(); })
   .then(dictionary => {
     Object.assign(uiTextEn, dictionary);
@@ -1330,7 +1330,7 @@ const transportServicesReady = fetch("data/transport-services.json?v=20261220-59
   });
 
 let placeDataByNodeId = {};
-const placesDataReady = fetch("data/places.json?v=20261220-30")
+const placesDataReady = fetch("data/places.json?v=20261221-231")
   .then(response => {
     if (!response.ok) throw new Error("施設データを読み込めませんでした");
     return response.json();
@@ -1366,7 +1366,7 @@ function getSouvenirCollection() {
 function saveSouvenirCollection(collection) {
   localStorage.setItem(souvenirCollectionKey,JSON.stringify(collection));
 }
-const souvenirDataReady = fetch("data/souvenirs.json?v=20261220-9")
+const souvenirDataReady = fetch("data/souvenirs.json?v=20261221-231")
   .then(response=>{if(!response.ok)throw new Error("お土産データを読み込めませんでした");return response.json();})
   .then(data=>{souvenirCatalog=data;return data;})
   .catch(error=>{console.warn("お土産データ:",error.message);return souvenirCatalog;});
