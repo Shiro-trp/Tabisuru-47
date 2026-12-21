@@ -1219,3 +1219,124 @@ input, select, textarea { max-width: 100%; }
   flex: 0 0 auto;
   color: #a65d35;
 }
+
+
+/* Desktop map workspace: large map beside a persistent location panel. */
+@media (min-width: 1000px) and (min-height: 620px) {
+  .sub-content:has(#selected-prefecture-map),
+  .sub-content:has(#start-selected-prefecture-map),
+  .sub-content:has(#map-prefecture-detail) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    column-gap: 18px;
+    row-gap: 8px;
+    align-items: stretch;
+    width: min(100%, 1500px);
+    height: calc(100dvh - 84px);
+    max-height: calc(100dvh - 84px);
+    padding: 0 18px 14px;
+  }
+  .sub-content:has(#selected-prefecture-map) > .game-topbar,
+  .sub-content:has(#start-selected-prefecture-map) > .setup-progress,
+  .sub-content:has(#start-selected-prefecture-map) > h1,
+  .sub-content:has(#start-selected-prefecture-map) > p,
+  .sub-content:has(#map-prefecture-detail) > .game-topbar,
+  .sub-content:has(#map-prefecture-detail) > .game-quiet-button,
+  .sub-content:has(#map-prefecture-detail) > .game-lead {
+    grid-column: 1 / -1;
+  }
+  .sub-content:has(#selected-prefecture-map) > .game-quiet-button,
+  .sub-content:has(#start-selected-prefecture-map) > .setup-actions {
+    grid-column: 1 / -1;
+  }
+  .sub-content:has(#selected-prefecture-map) .prefecture-map-wrap,
+  .sub-content:has(#start-selected-prefecture-map) .prefecture-map-wrap,
+  .sub-content:has(#map-prefecture-detail) .prefecture-map-wrap {
+    grid-column: 1;
+    grid-row: 3;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    min-height: 0;
+    margin: 0;
+    padding: 10px;
+  }
+  .sub-content:has(#selected-prefecture-map) #map-node-detail,
+  .sub-content:has(#start-selected-prefecture-map) #start-node-detail,
+  .sub-content:has(#map-prefecture-detail) #map-prefecture-node-detail {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: stretch;
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    min-height: 0;
+    overflow-y: auto;
+    margin: 0;
+    padding: 18px;
+  }
+  .sub-content:has(#selected-prefecture-map) .prefecture-map--detail,
+  .sub-content:has(#start-selected-prefecture-map) .prefecture-map--detail,
+  .sub-content:has(#map-prefecture-detail) .prefecture-map--detail {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+  }
+  .sub-content:has(#selected-prefecture-map) .prefecture-map--detail svg,
+  .sub-content:has(#start-selected-prefecture-map) .prefecture-map--detail svg,
+  .sub-content:has(#map-prefecture-detail) .prefecture-map--detail svg {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: contain;
+  }
+  .sub-content:has(#selected-prefecture-map) .game-footer,
+  .sub-content:has(#map-prefecture-detail) .game-footer {
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
+  .sub-content:has(#start-selected-prefecture-map) .setup-actions {
+    grid-row: 4;
+  }
+  .sub-content:has(#start-selected-prefecture-map) #start-node-detail:empty {
+    display: block;
+    visibility: hidden;
+  }
+  .sub-content:has(#start-selected-prefecture-map) .tokyo-map-switch {
+    flex: 0 0 auto;
+  }
+}
+
+/* Give nationwide maps more breathing room on desktop and keep their aspect ratio. */
+@media (min-width: 1000px) {
+  .sub-content:has(#national-prefecture-map),
+  .sub-content:has(#start-prefecture-map),
+  .sub-content:has(#map-prefecture-picker),
+  .sub-content:has(#national-mode-map) {
+    width: min(100%, 1600px);
+  }
+  .sub-content:has(#national-prefecture-map) .prefecture-map-wrap,
+  .sub-content:has(#start-prefecture-map) .prefecture-map-wrap,
+  .sub-content:has(#map-prefecture-picker) .prefecture-map-wrap,
+  .sub-content:has(#national-mode-map) .prefecture-map-wrap {
+    width: 100%;
+    max-width: none;
+    padding: 14px;
+  }
+  .sub-content:has(#national-prefecture-map) .prefecture-map--national svg,
+  .sub-content:has(#start-prefecture-map) .prefecture-map--national svg,
+  .sub-content:has(#map-prefecture-picker) #map-prefecture-picker svg,
+  .sub-content:has(#national-mode-map) #national-mode-map svg {
+    width: 100%;
+    height: min(74dvh, 900px);
+    max-height: none;
+    object-fit: contain;
+  }
+  .sub-content:has(#national-prefecture-map) .map-node-detail,
+  .sub-content:has(#national-mode-map) .map-node-detail {
+    max-width: 100%;
+    padding: 14px 18px;
+  }
+}
