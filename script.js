@@ -752,7 +752,7 @@ Object.assign(uiTextEn, {
 
 let uiTextEnKeys = Object.keys(uiTextEn).sort((a,b)=>b.length-a.length);
 let englishDictionaryLoaded = false;
-const englishDictionaryReady = fetch("data/i18n-en.json?v=20261221-233")
+const englishDictionaryReady = fetch("data/i18n-en.json?v=20261221-234")
   .then(response => { if(!response.ok) throw new Error("English dictionary unavailable"); return response.json(); })
   .then(dictionary => {
     Object.assign(uiTextEn, dictionary);
@@ -1300,7 +1300,7 @@ let transportServices = [];
 let transportServicesData = {};
 let passCatalog = {version:1,jrPasses:[],prefecturePasses:[]};
 const passCatalogReady = fetch("data/passes.json?v=20261220-2").then(r=>{if(!r.ok)throw new Error("フリーパスデータを読み込めませんでした");return r.json();}).then(data=>{passCatalog=data;return data;}).catch(error=>{console.warn("フリーパス:",error.message);return passCatalog;});
-const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-40")
+const transportNodesReady = fetch("data/transport-nodes.json?v=20261221-41")
   .then(response => {
     if (!response.ok) throw new Error("交通データを読み込めませんでした");
     return response.json();
@@ -1314,7 +1314,7 @@ const transportNodesReady = fetch("data/transport-nodes.json?v=20261220-40")
     console.warn("交通データ:", error.message);
     return [];
   });
-const transportServicesReady = fetch("data/transport-services.json?v=20261220-59")
+const transportServicesReady = fetch("data/transport-services.json?v=20261221-60")
   .then(response => {
     if (!response.ok) throw new Error("運行サービスデータを読み込めませんでした");
     return response.json();
@@ -1330,7 +1330,7 @@ const transportServicesReady = fetch("data/transport-services.json?v=20261220-59
   });
 
 let placeDataByNodeId = {};
-const placesDataReady = fetch("data/places.json?v=20261221-231")
+const placesDataReady = fetch("data/places.json?v=20261221-232")
   .then(response => {
     if (!response.ok) throw new Error("施設データを読み込めませんでした");
     return response.json();
@@ -2352,10 +2352,36 @@ function shinkansenSectionSchedule(service,fromIndex=0) {
   const stationIndex=routeStops.indexOf(stationId);
   return sections.filter(section=>{const a=routeStops.indexOf(section.from),b=routeStops.indexOf(section.to);return stationIndex>=0&&a>=0&&b>=0&&(a<b?stationIndex>=a&&stationIndex<b:stationIndex<=a&&stationIndex>b);}).sort((x,y)=>Math.abs(routeStops.indexOf(x.to)-routeStops.indexOf(x.from))-Math.abs(routeStops.indexOf(y.to)-routeStops.indexOf(y.from)))[0]||null;
 }
+function getTokyoRadialIntervalMinutes(service,fromIndex=0){
+ if(serviceMode(service)!=="rail"||["limited-express","sleeper-express"].includes(service.kind))return 0;
+ const tokyo=transportNodes.find(node=>node.id==="tokyo-sta");
+ if(!tokyo)return 0;
+ const route=transportRoutes.find(item=>item.id===service.routeId);
+ const corridorStops=[...(service.stops||[]),...(route?.stops||[])];
+ const connectedToTokyo=corridorStops.some(id=>{
+  const node=transportNodes.find(item=>item.id===id);
+  return node&&distanceKm(tokyo,node)<=100;
+ });
+ if(!connectedToTokyo)return 0;
+ const stationId=service.stops?.[Math.min(Math.max(0,Number(fromIndex)||0),Math.max(0,(service.stops||[]).length-1))];
+ const station=transportNodes.find(node=>node.id===stationId);
+ if(!station)return 0;
+ const km=distanceKm(tokyo,station);
+ if(km<=25)return 10;
+ if(km<=60)return 15;
+ if(km<=120)return 30;
+ if(km<=250)return 45;
+ if(km<=400)return 60;
+ if(km<=600)return 90;
+ return 120;
+}
 function serviceIntervalMinutes(service,fromIndex=0) {
   const type=serviceMode(service);
   if(type==="shinkansen") {const section=shinkansenSectionSchedule(service,fromIndex),configured=Number(section?.intervalsByType?.[service.shinkansenType]);if(Number.isFinite(configured)&&configured>0)return configured;}
-  if(Number.isFinite(Number(service.intervalMinutes))&&Number(service.intervalMinutes)>0)return Number(service.intervalMinutes);
+  if(Number.isFinite(Number(service.intervalMinutes))&&Number(service.intervalMinutes)>0){
+    const configured=Number(service.intervalMinutes);
+    return Math.max(configured,getTokyoRadialIntervalMinutes(service,fromIndex));
+  }
   const stops=(service.stops||[]).map(id=>transportNodes.find(node=>node.id===id)).filter(Boolean);
   const routeName=transportRoutes.find(route=>route.id===service.routeId)?.name||"";
   const stationLines=(service.stops||[]).map(id=>transportNodes.find(node=>node.id===id)?.lines||[]).flat().join(" ");
