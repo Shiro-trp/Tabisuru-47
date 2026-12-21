@@ -1358,7 +1358,7 @@ const placesDataReady = fetch("data/places.json?v=20261221-232")
 
 let souvenirCatalog = {version:1,prefectures:[],shops:[],items:[]};
 const souvenirCollectionKey = "tabisuru47-souvenir-collection";
-const souvenirCollectionResetKey = "tabisuru47-souvenir-collection-reset-v1";
+const souvenirCollectionResetKey = "tabisuru47-souvenir-collection-reset-v2";
 if(localStorage.getItem(souvenirCollectionResetKey)!=="done"){
   localStorage.removeItem(souvenirCollectionKey);
   localStorage.setItem(souvenirCollectionResetKey,"done");
@@ -1378,7 +1378,7 @@ function getSouvenirCollection() {
 function saveSouvenirCollection(collection) {
   localStorage.setItem(souvenirCollectionKey,JSON.stringify(collection));
 }
-const souvenirDataReady = fetch("data/souvenirs.json?v=20261221-231")
+const souvenirDataReady = fetch("data/souvenirs.json?v=20261222-001")
   .then(response=>{if(!response.ok)throw new Error("お土産データを読み込めませんでした");return response.json();})
   .then(data=>{souvenirCatalog=data;return data;})
   .catch(error=>{console.warn("お土産データ:",error.message);return souvenirCatalog;});
