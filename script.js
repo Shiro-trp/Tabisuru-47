@@ -2377,10 +2377,11 @@ function getTokyoRadialIntervalMinutes(service,fromIndex=0){
 }
 function serviceIntervalMinutes(service,fromIndex=0) {
   const type=serviceMode(service);
+  const applyRadial=value=>type==="rail"?Math.max(value,getTokyoRadialIntervalMinutes(service,fromIndex)):value;
   if(type==="shinkansen") {const section=shinkansenSectionSchedule(service,fromIndex),configured=Number(section?.intervalsByType?.[service.shinkansenType]);if(Number.isFinite(configured)&&configured>0)return configured;}
   if(Number.isFinite(Number(service.intervalMinutes))&&Number(service.intervalMinutes)>0){
     const configured=Number(service.intervalMinutes);
-    return Math.max(configured,getTokyoRadialIntervalMinutes(service,fromIndex));
+    return applyRadial(configured);
   }
   const stops=(service.stops||[]).map(id=>transportNodes.find(node=>node.id===id)).filter(Boolean);
   const routeName=transportRoutes.find(route=>route.id===service.routeId)?.name||"";
@@ -2422,16 +2423,16 @@ function serviceIntervalMinutes(service,fromIndex=0) {
   if(["new-rapid","rapid","rapid-airport"].includes(service.kind))return urban?10:regionalCore?20:30;
   if(ultraSparseRail){
     const ruralStop=/只見町|只見駅|十日町市|飯山市/.test(city);
-    if(/只見線|tadami/i.test(text))return ruralStop?240:180;
-    return ruralStop?180:120;
+    if(/只見線|tadami/i.test(text))return applyRadial(ruralStop?240:180);
+    return applyRadial(ruralStop?180:120);
   }
-  if(sparseRail)return 150;
-  if(localRail)return regionalCore||junction?60:90;
-  if(urban)return 8;
-  if(regionalCore)return 30;
-  if(junction)return 45;
-  if(/本線|幹線|東海道|山陽|東北|上越|信越|常磐|鹿児島|日豊|予讃|函館|千歳|中央|総武/.test(text))return 45;
-  return 75;
+  if(sparseRail)return applyRadial(150);
+  if(localRail)return applyRadial(regionalCore||junction?60:90);
+  if(urban)return applyRadial(8);
+  if(regionalCore)return applyRadial(30);
+  if(junction)return applyRadial(45);
+  if(/本線|幹線|東海道|山陽|東北|上越|信越|常磐|鹿児島|日豊|予讃|函館|千歳|中央|総武/.test(text))return applyRadial(45);
+  return applyRadial(75);
 }
 function serviceDirection(service) {
   if(service.direction==="out"||service.direction==="down")return "out";
