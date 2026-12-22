@@ -54,6 +54,7 @@ const translations = {
 };
 
 let tripInProgress = false;
+let sleepTransitionActive = false;
 const SAVE_KEY = "tabisuru-current-trip-v1";
 const TRAVEL_RECORDS_KEY = "tabisuru-travel-records-v1";
 
@@ -1039,6 +1040,7 @@ function showSubScreen(content) {
   titleScreen.hidden = true;
   subScreen.hidden = false;
   $("#back-home").textContent = tripInProgress ? "メニュー" : "← タイトルへ戻る";
+  $("#back-home").disabled = sleepTransitionActive;
   subContent.innerHTML = content;
   // Translate newly rendered game screens synchronously; do not rely on observer timing.
   translateUiDom(subContent);
@@ -1098,7 +1100,25 @@ function renderFeedbackScreen() {
   });
 }
 
+function setSleepTransition(active){
+ sleepTransitionActive=!!active;
+ const menuButton=$("#back-home");
+ if(menuButton)menuButton.disabled=sleepTransitionActive;
+ const existing=$("#sleep-transition-overlay");
+ if(!sleepTransitionActive){existing?.remove();subContent.classList.remove("is-sleep-transition");return;}
+ subContent.classList.add("is-sleep-transition");
+ if(!existing){
+  const overlay=document.createElement("div");
+  overlay.id="sleep-transition-overlay";
+  overlay.className="sleep-transition-overlay";
+  overlay.setAttribute("role","status");
+  overlay.setAttribute("aria-live","polite");
+  overlay.innerHTML='<div class="sleep-transition-card"><span class="sleep-transition-moon">☾</span><strong>おやすみなさい…</strong><span>朝までゆっくり休んでいます</span></div>';
+  subContent.appendChild(overlay);
+ }
+}
 function goHome() {
+  if(sleepTransitionActive)return;
   stopGameEffects();
   if (tripInProgress) saveCurrentTrip();
   tripInProgress = false;
@@ -1455,7 +1475,7 @@ $("#feedback-open").addEventListener("click",()=>renderFeedbackScreen());
 $("#souvenirs-open").addEventListener("click",()=>renderSouvenirEncyclopedia(goHome));
 $("#game-menu-close").addEventListener("click",()=>$("#game-menu-dialog").close());
 const freeTripEndButton=$("#free-trip-end");
-$("#back-home").addEventListener("click",()=>{ if(freeTripEndButton)freeTripEndButton.hidden=state.mode!=="free"; if(tripInProgress){ $("#game-menu-dialog").showModal(); } else { goHome(); } });
+$("#back-home").addEventListener("click",()=>{ if(sleepTransitionActive)return; if(freeTripEndButton)freeTripEndButton.hidden=state.mode!=="free"; if(tripInProgress){ $("#game-menu-dialog").showModal(); } else { goHome(); } });
 freeTripEndButton?.addEventListener("click",()=>{
   $("#game-menu-dialog").close();
   if(state.mode!=="free"||!tripInProgress)return;
@@ -1466,7 +1486,7 @@ freeTripEndButton?.addEventListener("click",()=>{
   renderGameFrame("旅の終了",'<div class="game-panel score-result-panel"><span class="mission-tag">TRIP FINISHED</span><h2>旅行お疲れさまでした！</h2><p>旅行日数：'+record.days+'日間</p><p>訪問した観光地：'+record.visitedCount+'か所</p><p>所要時間：約'+Math.floor(record.elapsedMinutes/60)+'時間'+(record.elapsedMinutes%60)+'分</p><p>最終地点：'+escapeGameText(demoGame.station?.name||"不明")+'</p><p>残金：¥'+record.money.toLocaleString("ja-JP")+'</p><p>この旅行は終了しました。旅の記録から内容を確認できます。</p><button class="game-main-button" id="free-trip-finished-home" type="button">タイトル画面へ</button></div>',"タイトル画面へ",goHome);
   $("#free-trip-finished-home")?.addEventListener("click",goHome);
 });
-$("#game-menu-return").addEventListener("click",()=>{ $("#game-menu-dialog").close(); if(window.confirm("タイトル画面に戻りますか？\n現在の旅行データは自動保存されます。"))goHome(); });
+$("#game-menu-return").addEventListener("click",()=>{ if(sleepTransitionActive)return; $("#game-menu-dialog").close(); if(window.confirm("タイトル画面に戻りますか？\n現在の旅行データは自動保存されます。"))goHome(); });
 $("#resume-button").addEventListener("click",()=>{startGameBgm();resumeSavedTrip();});
 $("#settings-open").addEventListener("click",()=>settingsDialog.showModal());
 
@@ -1801,8 +1821,8 @@ function triggerStaminaGameOver(){
 
 // The full async renderGamePlaceholder above initializes the selected starting node.
 function renderGameFrame(title, body, backLabel="駅に戻る", backAction=renderStationScreen) {
-  const backControl=title==="移動中"?"":'<div class="game-footer"><button class="game-quiet-button" id="game-back">'+gameIcon("back",17)+backLabel+'</button></div>';
-  showSubScreen('<div class="game-topbar"><div><span class="game-eyebrow">TABISURU 47 · '+title+'</span><h1>'+title+'</h1></div><div class="game-clock">'+gameIcon("clock",17)+' '+gameDateLabel()+' '+gameTime()+'</div></div>'+body+backControl);
+  const backControl=title==="移動中"?"":'<button class="game-back-button" id="game-back" type="button">'+gameIcon("back",17)+escapeGameText(backLabel)+'</button>';
+  showSubScreen('<div class="game-topbar"><div class="game-topbar-title"><span class="game-eyebrow">TABISURU 47 · '+escapeGameText(title)+'</span><h1>'+escapeGameText(title)+'</h1></div><div class="game-topbar-actions">'+backControl+'<div class="game-clock">'+gameIcon("clock",17)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div>'+body);
   const back=$("#game-back"); if(back) back.addEventListener("click",backAction);
 }
 function getTravelVehicleImage(mode) {
@@ -2889,12 +2909,36 @@ function getPassPurchaseOptions(){
 }
 function renderPassShop(){
  const n=getCurrentNode(),opts=getPassPurchaseOptions(),owned=demoGame.passes||[];
- const jr=opts.jr.map(p=>'<article class="route-card"><span class="route-type">JR PASS</span><h2>'+escapeGameText(p.company)+'パス</h2><p>普通・快速列車に加え、特急・新幹線の乗車運賃も対象。特急料金・寝台料金は別途必要。</p><p class="muted">利用日数を選択</p><div class="route-meta">'+[1,3,5].map(d=>'<label><input type="radio" name="jr-pass-days-'+escapeGameText(p.company)+'" value="'+d+'" '+(d===1?'checked':'')+'> '+d+'日 ¥'+Number(p.prices[d]).toLocaleString("ja-JP")+'</label>').join("")+'</div><button class="game-main-button" data-buy-jr-pass="'+p.company+'">購入する</button></article>').join("");
+ const jr=opts.jr.map(p=>{
+  const dayOptions=[1,3,5].filter(days=>Number.isFinite(Number(p.prices?.[days]))&&Number(p.prices[days])>0);
+  const selectedDays=dayOptions.includes(1)?1:dayOptions[0];
+  const options=dayOptions.map(days=>'<label class="pass-duration-option '+(days===selectedDays?'is-selected':'')+'"><input type="radio" name="jr-pass-days-'+escapeGameText(p.company)+'" value="'+days+'" '+(days===selectedDays?'checked':'')+'><span class="pass-duration-days">'+days+'<small>日間</small></span><span class="pass-duration-price">¥'+Number(p.prices[days]).toLocaleString("ja-JP")+'</span></label>').join("");
+  const selectedPrice=Number(p.prices?.[selectedDays]||0);
+  const canPay=demoGame.money>=selectedPrice;
+  return '<article class="route-card pass-card"><span class="route-type">JR PASS</span><h2>'+escapeGameText(p.company)+'パス</h2><p>普通・快速列車に加え、対象区間の特急・新幹線の乗車運賃も対象。特急料金・寝台料金は別途必要。</p><div class="pass-duration-heading"><strong>利用日数を選択</strong><small>購入日から連続して利用</small></div><div class="pass-duration-options">'+options+'</div><div class="pass-purchase-summary"><span>選択中の料金</span><strong data-pass-price>¥'+selectedPrice.toLocaleString("ja-JP")+'</strong></div><button class="game-main-button pass-buy-button" data-buy-jr-pass="'+escapeGameText(p.company)+'" '+(canPay?'':'disabled')+'>'+(canPay?'購入する':'所持金が足りません')+'</button></article>';
+ }).join("");
  const pref=opts.prefecture.map(p=>'<article class="route-card"><span class="route-type">PREFECTURE PASS</span><h2>'+p.prefecture+'ワンデーパス</h2><p>県内の飛行機・タクシー以外の公共交通機関が対象。</p><strong>¥'+Number(p.price).toLocaleString("ja-JP")+'</strong><button class="game-main-button" data-buy-pref-pass="'+p.prefecture+'">購入する</button></article>').join("");
  const active=owned.filter(p=>isPassActive(p)).map(p=>'<p>'+escapeGameText(p.name)+'：'+(p.type==="jr"?p.validFrom+"〜"+p.validUntil:p.validDate)+'<br>購入駅：'+escapeGameText(p.purchaseStationName||"購入駅の記録なし")+'</p>').join("");
  const body='<div class="game-panel pass-shop-intro"><p>現在地：'+escapeGameText(n?.name||"")+'</p><p class="muted">購入したパスは、この旅行中のみ有効です。</p></div>'+(active?'<div class="game-panel"><h2>有効なパス</h2>'+active+'</div>':'')+(jr?'<h2>JRパス</h2><div class="route-list">'+jr+'</div>':'')+(pref?'<h2>都道府県ワンデーパス</h2><div class="route-list">'+pref+'</div>':'')+(!jr&&!pref?'<div class="game-panel"><p>この駅ではフリーパスを購入できません。</p></div>':"");
  renderGameFrame("フリーパス",body,"駅に戻る",renderStationScreen);
- document.querySelectorAll("[data-buy-jr-pass]").forEach(b=>b.addEventListener("click",()=>{const p=passCatalog.jrPasses.find(x=>x.company===b.dataset.buyJrPass),days=Number(b.closest(".route-card")?.querySelector('input[type="radio"]:checked')?.value||1),price=Number(p?.prices?.[days]);if(!p||!price||demoGame.money<price)return;const start=gameDateKey(),purchaseNode=getCurrentNode();demoGame.money-=price;demoGame.passes=demoGame.passes||[];demoGame.passes.push({id:"jr-"+p.company+"-"+Date.now(),type:"jr",company:p.company,name:p.company+" "+days+"日間パス",validFrom:start,validUntil:addDateDays(start,days-1),days,price,purchaseStationId:purchaseNode?.id||null,purchaseStationName:purchaseNode?.name||"不明"});playGameEffect("settlement");saveCurrentTrip();renderPassShop();}));
+ document.querySelectorAll(".pass-card").forEach(card=>{
+  const update=()=>{
+   const p=passCatalog.jrPasses.find(item=>item.company===card.querySelector("[data-buy-jr-pass]")?.dataset.buyJrPass);
+   const days=Number(card.querySelector('input[type="radio"]:checked')?.value||1),price=Number(p?.prices?.[days]||0),canPay=price>0&&demoGame.money>=price;
+   card.querySelectorAll(".pass-duration-option").forEach(option=>option.classList.toggle("is-selected",option.querySelector("input")?.checked));
+   const priceLabel=card.querySelector("[data-pass-price]");if(priceLabel)priceLabel.textContent="¥"+price.toLocaleString("ja-JP");
+   const buy=card.querySelector("[data-buy-jr-pass]");if(buy){buy.disabled=!canPay;buy.textContent=canPay?"購入する":"所持金が足りません";}
+  };
+  card.querySelectorAll('input[type="radio"]').forEach(input=>input.addEventListener("change",update));
+  update();
+ });
+ document.querySelectorAll("[data-buy-jr-pass]").forEach(b=>b.addEventListener("click",()=>{
+  const p=passCatalog.jrPasses.find(x=>x.company===b.dataset.buyJrPass),days=Number(b.closest(".route-card")?.querySelector('input[type="radio"]:checked')?.value||1),price=Number(p?.prices?.[days]);
+  if(!p||!price||demoGame.money<price)return;
+  const start=gameDateKey(),purchaseNode=getCurrentNode();demoGame.money-=price;demoGame.passes=demoGame.passes||[];
+  demoGame.passes.push({id:"jr-"+p.company+"-"+Date.now(),type:"jr",company:p.company,name:p.company+" "+days+"日間パス",validFrom:start,validUntil:addDateDays(start,days-1),days,price,purchaseStationId:purchaseNode?.id||null,purchaseStationName:purchaseNode?.name||"不明"});
+  playGameEffect("settlement");saveCurrentTrip();renderPassShop();
+ }));
  document.querySelectorAll("[data-buy-pref-pass]").forEach(b=>b.addEventListener("click",()=>{const p=passCatalog.prefecturePasses.find(x=>x.prefecture===b.dataset.buyPrefPass),date=gameDateKey();if(!p||demoGame.money<p.price)return;const purchaseNode=getCurrentNode();demoGame.money-=p.price;demoGame.passes=demoGame.passes||[];demoGame.passes.push({id:"pref-"+p.prefecture+"-"+date+"-"+Date.now(),type:"prefecture",prefecture:p.prefecture,name:prefecturePassLabel(p.prefecture),validDate:date,price:p.price,purchaseStationId:purchaseNode?.id||null,purchaseStationName:purchaseNode?.name||"不明"});playGameEffect("settlement");saveCurrentTrip();renderPassShop();}));
 }
 
@@ -4102,7 +4146,7 @@ function renderTownScreen() {
     return '<li><strong>'+escapeGameText(name)+'</strong> <span class="muted">（'+escapeGameText(access)+'）</span></li>';
   }).join("")+'</ul></div>':"";
   const walkPanel=demoGame.station.walkAreas&&demoGame.station.walkAreas.length?'<div class="game-panel"><h2>徒歩で楽しめるスポット</h2><p>'+demoGame.station.walkAreas.map(escapeGameText).join(" ・ ")+'</p></div>':"";
-  showSubScreen('<div class="game-topbar town-game-topbar"><div><span class="game-eyebrow">TABISURU 47 · 街歩き</span><h1>街歩き</h1></div><div class="game-clock">'+gameIcon("clock",17)+' '+gameDateLabel()+' '+gameTime()+'</div></div><div class="town-hero"><span class="game-eyebrow">CITY AREA</span><h1>'+escapeGameText(demoGame.station.city)+'</h1><p>'+escapeGameText(demoGame.station.prefecture)+' · 街の施設を選んで行動</p></div>'+walkPanel+nearbyPanel+renderStatusBar()+stampNotice+'<div class="town-heading"><h2>街を散策する</h2><div class="town-heading-actions"><button class="game-outline-button" id="town-rest">休憩する</button><button class="game-outline-button" id="town-to-station">駅へ戻る</button></div></div><div class="town-tabs">'+tabs+'</div>'+seasonNotice+'<div class="place-list">'+cards+'</div>');
+  showSubScreen('<div class="game-topbar town-game-topbar"><div class="game-topbar-title"><span class="game-eyebrow">TABISURU 47 · 街歩き</span><h1>街歩き</h1></div><div class="game-topbar-actions"><button class="game-back-button" id="town-to-station" type="button">'+gameIcon("back",17)+' 駅へ戻る</button><div class="game-clock">'+gameIcon("clock",17)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div><div class="town-hero"><span class="game-eyebrow">CITY AREA</span><h1>'+escapeGameText(demoGame.station.city)+'</h1><p>'+escapeGameText(demoGame.station.prefecture)+' · 街の施設を選んで行動</p></div>'+walkPanel+nearbyPanel+renderStatusBar()+stampNotice+'<div class="town-heading"><h2>街を散策する</h2><div class="town-heading-actions"><button class="game-outline-button" id="town-rest">休憩する</button></div></div><div class="town-tabs">'+tabs+'</div>'+seasonNotice+'<div class="place-list">'+cards+'</div>');
   $("#stamp-notice-close")?.addEventListener("click",()=>$("#stamp-notice-overlay")?.remove());
   $("#town-to-station").addEventListener("click",renderStationScreen);
   $("#town-rest").addEventListener("click",()=>renderRestScreen("town"));
@@ -4185,13 +4229,14 @@ function renderLodgingScreen(place) {
     if(!(currentNow>=checkInStart||currentNow<=checkInEnd)||demoGame.money<currentCost||!Number.isFinite(wakeAbsolute)||stayMinutes<4*60||wakeAbsolute>latestWake)return;
     confirm.disabled=true;
     confirm.textContent="おやすみなさい…";
+    setSleepTransition(true);
     playGameEffect("settlement");
     await fadeOutGameBgm(2600);
     demoGame.money-=currentCost;
     demoGame.staminaMax=Math.max(getStaminaMax(),recovery.staminaMax);
     demoGame.fullnessMax=Math.max(getFullnessMax(),recovery.fullnessMax);
     advanceGame(stayMinutes,{sleepMinutes:stayMinutes});
-    if(demoGame.gameOver)return;
+    if(demoGame.gameOver){setSleepTransition(false);return;}
     const before=demoGame.stamina;demoGame.stamina=Math.min(getStaminaMax(),demoGame.stamina+recovery.stamina);
     const staminaRecovered=demoGame.stamina-before;
     const fullnessBefore=demoGame.fullness;demoGame.fullness=Math.min(getFullnessMax(),demoGame.fullness+recovery.fullness);
@@ -4202,8 +4247,8 @@ function renderLodgingScreen(place) {
   });
 }
 function renderSleepResult(place,plan,recovered,fullnessRecovered=0) {
-  renderGameFrame("チェックアウト",'<div class="game-panel sleep-result"><h2>'+escapeGameText(place.name)+'</h2><p>チェックイン：'+formatGameClockMinute(plan.bedMinute)+' ／ チェックアウト：'+formatSleepTime(plan.wakeMinute)+'</p><p>宿泊時間：'+Math.floor(plan.sleepMinutes/60)+'時間</p><p>体力回復：<strong>+'+recovered+'</strong></p><p>満腹度回復：<strong>+'+fullnessRecovered+'</strong></p>'+renderStatusBar()+'<p>現在時刻：'+gameDateLabel()+' '+gameTime()+'</p><button class="game-main-button" id="sleep-to-town">街に戻る</button></div>');
-  $("#sleep-to-town").addEventListener("click",()=>{startGameBgm();renderTownScreen();});
+  setSleepTransition(false);
+  renderGameFrame("チェックアウト",'<div class="game-panel sleep-result"><h2>'+escapeGameText(place.name)+'</h2><p>チェックイン：'+formatGameClockMinute(plan.bedMinute)+' ／ チェックアウト：'+formatSleepTime(plan.wakeMinute)+'</p><p>宿泊時間：'+Math.floor(plan.sleepMinutes/60)+'時間</p><p>体力回復：<strong>+'+recovered+'</strong></p><p>満腹度回復：<strong>+'+fullnessRecovered+'</strong></p>'+renderStatusBar()+'</div>',"街に戻る",()=>{startGameBgm();renderTownScreen();});
 }
 
 function getMealMenuForCuisine(cuisine,signatureDish="") {
