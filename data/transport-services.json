@@ -4630,7 +4630,7 @@
         "hamamatsu-sta",
         "toyohashi-sta",
         "nagoya-sta",
-        "maibara-sta",
+        "rail-100215",
         "kyoto-sta",
         "shin-osaka-sta"
       ],
@@ -4648,7 +4648,7 @@
       "stops": [
         "shin-osaka-sta",
         "kyoto-sta",
-        "maibara-sta",
+        "rail-100215",
         "nagoya-sta",
         "toyohashi-sta",
         "hamamatsu-sta",
