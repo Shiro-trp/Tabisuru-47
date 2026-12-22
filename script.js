@@ -3435,7 +3435,7 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
  let result=null;
  if(mode==="shinkansen"){
   const technical=stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|technical")%100;
-  if(technical<3)result={status:"delayed",delayMinutes:10+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|delay")%4)*10,region,weather:weather.condition,cause:technical===0?"停電":"車両点検",routeId:routeKey};
+  if(technical<4)result={status:"delayed",delayMinutes:10+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|delay")%4)*10,region,weather:weather.condition,cause:technical===0?"停電":"車両点検",routeId:routeKey};
  }else if(mode==="ferry"||mode==="flight"){
   // Marine and aviation disruption is determined only by weather along this service's own route.
   if(warnedRegions.length){
@@ -3445,17 +3445,17 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
    if(roll<suspensionChance)result={status:"suspended",delayMinutes:0,region,weather:severity,cause:weather.warningLabel||"悪天候",routeId:routeKey};
    else if(roll<Math.min(96,suspensionChance+42))result={status:"delayed",delayMinutes:15+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|"+mode+"-delay")%5)*15,region,weather:severity,cause:weather.warningLabel||"悪天候",routeId:routeKey};
   }
-  if(!result){const roll=stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|"+mode+"-incident")%100;if(roll<1.2)result={status:"suspended",delayMinutes:0,region,weather:weather.condition,cause:mode==="flight"?"機材点検":"船舶点検",routeId:routeKey,temporary:true,recoveryAt:540+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|"+mode+"-recovery")%600)};else if(roll<3.5)result={status:"delayed",delayMinutes:15+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|"+mode+"-incident-delay")%4)*15,region,weather:weather.condition,cause:mode==="flight"?"機材繰り":"港内混雑",routeId:routeKey};}
+  if(!result){const roll=stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|"+mode+"-incident")%100;if(roll<2.2)result={status:"suspended",delayMinutes:0,region,weather:weather.condition,cause:mode==="flight"?"機材点検":"船舶点検",routeId:routeKey,temporary:true,recoveryAt:540+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|"+mode+"-recovery")%600)};else if(roll<6.5)result={status:"delayed",delayMinutes:15+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|"+mode+"-incident-delay")%4)*15,region,weather:weather.condition,cause:mode==="flight"?"機材繰り":"港内混雑",routeId:routeKey};}
  }else if(weatherAffected){
   const roll=stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|impact-type")%100;
   if(isLocal||roll<35)result={status:"suspended",delayMinutes:0,region,weather:weather.condition,cause:weather.warningLabel,routeId:routeKey};
   else result={status:"delayed",delayMinutes:10+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|delay")%5)*10,region,weather:weather.condition,cause:weather.warningLabel,routeId:routeKey};
  }else{
   const roll=stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|incident")%100;
-  if(roll<0.8){
+  if(roll<2.2){
    const cause=["停電","車両故障"][stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|cause")%2];
    result={status:"suspended",delayMinutes:0,region,weather:weather.condition,cause,routeId:routeKey,temporary:true,recoveryAt:540+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|recovery")%600)};
-  }else if(roll<3){
+  }else if(roll<6.5){
    const cause=["車両点検","人身事故","信号確認"][stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|cause")%3];
    result={status:"delayed",delayMinutes:10+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|delay")%4)*10,region,weather:weather.condition,cause,routeId:routeKey};
   }
@@ -3529,11 +3529,15 @@ function getRunDelayMinutes(disruption,stopIndex){
 function isLimitedExpressService(service){
  return /limited-express|sleeper-express/.test(String(service?.kind||""))||/特急|エクスプレス/.test(String(service?.displayName||""));
 }
-function getServiceDisruptionLabel(service,english=false){
- const disruption=getServiceDisruption(service);if(!disruption)return "";
- if(disruption.status==="suspended")return english?"Suspended":"運休";
+function getDisruptionStatusLabel(disruption,english=false){
+ if(!disruption)return "";
+ if(disruption.status==="suspended"){
+  if(Number.isFinite(Number(disruption.recoveryAt)))return english?"Service suspended · Expected to resume "+formatClock(disruption.recoveryAt):"運転見合わせ（運転再開見込み "+formatClock(disruption.recoveryAt)+"）";
+  return english?"Suspended":"運休";
+ }
  return english?"Delayed "+disruption.delayMinutes+" min":"約"+disruption.delayMinutes+"分遅延";
 }
+function getServiceDisruptionLabel(service,english=false){return getDisruptionStatusLabel(getServiceDisruption(service),english); }
 function getTransportDisruptionsForNode(node=getCurrentNode()){
  if(!node)return [];
  const unique=new Map();
@@ -3562,7 +3566,7 @@ function getNationalTransportDisruptions(){
 function renderNationalTransportDisruptions(){
  const english=state.language==="en",items=getNationalTransportDisruptions();
  const rows=items.map(item=>{
-  const status=item.status==="suspended"?(english?"Suspended":"運休"):(english?"Delayed "+item.delayMinutes+" min":"遅延 "+item.delayMinutes+"分");
+  const status=getDisruptionStatusLabel(item,english);
   const causes={"大雨":"Heavy rain","大雪":"Heavy snow","強風":"Strong wind","停電":"Power outage","人身事故":"Passenger incident","車両点検":"Vehicle inspection","信号確認":"Signal check","設備点検":"Equipment inspection"};
   const cause=english?(causes[item.cause]||item.cause):item.cause;
   return '<article class="national-disruption-row '+(item.status==="suspended"?"is-suspended":"is-delayed")+'"><div class="national-disruption-main"><strong>'+escapeGameText(item.routeName)+'</strong><b>'+status+'</b></div><div class="national-disruption-section"><span>'+(english?"Affected section":"影響区間")+'</span><strong>'+escapeGameText(item.sectionFrom||"")+' ～ '+escapeGameText(item.sectionTo||"")+'</strong></div><div class="national-disruption-meta"><span>'+(english?"Cause: ":"原因：")+escapeGameText(cause)+'</span><small>'+escapeGameText(String(item.region||"").replace("::","・"))+' · '+weatherConditionLabel(item.weather,english)+'</small></div></article>';
@@ -3574,7 +3578,7 @@ function renderTransportDisruptionNotice(node=getCurrentNode(),compact=false){
  const disruptions=getTransportDisruptionsForNode(node);if(!disruptions.length)return "";
  const english=state.language==="en";
  const rows=disruptions.slice(0,compact?2:8).map(item=>{
-  const status=item.expressOnlyDelay?(english?"Delay reported":"遅延あり"):item.status==="suspended"?(english?"Suspended":"運休"):(english?"Delayed by about ":"約")+item.delayMinutes+(english?" min":"分遅延");
+  const status=item.expressOnlyDelay?(english?"Delay reported":"遅延あり"):getDisruptionStatusLabel(item,english);
   const impactArea=String(item.region||"").replace("::","・");
   const details=item.expressOnlyDelay?"":(item.cause?'<small class="disruption-impact-area">原因：'+escapeGameText(item.cause)+'</small>':"")+(impactArea?'<small class="disruption-impact-area">影響地域：'+escapeGameText(impactArea)+'（'+weatherConditionLabel(item.weather,english)+'）</small>':"");
   return '<li><strong>'+escapeGameText(item.routeName)+'</strong>：'+status+details+'</li>';
@@ -3601,7 +3605,7 @@ function recordCurrentEnvironmentEvents(node){
   const key="disruption:"+dateKey+":"+item.routeId;
   if(demoGame.loggedEnvironmentEventKeys.includes(key))return;
   demoGame.loggedEnvironmentEventKeys.push(key);
-  const status=item.status==="suspended"?"運休":"約"+item.delayMinutes+"分遅延";
+  const status=getDisruptionStatusLabel(item,false);
   recordTravelLog("event",{title:"交通トラブル",detail:item.routeName+"："+status,eventType:"disruption",routeId:item.routeId});
   changed=true;
  });
@@ -3699,7 +3703,7 @@ function renderBoardingScreen(selectedMode=null){
   return a.name.localeCompare(b.name,"ja");
  });
  const groupCards=orderedGroups.map(group=>{
-  const statusLabel=group.disruption?.status==="suspended"?(group.items.length?(state.language==="en"?"Short-turn service":"区間運転"):(state.language==="en"?"Suspended":"運休")):group.disruption?.status==="delayed"?(state.language==="en"?"Delayed "+(group.items[0]?.delayMinutes??group.disruption.delayMinutes)+" min":"約"+(group.items[0]?.delayMinutes??group.disruption.delayMinutes)+"分遅延"):"";
+  const statusLabel=group.disruption?.status==="suspended"?(group.items.length?(state.language==="en"?"Short-turn service · ":"区間運転・")+getDisruptionStatusLabel(group.disruption,state.language==="en"):getDisruptionStatusLabel(group.disruption,state.language==="en")):group.disruption?.status==="delayed"?(state.language==="en"?"Delayed "+(group.items[0]?.delayMinutes??group.disruption.delayMinutes)+" min":"約"+(group.items[0]?.delayMinutes??group.disruption.delayMinutes)+"分遅延"):"";
   if(group.disruption?.status==="suspended"&&!group.items.length){
    const direction=group.direction==="out"?"下り・方面A":"上り・方面B";
    return '<section class="line-departure-group is-disrupted"><header><strong>'+direction+'</strong><span>'+escapeGameText(group.name)+'</span><b class="line-departure-delay">'+(state.language==="en"?"Suspended":"運休")+'</b></header></section>';
