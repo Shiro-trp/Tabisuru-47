@@ -2794,7 +2794,6 @@ function getMaxServiceStopIndex(service,fromIndex,departure) {
  const deadline=dayStart+(type==="shinkansen"?1440:type==="flight"?22*60:type==="rail"?25*60:1500);
  if(type==="shinkansen"||type==="flight"){
   const terminalIndex=(service.stops||[]).length-1;
-  if(terminalIndex<=fromIndex||departure+travelEstimate(service,fromIndex,terminalIndex).minutes>deadline)return fromIndex;
   for(let i=fromIndex+1;i<=terminalIndex;i++){if(departure+travelEstimate(service,fromIndex,i).minutes>deadline)break;max=i;}
  }else if(service.kind==="sleeper-express"||type==="ferry"){
   max=service.stops.length-1;
@@ -2915,9 +2914,6 @@ function getNextDeparture(service,fromIndex,nowMinutes,dayEnd=null) {
    const stop=run.stops[fromIndex];if(!stop)continue;
    const delayMinutes=getRunDelayMinutes(disruption,fromIndex,service,run.id,dateKey);
    const departure=stop.departure+delayMinutes;
-   const mode=serviceMode(service),calendarDayStart=Math.floor(departure/1440)*1440,operatingDayStart=mode==="rail"&&departure-calendarDayStart<60?calendarDayStart-1440:calendarDayStart,deadline=operatingDayStart+(mode==="flight"?22*60:mode==="shinkansen"?1440:mode==="rail"?25*60:1500);
-   const terminalIndex=service.stops.length-1;
-   if(["flight","shinkansen"].includes(mode)&&departure+travelEstimate(service,fromIndex,terminalIndex).minutes>deadline)continue;
    if(departure<nowMinutes||(dayEnd!==null&&departure>=dayEnd))continue;
    if(isRouteDepartureSlotTakenByLongerService(service,fromIndex,stop.departure))continue;
    if(getMaxServiceStopIndex(service,fromIndex,stop.departure)<=fromIndex)continue;
