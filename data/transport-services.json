@@ -1043,7 +1043,7 @@
         "ueno-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 8,
+      "intervalMinutes": 10,
       "startOffsetMinutes": 0
     },
     {
@@ -1061,8 +1061,8 @@
         "hamamatsucho-sta"
       ],
       "direction": "back",
-      "intervalMinutes": 8,
-      "startOffsetMinutes": 4
+      "intervalMinutes": 10,
+      "startOffsetMinutes": 5
     },
     {
       "id": "chuo-kanto-short-out-pref-1",
@@ -16187,7 +16187,8 @@
     "yamanote_out": {
       "baseIntervalMinutes": 10,
       "serviceIds": [
-        "yamanote-out-local"
+        "yamanote-out-local",
+        "yamanote-back-local"
       ],
       "serviceKinds": [
         "local"
@@ -16199,6 +16200,7 @@
     "yamanote_back": {
       "baseIntervalMinutes": 10,
       "serviceIds": [
+        "yamanote-out-local",
         "yamanote-back-local"
       ],
       "serviceKinds": [
