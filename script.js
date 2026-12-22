@@ -2799,7 +2799,7 @@ function validateTransportTimetableData() {
 function getTransportServiceRunsForDay(service,dayStart) {
  const cacheKey=String(service.id)+"|"+dayStart;
  if(transportTimetableDayCache.has(cacheKey))return transportTimetableDayCache.get(cacheKey);
- if(!service||!Array.isArray(service.stops)||service.stops.length<2||service.kind==="sleeper-express"){
+ if(!service||!Array.isArray(service.stops)||service.stops.length<2){
   transportTimetableDayCache.set(cacheKey,[]);return [];
  }
  const operatingDays=Array.isArray(service.operatingDays)?service.operatingDays:[0,1,2,3,4,5,6];
@@ -2821,14 +2821,9 @@ function getTransportServiceRunsForDay(service,dayStart) {
    if(departure<=dayStart+450)hasEarly=true;
    if(departure<=last)starts.push(departure);
   }
-  if(["rail","shinkansen"].includes(serviceMode(service))&&!hasEarly){
-   const fallback=dayStart+450;
-   if(fallback<=last)starts.push(fallback);
-  }
  }else if(Number.isFinite(interval)&&interval>0&&last>=dayStart){
   const first=dayStart+serviceStartMinute(service)+offset;
-  const effectiveFirst=["rail","shinkansen"].includes(serviceMode(service))?Math.min(first,dayStart+450):first;
-  for(let departure=effectiveFirst;departure<=last;departure+=interval)starts.push(departure);
+  for(let departure=first;departure<=last;departure+=interval)starts.push(departure);
  }
  const uniqueStarts=[...new Set(starts)].sort((a,b)=>a-b);
  let runs=uniqueStarts.map(originDeparture=>({
@@ -2841,21 +2836,6 @@ function getTransportServiceRunsForDay(service,dayStart) {
    return {nodeId,stopIndex,arrival,departure};
   })
  }));
- // 7:30までに便がない駅には、その駅始発の区間便を設定する（既存の始発保証を維持）。
- if(["rail","shinkansen"].includes(serviceMode(service))){
-  for(let fromIndex=0;fromIndex<service.stops.length-1;fromIndex++){
-   const hasEarly=runs.some(run=>run.stops[fromIndex]&&run.stops[fromIndex].departure<=dayStart+450&&getMaxServiceStopIndex(service,fromIndex,run.stops[fromIndex].departure)>fromIndex);
-   if(hasEarly)continue;
-   const departure=dayStart+450;
-   if(getMaxServiceStopIndex(service,fromIndex,departure)<=fromIndex)continue;
-   const stops=service.stops.map((nodeId,stopIndex)=>{
-    if(stopIndex<fromIndex)return null;
-    const arrival=departure+travelEstimate(service,fromIndex,stopIndex).minutes;
-    return {nodeId,stopIndex,arrival,departure:arrival+(Number(service.stopoverMinutes?.[stopIndex])||0)};
-   });
-   runs.push({id:String(service.id)+"@"+departure+"#"+fromIndex,service,originDeparture:departure,startIndex:fromIndex,stops});
-  }
- }
  runs=runs.filter(run=>run.stops.some((stop,index)=>stop&&index<run.stops.length-1&&getMaxServiceStopIndex(service,index,stop.departure)>index));
  transportTimetableDayCache.set(cacheKey,runs);
  return runs;
@@ -3404,7 +3384,7 @@ function getDailyWeatherAffectedRoutes(dateKey){
 }
 function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
  if(!service)return null;
- const mode=serviceMode(service),routeKey=service.routeId||service.id,cacheKey=dateKey+"|"+routeKey+"|"+mode;
+ const mode=serviceMode(service),routeKey=service.routeId||service.id,cacheKey=dateKey+"|"+routeKey;
  if(transportDisruptionCache.has(cacheKey))return transportDisruptionCache.get(cacheKey);
  const routeInfo=getTransportRouteById(service.routeId);
  const stops=routeInfo?.stops?.length?routeInfo.stops:(service.stops||[]);
