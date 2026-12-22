@@ -1556,7 +1556,7 @@ Promise.all([transportNodesReady,transportServicesReady]).then(()=>{
 
 let placeDataByNodeId = {};
 let dishCatalogById = {};
-const placesDataReady = fetch("data/places.json?v=20261222-003")
+const placesDataReady = fetch("data/places.json?v=20261222-004")
   .then(response => {
     if (!response.ok) throw new Error("施設データを読み込めませんでした");
     return response.json();
