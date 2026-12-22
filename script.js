@@ -3203,6 +3203,40 @@ function getWeatherAreaForPrefecture(prefecture,city){
  const node=transportNodes.find(item=>item.prefecture===prefecture&&(!city||String(item.city||"").includes(city)||String(item.name||"").includes(city)));
  return node?getWeatherAreaForNode(node):{prefecture,area:"全域",key:prefecture+"::全域",label:prefecture+"・全域"};
 }
+
+function renderWeatherIslandCard(english=false){
+ const areas=["伊豆諸島","小笠原"];
+ return '<section class="weather-islands-panel"><strong>'+(english?"Tokyo Islands":"東京都・島嶼部")+'</strong><div class="weather-islands-grid">'+areas.map(area=>{const weather=getWeatherForRegion("東京都::"+area);return '<article class="weather-island-card"><span>'+area+'</span>'+weatherSummaryMarkup(weather,english)+'</article>';}).join("")+'</div></section>';
+}
+function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion=""){
+ if(!map||!wrapper)return;
+ wrapper.querySelector(".weather-prefecture-cards")?.remove();
+ const layer=document.createElement("div");layer.className="weather-prefecture-cards";wrapper.appendChild(layer);
+ const view=map.viewBox.baseVal,rect=map.getBoundingClientRect(),wrapRect=wrapper.getBoundingClientRect();
+ if(!view.width||!view.height||!rect.width||!rect.height)return;
+ const scale=Math.min(rect.width/view.width,rect.height/view.height),offsetX=(rect.width-view.width*scale)/2,offsetY=(rect.height-view.height*scale)/2;
+ const visible=prefectures||WEATHER_REGION_PREFECTURES.flatMap(region=>region.prefectures),entries=[];
+ visible.filter(pref=>pref!=="東京都").forEach(pref=>{
+  const path=map.querySelector('[data-prefecture="'+pref+'"]');if(!path||path.classList.contains("is-hidden"))return;
+  const box=path.getBBox(),px=rect.left-wrapRect.left+offsetX+(box.x+box.width/2-view.x)*scale,py=rect.top-wrapRect.top+offsetY+(box.y+box.height/2-view.y)*scale;
+  const capital=WEATHER_PREFECTURE_CAPITALS[pref]||pref,area=getWeatherAreaForPrefecture(pref,capital),weather=getWeatherForRegion(area.key);
+  entries.push({pref,weather,x:px,y:py});
+ });
+ const placed=[],minGap=selectedRegion==="関東甲信"?47:38;
+ entries.sort((a,b)=>a.y-b.y||a.x-b.x).forEach(entry=>{
+  let x=entry.x,y=entry.y;
+  for(let pass=0;pass<8;pass++){if(!placed.some(p=>Math.abs(p.x-x)<minGap&&Math.abs(p.y-y)<23))break;y+=pass%2===0?minGap*.7:-minGap*.7;x+=pass%2===0?minGap*.18:-minGap*.18;}
+  const card=document.createElement("button");card.type="button";card.className="weather-prefecture-chip weather-"+entry.weather.condition;
+  card.style.left=Math.max(2,Math.min(98,x/wrapRect.width*100))+"%";card.style.top=Math.max(3,Math.min(97,y/wrapRect.height*100))+"%";
+  card.innerHTML='<strong>'+escapeGameText(entry.pref.replace(/[都道府県]$/,""))+'</strong><span>'+weatherConditionIcon(entry.weather.condition)+' '+entry.weather.temperature+'°</span>';
+  card.addEventListener("click",event=>{event.stopPropagation();renderNationalWeather("prefecture",selectedRegion,entry.pref);});layer.appendChild(card);placed.push({x,y});
+ });
+ if(visible.includes("東京都")){
+  const weather=getWeatherForRegion("東京都::23区"),card=document.createElement("button");card.type="button";card.className="weather-prefecture-chip weather-tokyo-chip weather-"+weather.condition;
+  card.style.left="72%";card.style.top="68%";card.innerHTML='<strong>'+(state.language==="en"?"Tokyo":"東京23区")+'</strong><span>'+weatherConditionIcon(weather.condition)+' '+weather.temperature+'°</span>';
+  card.addEventListener("click",()=>renderNationalWeather("prefecture",selectedRegion,"東京都"));layer.appendChild(card);
+ }
+}
 function weatherSummaryMarkup(weather,english=false){
  return '<span class="weather-map-icon">'+weatherConditionIcon(weather.condition)+'</span><strong class="weather-map-temperature">'+weather.temperature+'°C</strong><small>'+weatherConditionLabel(weather.condition,english)+'</small>';
 }
@@ -3215,7 +3249,8 @@ async function renderNationalWeather(level="national",selectedRegion="",selected
  let pageTitle=english?"National Weather":"全国の天気",backAction=renderStationScreen,backLabel=english?"Back to Hub":"拠点に戻る";
  if(level==="national"){
   body+='<div class="prefecture-map-wrap weather-prefecture-map-wrap weather-national-map-wrap"><div class="prefecture-map prefecture-map--national" id="weather-japan-map"></div><div class="weather-map-zoom-controls" aria-label="地図の拡大縮小"><button type="button" data-map-zoom="in" aria-label="拡大">＋</button><button type="button" data-map-zoom="out" aria-label="縮小">－</button><button type="button" data-map-zoom="reset" aria-label="全体表示">全体</button></div></div>';
-  body+=renderWeatherIslandCard(english);\n  body+='<div class="weather-map-grid">';
+  body+=renderWeatherIslandCard(english);
+  body+='<div class="weather-map-grid">';
   WEATHER_REGION_PREFECTURES.forEach(region=>{
    const samples=region.cities.map(([city,label])=>{const pref=region.prefectures.find(p=>transportNodes.some(n=>n.prefecture===p&&(String(n.city||"").includes(city)||String(n.name||"").includes(city))))||region.prefectures[0];const area=getWeatherAreaForPrefecture(pref,city);return {city:label,weather:getWeatherForRegion(area.key)};});
    const main=samples[0]?.weather||getWeatherForRegion(region.prefectures[0]+"::全域");
