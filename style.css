@@ -1958,3 +1958,114 @@ body:has(#title-screen:not([hidden])) {
  .weather-prefecture-map-wrap .prefecture-map--national svg{height:34svh;max-height:320px}
  .weather-prefecture-map-wrap--detail .prefecture-map--detail svg{max-height:280px}
 }
+
+
+/* v1.0.x — weather and hub layouts must remain fully visible on narrow screens. */
+/* Weather screens were inheriting the fixed, clipped layout used by transport maps. */
+html:has(.sub-content .weather-prefecture-map-wrap),
+body:has(.sub-content .weather-prefecture-map-wrap){overflow-x:hidden;overflow-y:auto}
+.sub-content:has(.weather-prefecture-map-wrap){
+  display:block;
+  width:min(100%,960px);
+  height:auto;
+  max-height:none;
+  min-height:0;
+  margin:clamp(16px,3vh,30px) auto 40px;
+  overflow:visible;
+}
+.weather-prefecture-map-wrap{
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  margin:12px auto 16px;
+  padding:clamp(6px,1.5vw,12px);
+  overflow:visible;
+}
+.weather-prefecture-map-wrap .prefecture-map--national,
+.weather-prefecture-map-wrap .prefecture-map--detail{
+  display:block;
+  width:100%;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  flex:none;
+  overflow:visible;
+}
+.weather-prefecture-map-wrap .prefecture-map--national svg,
+.weather-prefecture-map-wrap .prefecture-map--detail svg{
+  display:block;
+  width:100%;
+  height:auto;
+  max-width:100%;
+  max-height:52vh;
+  margin:0 auto;
+  object-fit:contain;
+  touch-action:pan-x pan-y pinch-zoom;
+}
+.weather-prefecture-map-wrap--detail .prefecture-map--detail svg{max-height:48vh}
+.weather-map-grid,
+.weather-map-prefecture-grid,
+.weather-map-local-grid{width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));}
+.weather-map-region,
+.weather-map-prefecture,
+.weather-map-local{min-width:0;min-height:0;overflow-wrap:anywhere}
+.weather-map-region{padding:clamp(10px,2vw,15px);gap:6px}
+.weather-map-region-title,.weather-map-pref-name{line-height:1.35;overflow-wrap:anywhere}
+.weather-map-city-list{font-size:clamp(9px,1.8vw,11px);line-height:1.5;overflow-wrap:anywhere}
+.weather-map-temperature{font-size:clamp(20px,4vw,25px)}
+.weather-map-open{font-size:11px}
+.station-hero-fixed{
+  height:auto;
+  min-height:190px;
+  overflow:hidden;
+}
+.station-hero-fixed .station-overlay{
+  height:auto;
+  min-height:190px;
+  padding:14px clamp(12px,3vw,20px);
+}
+.station-name-weather{
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  margin:8px 0 5px;
+  padding:clamp(10px,2.5vw,14px);
+  box-sizing:border-box;
+}
+.station-name-weather-main{width:100%;min-width:0;gap:clamp(8px,2vw,16px)}
+.station-name-weather-place{min-width:0;overflow-wrap:anywhere}
+.station-name-weather-place strong{max-width:100%;overflow-wrap:anywhere;word-break:normal}
+.station-name-weather-place small{line-height:1.45;overflow-wrap:anywhere}
+.station-name-weather-forecast{min-width:0;max-width:42%;flex:0 1 42%;text-align:right}
+.station-name-weather-forecast>span,
+.station-name-weather-forecast>small,
+.station-name-weather-forecast>em{max-width:100%;overflow-wrap:anywhere}
+.station-time{flex-wrap:wrap;line-height:1.4}
+@media(max-width:560px){
+  .sub-content:has(.weather-prefecture-map-wrap){width:100%;margin:14px auto 28px}
+  .weather-prefecture-map-wrap .prefecture-map--national svg{max-height:none}
+  .weather-prefecture-map-wrap--detail .prefecture-map--detail svg{max-height:none}
+  .weather-map-grid,
+  .weather-map-prefecture-grid,
+  .weather-map-local-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .weather-map-region{padding:10px}
+  .station-hero-fixed{min-height:190px}
+  .station-hero-fixed .station-overlay{min-height:190px;padding:12px}
+  .station-name-weather-main{align-items:center;gap:8px}
+  .station-name-weather-place strong{font-size:clamp(19px,6vw,25px)}
+  .station-name-weather-forecast{flex-basis:40%;max-width:40%}
+  .station-name-weather-forecast>span{font-size:11px;line-height:1.35}
+  .station-name-weather-forecast>strong{font-size:22px}
+}
+@media(max-width:360px){
+  .weather-map-grid,
+  .weather-map-prefecture-grid,
+  .weather-map-local-grid{grid-template-columns:minmax(0,1fr)}
+  .station-name-weather-main{align-items:flex-start}
+  .station-name-weather-forecast{flex-basis:38%;max-width:38%}
+  .station-name-weather-place strong{font-size:19px}
+}
