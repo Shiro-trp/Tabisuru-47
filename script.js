@@ -2789,7 +2789,8 @@ function getServiceSuspensionStopLimit(service,fromIndex,maxIndex,departure){
 }
 function getMaxServiceStopIndex(service,fromIndex,departure) {
  let max=fromIndex;
- const type=serviceMode(service),dayStart=Math.floor(departure/1440)*1440;
+ const type=serviceMode(service),calendarDayStart=Math.floor(departure/1440)*1440;
+ const dayStart=type==="rail"&&departure-calendarDayStart<60?calendarDayStart-1440:calendarDayStart;
  const deadline=dayStart+(type==="shinkansen"?1440:type==="flight"?22*60:type==="rail"?25*60:1500);
  if(type==="shinkansen"||type==="flight"){
   const terminalIndex=(service.stops||[]).length-1;
@@ -2908,7 +2909,7 @@ function getNextDeparture(service,fromIndex,nowMinutes,dayEnd=null) {
    const stop=run.stops[fromIndex];if(!stop)continue;
    const delayMinutes=getRunDelayMinutes(disruption,fromIndex,service,run.id,dateKey);
    const departure=stop.departure+delayMinutes;
-   const mode=serviceMode(service),deadline=Math.floor(departure/1440)*1440+(mode==="flight"?22*60:mode==="shinkansen"?1440:mode==="rail"?25*60:1500);
+   const mode=serviceMode(service),calendarDayStart=Math.floor(departure/1440)*1440,operatingDayStart=mode==="rail"&&departure-calendarDayStart<60?calendarDayStart-1440:calendarDayStart,deadline=operatingDayStart+(mode==="flight"?22*60:mode==="shinkansen"?1440:mode==="rail"?25*60:1500);
    const terminalIndex=service.stops.length-1;
    if(["flight","shinkansen"].includes(mode)&&departure+travelEstimate(service,fromIndex,terminalIndex).minutes>deadline)continue;
    if(departure<nowMinutes||(dayEnd!==null&&departure>=dayEnd))continue;
@@ -3433,7 +3434,7 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
  const mode=serviceMode(service),routeKey=service.routeId||service.id,cacheKey=dateKey+"|"+routeKey;
  if(transportDisruptionCache.has(cacheKey))return resolveTransportDisruptionState(transportDisruptionCache.get(cacheKey),dateKey);
  const routeInfo=getTransportRouteById(service.routeId);
- const stops=Array.isArray(service.stops)&&service.stops.length?service.stops:(routeInfo?.stops||[]);
+ const stops=Array.isArray(routeInfo?.stops)&&routeInfo.stops.length>1?routeInfo.stops:(Array.isArray(service.stops)&&service.stops.length?service.stops:[]);
  const regions=[...new Set(stops.map(id=>{const node=getTransportNodeById(id);return node?getWeatherAreaForNode(node).key:null;}).filter(Boolean))];
  const warnedRegions=regions.filter(key=>getWeatherForRegion(key,dateKey,0).warning);
  const weather=warnedRegions.length?getWeatherForRegion(warnedRegions[0],dateKey,0):getWeatherForRegion(regions[0]||"全国",dateKey,0);
