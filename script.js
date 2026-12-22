@@ -2411,11 +2411,15 @@ function getFlagRegion(prefecture,fallback="") {
 
 function isMissionDestinationEligiblePlace(place){
  if(!place)return false;
- const category=String(place.category||"");
- const facilityType=String(place.facilityType||"");
- if(["飲食店","宿泊施設","宝くじ売り場"].includes(category))return false;
- if(["lottery-counter","racecourse-visit","lodging","hotel","restaurant"].includes(facilityType))return false;
- if(/宝くじ|競馬場|ホテル|旅館|民宿|飲食店/.test(String(place.name||"")))return false;
+ const category=String(place.category||"").trim();
+ const facilityType=String(place.facilityType||"").trim().toLowerCase();
+ const id=String(place.id||"").toLowerCase();
+ const name=String(place.name||"");
+ const blockedCategories=["飲食店","宿泊施設","宝くじ売り場","競馬場","食文化体験","ご当地グルメ","市場・食文化"];
+ const blockedFacilityTypes=["lottery-counter","racecourse-visit","lodging","hotel","restaurant","food-experience"];
+ if(blockedCategories.includes(category)||blockedFacilityTypes.includes(facilityType))return false;
+ if(/^(facility-)?(lottery|racecourse|lodging|hotel|restaurant)(-|$)/.test(id))return false;
+ if(/宝くじ|競馬場|ホテル|旅館|民宿|飲食店|レストラン|食堂|居酒屋|カフェ/.test(name))return false;
  return true;
 }
 
@@ -3539,7 +3543,7 @@ function getRunDelayMinutes(disruption,stopIndex,service=null,runId="",dateKey=g
  const serviceKey=service?.id||service?.routeId||disruption?.routeId||"service";
  const variation=stableGameHash(ensureDisruptionSeed()+"|"+dateKey+"|"+serviceKey+"|"+String(runId||"default")+"|train-delay")%21-10;
  const trainDelay=Math.max(5,Math.min(60,Math.round((initial+variation)/5)*5));
- return Math.max(0,trainDelay-Math.max(0,Number(stopIndex)||0)*2);
+ return Math.max(5,trainDelay-Math.max(0,Number(stopIndex)||0)*2);
 }
 function getMaximumServiceDelayMinutes(disruption,service,dateKey=gameDateKey()){
  if(!disruption||disruption.status!=="delayed")return 0;
@@ -3942,7 +3946,7 @@ function renderDetailedTimetable(){
    if(existing){existing.terminals.push(item.terminal?.name||"");existing.coupled=true;}
    else displayDepartures.push({...item,terminals:[item.terminal?.name||""],coupled:!!mergeAtStation});
   });
-  const rows=displayDepartures.slice(0,4).map(x=>{const route=transportRoutes.find(r=>r.id===x.service.routeId);const badge=x.coupled?x.service.coupledLabel:serviceKindLabel(x.service.kind,x.service);const coupledLines={"hayabusa-komachi":"東北・秋田新幹線","yamabiko-tsubasa":"東北・山形新幹線","sunrise-twin":"東海道・山陽本線","narita-express":"成田空港線"};const line=categoryLabel||(x.coupled?(coupledLines[x.service.coupledGroup]||route?.name||serviceModeLabel(group.mode)):(route?.name||serviceModeLabel(group.mode)));const delay=getServiceDisruptionLabel(x.service,state.language==="en");return '<div class="departure-board-row"><strong class="departure-time">'+formatClock(x.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(x.service.kind,x.service)+'">'+escapeGameText(badge)+'</span><span class="departure-destination">'+escapeGameText([...new Set(x.terminals)].join("・"))+'</span><span class="departure-line">'+escapeGameText(line)+'</span>'+(delay?'<span class="departure-delay">'+escapeGameText(delay)+'</span>':'')+'</div>';}).join("")||'<div class="departure-board-row departure-board-empty">この方向の発車予定はありません</div>';
+  const rows=displayDepartures.slice(0,4).map(x=>{const route=transportRoutes.find(r=>r.id===x.service.routeId);const badge=x.coupled?x.service.coupledLabel:serviceKindLabel(x.service.kind,x.service);const coupledLines={"hayabusa-komachi":"東北・秋田新幹線","yamabiko-tsubasa":"東北・山形新幹線","sunrise-twin":"東海道・山陽本線","narita-express":"成田空港線"};const line=categoryLabel||(x.coupled?(coupledLines[x.service.coupledGroup]||route?.name||serviceModeLabel(group.mode)):(route?.name||serviceModeLabel(group.mode)));const delay=x.delayMinutes>0?(state.language==="en"?"Delayed "+x.delayMinutes+" min":"約"+x.delayMinutes+"分遅延"):"";return '<div class="departure-board-row"><strong class="departure-time">'+formatClock(x.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(x.service.kind,x.service)+'">'+escapeGameText(badge)+'</span><span class="departure-destination">'+escapeGameText([...new Set(x.terminals)].join("・"))+'</span><span class="departure-line">'+escapeGameText(line)+'</span>'+(delay?'<span class="departure-delay">'+escapeGameText(delay)+'</span>':'')+'</div>';}).join("")||'<div class="departure-board-row departure-board-empty">この方向の発車予定はありません</div>';
   return '<section class="platform-board platform-board-'+group.mode+'"><header><strong>'+names[group.mode]+'</strong><span class="platform-type platform-mode-'+group.mode+'">'+(group.mode==="rail"?"鉄道":group.mode==="shinkansen"?"新幹線":group.mode==="bus"?"バス":group.mode==="ferry"?"船":"航空")+'</span></header>'+rows+'</section>';
  }).join("");
  const closedNotice=isTrainServiceClosedToday(current,services)?'<div class="game-panel train-closed-notice"><strong>本日の列車は終了しました</strong></div>':"";
