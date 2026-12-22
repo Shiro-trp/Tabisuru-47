@@ -1861,7 +1861,7 @@ function triggerStaminaGameOver(){
 function renderGameFrame(title, body, backLabel="駅に戻る", backAction=renderStationScreen) {
   const backControl=title==="移動中"?"":'<button class="game-back-button" id="game-back" type="button">'+gameIcon("back",17)+escapeGameText(backLabel)+'</button>';
   showSubScreen('<div class="game-topbar"><div class="game-topbar-title"><span class="game-eyebrow">TABISURU 47 · '+escapeGameText(title)+'</span><h1>'+escapeGameText(title)+'</h1></div><div class="game-topbar-actions">'+backControl+'<div class="game-clock">'+gameIcon("clock",17)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div>'+body);
-  const back=$("#game-back"); if(back) back.addEventListener("click",backAction);
+  const back=$("#game-back"); if(back&&typeof backAction==="function") back.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();backAction();});
 }
 function getTravelVehicleImage(mode) {
   const icons = {
