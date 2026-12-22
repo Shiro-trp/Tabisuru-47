@@ -2865,7 +2865,7 @@ function getTransportTimetableEventsForDay(dayStart) {
   for(const run of getTransportServiceRunsForDay(service,dayStart)){
    run.stops.forEach((stop,index)=>{
     if(!stop)return;
-    const delay=getRunDelayMinutes(disruption,index);
+    const delay=getRunDelayMinutes(disruption,index,service,run.id,dateKey);
     if(index>0&&run.stops[index-1])events.push({type:"arrival",time:stop.arrival+delay,service,runId:run.id,nodeId:stop.nodeId,stopIndex:index,delayMinutes:delay});
     if(index<run.stops.length-1)events.push({type:"departure",time:stop.departure+delay,service,runId:run.id,nodeId:stop.nodeId,stopIndex:index,delayMinutes:delay});
    });
@@ -2897,7 +2897,7 @@ function getNextDeparture(service,fromIndex,nowMinutes,dayEnd=null) {
   if(disruption?.status==="suspended"&&!runs.some(run=>run.stops[fromIndex]&&getMaxServiceStopIndex(service,fromIndex,run.stops[fromIndex].departure)>fromIndex))continue;
   for(const run of runs){
    const stop=run.stops[fromIndex];if(!stop)continue;
-   const delayMinutes=getRunDelayMinutes(disruption,fromIndex);
+   const delayMinutes=getRunDelayMinutes(disruption,fromIndex,service,run.id,dateKey);
    const departure=stop.departure+delayMinutes;
    if(departure<nowMinutes||(dayEnd!==null&&departure>=dayEnd))continue;
    if(isRouteDepartureSlotTakenByLongerService(service,fromIndex,stop.departure))continue;
@@ -3532,22 +3532,33 @@ function resolveTransportDisruptionState(disruption,dateKey){
  if(elapsed>=90)return null;
  return {...disruption,status:"delayed",delayMinutes:Math.max(5,20-Math.floor(elapsed/10)*2),recovered:true};
 }
-function getRunDelayMinutes(disruption,stopIndex){
+function getRunDelayMinutes(disruption,stopIndex,service=null,runId="",dateKey=gameDateKey()){
  const initial=Math.max(0,Number(disruption?.delayMinutes)||0);
- return Math.max(0,initial-Math.max(0,Number(stopIndex)||0)*2);
+ if(!initial)return 0;
+ const serviceKey=service?.id||service?.routeId||disruption?.routeId||"service";
+ const variation=stableGameHash(ensureDisruptionSeed()+"|"+dateKey+"|"+serviceKey+"|"+String(runId||"default")+"|train-delay")%21-10;
+ const trainDelay=Math.max(5,Math.min(60,Math.round((initial+variation)/5)*5));
+ return Math.max(0,trainDelay-Math.max(0,Number(stopIndex)||0)*2);
+}
+function getMaximumServiceDelayMinutes(disruption,service,dateKey=gameDateKey()){
+ if(!disruption||disruption.status!=="delayed")return 0;
+ const dayOffset=Math.round((new Date(dateKey+"T00:00:00Z")-new Date(gameDateKey()+"T00:00:00Z"))/86400000);
+ const dayStart=(Math.floor(demoGame.minutes/1440)+dayOffset)*1440;
+ const runs=getTransportServiceRunsForDay(service,dayStart);
+ return runs.reduce((maximum,run)=>Math.max(maximum,getRunDelayMinutes(disruption,0,service,run.id,dateKey)),getRunDelayMinutes(disruption,0,service,"",dateKey));
 }
 function isLimitedExpressService(service){
  return /limited-express|sleeper-express/.test(String(service?.kind||""))||/特急|エクスプレス/.test(String(service?.displayName||""));
 }
-function getDisruptionStatusLabel(disruption,english=false){
+function getDisruptionStatusLabel(disruption,english=false,service=null,dateKey=gameDateKey()){
  if(!disruption)return "";
  if(disruption.status==="suspended"){
   if(Number.isFinite(Number(disruption.recoveryAt)))return english?"Service suspended · Expected to resume "+formatClock(disruption.recoveryAt):"運転見合わせ（運転再開見込み "+formatClock(disruption.recoveryAt)+"）";
   return english?"Suspended":"運休";
  }
- return english?"Delayed "+disruption.delayMinutes+" min":"約"+disruption.delayMinutes+"分遅延";
+ const maximum=getMaximumServiceDelayMinutes(disruption,service||disruption.service,dateKey)||Number(disruption.delayMinutes)||0;\n return english?"Delayed · max "+maximum+" min":"最大"+maximum+"分遅延";
 }
-function getServiceDisruptionLabel(service,english=false){return getDisruptionStatusLabel(getServiceDisruption(service),english); }
+function getServiceDisruptionLabel(service,english=false){return getDisruptionStatusLabel(getServiceDisruption(service),english,service); }
 function getTransportDisruptionsForNode(node=getCurrentNode()){
  if(!node)return [];
  const unique=new Map();
@@ -3576,7 +3587,7 @@ function getNationalTransportDisruptions(){
 function renderNationalTransportDisruptions(){
  const english=state.language==="en",items=getNationalTransportDisruptions();
  const rows=items.map(item=>{
-  const status=getDisruptionStatusLabel(item,english);
+  const status=getDisruptionStatusLabel(item,english,item.service);
   const causes={"大雨":"Heavy rain","大雪":"Heavy snow","強風":"Strong wind","停電":"Power outage","人身事故":"Passenger incident","車両点検":"Vehicle inspection","信号確認":"Signal check","設備点検":"Equipment inspection"};
   const cause=english?(causes[item.cause]||item.cause):item.cause;
   return '<article class="national-disruption-row '+(item.status==="suspended"?"is-suspended":"is-delayed")+'"><div class="national-disruption-main"><strong>'+escapeGameText(item.routeName)+'</strong><b>'+status+'</b></div><div class="national-disruption-section"><span>'+(english?"Affected section":"影響区間")+'</span><strong>'+escapeGameText(item.sectionFrom||"")+' ～ '+escapeGameText(item.sectionTo||"")+'</strong></div><div class="national-disruption-meta"><span>'+(english?"Cause: ":"原因：")+escapeGameText(cause)+'</span><small>'+escapeGameText(String(item.region||"").replace("::","・"))+' · '+weatherConditionLabel(item.weather,english)+'</small></div></article>';
@@ -3588,7 +3599,7 @@ function renderTransportDisruptionNotice(node=getCurrentNode(),compact=false){
  const disruptions=getTransportDisruptionsForNode(node);if(!disruptions.length)return "";
  const english=state.language==="en";
  const rows=disruptions.slice(0,compact?2:8).map(item=>{
-  const status=item.expressOnlyDelay?(english?"Delay reported":"遅延あり"):getDisruptionStatusLabel(item,english);
+  const status=item.expressOnlyDelay?(english?"Delay reported":"遅延あり"):getDisruptionStatusLabel(item,english,item.service);
   const impactArea=String(item.region||"").replace("::","・");
   const details=item.expressOnlyDelay?"":(item.cause?'<small class="disruption-impact-area">原因：'+escapeGameText(item.cause)+'</small>':"")+(impactArea?'<small class="disruption-impact-area">影響地域：'+escapeGameText(impactArea)+'（'+weatherConditionLabel(item.weather,english)+'）</small>':"");
   return '<li><strong>'+escapeGameText(item.routeName)+'</strong>：'+status+details+'</li>';
