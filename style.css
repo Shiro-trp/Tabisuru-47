@@ -1837,3 +1837,20 @@ body:has(#title-screen:not([hidden])) {
 .national-weather-card p{margin:3px 0 9px;font-size:13px;font-weight:600}.national-weather-card small{display:block;color:#748187;font-size:10px;line-height:1.6}
 .national-weather-note{margin-top:14px;color:#748187;font-size:11px;line-height:1.7}
 @media(max-width:420px){.station-weather-inline{gap:7px;padding:8px 10px}.station-weather-inline small{max-width:92px}.national-weather-grid{gap:8px}.national-weather-card{padding:12px}.national-weather-card-head h2{font-size:15px}.national-weather-card-head span{font-size:9px}.national-weather-main{gap:8px}.national-weather-main>span{font-size:27px}.national-weather-main strong{font-size:24px}}
+
+/* Prefecture and local-area weather */
+.national-weather-prefecture-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.national-weather-prefecture{min-width:0;padding:13px;border:1px solid #d7e0df;border-radius:13px;background:#f8fbfa;color:#263b4b}
+.national-weather-prefecture>header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.national-weather-prefecture>header h2{margin:0;font-size:16px;font-weight:700}
+.national-weather-prefecture>header span{font-size:10px;color:#748187;white-space:nowrap}
+.national-weather-areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.national-weather-area{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center;gap:2px 6px;padding:9px;border:1px solid rgba(105,132,145,.18);border-radius:9px;background:linear-gradient(145deg,#eaf5f8,#fff)}
+.national-weather-area.weather-cloudy{background:linear-gradient(145deg,#e9edef,#fff)}
+.national-weather-area.weather-rain,.national-weather-area.weather-heavyRain{background:linear-gradient(145deg,#dce9f2,#f8fbfd);border-color:#c4d4df}
+.national-weather-area.weather-snow,.national-weather-area.weather-heavySnow{background:linear-gradient(145deg,#e8f4f8,#fff);border-color:#d0e2e8}
+.national-weather-area-name{grid-column:1/-1;font-size:11px;font-weight:650;line-height:1.35}
+.national-weather-area-icon{grid-column:1;grid-row:2;font-size:22px;line-height:1.1}
+.national-weather-area strong{grid-column:2;grid-row:2;font:600 19px/1 Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.national-weather-area small{grid-column:1/-1;font-size:9px;color:#73828a}
+@media(max-width:420px){.national-weather-prefecture-grid{gap:8px}.national-weather-prefecture{padding:10px}.national-weather-prefecture>header h2{font-size:14px}.national-weather-areas{grid-template-columns:1fr}.national-weather-area{padding:8px}.national-weather-area-name{font-size:10px}}
