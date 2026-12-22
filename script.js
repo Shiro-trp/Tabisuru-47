@@ -4293,8 +4293,8 @@ function getJapaneseHolidayName(date){
  if(isJapanesePublicHoliday(date))return "祝日";
  return "";
 }
-function getPlaceWeatherImpact(place){
- const node=getCurrentNode(),weather=getWeatherForRegion(node?.region||demoGame.station?.region||"全国"),name=String(place?.name||"");
+function getPlaceWeatherImpact(place,dateKey=gameDateKey(),minute=demoGame.minutes){
+ const node=getCurrentNode(),weather=getWeatherForRegion(node?.region||demoGame.station?.region||"全国",dateKey,minute),name=String(place?.name||"");
  const outdoorCategories=["自然・景観","港湾景観","自然景勝地","季節景観","自然景観","公園","海岸","展望施設","展望台","自然体験","自然施設","自然体験施設","海岸・公園","展望地・公園","街並み・文化","街並み・建築","街並み","神社","寺院","神社・自然","神社・景観","神社・自然景観","庭園","橋","港湾施設"];
  const outdoor=place?.weatherExposure==="outdoor"||(!place?.weatherExposure&&(outdoorCategories.includes(place?.category)||/(公園|庭園|海岸|海水浴|展望台|遊歩道|山頂|滝|湖|高原|スキー場|自然公園|岬|砂丘|湿原|渓谷|牧場|屋外|花畑|植物園|城|寺|神社|史跡|遺跡|古墳|灯台|橋|街並み|散策|桜|紅葉|城跡|城址|城下町|砂浜|景勝|景観)/.test(name)));
  if(!outdoor)return {minutes:0,stamina:0,label:"",condition:weather.condition};
@@ -4306,8 +4306,8 @@ function getPlaceWeatherImpact(place){
 function getPlaceOpeningStatus(place) {
  const accessMinutes=Math.max(0,Number(place.accessMinutes)||0),arrivalAbsolute=demoGame.minutes+accessMinutes;
  const currentDay=Math.floor(demoGame.minutes/1440),arrivalDay=Math.floor(arrivalAbsolute/1440);
- if(arrivalDay!==currentDay)return {available:false,label:"到着が翌日になるため、翌日の営業時間を確認してから訪問してください",waitMinutes:0};
- const arrivalDate=currentGameDate();
+ const arrivalDate=new Date(currentGameDate().getTime()+(arrivalDay-currentDay)*86400000);
+ const arrivalDateKey=arrivalDate.toISOString().slice(0,10);
  if(!isPlaceAvailableOnDate(place,arrivalDate)){
   const label=place.eventSchedule?"開催日外："+(place.eventSchedule.label||"開催日のみ営業"):"季節営業期間外："+(place.seasonalOpeningLabel||"指定された季節のみ営業");
   return {available:false,label,waitMinutes:0};
@@ -4328,7 +4328,7 @@ function getPlaceOpeningStatus(place) {
  let closeAbsolute=dayStart+(close==="24:00"?1440:toMinutes(close));
  if(closeAbsolute<=openAbsolute)closeAbsolute+=1440;
  if(arrivalAbsolute>closeAbsolute)return {available:false,label:"本日の受付終了（到着 "+formatGameClockMinute(arrivalAbsolute%1440)+"）",waitMinutes:0};
- const duration=Math.max(0,Number(place.duration)||45),weatherExtraMinutes=getPlaceWeatherImpact(place).minutes;
+ const duration=Math.max(0,Number(place.duration)||45),weatherExtraMinutes=getPlaceWeatherImpact(place,arrivalDateKey,arrivalAbsolute).minutes;
  const lastAdmission=String(schedule?.lastAdmission||place.lastAdmissionTime||"");
  let lastAdmissionAbsolute=lastAdmission?dayStart+toMinutes(lastAdmission):closeAbsolute-duration-weatherExtraMinutes;
  if(lastAdmissionAbsolute<openAbsolute)lastAdmissionAbsolute+=1440;
