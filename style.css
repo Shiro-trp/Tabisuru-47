@@ -1854,3 +1854,5 @@ body:has(#title-screen:not([hidden])) {
 .national-weather-area strong{grid-column:2;grid-row:2;font:600 19px/1 Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 .national-weather-area small{grid-column:1/-1;font-size:9px;color:#73828a}
 @media(max-width:420px){.national-weather-prefecture-grid{gap:8px}.national-weather-prefecture{padding:10px}.national-weather-prefecture>header h2{font-size:14px}.national-weather-areas{grid-template-columns:1fr}.national-weather-area{padding:8px}.national-weather-area-name{font-size:10px}}
+
+.disruption-impact-area{display:block;margin:3px 0 0;color:#73828a;font-size:10px;font-weight:500}
