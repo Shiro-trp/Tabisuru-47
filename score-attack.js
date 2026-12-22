@@ -300,7 +300,15 @@ async function renderScoreRecords(){
     const score=Number(record.score||0);
     const targets=(record.flagTargets||[]).map(item=>item.name+"（"+(item.nodeName||item.prefecture||"")+"）");
     const missions=(record.missionHistory||[]).map(item=>item.title);
-    const detail='<details><summary>旅行の詳細を表示</summary><h3>訪問した観光地</h3><p>'+escapeGameText(visited.join("、")||"記録なし")+'</p><h3>立ち寄った駅・拠点</h3><p>'+escapeGameText(stations.join("、")||"記録なし")+'</p>'+(targets.length?'<h3>フラッグ目的地</h3><p>'+escapeGameText(targets.join("、"))+'</p>':'')+(missions.length?'<h3>達成したミッション</h3><ul>'+missions.map(item=>'<li>'+escapeGameText(item)+'</li>').join("")+'</ul>':'')+'</details>';
+    const travelLog=(record.travelLog||[]).slice(-200);
+    const logDistance=Number(record.totalDistanceKm)||travelLog.reduce((sum,item)=>sum+(Number(item.distanceKm)||0),0);
+    const travelTimeline=travelLog.map(item=>{
+      const typeLabel=({transport:"交通",taxi:"タクシー",attraction:"観光",meal:"食事",lodging:"宿泊",event:"イベント"})[item.type]||"記録";
+      const title=item.type==="transport"||item.type==="taxi"?item.fromName+" → "+item.toName:item.type==="attraction"?item.placeName:item.type==="meal"?item.restaurant+"："+item.dish:item.type==="lodging"?item.placeName:item.title||item.detail||"イベント";
+      return '<li><span>'+escapeGameText(typeLabel)+'</span><strong>'+escapeGameText(title||"")+'</strong><small>'+escapeGameText(item.date||"")+' '+escapeGameText(item.time||"")+'</small></li>';
+    }).join("");
+    const logDetails=travelLog.length?'<h3>旅の行程</h3><p>移動距離：約'+logDistance.toFixed(1)+'km ／ 移動 '+(record.transportHistory||[]).length+'回 ／ 食事 '+(record.foodHistory||[]).length+'回 ／ 宿泊 '+(record.lodgingHistory||[]).length+'回</p><ol class="travel-record-timeline">'+travelTimeline+'</ol>':"";
+    const detail='<details><summary>旅行の詳細を表示</summary><h3>訪問した観光地</h3><p>'+escapeGameText(visited.join("、")||"記録なし")+'</p><h3>立ち寄った駅・拠点</h3><p>'+escapeGameText(stations.join("、")||"記録なし")+'</p>'+(targets.length?'<h3>フラッグ目的地</h3><p>'+escapeGameText(targets.join("、"))+'</p>':'')+(missions.length?'<h3>達成したミッション</h3><ul>'+missions.map(item=>'<li>'+escapeGameText(item)+'</li>').join("")+'</ul>':'')+logDetails+'</details>';
     const resultTitle=modeOf(record)==="score"?score.toLocaleString("ja-JP")+' pt':statusLabel(record);
     return '<article class="game-panel score-record-card"><div class="score-panel-heading"><div><span class="mission-tag">'+escapeGameText(mode)+'</span><h2>'+resultTitle+'</h2></div><strong>'+Number(record.days||0)+'日間</strong></div><p>'+date+' ／ '+statusLabel(record)+'</p><p>開始：'+escapeGameText(start)+' ／ 最終地点：'+escapeGameText(finish)+'</p><p>観光地 '+Number(record.visitedCount||0)+'か所 ／ 残金 ¥'+Number(record.money||0).toLocaleString("ja-JP")+'</p><p>所要時間：約'+Math.floor(Number(record.elapsedMinutes||0)/60)+'時間'+(Number(record.elapsedMinutes||0)%60)+'分</p>'+detail+'</article>';
   }).join("");
