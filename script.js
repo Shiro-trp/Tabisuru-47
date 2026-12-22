@@ -1420,6 +1420,7 @@ async function renderGamePlaceholder() {
   demoGame.flagTransportCost = 0;
   demoGame.flagStartedAtMinutes = demoGame.minutes;
   demoGame.flagCompleted = false;
+  demoGame.flagRetired = false;
   demoGame.startNodeId=selectedStart.id;
   demoGame.station={
     id:selectedStart.id,
@@ -1942,7 +1943,7 @@ function renderFlagTargetsPanel() {
 
 function retireFlagChallenge(){
  if(state.mode!=="flag"||demoGame.flagCompleted||demoGame.flagRetired)return;
- if(!window.confirm("フラッグモードをリタイアしますか？\\n現在の進行状況を旅行記録に保存して終了します。"))return;
+ if(!window.confirm("フラッグモードをリタイアしますか？\n現在の進行状況を旅行記録に保存して終了します。"))return;
  demoGame.flagRetired=true;
  const targets=Array.isArray(demoGame.flagTargets)?demoGame.flagTargets:[];
  const completed=(demoGame.flagCompletedTargets||[]).slice();
@@ -2029,7 +2030,7 @@ function renderHorseRacingScreen(){
  $("#buy-horse-ticket")?.addEventListener("click",()=>{
   const horseId=$("#horse-choice")?.value,amount=Number($("#horse-bet-amount")?.value||0),horse=race.horses.find(h=>h.id===horseId);
   if(!horse||!Number.isFinite(amount)||amount<100||amount>5000||demoGame.money<amount)return;
-  demoGame.money-=amount;race.ticket={horseId,amount,odds:horse.odds};saveCurrentTrip();renderHorseRacingScreen();
+  demoGame.money-=amount;race.ticket={horseId,amount,odds:horse.odds};saveCurrentTrip();renderHorseRacingScreen();playGameEffect("settlement");
  });
  $("#start-horse-race")?.addEventListener("click",()=>{
   if(!race.ticket||race.finished)return;
