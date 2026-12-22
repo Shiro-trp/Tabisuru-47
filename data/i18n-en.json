@@ -530,7 +530,7 @@
   "上野市駅から徒歩約5分": "About a 5-minute walk from Uenoshi Station",
   "上野市駅発・伊賀上野駅行（普通）": "Local train from Uenoshi Station to Iga Ueno Station",
   "上野恩賜公園": "Ueno Imperial Gift Park",
-  "上野東京ライン": "Ueno Tokyo Line",
+  "上野東京ライン": "Ueno-Tokyo Line",
   "上野駅": "Ueno Station",
   "上野駅から徒歩": "On foot from Ueno Station",
   "上野駅発・浅草駅行（普通）": "Local train from Ueno Station to Asakusa Station",
@@ -8323,5 +8323,17 @@
   "萩周辺": "Hagi area",
   "宇和島周辺": "Uwajima area",
   "四万十地方": "Shimanto region",
-  "五島列島": "Goto Islands"
+  "五島列島": "Goto Islands",
+  "東京駅発・横浜駅行（普通）": "Tokyo to Yokohama (Local)",
+  "横浜駅発・東京駅行（普通）": "Yokohama to Tokyo (Local)",
+  "宇都宮駅発・横浜駅行（上野東京ライン）": "Utsunomiya to Yokohama (Ueno-Tokyo Line)",
+  "横浜駅発・宇都宮駅行（上野東京ライン）": "Yokohama to Utsunomiya (Ueno-Tokyo Line)",
+  "高崎駅発・横浜駅行（上野東京ライン）": "Takasaki to Yokohama (Ueno-Tokyo Line)",
+  "横浜駅発・高崎駅行（上野東京ライン）": "Yokohama to Takasaki (Ueno-Tokyo Line)",
+  "高崎駅発・小田原駅行（湘南新宿ライン）": "Takasaki to Odawara (Shonan-Shinjuku Line)",
+  "小田原駅発・高崎駅行（湘南新宿ライン）": "Odawara to Takasaki (Shonan-Shinjuku Line)",
+  "宇都宮駅発・藤沢駅行（湘南新宿ライン）": "Utsunomiya to Fujisawa (Shonan-Shinjuku Line)",
+  "藤沢駅発・宇都宮駅行（湘南新宿ライン）": "Fujisawa to Utsunomiya (Shonan-Shinjuku Line)",
+  "東京駅発・浜松町経由・上野駅方面（山手線）": "Yamanote Line via Hamamatsucho (Clockwise)",
+  "東京駅発・上野駅経由・浜松町方面（山手線）": "Yamanote Line via Hamamatsucho (Counterclockwise)"
 }
