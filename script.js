@@ -3418,15 +3418,14 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
   for(const affectedRouteId of daily.selected){
    if(affectedRouteId===routeKey)continue;
    const affectedRoute=getTransportRouteById(affectedRouteId);
-   const affectedStops=affectedRoute?.stops||[];
-   if(affectedStops.length<2)continue;
+   const affectedService=getTimetableServices().find(item=>(item.routeId||item.id)===affectedRouteId&&serviceMode(item)==="rail");
+   const affectedStops=affectedRoute?.stops?.length?affectedRoute.stops:(affectedService?.stops||[]);
+   if(!affectedService||affectedStops.length<2)continue;
    const overlaps=affectedStops.slice(1).some((id,index)=>serviceSegments.has([affectedStops[index],id].sort().join("|")));
    if(!overlaps)continue;
-   const affectedService=getTimetableServices().find(item=>(item.routeId||item.id)===affectedRouteId&&serviceMode(item)==="rail");
-   if(!affectedService)continue;
    const affectedLocal=affectedRoute?.speedClass==="local"||/ローカル線|支線/.test((affectedService.name||"")+" "+affectedRouteId);
    const impactRoll=stableGameHash(dateKey+"|"+affectedRouteId+"|impact-type")%100;
-   const affectedWeather=affectedRoute.stops.map(id=>getTransportNodeById(id)).filter(Boolean).map(node=>getWeatherAreaForNode(node).key).map(key=>getWeatherForRegion(key,dateKey,0)).find(item=>item.warning);
+   const affectedWeather=affectedStops.map(id=>getTransportNodeById(id)).filter(Boolean).map(node=>getWeatherAreaForNode(node).key).map(key=>getWeatherForRegion(key,dateKey,0)).find(item=>item.warning);
    const affectedRegion=affectedWeather?.region||region;
    const affectedCondition=affectedWeather?.condition||weather.condition;
    if(affectedLocal||impactRoll<35){
