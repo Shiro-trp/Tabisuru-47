@@ -2833,7 +2833,7 @@ function getTransportServiceRunsForDay(service,dayStart) {
  const weekday=new Date(currentGameDate().getTime()+dayOffset*86400000).getUTCDay();
  if(!operatingDays.includes(weekday)){transportTimetableDayCache.set(cacheKey,[]);return [];}
  const interval=serviceIntervalMinutes(service,0),offset=serviceStartOffset(service);
- const endMinute=serviceEndMinute(service,0),last= Math.min(dayStart+endMinute+offset,dayStart+2879);
+ const endMinute=serviceEndMinute(service,0),last=Math.min(dayStart+endMinute,dayStart+2879);
  const explicit=Array.isArray(service.departureTimes)&&service.departureTimes.length>0;
  const starts=[];
  if(explicit){
