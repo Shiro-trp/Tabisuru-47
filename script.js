@@ -1517,7 +1517,7 @@ let transportServicesData = {};
 let lastTransportEvents = []; // 直近の時間進行で発生した全国の発着イベント
 let passCatalog = {version:1,jrPasses:[],prefecturePasses:[]};
 const passCatalogReady = fetch("data/passes.json?v=20261220-2").then(r=>{if(!r.ok)throw new Error("フリーパスデータを読み込めませんでした");return r.json();}).then(data=>{passCatalog=data;return data;}).catch(error=>{console.warn("フリーパス:",error.message);return passCatalog;});
-const transportNodesReady = fetch("data/transport-nodes.json?v=20261222-009")
+const transportNodesReady = fetch("data/transport-nodes.json?v=20261222-010")
   .then(response => {
     if (!response.ok) throw new Error("交通データを読み込めませんでした");
     return response.json();
@@ -1532,7 +1532,7 @@ const transportNodesReady = fetch("data/transport-nodes.json?v=20261222-009")
     console.warn("交通データ:", error.message);
     return [];
   });
-const transportServicesReady = fetch("data/transport-services.json?v=20261222-006")
+const transportServicesReady = fetch("data/transport-services.json?v=20261222-007")
   .then(response => {
     if (!response.ok) throw new Error("運行サービスデータを読み込めませんでした");
     return response.json();
@@ -3179,7 +3179,7 @@ function renderBoardingScreen(selectedMode=null){
    if(!directionSequences.every(sequence=>sequence[stopIndex]===commonDirectionStops[stopIndex])){commonDirectionStops=commonDirectionStops.slice(0,stopIndex);break;}
   }
   const directionTarget=transportNodes.find(node=>node.id===(commonDirectionStops.at(-1)||first.service.stops[first.service.stops.length-1]));
-  const loopDirection=first.service.loopDirection;\n  const directionLabel=loopDirection?(state.language==="en"?loopDirection+" · Toward "+escapeGameText(directionTarget?.name||first.terminal?.name||""):escapeGameText(loopDirection+"・"+(directionTarget?.name||first.terminal?.name||"この方面").replace(/駅$/,"")+"方面")):state.language==="en"?"Toward "+escapeGameText(directionTarget?.name||first.terminal?.name||""):escapeGameText((directionTarget?.name||first.terminal?.name||"この方面").replace(/駅$/,"")+"方面");
+  const loopDirection=first.service.loopDirection;\n  const loopTarget=transportNodes.find(node=>node.id===first.service.stops[from+1]);\n  const directionLabel=loopDirection?(state.language==="en"?loopDirection+" · Toward "+escapeGameText(loopTarget?.name||directionTarget?.name||first.terminal?.name||""):escapeGameText(loopDirection+"・"+(loopTarget?.name||directionTarget?.name||first.terminal?.name||"この方面").replace(/駅$/,"")+"方面")):state.language==="en"?"Toward "+escapeGameText(directionTarget?.name||first.terminal?.name||""):escapeGameText((directionTarget?.name||first.terminal?.name||"この方面").replace(/駅$/,"")+"方面");
   const trainName=first.service.displayName||serviceKindLabel(first.service.kind,first.service);
   const waitLabel=state.language==="en"?"Wait for this train · "+first.waitMinutes+" min":"この列車まで待つ（約"+first.waitMinutes+"分）";
   const waitButton=first.waitMinutes>0
