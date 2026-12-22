@@ -3271,7 +3271,14 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",m
      if(!overlaps&&score<bestScore){chosen={x,y,box};bestScore=score;}
      if(overlaps&&score<bestScore){best={x,y,box};bestScore=score;}
     });
-    chosen=chosen||best;
+    if(!chosen){
+     for(let y=h/2+3;y<=bounds.height-h/2-3&&!chosen;y+=8){
+      for(let x=w/2+3;x<=bounds.width-w/2-3;x+=8){
+       const box={left:x-w/2,right:x+w/2,top:y-h/2,bottom:y+h/2};
+       if(!placed.some(other=>box.left<other.right+5&&box.right>other.left-5&&box.top<other.bottom+5&&box.bottom>other.top-5)){chosen={x,y,box};break;}
+      }
+     }
+    }
     if(chosen){card.style.left=chosen.x+"px";card.style.top=chosen.y+"px";placed.push(chosen.box);}
    });
  };
