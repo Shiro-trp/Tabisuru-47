@@ -2762,7 +2762,7 @@ function serviceStartMinute(service) {
 function serviceEndMinute(service,fromIndex=0) {
  const mode=serviceMode(service);
  if(mode==="flight")return 22*60;
- if(mode==="rail")return 25*60;
+ if(mode==="rail")return 25*60-1;
  if(mode==="ferry"||mode==="shinkansen")return 1440;
  const stops=(service.stops||[]).map(id=>transportNodes.find(n=>n.id===id)).filter(Boolean),station=stops[Math.min(Math.max(0,fromIndex),Math.max(0,stops.length-1))]||stops[0];
  const city=String(station?.city||""),prefecture=String(station?.prefecture||""),lineCount=(station?.lines||[]).length,text=[service.id,service.routeId,service.name].join(" ");
