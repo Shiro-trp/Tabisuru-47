@@ -3172,19 +3172,36 @@ function renderWeatherSummary(node=getCurrentNode()){
  const weather=getWeatherForRegion(node.region),english=state.language==="en";
  return '<div class="game-panel weather-summary"><span class="game-eyebrow">'+(english?"WEATHER TODAY":"本日の天気")+'</span><div class="weather-summary-main"><strong>'+weatherConditionIcon(weather.condition)+' '+weatherConditionLabel(weather.condition,english)+'</strong><b>'+weather.temperature+'°C</b></div><small>'+escapeGameText(weather.region)+(english?" · regional seasonal estimate":"・地域と季節に応じた予報")+'</small></div>';
 }
+let transportRouteLookupCache=null,transportNodeLookupCache=null;
+const transportDisruptionCache=new Map();
+function getTransportRouteById(id){
+ if(!transportRouteLookupCache||transportRouteLookupCache.size!==transportRoutes.length)transportRouteLookupCache=new Map(transportRoutes.map(route=>[route.id,route]));
+ return transportRouteLookupCache.get(id)||null;
+}
+function getTransportNodeById(id){
+ if(!transportNodeLookupCache||transportNodeLookupCache.size!==transportNodes.length)transportNodeLookupCache=new Map(transportNodes.map(node=>[node.id,node]));
+ return transportNodeLookupCache.get(id)||null;
+}
 function getServiceDisruption(service,dateKey=gameDateKey()){
  if(!service)return null;
- const route=transportRoutes.find(item=>item.id===service.routeId),routeStops=route?.stops?.length?route.stops:service.stops||[];
- const firstNode=transportNodes.find(node=>node.id===routeStops[0])||transportNodes.find(node=>node.id===service.stops?.[0]);
+ const mode=serviceMode(service),routeKey=service.routeId||service.id,cacheKey=dateKey+"|"+routeKey+"|"+mode;
+ if(transportDisruptionCache.has(cacheKey))return transportDisruptionCache.get(cacheKey);
+ const route=getTransportRouteById(service.routeId),routeStops=route?.stops?.length?route.stops:service.stops||[];
+ const firstNode=getTransportNodeById(routeStops[0])||getTransportNodeById(service.stops?.[0]);
  const region=firstNode?.region||"全国",weather=getWeatherForRegion(region,dateKey,0);
  const weatherRisk={sunny:0,cloudy:0.001,rain:0.006,heavyRain:0.022,snow:0.018,heavySnow:0.04}[weather.condition]||0;
- const mode=serviceMode(service),modeRisk=mode==="ferry"||mode==="flight"?0.006:0;
- const chance=Math.min(0.075,0.003+weatherRisk+modeRisk),routeKey=service.routeId||service.id;
+ const modeRisk=mode==="ferry"||mode==="flight"?0.006:0;
+ const chance=Math.min(0.075,0.003+weatherRisk+modeRisk);
  const incidentRoll=stableGameHash(dateKey+"|"+routeKey+"|incident")/4294967296;
- if(incidentRoll>=chance)return null;
- const severity=stableGameHash(dateKey+"|"+routeKey+"|severity")/4294967296;
- if(severity<(weather.condition==="heavySnow"||weather.condition==="heavyRain"?0.34:0.16))return {status:"suspended",delayMinutes:0,region,weather:weather.condition,routeId:routeKey};
- return {status:"delayed",delayMinutes:10+(stableGameHash(dateKey+"|"+routeKey+"|delay")%4)*10,region,weather:weather.condition,routeId:routeKey};
+ let result=null;
+ if(incidentRoll<chance){
+  const severity=stableGameHash(dateKey+"|"+routeKey+"|severity")/4294967296;
+  if(severity<(weather.condition==="heavySnow"||weather.condition==="heavyRain"?0.34:0.16))result={status:"suspended",delayMinutes:0,region,weather:weather.condition,routeId:routeKey};
+  else result={status:"delayed",delayMinutes:10+(stableGameHash(dateKey+"|"+routeKey+"|delay")%4)*10,region,weather:weather.condition,routeId:routeKey};
+ }
+ transportDisruptionCache.set(cacheKey,result);
+ if(transportDisruptionCache.size>5000)transportDisruptionCache.delete(transportDisruptionCache.keys().next().value);
+ return result;
 }
 function getTransportDisruptionsForNode(node=getCurrentNode()){
  if(!node)return [];
@@ -3192,7 +3209,7 @@ function getTransportDisruptionsForNode(node=getCurrentNode()){
  getTimetableServices().filter(service=>service.stops?.includes(node.id)).forEach(service=>{
   const key=service.routeId||service.id;if(unique.has(key))return;
   const disruption=getServiceDisruption(service);
-  if(disruption)unique.set(key,{...disruption,service,routeName:transportRoutes.find(route=>route.id===service.routeId)?.name||service.name,mode:serviceMode(service)});
+  if(disruption)unique.set(key,{...disruption,service,routeName:getTransportRouteById(service.routeId)?.name||service.name,mode:serviceMode(service)});
  });
  return [...unique.values()].sort((a,b)=>a.routeName.localeCompare(b.routeName,"ja"));
 }
