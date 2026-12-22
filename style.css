@@ -2097,3 +2097,144 @@ body:has(.sub-content .weather-prefecture-map-wrap){overflow-x:hidden;overflow-y
   height:auto;
   max-height:none;
 }
+
+
+/* Hub weather shortcut: render directly over the station scenery, not on a translucent tile. */
+.station-name-weather{
+  padding:clamp(10px,2.5vw,14px) 0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  box-shadow:none;
+  color:#fff;
+  text-shadow:0 2px 5px rgba(13,28,35,.82),0 0 12px rgba(13,28,35,.35);
+}
+.station-name-weather-prefecture,
+.station-name-weather-place small,
+.station-name-weather-forecast>small{
+  color:inherit;
+  opacity:.94;
+}
+.station-name-weather-forecast>em{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.station-name-weather:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:5px}
+.station-name-weather:active{background:transparent}
+
+/* Weather-map page: fixed-height sticky map, followed by readable forecast rows. */
+.sub-content:has(.weather-prefecture-map-wrap){
+  width:min(100%,900px);
+  margin:14px auto 40px;
+}
+.weather-prefecture-map-wrap{
+  position:sticky;
+  top:0;
+  z-index:30;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:clamp(210px,34svh,350px);
+  min-height:210px;
+  margin:0 0 14px;
+  padding:8px clamp(8px,2vw,16px);
+  box-sizing:border-box;
+  overflow:hidden;
+  background:rgba(239,246,248,.97);
+  border:1px solid #d5e1e5;
+  border-radius:0 0 14px 14px;
+  box-shadow:0 5px 16px rgba(30,55,68,.12);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+.weather-prefecture-map-wrap .prefecture-map--national,
+.weather-prefecture-map-wrap .prefecture-map--detail{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:100%;
+  min-height:0;
+  max-height:none;
+  overflow:hidden;
+}
+.weather-prefecture-map-wrap .prefecture-map--national svg,
+.weather-prefecture-map-wrap .prefecture-map--detail svg{
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  touch-action:pan-x pan-y pinch-zoom;
+}
+.weather-prefecture-map-wrap--detail{height:clamp(190px,30svh,310px)}
+.weather-map-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:0;
+  margin-top:0;
+  border-top:1px solid #d7e0e3;
+}
+.weather-map-region{
+  display:grid;
+  grid-template-columns:minmax(76px,.85fr) auto minmax(48px,.55fr) minmax(0,2fr) auto;
+  grid-template-areas:"region icon temp cities open";
+  align-items:center;
+  gap:8px;
+  min-height:76px;
+  padding:11px 10px;
+  border:0;
+  border-bottom:1px solid #d7e0e3;
+  border-radius:0;
+  background:#fff;
+  color:#263b4b;
+  text-align:left;
+}
+.weather-map-region-title{grid-area:region;font-size:14px;font-weight:750}
+.weather-map-region .weather-map-icon{grid-area:icon;font-size:25px;text-align:center}
+.weather-map-region .weather-map-temperature{grid-area:temp;font-size:21px;white-space:nowrap}
+.weather-map-region>small{grid-area:condition}
+.weather-map-region .weather-map-city-list{grid-area:cities;font-size:11px;line-height:1.5;color:#60737c;overflow-wrap:anywhere}
+.weather-map-region .weather-map-open{grid-area:open;white-space:nowrap;font-size:10px;color:#537b91}
+.weather-map-prefecture-grid,
+.weather-map-local-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+.weather-map-prefecture,.weather-map-local{min-width:0}
+.weather-map-date{margin-bottom:10px}
+.weather-map-intro{padding:14px 16px;margin-bottom:12px}
+@media(max-width:600px){
+  .sub-content:has(.weather-prefecture-map-wrap){width:100%;margin:8px auto 28px}
+  .weather-prefecture-map-wrap{
+    top:0;
+    height:clamp(190px,30svh,270px);
+    min-height:190px;
+    margin-bottom:10px;
+    border-left:0;
+    border-right:0;
+    border-radius:0 0 12px 12px;
+  }
+  .weather-prefecture-map-wrap--detail{height:clamp(175px,27svh,240px)}
+  .weather-map-region{
+    grid-template-columns:minmax(65px,.8fr) 28px minmax(48px,.55fr) minmax(0,1.5fr);
+    grid-template-areas:
+      "region icon temp cities"
+      "region open open open";
+    min-height:72px;
+    gap:3px 7px;
+    padding:10px 12px;
+  }
+  .weather-map-region-title{font-size:13px}
+  .weather-map-region .weather-map-icon{font-size:23px}
+  .weather-map-region .weather-map-temperature{font-size:19px}
+  .weather-map-region .weather-map-city-list{font-size:10px}
+  .weather-map-region .weather-map-open{justify-self:end;font-size:10px}
+  .weather-map-prefecture-grid,.weather-map-local-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+}
+@media(max-width:360px){
+  .weather-map-region{grid-template-columns:62px 25px 48px minmax(0,1fr);gap:3px 5px;padding:9px 8px}
+  .weather-map-region-title{font-size:12px}
+  .weather-map-region .weather-map-city-list{font-size:9px}
+}
