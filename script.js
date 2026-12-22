@@ -3212,7 +3212,7 @@ async function renderNationalWeather(level="national",selectedRegion="",selected
  let body='<div class="national-weather-intro weather-map-intro"><span class="game-eyebrow">TABISURU 47 · WEATHER MAP</span><p>'+(english?"Explore weather from Japan-wide regions down to prefectural local areas.":"全国から地方、都道府県、県内の地域へ。地図感覚で天気を確認できます。")+'</p>'+dateLine+'</div>';
  let pageTitle=english?"National Weather":"全国の天気",backAction=renderStationScreen,backLabel=english?"Back to Hub":"拠点に戻る";
  if(level==="national"){
-  body+='<div class="prefecture-map-wrap weather-prefecture-map-wrap"><div class="prefecture-map prefecture-map--national" id="weather-japan-map"></div></div>';
+  body+='<div class="prefecture-map-wrap weather-prefecture-map-wrap weather-national-map-wrap"><div class="prefecture-map prefecture-map--national" id="weather-japan-map"></div><div class="weather-map-zoom-controls" aria-label="地図の拡大縮小"><button type="button" data-map-zoom="in" aria-label="拡大">＋</button><button type="button" data-map-zoom="out" aria-label="縮小">－</button><button type="button" data-map-zoom="reset" aria-label="全体表示">全体</button></div></div>';
   body+='<div class="weather-map-grid">';
   WEATHER_REGION_PREFECTURES.forEach(region=>{
    const samples=region.cities.map(([city,label])=>{const pref=region.prefectures.find(p=>transportNodes.some(n=>n.prefecture===p&&(String(n.city||"").includes(city)||String(n.name||"").includes(city))))||region.prefectures[0];const area=getWeatherAreaForPrefecture(pref,city);return {city:label,weather:getWeatherForRegion(area.key)};});
@@ -3249,7 +3249,7 @@ async function renderNationalWeather(level="national",selectedRegion="",selected
  subContent.querySelectorAll("[data-weather-region]").forEach(button=>button.addEventListener("click",()=>renderNationalWeather("region",button.dataset.weatherRegion)));
  subContent.querySelectorAll("[data-weather-prefecture]").forEach(button=>button.addEventListener("click",()=>renderNationalWeather("prefecture",selectedRegion,button.dataset.weatherPrefecture)));
  if(level==="national"){
-  loadPrefectureSvg("weather-japan-map",null,pref=>{const region=WEATHER_REGION_PREFECTURES.find(item=>item.prefectures.includes(pref));if(region)renderNationalWeather("region",region.name);},{zoom:false});
+  loadPrefectureSvg("weather-japan-map",null,pref=>{const region=WEATHER_REGION_PREFECTURES.find(item=>item.prefectures.includes(pref));if(region)renderNationalWeather("region",region.name);},{zoom:true,zoomOptions:{bounded:true,minScale:.38,maxScale:4.5,panMargin:.06}});
  }else if(level==="region"&&regionName){
   loadPrefectureSvg("weather-japan-map",null,pref=>{if(regionName.prefectures.includes(pref))renderNationalWeather("prefecture",selectedRegion,pref);},{zoom:false,prefectures:regionName.prefectures});
  }else if(level==="prefecture"&&selectedPrefecture){
@@ -3801,54 +3801,54 @@ function addTransportMarkers(map, selectedPrefecture=null, onNodeSelect=null) {
   map.appendChild(markerGroup);
 }
 
-function attachMapZoom(container,map) {
+function attachMapZoom(container,map,zoomOptions={}) {
   if(!container||!map)return;
   const initial=(map.getAttribute("viewBox")||"0 0 1000 700").trim().split(/\s+/).map(Number);
   const base=initial.length===4?initial:[0,0,1000,700];
+  const bounded=zoomOptions.bounded===true;
+  const minScale=zoomOptions.minScale??.2,maxScale=zoomOptions.maxScale??8,panMargin=zoomOptions.panMargin??0;
   let current=base.slice();
   const pointers=new Map();
-  let panStart=null,pinchStart=null;
-  const apply=()=>map.setAttribute("viewBox",current.join(" "));
+  let panStart=null,pinchStart=null,moved=false;
+  const clampView=()=>{
+    const minW=base[2]*minScale,maxW=base[2]*maxScale;
+    current[2]=Math.max(minW,Math.min(maxW,current[2]));
+    current[3]=current[2]*base[3]/base[2];
+    if(bounded){
+      const minX=base[0]-base[2]*panMargin,maxX=base[0]+base[2]*(1+panMargin)-current[2];
+      const minY=base[1]-base[3]*panMargin,maxY=base[1]+base[3]*(1+panMargin)-current[3];
+      current[0]=Math.max(minX,Math.min(Math.max(minX,maxX),current[0]));
+      current[1]=Math.max(minY,Math.min(Math.max(minY,maxY),current[1]));
+    }
+  };
+  const apply=()=>{clampView();map.setAttribute("viewBox",current.join(" "));};
   const zoom=(factor,cx=.5,cy=.5)=>{
-    const w=current[2],h=current[3],nw=Math.max(base[2]*.2,Math.min(base[2]*8,w*factor)),nh=nw*base[3]/base[2];
+    const w=current[2],h=current[3],nw=Math.max(base[2]*minScale,Math.min(base[2]*maxScale,w*factor)),nh=nw*base[3]/base[2];
     const px=current[0]+w*cx,py=current[1]+h*cy;
     current=[px-nw*cx,py-nh*cy,nw,nh];apply();
   };
   const wheelTarget=container.closest(".prefecture-map-wrap")||map;
   wheelTarget.addEventListener("wheel",event=>{
-    event.preventDefault();
-    if(event.target.closest&&event.target.closest(".map-zoom-controls"))return;
+    if(event.target.closest&&event.target.closest(".weather-map-zoom-controls"))return;
     const rect=map.getBoundingClientRect();
-    // The page remains fixed while the pointer is over the map panel.
     if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)return;
+    event.preventDefault();
     const unit=event.deltaMode===1?16:event.deltaMode===2?rect.height:1;
     const delta=Math.max(-600,Math.min(600,event.deltaY*unit));
-    const factor=Math.exp(delta*.0012);
-    const cx=Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width));
-    const cy=Math.max(0,Math.min(1,(event.clientY-rect.top)/rect.height));
-    zoom(factor,cx,cy);
+    zoom(Math.exp(delta*.0012),Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width)),Math.max(0,Math.min(1,(event.clientY-rect.top)/rect.height)));
   },{passive:false});
-  // Pinch操作はSVG地図内だけで処理し、ブラウザ／ページ全体の拡大を抑止する。
   map.style.touchAction="none";
-  const stopBrowserPinch=event=>{if(event.touches&&event.touches.length>=2)event.preventDefault();};
-  map.addEventListener("touchstart",stopBrowserPinch,{passive:false});
-  map.addEventListener("touchmove",stopBrowserPinch,{passive:false});
-  map.addEventListener("gesturestart",event=>event.preventDefault());
-  const point=(event)=>({x:event.clientX,y:event.clientY});
+  const point=event=>({x:event.clientX,y:event.clientY});
   const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
   map.addEventListener("pointerdown",event=>{
     if(event.target.closest(".transport-map-marker"))return;
-    if(event.pointerType==="touch")event.preventDefault();
+    moved=false;
     pointers.set(event.pointerId,point(event));
     try{map.setPointerCapture(event.pointerId);}catch(_){}
-    if(pointers.size===1){
-      panStart={point:point(event),view:current.slice()};
-      pinchStart=null;
-    }else if(pointers.size===2){
+    if(pointers.size===1){panStart={point:point(event),view:current.slice()};pinchStart=null;}
+    else if(pointers.size===2){
       const pts=[...pointers.values()],rect=map.getBoundingClientRect();
-      pinchStart={distance:Math.max(distance(pts[0],pts[1]),1),view:current.slice(),
-        center:{x:(pts[0].x+pts[1].x)/2,y:(pts[0].y+pts[1].y)/2},
-        rect,panX:current[0],panY:current[1]};
+      pinchStart={distance:Math.max(distance(pts[0],pts[1]),1),view:current.slice(),center:{x:(pts[0].x+pts[1].x)/2,y:(pts[0].y+pts[1].y)/2},rect};
       panStart=null;
     }
   });
@@ -3859,30 +3859,32 @@ function attachMapZoom(container,map) {
     if(pointers.size>=2&&pinchStart){
       const pts=[...pointers.values()].slice(0,2),center={x:(pts[0].x+pts[1].x)/2,y:(pts[0].y+pts[1].y)/2};
       const ratio=pinchStart.distance/Math.max(distance(pts[0],pts[1]),1);
-      const w=Math.max(base[2]*.28,Math.min(base[2]*6,pinchStart.view[2]*ratio));
-      const h=w*base[3]/base[2];
-      const startX=(pinchStart.center.x-pinchStart.rect.left)/pinchStart.rect.width;
-      const startY=(pinchStart.center.y-pinchStart.rect.top)/pinchStart.rect.height;
-      const nowX=(center.x-rect.left)/rect.width,nowY=(center.y-rect.top)/rect.height;
-      const anchorX=pinchStart.view[0]+pinchStart.view[2]*startX;
-      const anchorY=pinchStart.view[1]+pinchStart.view[3]*startY;
-      current=[anchorX-w*nowX,anchorY-h*nowY,w,h];apply();
+      const w=Math.max(base[2]*minScale,Math.min(base[2]*maxScale,pinchStart.view[2]*ratio)),h=w*base[3]/base[2];
+      const sx=(pinchStart.center.x-pinchStart.rect.left)/pinchStart.rect.width,sy=(pinchStart.center.y-pinchStart.rect.top)/pinchStart.rect.height;
+      const nx=(center.x-rect.left)/rect.width,ny=(center.y-rect.top)/rect.height;
+      const ax=pinchStart.view[0]+pinchStart.view[2]*sx,ay=pinchStart.view[1]+pinchStart.view[3]*sy;
+      current=[ax-w*nx,ay-h*ny,w,h];moved=true;apply();
     }else if(pointers.size===1&&panStart){
-      const dx=(event.clientX-panStart.point.x)/rect.width*panStart.view[2];
-      const dy=(event.clientY-panStart.point.y)/rect.height*panStart.view[3];
+      const dx=(event.clientX-panStart.point.x)/rect.width*panStart.view[2],dy=(event.clientY-panStart.point.y)/rect.height*panStart.view[3];
+      if(Math.abs(dx)+Math.abs(dy)>1)moved=true;
       current=[panStart.view[0]-dx,panStart.view[1]-dy,panStart.view[2],panStart.view[3]];apply();
     }
   });
   const endPointer=event=>{
     pointers.delete(event.pointerId);
-    if(pointers.size===1){
-      const remaining=[...pointers.entries()][0];
-      panStart={point:remaining[1],view:current.slice()};pinchStart=null;
-    }else{panStart=null;pinchStart=null;}
+    if(pointers.size===1){const remaining=[...pointers.entries()][0];panStart={point:remaining[1],view:current.slice()};pinchStart=null;}
+    else{panStart=null;pinchStart=null;}
   };
   map.addEventListener("pointerup",endPointer);
   map.addEventListener("pointercancel",endPointer);
   map.addEventListener("lostpointercapture",endPointer);
+  map.addEventListener("click",event=>{if(moved){event.preventDefault();event.stopPropagation();moved=false;}},true);
+  if(bounded){
+    const controls=container.closest(".weather-prefecture-map-wrap")?.querySelector(".weather-map-zoom-controls");
+    controls?.querySelector('[data-map-zoom="in"]')?.addEventListener("click",()=>zoom(.72));
+    controls?.querySelector('[data-map-zoom="out"]')?.addEventListener("click",()=>zoom(1.38));
+    controls?.querySelector('[data-map-zoom="reset"]')?.addEventListener("click",()=>{current=base.slice();apply();});
+  }
 }
 function setTokyoMapPart(map,part,containerId) {
   const paths=[...map.querySelectorAll('[data-prefecture="東京都"][data-tokyo-part]')];
@@ -3956,7 +3958,7 @@ function loadPrefectureSvg(containerId, selectedPrefecture=null, onSelect=null, 
         transportNodesReady.then(()=>addTransportMarkers(map,selectedPrefecture,options.onNodeSelect));
       }
       if(options.onMapReady) transportNodesReady.then(()=>options.onMapReady(map));
-      if(options.zoom)attachMapZoom(container,map);
+      if(options.zoom)attachMapZoom(container,map,options.zoomOptions||{});
     })
     .catch(error=>{container.textContent=error.message;});
 }
