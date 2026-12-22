@@ -963,13 +963,14 @@
     {
       "id": "joban-line-out-local",
       "routeId": "joban-line",
-      "name": "仙台駅発・大津港駅行（普通）",
+      "name": "仙台駅発・日立駅行（普通）",
       "kind": "local",
       "stops": [
         "sendai-sta",
         "soma-sta",
         "iwaki-sta",
-        "rail-1122929"
+        "rail-1122929",
+        "hitachi-sta"
       ],
       "direction": "out",
       "intervalMinutes": 120,
@@ -978,9 +979,10 @@
     {
       "id": "joban-line-back-local",
       "routeId": "joban-line",
-      "name": "大津港駅発・仙台駅行（普通）",
+      "name": "日立駅発・仙台駅行（普通）",
       "kind": "local",
       "stops": [
+        "hitachi-sta",
         "rail-1122929",
         "iwaki-sta",
         "soma-sta",
@@ -5185,41 +5187,44 @@
     {
       "id": "limited-hitachi-down",
       "routeId": "limited-hitachi-route",
-      "name": "東京駅発・いわき駅行（ひたち・ときわ）",
+      "name": "品川駅発・いわき駅行（特急ひたち）",
       "kind": "limited-express",
       "stops": [
+        "shinagawa-sta",
         "tokyo-sta",
         "ueno-sta",
-        "kashiwa-sta",
         "tsuchiura-sta",
         "mito-sta",
         "hitachi-sta",
+        "rail-1122929",
         "iwaki-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 120,
+      "intervalMinutes": 60,
       "startOffsetMinutes": 90,
-      "displayName": "ひたち・ときわ",
+      "displayName": "ひたち",
       "boardCategory": "常磐線"
     },
     {
       "id": "limited-hitachi-up",
       "routeId": "limited-hitachi-route",
-      "name": "いわき駅発・東京駅行（ひたち・ときわ）",
+      "name": "いわき駅発・品川駅行（特急ひたち）",
       "kind": "limited-express",
       "stops": [
         "iwaki-sta",
+        "rail-1122929",
         "hitachi-sta",
         "mito-sta",
         "tsuchiura-sta",
-        "kashiwa-sta",
         "ueno-sta",
-        "tokyo-sta"
+        "tokyo-sta",
+        "shinagawa-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 120,
-      "displayName": "ひたち・ときわ",
-      "boardCategory": "常磐線"
+      "intervalMinutes": 60,
+      "displayName": "ひたち",
+      "boardCategory": "常磐線",
+      "startOffsetMinutes": 90
     },
     {
       "id": "limited-inaho-down",
@@ -12017,9 +12022,10 @@
     {
       "id": "limited-hitachi-mito-down",
       "routeId": "limited-hitachi-route",
-      "name": "東京駅発・水戸駅行（特急ひたち）",
+      "name": "品川駅発・水戸駅行（特急ときわ）",
       "kind": "limited-express",
       "stops": [
+        "shinagawa-sta",
         "tokyo-sta",
         "ueno-sta",
         "kashiwa-sta",
@@ -12029,25 +12035,27 @@
       "direction": "down",
       "intervalMinutes": 30,
       "startOffsetMinutes": 0,
-      "displayName": "ひたち",
+      "displayName": "ときわ",
       "boardCategory": "常磐線"
     },
     {
       "id": "limited-hitachi-mito-up",
       "routeId": "limited-hitachi-route",
-      "name": "水戸駅発・東京駅行（特急ひたち）",
+      "name": "水戸駅発・品川駅行（特急ときわ）",
       "kind": "limited-express",
       "stops": [
         "mito-sta",
         "tsuchiura-sta",
         "kashiwa-sta",
         "ueno-sta",
-        "tokyo-sta"
+        "tokyo-sta",
+        "shinagawa-sta"
       ],
       "direction": "up",
       "intervalMinutes": 30,
-      "displayName": "ひたち",
-      "boardCategory": "常磐線"
+      "displayName": "ときわ",
+      "boardCategory": "常磐線",
+      "startOffsetMinutes": 0
     },
     {
       "id": "limited-hida-gero-down",
@@ -16002,6 +16010,52 @@
       "intervalMinutes": 180,
       "startOffsetMinutes": 0,
       "displayName": "スーパーつがる"
+    },
+    {
+      "id": "limited-hitachi-sendai-down",
+      "routeId": "limited-hitachi-route",
+      "name": "品川駅発・仙台駅行（特急ひたち）",
+      "kind": "limited-express",
+      "stops": [
+        "shinagawa-sta",
+        "tokyo-sta",
+        "ueno-sta",
+        "tsuchiura-sta",
+        "mito-sta",
+        "hitachi-sta",
+        "rail-1122929",
+        "iwaki-sta",
+        "soma-sta",
+        "sendai-sta"
+      ],
+      "direction": "down",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 360,
+      "displayName": "ひたち",
+      "boardCategory": "常磐線"
+    },
+    {
+      "id": "limited-hitachi-sendai-up",
+      "routeId": "limited-hitachi-route",
+      "name": "仙台駅発・品川駅行（特急ひたち）",
+      "kind": "limited-express",
+      "stops": [
+        "sendai-sta",
+        "soma-sta",
+        "iwaki-sta",
+        "rail-1122929",
+        "hitachi-sta",
+        "mito-sta",
+        "tsuchiura-sta",
+        "ueno-sta",
+        "tokyo-sta",
+        "shinagawa-sta"
+      ],
+      "direction": "up",
+      "intervalMinutes": 240,
+      "startOffsetMinutes": 360,
+      "displayName": "ひたち",
+      "boardCategory": "常磐線"
     }
   ],
   "routeSchedules": {
@@ -23793,6 +23847,34 @@
         "rail"
       ],
       "baseIntervalMinutes": 120
+    },
+    "limited_out": {
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "limited-hitachi-down",
+        "limited-hitachi-mito-down",
+        "limited-hitachi-sendai-down"
+      ],
+      "serviceKinds": [
+        "limited-express"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "limited_back": {
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "limited-hitachi-up",
+        "limited-hitachi-mito-up",
+        "limited-hitachi-sendai-up"
+      ],
+      "serviceKinds": [
+        "limited-express"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     }
   }
 }
