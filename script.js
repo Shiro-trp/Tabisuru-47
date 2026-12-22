@@ -4320,7 +4320,7 @@ function getJapaneseHolidayName(date){
  return "";
 }
 function getPlaceWeatherImpact(place,dateKey=gameDateKey(),minute=demoGame.minutes){
- const node=getCurrentNode(),weather=getWeatherForRegion(node?.region||demoGame.station?.region||"全国",dateKey,minute),name=String(place?.name||"");
+ const node=getCurrentNode(),weather=getWeatherForRegion(node?getWeatherAreaForNode(node).key:demoGame.station?.region||"全国",dateKey,minute),name=String(place?.name||"");
  const outdoorCategories=["自然・景観","港湾景観","自然景勝地","季節景観","自然景観","公園","海岸","展望施設","展望台","自然体験","自然施設","自然体験施設","海岸・公園","展望地・公園","街並み・文化","街並み・建築","街並み","神社","寺院","神社・自然","神社・景観","神社・自然景観","庭園","橋","港湾施設"];
  const outdoor=place?.weatherExposure==="outdoor"||(!place?.weatherExposure&&(outdoorCategories.includes(place?.category)||/(公園|庭園|海岸|海水浴|展望台|遊歩道|山頂|滝|湖|高原|スキー場|自然公園|岬|砂丘|湿原|渓谷|牧場|屋外|花畑|植物園|城|寺|神社|史跡|遺跡|古墳|灯台|橋|街並み|散策|桜|紅葉|城跡|城址|城下町|砂浜|景勝|景観)/.test(name)));
  if(!outdoor)return {minutes:0,stamina:0,label:"",condition:weather.condition};
