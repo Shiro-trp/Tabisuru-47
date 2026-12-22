@@ -2059,7 +2059,7 @@ function renderStationScreen(){
  const s=demoGame.station;
  const hasTransportToday=getStationTransportModes().length>0;
  const trainsClosed=isTrainServiceClosedToday(getCurrentNode(),getTimetableServices());
- showSubScreen('<div class="station-hero station-hero-fixed '+getHubSceneryClass(s)+'"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><h1>'+escapeGameText(s.name)+'</h1><p>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</p><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div>'+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+renderThemeStampNotice()+renderPlannedRoutePanel()+
+ showSubScreen('<div class="station-hero station-hero-fixed '+getHubSceneryClass(s)+'"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><h1>'+escapeGameText(s.name)+'</h1><p>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</p><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div>'+renderWeatherSummary(s)+renderTransportDisruptionNotice(getCurrentNode(),true)+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+renderThemeStampNotice()+renderPlannedRoutePanel()+
  '<div class="station-primary-actions"><button class="game-main-button" id="open-boarding" '+(hasTransportToday?'':'disabled')+'>'+gameIcon("train",19)+' '+(hasTransportToday?'公共交通機関に乗る':trainsClosed?'本日の列車は終了しました':'本日の公共交通機関は終了しました')+'</button><button class="game-outline-button" id="open-timetable">時刻表</button>'+(state.mode==="flag"?"":'<button class="game-outline-button" id="open-transfer-guide">乗換案内</button>')+'</div>'+
  '<div class="game-action-grid"><button class="game-action-card" id="open-passes"><strong>フリーパス</strong><span>乗り放題パスを購入・確認</span></button><button class="game-action-card" id="open-map">'+gameIcon("map",25)+'<strong>全国マップ</strong><span>路線と都市のつながり</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",25)+'<strong>街へ行く</strong><span>'+escapeGameText(s.city)+'を観光する</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",25)+'<strong>旅の記録</strong><span>これまでの旅を確認</span></button><button class="game-action-card" id="open-stamp-rally">'+gameIcon("gift",25)+'<strong>スタンプラリー</strong><span>全国47都道府県のスタンプを集めよう</span></button><button class="game-action-card" id="open-rest">'+gameIcon("heart",25)+'<strong>休憩する</strong><span>拠点で時間を過ごす</span></button><button class="game-action-card" id="open-souvenir-collection">'+gameIcon("gift",25)+'<strong>お土産図鑑</strong><span>集めたお土産を確認</span></button><button class="game-action-card taxi-action-card" id="call-taxi">'+gameIcon("taxi",25)+'<strong>タクシーを呼ぶ</strong><span>50km圏内の拠点へ</span></button></div>');
  $("#stamp-notice-close")?.addEventListener("click",()=>$("#stamp-notice-overlay")?.remove());
@@ -2852,13 +2852,17 @@ function getNextDeparture(service,fromIndex,nowMinutes,dayEnd=null) {
  for(let day=0;day<=8;day++){
   const base=dayStart+day*1440;
   if(dayEnd!==null&&base>=dayEnd)break;
+  const dateKey=addDateDays(gameDateKey(),day),disruption=getServiceDisruption(service,dateKey);
+  if(disruption?.status==="suspended")continue;
+  const delayMinutes=disruption?.delayMinutes||0;
   const runs=getTransportServiceRunsForDay(service,base);
   for(const run of runs){
-   const stop=run.stops[fromIndex];
-   if(!stop||stop.departure<nowMinutes||(dayEnd!==null&&stop.departure>=dayEnd))continue;
+   const stop=run.stops[fromIndex];if(!stop)continue;
+   const departure=stop.departure+delayMinutes;
+   if(departure<nowMinutes||(dayEnd!==null&&departure>=dayEnd))continue;
    if(isRouteDepartureSlotTakenByLongerService(service,fromIndex,stop.departure))continue;
    if(getMaxServiceStopIndex(service,fromIndex,stop.departure)<=fromIndex)continue;
-   return {departure:stop.departure,waitMinutes:stop.departure-nowMinutes,interval:serviceIntervalMinutes(service,fromIndex),operatingDays:Array.isArray(service.operatingDays)?service.operatingDays:[0,1,2,3,4,5,6],runId:run.id};
+   return {departure,scheduledDeparture:stop.departure,delayMinutes,disruption,waitMinutes:departure-nowMinutes,interval:serviceIntervalMinutes(service,fromIndex),operatingDays:Array.isArray(service.operatingDays)?service.operatingDays:[0,1,2,3,4,5,6],runId:run.id};
   }
  }
  return null;
@@ -3105,6 +3109,79 @@ function splitLongLocalService(service) {
   }
   return segments.length>1?segments:[service];
 }
+
+function stableGameHash(value){
+ let hash=2166136261;
+ const text=String(value);
+ for(let i=0;i<text.length;i++){hash^=text.charCodeAt(i);hash=Math.imul(hash,16777619);}
+ return hash>>>0;
+}
+function getWeatherForRegion(region,dateKey=gameDateKey(),minute=demoGame.minutes){
+ const date=new Date(dateKey+"T00:00:00Z"),month=date.getUTCMonth()+1,key=String(region||"全国");
+ const northern=/北海道|東北/.test(key),snowRegion=/北海道|東北|北陸|甲信越/.test(key),southern=/九州|沖縄|四国/.test(key);
+ const roll=stableGameHash(dateKey+"|"+key+"|weather")%100;
+ let condition="sunny";
+ if(month===12||month<=2){
+  if(snowRegion&&roll<(/北海道/.test(key)?48:/東北/.test(key)?34:24))condition=roll<(/北海道/.test(key)?17:/東北/.test(key)?12:8)?"heavySnow":"snow";
+  else if(roll<38)condition="cloudy";else if(roll<52)condition="rain";
+ }else if(month>=6&&month<=8){
+  if(roll<7)condition="heavyRain";else if(roll<28)condition="rain";else if(roll<56)condition="cloudy";
+ }else{
+  if(roll<4)condition="heavyRain";else if(roll<22)condition="rain";else if(roll<48)condition="cloudy";
+ }
+ const base=month>=6&&month<=8?28:month>=3&&month<=5?16:month>=9&&month<=11?18:5;
+ const offset=/北海道/.test(key)?-8:/東北/.test(key)?-4:/北陸|甲信越/.test(key)?-2:/九州/.test(key)?2:/沖縄/.test(key)?9:southern?1:0;
+ const hour=Math.floor((Number(minute)||0)/60)%24;
+ const diurnal=hour>=11&&hour<=15?3:hour>=6&&hour<=9?0:hour>=17&&hour<=20?-1:-4;
+ const weatherOffset=condition==="rain"||condition==="heavyRain"?-2:condition==="snow"||condition==="heavySnow"?-4:condition==="cloudy"?-1:0;
+ return {region:key,dateKey,condition,temperature:Math.round(base+offset+diurnal+weatherOffset)};
+}
+function weatherConditionLabel(condition,english=false){
+ const labels=english?{sunny:"Sunny",cloudy:"Cloudy",rain:"Rain",heavyRain:"Heavy rain",snow:"Snow",heavySnow:"Heavy snow"}:{sunny:"晴れ",cloudy:"くもり",rain:"雨",heavyRain:"大雨",snow:"雪",heavySnow:"大雪"};
+ return labels[condition]||labels.sunny;
+}
+function weatherConditionIcon(condition){return ({sunny:"☀",cloudy:"☁",rain:"🌧",heavyRain:"⛈",snow:"🌨",heavySnow:"❄"})[condition]||"☀";}
+function renderWeatherSummary(node=getCurrentNode()){
+ if(!node)return "";
+ const weather=getWeatherForRegion(node.region),english=state.language==="en";
+ return '<div class="game-panel weather-summary"><span class="game-eyebrow">'+(english?"WEATHER TODAY":"本日の天気")+'</span><div class="weather-summary-main"><strong>'+weatherConditionIcon(weather.condition)+' '+weatherConditionLabel(weather.condition,english)+'</strong><b>'+weather.temperature+'°C</b></div><small>'+escapeGameText(weather.region)+(english?" · regional seasonal estimate":"・地域と季節に応じた予報")+'</small></div>';
+}
+function getServiceDisruption(service,dateKey=gameDateKey()){
+ if(!service)return null;
+ const route=transportRoutes.find(item=>item.id===service.routeId),routeStops=route?.stops?.length?route.stops:service.stops||[];
+ const firstNode=transportNodes.find(node=>node.id===routeStops[0])||transportNodes.find(node=>node.id===service.stops?.[0]);
+ const region=firstNode?.region||"全国",weather=getWeatherForRegion(region,dateKey,0);
+ const weatherRisk={sunny:0,cloudy:0.001,rain:0.006,heavyRain:0.022,snow:0.018,heavySnow:0.04}[weather.condition]||0;
+ const mode=serviceMode(service),modeRisk=mode==="ferry"||mode==="flight"?0.006:0;
+ const chance=Math.min(0.075,0.003+weatherRisk+modeRisk),routeKey=service.routeId||service.id;
+ const incidentRoll=stableGameHash(dateKey+"|"+routeKey+"|incident")/4294967296;
+ if(incidentRoll>=chance)return null;
+ const severity=stableGameHash(dateKey+"|"+routeKey+"|severity")/4294967296;
+ if(severity<(weather.condition==="heavySnow"||weather.condition==="heavyRain"?0.34:0.16))return {status:"suspended",delayMinutes:0,region,weather:weather.condition,routeId:routeKey};
+ return {status:"delayed",delayMinutes:10+(stableGameHash(dateKey+"|"+routeKey+"|delay")%4)*10,region,weather:weather.condition,routeId:routeKey};
+}
+function getTransportDisruptionsForNode(node=getCurrentNode()){
+ if(!node)return [];
+ const unique=new Map();
+ getTimetableServices().filter(service=>service.stops?.includes(node.id)).forEach(service=>{
+  const key=service.routeId||service.id;if(unique.has(key))return;
+  const disruption=getServiceDisruption(service);
+  if(disruption)unique.set(key,{...disruption,service,routeName:transportRoutes.find(route=>route.id===service.routeId)?.name||service.name,mode:serviceMode(service)});
+ });
+ return [...unique.values()].sort((a,b)=>a.routeName.localeCompare(b.routeName,"ja"));
+}
+function renderTransportDisruptionNotice(node=getCurrentNode(),compact=false){
+ const disruptions=getTransportDisruptionsForNode(node);if(!disruptions.length)return "";
+ const english=state.language==="en";
+ const rows=disruptions.slice(0,compact?2:8).map(item=>{
+  const status=item.status==="suspended"?(english?"Suspended":"運休"):(english?"Delayed by about ":"約")+item.delayMinutes+(english?" min":"分遅延");
+  return '<li><strong>'+escapeGameText(item.routeName)+'</strong>：'+status+'</li>';
+ }).join("");
+ const heading=english?"Transport service alerts":"交通機関の運行情報";
+ const summary=english?"There are delayed or suspended routes at this hub. Check the timetable for details.":"遅延または運休している路線があります。時刻表から詳細を確認してください。";
+ return '<div class="game-panel transport-disruption-notice" role="alert"><strong>⚠ '+heading+'</strong><p>'+summary+'</p><ul>'+rows+'</ul>'+(disruptions.length>(compact?2:8)?'<small>'+(english?"And ":"ほか")+(disruptions.length-(compact?2:8))+(english?" more":"路線")+'</small>':"")+'</div>';
+}
+
 function getTimetableServices() {
   return transportServices.flatMap(splitLongLocalService);
 }
@@ -3254,7 +3331,7 @@ function isWithinCoupledSection(service,fromIndex) {
 function renderDetailedTimetable(){
  const current=getCurrentNode();if(!current){renderTimetable();return;}
  const allServices=getTimetableServices();
- if(isTrainServiceClosedToday(current,allServices)){renderGameFrame("駅・交通拠点の発車案内",'<div class="game-panel train-closed-notice"><strong>本日の列車は終了しました</strong><p class="muted">始発列車の1時間前から時刻表と移動が利用できます。</p></div>');return;}
+ if(isTrainServiceClosedToday(current,allServices)){renderGameFrame("駅・交通拠点の発車案内",renderTransportDisruptionNotice(current)+'<div class="game-panel train-closed-notice"><strong>本日の列車は終了しました</strong><p class="muted">始発列車の1時間前から時刻表と移動が利用できます。</p></div>');return;}
  const services=allServices.filter(s=>s.stops?.includes(current.id)),groups=new Map(),platformConflictGroups=new Map(),dayEnd=getTrainServiceDisplayEnd(current,services);
  // 在来線は路線系統ごとに上下ホームを分ける。特急は走行する在来線系統のホームを共用する。
  const platformLineAliases={
@@ -3434,7 +3511,7 @@ function renderTimetable() {
  }).join("");
  const closed=isTrainServiceClosedToday(getCurrentNode(),getTimetableServices());
  const body=groups.length?'<p class="game-lead">'+escapeGameText(demoGame.station.name)+'から利用できる路線</p><div class="demo-note">方面ごとに次発・次々発の行先、降車駅、運賃を確認できます。</div><div class="route-list">'+rows+'</div>':closed?'<div class="game-panel"><h2>本日の列車は終了しました</h2></div>':'<div class="game-panel"><h2>移動できる交通機関がありません</h2></div>';
- renderGameFrame("路線別時刻表",body);
+ renderGameFrame("路線別時刻表",renderTransportDisruptionNotice(current)+body);
  document.querySelectorAll("[data-route-journey]").forEach(button=>button.addEventListener("click",()=>{
   const journey=journeys[Number(button.dataset.routeJourney)];
   if(!journey)return;
