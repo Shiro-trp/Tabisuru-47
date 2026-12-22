@@ -3284,14 +3284,14 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",m
  if("ResizeObserver" in window){const observer=new ResizeObserver(update);observer.observe(wrapper);observer.observe(map);}
 }
 function weatherSummaryMarkup(weather,english=false){
- return '<span class="weather-map-icon">'+weatherConditionIcon(weather.condition)+'</span><strong class="weather-map-temperature">'+weather.temperature+'°C</strong><small>'+weatherConditionLabel(weather.condition,english)+'</small>';
+ return '<span class="weather-map-icon">'+weatherConditionIcon(weather.condition)+'</span><strong class="weather-map-temperature">'+weather.temperature+'°C</strong><small>'+weatherConditionLabel(weather.condition,english)+'</small>'+(weather.warning?'<b class="weather-warning-badge">'+(english?"WARNING":weather.warningLabel)+'</b>':"");
 }
 let weatherForecastOffset=0;
 async function renderNationalWeather(level="national",selectedRegion="",selectedPrefecture=""){
  await transportNodesReady;
  const english=state.language==="en",regionName=WEATHER_REGION_PREFECTURES.find(item=>item.name===selectedRegion),forecastDateKey=addDateDays(gameDateKey(),weatherForecastOffset);
  const title=english?"Weather Map":"全国の天気";
- const dateLine='<div class="weather-map-date">'+gameDateLabel()+' <span>'+(english?"In-game forecast":"ゲーム内予報")+'</span></div>';
+ const dateLine='<div class="weather-map-date"><button type="button" data-weather-day="0">'+(english?"Today":"今日")+'</button> <button type="button" data-weather-day="1">'+(english?"Tomorrow":"明日")+'</button> <span>'+(english?"In-game forecast":"ゲーム内予報")+'</span></div>';
  let body='<div class="national-weather-intro weather-map-intro"><span class="game-eyebrow">TABISURU 47 · WEATHER MAP</span><p>'+(english?"Explore weather from Japan-wide regions down to prefectural local areas.":"全国から地方、都道府県、県内の地域へ。地図感覚で天気を確認できます。")+'</p>'+dateLine+'</div>';
  let pageTitle=english?"National Weather":"全国の天気",backAction=renderStationScreen,backLabel=english?"Back to Hub":"拠点に戻る";
  if(level==="national"){
@@ -3331,6 +3331,7 @@ async function renderNationalWeather(level="national",selectedRegion="",selected
  }
  body+='<p class="national-weather-note">'+(english?"※ Simulated in-game weather, not real-time observations or forecasts.":"※ 天気・気温はゲーム内のシミュレーションです。現実の観測値・予報ではありません。交通機関の遅延・運休判定にも各停車地の地域別天気を使用します。")+'</p>';
  renderGameFrame(pageTitle,body,backLabel,backAction);
+ subContent.querySelectorAll("[data-weather-day]").forEach(button=>button.addEventListener("click",()=>{weatherForecastOffset=Number(button.dataset.weatherDay)||0;renderNationalWeather(level,selectedRegion,selectedPrefecture);}));
  subContent.querySelectorAll("[data-weather-day]").forEach(button=>button.addEventListener("click",()=>{weatherForecastOffset=Number(button.dataset.weatherDay)||0;renderNationalWeather(level,selectedRegion,selectedPrefecture);}));
  subContent.querySelectorAll("[data-weather-region]").forEach(button=>button.addEventListener("click",()=>renderNationalWeather("region",button.dataset.weatherRegion)));
  subContent.querySelectorAll("[data-weather-prefecture]").forEach(button=>button.addEventListener("click",()=>renderNationalWeather("prefecture",selectedRegion,button.dataset.weatherPrefecture)));
