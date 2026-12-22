@@ -1511,18 +1511,20 @@ updateResumeButton();
 
 let transportNodes = [];
 let transportRoutes = [];
+let transportPlatformLayouts = {};
 let transportServices = [];
 let transportServicesData = {};
 let lastTransportEvents = []; // 直近の時間進行で発生した全国の発着イベント
 let passCatalog = {version:1,jrPasses:[],prefecturePasses:[]};
 const passCatalogReady = fetch("data/passes.json?v=20261220-2").then(r=>{if(!r.ok)throw new Error("フリーパスデータを読み込めませんでした");return r.json();}).then(data=>{passCatalog=data;return data;}).catch(error=>{console.warn("フリーパス:",error.message);return passCatalog;});
-const transportNodesReady = fetch("data/transport-nodes.json?v=20261222-003")
+const transportNodesReady = fetch("data/transport-nodes.json?v=20261222-004")
   .then(response => {
     if (!response.ok) throw new Error("交通データを読み込めませんでした");
     return response.json();
   })
   .then(data => {
     transportNodes = Array.isArray(data.nodes) ? data.nodes : [];
+    transportPlatformLayouts = data.platformLayouts && typeof data.platformLayouts === "object" ? data.platformLayouts : {};
     transportRoutes = Array.isArray(data.routes) ? data.routes : [];
     return transportNodes;
   })
@@ -3315,10 +3317,16 @@ function renderDetailedTimetable(){
    }else platform=direction==="out"?11:12;
   }
   else if(mode==="rail"){
-   const routeStops=route?.stops||[];
-   const isLineTerminal=routeStops[0]===current.id||routeStops[routeStops.length-1]===current.id;
-   const lineIndex=railLineKeys.indexOf(platformLineKey(service));
-   platform=railLineKeys.length===1&&isLineTerminal?3:lineIndex*2+(direction==="out"?1:2);
+   const stationLayout=transportPlatformLayouts[current.id]?.rail||{};
+   const assigned=stationLayout[service.routeId||service.id];
+   if(assigned&&Number.isFinite(assigned[direction])) {
+    platform=assigned[direction];
+   } else {
+    const routeStops=route?.stops||[];
+    const isLineTerminal=routeStops[0]===current.id||routeStops[routeStops.length-1]===current.id;
+    const lineIndex=railLineKeys.indexOf(platformLineKey(service));
+    platform=railLineKeys.length===1&&isLineTerminal?3:lineIndex*2+(direction==="out"?1:2);
+   }
   }else{
    const routeKey=service.routeId||service.id;
    platform=nonRailPlatformNumbers[mode]?.get(routeKey)||1;
