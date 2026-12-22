@@ -2513,3 +2513,17 @@ body:has(#sub-screen:not([hidden]) .weather-prefecture-map-wrap){
 .weather-date-switch{display:flex;gap:6px;align-items:center}.weather-date-switch button{border:1px solid #b9c7c8;background:#f5f8f7;color:#344b55;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700}.weather-date-switch button.is-active{background:#263b4b;color:#fff;border-color:#263b4b}.weather-city-chip.weather-strongWind{border-color:#b18b4b!important;background:#fff7e8!important}
 .weather-warning-badge{display:inline-flex;align-items:center;justify-content:center;margin-top:4px;padding:2px 6px;border-radius:5px;background:#a94b3d;color:#fff;font-size:9px;font-weight:800;letter-spacing:.02em}.weather-date-switch{display:flex;gap:6px;align-items:center}.weather-date-switch button{border:1px solid #b9c7c8;background:#f5f8f7;color:#344b55;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700}.weather-date-switch button.is-active{background:#263b4b;color:#fff;border-color:#263b4b}
 .weather-date-switch{display:flex;gap:6px;align-items:center}.weather-date-switch button{border:1px solid #b9c7c8;background:#f5f8f7;color:#344b55;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700}.weather-date-switch button.is-active{background:#263b4b;color:#fff;border-color:#263b4b}.weather-warning-badge{display:inline-flex;margin-top:4px;padding:2px 6px;border-radius:5px;background:#a94b3d;color:#fff;font-size:9px;font-weight:800}
+
+/* Weather map callouts: anchored labels connected to geographic points. */
+.weather-prefecture-cards{overflow:hidden;isolation:isolate}
+.weather-callout-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+.weather-callout-line{stroke:#526a76;stroke-width:1.35;stroke-linecap:round;opacity:.9}
+.weather-callout-line.is-warning{stroke:#b34d3f;stroke-width:1.8}
+.weather-city-chip{z-index:2;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:3px!important;width:96px!important;max-width:96px!important;min-height:0!important;padding:7px 9px!important;border:1px solid #aab9bd!important;border-radius:7px!important;background:rgba(255,255,255,.97)!important;color:#263b4b!important;box-shadow:0 2px 8px rgba(20,35,40,.16)!important;text-align:left!important;white-space:normal!important}
+.weather-city-chip strong{font-size:11px!important;line-height:1.2!important}
+.weather-city-chip .weather-callout-condition{display:flex;align-items:center;gap:4px;font-size:10px!important;line-height:1.2!important;color:#344b55!important}
+.weather-condition-svg{display:inline-block;width:17px;height:17px;flex:0 0 17px;vertical-align:middle}
+.weather-callout-alert{font-size:11px;color:#b33d32;font-weight:900}
+.weather-city-chip .weather-callout-temperature{font-size:12px!important;font-weight:800;line-height:1.1!important;color:#263b4b!important}
+.weather-city-chip.weather-heavyRain,.weather-city-chip.weather-heavySnow,.weather-city-chip.weather-strongWind{border-color:#c28a75!important}
+@media(max-width:520px){.weather-city-chip{width:82px!important;max-width:82px!important;padding:6px 7px!important}.weather-city-chip strong{font-size:10px!important}.weather-city-chip .weather-callout-condition{font-size:9px!important}.weather-condition-svg{width:15px;height:15px;flex-basis:15px}.weather-city-chip .weather-callout-temperature{font-size:11px!important}}
