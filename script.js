@@ -2896,7 +2896,8 @@ function getTransportTimetableEventsBetween(startMinutes,endMinutes) {
 }
 function getNextDeparture(service,fromIndex,nowMinutes,dayEnd=null) {
  const dayStart=Math.floor(nowMinutes/1440)*1440;
- for(let day=0;day<=8;day++){
+ const firstDay=serviceMode(service)==="rail"&&nowMinutes-dayStart<60?-1:0;
+ for(let day=firstDay;day<=8;day++){
   const base=dayStart+day*1440;
   if(dayEnd!==null&&base>=dayEnd)break;
   const dateOffset=Math.floor(base/1440)-Math.floor(demoGame.minutes/1440);
@@ -3106,22 +3107,15 @@ function isTimetableHub(node) {
 }
 function splitLongLocalService(service) {
   const route=transportRoutes.find(item=>item.id===service.routeId);
-  if((route?.type||"rail")!=="rail"||!["local","rapid","new-rapid","rapid-airport"].includes(service.kind))return [service];
+  const routeId=String(service.routeId||"");
+  // Keep named through services intact, notably the Shonan-Shinjuku and Ueno-Tokyo Lines.
+  if(["ueno-tokyo-line","shonan-shinjuku-line"].includes(routeId)||service.throughService===true||service.coupledGroup)return [service];
+  if((route?.type||"rail")!=="rail"||![ "local","rapid","new-rapid","rapid-airport" ].includes(service.kind))return [service];
   const nodes=(service.stops||[]).map(id=>transportNodes.find(node=>node.id===id));
   if(nodes.length<4||nodes.some(node=>!node))return [service];
   const distances=[0];
   for(let i=1;i<nodes.length;i++)distances[i]=distances[i-1]+distanceKm(nodes[i-1],nodes[i]);
-  // Long-distance conventional-line services are split at major transfer hubs.
-  // This keeps Shinkansen-parallel corridors from behaving like one-seat local trains.
-  const corridorLimits={
-    joetsu:{maxDirectKm:100,targetSegmentKm:65,minHubKm:45,maxHubKm:90},
-    "tokaido-sanyo-mainline":{maxDirectKm:170,targetSegmentKm:145,minHubKm:70,maxHubKm:190},
-    "tohoku-mainline":{maxDirectKm:150,targetSegmentKm:130,minHubKm:70,maxHubKm:170},
-    "kagoshima-mainline":{maxDirectKm:150,targetSegmentKm:115,minHubKm:50,maxHubKm:160},
-    "hokkaido-hakodate":{maxDirectKm:170,targetSegmentKm:145,minHubKm:70,maxHubKm:190}
-  };
-  const limits=corridorLimits[service.routeId]||{maxDirectKm:190,targetSegmentKm:175,minHubKm:125,maxHubKm:220};
-  const {maxDirectKm,targetSegmentKm,minHubKm,maxHubKm}=limits;
+  const maxDirectKm=100,targetSegmentKm=80,minHubKm=60,maxHubKm=100;
   if(distances[distances.length-1]<=maxDirectKm)return [service];
   const segments=[];
   let start=0,part=1;
@@ -3135,26 +3129,19 @@ function splitLongLocalService(service) {
       if(km>maxHubKm)break;
     }
     let cut;
-    if(candidates.length){
-      cut=candidates.reduce((best,index)=>Math.abs((distances[index]-distances[start])-targetSegmentKm)<Math.abs((distances[best]-distances[start])-targetSegmentKm)?index:best,candidates[0]);
-    }else{
-      for(let i=start+2;i<nodes.length-1;i++){
-        if(distances[i]-distances[start]>=targetSegmentKm){cut=i;break;}
-      }
+    if(candidates.length)cut=candidates.reduce((best,index)=>Math.abs((distances[index]-distances[start])-targetSegmentKm)<Math.abs((distances[best]-distances[start])-targetSegmentKm)?index:best,candidates[0]);
+    else{
+      for(let i=start+2;i<nodes.length-1;i++){if(distances[i]-distances[start]>=targetSegmentKm){cut=i;break;}}
       if(cut===undefined)break;
     }
     const elapsed=Math.round((distances[cut]-distances[0])*1.12/serviceSpeedMultiplier(service)+(cut)*3);
     const segmentStops=service.stops.slice(start,cut+1);
-    const fromName=nodes[start].name.replace(/駅$/,"");
-    const toName=nodes[cut].name.replace(/駅$/,"");
+    const fromName=nodes[start].name.replace(/駅$/,""),toName=nodes[cut].name.replace(/駅$/,"");
     segments.push({...service,id:service.id+"-section-"+part,scheduleId:service.scheduleId||service.id,startOffsetMinutes:(Number(service.startOffsetMinutes)||0)+elapsed,stops:segmentStops,name:fromName+"駅発・"+toName+"駅行（"+serviceKindLabel(service.kind,service)+"）"});
-    start=cut;
-    part++;
+    start=cut;part++;
   }
   if(start<nodes.length-1){
-    const segmentStops=service.stops.slice(start);
-    const fromName=nodes[start].name.replace(/駅$/,"");
-    const toName=nodes[nodes.length-1].name.replace(/駅$/,"");
+    const segmentStops=service.stops.slice(start),fromName=nodes[start].name.replace(/駅$/,""),toName=nodes[nodes.length-1].name.replace(/駅$/,"");
     const elapsed=Math.round((distances[start]-distances[0])*1.12/serviceSpeedMultiplier(service)+(start)*3);
     segments.push({...service,id:service.id+"-section-"+part,scheduleId:service.scheduleId||service.id,startOffsetMinutes:(Number(service.startOffsetMinutes)||0)+elapsed,stops:segmentStops,name:fromName+"駅発・"+toName+"駅行（"+serviceKindLabel(service.kind,service)+"）"});
   }
