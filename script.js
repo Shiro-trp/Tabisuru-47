@@ -1513,6 +1513,7 @@ let transportNodes = [];
 let transportRoutes = [];
 let transportServices = [];
 let transportServicesData = {};
+let lastTransportEvents = []; // 直近の時間進行で発生した全国の発着イベント
 let passCatalog = {version:1,jrPasses:[],prefecturePasses:[]};
 const passCatalogReady = fetch("data/passes.json?v=20261220-2").then(r=>{if(!r.ok)throw new Error("フリーパスデータを読み込めませんでした");return r.json();}).then(data=>{passCatalog=data;return data;}).catch(error=>{console.warn("フリーパス:",error.message);return passCatalog;});
 const transportNodesReady = fetch("data/transport-nodes.json?v=20261222-002")
@@ -1778,6 +1779,8 @@ function advanceGame(minutes,travel={}) {
   const staminaRecoveryMinutes=Math.min(elapsed-sleepMinutes,Math.max(0,Number(travel.staminaRecoveryMinutes)||0));
   const fullnessRecoveryMinutes=Math.min(elapsed-sleepMinutes,Math.max(0,Number(travel.fullnessRecoveryMinutes)||0));
   const distance=Math.max(0,Number(travel.distanceKm)||0);
+  const previousMinutes=demoGame.minutes;
+  lastTransportEvents=getTransportTimetableEventsBetween(previousMinutes,previousMinutes+elapsed);
   demoGame.minutes+=elapsed;
 
   // 満腹度：通常の活動中は約42分で1減少。食事中は満腹度が減らない。
