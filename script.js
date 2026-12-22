@@ -3220,7 +3220,7 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion=""){
   const path=map.querySelector('[data-prefecture="'+pref+'"]');if(!path||path.classList.contains("is-hidden"))return;
   const box=path.getBBox(),px=rect.left-wrapRect.left+offsetX+(box.x+box.width/2-view.x)*scale,py=rect.top-wrapRect.top+offsetY+(box.y+box.height/2-view.y)*scale;
   const capital=WEATHER_PREFECTURE_CAPITALS[pref]||pref,area=getWeatherAreaForPrefecture(pref,capital),weather=getWeatherForRegion(area.key);
-  entries.push({pref,weather,x:px,y:py});
+  entries.push({pref,city:capital.replace(/市|区$/,""),weather,x:px,y:py});
  });
  const placed=[],minGap=selectedRegion==="関東甲信"?47:38;
  entries.sort((a,b)=>a.y-b.y||a.x-b.x).forEach(entry=>{
@@ -3228,7 +3228,7 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion=""){
   for(let pass=0;pass<8;pass++){if(!placed.some(p=>Math.abs(p.x-x)<minGap&&Math.abs(p.y-y)<23))break;y+=pass%2===0?minGap*.7:-minGap*.7;x+=pass%2===0?minGap*.18:-minGap*.18;}
   const card=document.createElement("button");card.type="button";card.className="weather-prefecture-chip weather-"+entry.weather.condition;
   card.style.left=Math.max(2,Math.min(98,x/wrapRect.width*100))+"%";card.style.top=Math.max(3,Math.min(97,y/wrapRect.height*100))+"%";
-  card.innerHTML='<strong>'+escapeGameText(entry.pref.replace(/[都道府県]$/,""))+'</strong><span>'+weatherConditionIcon(entry.weather.condition)+' '+entry.weather.temperature+'°</span>';
+  card.innerHTML='<strong>'+escapeGameText(entry.pref.replace(/[都道府県]$/,""))+'</strong><span>'+escapeGameText(entry.city)+' '+weatherConditionIcon(entry.weather.condition)+' '+entry.weather.temperature+'°</span>';
   card.addEventListener("click",event=>{event.stopPropagation();renderNationalWeather("prefecture",selectedRegion,entry.pref);});layer.appendChild(card);placed.push({x,y});
  });
  if(visible.includes("東京都")){
