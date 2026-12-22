@@ -10987,7 +10987,8 @@
         "sendai-sta",
         "soma-sta",
         "iwaki-sta",
-        "rail-1122929"
+        "rail-1122929",
+        "hitachi-sta"
       ],
       "speedClass": "trunk",
       "operatorType": "jr",
@@ -13226,13 +13227,17 @@
       "name": "常磐線特急（ひたち・ときわ）",
       "type": "rail",
       "stops": [
+        "shinagawa-sta",
         "tokyo-sta",
         "ueno-sta",
         "kashiwa-sta",
         "tsuchiura-sta",
         "mito-sta",
         "hitachi-sta",
-        "iwaki-sta"
+        "rail-1122929",
+        "iwaki-sta",
+        "soma-sta",
+        "sendai-sta"
       ],
       "speedClass": "trunk",
       "operatorType": "jr",
