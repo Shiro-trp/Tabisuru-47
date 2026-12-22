@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "note": "料理の独立カタログ。料理IDで飲食店・地域の食文化体験と関連付ける。prefecturesとregionTagsは提供地域を示す。",
+  "version": 2,
+  "note": "料理の独立カタログ。料理IDで飲食店・地域の食文化体験と関連付ける。prefecturesとregionTagsは提供地域を示す。 一般的な料理名から地名の接頭辞を整理し、地域タグで提供地域を管理。",
   "dishes": [
     {
       "id": "dish-1y68igh",
@@ -116,6 +116,33 @@
         "food-local-kumamoto-sta-145",
         "food-local-rail-1190329-fallback",
         "food-local-rail-1190333-fallback"
+      ]
+    },
+    {
+      "id": "dish-1qf7cr5",
+      "name": "イタリアン",
+      "cuisine": "洋食",
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "新潟県"
+      ],
+      "regions": [
+        "甲信越"
+      ],
+      "regionTags": [
+        "新潟県"
+      ],
+      "sourceIds": [
+        "food-local-niigata-sta-60",
+        "food-local-niitsu-sta-fallback",
+        "food-local-higashisanjo-sta-fallback",
+        "food-local-nagaoka-sta-63",
+        "food-local-kashiwazaki-sta-fallback",
+        "food-local-tokamachi-sta-fallback",
+        "food-local-myokokogen-sta-fallback",
+        "food-local-niigata-port-fallback",
+        "food-local-naoetsu-port-fallback",
+        "food-local-echigo-kawaguchi-sta-fallback"
       ]
     },
     {
@@ -235,6 +262,26 @@
       ],
       "sourceIds": [
         "food-specialty-v080-長野"
+      ]
+    },
+    {
+      "id": "dish-ful19h",
+      "name": "お好み焼き",
+      "cuisine": "粉もの",
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "大阪府"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "大阪府"
+      ],
+      "sourceIds": [
+        "food-local-osaka-sta-96",
+        "food-local-osaka-port-fallback",
+        "food-local-namba-sta-fallback"
       ]
     },
     {
@@ -661,6 +708,24 @@
       ]
     },
     {
+      "id": "dish-1ouaoog",
+      "name": "そば",
+      "cuisine": "蕎麦",
+      "description": "山形そばを地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "山形県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "山形県"
+      ],
+      "sourceIds": [
+        "foodexp-2us2j5"
+      ]
+    },
+    {
       "id": "dish-18njci5",
       "name": "タコライス",
       "cuisine": "丼もの",
@@ -702,6 +767,28 @@
       ],
       "sourceIds": [
         "food-specialty-v080-大阪"
+      ]
+    },
+    {
+      "id": "dish-183z6k7",
+      "name": "たこ焼き",
+      "cuisine": "粉もの",
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "大阪府"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "大阪府"
+      ],
+      "sourceIds": [
+        "food-local-osaka-sta-95",
+        "food-local-kansai-airport-fallback",
+        "food-local-tennoji-sta-fallback",
+        "food-tsuruhashi-02",
+        "food-tsuruhashi-01"
       ]
     },
     {
@@ -841,6 +928,26 @@
         "food-local-himeji-sta-101",
         "food-local-rail-1161608-fallback",
         "food-local-rail-1161612-fallback"
+      ]
+    },
+    {
+      "id": "dish-1hq7jgk",
+      "name": "つりきんめ料理",
+      "cuisine": "寿司・海鮮",
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "千葉県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "千葉県"
+      ],
+      "sourceIds": [
+        "food-local-narita-airport-fallback",
+        "food-local-awa-kamogawa-sta-fallback",
+        "food-local-abiko-sta-fallback"
       ]
     },
     {
@@ -1060,6 +1167,24 @@
       ]
     },
     {
+      "id": "dish-lgpyhb",
+      "name": "のっけ丼",
+      "cuisine": "丼もの",
+      "description": "青森のっけ丼を地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "青森県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "青森県"
+      ],
+      "sourceIds": [
+        "foodexp-nswcsf"
+      ]
+    },
+    {
       "id": "dish-vyv4f0",
       "name": "ハントンライス",
       "cuisine": "洋食",
@@ -1085,6 +1210,27 @@
         "food-local-rail-1141911-fallback",
         "food-local-rail-9941807-fallback",
         "food-local-kurikara-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-jehui1",
+      "name": "ハンバーガー",
+      "cuisine": "バーガー",
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "北海道"
+      ],
+      "regions": [
+        "北海道"
+      ],
+      "regionTags": [
+        "北海道"
+      ],
+      "sourceIds": [
+        "food-local-hakodate-sta-6",
+        "food-local-new-chitose-airport-fallback",
+        "food-local-shiretoko-shari-sta-fallback",
+        "food-local-shiretoko-misaki-fallback"
       ]
     },
     {
@@ -1286,6 +1432,24 @@
       ]
     },
     {
+      "id": "dish-o5bacw",
+      "name": "まぐろ料理",
+      "cuisine": "寿司・海鮮",
+      "description": "大間産本マグロを使った寿司や丼などを味わう食文化体験。",
+      "prefectures": [
+        "青森県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "青森県"
+      ],
+      "sourceIds": [
+        "foodexp-ayfsbg"
+      ]
+    },
+    {
       "id": "dish-178urbq",
       "name": "ます寿司",
       "cuisine": "寿司",
@@ -1358,26 +1522,6 @@
         "food-local-yokohama-port-fallback",
         "food-local-yokosuka-sta-50",
         "food-local-rail-1131113-fallback"
-      ]
-    },
-    {
-      "id": "dish-nhkfhc",
-      "name": "よこすか海軍カレー",
-      "cuisine": "カレー",
-      "description": "地域で親しまれている料理。",
-      "prefectures": [
-        "神奈川県"
-      ],
-      "regions": [
-        "関東"
-      ],
-      "regionTags": [
-        "神奈川県"
-      ],
-      "sourceIds": [
-        "food-local-odawara-sta-fallback",
-        "food-local-yokosuka-sta-49",
-        "food-local-fujisawa-sta-fallback"
       ]
     },
     {
@@ -1640,6 +1784,64 @@
       ]
     },
     {
+      "id": "dish-lwp3jb",
+      "name": "海軍カレー",
+      "cuisine": "カレー",
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "神奈川県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "神奈川県"
+      ],
+      "sourceIds": [
+        "food-local-odawara-sta-fallback",
+        "food-local-yokosuka-sta-49",
+        "food-local-fujisawa-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1kpmszm",
+      "name": "海鮮料理",
+      "cuisine": "寿司・海鮮",
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "鳥取県"
+      ],
+      "regions": [
+        "中国"
+      ],
+      "regionTags": [
+        "鳥取県"
+      ],
+      "sourceIds": [
+        "food-local-rail-1161630-fallback",
+        "food-local-sakaiminato-sta-110",
+        "food-local-sakaiminato-port-fallback"
+      ]
+    },
+    {
+      "id": "dish-1m8cwml",
+      "name": "海鮮丼",
+      "cuisine": "寿司・海鮮",
+      "description": "函館朝市の海鮮丼を地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "北海道"
+      ],
+      "regions": [
+        "北海道"
+      ],
+      "regionTags": [
+        "北海道"
+      ],
+      "sourceIds": [
+        "foodexp-135xjza"
+      ]
+    },
+    {
       "id": "dish-11kkmcd",
       "name": "柿の葉寿司",
       "cuisine": "寿司・海鮮",
@@ -1838,44 +2040,6 @@
       ]
     },
     {
-      "id": "dish-g1rart",
-      "name": "京料理・湯豆腐",
-      "cuisine": "郷土料理",
-      "description": "京料理・湯豆腐を地域の飲食店で味わう食文化体験。",
-      "prefectures": [
-        "京都府"
-      ],
-      "regions": [
-        "近畿"
-      ],
-      "regionTags": [
-        "京都府"
-      ],
-      "sourceIds": [
-        "foodexp-1uc1cin"
-      ]
-    },
-    {
-      "id": "dish-yap0cs",
-      "name": "境港の海鮮料理",
-      "cuisine": "寿司・海鮮",
-      "description": "地域で親しまれている料理。",
-      "prefectures": [
-        "鳥取県"
-      ],
-      "regions": [
-        "中国"
-      ],
-      "regionTags": [
-        "鳥取県"
-      ],
-      "sourceIds": [
-        "food-local-rail-1161630-fallback",
-        "food-local-sakaiminato-sta-110",
-        "food-local-sakaiminato-port-fallback"
-      ]
-    },
-    {
       "id": "dish-qa6vet",
       "name": "桐生ソースカツ丼",
       "cuisine": "丼もの",
@@ -2018,6 +2182,27 @@
         "food-local-okaya-sta-fallback",
         "food-local-togari-nozawaonsen-sta-fallback",
         "food-local-komagane-sta-57"
+      ]
+    },
+    {
+      "id": "dish-1piiowl",
+      "name": "串カツ",
+      "cuisine": "揚げ物",
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "大阪府"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "大阪府"
+      ],
+      "sourceIds": [
+        "food-local-osaka-sta-97",
+        "food-local-rail-1162626-fallback",
+        "food-local-nishikujo-sta-fallback",
+        "food-shinimamiya-01"
       ]
     },
     {
@@ -2531,24 +2716,6 @@
       ]
     },
     {
-      "id": "dish-2m55yx",
-      "name": "山形そば",
-      "cuisine": "蕎麦",
-      "description": "山形そばを地域の飲食店で味わう食文化体験。",
-      "prefectures": [
-        "山形県"
-      ],
-      "regions": [
-        "東北"
-      ],
-      "regionTags": [
-        "山形県"
-      ],
-      "sourceIds": [
-        "foodexp-2us2j5"
-      ]
-    },
-    {
       "id": "dish-ke73mq",
       "name": "讃岐うどん",
       "cuisine": "うどん",
@@ -2767,28 +2934,6 @@
       ]
     },
     {
-      "id": "dish-c2lxb4",
-      "name": "小倉発祥焼うどん",
-      "cuisine": "焼きそば",
-      "description": "地域で親しまれている料理。",
-      "prefectures": [
-        "福岡県"
-      ],
-      "regions": [
-        "九州"
-      ],
-      "regionTags": [
-        "福岡県"
-      ],
-      "sourceIds": [
-        "food-local-kokura-sta-132",
-        "food-local-fukuoka-airport-fallback",
-        "food-local-tenjin-sta-fallback",
-        "food-local-iizuka-sta-fallback",
-        "food-local-meinohama-sta-fallback"
-      ]
-    },
-    {
       "id": "dish-x2fxfb",
       "name": "小樽寿司",
       "cuisine": "寿司・海鮮",
@@ -2823,6 +2968,69 @@
       "sourceIds": [
         "food-local-rail-1190534-fallback",
         "food-local-nagasaki-port-fallback"
+      ]
+    },
+    {
+      "id": "dish-gatqop",
+      "name": "焼うどん",
+      "cuisine": "うどん",
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "福岡県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "福岡県"
+      ],
+      "sourceIds": [
+        "food-local-kokura-sta-132",
+        "food-local-fukuoka-airport-fallback",
+        "food-local-tenjin-sta-fallback",
+        "food-local-iizuka-sta-fallback",
+        "food-local-meinohama-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-3dwpt6",
+      "name": "焼きカレー",
+      "cuisine": "カレー",
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "福岡県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "福岡県"
+      ],
+      "sourceIds": [
+        "food-local-kokura-sta-133",
+        "food-local-hakata-port-fallback",
+        "food-local-kurosaki-sta-fallback",
+        "food-local-yukuhashi-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-50atkx",
+      "name": "焼き鳥",
+      "cuisine": "肉料理",
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "福島県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "福島県"
+      ],
+      "sourceIds": [
+        "food-local-fukushima-sta-26",
+        "food-local-iwaki-sta-fallback",
+        "food-local-rail-1122728-fallback"
       ]
     },
     {
@@ -2911,54 +3119,6 @@
       ]
     },
     {
-      "id": "dish-1e4cs0w",
-      "name": "新潟イタリアン",
-      "cuisine": "洋食",
-      "description": "地域で親しまれている料理。",
-      "prefectures": [
-        "新潟県"
-      ],
-      "regions": [
-        "甲信越"
-      ],
-      "regionTags": [
-        "新潟県"
-      ],
-      "sourceIds": [
-        "food-local-niigata-sta-60",
-        "food-local-niitsu-sta-fallback",
-        "food-local-higashisanjo-sta-fallback",
-        "food-local-nagaoka-sta-63",
-        "food-local-kashiwazaki-sta-fallback",
-        "food-local-tokamachi-sta-fallback",
-        "food-local-myokokogen-sta-fallback",
-        "food-local-niigata-port-fallback",
-        "food-local-naoetsu-port-fallback",
-        "food-local-echigo-kawaguchi-sta-fallback"
-      ]
-    },
-    {
-      "id": "dish-1ha6zeh",
-      "name": "新世界の串カツ",
-      "cuisine": "揚げ物",
-      "description": "地域で親しまれている料理。",
-      "prefectures": [
-        "大阪府"
-      ],
-      "regions": [
-        "近畿"
-      ],
-      "regionTags": [
-        "大阪府"
-      ],
-      "sourceIds": [
-        "food-local-osaka-sta-97",
-        "food-local-rail-1162626-fallback",
-        "food-local-nishikujo-sta-fallback",
-        "food-shinimamiya-01"
-      ]
-    },
-    {
       "id": "dish-1oleiq0",
       "name": "深川めし",
       "cuisine": "郷土料理",
@@ -2997,26 +3157,6 @@
         "food-local-kitasenju-sta-fallback",
         "ogasawara-food-1",
         "food-local-takeshiba-port-fallback"
-      ]
-    },
-    {
-      "id": "dish-1n3952m",
-      "name": "水戸納豆料理",
-      "cuisine": "郷土料理",
-      "description": "地域で親しまれている料理。",
-      "prefectures": [
-        "茨城県"
-      ],
-      "regions": [
-        "関東"
-      ],
-      "regionTags": [
-        "茨城県"
-      ],
-      "sourceIds": [
-        "food-local-mito-sta-31",
-        "food-local-tsuchiura-sta-fallback",
-        "food-local-tomobe-sta-fallback"
       ]
     },
     {
@@ -3078,24 +3218,6 @@
         "food-local-kuji-sta-fallback",
         "food-local-iwate-numakunai-sta-fallback",
         "foodexp-1pcybk0"
-      ]
-    },
-    {
-      "id": "dish-1ddy037",
-      "name": "青森のっけ丼",
-      "cuisine": "丼もの",
-      "description": "青森のっけ丼を地域の飲食店で味わう食文化体験。",
-      "prefectures": [
-        "青森県"
-      ],
-      "regions": [
-        "東北"
-      ],
-      "regionTags": [
-        "青森県"
-      ],
-      "sourceIds": [
-        "foodexp-nswcsf"
       ]
     },
     {
@@ -3319,83 +3441,6 @@
       ]
     },
     {
-      "id": "dish-1i8wiku",
-      "name": "大間まぐろ料理",
-      "cuisine": "寿司・海鮮",
-      "description": "大間産本マグロを使った寿司や丼などを味わう食文化体験。",
-      "prefectures": [
-        "青森県"
-      ],
-      "regions": [
-        "東北"
-      ],
-      "regionTags": [
-        "青森県"
-      ],
-      "sourceIds": [
-        "foodexp-ayfsbg"
-      ]
-    },
-    {
-      "id": "dish-17vwjqq",
-      "name": "大阪お好み焼き",
-      "cuisine": "粉もの",
-      "description": "地域で親しまれている料理。",
-      "prefectures": [
-        "大阪府"
-      ],
-      "regions": [
-        "近畿"
-      ],
-      "regionTags": [
-        "大阪府"
-      ],
-      "sourceIds": [
-        "food-local-osaka-sta-96",
-        "food-local-osaka-port-fallback",
-        "food-local-namba-sta-fallback"
-      ]
-    },
-    {
-      "id": "dish-nby0np",
-      "name": "大阪たこ焼き",
-      "cuisine": "肉料理",
-      "description": "地域で親しまれている料理。",
-      "prefectures": [
-        "大阪府"
-      ],
-      "regions": [
-        "近畿"
-      ],
-      "regionTags": [
-        "大阪府"
-      ],
-      "sourceIds": [
-        "food-tsuruhashi-01"
-      ]
-    },
-    {
-      "id": "dish-kocn4q",
-      "name": "大阪たこ焼き",
-      "cuisine": "粉もの",
-      "description": "地域で親しまれている料理。",
-      "prefectures": [
-        "大阪府"
-      ],
-      "regions": [
-        "近畿"
-      ],
-      "regionTags": [
-        "大阪府"
-      ],
-      "sourceIds": [
-        "food-local-osaka-sta-95",
-        "food-local-kansai-airport-fallback",
-        "food-local-tennoji-sta-fallback",
-        "food-tsuruhashi-02"
-      ]
-    },
-    {
       "id": "dish-goqyws",
       "name": "大村あま辛まっ黒!カレー",
       "cuisine": "カレー",
@@ -3433,26 +3478,6 @@
         "food-local-nara-sta-105",
         "food-local-rail-1163710-fallback",
         "food-local-rail-1163613-fallback"
-      ]
-    },
-    {
-      "id": "dish-hq5ip2",
-      "name": "銚子つりきんめ料理",
-      "cuisine": "寿司・海鮮",
-      "description": "地域で親しまれている料理。",
-      "prefectures": [
-        "千葉県"
-      ],
-      "regions": [
-        "関東"
-      ],
-      "regionTags": [
-        "千葉県"
-      ],
-      "sourceIds": [
-        "food-local-narita-airport-fallback",
-        "food-local-awa-kamogawa-sta-fallback",
-        "food-local-abiko-sta-fallback"
       ]
     },
     {
@@ -3637,7 +3662,7 @@
       "id": "dish-9vn2ot",
       "name": "湯豆腐",
       "cuisine": "郷土料理",
-      "description": "昆布だしで温めた豆腐を薬味やたれで味わう京都の名物。",
+      "description": "京料理・湯豆腐を地域の飲食店で味わう食文化体験。",
       "prefectures": [
         "京都府"
       ],
@@ -3648,6 +3673,7 @@
         "京都府"
       ],
       "sourceIds": [
+        "foodexp-1uc1cin",
         "food-specialty-v080-京都"
       ]
     },
@@ -3743,6 +3769,26 @@
       ]
     },
     {
+      "id": "dish-1r15omq",
+      "name": "納豆料理",
+      "cuisine": "郷土料理",
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "茨城県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "茨城県"
+      ],
+      "sourceIds": [
+        "food-local-mito-sta-31",
+        "food-local-tsuchiura-sta-fallback",
+        "food-local-tomobe-sta-fallback"
+      ]
+    },
+    {
       "id": "dish-1yig3hd",
       "name": "博多ラーメン",
       "cuisine": "ラーメン",
@@ -3784,45 +3830,6 @@
         "food-local-yakushima-area-fallback",
         "food-local-kirishima-jingu-sta-fallback",
         "food-local-nishinoomote-port-fallback"
-      ]
-    },
-    {
-      "id": "dish-65d755",
-      "name": "函館ご当地バーガー",
-      "cuisine": "バーガー",
-      "description": "地域で親しまれている料理。",
-      "prefectures": [
-        "北海道"
-      ],
-      "regions": [
-        "北海道"
-      ],
-      "regionTags": [
-        "北海道"
-      ],
-      "sourceIds": [
-        "food-local-hakodate-sta-6",
-        "food-local-new-chitose-airport-fallback",
-        "food-local-shiretoko-shari-sta-fallback",
-        "food-local-shiretoko-misaki-fallback"
-      ]
-    },
-    {
-      "id": "dish-15w8j5j",
-      "name": "函館朝市の海鮮丼",
-      "cuisine": "寿司・海鮮",
-      "description": "函館朝市の海鮮丼を地域の飲食店で味わう食文化体験。",
-      "prefectures": [
-        "北海道"
-      ],
-      "regions": [
-        "北海道"
-      ],
-      "regionTags": [
-        "北海道"
-      ],
-      "sourceIds": [
-        "foodexp-135xjza"
       ]
     },
     {
@@ -4067,26 +4074,6 @@
       ]
     },
     {
-      "id": "dish-ch55k4",
-      "name": "福島の焼き鳥",
-      "cuisine": "肉料理",
-      "description": "地域で親しまれている料理。",
-      "prefectures": [
-        "福島県"
-      ],
-      "regions": [
-        "東北"
-      ],
-      "regionTags": [
-        "福島県"
-      ],
-      "sourceIds": [
-        "food-local-fukushima-sta-26",
-        "food-local-iwaki-sta-fallback",
-        "food-local-rail-1122728-fallback"
-      ]
-    },
-    {
       "id": "dish-1lc4hsl",
       "name": "豊川稲荷寿司",
       "cuisine": "寿司・海鮮",
@@ -4240,27 +4227,6 @@
         "food-local-rail-1163312-fallback",
         "awaji-food-beef",
         "awaji-food-onion"
-      ]
-    },
-    {
-      "id": "dish-1x0uzt6",
-      "name": "門司焼きカレー",
-      "cuisine": "カレー",
-      "description": "地域で親しまれている料理。",
-      "prefectures": [
-        "福岡県"
-      ],
-      "regions": [
-        "九州"
-      ],
-      "regionTags": [
-        "福岡県"
-      ],
-      "sourceIds": [
-        "food-local-kokura-sta-133",
-        "food-local-hakata-port-fallback",
-        "food-local-kurosaki-sta-fallback",
-        "food-local-yukuhashi-sta-fallback"
       ]
     },
     {
