@@ -2069,3 +2069,31 @@ body:has(.sub-content .weather-prefecture-map-wrap){overflow-x:hidden;overflow-y
   .station-name-weather-forecast{flex-basis:38%;max-width:38%}
   .station-name-weather-place strong{font-size:19px}
 }
+
+
+/* Override the more specific compact-map rules for weather screens. */
+.sub-content:has(.weather-prefecture-map-wrap) .weather-prefecture-map-wrap{
+  display:block;
+  flex:none;
+  width:100%;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  overflow:visible;
+}
+.sub-content:has(.weather-prefecture-map-wrap) .weather-prefecture-map-wrap .prefecture-map--national,
+.sub-content:has(.weather-prefecture-map-wrap) .weather-prefecture-map-wrap .prefecture-map--detail{
+  display:block;
+  flex:none;
+  width:100%;
+  height:auto;
+  min-height:0;
+  max-height:none;
+}
+.sub-content:has(.weather-prefecture-map-wrap) .weather-prefecture-map-wrap .prefecture-map--national svg,
+.sub-content:has(.weather-prefecture-map-wrap) .weather-prefecture-map-wrap .prefecture-map--detail svg{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:none;
+}
