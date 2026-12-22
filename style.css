@@ -2527,3 +2527,5 @@ body:has(#sub-screen:not([hidden]) .weather-prefecture-map-wrap){
 .weather-city-chip .weather-callout-temperature{font-size:12px!important;font-weight:800;line-height:1.1!important;color:#263b4b!important}
 .weather-city-chip.weather-heavyRain,.weather-city-chip.weather-heavySnow,.weather-city-chip.weather-strongWind{border-color:#c28a75!important}
 @media(max-width:520px){.weather-city-chip{width:82px!important;max-width:82px!important;padding:6px 7px!important}.weather-city-chip strong{font-size:10px!important}.weather-city-chip .weather-callout-condition{font-size:9px!important}.weather-condition-svg{width:15px;height:15px;flex-basis:15px}.weather-city-chip .weather-callout-temperature{font-size:11px!important}}
+
+.weather-callout-dot{fill:#fff;stroke:#344e5a;stroke-width:2.2;vector-effect:non-scaling-stroke}.weather-callout-dot.is-warning{stroke:#b34d3f;fill:#fff2ed}
