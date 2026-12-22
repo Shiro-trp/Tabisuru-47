@@ -3181,7 +3181,10 @@ function weatherConditionLabel(condition,english=false){
  const labels=english?{sunny:"Sunny",cloudy:"Cloudy",rain:"Rain",heavyRain:"Heavy rain",snow:"Snow",heavySnow:"Heavy snow",strongWind:"Strong wind"}:{sunny:"晴れ",cloudy:"くもり",rain:"雨",heavyRain:"大雨",snow:"雪",heavySnow:"大雪",strongWind:"強風"};
  return labels[condition]||labels.sunny;
 }
-function weatherConditionIcon(condition){return ({sunny:"☀",cloudy:"☁",rain:"🌧",heavyRain:"⛈",snow:"🌨",heavySnow:"❄",strongWind:"💨"})[condition]||"☀";}
+function weatherConditionIcon(condition){
+ const paths={sunny:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M2 12h2m16 0h2M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"/>',cloudy:'<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9Z"/>',rain:'<path d="M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 5a4.5 4.5 0 0 0 1 9Z"/><path d="m8 17-1 3m6-3-1 3m6-3-1 3"/>',heavyRain:'<path d="M7 12h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 3a4.5 4.5 0 0 0 1 9Z"/><path d="m5 15-1 4m6-4-1 4m6-4-1 4m6-4-1 4"/>',snow:'<path d="M7 12h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 3a4.5 4.5 0 0 0 1 9Z"/><path d="M8 16v5m-2-3h4m-3-2 2 4m7-4v5m-2-3h4m-3-2 2 4"/>',heavySnow:'<path d="M7 11h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 2a4.5 4.5 0 0 0 1 9Z"/><path d="M5 14v7m-3-3h6m-5-2 4 4m5-6v7m-3-3h6m-5-2 4 4m5-6v7m-3-3h6m-5-2 4 4"/>',strongWind:'<path d="M3 8h12a3 3 0 1 0-3-3M2 12h17a3 3 0 1 1-3 3M4 16h8a2 2 0 1 1-2 2"/>'};
+ return '<svg class="weather-condition-svg" viewBox="0 0 24 24" role="img" aria-label="'+weatherConditionLabel(condition)+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(paths[condition]||paths.sunny)+'</svg>';
+}
 const WEATHER_REGION_PREFECTURES=[
  {name:"北海道",prefectures:["北海道"],cities:[["札幌市","札幌"],["旭川市","旭川"],["函館市","函館"],["釧路市","釧路"]]},
  {name:"東北",prefectures:["青森県","岩手県","宮城県","秋田県","山形県","福島県"],cities:[["仙台市","仙台"],["青森市","青森"],["盛岡市","盛岡"]]},
@@ -3210,78 +3213,37 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",m
  if(!map||!wrapper)return;
  wrapper.querySelector(".weather-prefecture-cards")?.remove();
  const layer=document.createElement("div");layer.className="weather-prefecture-cards";wrapper.appendChild(layer);
- const entries=[];
- const findNode=(pref,city)=>transportNodes.find(node=>node.prefecture===pref&&Number.isFinite(Number(node.lon))&&Number.isFinite(Number(node.lat))&&(String(node.city||"").includes(city)||String(node.name||"").includes(city)));
+ const lines=document.createElementNS("http://www.w3.org/2000/svg","svg");lines.setAttribute("class","weather-callout-lines");lines.setAttribute("aria-hidden","true");layer.appendChild(lines);
+ const entries=[],findNode=(pref,city)=>transportNodes.find(n=>n.prefecture===pref&&Number.isFinite(Number(n.lon))&&Number.isFinite(Number(n.lat))&&(String(n.city||"").includes(city)||String(n.name||"").includes(city)));
  if(mode==="national"){
-  WEATHER_REGION_PREFECTURES.forEach(region=>{
-   const [city,label]=region.cities[0]||[];
-   const pref=region.prefectures.find(name=>findNode(name,city))||region.prefectures[0];
-   const node=findNode(pref,city)||transportNodes.find(item=>item.prefecture===pref&&Number.isFinite(Number(item.lon))&&Number.isFinite(Number(item.lat)));
-   const point=node&&transportMapPoint(map,node);if(!point)return;
-   const area=getWeatherAreaForNode(node),weather=getWeatherForRegion(area.key,addDateDays(gameDateKey(),weatherForecastOffset));
-   entries.push({label:region.name,city:label||city||pref,weather,point,region:region.name});
-  });
+  WEATHER_REGION_PREFECTURES.forEach(region=>{const [city,label]=region.cities[0]||[],pref=region.prefectures.find(p=>findNode(p,city))||region.prefectures[0],node=findNode(pref,city)||transportNodes.find(n=>n.prefecture===pref&&Number.isFinite(Number(n.lon))&&Number.isFinite(Number(n.lat))),point=node&&transportMapPoint(map,node);if(!point)return;const area=getWeatherAreaForNode(node);entries.push({label:region.name,city:label||city||pref,weather:getWeatherForRegion(area.key,addDateDays(gameDateKey(),weatherForecastOffset)),point,region:region.name});});
  }else if(mode==="prefecture"){
-  const pref=(prefectures||[])[0];if(!pref)return;
-  const capital=WEATHER_PREFECTURE_CAPITALS[pref]||pref,groups=new Map();
-  transportNodes.filter(node=>node.prefecture===pref&&node.city&&Number.isFinite(Number(node.lon))&&Number.isFinite(Number(node.lat))).forEach(node=>{
-   const city=String(node.city).replace(/[市区町村]$/,"");if(!city||groups.has(city))return;
-   const point=transportMapPoint(map,node);if(!point)return;
-   const area=getWeatherAreaForNode(node);groups.set(city,{label:city,city,weather:getWeatherForRegion(area.key,addDateDays(gameDateKey(),weatherForecastOffset)),point});
-  });
-  const preferred=capital.replace(/[市区町村]$/,"");
-  const sorted=[...groups.values()].sort((a,b)=>(a.city===preferred?-1:0)-(b.city===preferred?-1:0));
-  entries.push(...sorted.slice(0,4));
+  const pref=(prefectures||[])[0];if(!pref)return;const capital=WEATHER_PREFECTURE_CAPITALS[pref]||pref,groups=new Map();
+  transportNodes.filter(n=>n.prefecture===pref&&n.city&&Number.isFinite(Number(n.lon))&&Number.isFinite(Number(n.lat))).forEach(n=>{const city=String(n.city).replace(/[市区町村]$/,"");if(!city||groups.has(city))return;const point=transportMapPoint(map,n);if(!point)return;const area=getWeatherAreaForNode(n);groups.set(city,{label:city,city,weather:getWeatherForRegion(area.key,addDateDays(gameDateKey(),weatherForecastOffset)),point});});
+  const preferred=capital.replace(/[市区町村]$/,"");entries.push(...[...groups.values()].sort((a,b)=>(a.city===preferred?-1:0)-(b.city===preferred?-1:0)).slice(0,4));
  }else{
-  const visible=prefectures||[...new Set(transportNodes.map(node=>node.prefecture))];
-  visible.forEach(pref=>{
-   const capital=WEATHER_PREFECTURE_CAPITALS[pref]||pref;
-   const node=findNode(pref,capital)||transportNodes.find(item=>item.prefecture===pref&&Number.isFinite(Number(item.lon))&&Number.isFinite(Number(item.lat)));
-   const point=node&&transportMapPoint(map,node);if(!point)return;
-   const area=pref==="東京都"?{key:"東京都::23区"}:getWeatherAreaForNode(node);
-   entries.push({label:pref.replace(/[都道府県]$/,""),city:capital.replace(/市|区$/,""),weather:getWeatherForRegion(area.key,addDateDays(gameDateKey(),weatherForecastOffset)),point,pref});
-  });
+  (prefectures||[...new Set(transportNodes.map(n=>n.prefecture))]).forEach(pref=>{const capital=WEATHER_PREFECTURE_CAPITALS[pref]||pref,node=findNode(pref,capital)||transportNodes.find(n=>n.prefecture===pref&&Number.isFinite(Number(n.lon))&&Number.isFinite(Number(n.lat))),point=node&&transportMapPoint(map,node);if(!point)return;const area=pref==="東京都"?{key:"東京都::23区"}:getWeatherAreaForNode(node);entries.push({label:pref.replace(/[都道府県]$/,""),city:capital.replace(/市|区$/,""),weather:getWeatherForRegion(area.key,addDateDays(gameDateKey(),weatherForecastOffset)),point,pref});});
  }
  entries.forEach(entry=>{
-  const card=document.createElement(mode==="prefecture"?"div":"button");
-  if(mode!=="prefecture"){card.type="button";card.addEventListener("click",event=>{event.stopPropagation();if(entry.region)renderNationalWeather("region",entry.region);else renderNationalWeather("prefecture",selectedRegion,entry.pref);});}
-  card.className="weather-prefecture-chip weather-city-chip weather-"+entry.weather.condition;
-  card.innerHTML='<strong>'+escapeGameText(entry.label)+'</strong><span>'+escapeGameText(entry.city)+' '+weatherConditionIcon(entry.weather.condition)+' '+entry.weather.temperature+'°</span>';
-  layer.appendChild(card);entry.card=card;
+  const card=document.createElement(mode==="prefecture"?"div":"button");if(mode!=="prefecture"){card.type="button";card.addEventListener("click",e=>{e.stopPropagation();if(entry.region)renderNationalWeather("region",entry.region);else renderNationalWeather("prefecture",selectedRegion,entry.pref);});}
+  card.className="weather-city-chip weather-"+entry.weather.condition;
+  card.innerHTML='<strong>'+escapeGameText(entry.city)+'</strong><span class="weather-callout-condition">'+weatherConditionIcon(entry.weather.condition)+' '+escapeGameText(weatherConditionLabel(entry.weather.condition,state.language==="en"))+(entry.weather.warning?' <b class="weather-callout-alert">⚠</b>':'')+'</span><span class="weather-callout-temperature">'+entry.weather.temperature+'℃</span>';
+  layer.appendChild(card);entry.card=card;entry.line=document.createElementNS("http://www.w3.org/2000/svg","line");entry.line.setAttribute("class","weather-callout-line");lines.appendChild(entry.line);
  });
  const update=()=>{
-  const view=map.viewBox.baseVal,rect=map.getBoundingClientRect(),wrapRect=wrapper.getBoundingClientRect();
-  if(!view.width||!view.height||!rect.width||!rect.height)return;
-  const scale=Math.min(rect.width/view.width,rect.height/view.height),offsetX=(rect.width-view.width*scale)/2,offsetY=(rect.height-view.height*scale)/2;
-  const placed=[],bounds={width:wrapper.clientWidth,height:wrapper.clientHeight};
-  const offsets=[[0,0],[0,-42],[0,42],[-48,0],[48,0],[-48,-42],[48,-42],[-48,42],[48,42],[0,-84],[0,84],[-96,0],[96,0],[-96,-42],[96,-42],[-96,42],[96,42]];
-  entries.map(entry=>({...entry,anchorX:rect.left-wrapRect.left+offsetX+(entry.point.x-view.x)*scale,anchorY:rect.top-wrapRect.top+offsetY+(entry.point.y-view.y)*scale}))
-   .sort((a,b)=>a.anchorY-b.anchorY||a.anchorX-b.anchorX)
-   .forEach(entry=>{
-    const card=entry.card,w=card.offsetWidth||78,h=card.offsetHeight||38;
-    let chosen=null,best=null,bestScore=Infinity;
-    offsets.forEach(([dx,dy])=>{
-     const x=Math.max(w/2+3,Math.min(bounds.width-w/2-3,entry.anchorX+dx));
-     const y=Math.max(h/2+3,Math.min(bounds.height-h/2-3,entry.anchorY+dy));
-     const box={left:x-w/2,right:x+w/2,top:y-h/2,bottom:y+h/2};
-     const overlaps=placed.some(other=>box.left<other.right+5&&box.right>other.left-5&&box.top<other.bottom+5&&box.bottom>other.top-5);
-     const score=Math.hypot(x-entry.anchorX,y-entry.anchorY);
-     if(!overlaps&&score<bestScore){chosen={x,y,box};bestScore=score;}
-     if(overlaps&&score<bestScore){best={x,y,box};bestScore=score;}
-    });
-    if(!chosen){
-     for(let y=h/2+3;y<=bounds.height-h/2-3&&!chosen;y+=8){
-      for(let x=w/2+3;x<=bounds.width-w/2-3;x+=8){
-       const box={left:x-w/2,right:x+w/2,top:y-h/2,bottom:y+h/2};
-       if(!placed.some(other=>box.left<other.right+5&&box.right>other.left-5&&box.top<other.bottom+5&&box.bottom>other.top-5)){chosen={x,y,box};break;}
-      }
-     }
-    }
-    if(chosen){card.style.left=chosen.x+"px";card.style.top=chosen.y+"px";placed.push(chosen.box);}
-   });
+  const view=map.viewBox.baseVal,rect=map.getBoundingClientRect(),wr=wrapper.getBoundingClientRect();if(!view.width||!view.height||!rect.width||!rect.height)return;
+  const scale=Math.min(rect.width/view.width,rect.height/view.height),ox=(rect.width-view.width*scale)/2,oy=(rect.height-view.height*scale)/2,placed=[],bounds={width:wrapper.clientWidth,height:wrapper.clientHeight};
+  const offsets=[[0,-48],[0,48],[-58,0],[58,0],[-58,-48],[58,-48],[-58,48],[58,48],[0,-92],[0,92],[-112,0],[112,0]];
+  entries.map(e=>({...e,ax:rect.left-wr.left+ox+(e.point.x-view.x)*scale,ay:rect.top-wr.top+oy+(e.point.y-view.y)*scale})).sort((a,b)=>a.ay-b.ay||a.ax-b.ax).forEach(e=>{
+   const w=e.card.offsetWidth||94,h=e.card.offsetHeight||62;let chosen=null,best=Infinity;
+   offsets.forEach(([dx,dy])=>{const x=Math.max(w/2+3,Math.min(bounds.width-w/2-3,e.ax+dx)),y=Math.max(h/2+3,Math.min(bounds.height-h/2-3,e.ay+dy)),box={left:x-w/2,right:x+w/2,top:y-h/2,bottom:y+h/2},overlap=placed.some(o=>box.left<o.right+7&&box.right>o.left-7&&box.top<o.bottom+7&&box.bottom>o.top-7),score=Math.hypot(x-e.ax,y-e.ay);if(!overlap&&score<best){chosen={x,y,box};best=score;}});
+   if(!chosen){const x=Math.max(w/2+3,Math.min(bounds.width-w/2-3,e.ax+58)),y=Math.max(h/2+3,Math.min(bounds.height-h/2-3,e.ay-48));chosen={x,y,box:{left:x-w/2,right:x+w/2,top:y-h/2,bottom:y+h/2}};}
+   e.card.style.left=chosen.x+"px";e.card.style.top=chosen.y+"px";placed.push(chosen.box);
+   e.line.setAttribute("x1",e.ax);e.line.setAttribute("y1",e.ay);e.line.setAttribute("x2",Math.max(chosen.box.left,Math.min(chosen.box.right,e.ax)));e.line.setAttribute("y2",Math.max(chosen.box.top,Math.min(chosen.box.bottom,e.ay)));e.line.setAttribute("class","weather-callout-line"+(e.weather.warning?" is-warning":""));
+  });
+  lines.setAttribute("viewBox","0 0 "+bounds.width+" "+bounds.height);lines.setAttribute("width",bounds.width);lines.setAttribute("height",bounds.height);
  };
- update();map.addEventListener("mapviewchange",update);
- if("ResizeObserver" in window){const observer=new ResizeObserver(update);observer.observe(wrapper);observer.observe(map);}
+ update();map.addEventListener("mapviewchange",update);if("ResizeObserver"in window){const observer=new ResizeObserver(update);observer.observe(wrapper);observer.observe(map);}
 }
 function weatherSummaryMarkup(weather,english=false){
  return '<span class="weather-map-icon">'+weatherConditionIcon(weather.condition)+'</span><strong class="weather-map-temperature">'+weather.temperature+'°C</strong><small>'+weatherConditionLabel(weather.condition,english)+'</small>'+(weather.warning?'<b class="weather-warning-badge">'+(english?"WARNING":weather.warningLabel)+'</b>':"");
