@@ -3216,11 +3216,11 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion=""){
  if(!view.width||!view.height||!rect.width||!rect.height)return;
  const scale=Math.min(rect.width/view.width,rect.height/view.height),offsetX=(rect.width-view.width*scale)/2,offsetY=(rect.height-view.height*scale)/2;
  const visible=prefectures||WEATHER_REGION_PREFECTURES.flatMap(region=>region.prefectures),entries=[];
- visible.filter(pref=>pref!=="東京都").forEach(pref=>{
+ visible.forEach(pref=>{
   const path=map.querySelector('[data-prefecture="'+pref+'"]');if(!path||path.classList.contains("is-hidden"))return;
   const box=path.getBBox(),px=rect.left-wrapRect.left+offsetX+(box.x+box.width/2-view.x)*scale,py=rect.top-wrapRect.top+offsetY+(box.y+box.height/2-view.y)*scale;
-  const capital=WEATHER_PREFECTURE_CAPITALS[pref]||pref,area=getWeatherAreaForPrefecture(pref,capital),weather=getWeatherForRegion(area.key);
-  entries.push({pref,city:capital.replace(/市|区$/,""),weather,x:px,y:py});
+  const capital=WEATHER_PREFECTURE_CAPITALS[pref]||pref,area=getWeatherAreaForPrefecture(pref,capital),weather=pref==="東京都"?getWeatherForRegion("東京都::23区"):getWeatherForRegion(area.key);
+  entries.push({pref,city:pref==="東京都"?"23区":capital.replace(/市|区$/,""),weather,x:px,y:py});
  });
  const placed=[],minGap=selectedRegion==="関東甲信"?47:38;
  entries.sort((a,b)=>a.y-b.y||a.x-b.x).forEach(entry=>{
@@ -3231,11 +3231,6 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion=""){
   card.innerHTML='<strong>'+escapeGameText(entry.pref.replace(/[都道府県]$/,""))+'</strong><span>'+escapeGameText(entry.city)+' '+weatherConditionIcon(entry.weather.condition)+' '+entry.weather.temperature+'°</span>';
   card.addEventListener("click",event=>{event.stopPropagation();renderNationalWeather("prefecture",selectedRegion,entry.pref);});layer.appendChild(card);placed.push({x,y});
  });
- if(visible.includes("東京都")){
-  const weather=getWeatherForRegion("東京都::23区"),card=document.createElement("button");card.type="button";card.className="weather-prefecture-chip weather-tokyo-chip weather-"+weather.condition;
-  card.style.left="72%";card.style.top="68%";card.innerHTML='<strong>'+(state.language==="en"?"Tokyo":"東京23区")+'</strong><span>'+weatherConditionIcon(weather.condition)+' '+weather.temperature+'°</span>';
-  card.addEventListener("click",()=>renderNationalWeather("prefecture",selectedRegion,"東京都"));layer.appendChild(card);
- }
 }
 function weatherSummaryMarkup(weather,english=false){
  return '<span class="weather-map-icon">'+weatherConditionIcon(weather.condition)+'</span><strong class="weather-map-temperature">'+weather.temperature+'°C</strong><small>'+weatherConditionLabel(weather.condition,english)+'</small>';
