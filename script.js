@@ -2704,83 +2704,93 @@ function getMaxServiceStopIndex(service,fromIndex,departure) {
  const dayStart=Math.floor(departure/1440)*1440;const cutoff=dayStart+(departure===dayStart?60:1500);let max=fromIndex;
  for(let i=fromIndex+1;i<service.stops.length;i++){if(departure+travelEstimate(service,fromIndex,i).minutes>cutoff)break;max=i;}return max;
 }
-function getNextDeparture(service,fromIndex,nowMinutes,dayEnd=null) {
- const interval=serviceIntervalMinutes(service,fromIndex);
- let offset=serviceStartOffset(service);
- if(fromIndex>0)offset+=travelEstimate(service,0,fromIndex).minutes+(Number(service.stopoverMinutes?.[fromIndex])||0);
- const dayStart=Math.floor(nowMinutes/1440)*1440;
- const searchDayStart=service.kind==="sleeper-express"?dayStart-1440:dayStart;
+// 全国共通ダイヤグラム：各サービスの始発便を列車・便単位で生成し、全停車駅が同じ運行インスタンスを参照する。
+const transportTimetableDayCache = new Map();
+function getTransportServiceRunsForDay(service,dayStart) {
+ const cacheKey=String(service.id)+"|"+dayStart;
+ if(transportTimetableDayCache.has(cacheKey))return transportTimetableDayCache.get(cacheKey);
+ if(!service||!Array.isArray(service.stops)||service.stops.length<2||service.kind==="sleeper-express"){
+  transportTimetableDayCache.set(cacheKey,[]);return [];
+ }
  const operatingDays=Array.isArray(service.operatingDays)?service.operatingDays:[0,1,2,3,4,5,6];
- const departureTimes=Array.isArray(service.departureTimes)?service.departureTimes:null;
+ const dayOffset=Math.floor(dayStart/1440)-Math.floor(demoGame.minutes/1440);
+ const weekday=new Date(currentGameDate().getTime()+dayOffset*86400000).getUTCDay();
+ if(!operatingDays.includes(weekday)){transportTimetableDayCache.set(cacheKey,[]);return [];}
+ const interval=serviceIntervalMinutes(service,0),offset=serviceStartOffset(service);
+ const endMinute=serviceEndMinute(service,0),last= Math.min(dayStart+endMinute+offset,dayStart+2879);
+ const explicit=Array.isArray(service.departureTimes)&&service.departureTimes.length>0;
+ const starts=[];
+ if(explicit){
+  let hasEarly=false;
+  for(const clock of service.departureTimes){
+   const parts=String(clock).split(":").map(Number);
+   if(parts.length!==2||!parts.every(Number.isFinite))continue;
+   const minute=parts[0]*60+parts[1];
+   if(minute<0||minute>1440||minute>endMinute)continue;
+   const departure=dayStart+minute+offset;
+   if(departure<=dayStart+450)hasEarly=true;
+   if(departure<=last)starts.push(departure);
+  }
+  if(["rail","shinkansen"].includes(serviceMode(service))&&!hasEarly){
+   const fallback=dayStart+450;
+   if(fallback<=last)starts.push(fallback);
+  }
+ }else if(Number.isFinite(interval)&&interval>0&&last>=dayStart){
+  const first=dayStart+serviceStartMinute(service)+offset;
+  const effectiveFirst=["rail","shinkansen"].includes(serviceMode(service))?Math.min(first,dayStart+450):first;
+  for(let departure=effectiveFirst;departure<=last;departure+=interval)starts.push(departure);
+ }
+ const uniqueStarts=[...new Set(starts)].sort((a,b)=>a-b);
+ const runs=uniqueStarts.map((originDeparture,index)=>({
+  id:String(service.id)+"@"+originDeparture,
+  service,
+  originDeparture,
+  stops:service.stops.map((nodeId,stopIndex)=>{
+   const elapsed=travelEstimate(service,0,stopIndex).minutes;
+   const dwell=Number(service.stopoverMinutes?.[stopIndex])||0;
+   const departure=originDeparture+elapsed+dwell;
+   const arrival=stopIndex===0?originDeparture:originDeparture+travelEstimate(service,0,stopIndex).minutes;
+   return {nodeId,stopIndex,arrival,departure};
+  })
+ })).filter(run=>run.stops.some((stop,index)=>index<run.stops.length-1&&getMaxServiceStopIndex(service,index,run.stops[index].departure)>index));
+ transportTimetableDayCache.set(cacheKey,runs);
+ return runs;
+}
+function getTransportTimetableEventsBetween(startMinutes,endMinutes) {
+ const events=[];
+ if(!Number.isFinite(startMinutes)||!Number.isFinite(endMinutes)||endMinutes<=startMinutes)return events;
+ const firstDay=Math.floor(startMinutes/1440)*1440,lastDay=Math.floor(endMinutes/1440)*1440;
+ for(let day=firstDay;day<=lastDay;day+=1440){
+  for(const service of transportServices){
+   for(const run of getTransportServiceRunsForDay(service,day)){
+    run.stops.forEach((stop,index)=>{
+     if(stop.arrival>startMinutes&&stop.arrival<=endMinutes)events.push({type:"arrival",time:stop.arrival,service,runId:run.id,nodeId:stop.nodeId,stopIndex:index});
+     if(index<run.stops.length-1&&stop.departure>startMinutes&&stop.departure<=endMinutes)events.push({type:"departure",time:stop.departure,service,runId:run.id,nodeId:stop.nodeId,stopIndex:index});
+    });
+   }
+  }
+ }
+ return events.sort((a,b)=>a.time-b.time||a.runId.localeCompare(b.runId));
+}
+function getNextDeparture(service,fromIndex,nowMinutes,dayEnd=null) {
+ const dayStart=Math.floor(nowMinutes/1440)*1440;
  for(let day=0;day<=8;day++){
-  const base=searchDayStart+day*1440;
+  const base=dayStart+day*1440;
   if(dayEnd!==null&&base>=dayEnd)break;
-  const baseDayOffset=Math.floor(base/1440)-Math.floor(demoGame.minutes/1440);
-  const weekday=new Date(currentGameDate().getTime()+baseDayOffset*86400000).getUTCDay();
-  if(!operatingDays.includes(weekday))continue;
-  const first=base+serviceStartMinute(service)+offset;
-  const last=base+serviceEndMinute(service,0)+offset;
-  if(departureTimes&&departureTimes.length){
-   let hasEarlyDeparture=false;
-   for(const clock of departureTimes){
-    const parts=String(clock).split(":").map(Number);
-    if(parts.length!==2||!parts.every(Number.isFinite))continue;
-    const minute=parts[0]*60+parts[1];
-    if(minute<0||minute>1440||minute>serviceEndMinute(service,0))continue;
-    const departure=base+minute+offset;
-    if(departure<=base+450)hasEarlyDeparture=true;
-    if(departure>last||departure<nowMinutes||(dayEnd!==null&&departure>=dayEnd))continue;
-    if(getMaxServiceStopIndex(service,fromIndex,departure)>fromIndex)return {departure,waitMinutes:departure-nowMinutes,interval,operatingDays};
-   }
-   if(["rail","shinkansen"].includes(serviceMode(service))&&!hasEarlyDeparture){
-    const fallback=base+450;
-    if(fallback>=nowMinutes&&(dayEnd===null||fallback<dayEnd)&&getMaxServiceStopIndex(service,fromIndex,fallback)>fromIndex)
-     return {departure:fallback,waitMinutes:fallback-nowMinutes,interval,operatingDays};
-   }
-  }else{
-   const effectiveFirst=["rail","shinkansen"].includes(serviceMode(service))?Math.min(first,base+450):first;
-   const index=Math.max(0,Math.ceil((nowMinutes-effectiveFirst)/interval));
-   let departure=effectiveFirst+index*interval;
-   while(departure<=last&&(dayEnd===null||departure<dayEnd)&&isRouteDepartureSlotTakenByLongerService(service,fromIndex,departure))departure+=interval;
-   if(departure<=last&&(dayEnd===null||departure<dayEnd)&&departure>=nowMinutes&&getMaxServiceStopIndex(service,fromIndex,departure)>fromIndex)
-    return {departure,waitMinutes:departure-nowMinutes,interval,operatingDays};
+  const runs=getTransportServiceRunsForDay(service,base);
+  for(const run of runs){
+   const stop=run.stops[fromIndex];
+   if(!stop||stop.departure<nowMinutes||(dayEnd!==null&&stop.departure>=dayEnd))continue;
+   if(isRouteDepartureSlotTakenByLongerService(service,fromIndex,stop.departure))continue;
+   if(getMaxServiceStopIndex(service,fromIndex,stop.departure)<=fromIndex)continue;
+   return {departure:stop.departure,waitMinutes:stop.departure-nowMinutes,interval:serviceIntervalMinutes(service,fromIndex),operatingDays:Array.isArray(service.operatingDays)?service.operatingDays:[0,1,2,3,4,5,6],runId:run.id};
   }
  }
  return null;
 }
 function getServiceDayDepartureBounds(service,fromIndex,dayStart) {
- if(service.kind==="sleeper-express")return null;
- const dayEnd=dayStart+1440,operatingDays=Array.isArray(service.operatingDays)?service.operatingDays:[0,1,2,3,4,5,6];
- const dayOffset=Math.floor(dayStart/1440)-Math.floor(demoGame.minutes/1440);
- const weekday=new Date(currentGameDate().getTime()+dayOffset*86400000).getUTCDay();
- if(!operatingDays.includes(weekday))return null;
- let offset=serviceStartOffset(service);
- if(fromIndex>0)offset+=travelEstimate(service,0,fromIndex).minutes+(Number(service.stopoverMinutes?.[fromIndex])||0);
- const serviceEnd=serviceEndMinute(service,0),first=dayStart+serviceStartMinute(service)+offset,last=Math.min(dayStart+serviceEnd+offset,dayEnd-1);
- const departureTimes=Array.isArray(service.departureTimes)?service.departureTimes:null;
- if(departureTimes&&departureTimes.length){
-  const times=departureTimes.map(clock=>{
-   const parts=String(clock).split(":").map(Number);
-   if(parts.length!==2||!parts.every(Number.isFinite))return null;
-   const minute=parts[0]*60+parts[1];
-   if(minute<0||minute>serviceEnd)return null;
-   const departure=dayStart+minute+offset;
-   return departure>=dayStart&&departure<=last&&getMaxServiceStopIndex(service,fromIndex,departure)>fromIndex?departure:null;
-  }).filter(Number.isFinite).sort((x,y)=>x-y);
-  if(["rail","shinkansen"].includes(serviceMode(service))&&(!times.length||times[0]>dayStart+450)){
-   const fallback=dayStart+450;
-   if(fallback<=last&&getMaxServiceStopIndex(service,fromIndex,fallback)>fromIndex)times.unshift(fallback);
-  }
-  return times.length?{first:times[0],last:times[times.length-1]}:null;
- }
- const interval=serviceIntervalMinutes(service,fromIndex);
- if(!Number.isFinite(interval)||interval<=0||last<first)return null;
- const effectiveFirst=["rail","shinkansen"].includes(serviceMode(service))?Math.min(first,dayStart+450):first;
- const firstIndex=Math.max(0,Math.ceil((dayStart-effectiveFirst)/interval));
- const lastIndex=Math.floor((last-effectiveFirst)/interval);
- if(lastIndex<firstIndex)return null;
- const firstDeparture=effectiveFirst+firstIndex*interval,lastDeparture=effectiveFirst+lastIndex*interval;
- return firstDeparture<=lastDeparture?{first:firstDeparture,last:lastDeparture}:null;
+ const departures=getTransportServiceRunsForDay(service,dayStart).map(run=>run.stops[fromIndex]).filter(stop=>stop&&stop.departure>=dayStart&&stop.departure<dayStart+1440&&!isRouteDepartureSlotTakenByLongerService(service,fromIndex,stop.departure)&&getMaxServiceStopIndex(service,fromIndex,stop.departure)>fromIndex).map(stop=>stop.departure).sort((a,b)=>a-b);
+ return departures.length?{first:departures[0],last:departures[departures.length-1]}:null;
 }
 function getTrainServiceDisplayEnd(current,services){
  const now=demoGame.minutes,dayStart=Math.floor(now/1440)*1440,todayEnd=dayStart+1440;
