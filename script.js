@@ -4235,7 +4235,7 @@ function getPlaceOpeningStatus(place) {
  const accessMinutes=Math.max(0,Number(place.accessMinutes)||0),arrivalAbsolute=demoGame.minutes+accessMinutes;
  const currentDay=Math.floor(demoGame.minutes/1440),arrivalDay=Math.floor(arrivalAbsolute/1440);
  if(arrivalDay!==currentDay)return {available:false,label:"到着が翌日になるため、翌日の営業時間を確認してから訪問してください",waitMinutes:0};
- const arrivalDate=new Date(currentGameDate().getTime()+arrivalDay*86400000);
+ const arrivalDate=currentGameDate();
  if(!isPlaceAvailableOnDate(place,arrivalDate)){
   const label=place.eventSchedule?"開催日外："+(place.eventSchedule.label||"開催日のみ営業"):"季節営業期間外："+(place.seasonalOpeningLabel||"指定された季節のみ営業");
   return {available:false,label,waitMinutes:0};
