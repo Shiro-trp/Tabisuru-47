@@ -16156,8 +16156,8 @@
           "back": 2
         },
         "yokohama-line": {
-          "out": 2,
-          "back": 1
+          "out": 3,
+          "back": 4
         }
       }
     },
