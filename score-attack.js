@@ -324,7 +324,7 @@ async function renderScoreRanking(){
     console.warn("ランキングを読み込めませんでした:",error);
   }
   const ranked=records
-    .filter(record=>Number.isFinite(Number(record.score)))
+    .filter(record=>record.status!=="retired"&&!record.retired&&Number.isFinite(Number(record.score)))
     .sort((a,b)=>{
       const scoreDiff=Number(b.score)-Number(a.score);
       if(scoreDiff)return scoreDiff;
