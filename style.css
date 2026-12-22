@@ -1892,3 +1892,24 @@ body:has(#title-screen:not([hidden])) {
 .station-name-weather>span{display:block;margin-top:7px;font-size:10px;font-weight:650;opacity:.9}
 .station-name-weather:active{transform:scale(.985)}
 @media(max-width:420px){.weather-map-grid,.weather-map-prefecture-grid{gap:7px}.weather-map-region,.weather-map-prefecture{padding:10px}.weather-map-region-title,.weather-map-pref-name{font-size:14px}.weather-map-temperature{font-size:21px}.weather-map-city-list{font-size:9px}.weather-map-local-grid{gap:7px}.weather-map-local{padding:10px}.station-name-weather{padding:8px 10px}}
+
+/* Arrange the eleven regional forecast blocks in a compact Japan-like layout. */
+.weather-map-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,minmax(112px,auto));gap:8px}
+.weather-map-region:nth-child(1){grid-column:3;grid-row:1}
+.weather-map-region:nth-child(2){grid-column:3;grid-row:2}
+.weather-map-region:nth-child(3){grid-column:3;grid-row:3}
+.weather-map-region:nth-child(4){grid-column:2;grid-row:2}
+.weather-map-region:nth-child(5){grid-column:1;grid-row:2}
+.weather-map-region:nth-child(6){grid-column:2;grid-row:3}
+.weather-map-region:nth-child(7){grid-column:1;grid-row:3}
+.weather-map-region:nth-child(8){grid-column:1;grid-row:4}
+.weather-map-region:nth-child(9){grid-column:2;grid-row:4}
+.weather-map-region:nth-child(10){grid-column:1;grid-row:5}
+.weather-map-region:nth-child(11){grid-column:2;grid-row:5}
+.weather-map-region{padding:10px;gap:4px}
+.weather-map-region-title{font-size:13px}
+.weather-map-region .weather-map-icon{font-size:21px}
+.weather-map-region .weather-map-temperature{font-size:20px}
+.weather-map-region .weather-map-city-list{font-size:9px;line-height:1.55}
+.weather-map-region .weather-map-open{font-size:9px}
+@media(max-width:420px){.weather-map-grid{grid-template-rows:repeat(5,minmax(105px,auto));gap:6px}.weather-map-region{padding:8px}.weather-map-region-title{font-size:12px}.weather-map-region .weather-map-temperature{font-size:18px}.weather-map-region .weather-map-city-list{font-size:8px}}
