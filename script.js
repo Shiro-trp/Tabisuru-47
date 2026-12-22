@@ -3228,7 +3228,7 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",m
   const card=document.createElement(mode==="prefecture"?"div":"button");if(mode!=="prefecture"){card.type="button";card.addEventListener("click",e=>{e.stopPropagation();if(entry.region)renderNationalWeather("region",entry.region);else renderNationalWeather("prefecture",selectedRegion,entry.pref);});}
   card.className="weather-city-chip weather-"+entry.weather.condition;
   card.innerHTML='<strong>'+escapeGameText(entry.city)+'</strong><span class="weather-callout-condition">'+weatherConditionIcon(entry.weather.condition)+' '+escapeGameText(weatherConditionLabel(entry.weather.condition,state.language==="en"))+(entry.weather.warning?' <b class="weather-callout-alert">⚠</b>':'')+'</span><span class="weather-callout-temperature">'+entry.weather.temperature+'℃</span>';
-  layer.appendChild(card);entry.card=card;entry.line=document.createElementNS("http://www.w3.org/2000/svg","line");entry.line.setAttribute("class","weather-callout-line");lines.appendChild(entry.line);
+  layer.appendChild(card);entry.card=card;entry.line=document.createElementNS("http://www.w3.org/2000/svg","line");entry.line.setAttribute("class","weather-callout-line");lines.appendChild(entry.line);entry.dot=document.createElementNS("http://www.w3.org/2000/svg","circle");entry.dot.setAttribute("r","4");entry.dot.setAttribute("class","weather-callout-dot"+(entry.weather.warning?" is-warning":""));lines.appendChild(entry.dot);
  });
  const update=()=>{
   const view=map.viewBox.baseVal,rect=map.getBoundingClientRect(),wr=wrapper.getBoundingClientRect();if(!view.width||!view.height||!rect.width||!rect.height)return;
@@ -3244,7 +3244,7 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",m
    e.card.style.display="flex";e.card.style.left=chosen.x+"px";e.card.style.top=chosen.y+"px";placed.push(chosen.box);
    const endX=Math.max(chosen.box.left,Math.min(chosen.box.right,e.ax)),endY=Math.max(chosen.box.top,Math.min(chosen.box.bottom,e.ay));
    e.line.setAttribute("x1",e.ax);e.line.setAttribute("y1",e.ay);e.line.setAttribute("x2",endX);e.line.setAttribute("y2",endY);e.line.setAttribute("class","weather-callout-line"+(e.weather.warning?" is-warning":""));
-   e.line.setAttribute("data-city",e.city||e.label||"");
+   e.line.setAttribute("data-city",e.city||e.label||"");e.dot.setAttribute("cx",e.ax);e.dot.setAttribute("cy",e.ay);
   });
   lines.setAttribute("viewBox","0 0 "+bounds.width+" "+bounds.height);lines.setAttribute("width",bounds.width);lines.setAttribute("height",bounds.height);
  };
