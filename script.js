@@ -3238,13 +3238,14 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",m
    for(let angle=0;angle<Math.PI*2;angle+=Math.PI/8)candidates.push([Math.cos(angle)*radius,Math.sin(angle)*radius]);
   }
   entries.map(e=>({...e,ax:rect.left-wr.left+ox+(e.point.x-view.x)*scale,ay:rect.top-wr.top+oy+(e.point.y-view.y)*scale})).sort((a,b)=>a.ay-b.ay||a.ax-b.ax).forEach(e=>{
-   const w=e.card.offsetWidth||94,h=e.card.offsetHeight||62;let chosen=null,best=Infinity;
-   candidates.forEach(([dx,dy])=>{const x=Math.max(w/2+5,Math.min(bounds.width-w/2-5,e.ax+dx)),y=Math.max(h/2+5,Math.min(bounds.height-h/2-5,e.ay+dy)),box={left:x-w/2,right:x+w/2,top:y-h/2,bottom:y+h/2},overlap=placed.some(o=>box.left<o.right+10&&box.right>o.left-10&&box.top<o.bottom+10&&box.bottom>o.top-10),score=Math.hypot(x-e.ax,y-e.ay);if(!overlap&&score<best){chosen={x,y,box};best=score;}});
-   if(!chosen){e.card.style.display="none";return;}
+   const w=e.card.offsetWidth||100,h=e.card.offsetHeight||66;
+   if(e.ax<8||e.ay<8||e.ax>bounds.width-8||e.ay>bounds.height-8){e.card.style.display="none";e.line.style.display="none";e.dot.style.display="none";return;}
+   e.line.style.display="";e.dot.style.display="";let chosen=null,best=Infinity;
+   candidates.forEach(([dx,dy])=>{const x=e.ax+dx,y=e.ay+dy;if(x<w/2+7||x>bounds.width-w/2-7||y<h/2+7||y>bounds.height-h/2-7)return;const box={left:x-w/2,right:x+w/2,top:y-h/2,bottom:y+h/2},overlap=placed.some(o=>box.left<o.right+14&&box.right>o.left-14&&box.top<o.bottom+14&&box.bottom>o.top-14),score=Math.hypot(dx,dy)+(Math.abs(dx)<20?8:0)+(Math.abs(dy)<20?8:0);if(!overlap&&score<best){chosen={x,y,box};best=score;}});
+   if(!chosen){e.card.style.display="none";e.line.style.display="none";e.dot.style.display="none";return;}
    e.card.style.display="flex";e.card.style.left=chosen.x+"px";e.card.style.top=chosen.y+"px";placed.push(chosen.box);
    const endX=Math.max(chosen.box.left,Math.min(chosen.box.right,e.ax)),endY=Math.max(chosen.box.top,Math.min(chosen.box.bottom,e.ay));
-   e.line.setAttribute("x1",e.ax);e.line.setAttribute("y1",e.ay);e.line.setAttribute("x2",endX);e.line.setAttribute("y2",endY);e.line.setAttribute("class","weather-callout-line"+(e.weather.warning?" is-warning":""));
-   e.line.setAttribute("data-city",e.city||e.label||"");e.dot.setAttribute("cx",e.ax);e.dot.setAttribute("cy",e.ay);
+   e.line.setAttribute("x1",e.ax);e.line.setAttribute("y1",e.ay);e.line.setAttribute("x2",endX);e.line.setAttribute("y2",endY);e.line.setAttribute("class","weather-callout-line"+(e.weather.warning?" is-warning":""));e.line.setAttribute("data-city",e.city||e.label||"");e.dot.setAttribute("cx",e.ax);e.dot.setAttribute("cy",e.ay);
   });
   lines.setAttribute("viewBox","0 0 "+bounds.width+" "+bounds.height);lines.setAttribute("width",bounds.width);lines.setAttribute("height",bounds.height);
  };
@@ -3389,17 +3390,24 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
  if(transportDisruptionCache.size>5000)transportDisruptionCache.delete(transportDisruptionCache.keys().next().value);
  return result;
 }
+function isLimitedExpressService(service){
+ return /limited-express|sleeper-express/.test(String(service?.kind||""))||/特急|エクスプレス/.test(String(service?.displayName||""));
+}
+function getServiceDisruptionLabel(service,english=false){
+ const disruption=getServiceDisruption(service);if(!disruption)return "";
+ if(disruption.status==="suspended")return english?"Suspended":"運休";
+ return english?"Delayed "+disruption.delayMinutes+" min":"約"+disruption.delayMinutes+"分遅延";
+}
 function getTransportDisruptionsForNode(node=getCurrentNode()){
  if(!node)return [];
  const unique=new Map();
  getTimetableServices().filter(service=>service.stops?.includes(node.id)).forEach(service=>{
-  const key=service.routeId||service.id;if(unique.has(key))return;
-  const disruption=getServiceDisruption(service);
-  if(disruption)unique.set(key,{...disruption,service,routeName:getTransportRouteById(service.routeId)?.name||service.name,mode:serviceMode(service)});
+  const key=service.routeId||service.id,disruption=getServiceDisruption(service);if(!disruption)return;
+  const routeName=getTransportRouteById(service.routeId)?.name||service.name,express=isLimitedExpressService(service),existing=unique.get(key);
+  if(!existing||express&&!existing.hasExpressDelay)unique.set(key,{...disruption,service,routeName,mode:serviceMode(service),hasExpressDelay:express,expressOnlyDelay:express});
  });
  return [...unique.values()].sort((a,b)=>a.routeName.localeCompare(b.routeName,"ja"));
 }
-
 function getNationalTransportDisruptions(){
  const unique=new Map();
  getTimetableServices().forEach(service=>{
@@ -3430,13 +3438,13 @@ function renderTransportDisruptionNotice(node=getCurrentNode(),compact=false){
  const disruptions=getTransportDisruptionsForNode(node);if(!disruptions.length)return "";
  const english=state.language==="en";
  const rows=disruptions.slice(0,compact?2:8).map(item=>{
-  const status=item.status==="suspended"?(english?"Suspended":"運休"):(english?"Delayed by about ":"約")+item.delayMinutes+(english?" min":"分遅延");
+  const status=item.expressOnlyDelay?(english?"Delay reported":"遅延あり"):item.status==="suspended"?(english?"Suspended":"運休"):(english?"Delayed by about ":"約")+item.delayMinutes+(english?" min":"分遅延");
   const impactArea=String(item.region||"").replace("::","・");
   return '<li><strong>'+escapeGameText(item.routeName)+'</strong>：'+status+(item.cause?'<small class="disruption-impact-area">原因：'+escapeGameText(item.cause)+'</small>':"")+(impactArea?'<small class="disruption-impact-area">影響地域：'+escapeGameText(impactArea)+'（'+weatherConditionLabel(item.weather,english)+'）</small>':"")+'</li>';
  }).join("");
  const heading=english?"Transport service alerts":"交通機関の運行情報";
  const summary=english?"There are delayed or suspended routes at this hub. Check the timetable for details.":"遅延または運休している路線があります。時刻表から詳細を確認してください。";
- return '<div class="game-panel transport-disruption-notice" role="alert"><strong>⚠ '+heading+'</strong><p>'+summary+'</p><ul>'+rows+'</ul>'+(disruptions.length>(compact?2:8)?'<small>'+(english?"And ":"ほか")+(disruptions.length-(compact?2:8))+(english?" more":"路線")+'</small>':"")+'</div>';
+ return '<div class="game-panel transport-disruption-notice'+(compact?' is-compact':'')+'" role="alert"><strong>⚠ '+heading+'</strong><p>'+summary+'</p><ul>'+rows+'</ul>'+(disruptions.length>(compact?2:8)?'<small>'+(english?"And ":"ほか")+(disruptions.length-(compact?2:8))+(english?" more":"路線")+'</small>':"")+'</div>';
 }
 
 function recordCurrentEnvironmentEvents(node){
@@ -3757,7 +3765,7 @@ function renderDetailedTimetable(){
    if(existing){existing.terminals.push(item.terminal?.name||"");existing.coupled=true;}
    else displayDepartures.push({...item,terminals:[item.terminal?.name||""],coupled:!!mergeAtStation});
   });
-  const rows=displayDepartures.slice(0,4).map(x=>{const route=transportRoutes.find(r=>r.id===x.service.routeId);const badge=x.coupled?x.service.coupledLabel:serviceKindLabel(x.service.kind,x.service);const coupledLines={"hayabusa-komachi":"東北・秋田新幹線","yamabiko-tsubasa":"東北・山形新幹線","sunrise-twin":"東海道・山陽本線","narita-express":"成田空港線"};const line=categoryLabel||(x.coupled?(coupledLines[x.service.coupledGroup]||route?.name||serviceModeLabel(group.mode)):(route?.name||serviceModeLabel(group.mode)));return '<div class="departure-board-row"><strong class="departure-time">'+formatClock(x.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(x.service.kind,x.service)+'">'+escapeGameText(badge)+'</span><span class="departure-destination">'+escapeGameText([...new Set(x.terminals)].join("・"))+'</span><span class="departure-line">'+escapeGameText(line)+'</span></div>';}).join("")||'<div class="departure-board-row departure-board-empty">この方向の発車予定はありません</div>';
+  const rows=displayDepartures.slice(0,4).map(x=>{const route=transportRoutes.find(r=>r.id===x.service.routeId);const badge=x.coupled?x.service.coupledLabel:serviceKindLabel(x.service.kind,x.service);const coupledLines={"hayabusa-komachi":"東北・秋田新幹線","yamabiko-tsubasa":"東北・山形新幹線","sunrise-twin":"東海道・山陽本線","narita-express":"成田空港線"};const line=categoryLabel||(x.coupled?(coupledLines[x.service.coupledGroup]||route?.name||serviceModeLabel(group.mode)):(route?.name||serviceModeLabel(group.mode)));const delay=getServiceDisruptionLabel(x.service,state.language==="en");return '<div class="departure-board-row"><strong class="departure-time">'+formatClock(x.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(x.service.kind,x.service)+'">'+escapeGameText(badge)+'</span><span class="departure-destination">'+escapeGameText([...new Set(x.terminals)].join("・"))+'</span><span class="departure-line">'+escapeGameText(line)+'</span>'+(delay?'<span class="departure-delay">'+escapeGameText(delay)+'</span>':'')+'</div>';}).join("")||'<div class="departure-board-row departure-board-empty">この方向の発車予定はありません</div>';
   return '<section class="platform-board platform-board-'+group.mode+'"><header><strong>'+names[group.mode]+'</strong><span class="platform-type platform-mode-'+group.mode+'">'+(group.mode==="rail"?"鉄道":group.mode==="shinkansen"?"新幹線":group.mode==="bus"?"バス":group.mode==="ferry"?"船":"航空")+'</span></header>'+rows+'</section>';
  }).join("");
  const closedNotice=isTrainServiceClosedToday(current,services)?'<div class="game-panel train-closed-notice"><strong>本日の列車は終了しました</strong></div>':"";
