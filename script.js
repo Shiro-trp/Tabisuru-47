@@ -1535,7 +1535,7 @@ const transportNodesReady = fetch("data/transport-nodes.json?v=20261222-010")
     console.warn("交通データ:", error.message);
     return [];
   });
-const transportServicesReady = fetch("data/transport-services.json?v=20261222-008")
+const transportServicesReady = fetch("data/transport-services.json?v=20261222-009")
   .then(response => {
     if (!response.ok) throw new Error("運行サービスデータを読み込めませんでした");
     return response.json();
@@ -3365,26 +3365,33 @@ function getDisruptionCause(weather,mode,seed){
  if(roll<90)return "信号確認";
  return mode==="ferry"?"強風":"設備点検";
 }
-function getServiceDisruption(service,dateKey=gameDateKey()){
+function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
  if(!service)return null;
  const mode=serviceMode(service),routeKey=service.routeId||service.id,cacheKey=dateKey+"|"+routeKey+"|"+mode;
  if(transportDisruptionCache.has(cacheKey))return transportDisruptionCache.get(cacheKey);
- const route=getTransportRouteById(service.routeId),routeStops=route?.stops?.length?route.stops:service.stops||[];
- const routeRegions=[...new Set(routeStops.map(id=>{const node=getTransportNodeById(id);return node?getWeatherAreaForNode(node).key:null;}).filter(Boolean))];
- if(!routeRegions.length){const firstNode=getTransportNodeById(service.stops?.[0]);routeRegions.push(firstNode?getWeatherAreaForNode(firstNode).key:"全国");}
- const severity={sunny:0,cloudy:1,rain:2,snow:2,heavyRain:3,heavySnow:4};
- const weather=routeRegions.map(region=>getWeatherForRegion(region,dateKey,0)).sort((a,b)=>(severity[b.condition]||0)-(severity[a.condition]||0))[0];
- const region=weather.region||routeRegions[0];
- const weatherRisk={sunny:0,cloudy:0.001,rain:0.006,heavyRain:0.032,snow:0.026,heavySnow:0.05}[weather.condition]||0;
- const modeRisk=mode==="ferry"||mode==="flight"?0.006:0;
- const chance=Math.min(0.09,0.012+weatherRisk+modeRisk);
- const incidentRoll=stableGameHash(dateKey+"|"+routeKey+"|incident")/4294967296;
+ const stops=service.stops||getTransportRouteById(service.routeId)?.stops||[];
+ const regions=[...new Set(stops.map(id=>{const node=getTransportNodeById(id);return node?getWeatherAreaForNode(node).key:null;}).filter(Boolean))];
+ const weather=regions.map(region=>getWeatherForRegion(region,dateKey,0)).sort((x,y)=>Number(y.warning)-Number(x.warning))[0]||getWeatherForRegion("全国",dateKey,0);
+ const region=weather.region||regions[0]||"全国";
+ const isLocal=mode==="rail"&&(stops.length<=3||/ローカル|支線/.test(service.name+" "+routeKey));
  let result=null;
- if(incidentRoll<chance){
-  const severity=stableGameHash(dateKey+"|"+routeKey+"|severity")/4294967296;
-  const cause=getDisruptionCause(weather,mode,dateKey+"|"+routeKey);
-  if(severity<(weather.condition==="heavySnow"||weather.condition==="heavyRain"?0.34:0.16))result={status:"suspended",delayMinutes:0,region,weather:weather.condition,cause,routeId:routeKey};
-  else result={status:"delayed",delayMinutes:10+(stableGameHash(dateKey+"|"+routeKey+"|delay")%4)*10,region,weather:weather.condition,cause,routeId:routeKey};
+ if(mode==="shinkansen"){
+  const technical=stableGameHash(dateKey+"|"+routeKey+"|technical")%100;
+  if(technical<4)result={status:"delayed",delayMinutes:10+(stableGameHash(dateKey+"|"+routeKey+"|delay")%4)*10,region,weather:weather.condition,cause:technical===0?"停電":"車両点検",routeId:routeKey};
+ }else if(weather.warning&&isLocal){
+  result={status:"suspended",delayMinutes:0,region,weather:weather.condition,cause:weather.warningLabel,routeId:routeKey};
+ }else if(weather.warning){
+  const roll=stableGameHash(dateKey+"|"+routeKey+"|weather-impact")%100;
+  if(roll<28)result={status:"suspended",delayMinutes:0,region,weather:weather.condition,cause:weather.warningLabel,routeId:routeKey};
+  else if(roll<78)result={status:"delayed",delayMinutes:10+(stableGameHash(dateKey+"|"+routeKey+"|delay")%5)*10,region,weather:weather.condition,cause:weather.warningLabel,routeId:routeKey};
+ }else{
+  const roll=stableGameHash(dateKey+"|"+routeKey+"|incident")%100;
+  if(roll<3){const cause=["停電","車両点検","人身事故","信号確認"][stableGameHash(dateKey+"|"+routeKey+"|cause")%4];result={status:"delayed",delayMinutes:10+(stableGameHash(dateKey+"|"+routeKey+"|delay")%4)*10,region,weather:weather.condition,cause,routeId:routeKey};}
+ }
+ const mini=mode==="shinkansen"&&(/こまち|つばさ/.test(service.displayName||service.name)||/akita-shinkansen|yamagata-shinkansen/.test(routeKey));
+ if(mini&&!result){
+  const affected=regions.some(key=>getWeatherForRegion(key,dateKey,0).warning);
+  if(affected&&stableGameHash(dateKey+"|"+routeKey+"|local-cascade")%100<65)result={status:"delayed",delayMinutes:10+(stableGameHash(dateKey+"|"+routeKey+"|cascade-delay")%4)*10,region,weather:weather.condition,cause:"在来線遅延の波及",routeId:routeKey};
  }
  transportDisruptionCache.set(cacheKey,result);
  if(transportDisruptionCache.size>5000)transportDisruptionCache.delete(transportDisruptionCache.keys().next().value);
