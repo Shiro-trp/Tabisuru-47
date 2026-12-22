@@ -3247,7 +3247,8 @@ function renderTransportDisruptionNotice(node=getCurrentNode(),compact=false){
  const english=state.language==="en";
  const rows=disruptions.slice(0,compact?2:8).map(item=>{
   const status=item.status==="suspended"?(english?"Suspended":"運休"):(english?"Delayed by about ":"約")+item.delayMinutes+(english?" min":"分遅延");
-  return '<li><strong>'+escapeGameText(item.routeName)+'</strong>：'+status+'</li>';
+  const impactArea=String(item.region||"").replace("::","・");
+  return '<li><strong>'+escapeGameText(item.routeName)+'</strong>：'+status+(impactArea?'<small class="disruption-impact-area">影響地域：'+escapeGameText(impactArea)+'（'+weatherConditionLabel(item.weather,english)+'）</small>':"")+'</li>';
  }).join("");
  const heading=english?"Transport service alerts":"交通機関の運行情報";
  const summary=english?"There are delayed or suspended routes at this hub. Check the timetable for details.":"遅延または運休している路線があります。時刻表から詳細を確認してください。";
