@@ -2238,3 +2238,26 @@ body:has(.sub-content .weather-prefecture-map-wrap){overflow-x:hidden;overflow-y
   .weather-map-region-title{font-size:12px}
   .weather-map-region .weather-map-city-list{font-size:9px}
 }
+
+/* Weather pages: document scrolling with a sticky map, not a locked viewport. */
+html:has(#sub-content .weather-prefecture-map-wrap),body:has(#sub-content .weather-prefecture-map-wrap){width:100%;height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+.app-shell:has(#sub-content .weather-prefecture-map-wrap){width:100%;height:auto;min-height:100dvh;overflow:visible}
+#sub-screen:has(.weather-prefecture-map-wrap){display:block;width:100%;height:auto;min-height:100dvh;overflow:visible}
+#sub-screen:has(.weather-prefecture-map-wrap) .sub-content{display:block;width:min(100%,900px);height:auto;min-height:0;max-height:none;overflow:visible;margin:14px auto 40px}
+#sub-screen:has(.weather-prefecture-map-wrap) .weather-prefecture-map-wrap{position:sticky;top:0;z-index:5;display:flex;flex:none;align-items:center;justify-content:center;width:100%;height:clamp(190px,32svh,320px);min-height:190px;margin:0 0 14px;box-sizing:border-box;overflow:hidden}
+#sub-screen:has(.weather-prefecture-map-wrap) .weather-prefecture-map-wrap--detail{height:clamp(175px,28svh,260px)}
+#sub-screen:has(.weather-prefecture-map-wrap) .weather-prefecture-map-wrap .prefecture-map--national,#sub-screen:has(.weather-prefecture-map-wrap) .weather-prefecture-map-wrap .prefecture-map--detail{display:flex;width:100%;height:100%;min-height:0;overflow:hidden}
+#sub-screen:has(.weather-prefecture-map-wrap) .weather-prefecture-map-wrap svg{display:block;width:100%;height:100%;max-height:100%;object-fit:contain}
+/* Compact inline hub card: station name on the left, forecast beside it. */
+.station-name-weather{display:block;width:auto;max-width:100%;padding:7px 0}
+.station-name-weather-main{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:clamp(12px,3vw,26px);width:100%}
+.station-name-weather-place{flex:1 1 auto;min-width:0;text-align:left}
+.station-name-weather-place strong{display:block;font-size:clamp(20px,4vw,28px);line-height:1.2}
+.station-name-weather-place small{display:block;margin-top:3px;font-size:11px}
+.station-name-weather-forecast{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:end;column-gap:7px;row-gap:1px;flex:0 0 auto;max-width:48%;min-width:0;text-align:right}
+.station-name-weather-forecast>span{font-size:12px;white-space:nowrap}
+.station-name-weather-forecast>strong{font-size:clamp(20px,4vw,26px);line-height:1.1;white-space:nowrap}
+.station-name-weather-forecast>small,.station-name-weather-forecast>em{grid-column:1/-1;font-size:10px}
+.station-name-weather-forecast>em{font-style:normal}
+.station-name-weather-prefecture{display:block;margin-bottom:1px;font-size:10px;letter-spacing:.08em}
+@media(max-width:420px){.station-name-weather-main{gap:8px}.station-name-weather-place strong{font-size:20px}.station-name-weather-forecast{max-width:46%;column-gap:4px}.station-name-weather-forecast>span{font-size:10px}.station-name-weather-forecast>strong{font-size:21px}}
