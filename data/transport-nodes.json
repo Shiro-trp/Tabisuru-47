@@ -1,5 +1,5 @@
 {
-  "version": 28,
+  "version": 29,
   "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。路線は主要駅を中心にゲーム用に簡略化。実際の時刻・運賃・運行状況を示すものではない。 磐越西線の主要拠点を補完し、盛岡以北の旧東北本線区間をIGRいわて銀河鉄道・青い森鉄道に分離。 国内ハブ空港間の幹線と地方空港から最寄りハブへの航空路線を追加。 中央本線は塩尻駅を境に中央東線・中央西線の2区間に整理。羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線は連続区間を統合し、新幹線の地域別重複ルートを全線ルートへ統一。 東北本線の東京〜宇都宮（宇都宮線）区間を北側の本線ルートへ接続し、紀勢本線の路線名を統一。 五島列島・隠岐諸島・与那国島と沖縄の主要離島航路を追加。 宮古島〜多良間航路と各離島フェリーターミナルへのアクセス路線を追加。 空港網を広島・福岡の2ハブと米子・高知・鹿児島の地方空港に整理。小樽〜新千歳空港の快速エアポート、鳴門〜徳島の直通列車、神戸〜淡路島〜鳴門の高速バス、小豆島航路を追加。 路線重複と停車駅を再照合。快速エアポートを函館本線・千歳線直通の列車として扱い、千歳線の駅順を補正。鳴門線は鳴門〜池谷の7駅に整理し、徳島方面は高徳線直通運転に変更。 全国路線の拠点数を適正化。観光価値・乗換機能の乏しい中間駅（北広島・恵庭、鳴門線の途中5駅、伊那市）をゲーム用ルートから整理し、主要拠点間を簡略化。 戸狩野沢温泉駅を飯山線の観光アクセス拠点として追加。 港の新設・再編：竹芝、父島二見、対馬（厳原・比田勝）、種子島（西之表）、舞鶴、苫小牧東、松山観光港、呉、八幡浜、別府。 沖縄県の安座真港・久高島航路と本部港・伊江島航路を本島側のバス路線で接続し、孤立拠点を解消。 小浜線を若狭高浜駅から東舞鶴駅まで延伸し、舞鶴方面への接続を追加。 東舞鶴駅と西舞鶴駅を舞鶴市内連絡バスで接続し、新日本海フェリー舞鶴港への乗り継ぎを可能に。 鹿児島〜奄美大島〜沖縄のフェリー航路と奄美大島・名瀬港拠点を追加。 観光地未登録で独立した観光価値や交通結節機能が乏しい岩切駅・利府駅を整理し、仙石東北ラインは仙台〜塩釜間を簡略化。 駅拠点整理：運行サービスの停車駅として使用されていない湯河原駅を拠点・路線マップから削除。大阪環状線の主要停車拠点を追加し、神戸駅のゲーム内表記を三宮駅に統一。湖西線・JR京都線・JR神戸線の敦賀〜姫路直通ルートを追加。 沖縄県の全交通拠点を沖縄地域に統一。九州各線の停車駅・運行間隔が完全重複する普通列車データを整理。 地域分類を北海道・東北・関東・甲信越・北陸・東海・近畿・中国・四国・九州・沖縄の11区分に統一。USJは桜島駅から徒歩でアクセスできる観光エリアとして駅の徒歩圏情報に登録。 USJは独立した交通拠点ではなく桜島駅の街歩きモード内の観光地として統合。徒歩アクセス可能な観光地は駅周辺の街歩きデータに集約し、交通サービスのない観光地ノードを削除。 淡路島アクセスを再編。三宮駅と神姫バス神戸三宮バスターミナルを徒歩連絡し、三ノ宮〜淡路島観光エリア〜鳴門駅の高速バスに統合。高速舞子・高速鳴門・淡路IC停留所を削除。 奄美大島アクセスを明確化：鹿児島港〜名瀬港〜那覇港のフェリー航路名と、名瀬港〜奄美大島市街の接続表示を整理。 信越本線の新潟〜新津・新潟〜長岡・長岡〜直江津を区間運転に整理し、新潟〜五泉の磐越西線直通ルートを追加。 拠点の観光地補完と横須賀線・総武快速線直通ルートを追加（v0.8.2）。 路線参照の欠落を補完し、未解決駅参照を整理（v0.8.2）。 札幌〜旭川の函館本線区間を補完し、路線停車駅の重複を解消。",
   "nodes": [
     {
@@ -14112,7 +14112,4775 @@
           "back": 7
         }
       }
+    },
+    "niigata-sta": {
+      "rail": {
+        "limited-inaho-route": {
+          "out": 1,
+          "back": 2
+        },
+        "shinetsu": {
+          "out": 3,
+          "back": 4
+        },
+        "shinetsu-banetsusai-through": {
+          "out": 5,
+          "back": 6
+        },
+        "hakushin": {
+          "out": 7,
+          "back": 8
+        }
+      }
+    },
+    "niitsu-sta": {
+      "rail": {
+        "uetsu": {
+          "out": 1,
+          "back": 2
+        },
+        "shinetsu": {
+          "out": 3,
+          "back": 4
+        },
+        "shinetsu-banetsusai-through": {
+          "out": 5,
+          "back": 6
+        },
+        "banetsusai": {
+          "out": 7,
+          "back": 8
+        }
+      }
+    },
+    "shibata-sta": {
+      "rail": {
+        "uetsu": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-inaho-route": {
+          "out": 1,
+          "back": 2
+        },
+        "hakushin": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "murakami-sta": {
+      "rail": {
+        "uetsu": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-inaho-route": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "higashisanjo-sta": {
+      "rail": {
+        "shinetsu": {
+          "out": 1,
+          "back": 2
+        },
+        "yahiko": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "tsubamesanjo-sta": {
+      "rail": {
+        "yahiko": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "yahiko-sta": {
+      "rail": {
+        "yahiko": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "nagaoka-sta": {
+      "rail": {
+        "joetsu": {
+          "out": 1,
+          "back": 2
+        },
+        "shinetsu": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "kashiwazaki-sta": {
+      "rail": {
+        "shinetsu": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "koide-sta": {
+      "rail": {
+        "joetsu": {
+          "out": 1,
+          "back": 2
+        },
+        "tadami": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "echigoyuzawa-sta": {
+      "rail": {
+        "joetsu": {
+          "out": 1,
+          "back": 2
+        },
+        "hokuhoku": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "tokamachi-sta": {
+      "rail": {
+        "iiyama": {
+          "out": 1,
+          "back": 2
+        },
+        "hokuhoku": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "naoetsu-sta": {
+      "rail": {
+        "shinetsu": {
+          "out": 1,
+          "back": 2
+        },
+        "nihonkai-hisui": {
+          "out": 3,
+          "back": 4
+        },
+        "hokuhoku": {
+          "out": 5,
+          "back": 6
+        },
+        "myoko-haneuma": {
+          "out": 7,
+          "back": 8
+        }
+      }
+    },
+    "joetsumyoko-sta": {
+      "rail": {
+        "myoko-haneuma": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "myokokogen-sta": {
+      "rail": {
+        "shinano-railway-hokushin": {
+          "out": 1,
+          "back": 2
+        },
+        "myoko-haneuma": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "itoigawa-sta": {
+      "rail": {
+        "ainokaze-toyama": {
+          "out": 1,
+          "back": 2
+        },
+        "oito": {
+          "out": 3,
+          "back": 4
+        },
+        "nihonkai-hisui": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "hakodate-sta": {
+      "rail": {
+        "limited-hokuto-route": {
+          "out": 1,
+          "back": 2
+        },
+        "hokkaido-hakodate": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "shin-hakodate-hokuto-sta": {
+      "rail": {
+        "limited-hokuto-route": {
+          "out": 1,
+          "back": 2
+        },
+        "hokkaido-hakodate": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "oshimambe-sta": {
+      "rail": {
+        "hokkaido-muroran": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-hokuto-route": {
+          "out": 3,
+          "back": 4
+        },
+        "hokkaido-hakodate": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "niseko-sta": {
+      "rail": {
+        "hokkaido-hakodate": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "otaru-sta": {
+      "rail": {
+        "rapid-airport": {
+          "out": 1,
+          "back": 2
+        },
+        "hokkaido-hakodate": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "noboribetsu-sta": {
+      "rail": {
+        "hokkaido-muroran": {
+          "out": 1,
+          "back": 2
+        },
+        "hokkaido-muroran-branch": {
+          "out": 3,
+          "back": 4
+        },
+        "limited-hokuto-route": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "muroran-sta": {
+      "rail": {
+        "hokkaido-muroran-branch": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "tomakomai-sta": {
+      "rail": {
+        "hokkaido-muroran": {
+          "out": 1,
+          "back": 2
+        },
+        "hokkaido-chitose": {
+          "out": 3,
+          "back": 4
+        },
+        "limited-hokuto-route": {
+          "out": 5,
+          "back": 6
+        },
+        "hokkaido-hidaka": {
+          "out": 7,
+          "back": 8
+        }
+      }
+    },
+    "chitose-sta": {
+      "rail": {
+        "rapid-airport": {
+          "out": 1,
+          "back": 2
+        },
+        "hokkaido-sekisho": {
+          "out": 3,
+          "back": 4
+        },
+        "hokkaido-chitose": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "new-chitose-airport": {
+      "rail": {
+        "rapid-airport": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "yubari-sta": {
+      "rail": {
+        "hokkaido-sekisho": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "shintoku-sta": {
+      "rail": {
+        "hokkaido-nemuro": {
+          "out": 1,
+          "back": 2
+        },
+        "hokkaido-sekisho": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "obihiro-sta": {
+      "rail": {
+        "hokkaido-nemuro": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "kushiro-sta": {
+      "rail": {
+        "hokkaido-senmou": {
+          "out": 1,
+          "back": 2
+        },
+        "hokkaido-nemuro": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "akkeshi-sta": {
+      "rail": {
+        "hokkaido-nemuro": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "nemuro-sta": {
+      "rail": {
+        "hokkaido-nemuro": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "asahikawa-sta": {
+      "rail": {
+        "hokkaido-soya": {
+          "out": 1,
+          "back": 2
+        },
+        "hokkaido-sekihoku": {
+          "out": 3,
+          "back": 4
+        },
+        "limited-okhotsk-route": {
+          "out": 5,
+          "back": 6
+        },
+        "limited-kamui-route": {
+          "out": 7,
+          "back": 8
+        },
+        "limited-soya-route": {
+          "out": 9,
+          "back": 10
+        },
+        "hokkaido-hakodate": {
+          "out": 11,
+          "back": 12
+        },
+        "hokkaido-furano": {
+          "out": 13,
+          "back": 14
+        }
+      }
+    },
+    "nayoro-sta": {
+      "rail": {
+        "hokkaido-soya": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-soya-route": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "wakkanai-sta": {
+      "rail": {
+        "hokkaido-soya": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-soya-route": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "engaru-sta": {
+      "rail": {
+        "hokkaido-sekihoku": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-okhotsk-route": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "kitami-sta": {
+      "rail": {
+        "hokkaido-sekihoku": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-okhotsk-route": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "abashiri-sta": {
+      "rail": {
+        "hokkaido-senmou": {
+          "out": 1,
+          "back": 2
+        },
+        "hokkaido-sekihoku": {
+          "out": 3,
+          "back": 4
+        },
+        "limited-okhotsk-route": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "biei-sta": {
+      "rail": {
+        "hokkaido-furano": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "furano-sta": {
+      "rail": {
+        "hokkaido-furano": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "mashu-sta": {
+      "rail": {
+        "hokkaido-senmou": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "shiretoko-shari-sta": {
+      "rail": {
+        "hokkaido-senmou": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "mukawa-sta": {
+      "rail": {
+        "hokkaido-hidaka": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "aomori-sta": {
+      "rail": {
+        "ou-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "aoimori-railway": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "shin-aomori-sta": {
+      "rail": {
+        "ou-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "hirosaki-sta": {
+      "rail": {
+        "ou-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "hachinohe-sta": {
+      "rail": {
+        "aoimori-railway": {
+          "out": 1,
+          "back": 2
+        },
+        "hachinohe-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "noheji-sta": {
+      "rail": {
+        "aoimori-railway": {
+          "out": 1,
+          "back": 2
+        },
+        "ominato-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "iwate-morioka-sta": {
+      "rail": {
+        "igr-galaxy": {
+          "out": 1,
+          "back": 2
+        },
+        "tohoku-mainline": {
+          "out": 3,
+          "back": 4
+        },
+        "yamada-line": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "ichinoseki-sta": {
+      "rail": {
+        "tohoku-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "hanamaki-sta": {
+      "rail": {
+        "tohoku-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "kamaishi-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "miyako-sta": {
+      "rail": {
+        "sanriku-rail": {
+          "out": 1,
+          "back": 2
+        },
+        "yamada-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "kamaishi-sta": {
+      "rail": {
+        "kamaishi-line": {
+          "out": 1,
+          "back": 2
+        },
+        "sanriku-rail": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "ishinomaki-sta": {
+      "rail": {
+        "ishinomaki-line": {
+          "out": 1,
+          "back": 2
+        },
+        "senseki-line": {
+          "out": 3,
+          "back": 4
+        },
+        "senseki-tohoku-line": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "furukawa-sta": {
+      "rail": {
+        "tohoku-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "rikuu-east": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "sendai-airport": {
+      "rail": {
+        "sendai-airport-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "akita-sta": {
+      "rail": {
+        "uetsu": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-inaho-route": {
+          "out": 1,
+          "back": 2
+        },
+        "ou-mainline": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "omagari-sta": {
+      "rail": {
+        "ou-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "yokote-sta": {
+      "rail": {
+        "ou-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "kitakami-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "yamagata-sta": {
+      "rail": {
+        "ou-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "senzan-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "shinjo-sta": {
+      "rail": {
+        "ou-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "rikuu-west": {
+          "out": 3,
+          "back": 4
+        },
+        "rikuu-east": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "sakata-sta": {
+      "rail": {
+        "uetsu": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-inaho-route": {
+          "out": 1,
+          "back": 2
+        },
+        "rikuu-west": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "tsuruoka-sta": {
+      "rail": {
+        "uetsu": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-inaho-route": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "fukushima-sta": {
+      "rail": {
+        "tohoku-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "ou-mainline": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "koriyama-sta": {
+      "rail": {
+        "tohoku-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "banetsusai": {
+          "out": 3,
+          "back": 4
+        },
+        "banetsu-east": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "aizuwakamatsu-sta": {
+      "rail": {
+        "tadami": {
+          "out": 1,
+          "back": 2
+        },
+        "tobu-kinugawa-aizu": {
+          "out": 3,
+          "back": 4
+        },
+        "banetsusai": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "iwaki-sta": {
+      "rail": {
+        "limited-hitachi-route": {
+          "out": 1,
+          "back": 2
+        },
+        "joban-line": {
+          "out": 3,
+          "back": 4
+        },
+        "banetsu-east": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "mito-sta": {
+      "rail": {
+        "joban-kanto": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-hitachi-route": {
+          "out": 1,
+          "back": 2
+        },
+        "mito-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "tsukuba-sta": {
+      "rail": {
+        "tsukuba-express": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "utsunomiya-sta": {
+      "rail": {
+        "tohoku-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "karasuyama-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "nikko-sta": {
+      "rail": {
+        "tobu-kinugawa-aizu": {
+          "out": 1,
+          "back": 2
+        },
+        "tobu-nikko-kanto": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "maebashi-sta": {
+      "rail": {
+        "ryomo-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "takasaki-sta": {
+      "rail": {
+        "takasaki-line": {
+          "out": 1,
+          "back": 2
+        },
+        "agatsuma-line": {
+          "out": 3,
+          "back": 4
+        },
+        "joetsu": {
+          "out": 3,
+          "back": 4
+        },
+        "joshin-line": {
+          "out": 5,
+          "back": 6
+        },
+        "shinetsu-line-kanto": {
+          "out": 7,
+          "back": 8
+        },
+        "ryomo-line": {
+          "out": 9,
+          "back": 10
+        }
+      }
+    },
+    "omiya-sta": {
+      "rail": {
+        "tohoku-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "takasaki-line": {
+          "out": 3,
+          "back": 4
+        },
+        "kawagoe-line-game": {
+          "out": 5,
+          "back": 6
+        },
+        "tobu-noda": {
+          "out": 7,
+          "back": 8
+        }
+      }
+    },
+    "kawagoe-sta": {
+      "rail": {
+        "kawagoe-line-game": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "chiba-sta": {
+      "rail": {
+        "narita-express": {
+          "out": 1,
+          "back": 2
+        },
+        "narita-express-shinjuku": {
+          "out": 1,
+          "back": 2
+        },
+        "narita-express-yokohama": {
+          "out": 1,
+          "back": 2
+        },
+        "sobu-line": {
+          "out": 3,
+          "back": 4
+        },
+        "yokosuka-line": {
+          "out": 3,
+          "back": 4
+        },
+        "sotobo-line": {
+          "out": 5,
+          "back": 6
+        },
+        "narita-line": {
+          "out": 7,
+          "back": 8
+        },
+        "uchibo-line": {
+          "out": 9,
+          "back": 10
+        }
+      }
+    },
+    "narita-sta": {
+      "rail": {
+        "narita-express": {
+          "out": 1,
+          "back": 2
+        },
+        "narita-express-shinjuku": {
+          "out": 1,
+          "back": 2
+        },
+        "narita-express-yokohama": {
+          "out": 1,
+          "back": 2
+        },
+        "narita-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "shibuya-sta": {
+      "rail": {
+        "yamanote": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "shinagawa-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "yokosuka-line": {
+          "out": 3,
+          "back": 4
+        },
+        "haneda-access": {
+          "out": 5,
+          "back": 6
+        },
+        "yamanote": {
+          "out": 7,
+          "back": 8
+        }
+      }
+    },
+    "hachioji-sta": {
+      "rail": {
+        "chuo-kanto": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-azusa-route": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "odawara-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "kofu-sta": {
+      "rail": {
+        "limited-azusa-route": {
+          "out": 1,
+          "back": 2
+        },
+        "chuo-kanto": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "matsumoto-sta": {
+      "rail": {
+        "shinano-line": {
+          "out": 1,
+          "back": 2
+        },
+        "oito": {
+          "out": 3,
+          "back": 4
+        },
+        "limited-shinano-route": {
+          "out": 5,
+          "back": 6
+        },
+        "limited-azusa-route": {
+          "out": 7,
+          "back": 8
+        }
+      }
+    },
+    "nagano-sta": {
+      "rail": {
+        "shinano-railway-hokushin": {
+          "out": 1,
+          "back": 2
+        },
+        "shinano-line": {
+          "out": 3,
+          "back": 4
+        },
+        "limited-shinano-route": {
+          "out": 5,
+          "back": 6
+        },
+        "nagano-electric-railway": {
+          "out": 7,
+          "back": 8
+        },
+        "iiyama": {
+          "out": 9,
+          "back": 10
+        }
+      }
+    },
+    "gifu-sta": {
+      "rail": {
+        "jr-hokuriku-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "takayama-line": {
+          "out": 3,
+          "back": 4
+        },
+        "limited-hida-route": {
+          "out": 3,
+          "back": 4
+        },
+        "limited-shinano-route": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "takayama-sta": {
+      "rail": {
+        "limited-hida-route": {
+          "out": 1,
+          "back": 2
+        },
+        "takayama-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "shizuoka-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "sunrise-seto": {
+          "out": 3,
+          "back": 4
+        },
+        "sunrise-izumo": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "hamamatsu-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "sunrise-seto": {
+          "out": 3,
+          "back": 4
+        },
+        "sunrise-izumo": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "toyohashi-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "iida-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "tsu-sta": {
+      "rail": {
+        "ise-access": {
+          "out": 1,
+          "back": 2
+        },
+        "mie-kisei-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "ise-sta": {
+      "rail": {
+        "ise-access": {
+          "out": 1,
+          "back": 2
+        },
+        "mie-sangu-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "otsu-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "shin-osaka-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "mie-kisei-line": {
+          "out": 3,
+          "back": 4
+        },
+        "jr-kosei-tokaido-sanyo": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "nara-sta": {
+      "rail": {
+        "mie-kansai-line": {
+          "out": 1,
+          "back": 2
+        },
+        "nara-sakurai-line": {
+          "out": 3,
+          "back": 4
+        },
+        "osaka-yamatoji-direct": {
+          "out": 5,
+          "back": 6
+        },
+        "uji-line-game": {
+          "out": 7,
+          "back": 8
+        }
+      }
+    },
+    "wakayama-sta": {
+      "rail": {
+        "mie-kisei-line": {
+          "out": 1,
+          "back": 2
+        },
+        "osaka-hanwa-wakayama-direct": {
+          "out": 3,
+          "back": 4
+        },
+        "nara-wakayama-line": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "kobe-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "jr-kosei-tokaido-sanyo": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "himeji-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "jr-kosei-tokaido-sanyo": {
+          "out": 3,
+          "back": 4
+        },
+        "sanin-line": {
+          "out": 5,
+          "back": 6
+        },
+        "sunrise-seto": {
+          "out": 7,
+          "back": 8
+        },
+        "sunrise-izumo": {
+          "out": 7,
+          "back": 8
+        },
+        "kishin-line": {
+          "out": 9,
+          "back": 10
+        }
+      }
+    },
+    "toyooka-sta": {
+      "rail": {
+        "sanin-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "tottori-sta": {
+      "rail": {
+        "inbi-line": {
+          "out": 1,
+          "back": 2
+        },
+        "sanin-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "yonago-sta": {
+      "rail": {
+        "sakai-line": {
+          "out": 1,
+          "back": 2
+        },
+        "sanin-line": {
+          "out": 3,
+          "back": 4
+        },
+        "sunrise-izumo": {
+          "out": 5,
+          "back": 6
+        },
+        "hakubi-line": {
+          "out": 7,
+          "back": 8
+        }
+      }
+    },
+    "matsue-sta": {
+      "rail": {
+        "sanin-line": {
+          "out": 1,
+          "back": 2
+        },
+        "sunrise-izumo": {
+          "out": 3,
+          "back": 4
+        },
+        "hakubi-line": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "izumoshi-sta": {
+      "rail": {
+        "sanin-line": {
+          "out": 1,
+          "back": 2
+        },
+        "sunrise-izumo": {
+          "out": 3,
+          "back": 4
+        },
+        "hakubi-line": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "kurashiki-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "sunrise-izumo": {
+          "out": 3,
+          "back": 4
+        },
+        "hakubi-line": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "hiroshima-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "geibi-line": {
+          "out": 3,
+          "back": 4
+        },
+        "kure-line-game": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "fukuyama-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "shimonoseki-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "sanin-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "shin-yamaguchi-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "yamaguchi-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "tokushima-sta": {
+      "rail": {
+        "naruto-line": {
+          "out": 1,
+          "back": 2
+        },
+        "kotoku-line": {
+          "out": 3,
+          "back": 4
+        },
+        "mugi-line": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "takamatsu-sta": {
+      "rail": {
+        "kotoku-line": {
+          "out": 1,
+          "back": 2
+        },
+        "seto-ohashi": {
+          "out": 3,
+          "back": 4
+        },
+        "sunrise-seto": {
+          "out": 5,
+          "back": 6
+        },
+        "yosan-line": {
+          "out": 7,
+          "back": 8
+        }
+      }
+    },
+    "marugame-sta": {
+      "rail": {
+        "dosan-line": {
+          "out": 1,
+          "back": 2
+        },
+        "yosan-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "matsuyama-sta": {
+      "rail": {
+        "yosan-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "uwajima-sta": {
+      "rail": {
+        "yosan-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "kochi-sta": {
+      "rail": {
+        "nakamura-line-game": {
+          "out": 1,
+          "back": 2
+        },
+        "dosan-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "kokura-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "kagoshima-mainline": {
+          "out": 3,
+          "back": 4
+        },
+        "nippo-line": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "kurume-sta": {
+      "rail": {
+        "hita-line-game": {
+          "out": 1,
+          "back": 2
+        },
+        "kagoshima-mainline": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "saga-sta": {
+      "rail": {
+        "nagasaki-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "nagasaki-sta": {
+      "rail": {
+        "nagasaki-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "sasebo-sta": {
+      "rail": {
+        "sasebo-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "kumamoto-sta": {
+      "rail": {
+        "kagoshima-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "hohi-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "aso-sta": {
+      "rail": {
+        "hohi-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "oita-sta": {
+      "rail": {
+        "hita-line-game": {
+          "out": 1,
+          "back": 2
+        },
+        "nippo-line": {
+          "out": 3,
+          "back": 4
+        },
+        "hohi-line": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "beppu-sta": {
+      "rail": {
+        "nippo-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "miyazaki-sta": {
+      "rail": {
+        "nippo-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "kagoshima-chuo-sta": {
+      "rail": {
+        "ibusuki-line-game": {
+          "out": 1,
+          "back": 2
+        },
+        "kagoshima-mainline": {
+          "out": 3,
+          "back": 4
+        },
+        "nippo-line": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "ibusuki-sta": {
+      "rail": {
+        "ibusuki-line-game": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "naha-kencho-sta": {
+      "rail": {
+        "naha-monorail": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "narita-airport": {
+      "rail": {
+        "narita-express": {
+          "out": 1,
+          "back": 2
+        },
+        "narita-express-shinjuku": {
+          "out": 1,
+          "back": 2
+        },
+        "narita-express-yokohama": {
+          "out": 1,
+          "back": 2
+        },
+        "narita-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "haneda-airport": {
+      "rail": {
+        "haneda-access": {
+          "out": 1,
+          "back": 2
+        },
+        "tokyo-monorail": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "chubu-airport": {
+      "rail": {
+        "chubu-airport-access": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "kansai-airport": {
+      "rail": {
+        "kansai-airport-access": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "koyasan-area": {
+      "rail": {
+        "wakayama-koyasan-cable": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "amanohashidate-area": {
+      "rail": {
+        "miyazu-line-game": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "fukuoka-airport": {
+      "rail": {
+        "fukuoka-subway-airport": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "yufuin-area": {
+      "rail": {
+        "hita-line-game": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "naha-airport": {
+      "rail": {
+        "naha-monorail": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "toyama-sta": {
+      "rail": {
+        "ainokaze-toyama": {
+          "out": 1,
+          "back": 2
+        },
+        "takayama-line": {
+          "out": 3,
+          "back": 4
+        },
+        "tateyama-railway": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "kanazawa-sta": {
+      "rail": {
+        "ir-ishikawa": {
+          "out": 1,
+          "back": 2
+        },
+        "nanao-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "komatsu-sta": {
+      "rail": {
+        "ir-ishikawa": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "fukui-sta": {
+      "rail": {
+        "fukui-katsuyama-line": {
+          "out": 1,
+          "back": 2
+        },
+        "hapi-line-fukui": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "tsuruga-sta": {
+      "rail": {
+        "jr-hokuriku-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "hapi-line-fukui": {
+          "out": 3,
+          "back": 4
+        },
+        "jr-kosei-tokaido-sanyo": {
+          "out": 5,
+          "back": 6
+        },
+        "fukui-obama-line": {
+          "out": 7,
+          "back": 8
+        }
+      }
+    },
+    "ueno-sta": {
+      "rail": {
+        "joban-kanto": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-hitachi-route": {
+          "out": 1,
+          "back": 2
+        },
+        "yamanote": {
+          "out": 3,
+          "back": 4
+        },
+        "ginza-line-east": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "asakusa-sta": {
+      "rail": {
+        "ginza-line-east": {
+          "out": 1,
+          "back": 2
+        },
+        "tobu-isesaki": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "akihabara-sta": {
+      "rail": {
+        "tsukuba-express": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "kitasenju-sta": {
+      "rail": {
+        "joban-kanto": {
+          "out": 1,
+          "back": 2
+        },
+        "tsukuba-express": {
+          "out": 3,
+          "back": 4
+        },
+        "tobu-isesaki": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "ikebukuro-sta": {
+      "rail": {
+        "yamanote": {
+          "out": 1,
+          "back": 2
+        },
+        "seibu-chichibu": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "kumagaya-sta": {
+      "rail": {
+        "takasaki-line": {
+          "out": 1,
+          "back": 2
+        },
+        "chichibu-railway": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "kasukabe-sta": {
+      "rail": {
+        "tobu-noda": {
+          "out": 1,
+          "back": 2
+        },
+        "tobu-isesaki": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "nagatoro-sta": {
+      "rail": {
+        "chichibu-railway": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "chichibu-sta": {
+      "rail": {
+        "seibu-chichibu": {
+          "out": 1,
+          "back": 2
+        },
+        "chichibu-railway": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "hanno-sta": {
+      "rail": {
+        "seibu-chichibu": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "moriya-sta": {
+      "rail": {
+        "tsukuba-express": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "tsuchiura-sta": {
+      "rail": {
+        "joban-kanto": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-hitachi-route": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "hitachi-sta": {
+      "rail": {
+        "joban-kanto": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-hitachi-route": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "oyama-sta": {
+      "rail": {
+        "tohoku-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "mito-line": {
+          "out": 3,
+          "back": 4
+        },
+        "ryomo-line": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "tochigi-sta": {
+      "rail": {
+        "tobu-nikko-kanto": {
+          "out": 1,
+          "back": 2
+        },
+        "ryomo-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "ashikaga-sta": {
+      "rail": {
+        "ryomo-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "sano-sta": {
+      "rail": {
+        "ryomo-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "isesaki-sta": {
+      "rail": {
+        "tobu-isesaki": {
+          "out": 1,
+          "back": 2
+        },
+        "ryomo-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "kiryu-sta": {
+      "rail": {
+        "ashio-railway": {
+          "out": 1,
+          "back": 2
+        },
+        "ryomo-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "tatebayashi-sta": {
+      "rail": {
+        "tobu-isesaki": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "katsuura-sta": {
+      "rail": {
+        "sotobo-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "kisarazu-sta": {
+      "rail": {
+        "kururi-line": {
+          "out": 1,
+          "back": 2
+        },
+        "uchibo-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "tateyama-sta": {
+      "rail": {
+        "uchibo-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "awa-kamogawa-sta": {
+      "rail": {
+        "sotobo-line": {
+          "out": 1,
+          "back": 2
+        },
+        "uchibo-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "shimodate-sta": {
+      "rail": {
+        "mito-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "tomobe-sta": {
+      "rail": {
+        "mito-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "kawasaki-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "yokosuka-sta": {
+      "rail": {
+        "yokosuka-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "ofuna-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "yokosuka-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "kamakura-sta": {
+      "rail": {
+        "yokosuka-line": {
+          "out": 1,
+          "back": 2
+        },
+        "enoden": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "fujisawa-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "enoden": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "shibukawa-sta": {
+      "rail": {
+        "agatsuma-line": {
+          "out": 1,
+          "back": 2
+        },
+        "joetsu": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "minakami-sta": {
+      "rail": {
+        "joetsu": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "naganohara-kusatsuguchi-sta": {
+      "rail": {
+        "agatsuma-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "kinugawa-onsen-sta": {
+      "rail": {
+        "tobu-kinugawa-aizu": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "nasushiobara-sta": {
+      "rail": {
+        "tohoku-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "kuroiso-sta": {
+      "rail": {
+        "tohoku-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "nasukarasuyama-sta": {
+      "rail": {
+        "karasuyama-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "ashio-area": {
+      "rail": {
+        "ashio-railway": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "joshu-tomioka-sta": {
+      "rail": {
+        "joshin-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "shimonita-sta": {
+      "rail": {
+        "joshin-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "yokokawa-sta": {
+      "rail": {
+        "shinetsu-line-kanto": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "toride-sta": {
+      "rail": {
+        "joban-kanto": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "nagareyama-otakanomori-sta": {
+      "rail": {
+        "tsukuba-express": {
+          "out": 1,
+          "back": 2
+        },
+        "tobu-noda": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "kashiwa-sta": {
+      "rail": {
+        "joban-kanto": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-hitachi-route": {
+          "out": 1,
+          "back": 2
+        },
+        "tobu-noda": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "abiko-sta": {
+      "rail": {
+        "joban-kanto": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "kururi-sta": {
+      "rail": {
+        "kururi-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "kitakami-sta": {
+      "rail": {
+        "tohoku-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "kitakami-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "kuji-sta": {
+      "rail": {
+        "sanriku-rail": {
+          "out": 1,
+          "back": 2
+        },
+        "hachinohe-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "shiroishi-sta": {
+      "rail": {
+        "tohoku-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "naruko-onsen-sta": {
+      "rail": {
+        "rikuu-east": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "odate-sta": {
+      "rail": {
+        "ou-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "yonezawa-sta": {
+      "rail": {
+        "ou-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "shin-shirakawa-sta": {
+      "rail": {
+        "tohoku-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "soma-sta": {
+      "rail": {
+        "joban-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "ominato-sta": {
+      "rail": {
+        "ominato-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "goshogawara-sta": {
+      "rail": {
+        "gono-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "kawabe-sta": {
+      "rail": {
+        "ou-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "gono-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "onagawa-sta": {
+      "rail": {
+        "ishinomaki-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "takaoka-sta": {
+      "rail": {
+        "ainokaze-toyama": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "tateyama-area": {
+      "rail": {
+        "tateyama-railway": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "tsubata-sta": {
+      "rail": {
+        "ir-ishikawa": {
+          "out": 1,
+          "back": 2
+        },
+        "nanao-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "nanao-sta": {
+      "rail": {
+        "noto-railway": {
+          "out": 1,
+          "back": 2
+        },
+        "nanao-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "wakuraonsen-sta": {
+      "rail": {
+        "noto-railway": {
+          "out": 1,
+          "back": 2
+        },
+        "nanao-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "kagaonsen-sta": {
+      "rail": {
+        "ir-ishikawa": {
+          "out": 1,
+          "back": 2
+        },
+        "hapi-line-fukui": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "awaraonsen-sta": {
+      "rail": {
+        "hapi-line-fukui": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "otsuki-sta": {
+      "rail": {
+        "chuo-kanto": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-azusa-route": {
+          "out": 1,
+          "back": 2
+        },
+        "fuji-kyuko": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "kawaguchiko-sta": {
+      "rail": {
+        "fuji-kyuko": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "iiyama-sta": {
+      "rail": {
+        "iiyama": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "shiojiri-sta": {
+      "rail": {
+        "shinano-line": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-shinano-route": {
+          "out": 3,
+          "back": 4
+        },
+        "chuo-tatsuno": {
+          "out": 5,
+          "back": 6
+        },
+        "chuo-tokai": {
+          "out": 7,
+          "back": 8
+        },
+        "limited-azusa-route": {
+          "out": 9,
+          "back": 10
+        },
+        "chuo-kanto": {
+          "out": 9,
+          "back": 10
+        }
+      }
+    },
+    "ogaki-sta": {
+      "rail": {
+        "jr-hokuriku-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "mino-ota-sta": {
+      "rail": {
+        "takayama-line": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-hida-route": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "gero-sta": {
+      "rail": {
+        "takayama-line": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-hida-route": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "nakatsugawa-sta": {
+      "rail": {
+        "limited-shinano-route": {
+          "out": 1,
+          "back": 2
+        },
+        "chuo-tokai": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "atami-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "sunrise-seto": {
+          "out": 3,
+          "back": 4
+        },
+        "sunrise-izumo": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "mishima-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "izu-hakone-sunzu": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "kakegawa-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "shimizu-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "yudanaka-sta": {
+      "rail": {
+        "nagano-electric-railway": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "fuji-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "minobu-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "fujinomiya-sta": {
+      "rail": {
+        "minobu-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "shuzenji-sta": {
+      "rail": {
+        "izu-hakone-sunzu": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1120914": {
+      "rail": {
+        "kamaishi-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1123135": {
+      "rail": {
+        "tohoku-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1120241": {
+      "rail": {
+        "ou-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1121450": {
+      "rail": {
+        "uetsu": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-inaho-route": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1121425": {
+      "rail": {
+        "uetsu": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-inaho-route": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1121612": {
+      "rail": {
+        "ou-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1122728": {
+      "rail": {
+        "tadami": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-9921621": {
+      "rail": {
+        "tobu-kinugawa-aizu": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1122929": {
+      "rail": {
+        "joban-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1131113": {
+      "rail": {
+        "chuo-kanto": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1141636": {
+      "rail": {
+        "takayama-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-9942514": {
+      "rail": {
+        "ainokaze-toyama": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-9942520": {
+      "rail": {
+        "ainokaze-toyama": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-9942516": {
+      "rail": {
+        "ainokaze-toyama": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1141911": {
+      "rail": {
+        "nanao-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-9941807": {
+      "rail": {
+        "noto-railway": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1141511": {
+      "rail": {
+        "jr-hokuriku-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "jr-kosei-tokaido-sanyo": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "rail-1140220": {
+      "rail": {
+        "minobu-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1131139": {
+      "rail": {
+        "limited-azusa-route": {
+          "out": 1,
+          "back": 2
+        },
+        "chuo-kanto": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1131129": {
+      "rail": {
+        "chuo-kanto": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1141131": {
+      "rail": {
+        "limited-shinano-route": {
+          "out": 1,
+          "back": 2
+        },
+        "chuo-tokai": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "rail-1141115": {
+      "rail": {
+        "chuo-tokai": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1150208": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1150221": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1141110": {
+      "rail": {
+        "chuo-tokai": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1150226": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1141107": {
+      "rail": {
+        "chuo-tokai": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1141510": {
+      "rail": {
+        "jr-hokuriku-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "jr-kosei-tokaido-sanyo": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "rail-100215": {
+      "rail": {
+        "jr-hokuriku-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1151111": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1160205": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "jr-kosei-tokaido-sanyo": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "rail-1161514": {
+      "rail": {
+        "miyazu-line-game": {
+          "out": 1,
+          "back": 2
+        },
+        "sanin-line": {
+          "out": 3,
+          "back": 4
+        },
+        "fukuchiyama-maizuru-line": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "rail-1160119": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "jr-kosei-tokaido-sanyo": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "rail-1162626": {
+      "rail": {
+        "kansai-airport-access": {
+          "out": 1,
+          "back": 2
+        },
+        "osaka-hanwa-wakayama-direct": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "rail-1162802": {
+      "rail": {
+        "kansai-airport-access": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1160909": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "sanin-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "rail-1160303": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "jr-kosei-tokaido-sanyo": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "rail-1161608": {
+      "rail": {
+        "sanin-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1161603": {
+      "rail": {
+        "sanin-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-100305": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1161630": {
+      "rail": {
+        "sanin-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1170102": {
+      "rail": {
+        "sanin-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1170108": {
+      "rail": {
+        "sanin-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1170121": {
+      "rail": {
+        "sanin-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1161011": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1163425": {
+      "rail": {
+        "hakubi-line": {
+          "out": 1,
+          "back": 2
+        },
+        "kishin-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "rail-1170307": {
+      "rail": {
+        "hakubi-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1161119": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1161128": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1161215": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-100316": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1180116": {
+      "rail": {
+        "dosan-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1180110": {
+      "rail": {
+        "dosan-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1180225": {
+      "rail": {
+        "naruto-line": {
+          "out": 1,
+          "back": 2
+        },
+        "kotoku-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "rail-1180111": {
+      "rail": {
+        "dosan-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1180222": {
+      "rail": {
+        "kotoku-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1180621": {
+      "rail": {
+        "yosan-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1180214": {
+      "rail": {
+        "kotoku-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1180624": {
+      "rail": {
+        "yosan-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1180633": {
+      "rail": {
+        "yosan-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1180156": {
+      "rail": {
+        "dosan-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1190328": {
+      "rail": {
+        "kagoshima-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "nishitetsu-tenjin-omuta": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "rail-1190202": {
+      "rail": {
+        "kagoshima-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1191809": {
+      "rail": {
+        "sasebo-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1190520": {
+      "rail": {
+        "nagasaki-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1190313": {
+      "rail": {
+        "kagoshima-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1190504": {
+      "rail": {
+        "nagasaki-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1190512": {
+      "rail": {
+        "sasebo-line": {
+          "out": 1,
+          "back": 2
+        },
+        "nagasaki-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "rail-1190516": {
+      "rail": {
+        "nagasaki-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1190523": {
+      "rail": {
+        "nagasaki-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-101204": {
+      "rail": {
+        "nagasaki-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1191810": {
+      "rail": {
+        "sasebo-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1190534": {
+      "rail": {
+        "nagasaki-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1190537": {
+      "rail": {
+        "nagasaki-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1190531": {
+      "rail": {
+        "nagasaki-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1191811": {
+      "rail": {
+        "sasebo-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1190349": {
+      "rail": {
+        "kagoshima-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1190329": {
+      "rail": {
+        "kagoshima-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1192322": {
+      "rail": {
+        "hohi-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1190344": {
+      "rail": {
+        "kagoshima-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1190706": {
+      "rail": {
+        "nippo-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1190626": {
+      "rail": {
+        "nippo-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1192323": {
+      "rail": {
+        "hohi-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1190657": {
+      "rail": {
+        "nippo-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1192329": {
+      "rail": {
+        "hohi-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1190632": {
+      "rail": {
+        "nippo-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1190723": {
+      "rail": {
+        "nippo-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1190406": {
+      "rail": {
+        "kagoshima-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1150808": {
+      "rail": {
+        "mie-kansai-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1150812": {
+      "rail": {
+        "mie-kansai-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1150818": {
+      "rail": {
+        "mie-kansai-line": {
+          "out": 1,
+          "back": 2
+        },
+        "mie-kisei-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "rail-1151008": {
+      "rail": {
+        "mie-kisei-line": {
+          "out": 1,
+          "back": 2
+        },
+        "mie-sangu-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "rail-1151211": {
+      "rail": {
+        "mie-sangu-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1151021": {
+      "rail": {
+        "mie-kisei-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1151034": {
+      "rail": {
+        "mie-kisei-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1150907": {
+      "rail": {
+        "mie-iga-line": {
+          "out": 1,
+          "back": 2
+        },
+        "mie-kansai-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "rail-9953104": {
+      "rail": {
+        "mie-iga-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1160708": {
+      "rail": {
+        "mie-kansai-line": {
+          "out": 1,
+          "back": 2
+        },
+        "osaka-yamatoji-direct": {
+          "out": 3,
+          "back": 4
+        },
+        "nara-wakayama-line": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "rail-1160707": {
+      "rail": {
+        "mie-kansai-line": {
+          "out": 1,
+          "back": 2
+        },
+        "osaka-yamatoji-direct": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "rail-1163705": {
+      "rail": {
+        "nara-sakurai-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1163710": {
+      "rail": {
+        "nara-sakurai-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-3100217": {
+      "rail": {
+        "nara-kashihara-line": {
+          "out": 1,
+          "back": 2
+        },
+        "nara-yoshino-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "rail-3100201": {
+      "rail": {
+        "nara-kashihara-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1163611": {
+      "rail": {
+        "nara-yoshino-line": {
+          "out": 1,
+          "back": 2
+        },
+        "nara-wakayama-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "rail-1163613": {
+      "rail": {
+        "nara-wakayama-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1163617": {
+      "rail": {
+        "wakayama-koya-line": {
+          "out": 1,
+          "back": 2
+        },
+        "nara-wakayama-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "rail-1163938": {
+      "rail": {
+        "mie-kisei-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1163929": {
+      "rail": {
+        "mie-kisei-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1163926": {
+      "rail": {
+        "mie-kisei-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1163907": {
+      "rail": {
+        "mie-kisei-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1151041": {
+      "rail": {
+        "mie-kisei-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-3200742": {
+      "rail": {
+        "wakayama-koyasan-cable": {
+          "out": 1,
+          "back": 2
+        },
+        "wakayama-koya-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "rail-1142210": {
+      "rail": {
+        "fukui-obama-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1142205": {
+      "rail": {
+        "fukui-obama-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "higashi-maizuru-sta": {
+      "rail": {
+        "fukui-obama-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-9941923": {
+      "rail": {
+        "fukui-katsuyama-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1150104": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1160102": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1150219": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1150224": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "tsuyama-sta": {
+      "rail": {
+        "inbi-line": {
+          "out": 1,
+          "back": 2
+        },
+        "tsuyama-line": {
+          "out": 3,
+          "back": 4
+        },
+        "kishin-line": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "bitchu-takahashi-sta": {
+      "rail": {
+        "hakubi-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "miyoshi-sta": {
+      "rail": {
+        "geibi-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "bingo-shobara-sta": {
+      "rail": {
+        "geibi-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "shinji-sta": {
+      "rail": {
+        "sanin-line": {
+          "out": 1,
+          "back": 2
+        },
+        "hakubi-line": {
+          "out": 3,
+          "back": 4
+        },
+        "kisuki-line": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "kisuki-sta": {
+      "rail": {
+        "kisuki-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "gotsu-sta": {
+      "rail": {
+        "sanin-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "hamada-sta": {
+      "rail": {
+        "sanin-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "masuda-sta": {
+      "rail": {
+        "sanin-line": {
+          "out": 1,
+          "back": 2
+        },
+        "yamaguchi-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "tsuwano-sta": {
+      "rail": {
+        "yamaguchi-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "yamaguchi-sta": {
+      "rail": {
+        "yamaguchi-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "nagatoshi-sta": {
+      "rail": {
+        "sanin-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "kurayoshi-sta": {
+      "rail": {
+        "sanin-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "chizu-sta": {
+      "rail": {
+        "inbi-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "kamisuwa-sta": {
+      "rail": {
+        "chuo-kanto": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "matsushima-kaigan-sta": {
+      "rail": {
+        "senseki-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "enoshima-sta": {
+      "rail": {
+        "enoden": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1122118": {
+      "rail": {
+        "rikuu-east": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1160107": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1170124": {
+      "rail": {
+        "sanin-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1161208": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1161521": {
+      "rail": {
+        "sanin-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "onomichi-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "kure-sta": {
+      "rail": {
+        "kure-line-game": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "hagi-sta": {
+      "rail": {
+        "sanin-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "imabari-sta": {
+      "rail": {
+        "yosan-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "iyo-ozu-sta": {
+      "rail": {
+        "yosan-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "nakamura-sta": {
+      "rail": {
+        "nakamura-line-game": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "hita-sta": {
+      "rail": {
+        "hita-line-game": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "uji-sta": {
+      "rail": {
+        "uji-line-game": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "miyazu-sta": {
+      "rail": {
+        "miyazu-line-game": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "kameoka-sta": {
+      "rail": {
+        "miyazu-line-game": {
+          "out": 1,
+          "back": 2
+        },
+        "sanin-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "tosu-sta": {
+      "rail": {
+        "sasebo-line": {
+          "out": 1,
+          "back": 2
+        },
+        "kagoshima-mainline": {
+          "out": 3,
+          "back": 4
+        },
+        "nagasaki-line": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "kirishima-jingu-sta": {
+      "rail": {
+        "nippo-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "tokuyama-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "mihara-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "hofu-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1123171": {
+      "rail": {
+        "tohoku-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1122624": {
+      "rail": {
+        "shinetsu-banetsusai-through": {
+          "out": 1,
+          "back": 2
+        },
+        "banetsusai": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "rail-1131150": {
+      "rail": {
+        "chuo-tatsuno": {
+          "out": 1,
+          "back": 2
+        },
+        "iida-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "rail-1161519": {
+      "rail": {
+        "sanin-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1161612": {
+      "rail": {
+        "sanin-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1163312": {
+      "rail": {
+        "kishin-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1180631": {
+      "rail": {
+        "yosan-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1180609": {
+      "rail": {
+        "dosan-line": {
+          "out": 1,
+          "back": 2
+        },
+        "yosan-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "rail-1180153": {
+      "rail": {
+        "dosan-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1190660": {
+      "rail": {
+        "nippo-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1190711": {
+      "rail": {
+        "nippo-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1190716": {
+      "rail": {
+        "nippo-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1190739": {
+      "rail": {
+        "nippo-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1190333": {
+      "rail": {
+        "kagoshima-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-101010": {
+      "rail": {
+        "kagoshima-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1151025": {
+      "rail": {
+        "mie-kisei-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-1190629": {
+      "rail": {
+        "nippo-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "rail-101011": {
+      "rail": {
+        "kagoshima-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "takefu-sta": {
+      "rail": {
+        "hapi-line-fukui": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "sabae-sta": {
+      "rail": {
+        "hapi-line-fukui": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "tenjin-sta": {
+      "rail": {
+        "nishitetsu-tenjin-omuta": {
+          "out": 1,
+          "back": 2
+        },
+        "fukuoka-subway-airport": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "kurosaki-sta": {
+      "rail": {
+        "kagoshima-mainline": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "orio-sta": {
+      "rail": {
+        "kagoshima-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "fukuoka-chikuho": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "nogata-sta": {
+      "rail": {
+        "fukuoka-chikuho": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "iizuka-sta": {
+      "rail": {
+        "fukuoka-chikuho": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "yukuhashi-sta": {
+      "rail": {
+        "nippo-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "chikuzenmaebaru-sta": {
+      "rail": {
+        "jr-chikuhi-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "nishitetsu-kurume-sta": {
+      "rail": {
+        "nishitetsu-tenjin-omuta": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "tennoji-sta": {
+      "rail": {
+        "mie-kisei-line": {
+          "out": 1,
+          "back": 2
+        },
+        "osaka-midosuji": {
+          "out": 3,
+          "back": 4
+        },
+        "kansai-airport-access": {
+          "out": 5,
+          "back": 6
+        },
+        "osaka-hanwa-wakayama-direct": {
+          "out": 7,
+          "back": 8
+        },
+        "osaka-yamatoji-direct": {
+          "out": 9,
+          "back": 10
+        },
+        "osaka-loop-south": {
+          "out": 11,
+          "back": 12
+        }
+      }
+    },
+    "namba-sta": {
+      "rail": {
+        "osaka-midosuji": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "sakaiminato-sta": {
+      "rail": {
+        "sakai-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "tosayamada-sta": {
+      "rail": {
+        "dosan-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "aki-sta": {
+      "rail": {
+        "gomen-nahari-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "kurikara-sta": {
+      "rail": {
+        "ir-ishikawa": {
+          "out": 1,
+          "back": 2
+        },
+        "ainokaze-toyama": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "meinohama-sta": {
+      "rail": {
+        "jr-chikuhi-line": {
+          "out": 1,
+          "back": 2
+        },
+        "fukuoka-subway-airport": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "gomen-sta": {
+      "rail": {
+        "gomen-nahari-line": {
+          "out": 1,
+          "back": 2
+        },
+        "dosan-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "takeo-onsen-sta": {
+      "rail": {
+        "sasebo-line": {
+          "out": 1,
+          "back": 2
+        },
+        "nagasaki-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "tateyama-toyama-sta": {
+      "rail": {
+        "tateyama-railway": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "tadotsu-sta": {
+      "rail": {
+        "dosan-line": {
+          "out": 1,
+          "back": 2
+        },
+        "yosan-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "tsugawa-sta": {
+      "rail": {
+        "banetsusai": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "inawashiro-sta": {
+      "rail": {
+        "banetsusai": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "metoki-sta": {
+      "rail": {
+        "igr-galaxy": {
+          "out": 1,
+          "back": 2
+        },
+        "aoimori-railway": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "iwate-numakunai-sta": {
+      "rail": {
+        "igr-galaxy": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "ninohe-sta": {
+      "rail": {
+        "igr-galaxy": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "misawa-sta": {
+      "rail": {
+        "aoimori-railway": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "tagajo-sta": {
+      "rail": {
+        "senseki-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "hon-shiogama-sta": {
+      "rail": {
+        "senseki-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "takagimachi-sta": {
+      "rail": {
+        "senseki-line": {
+          "out": 1,
+          "back": 2
+        },
+        "senseki-tohoku-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "yamoto-sta": {
+      "rail": {
+        "senseki-line": {
+          "out": 1,
+          "back": 2
+        },
+        "senseki-tohoku-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "ayashi-sta": {
+      "rail": {
+        "senzan-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "sakunami-sta": {
+      "rail": {
+        "senzan-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "yamadera-sta": {
+      "rail": {
+        "senzan-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "shiogama-sta": {
+      "rail": {
+        "senseki-tohoku-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "natori-sta": {
+      "rail": {
+        "sendai-airport-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "echigo-kawaguchi-sta": {
+      "rail": {
+        "joetsu": {
+          "out": 1,
+          "back": 2
+        },
+        "iiyama": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "hotaka-sta": {
+      "rail": {
+        "oito": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "shinano-omachi-sta": {
+      "rail": {
+        "oito": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "hakuba-sta": {
+      "rail": {
+        "oito": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "minami-otari-sta": {
+      "rail": {
+        "oito": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "okaya-sta": {
+      "rail": {
+        "chuo-tatsuno": {
+          "out": 1,
+          "back": 2
+        },
+        "chuo-kanto": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "tenryukyo-sta": {
+      "rail": {
+        "iida-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "iida-sta": {
+      "rail": {
+        "iida-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "komagane-sta": {
+      "rail": {
+        "iida-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "naruto-sta": {
+      "rail": {
+        "naruto-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "shin-sapporo-sta": {
+      "rail": {
+        "rapid-airport": {
+          "out": 1,
+          "back": 2
+        },
+        "hokkaido-chitose": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "minami-chitose-sta": {
+      "rail": {
+        "rapid-airport": {
+          "out": 1,
+          "back": 2
+        },
+        "hokkaido-chitose": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "togari-nozawaonsen-sta": {
+      "rail": {
+        "iiyama": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "hamamatsucho-sta": {
+      "rail": {
+        "tokyo-monorail": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "yawatahama-sta": {
+      "rail": {
+        "yosan-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "nishi-maizuru-sta": {
+      "rail": {
+        "fukuchiyama-maizuru-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "nishikujo-sta": {
+      "rail": {
+        "sakurajima-line": {
+          "out": 1,
+          "back": 2
+        },
+        "osaka-yamatoji-direct": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "loop-shinimamiya": {
+      "rail": {
+        "kansai-airport-access": {
+          "out": 1,
+          "back": 2
+        },
+        "osaka-hanwa-wakayama-direct": {
+          "out": 3,
+          "back": 4
+        },
+        "osaka-yamatoji-direct": {
+          "out": 5,
+          "back": 6
+        },
+        "osaka-loop-south": {
+          "out": 7,
+          "back": 8
+        }
+      }
+    },
+    "loop-tsuruhashi": {
+      "rail": {
+        "osaka-loop-south": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "sakurajima-sta": {
+      "rail": {
+        "sakurajima-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "anan-sta": {
+      "rail": {
+        "mugi-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "zushi-sta": {
+      "rail": {
+        "yokosuka-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
     }
   },
-  "platformLayoutNote": "主要駅のホーム番号はゲーム内の簡略配置。実在駅の番線を完全再現するものではない。路線の種別（普通・快速・新快速・特急）は同一路線の割当を共有する。"
+  "platformLayoutNote": "全国の鉄道発着駅ごとに路線別ホーム配置を設定。主要10駅は個別設定、それ以外は路線系統単位のゲーム用簡略配置。普通・快速・新快速・特急など同一路線系統の列車種別はホームを共有する。実在駅の番線・配線を完全再現するものではない。"
 }
