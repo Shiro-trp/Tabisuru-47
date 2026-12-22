@@ -3237,7 +3237,7 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",m
   for(let radius=34;radius<=Math.max(bounds.width,bounds.height);radius+=28){
    for(let angle=0;angle<Math.PI*2;angle+=Math.PI/8)candidates.push([Math.cos(angle)*radius,Math.sin(angle)*radius]);
   }
-  entries.map(e=>({...e,ax:rect.left-wr.left+ox+(e.point.x-view.x)*scale,ay:rect.top-wr.top+oy+(e.point.y-view.y)*scale})).sort((a,b)=>a.ay-b.ay||a.ax-b.ax).forEach(e=>{
+  entries.map(e=>({...e,ax:rect.left-wr.left+ox+(e.point.x-view.x)*scale,ay:rect.top-wr.top+oy+(e.point.y-view.y)*scale})).forEach(e=>{
    const w=e.card.offsetWidth||100,h=e.card.offsetHeight||66;
    if(e.ax<8||e.ay<8||e.ax>bounds.width-8||e.ay>bounds.height-8){e.card.style.display="none";e.line.style.display="none";e.dot.style.display="none";return;}
    e.line.style.display="";e.dot.style.display="";let chosen=null,best=Infinity;
@@ -3249,7 +3249,9 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",m
   });
   lines.setAttribute("viewBox","0 0 "+bounds.width+" "+bounds.height);lines.setAttribute("width",bounds.width);lines.setAttribute("height",bounds.height);
  };
- update();map.addEventListener("mapviewchange",update);if("ResizeObserver"in window){const observer=new ResizeObserver(update);observer.observe(wrapper);observer.observe(map);}
+ let updateTimer=null;
+ const scheduleUpdate=()=>{if(updateTimer!==null)clearTimeout(updateTimer);updateTimer=setTimeout(()=>{updateTimer=null;update();},160);};
+ update();map.addEventListener("mapviewchange",scheduleUpdate);if("ResizeObserver"in window){const observer=new ResizeObserver(scheduleUpdate);observer.observe(wrapper);observer.observe(map);}
 }
 function weatherSummaryMarkup(weather,english=false){
  return '<span class="weather-map-icon">'+weatherConditionIcon(weather.condition)+'</span><strong class="weather-map-temperature">'+weather.temperature+'°C</strong><small>'+weatherConditionLabel(weather.condition,english)+'</small>'+(weather.warning?'<b class="weather-warning-badge">'+(english?"WARNING":weather.warningLabel)+'</b>':"");
