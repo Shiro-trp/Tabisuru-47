@@ -3410,6 +3410,34 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
   const roll=stableGameHash(dateKey+"|"+routeKey+"|incident")%100;
   if(roll<2){const cause=["停電","車両点検","人身事故","信号確認"][stableGameHash(dateKey+"|"+routeKey+"|cause")%4];result={status:"delayed",delayMinutes:10+(stableGameHash(dateKey+"|"+routeKey+"|delay")%4)*10,region,weather:weather.condition,cause,routeId:routeKey};}
  }
+ // Share weather-related suspension/delay across services that traverse the
+ // same physical rail section, even when their timetable route IDs differ.
+ if(mode==="rail"&&stops.length>1){
+  const serviceSegments=new Set(stops.slice(1).map((id,index)=>[stops[index],id].sort().join("|")));
+  let shared=null;
+  for(const affectedRouteId of daily.selected){
+   if(affectedRouteId===routeKey)continue;
+   const affectedRoute=getTransportRouteById(affectedRouteId);
+   const affectedStops=affectedRoute?.stops||[];
+   if(affectedStops.length<2)continue;
+   const overlaps=affectedStops.slice(1).some((id,index)=>serviceSegments.has([affectedStops[index],id].sort().join("|")));
+   if(!overlaps)continue;
+   const affectedService=getTimetableServices().find(item=>(item.routeId||item.id)===affectedRouteId&&serviceMode(item)==="rail");
+   if(!affectedService)continue;
+   const affectedLocal=affectedRoute?.speedClass==="local"||/ローカル線|支線/.test((affectedService.name||"")+" "+affectedRouteId);
+   const impactRoll=stableGameHash(dateKey+"|"+affectedRouteId+"|impact-type")%100;
+   const affectedWeather=affectedRoute.stops.map(id=>getTransportNodeById(id)).filter(Boolean).map(node=>getWeatherAreaForNode(node).key).map(key=>getWeatherForRegion(key,dateKey,0)).find(item=>item.warning);
+   const affectedRegion=affectedWeather?.region||region;
+   const affectedCondition=affectedWeather?.condition||weather.condition;
+   if(affectedLocal||impactRoll<35){
+    shared={status:"suspended",delayMinutes:0,region:affectedRegion,weather:affectedCondition,cause:affectedWeather?.warningLabel||"同一区間の運休",routeId:routeKey};
+   }else{
+    shared={status:"delayed",delayMinutes:10+(stableGameHash(dateKey+"|"+affectedRouteId+"|delay")%5)*10,region:affectedRegion,weather:affectedCondition,cause:affectedWeather?.warningLabel||"同一区間の遅延",routeId:routeKey};
+   }
+   if(shared.status==="suspended")break;
+  }
+  if(shared)result=shared;
+ }
  const mini=mode==="shinkansen"&&(/こまち|つばさ/.test(service.displayName||service.name)||/akita-shinkansen|yamagata-shinkansen/.test(routeKey));
  const miniConnectedToAffectedRail=mini&&[...daily.selected].some(affectedRouteId=>{
   const affectedRoute=getTransportRouteById(affectedRouteId);
