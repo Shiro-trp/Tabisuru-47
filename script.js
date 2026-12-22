@@ -2844,13 +2844,16 @@ function getTransportServiceRunsForDay(service,dayStart) {
 const transportTimetableEventDayCache = new Map();
 function getTransportTimetableEventsForDay(dayStart) {
  if(transportTimetableEventDayCache.has(dayStart))return transportTimetableEventDayCache.get(dayStart);
- const events=[];
+ const events=[],dateOffset=Math.floor(dayStart/1440)-Math.floor(demoGame.minutes/1440),dateKey=addDateDays(gameDateKey(),dateOffset);
  for(const service of transportServices){
+  const disruption=getServiceDisruption(service,dateKey);
+  if(disruption?.status==="suspended")continue;
+  const delay=disruption?.delayMinutes||0;
   for(const run of getTransportServiceRunsForDay(service,dayStart)){
    run.stops.forEach((stop,index)=>{
     if(!stop)return;
-    if(index>0&&run.stops[index-1])events.push({type:"arrival",time:stop.arrival,service,runId:run.id,nodeId:stop.nodeId,stopIndex:index});
-    if(index<run.stops.length-1)events.push({type:"departure",time:stop.departure,service,runId:run.id,nodeId:stop.nodeId,stopIndex:index});
+    if(index>0&&run.stops[index-1])events.push({type:"arrival",time:stop.arrival+delay,service,runId:run.id,nodeId:stop.nodeId,stopIndex:index,delayMinutes:delay});
+    if(index<run.stops.length-1)events.push({type:"departure",time:stop.departure+delay,service,runId:run.id,nodeId:stop.nodeId,stopIndex:index,delayMinutes:delay});
    });
   }
  }
