@@ -4202,27 +4202,65 @@ function formatGameClockMinute(value) {
   const minutes=Number(value)||0;
   return String(Math.floor(minutes/60)).padStart(2,"0")+":"+String(minutes%60).padStart(2,"0");
 }
+
+function getJapaneseHolidayName(date){
+ const y=date.getUTCFullYear(),m=date.getUTCMonth()+1,d=date.getUTCDate(),weekday=date.getUTCDay();
+ const nthMonday=(month,n)=>{const first=new Date(Date.UTC(y,month-1,1)).getUTCDay();return 1+((8-first)%7)+(n-1)*7;};
+ const fixed={"1-1":"元日","2-11":"建国記念の日","2-23":"天皇誕生日","4-29":"昭和の日","5-3":"憲法記念日","5-4":"みどりの日","5-5":"こどもの日","8-11":"山の日","11-3":"文化の日","11-23":"勤労感謝の日"};
+ if(fixed[m+"-"+d])return fixed[m+"-"+d];
+ if(m===1&&d===nthMonday(1,2))return "成人の日";
+ if(m===7&&d===nthMonday(7,3))return "海の日";
+ if(m===9&&d===nthMonday(9,3))return "敬老の日";
+ if(m===10&&d===nthMonday(10,2))return "スポーツの日";
+ const spring=Math.floor(20.8431+0.242194*(y-1980)-Math.floor((y-1980)/4));
+ const autumn=Math.floor(23.2488+0.242194*(y-1980)-Math.floor((y-1980)/4));
+ if(m===3&&d===spring)return "春分の日";
+ if(m===9&&d===autumn)return "秋分の日";
+ if(weekday===1){
+  const previous=new Date(Date.UTC(y,m-1,d-1)),pm=previous.getUTCMonth()+1,pd=previous.getUTCDate();
+  if(fixed[pm+"-"+pd]||(pm===1&&pd===nthMonday(1,2))||(pm===7&&pd===nthMonday(7,3))||(pm===9&&pd===nthMonday(9,3))||(pm===10&&pd===nthMonday(10,2)))return "振替休日";
+ }
+ return "";
+}
+function getPlaceWeatherImpact(place){
+ const node=getCurrentNode(),weather=getWeatherForRegion(node?.region||demoGame.station?.region||"全国"),name=String(place?.name||"");
+ const outdoor=place?.weatherExposure==="outdoor"||(!place?.weatherExposure&&/(公園|庭園|海岸|海水浴|展望台|遊歩道|山頂|滝|湖|高原|スキー場|自然公園|岬|砂丘|湿原|渓谷|牧場|屋外|花畑|植物園)/.test(name));
+ if(!outdoor)return {minutes:0,stamina:0,label:"",condition:weather.condition};
+ const impact=({rain:{minutes:10,stamina:2},heavyRain:{minutes:20,stamina:5},snow:{minutes:10,stamina:3},heavySnow:{minutes:20,stamina:6}})[weather.condition];
+ if(!impact)return {minutes:0,stamina:0,label:"",condition:weather.condition};
+ const label=state.language==="en"?"Outdoor visit affected by "+weatherConditionLabel(weather.condition,true):"屋外施設のため、"+weatherConditionLabel(weather.condition)+"の影響で移動・観光に時間がかかります";
+ return {...impact,label,condition:weather.condition};
+}
 function getPlaceOpeningStatus(place) {
-  if(!isPlaceAvailableOnDate(place,currentGameDate())){
-    const label=place.eventSchedule?"開催日外："+(place.eventSchedule.label||"開催日のみ営業"): "季節営業期間外："+(place.seasonalOpeningLabel||"指定された季節のみ営業");
-    return {available:false,label,waitMinutes:0};
-  }
-  const open=String(place.openingTime||"09:00"),close=String(place.closingTime||"17:00");
-  if(open==="00:00"&&close==="24:00")return {available:true,label:"24時間利用可能",waitMinutes:0};
-  const toMinutes=value=>{const parts=value.split(":").map(Number);return parts[0]*60+(parts[1]||0);};
-  const arrivalAbsolute=demoGame.minutes+Math.max(0,Number(place.accessMinutes)||0);
-  const dayStart=Math.floor(arrivalAbsolute/1440)*1440;
-  const openAbsolute=dayStart+toMinutes(open);
-  let closeAbsolute=dayStart+(close==="24:00"?1440:toMinutes(close));
-  if(closeAbsolute<=openAbsolute)closeAbsolute+=1440;
-  if(arrivalAbsolute>closeAbsolute)return {available:false,label:"本日の受付終了（到着 "+formatGameClockMinute(arrivalAbsolute%1440)+"）",waitMinutes:0};
-  const visitStart=Math.max(arrivalAbsolute,openAbsolute);
-  const duration=Math.max(0,Number(place.duration)||45);
-  const finish=visitStart+duration;
-  const waitMinutes=visitStart-arrivalAbsolute;
-  const lastReception=closeAbsolute-duration;
-  if(finish<=closeAbsolute)return {available:true,waitMinutes,label:waitMinutes>0?"営業開始待ち："+formatGameClockMinute(visitStart%1440)+"から訪問可能（最終受付 "+formatGameClockMinute(lastReception%1440)+"）":"訪問可能（最終受付 "+formatGameClockMinute(lastReception%1440)+"）"};
-  return {available:false,waitMinutes:0,label:"受付終了（最終受付 "+formatGameClockMinute(lastReception%1440)+"／到着 "+formatGameClockMinute(arrivalAbsolute%1440)+"）"};
+ const accessMinutes=Math.max(0,Number(place.accessMinutes)||0),arrivalAbsolute=demoGame.minutes+accessMinutes;
+ const currentDay=Math.floor(demoGame.minutes/1440),arrivalDay=Math.floor(arrivalAbsolute/1440);
+ if(arrivalDay!==currentDay)return {available:false,label:"到着が翌日になるため、翌日の営業時間を確認してから訪問してください",waitMinutes:0};
+ const arrivalDate=new Date(currentGameDate().getTime()+arrivalDay*86400000);
+ if(!isPlaceAvailableOnDate(place,arrivalDate)){
+  const label=place.eventSchedule?"開催日外："+(place.eventSchedule.label||"開催日のみ営業"):"季節営業期間外："+(place.seasonalOpeningLabel||"指定された季節のみ営業");
+  return {available:false,label,waitMinutes:0};
+ }
+ const weekday=arrivalDate.getUTCDay(),holiday=getJapaneseHolidayName(arrivalDate),closedDays=place.closedWeekdays||place.weeklyClosedDays||[];
+ if(Array.isArray(closedDays)&&closedDays.includes(weekday)&&!(holiday&&place.openOnHolidays))return {available:false,label:"本日は定休日です"+(holiday?"（"+holiday+"）":""),waitMinutes:0};
+ const weekly=place.weeklyOpeningHours||place.weekdayOpeningHours;
+ let schedule=weekly&&typeof weekly==="object"?(weekly[String(weekday)]||weekly[["sun","mon","tue","wed","thu","fri","sat"][weekday]]):null;
+ if(holiday&&place.holidayHours&&typeof place.holidayHours==="object")schedule=place.holidayHours;
+ if(holiday&&place.holidayClosed)return {available:false,label:"祝日休業（"+holiday+"）",waitMinutes:0};
+ const open=String(schedule?.open||schedule?.openingTime||(holiday&&place.holidayOpeningTime)||place.openingTime||"09:00");
+ const close=String(schedule?.close||schedule?.closingTime||(holiday&&place.holidayClosingTime)||place.closingTime||"17:00");
+ if(schedule?.closed)return {available:false,label:"本日は休業日です",waitMinutes:0};
+ if(open==="00:00"&&close==="24:00")return {available:true,label:"24時間利用可能",waitMinutes:0};
+ const toMinutes=value=>{const parts=String(value).split(":").map(Number);return parts[0]*60+(parts[1]||0);};
+ const dayStart=arrivalDay*1440,openAbsolute=dayStart+toMinutes(open);
+ let closeAbsolute=dayStart+(close==="24:00"?1440:toMinutes(close));
+ if(closeAbsolute<=openAbsolute)closeAbsolute+=1440;
+ if(arrivalAbsolute>closeAbsolute)return {available:false,label:"本日の受付終了（到着 "+formatGameClockMinute(arrivalAbsolute%1440)+"）",waitMinutes:0};
+ const visitStart=Math.max(arrivalAbsolute,openAbsolute),duration=Math.max(0,Number(place.duration)||45);
+ const finish=visitStart+duration,waitMinutes=visitStart-arrivalAbsolute,lastAdmission=String(schedule?.lastAdmission||place.lastAdmissionTime||"");
+ const lastAdmissionAbsolute=lastAdmission?dayStart+toMinutes(lastAdmission):closeAbsolute-duration;
+ if(arrivalAbsolute>lastAdmissionAbsolute)return {available:false,label:"最終受付終了（最終受付 "+formatGameClockMinute(lastAdmissionAbsolute%1440)+"）",waitMinutes:0};
+ if(finish<=closeAbsolute&&visitStart<=lastAdmissionAbsolute)return {available:true,waitMinutes,label:waitMinutes>0?"営業開始待ち："+formatGameClockMinute(visitStart%1440)+"から訪問可能（最終受付 "+formatGameClockMinute(lastAdmissionAbsolute%1440)+"）":"訪問可能（最終受付 "+formatGameClockMinute(lastAdmissionAbsolute%1440)+"）"};
+ return {available:false,waitMinutes:0,label:"受付終了（最終受付 "+formatGameClockMinute(lastAdmissionAbsolute%1440)+"／到着 "+formatGameClockMinute(arrivalAbsolute%1440)+"）"};
 }
 function getTownPlaces() {
   const station=demoGame.station||{};
@@ -4569,20 +4607,23 @@ function visitPlace(index) {
   const accessMinutes=Number(place.accessMinutes)||0,accessCost=Number(place.accessCost)||0;
   const visitMinutes=Number(place.duration)||45,visitCost=Number(place.cost)||0;
   const opening=getPlaceOpeningStatus(place);
-  const totalMinutes=accessMinutes+(opening.waitMinutes||0)+visitMinutes,totalCost=accessCost+visitCost;
+  const weatherImpact=getPlaceWeatherImpact(place);
+  const totalMinutes=accessMinutes+(opening.waitMinutes||0)+visitMinutes+weatherImpact.minutes,totalCost=accessCost+visitCost;
   const canPay=demoGame.money>=totalCost;
-  const message=!opening.available?'<p>'+escapeGameText(opening.label)+'</p><p>営業時間：'+escapeGameText(place.openingHours||"09:00〜17:00")+'</p>':canPay?'<p>'+escapeGameText(place.description)+'</p><div class="place-cost-breakdown"><p>営業時間・受付：'+escapeGameText(place.openingHours||"09:00〜17:00")+'</p><p>受付案内：'+escapeGameText(opening.label)+'</p><p>アクセス：'+escapeGameText(place.accessMode||"徒歩・周辺交通")+' ／ 約'+accessMinutes+'分 ／ ¥'+accessCost.toLocaleString("ja-JP")+'</p><p>現地での観光：約'+visitMinutes+'分 ／ '+(visitCost?'¥'+visitCost.toLocaleString("ja-JP"):"無料")+'</p><p><strong>合計：約'+totalMinutes+'分 ／ ¥'+totalCost.toLocaleString("ja-JP")+'</strong></p></div><button class="game-main-button" id="confirm-visit">移動して観光する</button>':'<p>所持金が足りません。必要額：¥'+totalCost.toLocaleString("ja-JP")+'（所持金：¥'+demoGame.money.toLocaleString("ja-JP")+'）</p>';
+  const weatherNote=weatherImpact.label?'<p class="weather-impact-note">'+escapeGameText(weatherImpact.label)+'（追加時間：約'+weatherImpact.minutes+'分）</p>':"";
+  const message=!opening.available?'<p>'+escapeGameText(opening.label)+'</p><p>営業時間：'+escapeGameText(place.openingHours||"09:00〜17:00")+'</p>':canPay?'<p>'+escapeGameText(place.description)+'</p><div class="place-cost-breakdown"><p>営業時間・受付：'+escapeGameText(place.openingHours||"09:00〜17:00")+'</p><p>受付案内：'+escapeGameText(opening.label)+'</p><p>アクセス：'+escapeGameText(place.accessMode||"徒歩・周辺交通")+' ／ 約'+accessMinutes+'分 ／ ¥'+accessCost.toLocaleString("ja-JP")+'</p>'+weatherNote+'<p>現地での観光：約'+visitMinutes+'分 ／ '+(visitCost?'¥'+visitCost.toLocaleString("ja-JP"):"無料")+'</p><p><strong>合計：約'+totalMinutes+'分 ／ ¥'+totalCost.toLocaleString("ja-JP")+'</strong></p></div><button class="game-main-button" id="confirm-visit">移動して観光する</button>':'<p>所持金が足りません。必要額：¥'+totalCost.toLocaleString("ja-JP")+'（所持金：¥'+demoGame.money.toLocaleString("ja-JP")+'）</p>';
   showSubScreen('<div class="game-topbar"><div><span class="game-eyebrow">'+escapeGameText(place.category)+'</span><h1>'+escapeGameText(place.name)+'</h1></div></div><div class="game-panel place-detail">'+gameIcon(place.icon,34)+message+'</div><button class="game-quiet-button" id="place-back">街に戻る</button>');
   $("#place-back").addEventListener("click",renderTownScreen);
   const action=$("#confirm-visit");
   if(action)action.addEventListener("click",()=>{
     const currentOpening=getPlaceOpeningStatus(place);
     if(!currentOpening.available||demoGame.money<totalCost)return;
-    const elapsed=accessMinutes+(currentOpening.waitMinutes||0)+visitMinutes;
+    const currentWeatherImpact=getPlaceWeatherImpact(place);
+    const elapsed=accessMinutes+(currentOpening.waitMinutes||0)+visitMinutes+currentWeatherImpact.minutes;
     demoGame.money-=totalCost;
     if(totalCost>0)playGameEffect("settlement");
     advanceGame(elapsed);
-    demoGame.stamina=Math.max(0,Math.min(getStaminaMax(),demoGame.stamina-place.stamina));
+    demoGame.stamina=Math.max(0,Math.min(getStaminaMax(),demoGame.stamina-place.stamina-currentWeatherImpact.stamina));
     if(demoGame.stamina<=0)triggerStaminaGameOver();
     if(place.isAttraction){
       if(state.mode==="score"&&(Array.isArray(place.availableSeasons)||Array.isArray(place.availableMonths))){
