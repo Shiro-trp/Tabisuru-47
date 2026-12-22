@@ -2779,7 +2779,10 @@ function serviceEndMinute(service,fromIndex=0) {
  const mode=serviceMode(service);
  if(mode==="flight")return 22*60;
  if(mode==="shinkansen")return 1440;
- if(mode==="ferry")return isOvernightFerryService(service)?2879:25*60-1;
+ // Overnight services may arrive after midnight, but their daily departure
+ // generation must not spill into a second calendar day.
+ if(service.kind==="sleeper-express")return 1439;
+ if(mode==="ferry")return isOvernightFerryService(service)?1439:25*60-1;
  if(mode==="bus"||mode==="walk"||mode==="taxi")return 25*60-1;
  const route=transportRoutes.find(item=>item.id===service.routeId);
  const stops=(service.stops||[]).map(id=>transportNodes.find(n=>n.id===id)).filter(Boolean);
