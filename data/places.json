@@ -1,6 +1,6 @@
 {
-  "version": 31,
-  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。 空港・港の施設拡充：空港・港81拠点の飲食店を地域料理に合わせて整備し、全空港にゲーム内オリジナル展望デッキ、主要港に展望テラス・港のミュージアムを追加。 お土産コレクション追加：47都道府県の主要拠点にお土産ショップを設置。 北海道のお土産ショップを札幌駅に設置。 お土産ショップを各都道府県の第二拠点にも追加。 お土産ショップを地域ごとの主要拠点に分散配置。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 全交通拠点に飲食店・宿泊施設を最低1件ずつ配置するよう不足分を補完。 奄美大島観光拠点・名瀬港に観光施設、飲食店、宿泊施設を追加。 白石駅に白石城を観光地として追加。岩切駅・利府駅の拠点整理に伴い施設データを削除。 白石城の季節別開館時間・年末休館を公式情報に合わせて反映。 USJを桜島駅の街歩き観光地へ移管。桜島駅周辺に重複していた飲食店・宿泊施設は既存登録を維持し、USJ専用の重複施設レコードを削除。 スタンプラリー施設追加：主要駅前の宝くじ売り場からゲーム内通貨で抽選可能に変更。札幌・新潟・東京・中京（名古屋）・京都・小倉の6競馬場を街歩きモードから利用できるように追加・整備。 五泉駅にゲーム内オリジナルの飲食店・宿泊施設を追加。 観光分類を整理：観光施設・城郭・歴史・美術館・博物館系を観光地へ統合。商業施設をお土産ショップへ統合し、競馬場見学・宝くじ売り場・レジャー施設を娯楽に分類。 宝くじ売り場を全国60の主要都市・拠点駅に配置（既存売り場を含む）。スキー場は娯楽として扱い、温泉を含む名称でも宿泊施設に誤分類しない。 v0.8.0: add curated prefectural local-food specialties at capital-city hubs; limit displayed restaurant and lodging choices to three each. 観光地未設定の駅・港拠点に周辺散策スポットを追加（v0.8.2）。 v0.8.5: remove generic auto-generated restaurant entries and replace with regional specialties and B-grade local dishes, categorized for cuisine missions. 料理カタログを店舗データから分離し、料理ID・都道府県タグで一元管理。店舗はdishIdsを参照し、食文化体験はdishIdを参照。 料理カタログをdata/dishes.jsonへ分離。飲食店はdishIds、食文化体験はdishIdで参照。",
+  "version": 32,
+  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。 空港・港の施設拡充：空港・港81拠点の飲食店を地域料理に合わせて整備し、全空港にゲーム内オリジナル展望デッキ、主要港に展望テラス・港のミュージアムを追加。 お土産コレクション追加：47都道府県の主要拠点にお土産ショップを設置。 北海道のお土産ショップを札幌駅に設置。 お土産ショップを各都道府県の第二拠点にも追加。 お土産ショップを地域ごとの主要拠点に分散配置。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 全交通拠点に飲食店・宿泊施設を最低1件ずつ配置するよう不足分を補完。 奄美大島観光拠点・名瀬港に観光施設、飲食店、宿泊施設を追加。 白石駅に白石城を観光地として追加。岩切駅・利府駅の拠点整理に伴い施設データを削除。 白石城の季節別開館時間・年末休館を公式情報に合わせて反映。 USJを桜島駅の街歩き観光地へ移管。桜島駅周辺に重複していた飲食店・宿泊施設は既存登録を維持し、USJ専用の重複施設レコードを削除。 スタンプラリー施設追加：主要駅前の宝くじ売り場からゲーム内通貨で抽選可能に変更。札幌・新潟・東京・中京（名古屋）・京都・小倉の6競馬場を街歩きモードから利用できるように追加・整備。 五泉駅にゲーム内オリジナルの飲食店・宿泊施設を追加。 観光分類を整理：観光施設・城郭・歴史・美術館・博物館系を観光地へ統合。商業施設をお土産ショップへ統合し、競馬場見学・宝くじ売り場・レジャー施設を娯楽に分類。 宝くじ売り場を全国60の主要都市・拠点駅に配置（既存売り場を含む）。スキー場は娯楽として扱い、温泉を含む名称でも宿泊施設に誤分類しない。 v0.8.0: add curated prefectural local-food specialties at capital-city hubs; limit displayed restaurant and lodging choices to three each. 観光地未設定の駅・港拠点に周辺散策スポットを追加（v0.8.2）。 v0.8.5: remove generic auto-generated restaurant entries and replace with regional specialties and B-grade local dishes, categorized for cuisine missions. 料理カタログを店舗データから分離し、料理ID・都道府県タグで一元管理。店舗はdishIdsを参照し、食文化体験はdishIdを参照。 料理カタログをdata/dishes.jsonへ分離。飲食店はdishIds、食文化体験はdishIdで参照。 地域名を含む一般的な料理名を整理し、地域情報は料理カタログのタグに集約。",
   "places": [
     {
       "nodeId": "niigata-sta",
@@ -121,7 +121,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-1e4cs0w"
+            "dish-1qf7cr5"
           ]
         },
         {
@@ -217,7 +217,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-1e4cs0w"
+            "dish-1qf7cr5"
           ]
         }
       ],
@@ -429,7 +429,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-1e4cs0w"
+            "dish-1qf7cr5"
           ]
         }
       ],
@@ -653,7 +653,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-1e4cs0w"
+            "dish-1qf7cr5"
           ]
         }
       ],
@@ -763,7 +763,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-1e4cs0w"
+            "dish-1qf7cr5"
           ]
         }
       ],
@@ -972,7 +972,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-1e4cs0w"
+            "dish-1qf7cr5"
           ]
         }
       ],
@@ -1176,7 +1176,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-1e4cs0w"
+            "dish-1qf7cr5"
           ]
         }
       ],
@@ -1457,7 +1457,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-1e4cs0w"
+            "dish-1qf7cr5"
           ]
         }
       ],
@@ -1610,7 +1610,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-1e4cs0w"
+            "dish-1qf7cr5"
           ]
         }
       ],
@@ -1653,7 +1653,7 @@
         },
         {
           "id": "foodexp-135xjza",
-          "name": "函館朝市の海鮮丼",
+          "name": "海鮮丼",
           "category": "食文化体験",
           "access": "函館朝市・函館駅前",
           "description": "函館朝市の海鮮丼を地域の飲食店で味わう食文化体験。",
@@ -1668,7 +1668,7 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-15w8j5j"
+          "dishId": "dish-1m8cwml"
         },
         {
           "id": "attr-lv1q4n",
@@ -1713,7 +1713,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-65d755"
+            "dish-jehui1"
           ]
         }
       ],
@@ -2432,7 +2432,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-65d755"
+            "dish-jehui1"
           ]
         }
       ],
@@ -3321,7 +3321,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-65d755"
+            "dish-jehui1"
           ]
         }
       ],
@@ -3975,7 +3975,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-65d755"
+            "dish-jehui1"
           ]
         }
       ],
@@ -4105,7 +4105,7 @@
         },
         {
           "id": "foodexp-nswcsf",
-          "name": "青森のっけ丼",
+          "name": "のっけ丼",
           "category": "食文化体験",
           "access": "青森魚菜センター",
           "description": "青森のっけ丼を地域の飲食店で味わう食文化体験。",
@@ -4120,7 +4120,7 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-1ddy037"
+          "dishId": "dish-lgpyhb"
         },
         {
           "id": "facility-lottery-aomori-sta",
@@ -4561,7 +4561,7 @@
         },
         {
           "id": "foodexp-ayfsbg",
-          "name": "大間まぐろ料理",
+          "name": "まぐろ料理",
           "category": "食文化体験",
           "access": "大間町内の寿司店・飲食店",
           "description": "大間産本マグロを使った寿司や丼などを味わう食文化体験。",
@@ -4576,7 +4576,7 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-1i8wiku"
+          "dishId": "dish-o5bacw"
         }
       ],
       "restaurants": [
@@ -5794,7 +5794,7 @@
       "attractions": [
         {
           "id": "foodexp-2us2j5",
-          "name": "山形そば",
+          "name": "そば",
           "category": "食文化体験",
           "access": "山形市内の蕎麦店",
           "description": "山形そばを地域の飲食店で味わう食文化体験。",
@@ -5809,7 +5809,7 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-2m55yx"
+          "dishId": "dish-1ouaoog"
         },
         {
           "id": "facility-lottery-yamagata-sta",
@@ -6166,7 +6166,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-ch55k4"
+            "dish-50atkx"
           ]
         }
       ],
@@ -6398,7 +6398,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-ch55k4"
+            "dish-50atkx"
           ]
         }
       ],
@@ -6745,7 +6745,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-1n3952m"
+            "dish-1r15omq"
           ]
         }
       ],
@@ -8218,7 +8218,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-nhkfhc"
+            "dish-lwp3jb"
           ]
         }
       ],
@@ -9824,7 +9824,7 @@
         },
         {
           "id": "foodexp-1uc1cin",
-          "name": "京料理・湯豆腐",
+          "name": "湯豆腐",
           "category": "食文化体験",
           "access": "京都市内の飲食店",
           "description": "京料理・湯豆腐を地域の飲食店で味わう食文化体験。",
@@ -9839,7 +9839,7 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-g1rart"
+          "dishId": "dish-9vn2ot"
         },
         {
           "id": "facility-lottery-kyoto-sta",
@@ -10098,7 +10098,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-kocn4q"
+            "dish-183z6k7"
           ]
         },
         {
@@ -10109,7 +10109,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-17vwjqq"
+            "dish-ful19h"
           ]
         },
         {
@@ -10120,7 +10120,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-1ha6zeh"
+            "dish-1piiowl"
           ]
         }
       ],
@@ -12681,7 +12681,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-c2lxb4"
+            "dish-gatqop"
           ]
         },
         {
@@ -12692,7 +12692,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-1x0uzt6"
+            "dish-3dwpt6"
           ]
         }
       ],
@@ -14088,7 +14088,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-hq5ip2"
+            "dish-1hq7jgk"
           ]
         }
       ],
@@ -14718,7 +14718,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-kocn4q"
+            "dish-183z6k7"
           ]
         }
       ],
@@ -14769,7 +14769,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-17vwjqq"
+            "dish-ful19h"
           ]
         }
       ],
@@ -15534,7 +15534,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-c2lxb4"
+            "dish-gatqop"
           ]
         }
       ],
@@ -15636,7 +15636,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-1x0uzt6"
+            "dish-3dwpt6"
           ]
         }
       ],
@@ -17986,7 +17986,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-1n3952m"
+            "dish-1r15omq"
           ]
         }
       ],
@@ -18674,7 +18674,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-hq5ip2"
+            "dish-1hq7jgk"
           ]
         }
       ],
@@ -18787,7 +18787,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-1n3952m"
+            "dish-1r15omq"
           ]
         }
       ],
@@ -18900,7 +18900,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-nhkfhc"
+            "dish-lwp3jb"
           ]
         },
         {
@@ -19105,7 +19105,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-nhkfhc"
+            "dish-lwp3jb"
           ]
         }
       ],
@@ -20099,7 +20099,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-hq5ip2"
+            "dish-1hq7jgk"
           ]
         }
       ],
@@ -24058,7 +24058,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-ch55k4"
+            "dish-50atkx"
           ]
         }
       ],
@@ -25543,7 +25543,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-1ha6zeh"
+            "dish-1piiowl"
           ]
         }
       ],
@@ -25960,7 +25960,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-yap0cs"
+            "dish-1kpmszm"
           ]
         }
       ],
@@ -34671,7 +34671,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-c2lxb4"
+            "dish-gatqop"
           ]
         }
       ],
@@ -34722,7 +34722,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-1x0uzt6"
+            "dish-3dwpt6"
           ]
         }
       ],
@@ -34897,7 +34897,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-c2lxb4"
+            "dish-gatqop"
           ]
         }
       ],
@@ -34948,7 +34948,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-1x0uzt6"
+            "dish-3dwpt6"
           ]
         }
       ],
@@ -35107,7 +35107,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-kocn4q"
+            "dish-183z6k7"
           ]
         }
       ],
@@ -35181,7 +35181,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-17vwjqq"
+            "dish-ful19h"
           ]
         }
       ],
@@ -35261,7 +35261,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-yap0cs"
+            "dish-1kpmszm"
           ]
         }
       ],
@@ -35489,7 +35489,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-c2lxb4"
+            "dish-gatqop"
           ]
         }
       ],
@@ -36645,7 +36645,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-1e4cs0w"
+            "dish-1qf7cr5"
           ]
         }
       ],
@@ -38493,7 +38493,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-yap0cs"
+            "dish-1kpmszm"
           ]
         }
       ],
@@ -41037,7 +41037,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-1ha6zeh"
+            "dish-1piiowl"
           ]
         }
       ],
@@ -41089,7 +41089,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-1ha6zeh"
+            "dish-1piiowl"
           ]
         }
       ],
@@ -41141,7 +41141,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-nby0np"
+            "dish-183z6k7"
           ]
         },
         {
@@ -41152,7 +41152,7 @@
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
-            "dish-kocn4q"
+            "dish-183z6k7"
           ]
         }
       ],
