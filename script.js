@@ -3574,7 +3574,10 @@ function getStationTransportModes(){
   services.some(service=>{
    if(serviceMode(service)!==mode)return false;
    const fromIndex=service.stops.indexOf(n.id);
-   return fromIndex>=0&&fromIndex<service.stops.length-1&&!!getNextDeparture(service,fromIndex,demoGame.minutes,dayEnd);
+   return fromIndex>=0&&fromIndex<service.stops.length-1&&(
+    !!getNextDeparture(service,fromIndex,demoGame.minutes,dayEnd)||
+    getServiceDisruption(service)?.status==="suspended"
+   );
   })
  );
 }
@@ -3596,7 +3599,8 @@ function renderBoardingScreen(selectedMode=null){
   if(fromIndex<0||fromIndex>=service.stops.length-1)return;
   const route=transportRoutes.find(item=>item.id===service.routeId);
   const groupKey=String(service.routeId||service.id)+":"+serviceDirection(service);
-  if(!groups.has(groupKey))groups.set(groupKey,{key:groupKey,name:route?.name||service.name,direction:serviceDirection(service),items:[]});
+  const disruption=getServiceDisruption(service);
+  if(!groups.has(groupKey))groups.set(groupKey,{key:groupKey,name:route?.name||service.name,direction:serviceDirection(service),disruption,items:[]});
   let cursor=demoGame.minutes;
   for(let count=0;count<3;count++){
    const next=getNextDeparture(service,fromIndex,cursor,dayEnd);
@@ -3618,8 +3622,18 @@ function renderBoardingScreen(selectedMode=null){
    seen.add(key);return true;
   }).slice(0,3);
  });
- const orderedGroups=[...groups.values()].filter(group=>group.items.length).sort((a,b)=>compare(a.items[0],b.items[0]));
+ const orderedGroups=[...groups.values()].filter(group=>group.items.length||group.disruption?.status==="suspended").sort((a,b)=>{
+  if(a.items.length&&b.items.length)return compare(a.items[0],b.items[0]);
+  if(a.items.length)return -1;
+  if(b.items.length)return 1;
+  return a.name.localeCompare(b.name,"ja");
+ });
  const groupCards=orderedGroups.map(group=>{
+  const statusLabel=group.disruption?.status==="suspended"?(state.language==="en"?"Suspended":"運休"):group.disruption?.status==="delayed"?(state.language==="en"?"Delayed "+group.disruption.delayMinutes+" min":"約"+group.disruption.delayMinutes+"分遅延"):"";
+  if(group.disruption?.status==="suspended"){
+   const direction=group.direction==="out"?"下り・方面A":"上り・方面B";
+   return '<section class="line-departure-group is-disrupted"><header><strong>'+direction+'</strong><span>'+escapeGameText(group.name)+'</span><b class="line-departure-delay">運休</b></header></section>';
+  }
   const first=group.items[0],journeyIndex=journeys.push(first)-1;
   const from=first.fromIndex,to=first.maxIndex;
   const destinations=first.service.stops.slice(from+1,to+1).map((id,index)=>({node:transportNodes.find(node=>node.id===id),index:from+index+1})).filter(entry=>entry.node);
@@ -3651,7 +3665,7 @@ function renderBoardingScreen(selectedMode=null){
     :'<span class="line-departure-ready">まもなく発車</span>';
    return '<div class="line-departure-next"><div class="line-departure-next-main"><span>'+(index===0?"次発":"次々発")+'</span><strong>'+formatClock(item.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(item.service.kind,item.service)+'">'+escapeGameText(serviceKindLabel(item.service.kind,item.service))+'</span><b>'+escapeGameText(laterTrainName)+'</b><small>行先 '+escapeGameText(item.terminal?.name||"")+'</small></div><div class="line-departure-next-action">'+laterAction+'</div></div>';
   }).join("");
-  return '<section class="line-departure-group"><header><strong>'+directionLabel+'</strong><span>'+escapeGameText(group.name)+'</span></header>'+main+(later?'<div class="line-departure-following">'+later+'</div>':"")+'</section>';
+  return '<section class="line-departure-group"><header><strong>'+directionLabel+'</strong><span>'+escapeGameText(group.name)+'</span>'+(statusLabel?'<b class="line-departure-delay">'+escapeGameText(statusLabel)+'</b>':"")+'</header>'+main+(later?'<div class="line-departure-following">'+later+'</div>':"")+'</section>';
  }).join("");
  const emptyMessage=["rail","shinkansen"].includes(selectedMode)&&isTrainServiceClosedToday(current,allServices)?"本日の列車は終了しました":"現在の時刻以降に利用できる便がありません。";
  const body='<p class="game-lead">'+escapeGameText(current?.name||demoGame.station.name)+' 発 · '+serviceModeLabel(selectedMode)+'</p><div class="boarding-guidance">各方面の次発・次々発の行き先も確認できます。街で観光や買い物をしてから戻ることも、発車時刻まで時間を進めることもできます。</div>'+(groupCards?'<div class="line-departure-groups">'+groupCards+'</div>':'<div class="game-panel"><p>'+emptyMessage+'</p></div>')+'<div class="boarding-return-row"><button class="game-outline-button" id="boarding-return-station">駅・街へ戻る</button></div>';
