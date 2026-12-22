@@ -1397,6 +1397,8 @@ async function renderGamePlaceholder() {
   demoGame.fullnessMax = 10;
   demoGame.minutes = 6 * 60;
   demoGame.startDate = seasonStartDate(state.settings.startSeason||"spring");
+  // Weather is randomized per new trip, then remains consistent across saves and forecast refreshes.
+  demoGame.weatherSeed = Math.floor(Math.random()*0x100000000)>>>0;
   demoGame.mode = state.mode;
   demoGame.difficulty = state.settings.difficulty;
   demoGame.visitedPlaces = [];
@@ -3158,14 +3160,41 @@ function getWeatherAreaForNode(node){
 }
 function getWeatherForRegion(region,dateKey=gameDateKey(),minute=demoGame.minutes){
  const date=new Date(dateKey+"T00:00:00Z"),month=date.getUTCMonth()+1,key=String(region||"全国");
- const snowRegion=/北海道|青森県|岩手県|秋田県|山形県|新潟県|富山県|石川県|福井県|長野県/.test(key),roll=stableGameHash(dateKey+"|"+key+"|weather")%100;
- let condition="sunny";
- if(month===12||month<=2){const snowChance=/北海道/.test(key)?48:/東北|青森県|岩手県|秋田県|山形県/.test(key)?34:snowRegion?26:0;if(snowRegion&&roll<snowChance)condition=roll<Math.floor(snowChance*.38)?"heavySnow":"snow";else if(roll<38)condition="cloudy";else if(roll<52)condition="rain";}
- else if(month>=6&&month<=8){if(roll<9)condition="heavyRain";else if(roll<30)condition="rain";else if(roll<56)condition="cloudy";}
- else{if(roll<6)condition="heavyRain";else if(roll<24)condition="rain";else if(roll<48)condition="cloudy";}
- if(condition==="sunny"&&stableGameHash(dateKey+"|"+key+"|wind")%100<9)condition="strongWind";
+ // Older saved trips receive a stable seed once; new trips get a fresh seed at creation.
+ if(!Number.isFinite(Number(demoGame.weatherSeed)))demoGame.weatherSeed=Math.floor(Math.random()*0x100000000)>>>0;
+ const roll=stableGameHash(String(demoGame.weatherSeed)+"|"+dateKey+"|"+key+"|weather")%10000;
+ const north=/北海道|青森県|岩手県|秋田県|山形県|新潟県|富山県|石川県|福井県|長野県|東北|北陸/.test(key);
+ const farNorth=/北海道/.test(key),tohoku=/東北|青森県|岩手県|秋田県|山形県/.test(key);
+ const hokuriku=/新潟県|富山県|石川県|福井県|北陸/.test(key);
+ const south=/九州|沖縄県|沖縄|鹿児島県|宮崎県|熊本県|長崎県|佐賀県|大分県|福岡県/.test(key);
+ const tropical=/沖縄県|沖縄|鹿児島県::奄美|鹿児島県::種子島/.test(key);
+ let condition="sunny",cursor=roll;
+ if(month===12||month<=2){
+  const snowChance=farNorth?5800:tohoku?4600:hokuriku?4200:north?3000:800;
+  if(cursor<snowChance){condition=cursor<Math.floor(snowChance*.22)?"heavySnow":"snow";}
+  else if((cursor-=snowChance)<3000)condition="cloudy";
+  else if(cursor<4700)condition="rain";
+  else if(cursor<5200)condition="strongWind";
+ }else if(month>=6&&month<=8){
+  const heavyChance=tropical?1900:south?1450:900;
+  if(cursor<heavyChance)condition="heavyRain";
+  else if((cursor-=heavyChance)<(tropical?3600:south?3200:2300))condition="rain";
+  else if(cursor<(tropical?6900:6100))condition="cloudy";
+  else if(cursor>9500)condition="strongWind";
+ }else if(month>=9&&month<=11){
+  const heavyChance=month===9?(south?1350:750):450;
+  if(cursor<heavyChance)condition="heavyRain";
+  else if((cursor-=heavyChance)<(south?2800:1900))condition="rain";
+  else if(cursor<(south?5700:4900))condition="cloudy";
+  else if(cursor>9650)condition="strongWind";
+ }else{
+  const rainChance=month>=4&&month<=5?(south?2700:1700):1200;
+  if(cursor<rainChance)condition=cursor<Math.floor(rainChance*.18)?"heavyRain":"rain";
+  else if((cursor-=rainChance)<3000)condition="cloudy";
+  else if(cursor>9700)condition="strongWind";
+ }
  const base=month>=6&&month<=8?27:month>=3&&month<=5?16:month>=9&&month<=11?18:4,area=key.split("::")[1]||"";
- let offset=/北海道/.test(key)?-7:/青森県|岩手県|秋田県/.test(key)?-4:/東北|山形県|宮城県|福島県/.test(key)?-3:/新潟県|北陸|長野県|甲信越/.test(key)?-2:/九州/.test(key)?2:/沖縄県|沖縄/.test(key)?4:/四国/.test(key)?1:0;
+ let offset=farNorth?-7:/青森県|岩手県|秋田県/.test(key)?-4:/東北|山形県|宮城県|福島県/.test(key)?-3:/新潟県|北陸|長野県|甲信越/.test(key)?-2:/九州/.test(key)?2:/沖縄県|沖縄/.test(key)?4:/四国/.test(key)?1:0;
  if(area==="道東"||area==="道北")offset--;if(["佐渡","伊豆諸島","奄美","八重山","小笠原"].includes(area))offset++;
  const hour=Math.floor((Number(minute)||0)/60)%24,diurnal=hour>=11&&hour<=15?2:hour>=6&&hour<=9?0:hour>=17&&hour<=20?-1:-3;
  const weatherOffset=condition==="rain"||condition==="heavyRain"?-2:condition==="snow"||condition==="heavySnow"?-4:condition==="cloudy"?-1:0;
