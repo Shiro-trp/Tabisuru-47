@@ -3706,7 +3706,7 @@ function renderBoardingScreen(selectedMode=null){
   const statusLabel=group.disruption?.status==="suspended"?(group.items.length?(state.language==="en"?"Short-turn service · ":"区間運転・")+getDisruptionStatusLabel(group.disruption,state.language==="en"):getDisruptionStatusLabel(group.disruption,state.language==="en")):group.disruption?.status==="delayed"?(state.language==="en"?"Delayed "+(group.items[0]?.delayMinutes??group.disruption.delayMinutes)+" min":"約"+(group.items[0]?.delayMinutes??group.disruption.delayMinutes)+"分遅延"):"";
   if(group.disruption?.status==="suspended"&&!group.items.length){
    const direction=group.direction==="out"?"下り・方面A":"上り・方面B";
-   return '<section class="line-departure-group is-disrupted"><header><strong>'+direction+'</strong><span>'+escapeGameText(group.name)+'</span><b class="line-departure-delay">'+(state.language==="en"?"Suspended":"運休")+'</b></header></section>';
+   return '<section class="line-departure-group is-disrupted"><header><strong>'+direction+'</strong><span>'+escapeGameText(group.name)+'</span><b class="line-departure-delay">'+escapeGameText(getDisruptionStatusLabel(group.disruption,state.language==="en"))+'</b></header></section>';
   }
   const first=group.items[0],journeyIndex=journeys.push(first)-1;
   const from=first.fromIndex,to=first.maxIndex;
