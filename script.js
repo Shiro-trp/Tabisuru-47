@@ -3627,7 +3627,7 @@ function recordCurrentEnvironmentEvents(node){
   const key="disruption:"+dateKey+":"+item.routeId;
   if(demoGame.loggedEnvironmentEventKeys.includes(key))return;
   demoGame.loggedEnvironmentEventKeys.push(key);
-  const status=getDisruptionStatusLabel(item,false);
+  const status=getDisruptionStatusLabel(item,false,item.service);
   recordTravelLog("event",{title:"交通トラブル",detail:item.routeName+"："+status,eventType:"disruption",routeId:item.routeId});
   changed=true;
  });
@@ -3725,10 +3725,10 @@ function renderBoardingScreen(selectedMode=null){
   return a.name.localeCompare(b.name,"ja");
  });
  const groupCards=orderedGroups.map(group=>{
-  const statusLabel=group.disruption?.status==="suspended"?(group.items.length?(state.language==="en"?"Short-turn service · ":"区間運転・")+getDisruptionStatusLabel(group.disruption,state.language==="en"):getDisruptionStatusLabel(group.disruption,state.language==="en")):group.disruption?.status==="delayed"?(state.language==="en"?"Delayed "+(group.items[0]?.delayMinutes??group.disruption.delayMinutes)+" min":"約"+(group.items[0]?.delayMinutes??group.disruption.delayMinutes)+"分遅延"):"";
+  const statusLabel=group.disruption?.status==="suspended"?(group.items.length?(state.language==="en"?"Short-turn service · ":"区間運転・")+getDisruptionStatusLabel(group.disruption,state.language==="en",group.items[0]?.service):getDisruptionStatusLabel(group.disruption,state.language==="en",group.items[0]?.service)):group.disruption?.status==="delayed"?getDisruptionStatusLabel(group.disruption,state.language==="en",group.items[0]?.service):"";
   if(group.disruption?.status==="suspended"&&!group.items.length){
    const direction=group.direction==="out"?"下り・方面A":"上り・方面B";
-   return '<section class="line-departure-group is-disrupted"><header><strong>'+direction+'</strong><span>'+escapeGameText(group.name)+'</span><b class="line-departure-delay">'+escapeGameText(getDisruptionStatusLabel(group.disruption,state.language==="en"))+'</b></header></section>';
+   return '<section class="line-departure-group is-disrupted"><header><strong>'+direction+'</strong><span>'+escapeGameText(group.name)+'</span><b class="line-departure-delay">'+escapeGameText(getDisruptionStatusLabel(group.disruption,state.language==="en",group.items[0]?.service))+'</b></header></section>';
   }
   const first=group.items[0],journeyIndex=journeys.push(first)-1;
   const from=first.fromIndex,to=first.maxIndex;
