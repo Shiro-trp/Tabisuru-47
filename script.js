@@ -3409,11 +3409,15 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
  if(mode==="rail"&&stops.length>1){
   const serviceSegments=new Set(stops.slice(1).map((id,index)=>[stops[index],id].sort().join("|")));
   let shared=null;
-  const candidateRouteIds=[...new Set([...daily.selected,...getTimetableServices().filter(item=>serviceMode(item)==="rail").map(item=>item.routeId||item.id)])];
+  const railServices=getTimetableServices().filter(item=>serviceMode(item)==="rail");
+  const serviceByRoute=new Map();
+  railServices.forEach(item=>{const id=item.routeId||item.id;if(!serviceByRoute.has(id))serviceByRoute.set(id,item);});
+  const routeById=new Map(transportRoutes.map(item=>[item.id,item]));
+  const candidateRouteIds=[...new Set([...daily.selected,...serviceByRoute.keys()])];
   for(const affectedRouteId of candidateRouteIds){
    if(affectedRouteId===routeKey)continue;
-   const affectedRoute=getTransportRouteById(affectedRouteId);
-   const affectedService=getTimetableServices().find(item=>(item.routeId||item.id)===affectedRouteId&&serviceMode(item)==="rail");
+   const affectedRoute=routeById.get(affectedRouteId);
+   const affectedService=serviceByRoute.get(affectedRouteId);
    const affectedStops=affectedRoute?.stops?.length?affectedRoute.stops:(affectedService?.stops||[]);
    if(!affectedService||affectedStops.length<2)continue;
    const overlaps=affectedStops.slice(1).some((id,index)=>serviceSegments.has([affectedStops[index],id].sort().join("|")));
