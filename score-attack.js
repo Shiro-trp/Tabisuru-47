@@ -138,7 +138,7 @@ function getScoreMissionProgress(mission){
   if(mission.type==="transport_modes"){
     return new Set(travelLog.filter(item=>item.type==="transport").map(item=>item.mode==="shinkansen"?"rail":item.mode).filter(Boolean)).size;
   }
-  if(mission.type==="lodging_stays")return travelLog.filter(item=>item.type==="lodging").length;
+  if(mission.type==="lodging_stays")return travelLog.filter(item=>item.type==="lodging").reduce((sum,item)=>sum+Math.max(1,Math.floor((Number(item.durationMinutes)||0)/1440)),0);
   if(mission.type==="lodging_types")return new Set(travelLog.filter(item=>item.type==="lodging").map(item=>item.lodgingType).filter(Boolean)).size;
   if(mission.type==="line_stations")return mission.stationIds.filter(id=>(demoGame.scoreVisitedStations||[]).includes(id)).length;
   return 0;
