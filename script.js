@@ -3649,8 +3649,8 @@ function renderBoardingScreen(selectedMode=null){
   return a.name.localeCompare(b.name,"ja");
  });
  const groupCards=orderedGroups.map(group=>{
-  const statusLabel=group.disruption?.status==="suspended"?(state.language==="en"?"Suspended":"運休"):group.disruption?.status==="delayed"?(state.language==="en"?"Delayed "+group.disruption.delayMinutes+" min":"約"+group.disruption.delayMinutes+"分遅延"):"";
-  if(group.disruption?.status==="suspended"){
+  const statusLabel=group.disruption?.status==="suspended"?(group.items.length?(state.language==="en"?"Short-turn service":"区間運転"):(state.language==="en"?"Suspended":"運休")):group.disruption?.status==="delayed"?(state.language==="en"?"Delayed "+(group.items[0]?.delayMinutes??group.disruption.delayMinutes)+" min":"約"+(group.items[0]?.delayMinutes??group.disruption.delayMinutes)+"分遅延"):"";
+  if(group.disruption?.status==="suspended"&&!group.items.length){
    const direction=group.direction==="out"?"下り・方面A":"上り・方面B";
    return '<section class="line-departure-group is-disrupted"><header><strong>'+direction+'</strong><span>'+escapeGameText(group.name)+'</span><b class="line-departure-delay">'+(state.language==="en"?"Suspended":"運休")+'</b></header></section>';
   }
