@@ -2811,14 +2811,12 @@ function getTransportServiceRunsForDay(service,dayStart) {
  const explicit=Array.isArray(service.departureTimes)&&service.departureTimes.length>0;
  const starts=[];
  if(explicit){
-  let hasEarly=false;
   for(const clock of service.departureTimes){
    const parts=String(clock).split(":").map(Number);
    if(parts.length!==2||!parts.every(Number.isFinite))continue;
    const minute=parts[0]*60+parts[1];
    if(minute<0||minute>1440||minute>endMinute)continue;
    const departure=dayStart+minute+offset;
-   if(departure<=dayStart+450)hasEarly=true;
    if(departure<=last)starts.push(departure);
   }
  }else if(Number.isFinite(interval)&&interval>0&&last>=dayStart){
@@ -3461,9 +3459,9 @@ function getTransportDisruptionsForNode(node=getCurrentNode()){
  if(!node)return [];
  const unique=new Map();
  getTimetableServices().filter(service=>service.stops?.includes(node.id)).forEach(service=>{
-  const key=service.routeId||service.id,disruption=getServiceDisruption(service);if(!disruption)return;
-  const routeName=getTransportRouteById(service.routeId)?.name||service.name,express=isLimitedExpressService(service),existing=unique.get(key);
-  if(!existing||express&&!existing.hasExpressDelay)unique.set(key,{...disruption,service,routeName,mode:serviceMode(service),hasExpressDelay:express,expressOnlyDelay:express});
+  const key=service.routeId||service.id,disruption=getServiceDisruption(service);if(!disruption||unique.has(key))return;
+  const routeName=getTransportRouteById(service.routeId)?.name||service.name;
+  unique.set(key,{...disruption,service,routeName,mode:serviceMode(service)});
  });
  return [...unique.values()].sort((a,b)=>a.routeName.localeCompare(b.routeName,"ja"));
 }
