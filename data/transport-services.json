@@ -16187,8 +16187,7 @@
     "yamanote_out": {
       "baseIntervalMinutes": 10,
       "serviceIds": [
-        "yamanote-out-local",
-        "yamanote-back-local"
+        "yamanote-out-local"
       ],
       "serviceKinds": [
         "local"
@@ -16200,7 +16199,6 @@
     "yamanote_back": {
       "baseIntervalMinutes": 10,
       "serviceIds": [
-        "yamanote-out-local",
         "yamanote-back-local"
       ],
       "serviceKinds": [
