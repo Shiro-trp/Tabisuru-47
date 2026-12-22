@@ -16,7 +16,7 @@ const translations = {
     step1:"1. 共通設定", step2:"2. モード設定", step3:"3. 最終確認",
     modeSettings:"モード別設定", flagType:"チャレンジ形式", singleFlag:"単発フラッグ", continuousFlag:"連続フラッグ",
     days:"旅行日数", daysUnit:"日間", freeNote:"フリーモードでは目的地や日数を設定せず、自由に旅行できます。",
-    flagNote:"目的地の選択機能は、地図・交通データとあわせて追加します。",
+    flagNote:"目的地となる観光地と、その観光地がある拠点を目指して移動します。乗換案内は利用できません。",
     confirm:"この内容で旅行を始めますか？", startTrip:"旅行を開始する",
     edit:"設定を変更する", selectedMode:"モード", selectedDifficulty:"難易度",
     selectedMoney:"初期所持金", selectedStart:"開始地点", selectedFlag:"形式",
@@ -42,7 +42,7 @@ const translations = {
     step1:"1. Common Settings", step2:"2. Mode Settings", step3:"3. Final Confirmation",
     modeSettings:"Mode Settings", flagType:"Challenge Type", singleFlag:"Single Flag", continuousFlag:"Continuous Flags",
     days:"Trip Duration", daysUnit:"days", freeNote:"Free Travel has no destination or day limit.",
-    flagNote:"Destination selection will be added with the map and transport data.",
+    flagNote:"Travel to the hub where each destination is located. Route search is disabled in this mode.",
     confirm:"Start the trip with these settings?", startTrip:"Start Trip",
     edit:"Change Settings", selectedMode:"Mode", selectedDifficulty:"Difficulty",
     selectedMoney:"Starting Money", selectedStart:"Starting Location", selectedFlag:"Format",
@@ -1928,7 +1928,7 @@ function renderFlagTargetsPanel() {
   const targets=demoGame.flagTargets;
   const done=targets.filter(target=>completed.has(target.id)).length;
   const percent=Math.round(done/targets.length*100);
-  return '<section class="game-panel flag-hub-panel"><div class="flag-hub-heading"><div><span class="mission-tag">FLAG CHALLENGE</span><h2>目的地</h2></div><strong>'+done+' / '+targets.length+' 達成</strong></div><div class="flag-progress-track"><span style="width:'+percent+'%"></span></div><div class="flag-target-list">'+targets.map((target,index)=>{const isDone=completed.has(target.id);return '<div class="flag-target-item '+(isDone?'is-complete':'')+'"><span>'+(isDone?'✓':index+1)+'</span><div><strong>'+escapeGameText(target.name)+'</strong><small>'+escapeGameText(target.prefecture)+'</small></div><em>'+(isDone?'達成':'未達成')+'</em></div>';}).join("")+'</div></section>';
+  return '<section class="game-panel flag-hub-panel"><div class="flag-hub-heading"><div><span class="mission-tag">FLAG CHALLENGE</span><h2>目的地</h2></div><strong>'+done+' / '+targets.length+' 達成</strong></div><div class="flag-progress-track"><span style="width:'+percent+'%"></span></div><div class="flag-target-list">'+targets.map((target,index)=>{const isDone=completed.has(target.id);return '<div class="flag-target-item '+(isDone?'is-complete':'')+'"><span>'+(isDone?'✓':index+1)+'</span><div><strong>'+escapeGameText(target.name)+'</strong><small>'+escapeGameText(target.prefecture)+'・'+escapeGameText(target.nodeName||"拠点不明")+'（拠点）</small></div><em>'+(isDone?'達成':'未達成')+'</em></div>';}).join("")+'</div></section>';
 }
 
 function renderLotteryScreen(resultMessage="",returnAction=renderTownScreen){
@@ -2034,14 +2034,14 @@ function renderStationScreen(){
  const hasTransportToday=getStationTransportModes().length>0;
  const trainsClosed=isTrainServiceClosedToday(getCurrentNode(),getTimetableServices());
  showSubScreen('<div class="station-hero station-hero-fixed '+getHubSceneryClass(s)+'"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><h1>'+escapeGameText(s.name)+'</h1><p>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</p><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div>'+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+renderThemeStampNotice()+renderPlannedRoutePanel()+
- '<div class="station-primary-actions"><button class="game-main-button" id="open-boarding" '+(hasTransportToday?'':'disabled')+'>'+gameIcon("train",19)+' '+(hasTransportToday?'公共交通機関に乗る':trainsClosed?'本日の列車は終了しました':'本日の公共交通機関は終了しました')+'</button><button class="game-outline-button" id="open-timetable">時刻表</button><button class="game-outline-button" id="open-transfer-guide">乗換案内</button></div>'+
+ '<div class="station-primary-actions"><button class="game-main-button" id="open-boarding" '+(hasTransportToday?'':'disabled')+'>'+gameIcon("train",19)+' '+(hasTransportToday?'公共交通機関に乗る':trainsClosed?'本日の列車は終了しました':'本日の公共交通機関は終了しました')+'</button><button class="game-outline-button" id="open-timetable">時刻表</button>'+(state.mode==="flag"?"":'<button class="game-outline-button" id="open-transfer-guide">乗換案内</button>')+'</div>'+
  '<div class="game-action-grid"><button class="game-action-card" id="open-passes"><strong>フリーパス</strong><span>乗り放題パスを購入・確認</span></button><button class="game-action-card" id="open-map">'+gameIcon("map",25)+'<strong>全国マップ</strong><span>路線と都市のつながり</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",25)+'<strong>街へ行く</strong><span>'+escapeGameText(s.city)+'を観光する</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",25)+'<strong>旅の記録</strong><span>これまでの旅を確認</span></button><button class="game-action-card" id="open-stamp-rally">'+gameIcon("gift",25)+'<strong>スタンプラリー</strong><span>全国47都道府県のスタンプを集めよう</span></button><button class="game-action-card" id="open-rest">'+gameIcon("heart",25)+'<strong>休憩する</strong><span>拠点で時間を過ごす</span></button><button class="game-action-card" id="open-souvenir-collection">'+gameIcon("gift",25)+'<strong>お土産図鑑</strong><span>集めたお土産を確認</span></button><button class="game-action-card taxi-action-card" id="call-taxi">'+gameIcon("taxi",25)+'<strong>タクシーを呼ぶ</strong><span>50km圏内の拠点へ</span></button></div>');
  $("#stamp-notice-close")?.addEventListener("click",()=>$("#stamp-notice-overlay")?.remove());
  $("#open-boarding").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(()=>renderBoardingScreen()));
  $("#open-stamp-rally").addEventListener("click",renderStampRally);
  $("#open-passes").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady,passCatalogReady]).then(renderPassShop));
  $("#open-timetable").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderDetailedTimetable));
- $("#open-transfer-guide").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderTransferGuide));
+ $("#open-transfer-guide")?.addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderTransferGuide));
  $("#open-map").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderTransportMapHome));
  $("#go-town").addEventListener("click",renderTownScreen);$("#open-mission").addEventListener("click",renderMissionPanel);
  $("#call-taxi").addEventListener("click",renderTaxiScreen);$("#open-rest").addEventListener("click",()=>renderRestScreen("station"));
@@ -2135,6 +2135,7 @@ function findTransferRoutes(originId,destinationId,allowedModes){
  return chosen;
 }
 function renderTransferGuide(options={}){
+ if(state.mode==="flag"){renderStationScreen();return;}
  const current=getCurrentNode();
  const modeOptions=[["rail","在来線"],["shinkansen","新幹線"],["bus","バス"],["ferry","フェリー"],["flight","飛行機"]];
  const hubs=transportNodes.filter(node=>["station","destination","airport","port"].includes(node.type)).sort((a,b)=>(a.prefecture||"").localeCompare(b.prefecture||"","ja")||a.name.localeCompare(b.name,"ja"));
