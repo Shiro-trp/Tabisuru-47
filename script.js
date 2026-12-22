@@ -3363,16 +3363,20 @@ function getDisruptionCause(weather,mode,seed){
 const dailyWeatherAffectedRoutesCache=new Map();
 function getDailyWeatherAffectedRoutes(dateKey){
  if(dailyWeatherAffectedRoutesCache.has(dateKey))return dailyWeatherAffectedRoutesCache.get(dateKey);
+ // Aggregate complete conventional-rail routes; timetable fragments must not count as separate lines.
  const routeMap=new Map();
  getTimetableServices().forEach(service=>{
-  const mode=serviceMode(service);if(!["rail","shinkansen"].includes(mode))return;
-  const key=service.routeId||service.id;if(!key||routeMap.has(key))return;
-  const stops=service.stops||getTransportRouteById(service.routeId)?.stops||[];
-  const regions=[...new Set(stops.map(id=>{const n=getTransportNodeById(id);return n?getWeatherAreaForNode(n).key:null;}).filter(Boolean))];
-  const warned=regions.filter(region=>getWeatherForRegion(region,dateKey,0).warning);
-  if(warned.length)routeMap.set(key,{key,mode,regions,warned,service});
+  if(serviceMode(service)!=="rail")return;
+  const key=service.routeId||service.id;if(!key)return;
+  const stops=getTransportRouteById(service.routeId)?.stops||service.stops||[];
+  if(!routeMap.has(key))routeMap.set(key,{key,mode:"rail",stops:new Set(),service});
+  stops.forEach(id=>routeMap.get(key).stops.add(id));
  });
- const candidates=[...routeMap.values()];
+ const candidates=[...routeMap.values()].map(item=>{
+  const regions=[...new Set([...item.stops].map(id=>{const n=getTransportNodeById(id);return n?getWeatherAreaForNode(n).key:null;}).filter(Boolean))];
+  const warned=regions.filter(region=>getWeatherForRegion(region,dateKey,0).warning);
+  return {...item,regions,warned};
+ }).filter(item=>item.warned.length);
  const major=stableGameHash(dateKey+"|major-weather-disaster")%100<3;
  const count=major?Math.min(candidates.length,12+stableGameHash(dateKey+"|major-count")%7):Math.min(candidates.length,3+stableGameHash(dateKey+"|weather-count")%5);
  const ranked=candidates.sort((a,b)=>stableGameHash(dateKey+"|"+a.key+"|route-order")-stableGameHash(dateKey+"|"+b.key+"|route-order"));
@@ -3386,12 +3390,13 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
  if(!service)return null;
  const mode=serviceMode(service),routeKey=service.routeId||service.id,cacheKey=dateKey+"|"+routeKey+"|"+mode;
  if(transportDisruptionCache.has(cacheKey))return transportDisruptionCache.get(cacheKey);
- const stops=service.stops||getTransportRouteById(service.routeId)?.stops||[];
+ const routeInfo=getTransportRouteById(service.routeId);
+ const stops=routeInfo?.stops?.length?routeInfo.stops:(service.stops||[]);
  const regions=[...new Set(stops.map(id=>{const node=getTransportNodeById(id);return node?getWeatherAreaForNode(node).key:null;}).filter(Boolean))];
  const warnedRegions=regions.filter(key=>getWeatherForRegion(key,dateKey,0).warning);
  const weather=warnedRegions.length?getWeatherForRegion(warnedRegions[0],dateKey,0):getWeatherForRegion(regions[0]||"全国",dateKey,0);
  const region=weather.region||warnedRegions[0]||regions[0]||"全国";
- const routeInfo=getTransportRouteById(service.routeId),isLocal=mode==="rail"&&(routeInfo?.speedClass==="local"||/ローカル線|支線/.test(service.name+" "+routeKey));
+ const isLocal=mode==="rail"&&(routeInfo?.speedClass==="local"||/ローカル線|支線/.test(service.name+" "+routeKey));
  const daily=getDailyWeatherAffectedRoutes(dateKey),weatherAffected=warnedRegions.length>0&&daily.selected.has(routeKey);
  let result=null;
  if(mode==="shinkansen"){
@@ -3406,7 +3411,11 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
   if(roll<2){const cause=["停電","車両点検","人身事故","信号確認"][stableGameHash(dateKey+"|"+routeKey+"|cause")%4];result={status:"delayed",delayMinutes:10+(stableGameHash(dateKey+"|"+routeKey+"|delay")%4)*10,region,weather:weather.condition,cause,routeId:routeKey};}
  }
  const mini=mode==="shinkansen"&&(/こまち|つばさ/.test(service.displayName||service.name)||/akita-shinkansen|yamagata-shinkansen/.test(routeKey));
- if(mini&&!result&&warnedRegions.length&&weatherAffected){
+ const miniConnectedToAffectedRail=mini&&[...daily.selected].some(affectedRouteId=>{
+  const affectedRoute=getTransportRouteById(affectedRouteId);
+  return affectedRoute?.stops?.some(id=>stops.includes(id));
+ });
+ if(mini&&!result&&miniConnectedToAffectedRail){
   result={status:"delayed",delayMinutes:10+(stableGameHash(dateKey+"|"+routeKey+"|cascade-delay")%4)*10,region,weather:weather.condition,cause:"在来線遅延の波及",routeId:routeKey};
  }
  if(mode==="shinkansen"&&!result&&/東北|はやぶさ|やまびこ/.test(routeKey+" "+(service.displayName||service.name))){
@@ -3815,11 +3824,13 @@ function renderTimetable() {
    const journeyIndex=journeys.push(first)-1;
    const passNote=estimate.passDiscount>0?" · パス割引 -¥"+estimate.passDiscount.toLocaleString("ja-JP"):"";
    const trainName=service.displayName||serviceKindLabel(service.kind,service);
-   const firstCard='<div class="line-departure-item is-boardable"><div class="line-departure-main"><strong class="line-departure-time">'+formatClock(first.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(service.kind,service)+'">'+escapeGameText(serviceKindLabel(service.kind,service))+'</span><span class="line-departure-train">'+escapeGameText(trainName)+'</span><span class="line-departure-destination">行先 '+escapeGameText(destination?.name||"")+'</span></div><div class="line-departure-action"><label for="route-destination-'+journeyIndex+'">降車駅</label><select class="route-destination-select" id="route-destination-'+journeyIndex+'">'+options+'</select><button class="route-select" data-route-journey="'+journeyIndex+'">この列車に乗る</button><small>所要 約'+estimate.minutes+'分 · ¥'+estimate.fare.toLocaleString("ja-JP")+passNote+'</small></div></div>';
+   const firstDelay=getServiceDisruptionLabel(service,state.language==="en");
+    const firstCard='<div class="line-departure-item is-boardable"><div class="line-departure-main"><strong class="line-departure-time">'+formatClock(first.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(service.kind,service)+'">'+escapeGameText(serviceKindLabel(service.kind,service))+'</span><span class="line-departure-train">'+escapeGameText(trainName)+'</span><span class="line-departure-destination">行先 '+escapeGameText(destination?.name||"")+'</span>'+(firstDelay?'<span class="line-departure-delay">'+escapeGameText(firstDelay)+'</span>':'')+'</div><div class="line-departure-action"><label for="route-destination-'+journeyIndex+'">降車駅</label><select class="route-destination-select" id="route-destination-'+journeyIndex+'">'+options+'</select><button class="route-select" data-route-journey="'+journeyIndex+'">この列車に乗る</button><small>所要 約'+estimate.minutes+'分 · ¥'+estimate.fare.toLocaleString("ja-JP")+passNote+'</small></div></div>';
    let later="";
    if(list[1]){
     const next=list[1],nextDestination=transportNodes.find(node=>node.id===next.service.stops[next.maxIndex]);
-    later='<div class="line-departure-next"><div class="line-departure-next-main"><span>次発</span><strong>'+formatClock(next.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(next.service.kind,next.service)+'">'+escapeGameText(serviceKindLabel(next.service.kind,next.service))+'</span><b>'+escapeGameText(next.service.displayName||serviceKindLabel(next.service.kind,next.service))+'</b><small>行先 '+escapeGameText(nextDestination?.name||"")+'</small></div></div>';
+    const nextDelay=getServiceDisruptionLabel(next.service,state.language==="en");
+    later='<div class="line-departure-next"><div class="line-departure-next-main"><span>次発</span><strong>'+formatClock(next.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(next.service.kind,next.service)+'">'+escapeGameText(serviceKindLabel(next.service.kind,next.service))+'</span><b>'+escapeGameText(next.service.displayName||serviceKindLabel(next.service.kind,next.service))+'</b><small>行先 '+escapeGameText(nextDestination?.name||"")+'</small>'+(nextDelay?'<span class="line-departure-delay">'+escapeGameText(nextDelay)+'</span>':'')+'</div></div>';
    }
    return '<section class="line-departure-group"><header><strong>'+(direction==="out"?"下り・方面A":"上り・方面B")+'</strong><span>'+escapeGameText(group.name)+'</span></header>'+firstCard+(later?'<div class="line-departure-following">'+later+'</div>':"")+'</section>';
   }).join("");
