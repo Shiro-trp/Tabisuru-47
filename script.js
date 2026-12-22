@@ -2772,11 +2772,15 @@ function isRouteDepartureSlotTakenByLongerService(service,fromIndex,departure) {
 function serviceStartMinute(service) {
  const type=serviceMode(service);if(type==="shinkansen")return 360;if(type==="bus")return 330;return 300;
 }
+function isOvernightFerryService(service){
+ return serviceMode(service)==="ferry"&&service.overnight===true;
+}
 function serviceEndMinute(service,fromIndex=0) {
  const mode=serviceMode(service);
  if(mode==="flight")return 22*60;
- if(mode==="rail")return 25*60-1;
- if(mode==="ferry"||mode==="shinkansen")return 1440;
+ if(mode==="rail"||mode==="bus"||mode==="walk")return 25*60-1;
+ if(mode==="ferry")return isOvernightFerryService(service)?2879:25*60-1;
+ if(mode==="shinkansen")return 1440;
  const stops=(service.stops||[]).map(id=>transportNodes.find(n=>n.id===id)).filter(Boolean),station=stops[Math.min(Math.max(0,fromIndex),Math.max(0,stops.length-1))]||stops[0];
  const city=String(station?.city||""),prefecture=String(station?.prefecture||""),lineCount=(station?.lines||[]).length,text=[service.id,service.routeId,service.name].join(" ");
  const urban=/東京都|千代田区|中央区|港区|新宿区|渋谷区|豊島区|台東区|墨田区|江東区|品川区|目黒区|大田区|世田谷区|中野区|杉並区|北区|荒川区|板橋区|練馬区|足立区|葛飾区|江戸川区|横浜市|川崎市|さいたま市|千葉市|大阪市|京都市|神戸市|名古屋市|福岡市/.test(city)||(["東京都","大阪府"].includes(prefecture)&&lineCount>=2);
@@ -2808,21 +2812,18 @@ function getServiceRunOriginDeparture(service,fromIndex,stopDeparture){
 function getMaxServiceStopIndex(service,fromIndex,departure) {
  let max=fromIndex;
  const type=serviceMode(service);
- // A train's curfew belongs to the day it left its first station, not the
- // calendar date on which it happens to pass an intermediate station.
+ // Sleeper trains and designated overnight ferries may cross midnight.
+ if(service.kind==="sleeper-express"||(type==="ferry"&&isOvernightFerryService(service))){
+  max=service.stops.length-1;
+  return getServiceSuspensionStopLimit(service,fromIndex,max,departure);
+ }
  const originDeparture=getServiceRunOriginDeparture(service,fromIndex,departure);
  const operatingDayStart=Math.floor(originDeparture/1440)*1440;
- const deadline=operatingDayStart+(type==="shinkansen"?1440:type==="flight"?22*60:type==="rail"?25*60:1500);
- if(type==="shinkansen"||type==="flight"){
-  const terminalIndex=(service.stops||[]).length-1;
-  // If the train has already passed its terminal-arrival deadline, it must
-  // not appear as a departure from this station.
-  if(departure>deadline)return fromIndex;
-  for(let i=fromIndex+1;i<=terminalIndex;i++){if(departure+travelEstimate(service,fromIndex,i).minutes>deadline)break;max=i;}
- }else if(service.kind==="sleeper-express"||type==="ferry"){
-  max=service.stops.length-1;
- }else{
-  for(let i=fromIndex+1;i<service.stops.length;i++){if(departure+travelEstimate(service,fromIndex,i).minutes>deadline)break;max=i;}
+ const deadline=operatingDayStart+(type==="shinkansen"?1440:type==="flight"?22*60:25*60);
+ if(departure>deadline)return fromIndex;
+ for(let i=fromIndex+1;i<service.stops.length;i++){
+  if(departure+travelEstimate(service,fromIndex,i).minutes>deadline)break;
+  max=i;
  }
  return getServiceSuspensionStopLimit(service,fromIndex,max,departure);
 }
@@ -3799,7 +3800,7 @@ function renderBoardingScreen(selectedMode=null){
   for(let count=0;count<3;count++){
    const next=getNextDeparture(service,fromIndex,cursor,dayEnd);
    if(!next)break;
-   const maxIndex=getMaxServiceStopIndex(service,fromIndex,next.departure);
+   const maxIndex=getMaxServiceStopIndex(service,fromIndex,next.scheduledDeparture);
    if(maxIndex>fromIndex){
     const terminal=transportNodes.find(node=>node.id===service.stops[maxIndex]);
     groups.get(groupKey).items.push({service,fromIndex,...next,maxIndex,terminal,routeName:route?.name||service.name,groupKey});
