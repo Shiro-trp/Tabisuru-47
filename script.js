@@ -2744,18 +2744,32 @@ function getTransportServiceRunsForDay(service,dayStart) {
   for(let departure=effectiveFirst;departure<=last;departure+=interval)starts.push(departure);
  }
  const uniqueStarts=[...new Set(starts)].sort((a,b)=>a-b);
- const runs=uniqueStarts.map((originDeparture,index)=>({
+ let runs=uniqueStarts.map(originDeparture=>({
   id:String(service.id)+"@"+originDeparture,
   service,
   originDeparture,
   stops:service.stops.map((nodeId,stopIndex)=>{
-   const elapsed=travelEstimate(service,0,stopIndex).minutes;
-   const dwell=Number(service.stopoverMinutes?.[stopIndex])||0;
-   const departure=originDeparture+elapsed+dwell;
-   const arrival=stopIndex===0?originDeparture:originDeparture+travelEstimate(service,0,stopIndex).minutes;
+   const arrival=originDeparture+travelEstimate(service,0,stopIndex).minutes;
+   const departure=arrival+(Number(service.stopoverMinutes?.[stopIndex])||0);
    return {nodeId,stopIndex,arrival,departure};
   })
- })).filter(run=>run.stops.some((stop,index)=>index<run.stops.length-1&&getMaxServiceStopIndex(service,index,run.stops[index].departure)>index));
+ }));
+ // 7:30までに便がない駅には、その駅始発の区間便を設定する（既存の始発保証を維持）。
+ if(["rail","shinkansen"].includes(serviceMode(service))){
+  for(let fromIndex=0;fromIndex<service.stops.length-1;fromIndex++){
+   const hasEarly=runs.some(run=>run.stops[fromIndex]&&run.stops[fromIndex].departure<=dayStart+450&&getMaxServiceStopIndex(service,fromIndex,run.stops[fromIndex].departure)>fromIndex);
+   if(hasEarly)continue;
+   const departure=dayStart+450;
+   if(getMaxServiceStopIndex(service,fromIndex,departure)<=fromIndex)continue;
+   const stops=service.stops.map((nodeId,stopIndex)=>{
+    if(stopIndex<fromIndex)return null;
+    const arrival=departure+travelEstimate(service,fromIndex,stopIndex).minutes;
+    return {nodeId,stopIndex,arrival,departure:arrival+(Number(service.stopoverMinutes?.[stopIndex])||0)};
+   });
+   runs.push({id:String(service.id)+"@"+departure+"#"+fromIndex,service,originDeparture:departure,startIndex:fromIndex,stops});
+  }
+ }
+ runs=runs.filter(run=>run.stops.some((stop,index)=>stop&&index<run.stops.length-1&&getMaxServiceStopIndex(service,index,stop.departure)>index));
  transportTimetableDayCache.set(cacheKey,runs);
  return runs;
 }
@@ -2766,7 +2780,8 @@ function getTransportTimetableEventsForDay(dayStart) {
  for(const service of transportServices){
   for(const run of getTransportServiceRunsForDay(service,dayStart)){
    run.stops.forEach((stop,index)=>{
-    if(index>0)events.push({type:"arrival",time:stop.arrival,service,runId:run.id,nodeId:stop.nodeId,stopIndex:index});
+    if(!stop)return;
+    if(index>0&&run.stops[index-1])events.push({type:"arrival",time:stop.arrival,service,runId:run.id,nodeId:stop.nodeId,stopIndex:index});
     if(index<run.stops.length-1)events.push({type:"departure",time:stop.departure,service,runId:run.id,nodeId:stop.nodeId,stopIndex:index});
    });
   }
