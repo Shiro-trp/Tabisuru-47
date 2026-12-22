@@ -3237,7 +3237,7 @@ function renderDetailedTimetable(){
  const current=getCurrentNode();if(!current){renderTimetable();return;}
  const allServices=getTimetableServices();
  if(isTrainServiceClosedToday(current,allServices)){renderGameFrame("駅・交通拠点の発車案内",'<div class="game-panel train-closed-notice"><strong>本日の列車は終了しました</strong><p class="muted">始発列車の1時間前から時刻表と移動が利用できます。</p></div>');return;}
- const services=allServices.filter(s=>s.stops?.includes(current.id)),groups=new Map(),dayEnd=getTrainServiceDisplayEnd(current,services);
+ const services=allServices.filter(s=>s.stops?.includes(current.id)),groups=new Map(),platformConflictGroups=new Map(),dayEnd=getTrainServiceDisplayEnd(current,services);
  // 在来線は路線系統ごとに上下ホームを分ける。特急は走行する在来線系統のホームを共用する。
  const platformLineAliases={
   "chuo-shinonoi-direct":"chuo-kanto","limited-kaiji-route":"limited-azusa-route","limited-kaiji-kawaguchiko-route":"fuji-kyuko","kawagoe-saikyo-direct":"shonan-shinjuku-line","shinano-railway-line":"shinano-railway-hokushin",
@@ -3338,20 +3338,22 @@ function renderDetailedTimetable(){
   }
   const boardCategory=current.id==="tokyo-sta"&&mode==="rail"?(service.boardCategory||(["tohoku-mainline","takasaki-line","ueno-tokyo-line"].includes(service.routeId)?"東北本線＆高崎線":["joban-kanto","limited-hitachi-route"].includes(service.routeId)?"常磐線":service.routeId==="tokaido-sanyo-mainline"?"東海道線":"")):"";
   const key=mode+":"+boardCategory+":"+platform;if(!groups.has(key))groups.set(key,{mode,platform,category:boardCategory,departures:[]});
+  const conflictKey=mode+":"+platform;if(!platformConflictGroups.has(conflictKey))platformConflictGroups.set(conflictKey,{departures:[]});
   let cursor=demoGame.minutes;for(let i=0;i<4;i++){
    let next=getNextDeparture(service,from,cursor,dayEnd);if(!next)break;
    // 同じホームを使う別列車と発車時刻が重ならないよう、最低3分の間隔を確保する。
-   const boardGroup=groups.get(key);
+   const boardGroup=groups.get(key),conflictGroup=platformConflictGroups.get(conflictKey);
    for(let attempt=0;attempt<20;attempt++){
-    const conflict=boardGroup.departures.find(item=>Math.abs(item.departure-next.departure)<3&&!(item.service.coupledGroup&&item.service.coupledGroup===service.coupledGroup&&item.departure===next.departure));
+    const conflict=conflictGroup.departures.find(item=>Math.abs(item.departure-next.departure)<3&&!(item.service.coupledGroup&&item.service.coupledGroup===service.coupledGroup&&item.departure===next.departure));
     if(!conflict)break;
     cursor=conflict.departure+3;
     next=getNextDeparture(service,from,cursor,dayEnd);
     if(!next)break;
    }
    if(!next)break;
-   if(boardGroup.departures.some(item=>Math.abs(item.departure-next.departure)<3&&!(item.service.coupledGroup&&item.service.coupledGroup===service.coupledGroup&&item.departure===next.departure)))continue;
-   boardGroup.departures.push({service,...next,fromIndex:from,terminal:transportNodes.find(n=>n.id===service.stops[service.stops.length-1])});
+   if(conflictGroup.departures.some(item=>Math.abs(item.departure-next.departure)<3&&!(item.service.coupledGroup&&item.service.coupledGroup===service.coupledGroup&&item.departure===next.departure)))continue;
+   const departureItem={service,...next,fromIndex:from,terminal:transportNodes.find(n=>n.id===service.stops[service.stops.length-1])};
+   boardGroup.departures.push(departureItem);conflictGroup.departures.push(departureItem);
    cursor=next.departure+1;
   }
  });
