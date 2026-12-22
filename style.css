@@ -2509,3 +2509,5 @@ body:has(#sub-screen:not([hidden]) .weather-prefecture-map-wrap){
 .national-disruption-section>span{flex:0 0 auto;color:#65736f;font-size:11px}
 .national-disruption-section>strong{min-width:0;text-align:right;font-size:13px;line-height:1.35;color:#263b4b}
 @media(max-width:520px){.weather-city-chip{width:72px!important;max-width:72px!important;min-height:36px!important;padding:4px 5px!important}.weather-city-chip strong{font-size:10px!important}.weather-city-chip span{font-size:8px!important}.national-disruption-section{align-items:flex-start;flex-direction:column;gap:3px}.national-disruption-section>strong{text-align:left}}
+
+.weather-date-switch{display:flex;gap:6px;align-items:center}.weather-date-switch button{border:1px solid #b9c7c8;background:#f5f8f7;color:#344b55;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700}.weather-date-switch button.is-active{background:#263b4b;color:#fff;border-color:#263b4b}.weather-city-chip.weather-strongWind{border-color:#b18b4b!important;background:#fff7e8!important}
