@@ -2165,7 +2165,7 @@ function findTransferRoutes(originId,destinationId,allowedModes){
    const departure=getNextDeparture(service,fromIndex,ready,dayEnd);
    if(!departure)return;
    // Respect the service's actual last reachable stop for this departure.
-   const maxToIndex=getMaxServiceStopIndex(service,fromIndex,departure.departure);
+   const maxToIndex=getMaxServiceStopIndex(service,fromIndex,departure.scheduledDeparture);
    for(let toIndex=fromIndex+1;toIndex<=maxToIndex;toIndex++){
     const node=transportNodes.find(item=>item.id===service.stops[toIndex]);
     if(!node||current.visited.includes(node.id))continue;
@@ -2800,13 +2800,24 @@ function getServiceSuspensionStopLimit(service,fromIndex,maxIndex,departure){
  }
  return maxIndex;
 }
+function getServiceRunOriginDeparture(service,fromIndex,stopDeparture){
+ const elapsed=fromIndex>0?travelEstimate(service,0,fromIndex).minutes:0;
+ const stopover=Number(service.stopoverMinutes?.[fromIndex])||0;
+ return stopDeparture-elapsed-stopover;
+}
 function getMaxServiceStopIndex(service,fromIndex,departure) {
  let max=fromIndex;
- const type=serviceMode(service),calendarDayStart=Math.floor(departure/1440)*1440;
- const dayStart=type==="rail"&&departure-calendarDayStart<60?calendarDayStart-1440:calendarDayStart;
- const deadline=dayStart+(type==="shinkansen"?1440:type==="flight"?22*60:type==="rail"?25*60:1500);
+ const type=serviceMode(service);
+ // A train's curfew belongs to the day it left its first station, not the
+ // calendar date on which it happens to pass an intermediate station.
+ const originDeparture=getServiceRunOriginDeparture(service,fromIndex,departure);
+ const operatingDayStart=Math.floor(originDeparture/1440)*1440;
+ const deadline=operatingDayStart+(type==="shinkansen"?1440:type==="flight"?22*60:type==="rail"?25*60:1500);
  if(type==="shinkansen"||type==="flight"){
   const terminalIndex=(service.stops||[]).length-1;
+  // If the train has already passed its terminal-arrival deadline, it must
+  // not appear as a departure from this station.
+  if(departure>deadline)return fromIndex;
   for(let i=fromIndex+1;i<=terminalIndex;i++){if(departure+travelEstimate(service,fromIndex,i).minutes>deadline)break;max=i;}
  }else if(service.kind==="sleeper-express"||type==="ferry"){
   max=service.stops.length-1;
@@ -3736,7 +3747,7 @@ function getAvailableRouteGroups() {
   if(!groups.has(key))groups.set(key,{id:key,name,type,directions:{out:[],back:[]}});
   const direction=serviceDirection(service),first=getNextDeparture(service,fromIndex,demoGame.minutes,dayEnd);if(!first)return;
   const second=getNextDeparture(service,fromIndex,first.departure+1,dayEnd);
-  [first,second].filter(Boolean).forEach(next=>{const maxIndex=getMaxServiceStopIndex(service,fromIndex,next.departure);if(maxIndex>fromIndex)groups.get(key).directions[direction].push({service,fromIndex,...next,maxIndex});});
+  [first,second].filter(Boolean).forEach(next=>{const maxIndex=getMaxServiceStopIndex(service,fromIndex,next.scheduledDeparture);if(maxIndex>fromIndex)groups.get(key).directions[direction].push({service,fromIndex,...next,maxIndex});});
  });
  return [...groups.values()].map(group=>{
   for(const d of ["out","back"]){const seen=new Set();group.directions[d]=group.directions[d].filter(x=>{const k=x.departure+":"+x.service.id;if(seen.has(k))return false;seen.add(k);return true;}).sort((a,b)=>a.departure-b.departure).slice(0,2);}return group;
