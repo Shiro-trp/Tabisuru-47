@@ -10419,7 +10419,6 @@
         "odawara-sta",
         "fujisawa-sta",
         "ofuna-sta",
-        "kawasaki-sta",
         "yokohama-sta"
       ],
       "direction": "back",
@@ -14467,7 +14466,6 @@
       "kind": "local",
       "stops": [
         "yokohama-sta",
-        "kawasaki-sta",
         "ofuna-sta",
         "fujisawa-sta",
         "odawara-sta",
