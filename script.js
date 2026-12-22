@@ -2760,7 +2760,10 @@ function serviceStartMinute(service) {
  const type=serviceMode(service);if(type==="shinkansen")return 360;if(type==="bus")return 330;return 300;
 }
 function serviceEndMinute(service,fromIndex=0) {
- if(serviceMode(service)==="ferry"||serviceMode(service)==="shinkansen")return 1440;
+ const mode=serviceMode(service);
+ if(mode==="flight")return 22*60;
+ if(mode==="rail")return 25*60;
+ if(mode==="ferry"||mode==="shinkansen")return 1440;
  const stops=(service.stops||[]).map(id=>transportNodes.find(n=>n.id===id)).filter(Boolean),station=stops[Math.min(Math.max(0,fromIndex),Math.max(0,stops.length-1))]||stops[0];
  const city=String(station?.city||""),prefecture=String(station?.prefecture||""),lineCount=(station?.lines||[]).length,text=[service.id,service.routeId,service.name].join(" ");
  const urban=/東京都|千代田区|中央区|港区|新宿区|渋谷区|豊島区|台東区|墨田区|江東区|品川区|目黒区|大田区|世田谷区|中野区|杉並区|北区|荒川区|板橋区|練馬区|足立区|葛飾区|江戸川区|横浜市|川崎市|さいたま市|千葉市|大阪市|京都市|神戸市|名古屋市|福岡市/.test(city)||(["東京都","大阪府"].includes(prefecture)&&lineCount>=2);
@@ -2786,15 +2789,16 @@ function getServiceSuspensionStopLimit(service,fromIndex,maxIndex,departure){
 }
 function getMaxServiceStopIndex(service,fromIndex,departure) {
  let max=fromIndex;
- if(serviceMode(service)==="shinkansen"){
-  const dayEnd=Math.floor(departure/1440)*1440+1440,terminalIndex=(service.stops||[]).length-1;
-  if(terminalIndex<=fromIndex||departure+travelEstimate(service,fromIndex,terminalIndex).minutes>dayEnd)return fromIndex;
-  for(let i=fromIndex+1;i<=terminalIndex;i++){if(departure+travelEstimate(service,fromIndex,i).minutes>dayEnd)break;max=i;}
- }else if(service.kind==="sleeper-express"||serviceMode(service)==="ferry"){
+ const type=serviceMode(service),dayStart=Math.floor(departure/1440)*1440;
+ const deadline=dayStart+(type==="shinkansen"?1440:type==="flight"?22*60:type==="rail"?25*60:1500);
+ if(type==="shinkansen"||type==="flight"){
+  const terminalIndex=(service.stops||[]).length-1;
+  if(terminalIndex<=fromIndex||departure+travelEstimate(service,fromIndex,terminalIndex).minutes>deadline)return fromIndex;
+  for(let i=fromIndex+1;i<=terminalIndex;i++){if(departure+travelEstimate(service,fromIndex,i).minutes>deadline)break;max=i;}
+ }else if(service.kind==="sleeper-express"||type==="ferry"){
   max=service.stops.length-1;
  }else{
-  const dayStart=Math.floor(departure/1440)*1440,cutoff=dayStart+(departure===dayStart?60:1500);
-  for(let i=fromIndex+1;i<service.stops.length;i++){if(departure+travelEstimate(service,fromIndex,i).minutes>cutoff)break;max=i;}
+  for(let i=fromIndex+1;i<service.stops.length;i++){if(departure+travelEstimate(service,fromIndex,i).minutes>deadline)break;max=i;}
  }
  return getServiceSuspensionStopLimit(service,fromIndex,max,departure);
 }
@@ -2903,6 +2907,9 @@ function getNextDeparture(service,fromIndex,nowMinutes,dayEnd=null) {
    const stop=run.stops[fromIndex];if(!stop)continue;
    const delayMinutes=getRunDelayMinutes(disruption,fromIndex,service,run.id,dateKey);
    const departure=stop.departure+delayMinutes;
+   const mode=serviceMode(service),deadline=Math.floor(departure/1440)*1440+(mode==="flight"?22*60:mode==="shinkansen"?1440:mode==="rail"?25*60:1500);
+   const terminalIndex=service.stops.length-1;
+   if(["flight","shinkansen"].includes(mode)&&departure+travelEstimate(service,fromIndex,terminalIndex).minutes>deadline)continue;
    if(departure<nowMinutes||(dayEnd!==null&&departure>=dayEnd))continue;
    if(isRouteDepartureSlotTakenByLongerService(service,fromIndex,stop.departure))continue;
    if(getMaxServiceStopIndex(service,fromIndex,stop.departure)<=fromIndex)continue;
@@ -2916,7 +2923,7 @@ function getServiceDayDepartureBounds(service,fromIndex,dayStart) {
  return departures.length?{first:departures[0],last:departures[departures.length-1]}:null;
 }
 function getTrainServiceDisplayEnd(current,services){
- const now=demoGame.minutes,dayStart=Math.floor(now/1440)*1440,todayEnd=dayStart+1440;
+ const now=demoGame.minutes,dayStart=Math.floor(now/1440)*1440,todayEnd=dayStart+1500;
  if(!current)return todayEnd;
  const trains=services.filter(service=>["rail","shinkansen"].includes(serviceMode(service))&&service.stops?.includes(current.id));
  if(!trains.length)return todayEnd;
@@ -2939,7 +2946,7 @@ function isTrainServiceClosedToday(current,services){
  if(!current)return false;
  const trains=services.filter(service=>["rail","shinkansen"].includes(serviceMode(service))&&service.stops?.includes(current.id));
  if(!trains.length)return false;
- const now=demoGame.minutes,dayStart=Math.floor(now/1440)*1440,todayEnd=dayStart+1440;
+ const now=demoGame.minutes,dayStart=Math.floor(now/1440)*1440,todayEnd=dayStart+1500;
  let firstToday=Infinity,nextToday=Infinity,nextAny=Infinity;
  trains.forEach(service=>{
   const from=service.stops.indexOf(current.id);
@@ -3481,6 +3488,16 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
    result={status:"delayed",delayMinutes:10+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|delay")%4)*10,region,weather:weather.condition,cause,routeId:routeKey};
   }
  }
+ if(mode==="rail"&&stops.length>1&&result&&!Array.isArray(result.affectedSegmentKeys)){
+  let candidates=[];
+  for(let i=0;i<stops.length-1;i++){
+   const left=getTransportNodeById(stops[i]),right=getTransportNodeById(stops[i+1]);
+   if(warnedRegions.includes(left?getWeatherAreaForNode(left).key:"")||warnedRegions.includes(right?getWeatherAreaForNode(right).key:""))candidates.push(i);
+  }
+  if(!candidates.length)candidates=stops.slice(1).map((_,index)=>index);
+  const chosen=candidates[stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|incident-segment")%candidates.length];
+  result={...result,affectedSegmentKeys:[[stops[chosen],stops[chosen+1]].sort().join("|")]};
+ }
  // Share weather-related suspension/delay across services that traverse the
  // same physical rail section, even when their timetable route IDs differ.
  if(mode==="rail"&&stops.length>1){
@@ -3511,7 +3528,7 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
    if(candidateWeatherAffected&&(affectedLocal||impactRoll<35)){
     shared={status:"suspended",delayMinutes:0,region:affectedRegion,weather:affectedCondition,cause:affectedWeather?.warningLabel||"同一区間の運休",routeId:routeKey,affectedSegmentKeys:affectedStops.slice(1).flatMap((id,index)=>serviceSegments.has([affectedStops[index],id].sort().join("|"))?[[affectedStops[index],id].sort().join("|")]:[])};
    }else{
-    shared={status:"delayed",delayMinutes:10+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+affectedRouteId+"|delay")%5)*10,region:affectedRegion,weather:affectedCondition,cause:candidateWeatherAffected?(affectedWeather?.warningLabel||"同一区間の遅延"):"同一区間の輸送障害",routeId:routeKey};
+    shared={status:"delayed",delayMinutes:10+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+affectedRouteId+"|delay")%5)*10,region:affectedRegion,weather:affectedCondition,cause:candidateWeatherAffected?(affectedWeather?.warningLabel||"同一区間の遅延"):"同一区間の輸送障害",routeId:routeKey,affectedSegmentKeys:affectedStops.slice(1).flatMap((id,index)=>serviceSegments.has([affectedStops[index],id].sort().join("|"))?[[affectedStops[index],id].sort().join("|")]:[])};
    }
    if(shared.status==="suspended")break;
   }
@@ -3549,6 +3566,19 @@ function getRunDelayMinutes(disruption,stopIndex,service=null,runId="",dateKey=g
  const serviceKey=service?.id||service?.routeId||disruption?.routeId||"service";
  const variation=stableGameHash(ensureDisruptionSeed()+"|"+dateKey+"|"+serviceKey+"|"+String(runId||"default")+"|train-delay")%21-10;
  const trainDelay=Math.max(5,Math.min(60,Math.round((initial+variation)/5)*5));
+ const affected=Array.isArray(disruption?.affectedSegmentKeys)?disruption.affectedSegmentKeys:[];
+ if(affected.length&&Array.isArray(service?.stops)){
+  const indexes=[];
+  for(let i=0;i<service.stops.length-1;i++)if(affected.includes([service.stops[i],service.stops[i+1]].sort().join("|")))indexes.push(i);
+  if(!indexes.length)return 0;
+  const index=Number(stopIndex)||0;
+  const nearest=Math.min(...indexes.map(value=>Math.abs(index-value)));
+  if(nearest>2)return 0;
+  const segmentIndex=indexes.reduce((best,value)=>Math.abs(value-index)<Math.abs(best-index)?value:best,indexes[0]);
+  const offset=index-segmentIndex;
+  const factor=offset<0?Math.max(.2,1+offset*.35):offset===0?.65:Math.max(0,1-(offset-1)*.35);
+  return factor>0?Math.max(5,Math.round(trainDelay*factor/5)*5):0;
+ }
  return Math.max(5,trainDelay-Math.max(0,Number(stopIndex)||0)*2);
 }
 function getMaximumServiceDelayMinutes(disruption,service,dateKey=gameDateKey()){
