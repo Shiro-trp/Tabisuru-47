@@ -1783,8 +1783,8 @@ function advanceGame(minutes,travel={}) {
   const staminaRecoveryMinutes=Math.min(elapsed-sleepMinutes,Math.max(0,Number(travel.staminaRecoveryMinutes)||0));
   const fullnessRecoveryMinutes=Math.min(elapsed-sleepMinutes,Math.max(0,Number(travel.fullnessRecoveryMinutes)||0));
   const distance=Math.max(0,Number(travel.distanceKm)||0);
-  const previousMinutes=demoGame.minutes;
-  lastTransportEvents=getTransportTimetableEventsBetween(previousMinutes,previousMinutes+elapsed);
+  // 全国全便のイベント展開は負荷が大きいため、時間進行時には実行しない。
+  lastTransportEvents=[];
   demoGame.minutes+=elapsed;
 
   // 満腹度：通常の活動中は約42分で1減少。食事中は満腹度が減らない。
@@ -2654,8 +2654,12 @@ function serviceDirection(service) {
 function serviceDirectionLabel(service) {
   return serviceDirection(service)==="out"?"下り・方面A":"上り・方面B";
 }
+function getRouteScheduleGroup(service) {
+  const key=String(service.routeId||service.id)+"_"+serviceDirection(service);
+  return transportServicesData?.routeSchedules?.[key]||null;
+}
 function routeBaseIntervalMinutes(service,fromIndex=0) {
-  const direction=serviceDirection(service),schedule=transportServicesData?.routeSchedules?.[String(service.routeId||service.id)+"_"+direction];
+  const direction=serviceDirection(service),schedule=getRouteScheduleGroup(service);
   const section=shinkansenSectionSchedule(service,fromIndex),sectionBase=Number(section?.baseIntervalMinutes);
   if(Number.isFinite(sectionBase)&&sectionBase>0)return sectionBase;
   const configured=Number(schedule?.baseIntervalMinutes);
@@ -2727,34 +2731,8 @@ function validateTransportTimetableData() {
   if(service.intervalMinutes!==undefined&&(!Number.isFinite(Number(service.intervalMinutes))||Number(service.intervalMinutes)<=0))issues.push("運転間隔不正: "+service.id);
   if(Array.isArray(service.departureTimes))for(const time of service.departureTimes)if(!/^([01]?[0-9]|2[0-3]):[0-5][0-9]$/.test(String(time)))issues.push("発車時刻形式不正: "+service.id+" / "+time);
  }
- const dayStart=Math.floor(demoGame.minutes/1440)*1440;
- const departures=new Map();
- let runCount=0,stopCount=0,invalidRunCount=0;
- for(const service of transportServices){
-  for(const run of getTransportServiceRunsForDay(service,dayStart)){
-   runCount++;
-   let previousTime=-Infinity;
-   run.stops.forEach((stop,index)=>{
-    if(!stop)return;
-    stopCount++;
-    if(!Number.isFinite(stop.arrival)||!Number.isFinite(stop.departure)||stop.departure<stop.arrival||stop.arrival<previousTime){
-     invalidRunCount++;
-     issues.push("運行時刻の逆転・不正: "+service.id+" / "+run.id+" / "+index);
-    }
-    previousTime=stop.departure;
-    if(index>=run.stops.length-1||getMaxServiceStopIndex(service,index,stop.departure)<=index)return;
-    const key=[service.routeId,serviceMode(service),service.kind||"",stop.nodeId,stop.departure].join("|");
-    if(!departures.has(key))departures.set(key,[]);
-    departures.get(key).push({serviceId:service.id,runId:run.id});
-   });
-  }
- }
- const overlaps=[...departures.entries()].filter(([,items])=>new Set(items.map(item=>item.serviceId)).size>1);
- if(overlaps.length)console.info("同一路線・同種別の同時発車候補（要確認）",overlaps.slice(0,30));
- if(issues.length)console.warn("ダイヤグラム検証で問題を検出しました",issues);
- const result={serviceCount:transportServices.length,stationCount:transportNodes.length,routeCount:transportRoutes.length,runCount,stopCount,overlapCandidateCount:overlaps.length,invalidRunCount,issues};
- console.info("全国ダイヤ検証",result);
- return result;
+ if(issues.length)console.warn("ダイヤグラム基本データ検証で問題を検出しました",issues);
+ return {serviceCount:transportServices.length,stationCount:transportNodes.length,routeCount:transportRoutes.length,issues};
 }
 function getTransportServiceRunsForDay(service,dayStart) {
  const cacheKey=String(service.id)+"|"+dayStart;
