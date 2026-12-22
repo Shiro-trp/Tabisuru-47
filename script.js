@@ -4694,7 +4694,10 @@ function visitPlace(index) {
   const accessMinutes=Number(place.accessMinutes)||0,accessCost=Number(place.accessCost)||0;
   const visitMinutes=Number(place.duration)||45,visitCost=Number(place.cost)||0;
   const opening=getPlaceOpeningStatus(place);
-  const weatherImpact=getPlaceWeatherImpact(place);
+  const arrivalAbsolute=demoGame.minutes+accessMinutes;
+  const arrivalDayOffset=Math.floor(arrivalAbsolute/1440)-Math.floor(demoGame.minutes/1440);
+  const arrivalDateKey=new Date(currentGameDate().getTime()+arrivalDayOffset*86400000).toISOString().slice(0,10);
+  const weatherImpact=getPlaceWeatherImpact(place,arrivalDateKey,arrivalAbsolute);
   const totalMinutes=accessMinutes+(opening.waitMinutes||0)+visitMinutes+weatherImpact.minutes,totalCost=accessCost+visitCost;
   const canPay=demoGame.money>=totalCost;
   const weatherNote=weatherImpact.label?'<p class="weather-impact-note">'+escapeGameText(weatherImpact.label)+'（追加時間：約'+weatherImpact.minutes+'分）</p>':"";
@@ -4705,7 +4708,7 @@ function visitPlace(index) {
   if(action)action.addEventListener("click",()=>{
     const currentOpening=getPlaceOpeningStatus(place);
     if(!currentOpening.available||demoGame.money<totalCost)return;
-    const currentWeatherImpact=getPlaceWeatherImpact(place);
+    const currentWeatherImpact=getPlaceWeatherImpact(place,arrivalDateKey,arrivalAbsolute);
     const elapsed=accessMinutes+(currentOpening.waitMinutes||0)+visitMinutes+currentWeatherImpact.minutes;
     demoGame.money-=totalCost;
     if(totalCost>0)playGameEffect("settlement");
