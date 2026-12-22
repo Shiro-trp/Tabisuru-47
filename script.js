@@ -4325,13 +4325,13 @@ function getPlaceOpeningStatus(place) {
  let closeAbsolute=dayStart+(close==="24:00"?1440:toMinutes(close));
  if(closeAbsolute<=openAbsolute)closeAbsolute+=1440;
  if(arrivalAbsolute>closeAbsolute)return {available:false,label:"本日の受付終了（到着 "+formatGameClockMinute(arrivalAbsolute%1440)+"）",waitMinutes:0};
- const duration=Math.max(0,Number(place.duration)||45);
+ const duration=Math.max(0,Number(place.duration)||45),weatherExtraMinutes=getPlaceWeatherImpact(place).minutes;
  const lastAdmission=String(schedule?.lastAdmission||place.lastAdmissionTime||"");
- let lastAdmissionAbsolute=lastAdmission?dayStart+toMinutes(lastAdmission):closeAbsolute-duration;
+ let lastAdmissionAbsolute=lastAdmission?dayStart+toMinutes(lastAdmission):closeAbsolute-duration-weatherExtraMinutes;
  if(lastAdmissionAbsolute<openAbsolute)lastAdmissionAbsolute+=1440;
  if(arrivalAbsolute<openAbsolute)return {available:false,label:"営業開始前（開館 "+formatGameClockMinute(openAbsolute%1440)+"）",waitMinutes:0};
  if(arrivalAbsolute>lastAdmissionAbsolute)return {available:false,label:"最終受付終了（最終受付 "+formatGameClockMinute(lastAdmissionAbsolute%1440)+"）",waitMinutes:0};
- const finish=arrivalAbsolute+duration;
+ const finish=arrivalAbsolute+duration+weatherExtraMinutes;
  if(finish<=closeAbsolute)return {available:true,waitMinutes:0,label:"訪問可能（最終受付 "+formatGameClockMinute(lastAdmissionAbsolute%1440)+"）"};
  return {available:false,waitMinutes:0,label:"受付終了（最終受付 "+formatGameClockMinute(lastAdmissionAbsolute%1440)+"／到着 "+formatGameClockMinute(arrivalAbsolute%1440)+"）"};
 }
