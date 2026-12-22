@@ -5196,7 +5196,6 @@
         "tsuchiura-sta",
         "mito-sta",
         "hitachi-sta",
-        "rail-1122929",
         "iwaki-sta"
       ],
       "direction": "down",
@@ -5212,7 +5211,6 @@
       "kind": "limited-express",
       "stops": [
         "iwaki-sta",
-        "rail-1122929",
         "hitachi-sta",
         "mito-sta",
         "tsuchiura-sta",
@@ -16023,7 +16021,6 @@
         "tsuchiura-sta",
         "mito-sta",
         "hitachi-sta",
-        "rail-1122929",
         "iwaki-sta",
         "soma-sta",
         "sendai-sta"
@@ -16043,7 +16040,6 @@
         "sendai-sta",
         "soma-sta",
         "iwaki-sta",
-        "rail-1122929",
         "hitachi-sta",
         "mito-sta",
         "tsuchiura-sta",
