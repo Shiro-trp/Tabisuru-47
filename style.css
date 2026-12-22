@@ -2261,3 +2261,9 @@ html:has(#sub-content .weather-prefecture-map-wrap),body:has(#sub-content .weath
 .station-name-weather-forecast>em{font-style:normal}
 .station-name-weather-prefecture{display:block;margin-bottom:1px;font-size:10px;letter-spacing:.08em}
 @media(max-width:420px){.station-name-weather-main{gap:8px}.station-name-weather-place strong{font-size:20px}.station-name-weather-forecast{max-width:46%;column-gap:4px}.station-name-weather-forecast>span{font-size:10px}.station-name-weather-forecast>strong{font-size:21px}}
+
+/* v1.0.2: arrange the nine weather regions in a clear responsive grid. */
+.weather-map-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;}
+.weather-map-grid>.weather-map-region:nth-child(n){grid-column:auto;grid-row:auto;}
+@media(max-width:700px){.weather-map-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;}}
+@media(max-width:380px){.weather-map-grid{grid-template-columns:1fr;}}
