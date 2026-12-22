@@ -3218,7 +3218,7 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",m
    const pref=region.prefectures.find(name=>findNode(name,city))||region.prefectures[0];
    const node=findNode(pref,city)||transportNodes.find(item=>item.prefecture===pref&&Number.isFinite(Number(item.lon))&&Number.isFinite(Number(item.lat)));
    const point=node&&transportMapPoint(map,node);if(!point)return;
-   const area=getWeatherAreaForNode(node),weather=getWeatherForRegion(area.key);
+   const area=getWeatherAreaForNode(node),weather=getWeatherForRegion(area.key,addDateDays(gameDateKey(),weatherForecastOffset));
    entries.push({label:region.name,city:label||city||pref,weather,point,region:region.name});
   });
  }else if(mode==="prefecture"){
@@ -3227,7 +3227,7 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",m
   transportNodes.filter(node=>node.prefecture===pref&&node.city&&Number.isFinite(Number(node.lon))&&Number.isFinite(Number(node.lat))).forEach(node=>{
    const city=String(node.city).replace(/[市区町村]$/,"");if(!city||groups.has(city))return;
    const point=transportMapPoint(map,node);if(!point)return;
-   const area=getWeatherAreaForNode(node);groups.set(city,{label:city,city,weather:getWeatherForRegion(area.key),point});
+   const area=getWeatherAreaForNode(node);groups.set(city,{label:city,city,weather:getWeatherForRegion(area.key,addDateDays(gameDateKey(),weatherForecastOffset)),point});
   });
   const preferred=capital.replace(/[市区町村]$/,"");
   const sorted=[...groups.values()].sort((a,b)=>(a.city===preferred?-1:0)-(b.city===preferred?-1:0));
@@ -3239,7 +3239,7 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",m
    const node=findNode(pref,capital)||transportNodes.find(item=>item.prefecture===pref&&Number.isFinite(Number(item.lon))&&Number.isFinite(Number(item.lat)));
    const point=node&&transportMapPoint(map,node);if(!point)return;
    const area=pref==="東京都"?{key:"東京都::23区"}:getWeatherAreaForNode(node);
-   entries.push({label:pref.replace(/[都道府県]$/,""),city:capital.replace(/市|区$/,""),weather:getWeatherForRegion(area.key),point,pref});
+   entries.push({label:pref.replace(/[都道府県]$/,""),city:capital.replace(/市|区$/,""),weather:getWeatherForRegion(area.key,addDateDays(gameDateKey(),weatherForecastOffset)),point,pref});
   });
  }
  entries.forEach(entry=>{
@@ -3392,6 +3392,10 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
  if(mini&&!result){
   const affected=regions.some(key=>getWeatherForRegion(key,dateKey,0).warning);
   if(affected&&stableGameHash(dateKey+"|"+routeKey+"|local-cascade")%100<65)result={status:"delayed",delayMinutes:10+(stableGameHash(dateKey+"|"+routeKey+"|cascade-delay")%4)*10,region,weather:weather.condition,cause:"在来線遅延の波及",routeId:routeKey};
+ }
+ if(mode==="shinkansen"&&!result&&/東北|はやぶさ|やまびこ/.test(routeKey+" "+(service.displayName||service.name))){
+  const miniService=transportServices.find(item=>item.kind==="shinkansen"&&(/こまち|つばさ/.test(item.displayName||item.name))&&item.stops?.some(id=>stops.includes(id)));
+  if(miniService){const miniDelay=getServiceDisruption(miniService,dateKey,new Set([...visited,routeKey]));if(miniDelay?.status==="delayed")result={...miniDelay,routeId:routeKey,cause:"ミニ新幹線の遅延波及"};}
  }
  transportDisruptionCache.set(cacheKey,result);
  if(transportDisruptionCache.size>5000)transportDisruptionCache.delete(transportDisruptionCache.keys().next().value);
