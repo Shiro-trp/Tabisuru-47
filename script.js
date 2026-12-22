@@ -3556,7 +3556,8 @@ function getDisruptionStatusLabel(disruption,english=false,service=null,dateKey=
   if(Number.isFinite(Number(disruption.recoveryAt)))return english?"Service suspended · Expected to resume "+formatClock(disruption.recoveryAt):"運転見合わせ（運転再開見込み "+formatClock(disruption.recoveryAt)+"）";
   return english?"Suspended":"運休";
  }
- const maximum=getMaximumServiceDelayMinutes(disruption,service||disruption.service,dateKey)||Number(disruption.delayMinutes)||0;\n return english?"Delayed · max "+maximum+" min":"最大"+maximum+"分遅延";
+ const maximum=getMaximumServiceDelayMinutes(disruption,service||disruption.service,dateKey)||Number(disruption.delayMinutes)||0;
+ return english?"Delayed · max "+maximum+" min":"最大"+maximum+"分遅延";
 }
 function getServiceDisruptionLabel(service,english=false){return getDisruptionStatusLabel(getServiceDisruption(service),english,service); }
 function getTransportDisruptionsForNode(node=getCurrentNode()){
