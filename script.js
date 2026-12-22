@@ -2409,6 +2409,16 @@ function getFlagRegion(prefecture,fallback="") {
   return regions.find(region=>region.prefectures.includes(prefecture))?.name||fallback||"その他";
 }
 
+function isMissionDestinationEligiblePlace(place){
+ if(!place)return false;
+ const category=String(place.category||"");
+ const facilityType=String(place.facilityType||"");
+ if(["飲食店","宿泊施設","宝くじ売り場"].includes(category))return false;
+ if(["lottery-counter","racecourse-visit","lodging","hotel","restaurant"].includes(facilityType))return false;
+ if(/宝くじ|競馬場|ホテル|旅館|民宿|飲食店/.test(String(place.name||"")))return false;
+ return true;
+}
+
 function generateFlagTargets(startNode,flagType,count) {
   if(flagType!=="single"&&flagType!=="continuous")return [];
   const wanted=flagType==="single"?1:Math.max(3,Math.min(10,Number(count)||3));
@@ -2416,7 +2426,7 @@ function generateFlagTargets(startNode,flagType,count) {
   Object.values(placeDataByNodeId||{}).forEach(record=>{
     const node=transportNodes.find(item=>item.id===record.nodeId);
     if(!node||node.id===startNode.id||!Number.isFinite(node.lat)||!Number.isFinite(node.lon))return;
-    (record.attractions||[]).filter(place=>place.missionEligible&&isYearRoundAttraction(place)).forEach(place=>{
+    (record.attractions||[]).filter(place=>place.missionEligible&&isYearRoundAttraction(place)&&isMissionDestinationEligiblePlace(place)).forEach(place=>{
       candidates.push({id:"visit:"+record.nodeId+":"+place.id,name:place.name,prefecture:node.prefecture,nodeId:node.id,nodeName:node.name,region:getFlagRegion(node.prefecture,node.region),lat:node.lat,lon:node.lon});
     });
   });
