@@ -97,50 +97,41 @@
       ],
       "direction": "out",
       "startOffsetMinutes": 0,
-      "intervalMinutes": 120
-    },
-    {
-      "id": "banetsusai-out-local-pref-2",
-      "routeId": "banetsusai",
-      "name": "会津若松駅発・郡山駅行（普通）",
-      "kind": "local",
-      "stops": [
-        "aizuwakamatsu-sta",
-        "inawashiro-sta",
-        "koriyama-sta"
-      ],
-      "direction": "out",
-      "startOffsetMinutes": 126,
-      "intervalMinutes": 120
+      "intervalMinutes": 120,
+      "departureTimes": [
+        "06:00",
+        "08:00",
+        "10:00",
+        "12:00",
+        "14:00",
+        "16:00",
+        "18:00",
+        "20:00"
+      ]
     },
     {
       "id": "banetsusai-back-local-pref-1",
       "routeId": "banetsusai",
-      "name": "郡山駅発・津川駅行（普通）",
+      "name": "郡山駅発・会津若松駅行（普通）",
       "kind": "local",
       "stops": [
         "koriyama-sta",
         "inawashiro-sta",
-        "aizuwakamatsu-sta",
-        "tsugawa-sta"
+        "aizuwakamatsu-sta"
       ],
       "direction": "back",
       "startOffsetMinutes": 0,
-      "intervalMinutes": 120
-    },
-    {
-      "id": "banetsusai-back-local-pref-2",
-      "routeId": "banetsusai",
-      "name": "津川駅発・新津駅行（普通）",
-      "kind": "local",
-      "stops": [
-        "tsugawa-sta",
-        "rail-1122624",
-        "niitsu-sta"
-      ],
-      "direction": "back",
-      "startOffsetMinutes": 142,
-      "intervalMinutes": 120
+      "intervalMinutes": 120,
+      "departureTimes": [
+        "06:00",
+        "08:00",
+        "10:00",
+        "12:00",
+        "14:00",
+        "16:00",
+        "18:00",
+        "20:00"
+      ]
     },
     {
       "id": "yahiko-out-local",
@@ -15049,7 +15040,17 @@
       ],
       "direction": "out",
       "intervalMinutes": 120,
-      "startOffsetMinutes": 15
+      "startOffsetMinutes": 15,
+      "departureTimes": [
+        "06:15",
+        "08:15",
+        "10:15",
+        "12:15",
+        "14:15",
+        "16:15",
+        "18:15",
+        "20:15"
+      ]
     },
     {
       "id": "shinetsu-banetsusai-gosen-back",
@@ -15063,7 +15064,17 @@
       ],
       "direction": "back",
       "intervalMinutes": 120,
-      "startOffsetMinutes": 15
+      "startOffsetMinutes": 15,
+      "departureTimes": [
+        "06:15",
+        "08:15",
+        "10:15",
+        "12:15",
+        "14:15",
+        "16:15",
+        "18:15",
+        "20:15"
+      ]
     },
     {
       "id": "iiyama-kawaguchi-tokamachi-out",
@@ -16052,6 +16063,61 @@
       "startOffsetMinutes": 360,
       "displayName": "ひたち",
       "boardCategory": "常磐線"
+    },
+    {
+      "id": "banetsusai-niitsu-tsugawa",
+      "routeId": "banetsusai",
+      "name": "新津駅発・津川駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "niitsu-sta",
+        "rail-1122624",
+        "tsugawa-sta"
+      ],
+      "direction": "out",
+      "departureTimes": [
+        "05:30",
+        "19:30",
+        "21:00"
+      ]
+    },
+    {
+      "id": "banetsusai-aizu-niitsu",
+      "routeId": "banetsusai",
+      "name": "会津若松駅発・新津駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "aizuwakamatsu-sta",
+        "tsugawa-sta",
+        "rail-1122624",
+        "niitsu-sta"
+      ],
+      "direction": "back",
+      "departureTimes": [
+        "06:00",
+        "08:00",
+        "10:00",
+        "12:00",
+        "14:00",
+        "16:00",
+        "18:00",
+        "20:00"
+      ]
+    },
+    {
+      "id": "banetsusai-aizu-tsugawa",
+      "routeId": "banetsusai",
+      "name": "会津若松駅発・津川駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "aizuwakamatsu-sta",
+        "tsugawa-sta"
+      ],
+      "direction": "back",
+      "departureTimes": [
+        "05:30",
+        "21:00"
+      ]
     }
   ],
   "routeSchedules": {
@@ -16141,7 +16207,7 @@
       "baseIntervalMinutes": 120,
       "serviceIds": [
         "banetsusai-out-local-pref-1",
-        "banetsusai-out-local-pref-2"
+        "banetsusai-niitsu-tsugawa"
       ],
       "serviceKinds": [
         "local"
@@ -16154,7 +16220,8 @@
       "baseIntervalMinutes": 120,
       "serviceIds": [
         "banetsusai-back-local-pref-1",
-        "banetsusai-back-local-pref-2"
+        "banetsusai-aizu-niitsu",
+        "banetsusai-aizu-tsugawa"
       ],
       "serviceKinds": [
         "local"
@@ -23867,6 +23934,30 @@
       ],
       "serviceKinds": [
         "limited-express"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "shinetsu-banetsusai-through_out": {
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "shinetsu-banetsusai-gosen-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "shinetsu-banetsusai-through_back": {
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "shinetsu-banetsusai-gosen-back"
+      ],
+      "serviceKinds": [
+        "local"
       ],
       "serviceModes": [
         "rail"
