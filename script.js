@@ -3253,18 +3253,19 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",m
   layer.appendChild(card);entry.card=card;entry.line=document.createElementNS("http://www.w3.org/2000/svg","line");entry.line.setAttribute("class","weather-callout-line");lines.appendChild(entry.line);entry.dot=document.createElementNS("http://www.w3.org/2000/svg","circle");entry.dot.setAttribute("r","4");entry.dot.setAttribute("class","weather-callout-dot"+(entry.weather.warning?" is-warning":""));lines.appendChild(entry.dot);
  });
  const update=()=>{
-  const view=map.viewBox.baseVal,rect=map.getBoundingClientRect(),wr=wrapper.getBoundingClientRect();if(!view.width||!view.height||!rect.width||!rect.height)return;
-  const scale=Math.min(rect.width/view.width,rect.height/view.height),ox=(rect.width-view.width*scale)/2,oy=(rect.height-view.height*scale)/2,placed=[],bounds={width:wrapper.clientWidth,height:wrapper.clientHeight};
+  const rect=map.getBoundingClientRect(),wr=wrapper.getBoundingClientRect(),matrix=map.getScreenCTM();if(!rect.width||!rect.height||!matrix)return;
+  const placed=[],bounds={width:wrapper.clientWidth,height:wrapper.clientHeight};
   const candidates=[];
   for(let radius=34;radius<=Math.max(bounds.width,bounds.height);radius+=28){
    for(let angle=0;angle<Math.PI*2;angle+=Math.PI/8)candidates.push([Math.cos(angle)*radius,Math.sin(angle)*radius]);
   }
-  entries.map(e=>({...e,ax:rect.left-wr.left+ox+(e.point.x-view.x)*scale,ay:rect.top-wr.top+oy+(e.point.y-view.y)*scale})).forEach(e=>{
+  const screenPoint=map.createSVGPoint();
+  entries.map(e=>{screenPoint.x=e.point.x;screenPoint.y=e.point.y;const client=screenPoint.matrixTransform(matrix);return {...e,ax:client.x-wr.left,ay:client.y-wr.top,clientX:client.x,clientY:client.y};}).forEach(e=>{
    const w=e.card.offsetWidth||100,h=e.card.offsetHeight||66;
-   const insideView=e.point.x>=view.x&&e.point.x<=view.x+view.width&&e.point.y>=view.y&&e.point.y<=view.y+view.height;
-   const mapLeft=rect.left-wr.left,mapTop=rect.top-wr.top;
-   const insideMap=e.ax>=mapLeft+6&&e.ay>=mapTop+6&&e.ax<=mapLeft+rect.width-6&&e.ay<=mapTop+rect.height-6;
-   if(!insideView||!insideMap||e.ax<8||e.ay<8||e.ax>bounds.width-8||e.ay>bounds.height-8){e.card.style.display="none";e.line.style.display="none";e.dot.style.display="none";return;}
+   const margin=7;
+   const insideMap=e.clientX>=rect.left+margin&&e.clientY>=rect.top+margin&&e.clientX<=rect.right-margin&&e.clientY<=rect.bottom-margin;
+   const insideWrapper=e.ax>=margin&&e.ay>=margin&&e.ax<=bounds.width-margin&&e.ay<=bounds.height-margin;
+   if(!insideMap||!insideWrapper){e.card.style.display="none";e.line.style.display="none";e.dot.style.display="none";return;}
    e.line.style.display="";e.dot.style.display="";let chosen=null,best=Infinity;
    candidates.forEach(([dx,dy])=>{const x=e.ax+dx,y=e.ay+dy;if(x<w/2+7||x>bounds.width-w/2-7||y<h/2+7||y>bounds.height-h/2-7)return;const box={left:x-w/2,right:x+w/2,top:y-h/2,bottom:y+h/2},overlap=placed.some(o=>box.left<o.right+14&&box.right>o.left-14&&box.top<o.bottom+14&&box.bottom>o.top-14),score=Math.hypot(dx,dy)+(Math.abs(dx)<20?8:0)+(Math.abs(dy)<20?8:0);if(!overlap&&score<best){chosen={x,y,box};best=score;}});
    if(!chosen){e.card.style.display="none";e.line.style.display="none";e.dot.style.display="none";return;}
