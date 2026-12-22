@@ -55,7 +55,11 @@ function buildScoreMissionCandidates(difficulty,startNode){
       const dishIds=new Set();
       Object.values(placeDataByNodeId||{}).forEach(record=>{
         if(!reachableNodeIds.has(record.nodeId))return;
-        (record.restaurants||[]).filter(restaurant=>restaurant.cuisine===cuisine).forEach(restaurant=>(restaurant.dishIds||[]).forEach(id=>dishIds.add(id)));
+        const foods=[
+          ...(record.restaurants||[]).map(item=>({cuisine:item.cuisine,dishIds:item.dishIds||[]})),
+          ...(record.attractions||[]).filter(item=>item.category==="食文化体験").map(item=>({cuisine:item.cuisine||dishCatalogById?.[item.dishId]?.cuisine,dishIds:[item.dishId]}))
+        ];
+        foods.filter(item=>item.cuisine===cuisine).forEach(item=>(item.dishIds||[]).forEach(id=>{if(id)dishIds.add(id);}));
       });
       if(dishIds.size>=3)candidates.push({type:"cuisine_visits",key:"cuisine:"+cuisine,target:cuisine,targetCount:3,title:"ジャンル「"+cuisine+"」の異なる料理を3種類味わう",description:"同じ料理が複数店舗にあっても1種類として数えます。"});
     });
@@ -121,7 +125,11 @@ function getScoreMissionProgress(mission){
   if(mission.type==="cuisine_visits"){
     const visitedIds=new Set(demoGame.scoreVisitedRestaurants||[]),dishIds=new Set();
     Object.values(placeDataByNodeId||{}).forEach(record=>{
-      (record.restaurants||[]).filter(restaurant=>restaurant.cuisine===mission.target&&visitedIds.has(record.nodeId+":"+restaurant.id)).forEach(restaurant=>(restaurant.dishIds||[]).forEach(id=>dishIds.add(id)));
+      const foods=[
+        ...(record.restaurants||[]).map(item=>({id:item.id,cuisine:item.cuisine,dishIds:item.dishIds||[]})),
+        ...(record.attractions||[]).filter(item=>item.category==="食文化体験").map(item=>({id:item.id,cuisine:item.cuisine||dishCatalogById?.[item.dishId]?.cuisine,dishIds:[item.dishId]}))
+      ];
+      foods.filter(item=>item.cuisine===mission.target&&visitedIds.has(record.nodeId+":"+item.id)).forEach(item=>(item.dishIds||[]).forEach(id=>{if(id)dishIds.add(id);}));
     });
     return dishIds.size;
   }
