@@ -3143,23 +3143,37 @@ function stableGameHash(value){
  for(let i=0;i<text.length;i++){hash^=text.charCodeAt(i);hash=Math.imul(hash,16777619);}
  return hash>>>0;
 }
+function getWeatherAreaForNode(node){
+ if(!node)return {prefecture:"",area:"全域",key:"全国",label:"全国"};
+ const prefecture=node.prefecture||"全国",city=String(node.city||""),name=String(node.name||""),lat=Number(node.lat),lon=Number(node.lon);
+ let area="全域";
+ if(prefecture==="北海道")area=lat&&lat<42.7?"道南":lat&&lat>=44.5?"道北":lon&&lon>=143?"道東":"道央";
+ else if(prefecture==="新潟県")area=/佐渡/.test(city+name)?"佐渡":/上越市|妙高市|糸魚川市/.test(city)?"上越":/長岡市|三条市|柏崎市|小千谷市|魚沼市|南魚沼市|十日町市|見附市|燕市|加茂市|湯沢町|津南町|刈羽村|出雲崎町/.test(city)?"中越":"下越";
+ else if(prefecture==="沖縄県")area=lon&&lon<125?"八重山":lon&&lon<126?"宮古":lat&&lat>=26.5?"本島北部":"本島中南部";
+ else if(prefecture==="東京都")area=lat&&lat<30?"小笠原":lat&&lat<35?"伊豆諸島":/区/.test(city)?"23区":"多摩";
+ else if(prefecture==="鹿児島県")area=lat&&lat<29?"奄美":lat&&lat<31.2?"種子島・屋久島":lon&&lon>130.55?"大隅":"薩摩";
+ else if(prefecture==="長野県")area=/長野市|飯山市|中野市|須坂市|千曲市|山ノ内町|野沢温泉村|木島平村|信濃町|飯綱町/.test(city)?"北信":/上田市|小諸市|佐久市|東御市|軽井沢町|御代田町|立科町/.test(city)?"東信":/松本市|安曇野市|大町市|塩尻市|白馬村|小谷村|池田町/.test(city)?"中信":"南信";
+ else if(prefecture==="福島県")area=/会津若松市|喜多方市|会津|南会津町/.test(city)?"会津":/いわき市|相馬市|南相馬市|双葉郡|相馬郡/.test(city)?"浜通り":"中通り";
+ else if(prefecture==="静岡県")area=/下田市|伊東市|熱海市|伊豆市|伊豆の国市|東伊豆町|河津町|南伊豆町|松崎町|西伊豆町/.test(city)?"伊豆":/浜松市|磐田市|掛川市|袋井市|湖西市|菊川市|御前崎市/.test(city)?"西部":/静岡市|焼津市|藤枝市|島田市|牧之原市|川根本町/.test(city)?"中部":"東部";
+ else if(prefecture==="兵庫県")area=/豊岡市|養父市|朝来市|香美町|新温泉町/.test(city)?"但馬":/姫路市|明石市|加古川市|高砂市|播磨町|稲美町|赤穂市|相生市|たつの市/.test(city)?"播磨":/丹波市|丹波篠山市/.test(city)?"丹波":/淡路市|洲本市|南あわじ市/.test(city)?"淡路":"摂津";
+ const key=prefecture+"::"+area;
+ return {prefecture,area,key,label:prefecture+"・"+area};
+}
 function getWeatherForRegion(region,dateKey=gameDateKey(),minute=demoGame.minutes){
  const date=new Date(dateKey+"T00:00:00Z"),month=date.getUTCMonth()+1,key=String(region||"全国");
- const northern=/北海道|東北/.test(key),snowRegion=/北海道|東北|北陸|甲信越/.test(key),southern=/九州|沖縄|四国/.test(key);
+ const snowRegion=/北海道|青森県|岩手県|秋田県|山形県|新潟県|富山県|石川県|福井県|長野県/.test(key);
  const roll=stableGameHash(dateKey+"|"+key+"|weather")%100;
  let condition="sunny";
  if(month===12||month<=2){
-  if(snowRegion&&roll<(/北海道/.test(key)?48:/東北/.test(key)?34:24))condition=roll<(/北海道/.test(key)?17:/東北/.test(key)?12:8)?"heavySnow":"snow";
+  const snowChance=/北海道/.test(key)?48:/東北|青森県|岩手県|秋田県|山形県/.test(key)?34:snowRegion?26:0;
+  if(snowRegion&&roll<snowChance)condition=roll<Math.floor(snowChance*.38)?"heavySnow":"snow";
   else if(roll<38)condition="cloudy";else if(roll<52)condition="rain";
- }else if(month>=6&&month<=8){
-  if(roll<7)condition="heavyRain";else if(roll<28)condition="rain";else if(roll<56)condition="cloudy";
- }else{
-  if(roll<4)condition="heavyRain";else if(roll<22)condition="rain";else if(roll<48)condition="cloudy";
- }
- const base=month>=6&&month<=8?27:month>=3&&month<=5?16:month>=9&&month<=11?18:4;
- const offset=/北海道/.test(key)?-7:/東北/.test(key)?-3:/北陸|甲信越/.test(key)?-2:/九州/.test(key)?2:/沖縄/.test(key)?4:southern?1:0;
- const hour=Math.floor((Number(minute)||0)/60)%24;
- const diurnal=hour>=11&&hour<=15?2:hour>=6&&hour<=9?0:hour>=17&&hour<=20?-1:-3;
+ }else if(month>=6&&month<=8){if(roll<7)condition="heavyRain";else if(roll<28)condition="rain";else if(roll<56)condition="cloudy";}
+ else{if(roll<4)condition="heavyRain";else if(roll<22)condition="rain";else if(roll<48)condition="cloudy";}
+ const base=month>=6&&month<=8?27:month>=3&&month<=5?16:month>=9&&month<=11?18:4,area=key.split("::")[1]||"";
+ let offset=/北海道/.test(key)?-7:/青森県|岩手県|秋田県/.test(key)?-4:/東北|山形県|宮城県|福島県/.test(key)?-3:/新潟県|北陸|長野県|甲信越/.test(key)?-2:/九州/.test(key)?2:/沖縄県|沖縄/.test(key)?4:/四国/.test(key)?1:0;
+ if(area==="道東"||area==="道北")offset--;if(["佐渡","伊豆諸島","奄美","八重山","小笠原"].includes(area))offset++;
+ const hour=Math.floor((Number(minute)||0)/60)%24,diurnal=hour>=11&&hour<=15?2:hour>=6&&hour<=9?0:hour>=17&&hour<=20?-1:-3;
  const weatherOffset=condition==="rain"||condition==="heavyRain"?-2:condition==="snow"||condition==="heavySnow"?-4:condition==="cloudy"?-1:0;
  return {region:key,dateKey,condition,temperature:Math.round(base+offset+diurnal+weatherOffset)};
 }
@@ -3168,15 +3182,21 @@ function weatherConditionLabel(condition,english=false){
  return labels[condition]||labels.sunny;
 }
 function weatherConditionIcon(condition){return ({sunny:"☀",cloudy:"☁",rain:"🌧",heavyRain:"⛈",snow:"🌨",heavySnow:"❄"})[condition]||"☀";}
-function renderNationalWeather(){
+async function renderNationalWeather(){
+ await transportNodesReady;
  const english=state.language==="en";
- const regionNamesEn={北海道:"Hokkaido",東北:"Tohoku",関東:"Kanto",北陸:"Hokuriku",中部:"Chubu",近畿:"Kinki",中国:"Chugoku",四国:"Shikoku",九州:"Kyushu",沖縄:"Okinawa"};
- const cards=regions.map(region=>{
-  const weather=getWeatherForRegion(region.name,gameDateKey(),demoGame.minutes);
-  const theme="weather-"+weather.condition;
-  return '<article class="national-weather-card '+theme+'"><div class="national-weather-card-head"><h2>'+escapeGameText(english?(regionNamesEn[region.name]||region.name):region.name)+'</h2><span>'+region.prefectures.length+(english?" prefectures":"都道府県")+'</span></div><div class="national-weather-main"><span>'+weatherConditionIcon(weather.condition)+'</span><strong>'+weather.temperature+'°C</strong></div><p>'+weatherConditionLabel(weather.condition,english)+'</p><small>'+escapeGameText(region.prefectures.join("・"))+'</small></article>';
+ const enPref={北海道:"Hokkaido",青森県:"Aomori",岩手県:"Iwate",宮城県:"Miyagi",秋田県:"Akita",山形県:"Yamagata",福島県:"Fukushima",茨城県:"Ibaraki",栃木県:"Tochigi",群馬県:"Gunma",埼玉県:"Saitama",千葉県:"Chiba",東京都:"Tokyo",神奈川県:"Kanagawa",新潟県:"Niigata",富山県:"Toyama",石川県:"Ishikawa",福井県:"Fukui",山梨県:"Yamanashi",長野県:"Nagano",岐阜県:"Gifu",静岡県:"Shizuoka",愛知県:"Aichi",三重県:"Mie",滋賀県:"Shiga",京都府:"Kyoto",大阪府:"Osaka",兵庫県:"Hyogo",奈良県:"Nara",和歌山県:"Wakayama",鳥取県:"Tottori",島根県:"Shimane",岡山県:"Okayama",広島県:"Hiroshima",山口県:"Yamaguchi",徳島県:"Tokushima",香川県:"Kagawa",愛媛県:"Ehime",高知県:"Kochi",福岡県:"Fukuoka",佐賀県:"Saga",長崎県:"Nagasaki",熊本県:"Kumamoto",大分県:"Oita",宮崎県:"Miyazaki",鹿児島県:"Kagoshima",沖縄県:"Okinawa"};
+ const enArea={"全域":"All areas","道央":"Central Hokkaido","道南":"Southern Hokkaido","道北":"Northern Hokkaido","道東":"Eastern Hokkaido","上越":"Joetsu","中越":"Chuetsu","下越":"Kaetsu","佐渡":"Sado","本島北部":"Northern Okinawa","本島中南部":"Central & Southern Okinawa","宮古":"Miyako","八重山":"Yaeyama","23区":"Tokyo 23 wards","多摩":"Tama","伊豆諸島":"Izu Islands","小笠原":"Ogasawara","薩摩":"Satsuma","大隅":"Osumi","種子島・屋久島":"Tanegashima & Yakushima","奄美":"Amami","北信":"Hokushin","東信":"Toshin","中信":"Chushin","南信":"Nanshin","会津":"Aizu","中通り":"Nakadori","浜通り":"Hamadori","伊豆":"Izu","東部":"Eastern Shizuoka","中部":"Central Shizuoka","西部":"Western Shizuoka","但馬":"Tajima","播磨":"Harima","丹波":"Tanba","摂津":"Settsu","淡路":"Awaji"};
+ const prefectures=regions.flatMap(region=>region.prefectures);
+ const cards=prefectures.map(prefecture=>{
+  const areaMap=new Map();
+  transportNodes.filter(node=>node.prefecture===prefecture).forEach(node=>{const area=getWeatherAreaForNode(node);areaMap.set(area.key,area);});
+  if(!areaMap.size)areaMap.set(prefecture+"::全域",{prefecture,area:"全域",key:prefecture+"::全域"});
+  const areas=[...areaMap.values()].sort((x,y)=>x.area.localeCompare(y.area,"ja"));
+  const rows=areas.map(area=>{const weather=getWeatherForRegion(area.key,gameDateKey(),demoGame.minutes);return '<div class="national-weather-area weather-'+weather.condition+'"><div class="national-weather-area-name">'+escapeGameText(english?(enArea[area.area]||area.area):area.area)+'</div><span class="national-weather-area-icon">'+weatherConditionIcon(weather.condition)+'</span><strong>'+weather.temperature+'°C</strong><small>'+weatherConditionLabel(weather.condition,english)+'</small></div>';}).join("");
+  return '<section class="national-weather-prefecture"><header><h2>'+escapeGameText(english?(enPref[prefecture]||prefecture):prefecture)+'</h2><span>'+areas.length+(english?" areas":"地域")+'</span></header><div class="national-weather-areas">'+rows+'</div></section>';
  }).join("");
- renderGameFrame(english?"National Weather":"全国の天気",'<div class="national-weather-intro"><span class="game-eyebrow">JAPAN · 10 REGIONS</span><p>'+(english?"Weather and estimated temperature for all regions on the current in-game date.":"ゲーム内の現在日付における、全国10地方の天気と気温です。")+'</p><strong>'+gameDateLabel()+'</strong></div><div class="national-weather-grid">'+cards+'</div><p class="national-weather-note">'+(english?"※ Simulated in-game weather, not real-time observations or forecasts.":"※ ゲーム内で生成されたシミュレーションです。現実の観測値・天気予報ではありません。")+'</p>',english?"Back to Hub":"拠点に戻る",renderStationScreen);
+ renderGameFrame(english?"National Weather":"全国の天気",'<div class="national-weather-intro"><span class="game-eyebrow">JAPAN · 47 PREFECTURES</span><p>'+(english?"Weather and estimated temperature by prefecture and local area on the current in-game date.":"ゲーム内の現在日付における、47都道府県・地域別の天気と気温です。")+'</p><strong>'+gameDateLabel()+'</strong></div><div class="national-weather-prefecture-grid">'+cards+'</div><p class="national-weather-note">'+(english?"※ Simulated in-game weather, not real-time observations or forecasts. Transport disruption checks use the weather area of each route stop.":"※ ゲーム内で生成されたシミュレーションです。現実の観測値・天気予報ではありません。交通機関の遅延・運休判定にも各停車地の地域別天気を使用します。")+'</p>',english?"Back to Hub":"拠点に戻る",renderStationScreen);
 }
 let transportRouteLookupCache=null,transportNodeLookupCache=null;
 const transportDisruptionCache=new Map();
@@ -3193,8 +3213,8 @@ function getServiceDisruption(service,dateKey=gameDateKey()){
  const mode=serviceMode(service),routeKey=service.routeId||service.id,cacheKey=dateKey+"|"+routeKey+"|"+mode;
  if(transportDisruptionCache.has(cacheKey))return transportDisruptionCache.get(cacheKey);
  const route=getTransportRouteById(service.routeId),routeStops=route?.stops?.length?route.stops:service.stops||[];
- const routeRegions=[...new Set(routeStops.map(id=>getTransportNodeById(id)?.region).filter(Boolean))];
- if(!routeRegions.length)routeRegions.push(getTransportNodeById(service.stops?.[0])?.region||"全国");
+ const routeRegions=[...new Set(routeStops.map(id=>{const node=getTransportNodeById(id);return node?getWeatherAreaForNode(node).key:null;}).filter(Boolean))];
+ if(!routeRegions.length){const firstNode=getTransportNodeById(service.stops?.[0]);routeRegions.push(firstNode?getWeatherAreaForNode(firstNode).key:"全国");}
  const severity={sunny:0,cloudy:1,rain:2,snow:2,heavyRain:3,heavySnow:4};
  const weather=routeRegions.map(region=>getWeatherForRegion(region,dateKey,0)).sort((a,b)=>(severity[b.condition]||0)-(severity[a.condition]||0))[0];
  const region=weather.region||routeRegions[0];
@@ -3238,12 +3258,12 @@ function recordCurrentEnvironmentEvents(node){
  if(!node)return false;
  if(!Array.isArray(demoGame.loggedEnvironmentEventKeys))demoGame.loggedEnvironmentEventKeys=[];
  let changed=false;
- const dateKey=gameDateKey(),weather=getWeatherForRegion(node.region,dateKey);
+ const dateKey=gameDateKey(),weatherArea=getWeatherAreaForNode(node),weather=getWeatherForRegion(weatherArea.key,dateKey);
  if(["rain","heavyRain","snow","heavySnow"].includes(weather.condition)){
-  const key="weather:"+dateKey+":"+node.region;
+  const key="weather:"+dateKey+":"+weatherArea.key;
   if(!demoGame.loggedEnvironmentEventKeys.includes(key)){
    demoGame.loggedEnvironmentEventKeys.push(key);
-   recordTravelLog("event",{title:"天候",detail:node.region+"："+weatherConditionLabel(weather.condition),eventType:"weather"});
+   recordTravelLog("event",{title:"天候",detail:weatherArea.label+"："+weatherConditionLabel(weather.condition),eventType:"weather"});
    changed=true;
   }
  }
