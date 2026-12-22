@@ -2759,21 +2759,32 @@ function getTransportServiceRunsForDay(service,dayStart) {
  transportTimetableDayCache.set(cacheKey,runs);
  return runs;
 }
+const transportTimetableEventDayCache = new Map();
+function getTransportTimetableEventsForDay(dayStart) {
+ if(transportTimetableEventDayCache.has(dayStart))return transportTimetableEventDayCache.get(dayStart);
+ const events=[];
+ for(const service of transportServices){
+  for(const run of getTransportServiceRunsForDay(service,dayStart)){
+   run.stops.forEach((stop,index)=>{
+    if(index>0)events.push({type:"arrival",time:stop.arrival,service,runId:run.id,nodeId:stop.nodeId,stopIndex:index});
+    if(index<run.stops.length-1)events.push({type:"departure",time:stop.departure,service,runId:run.id,nodeId:stop.nodeId,stopIndex:index});
+   });
+  }
+ }
+ events.sort((a,b)=>a.time-b.time||a.runId.localeCompare(b.runId));
+ transportTimetableEventDayCache.set(dayStart,events);
+ return events;
+}
 function getTransportTimetableEventsBetween(startMinutes,endMinutes) {
  const events=[];
  if(!Number.isFinite(startMinutes)||!Number.isFinite(endMinutes)||endMinutes<=startMinutes)return events;
  const firstDay=Math.floor(startMinutes/1440)*1440,lastDay=Math.floor(endMinutes/1440)*1440;
  for(let day=firstDay;day<=lastDay;day+=1440){
-  for(const service of transportServices){
-   for(const run of getTransportServiceRunsForDay(service,day)){
-    run.stops.forEach((stop,index)=>{
-     if(stop.arrival>startMinutes&&stop.arrival<=endMinutes)events.push({type:"arrival",time:stop.arrival,service,runId:run.id,nodeId:stop.nodeId,stopIndex:index});
-     if(index<run.stops.length-1&&stop.departure>startMinutes&&stop.departure<=endMinutes)events.push({type:"departure",time:stop.departure,service,runId:run.id,nodeId:stop.nodeId,stopIndex:index});
-    });
-   }
+  for(const event of getTransportTimetableEventsForDay(day)){
+   if(event.time>startMinutes&&event.time<=endMinutes)events.push(event);
   }
  }
- return events.sort((a,b)=>a.time-b.time||a.runId.localeCompare(b.runId));
+ return events;
 }
 function getNextDeparture(service,fromIndex,nowMinutes,dayEnd=null) {
  const dayStart=Math.floor(nowMinutes/1440)*1440;
