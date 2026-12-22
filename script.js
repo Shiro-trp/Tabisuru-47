@@ -3152,10 +3152,10 @@ function getWeatherForRegion(region,dateKey=gameDateKey(),minute=demoGame.minute
  }else{
   if(roll<4)condition="heavyRain";else if(roll<22)condition="rain";else if(roll<48)condition="cloudy";
  }
- const base=month>=6&&month<=8?28:month>=3&&month<=5?16:month>=9&&month<=11?18:5;
- const offset=/北海道/.test(key)?-8:/東北/.test(key)?-4:/北陸|甲信越/.test(key)?-2:/九州/.test(key)?2:/沖縄/.test(key)?9:southern?1:0;
+ const base=month>=6&&month<=8?27:month>=3&&month<=5?16:month>=9&&month<=11?18:4;
+ const offset=/北海道/.test(key)?-7:/東北/.test(key)?-3:/北陸|甲信越/.test(key)?-2:/九州/.test(key)?2:/沖縄/.test(key)?4:southern?1:0;
  const hour=Math.floor((Number(minute)||0)/60)%24;
- const diurnal=hour>=11&&hour<=15?3:hour>=6&&hour<=9?0:hour>=17&&hour<=20?-1:-4;
+ const diurnal=hour>=11&&hour<=15?2:hour>=6&&hour<=9?0:hour>=17&&hour<=20?-1:-3;
  const weatherOffset=condition==="rain"||condition==="heavyRain"?-2:condition==="snow"||condition==="heavySnow"?-4:condition==="cloudy"?-1:0;
  return {region:key,dateKey,condition,temperature:Math.round(base+offset+diurnal+weatherOffset)};
 }
