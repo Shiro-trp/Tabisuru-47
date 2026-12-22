@@ -2843,11 +2843,16 @@ function getTransportServiceRunsForDay(service,dayStart) {
    const minute=parts[0]*60+parts[1];
    if(minute<0||minute>1440||minute>endMinute)continue;
    const departure=dayStart+minute+offset;
-   if(departure<=last)starts.push(departure);
+   const windows=Array.isArray(service.operatingTimeWindows)?service.operatingTimeWindows:[];
+   const inWindow=!windows.length||windows.some(window=>departure-dayStart>=Number(window.start)&&departure-dayStart<=Number(window.end));
+   if(departure<=last&&inWindow)starts.push(departure);
   }
  }else if(Number.isFinite(interval)&&interval>0&&last>=dayStart){
   const first=dayStart+serviceStartMinute(service)+offset;
-  for(let departure=first;departure<=last;departure+=interval)starts.push(departure);
+  for(let departure=first;departure<=last;departure+=interval){
+   const windows=Array.isArray(service.operatingTimeWindows)?service.operatingTimeWindows:[];
+   if(!windows.length||windows.some(window=>departure-dayStart>=Number(window.start)&&departure-dayStart<=Number(window.end)))starts.push(departure);
+  }
  }
  const uniqueStarts=[...new Set(starts)].sort((a,b)=>a-b);
  let runs=uniqueStarts.map(originDeparture=>({
@@ -3147,7 +3152,28 @@ function splitLongLocalService(service) {
     const elapsed=Math.round((distances[start]-distances[0])*1.12/serviceSpeedMultiplier(service)+(start)*3);
     segments.push({...service,id:service.id+"-section-"+part,scheduleId:service.scheduleId||service.id,startOffsetMinutes:(Number(service.startOffsetMinutes)||0)+elapsed,stops:segmentStops,name:fromName+"駅発・"+toName+"駅行（"+serviceKindLabel(service.kind,service)+"）"});
   }
-  return segments.length>1?segments:[service];
+  if(segments.length<=1)return [service];
+  const shortWindows=[{start:300,end:420},{start:1260,end:1499}];
+  const shortTurns=[];
+  segments.forEach((segment,segmentIndex)=>{
+    const segmentNodes=(segment.stops||[]).map(id=>transportNodes.find(node=>node.id===id));
+    if(segmentNodes.length<3||segmentNodes.some(node=>!node))return;
+    const distances=[0];
+    for(let i=1;i<segmentNodes.length;i++)distances[i]=distances[i-1]+distanceKm(segmentNodes[i-1],segmentNodes[i]);
+    const total=distances[distances.length-1];
+    if(total<60)return;
+    const candidates=[];
+    for(let i=1;i<segmentNodes.length-1;i++)if(distances[i]>=25&&total-distances[i]>=25)candidates.push(i);
+    if(!candidates.length)return;
+    const cut=candidates.reduce((best,index)=>Math.abs(distances[index]-total/2)<Math.abs(distances[best]-total/2)?index:best,candidates[0]);
+    [[0,cut,"a"],[cut,segmentNodes.length-1,"b"]].forEach(([from,to,suffix])=>{
+      const stops=segment.stops.slice(from,to+1);
+      if(stops.length<2)return;
+      const fromName=segmentNodes[from].name.replace(/駅$/,""),toName=segmentNodes[to].name.replace(/駅$/,"");
+      shortTurns.push({...segment,id:segment.id+"-short-"+suffix,startOffsetMinutes:0,operatingTimeWindows:shortWindows,stops,name:fromName+"駅発・"+toName+"駅行（早朝・深夜区間）"});
+    });
+  });
+  return [...segments,...shortTurns];
 }
 
 function stableGameHash(value){
