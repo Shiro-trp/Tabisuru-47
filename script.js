@@ -4267,9 +4267,10 @@ function getJapaneseHolidayName(date){
  if(m===3&&d===spring)return "春分の日";
  if(m===9&&d===autumn)return "秋分の日";
  if(weekday===1){
-  const previous=new Date(Date.UTC(y,m-1,d-1)),pm=previous.getUTCMonth()+1,pd=previous.getUTCDate();
-  if(fixed[pm+"-"+pd]||(pm===1&&pd===nthMonday(1,2))||(pm===7&&pd===nthMonday(7,3))||(pm===9&&pd===nthMonday(9,3))||(pm===10&&pd===nthMonday(10,2)))return "振替休日";
+  const previous=new Date(Date.UTC(y,m-1,d-1));
+  if(getJapaneseHolidayName(previous))return "振替休日";
  }
+ if(isJapanesePublicHoliday(date))return "祝日";
  return "";
 }
 function getPlaceWeatherImpact(place){
@@ -4292,7 +4293,8 @@ function getPlaceOpeningStatus(place) {
   return {available:false,label,waitMinutes:0};
  }
  const weekday=arrivalDate.getUTCDay(),holiday=getJapaneseHolidayName(arrivalDate),closedDays=place.closedWeekdays||place.weeklyClosedDays||[];
- if(Array.isArray(closedDays)&&closedDays.includes(weekday)&&!(holiday&&place.openOnHolidays))return {available:false,label:"本日は定休日です"+(holiday?"（"+holiday+"）":""),waitMinutes:0};
+ const hasHolidayHours=!!(holiday&&place.holidayHours&&typeof place.holidayHours==="object");
+ if(Array.isArray(closedDays)&&closedDays.includes(weekday)&&!hasHolidayHours&&!(holiday&&place.openOnHolidays))return {available:false,label:"本日は定休日です"+(holiday?"（"+holiday+"）":""),waitMinutes:0};
  const weekly=place.weeklyOpeningHours||place.weekdayOpeningHours;
  let schedule=weekly&&typeof weekly==="object"?(weekly[String(weekday)]||weekly[["sun","mon","tue","wed","thu","fri","sat"][weekday]]):null;
  if(holiday&&place.holidayHours&&typeof place.holidayHours==="object")schedule=place.holidayHours;
