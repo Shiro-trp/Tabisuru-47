@@ -1400,6 +1400,7 @@ async function renderGamePlaceholder() {
   demoGame.mode = state.mode;
   demoGame.difficulty = state.settings.difficulty;
   demoGame.visitedPlaces = [];
+  demoGame.travelLog = [];
   demoGame.stampRally = { prefectures: [], rewards: [], sheets: [] };
   demoGame.horseRacing = null; demoGame.horseRaceNumber = 0; demoGame.lastLotteryResult = null;
   demoGame.stampNotice = null;
@@ -1602,6 +1603,13 @@ const demoGame = {
   mission: "新潟県内の観光地を1か所訪問する"
 };
 
+function recordTravelLog(type,details={}){
+ if(!Array.isArray(demoGame.travelLog))demoGame.travelLog=[];
+ const entry={id:"travel-log-"+Date.now()+"-"+demoGame.travelLog.length,type,date:gameDateKey(),time:gameTime(),minute:demoGame.minutes,nodeId:demoGame.station?.id||null,...details};
+ demoGame.travelLog.push(entry);
+ if(demoGame.travelLog.length>1000)demoGame.travelLog=demoGame.travelLog.slice(-1000);
+ return entry;
+}
 function saveCompletedTravelRecord(extra={}) {
   const modeLabel=modeNames()[state.mode]||"旅行";
   const startedAt=state.mode==="flag"?Number(demoGame.flagStartedAtMinutes):Number(demoGame.scoreStartedAt);
@@ -1620,6 +1628,13 @@ function saveCompletedTravelRecord(extra={}) {
     visitedCount:(demoGame.visitedPlaces||[]).length,
     visitedPlaces:(demoGame.visitedPlaces||[]).slice(),
     visitedStations:(state.mode==="score"&&Array.isArray(demoGame.scoreVisitedStations)?demoGame.scoreVisitedStations:[demoGame.startNodeId,demoGame.station?.id].filter(Boolean)).slice(),
+    travelLog:(demoGame.travelLog||[]).map(item=>({...item})),
+    travelDays:[...new Set((demoGame.travelLog||[]).map(item=>item.date).filter(Boolean))],
+    transportHistory:(demoGame.travelLog||[]).filter(item=>item.type==="transport"||item.type==="taxi").map(item=>({...item})),
+    foodHistory:(demoGame.travelLog||[]).filter(item=>item.type==="meal").map(item=>({...item})),
+    lodgingHistory:(demoGame.travelLog||[]).filter(item=>item.type==="lodging").map(item=>({...item})),
+    eventHistory:(demoGame.travelLog||[]).filter(item=>item.type==="event").map(item=>({...item})),
+    totalDistanceKm:(demoGame.travelLog||[]).reduce((sum,item)=>sum+(Number(item.distanceKm)||0),0),
     settings:{...state.settings},
     ...extra
   };
@@ -2289,6 +2304,7 @@ function renderTaxiScreen() {
     if(state.mode==="flag")demoGame.flagTransportCost=(demoGame.flagTransportCost||0)+item.fare;
     advanceGame(item.minutes,{travelMinutes:item.minutes,distanceKm:item.km});
     const n=item.node;demoGame.station={id:n.id,name:n.name,prefecture:n.prefecture,city:n.city,region:n.region,type:n.type==="station"?"駅":n.type==="airport"?"空港":n.type==="destination"?"観光拠点":"港",lines:n.lines||[],walkAreas:n.walkAreas||[],nearbyPlaces:n.nearbyPlaces||[],spots:n.spots||[]};
+    recordTravelLog("taxi",{fromNodeId:current.id,fromName:current.name,toNodeId:n.id,toName:n.name,mode:"taxi",fare:item.fare,distanceKm:item.km,rideMinutes:item.minutes,elapsedMinutes:item.minutes});
     checkStampRallyArrival(n.id);
     const clearedMissions=recordScoreStationVisit(n);
     demoGame.lastTaxi={from:current.name,to:n.name,km:item.km,fare:item.fare,minutes:item.minutes};saveCurrentTrip();
@@ -2338,27 +2354,25 @@ function renderRestResult(option,recovered,returnToTown) {
 }
 
 function renderMissionPanel() {
-  const visitedCount=(demoGame.visitedPlaces||[]).length;
-  const elapsedDays=Math.floor(demoGame.minutes/1440)+1;
-  const isFree=state.mode==="free";
-  const modeLabel=modeNames()[state.mode]||"旅行";
-  let purpose=isFree
-    ? '<p>目的地・旅行日数の制限はありません。好きな場所へ自由に旅を続けられます。</p>'
-    : '<p class="muted">このモードの目標・達成条件は、専用ルールの実装時に表示されます。</p>';
-  if(state.mode==="score"){
-    purpose='<p>制限時間内に観光地・目的地・ミッションを達成してスコアを伸ばそう。</p><p>現在のスコア：<strong>'+(demoGame.score||0).toLocaleString("ja-JP")+' pt</strong></p>';
-  }
-  if(state.mode==="flag") {
-    const targets=demoGame.flagTargets||[];
-    const current=targets[demoGame.flagTargetIndex||0];
+  const visitedCount=(demoGame.visitedPlaces||[]).length,elapsedDays=Math.floor(demoGame.minutes/1440)+1;
+  const modeLabel=modeNames()[state.mode]||"旅行",log=Array.isArray(demoGame.travelLog)?demoGame.travelLog:[];
+  const transportCount=log.filter(item=>item.type==="transport"||item.type==="taxi").length;
+  const mealCount=log.filter(item=>item.type==="meal").length,lodgingCount=log.filter(item=>item.type==="lodging").length;
+  const totalDistance=log.reduce((sum,item)=>sum+(Number(item.distanceKm)||0),0);
+  let purpose=state.mode==="free"?'<p>目的地・旅行日数の制限はありません。好きな場所へ自由に旅を続けられます。</p>':'<p class="muted">このモードの目標・達成条件は、専用ルールの実装時に表示されます。</p>';
+  if(state.mode==="score")purpose='<p>制限時間内に観光地・目的地・ミッションを達成してスコアを伸ばそう。</p><p>現在のスコア：<strong>'+(demoGame.score||0).toLocaleString("ja-JP")+' pt</strong></p>';
+  if(state.mode==="flag"){
     const flagElapsed=Math.max(0,demoGame.minutes-(Number(demoGame.flagStartedAtMinutes)||6*60));
-    purpose='<p>設定された目的地をすべて訪問しよう。訪問する順番は自由です。目的地一覧と達成状況は拠点画面で確認できます。</p>'+
-      '<p class="muted">経過時間：'+Math.floor(flagElapsed/60)+'時間'+(flagElapsed%60)+'分 ／ 交通費：¥'+(demoGame.flagTransportCost||0).toLocaleString("ja-JP")+'</p>';
+    purpose='<p>設定された目的地をすべて訪問しよう。訪問する順番は自由です。目的地一覧と達成状況は拠点画面で確認できます。</p><p class="muted">経過時間：'+Math.floor(flagElapsed/60)+'時間'+(flagElapsed%60)+'分 ／ 交通費：¥'+(demoGame.flagTransportCost||0).toLocaleString("ja-JP")+'</p>';
   }
-  const lastVisit=demoGame.lastVisitedPlace
-    ? '<p>直近の観光：<strong>'+escapeGameText(demoGame.lastVisitedPlace)+'</strong></p>'
-    : '<p class="muted">観光地への訪問記録はまだありません。</p>';
-  renderGameFrame("旅の記録",'<div class="game-panel mission-panel"><span class="mission-tag">'+escapeGameText(modeLabel)+'</span><h2>'+gameIcon("target",22)+' 旅の進行状況</h2>'+purpose+'<div class="travel-status"><div><span>旅行日数</span><strong>'+elapsedDays+'日目</strong></div><div><span>訪問した観光地</span><strong>'+visitedCount+'か所</strong></div><div><span>現在地</span><strong>'+escapeGameText(demoGame.station.name)+'</strong></div></div>'+lastVisit+'<button class="game-main-button" id="mission-map">全国マップを見る</button></div>');
+  const lastVisit=demoGame.lastVisitedPlace?'<p>直近の観光：<strong>'+escapeGameText(demoGame.lastVisitedPlace)+'</strong></p>':'<p class="muted">観光地への訪問記録はまだありません。</p>';
+  const recent=log.slice(-5).reverse().map(item=>{
+    const title=item.type==="transport"||item.type==="taxi"?item.fromName+" → "+item.toName:item.type==="attraction"?item.placeName:item.type==="meal"?item.restaurant+"："+item.dish:item.type==="lodging"?item.placeName:item.title||item.detail||"イベント";
+    const tag=({transport:"交通",taxi:"タクシー",attraction:"観光",meal:"食事",lodging:"宿泊",event:"イベント"})[item.type]||"記録";
+    return '<div class="travel-log-row"><span>'+escapeGameText(tag)+'</span><div><strong>'+escapeGameText(title||"")+'</strong><small>'+escapeGameText(item.date||"")+' '+escapeGameText(item.time||"")+'</small></div></div>';
+  }).join("");
+  const logPanel='<section class="travel-log-summary"><h3>旅の記録</h3><div class="travel-log-stats"><div><strong>'+transportCount+'</strong><span>移動</span></div><div><strong>'+mealCount+'</strong><span>食事</span></div><div><strong>'+lodgingCount+'</strong><span>宿泊</span></div><div><strong>'+totalDistance.toFixed(1)+'km</strong><span>移動距離</span></div></div>'+(recent?'<div class="travel-log-recent">'+recent+'</div>':'<p class="muted">旅の記録はまだありません。</p>')+'</section>';
+  renderGameFrame("旅の記録",'<div class="game-panel mission-panel"><span class="mission-tag">'+escapeGameText(modeLabel)+'</span><h2>'+gameIcon("target",22)+' 旅の進行状況</h2>'+purpose+'<div class="travel-status"><div><span>旅行日数</span><strong>'+elapsedDays+'日目</strong></div><div><span>訪問した観光地</span><strong>'+visitedCount+'か所</strong></div><div><span>現在地</span><strong>'+escapeGameText(demoGame.station.name)+'</strong></div></div>'+lastVisit+logPanel+'<button class="game-main-button" id="mission-map">全国マップを見る</button></div>');
   $("#mission-map").addEventListener("click",renderNationMap);
 }
 function formatClock(total) { const h=Math.floor(total/60)%24,m=total%60; return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0"); }
@@ -3537,7 +3551,7 @@ function confirmJourney(journey) {
   const button=$("#confirm-board");
   if(demoGame.money<fare){button.insertAdjacentHTML("afterend",'<p class="muted">所持金が足りません。</p>');return;}
   button.addEventListener("click",()=>{
-    const fromName=demoGame.station.name;
+    const fromName=demoGame.station.name,fromNodeId=demoGame.station.id,departureGameMinute=demoGame.minutes;
     if(demoGame.money<fare)return;
     beginTravelAnimation({from:fromName,to:destination.name,mode:type,minutes,detail:waitMinutes>0?"発車待ち約"+waitMinutes+"分を含む":"乗車時間"},()=>{
       demoGame.money-=fare;
@@ -3557,6 +3571,7 @@ function confirmJourney(journey) {
         lines:destination.lines||[],walkAreas:destination.walkAreas||[],
         nearbyPlaces:destination.nearbyPlaces||[],spots:destination.spots||[]
       };
+      recordTravelLog("transport",{fromNodeId,fromName,toNodeId:destination.id,toName:destination.name,mode:type,serviceName:service.displayName||service.name||serviceKindLabel(service.kind,service),fare,distanceKm:Number(journey.km)||0,waitMinutes,rideMinutes:minutes,elapsedMinutes:demoGame.minutes-departureGameMinute,scheduledDeparture:journey.scheduledDeparture??departure,actualDeparture:departure,arrivalMinute:demoGame.minutes});
       checkStampRallyArrival(destination.id);
       const clearedMissions=recordScoreStationVisit(destination);
       if(demoGame.plannedRoute){const planned=demoGame.plannedRoute.legs[demoGame.plannedRoute.currentLeg];if(planned&&planned.serviceId===service.id&&planned.toId===destination.id){demoGame.plannedRoute.currentLeg++;if(demoGame.plannedRoute.currentLeg>=demoGame.plannedRoute.legs.length)demoGame.plannedRoute=null;}}
@@ -4476,6 +4491,7 @@ function renderLodgingScreen(place) {
     const fullnessRecovered=demoGame.fullness-fullnessBefore;
     const plan={bedMinute:currentNow,wakeMinute:wakeAbsolute%1440,sleepMinutes:stayMinutes};
     demoGame.lastSleep={bedtime:formatGameClockMinute(currentNow),wakeTime:formatSleepTime(wakeAbsolute%1440),sleepMinutes:stayMinutes,recovered:staminaRecovered,fullnessRecovered,facility:place.name,checkInTime:"16:00〜02:00",checkOutTime:"10:00"};
+    recordTravelLog("lodging",{placeId:place.id,placeName:place.name,cost:currentCost,durationMinutes:stayMinutes,staminaRecovered,fullnessRecovered,bedtime:demoGame.lastSleep.bedtime,wakeTime:demoGame.lastSleep.wakeTime});
     saveCurrentTrip();renderSleepResult(place,plan,staminaRecovered,fullnessRecovered);
   });
 }
@@ -4521,6 +4537,7 @@ function renderMealScreen(place) {
     demoGame.fullness=Math.min(getFullnessMax(),demoGame.fullness+item.fullness);
     const recovered=demoGame.fullness-before;
     demoGame.lastMeal={restaurant:place.name,name:item.name,minutes:item.time,cost:item.cost,recovered};
+    recordTravelLog("meal",{restaurantId:place.id,restaurant:place.name,dish:item.name,cost:item.cost,durationMinutes:item.time,fullnessRecovered:recovered});
     if(state.mode==="score"){
       const restaurantId=String(place.id).replace(/^restaurant:[^:]+:/,"");
       demoGame.scoreVisitedRestaurants=Array.from(new Set([...(demoGame.scoreVisitedRestaurants||[]),demoGame.station.id+":"+restaurantId]));
@@ -4628,6 +4645,7 @@ function visitPlace(index) {
     demoGame.money-=totalCost;
     if(totalCost>0)playGameEffect("settlement");
     advanceGame(elapsed);
+    if(place.isAttraction)recordTravelLog("attraction",{placeId:place.id,placeName:place.name,category:place.category,cost:totalCost,durationMinutes:elapsed,weather:currentWeatherImpact.condition,weatherExtraMinutes:currentWeatherImpact.minutes});
     demoGame.stamina=Math.max(0,Math.min(getStaminaMax(),demoGame.stamina-place.stamina-currentWeatherImpact.stamina));
     if(demoGame.stamina<=0)triggerStaminaGameOver();
     if(place.isAttraction){
