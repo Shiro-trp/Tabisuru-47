@@ -3185,18 +3185,16 @@ function weatherConditionIcon(condition){return ({sunny:"☀",cloudy:"☁",rain:
 const WEATHER_REGION_PREFECTURES=[
  {name:"北海道",prefectures:["北海道"],cities:[["札幌市","札幌"],["旭川市","旭川"],["函館市","函館"],["釧路市","釧路"]]},
  {name:"東北",prefectures:["青森県","岩手県","宮城県","秋田県","山形県","福島県"],cities:[["仙台市","仙台"],["青森市","青森"],["盛岡市","盛岡"]]},
- {name:"関東",prefectures:["茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県"],cities:[["東京都","東京"],["横浜市","横浜"],["さいたま市","さいたま"]]},
- {name:"甲信越",prefectures:["新潟県","山梨県","長野県"],cities:[["新潟市","新潟"],["長野市","長野"],["甲府市","甲府"]]},
- {name:"北陸",prefectures:["富山県","石川県","福井県"],cities:[["金沢市","金沢"],["富山市","富山"],["福井市","福井"]]},
+ {name:"関東甲信",prefectures:["茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県","山梨県","長野県"],cities:[["東京都","東京"],["横浜市","横浜"],["長野市","長野"],["甲府市","甲府"]]},
+ {name:"北陸",prefectures:["新潟県","富山県","石川県","福井県"],cities:[["新潟市","新潟"],["金沢市","金沢"],["富山市","富山"],["福井市","福井"]]},
  {name:"東海",prefectures:["岐阜県","静岡県","愛知県"],cities:[["名古屋市","名古屋"],["静岡市","静岡"],["岐阜市","岐阜"]]},
  {name:"近畿",prefectures:["三重県","滋賀県","京都府","大阪府","兵庫県","奈良県","和歌山県"],cities:[["大阪市","大阪"],["京都市","京都"],["神戸市","神戸"]]},
- {name:"中国",prefectures:["鳥取県","島根県","岡山県","広島県","山口県"],cities:[["広島市","広島"],["岡山市","岡山"],["松江市","松江"]]},
- {name:"四国",prefectures:["徳島県","香川県","愛媛県","高知県"],cities:[["松山市","松山"],["高松市","高松"],["高知市","高知"]]},
+ {name:"中国・四国",prefectures:["鳥取県","島根県","岡山県","広島県","山口県","徳島県","香川県","愛媛県","高知県"],cities:[["広島市","広島"],["松山市","松山"],["高松市","高松"],["高知市","高知"]]},
  {name:"九州",prefectures:["福岡県","佐賀県","長崎県","熊本県","大分県","宮崎県","鹿児島県"],cities:[["福岡市","福岡"],["熊本市","熊本"],["鹿児島市","鹿児島"]]},
  {name:"沖縄",prefectures:["沖縄県"],cities:[["那覇市","那覇"],["宮古島市","宮古島"],["石垣市","石垣"]]}
 ];
 const WEATHER_PREFECTURE_CAPITALS={"北海道":"札幌市","青森県":"青森市","岩手県":"盛岡市","宮城県":"仙台市","秋田県":"秋田市","山形県":"山形市","福島県":"福島市","茨城県":"水戸市","栃木県":"宇都宮市","群馬県":"前橋市","埼玉県":"さいたま市","千葉県":"千葉市","東京都":"東京都","神奈川県":"横浜市","新潟県":"新潟市","富山県":"富山市","石川県":"金沢市","福井県":"福井市","山梨県":"甲府市","長野県":"長野市","岐阜県":"岐阜市","静岡県":"静岡市","愛知県":"名古屋市","三重県":"津市","滋賀県":"大津市","京都府":"京都市","大阪府":"大阪市","兵庫県":"神戸市","奈良県":"奈良市","和歌山県":"和歌山市","鳥取県":"鳥取市","島根県":"松江市","岡山県":"岡山市","広島県":"広島市","山口県":"山口市","徳島県":"徳島市","香川県":"高松市","愛媛県":"松山市","高知県":"高知市","福岡県":"福岡市","佐賀県":"佐賀市","長崎県":"長崎市","熊本県":"熊本市","大分県":"大分市","宮崎県":"宮崎市","鹿児島県":"鹿児島市","沖縄県":"那覇市"};
-const WEATHER_EN_REGION={"北海道":"Hokkaido","東北":"Tohoku","関東":"Kanto","甲信越":"Koshinetsu","北陸":"Hokuriku","東海":"Tokai","近畿":"Kinki","中国":"Chugoku","四国":"Shikoku","九州":"Kyushu","沖縄":"Okinawa"};
+const WEATHER_EN_REGION={"北海道":"Hokkaido","東北":"Tohoku","関東甲信":"Kanto & Koshin","北陸":"Hokuriku","東海":"Tokai","近畿":"Kinki","中国・四国":"Chugoku & Shikoku","九州":"Kyushu","沖縄":"Okinawa"};
 const WEATHER_EN_PREFECTURE={"北海道":"Hokkaido","青森県":"Aomori","岩手県":"Iwate","宮城県":"Miyagi","秋田県":"Akita","山形県":"Yamagata","福島県":"Fukushima","茨城県":"Ibaraki","栃木県":"Tochigi","群馬県":"Gunma","埼玉県":"Saitama","千葉県":"Chiba","東京都":"Tokyo","神奈川県":"Kanagawa","新潟県":"Niigata","富山県":"Toyama","石川県":"Ishikawa","福井県":"Fukui","山梨県":"Yamanashi","長野県":"Nagano","岐阜県":"Gifu","静岡県":"Shizuoka","愛知県":"Aichi","三重県":"Mie","滋賀県":"Shiga","京都府":"Kyoto","大阪府":"Osaka","兵庫県":"Hyogo","奈良県":"Nara","和歌山県":"Wakayama","鳥取県":"Tottori","島根県":"Shimane","岡山県":"Okayama","広島県":"Hiroshima","山口県":"Yamaguchi","徳島県":"Tokushima","香川県":"Kagawa","愛媛県":"Ehime","高知県":"Kochi","福岡県":"Fukuoka","佐賀県":"Saga","長崎県":"Nagasaki","熊本県":"Kumamoto","大分県":"Oita","宮崎県":"Miyazaki","鹿児島県":"Kagoshima","沖縄県":"Okinawa"};
 const WEATHER_EN_AREA={"全域":"All areas","道央":"Central Hokkaido","道南":"Southern Hokkaido","道北":"Northern Hokkaido","道東":"Eastern Hokkaido","上越":"Joetsu","中越":"Chuetsu","下越":"Kaetsu","佐渡":"Sado","本島北部":"Northern Okinawa","本島中南部":"Central & Southern Okinawa","宮古":"Miyako","八重山":"Yaeyama","23区":"Tokyo 23 wards","多摩":"Tama","伊豆諸島":"Izu Islands","小笠原":"Ogasawara","薩摩":"Satsuma","大隅":"Osumi","種子島・屋久島":"Tanegashima & Yakushima","奄美":"Amami","北信":"Hokushin","東信":"Toshin","中信":"Chushin","南信":"Nanshin","会津":"Aizu","中通り":"Nakadori","浜通り":"Hamadori","伊豆":"Izu","東部":"Eastern Shizuoka","中部":"Central Shizuoka","西部":"Western Shizuoka","但馬":"Tajima","播磨":"Harima","丹波":"Tanba","摂津":"Settsu","淡路":"Awaji"};
 function getWeatherAreaForPrefecture(prefecture,city){
@@ -3253,7 +3251,7 @@ async function renderNationalWeather(level="national",selectedRegion="",selected
  if(level==="national"){
   loadPrefectureSvg("weather-japan-map",null,pref=>{const region=WEATHER_REGION_PREFECTURES.find(item=>item.prefectures.includes(pref));if(region)renderNationalWeather("region",region.name);},{zoom:true});
  }else if(level==="region"&&regionName){
-  loadPrefectureSvg("weather-japan-map",null,pref=>{if(regionName.prefectures.includes(pref))renderNationalWeather("prefecture",selectedRegion,pref);},{zoom:true,onMapReady:map=>map.querySelectorAll("[data-prefecture]").forEach(path=>path.classList.toggle("is-muted",!regionName.prefectures.includes(path.dataset.prefecture)))});
+  loadPrefectureSvg("weather-japan-map",null,pref=>{if(regionName.prefectures.includes(pref))renderNationalWeather("prefecture",selectedRegion,pref);},{zoom:true,prefectures:regionName.prefectures});
  }else if(level==="prefecture"&&selectedPrefecture){
   loadPrefectureSvg("weather-prefecture-map",selectedPrefecture,null,{zoom:true});
  }
@@ -3925,8 +3923,10 @@ function loadPrefectureSvg(containerId, selectedPrefecture=null, onSelect=null, 
       const map=container.querySelector("svg");
       if(!map)throw new Error("SVG地図が見つかりません");
       map.setAttribute("preserveAspectRatio","xMidYMid meet");
+      const allowedPrefectures=Array.isArray(options.prefectures)?new Set(options.prefectures):null;
       map.querySelectorAll("[data-prefecture]").forEach(path=>{
         const name=path.dataset.prefecture;
+        if(allowedPrefectures){path.classList.toggle("is-hidden",!allowedPrefectures.has(name));path.classList.toggle("is-muted",!allowedPrefectures.has(name));}
         if(selectedPrefecture){path.classList.toggle("is-selected",name===selectedPrefecture);path.classList.toggle("is-muted",false);path.classList.toggle("is-hidden",name!==selectedPrefecture);}
         if(onSelect)path.addEventListener("click",()=>onSelect(name,path.dataset.region,path));
       });
@@ -3935,8 +3935,17 @@ function loadPrefectureSvg(containerId, selectedPrefecture=null, onSelect=null, 
         if(focus){const box=focus.getBBox(),padX=Math.max(box.width*.015,.5),padY=Math.max(box.height*.015,.5);map.setAttribute("viewBox",[box.x-padX,box.y-padY,box.width+padX*2,box.height+padY*2].join(" "));}
         if(selectedPrefecture==="東京都")attachTokyoMapSwitcher(containerId,map);
       }else{
-        const group=map.querySelector(".prefecture-shapes");
-        if(group){const box=group.getBBox(),padding=Math.max(box.width,box.height)*.025;map.setAttribute("viewBox",[box.x-padding,box.y-padding,box.width+padding*2,box.height+padding*2].join(" "));}
+        const visiblePaths=allowedPrefectures?[...map.querySelectorAll("[data-prefecture]")].filter(path=>allowedPrefectures.has(path.dataset.prefecture)):[];
+        if(visiblePaths.length){
+          const boxes=visiblePaths.map(path=>path.getBBox());
+          const minX=Math.min(...boxes.map(box=>box.x)),minY=Math.min(...boxes.map(box=>box.y));
+          const maxX=Math.max(...boxes.map(box=>box.x+box.width)),maxY=Math.max(...boxes.map(box=>box.y+box.height));
+          const padding=Math.max(maxX-minX,maxY-minY)*.07;
+          map.setAttribute("viewBox",[minX-padding,minY-padding,maxX-minX+padding*2,maxY-minY+padding*2].join(" "));
+        }else{
+          const group=map.querySelector(".prefecture-shapes");
+          if(group){const box=group.getBBox(),padding=Math.max(box.width,box.height)*.025;map.setAttribute("viewBox",[box.x-padding,box.y-padding,box.width+padding*2,box.height+padding*2].join(" "));}
+        }
       }
       map.classList.toggle("is-national-view",!selectedPrefecture);
       if(options.showNodes&&selectedPrefecture){
