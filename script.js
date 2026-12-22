@@ -2853,7 +2853,8 @@ function getNextDeparture(service,fromIndex,nowMinutes,dayEnd=null) {
  for(let day=0;day<=8;day++){
   const base=dayStart+day*1440;
   if(dayEnd!==null&&base>=dayEnd)break;
-  const dateOffset=Math.floor(base/1440)-Math.floor(demoGame.minutes/1440);\n  const dateKey=addDateDays(gameDateKey(),dateOffset),disruption=getServiceDisruption(service,dateKey);
+  const dateOffset=Math.floor(base/1440)-Math.floor(demoGame.minutes/1440);
+  const dateKey=addDateDays(gameDateKey(),dateOffset),disruption=getServiceDisruption(service,dateKey);
   if(disruption?.status==="suspended")continue;
   const delayMinutes=disruption?.delayMinutes||0;
   const runs=getTransportServiceRunsForDay(service,base);
