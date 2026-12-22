@@ -3187,8 +3187,11 @@ function getServiceDisruption(service,dateKey=gameDateKey()){
  const mode=serviceMode(service),routeKey=service.routeId||service.id,cacheKey=dateKey+"|"+routeKey+"|"+mode;
  if(transportDisruptionCache.has(cacheKey))return transportDisruptionCache.get(cacheKey);
  const route=getTransportRouteById(service.routeId),routeStops=route?.stops?.length?route.stops:service.stops||[];
- const firstNode=getTransportNodeById(routeStops[0])||getTransportNodeById(service.stops?.[0]);
- const region=firstNode?.region||"全国",weather=getWeatherForRegion(region,dateKey,0);
+ const routeRegions=[...new Set(routeStops.map(id=>getTransportNodeById(id)?.region).filter(Boolean))];
+ if(!routeRegions.length)routeRegions.push(getTransportNodeById(service.stops?.[0])?.region||"全国");
+ const severity={sunny:0,cloudy:1,rain:2,snow:2,heavyRain:3,heavySnow:4};
+ const weather=routeRegions.map(region=>getWeatherForRegion(region,dateKey,0)).sort((a,b)=>(severity[b.condition]||0)-(severity[a.condition]||0))[0];
+ const region=weather.region||routeRegions[0];
  const weatherRisk={sunny:0,cloudy:0.001,rain:0.006,heavyRain:0.022,snow:0.018,heavySnow:0.04}[weather.condition]||0;
  const modeRisk=mode==="ferry"||mode==="flight"?0.006:0;
  const chance=Math.min(0.075,0.003+weatherRisk+modeRisk);
