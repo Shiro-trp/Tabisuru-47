@@ -1,6 +1,6 @@
 {
-  "version": 30,
-  "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。路線は主要駅を中心にゲーム用に簡略化。実際の時刻・運賃・運行状況を示すものではない。 磐越西線の主要拠点を補完し、盛岡以北の旧東北本線区間をIGRいわて銀河鉄道・青い森鉄道に分離。 国内ハブ空港間の幹線と地方空港から最寄りハブへの航空路線を追加。 中央本線は塩尻駅を境に中央東線・中央西線の2区間に整理。羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線は連続区間を統合し、新幹線の地域別重複ルートを全線ルートへ統一。 東北本線の東京〜宇都宮（宇都宮線）区間を北側の本線ルートへ接続し、紀勢本線の路線名を統一。 五島列島・隠岐諸島・与那国島と沖縄の主要離島航路を追加。 宮古島〜多良間航路と各離島フェリーターミナルへのアクセス路線を追加。 空港網を広島・福岡の2ハブと米子・高知・鹿児島の地方空港に整理。小樽〜新千歳空港の快速エアポート、鳴門〜徳島の直通列車、神戸〜淡路島〜鳴門の高速バス、小豆島航路を追加。 路線重複と停車駅を再照合。快速エアポートを函館本線・千歳線直通の列車として扱い、千歳線の駅順を補正。鳴門線は鳴門〜池谷の7駅に整理し、徳島方面は高徳線直通運転に変更。 全国路線の拠点数を適正化。観光価値・乗換機能の乏しい中間駅（北広島・恵庭、鳴門線の途中5駅、伊那市）をゲーム用ルートから整理し、主要拠点間を簡略化。 戸狩野沢温泉駅を飯山線の観光アクセス拠点として追加。 港の新設・再編：竹芝、父島二見、対馬（厳原・比田勝）、種子島（西之表）、舞鶴、苫小牧東、松山観光港、呉、八幡浜、別府。 沖縄県の安座真港・久高島航路と本部港・伊江島航路を本島側のバス路線で接続し、孤立拠点を解消。 小浜線を若狭高浜駅から東舞鶴駅まで延伸し、舞鶴方面への接続を追加。 東舞鶴駅と西舞鶴駅を舞鶴市内連絡バスで接続し、新日本海フェリー舞鶴港への乗り継ぎを可能に。 鹿児島〜奄美大島〜沖縄のフェリー航路と奄美大島・名瀬港拠点を追加。 観光地未登録で独立した観光価値や交通結節機能が乏しい岩切駅・利府駅を整理し、仙石東北ラインは仙台〜塩釜間を簡略化。 駅拠点整理：運行サービスの停車駅として使用されていない湯河原駅を拠点・路線マップから削除。大阪環状線の主要停車拠点を追加し、神戸駅のゲーム内表記を三宮駅に統一。湖西線・JR京都線・JR神戸線の敦賀〜姫路直通ルートを追加。 沖縄県の全交通拠点を沖縄地域に統一。九州各線の停車駅・運行間隔が完全重複する普通列車データを整理。 地域分類を北海道・東北・関東・甲信越・北陸・東海・近畿・中国・四国・九州・沖縄の11区分に統一。USJは桜島駅から徒歩でアクセスできる観光エリアとして駅の徒歩圏情報に登録。 USJは独立した交通拠点ではなく桜島駅の街歩きモード内の観光地として統合。徒歩アクセス可能な観光地は駅周辺の街歩きデータに集約し、交通サービスのない観光地ノードを削除。 淡路島アクセスを再編。三宮駅と神姫バス神戸三宮バスターミナルを徒歩連絡し、三ノ宮〜淡路島観光エリア〜鳴門駅の高速バスに統合。高速舞子・高速鳴門・淡路IC停留所を削除。 奄美大島アクセスを明確化：鹿児島港〜名瀬港〜那覇港のフェリー航路名と、名瀬港〜奄美大島市街の接続表示を整理。 信越本線の新潟〜新津・新潟〜長岡・長岡〜直江津を区間運転に整理し、新潟〜五泉の磐越西線直通ルートを追加。 拠点の観光地補完と横須賀線・総武快速線直通ルートを追加（v0.8.2）。 路線参照の欠落を補完し、未解決駅参照を整理（v0.8.2）。 札幌〜旭川の函館本線区間を補完し、路線停車駅の重複を解消。 山手線に浜松町駅を追加し東京モノレール羽田空港方面と接続。東海道線の東京〜横浜間を川崎経由の直通運転に統一し、上野東京ライン・湘南新宿ラインの直通列車と共用ホームを追加（v0.9.2）。",
+  "version": 31,
+  "note": "全国の交通拠点・観光エリアデータ。鉄道・バス・船・航空の現行交通網を基本に、観光エリアは複数スポットを集約。路線は主要駅を中心にゲーム用に簡略化。実際の時刻・運賃・運行状況を示すものではない。 磐越西線の主要拠点を補完し、盛岡以北の旧東北本線区間をIGRいわて銀河鉄道・青い森鉄道に分離。 国内ハブ空港間の幹線と地方空港から最寄りハブへの航空路線を追加。 中央本線は塩尻駅を境に中央東線・中央西線の2区間に整理。羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線は連続区間を統合し、新幹線の地域別重複ルートを全線ルートへ統一。 東北本線の東京〜宇都宮（宇都宮線）区間を北側の本線ルートへ接続し、紀勢本線の路線名を統一。 五島列島・隠岐諸島・与那国島と沖縄の主要離島航路を追加。 宮古島〜多良間航路と各離島フェリーターミナルへのアクセス路線を追加。 空港網を広島・福岡の2ハブと米子・高知・鹿児島の地方空港に整理。小樽〜新千歳空港の快速エアポート、鳴門〜徳島の直通列車、神戸〜淡路島〜鳴門の高速バス、小豆島航路を追加。 路線重複と停車駅を再照合。快速エアポートを函館本線・千歳線直通の列車として扱い、千歳線の駅順を補正。鳴門線は鳴門〜池谷の7駅に整理し、徳島方面は高徳線直通運転に変更。 全国路線の拠点数を適正化。観光価値・乗換機能の乏しい中間駅（北広島・恵庭、鳴門線の途中5駅、伊那市）をゲーム用ルートから整理し、主要拠点間を簡略化。 戸狩野沢温泉駅を飯山線の観光アクセス拠点として追加。 港の新設・再編：竹芝、父島二見、対馬（厳原・比田勝）、種子島（西之表）、舞鶴、苫小牧東、松山観光港、呉、八幡浜、別府。 沖縄県の安座真港・久高島航路と本部港・伊江島航路を本島側のバス路線で接続し、孤立拠点を解消。 小浜線を若狭高浜駅から東舞鶴駅まで延伸し、舞鶴方面への接続を追加。 東舞鶴駅と西舞鶴駅を舞鶴市内連絡バスで接続し、新日本海フェリー舞鶴港への乗り継ぎを可能に。 鹿児島〜奄美大島〜沖縄のフェリー航路と奄美大島・名瀬港拠点を追加。 観光地未登録で独立した観光価値や交通結節機能が乏しい岩切駅・利府駅を整理し、仙石東北ラインは仙台〜塩釜間を簡略化。 駅拠点整理：運行サービスの停車駅として使用されていない湯河原駅を拠点・路線マップから削除。大阪環状線の主要停車拠点を追加し、神戸駅のゲーム内表記を三宮駅に統一。湖西線・JR京都線・JR神戸線の敦賀〜姫路直通ルートを追加。 沖縄県の全交通拠点を沖縄地域に統一。九州各線の停車駅・運行間隔が完全重複する普通列車データを整理。 地域分類を北海道・東北・関東・甲信越・北陸・東海・近畿・中国・四国・九州・沖縄の11区分に統一。USJは桜島駅から徒歩でアクセスできる観光エリアとして駅の徒歩圏情報に登録。 USJは独立した交通拠点ではなく桜島駅の街歩きモード内の観光地として統合。徒歩アクセス可能な観光地は駅周辺の街歩きデータに集約し、交通サービスのない観光地ノードを削除。 淡路島アクセスを再編。三宮駅と神姫バス神戸三宮バスターミナルを徒歩連絡し、三ノ宮〜淡路島観光エリア〜鳴門駅の高速バスに統合。高速舞子・高速鳴門・淡路IC停留所を削除。 奄美大島アクセスを明確化：鹿児島港〜名瀬港〜那覇港のフェリー航路名と、名瀬港〜奄美大島市街の接続表示を整理。 信越本線の新潟〜新津・新潟〜長岡・長岡〜直江津を区間運転に整理し、新潟〜五泉の磐越西線直通ルートを追加。 拠点の観光地補完と横須賀線・総武快速線直通ルートを追加（v0.8.2）。 路線参照の欠落を補完し、未解決駅参照を整理（v0.8.2）。 札幌〜旭川の函館本線区間を補完し、路線停車駅の重複を解消。 山手線に浜松町駅を追加し東京モノレール羽田空港方面と接続。東海道線の東京〜横浜間を川崎経由の直通運転に統一し、上野東京ライン・湘南新宿ラインの直通列車と共用ホームを追加（v0.9.2）。 中央東線・西線の停車駅と行き先整理、赤羽・高尾・小諸・小海・身延・御殿場を追加。しなの鉄道線・小海線・御殿場線・埼京線直通などを追加（v0.9.3）。",
   "nodes": [
     {
       "id": "niigata-sta",
@@ -1742,7 +1742,9 @@
         "上越",
         "北陸新幹線",
         "上野東京ライン",
-        "湘南新宿ライン"
+        "湘南新宿ライン",
+        "東北本線",
+        "埼京線"
       ],
       "lat": 35.906,
       "lon": 139.624
@@ -1757,7 +1759,8 @@
       "operator": "各鉄道事業者",
       "lines": [
         "川越線",
-        "東武東上線"
+        "東武東上線",
+        "埼京線"
       ],
       "lat": 35.907,
       "lon": 139.482
@@ -1808,7 +1811,8 @@
         "中央本線（中央東線）",
         "総武快速線",
         "横須賀線",
-        "上野東京ライン"
+        "上野東京ライン",
+        "東北本線"
       ],
       "lat": 35.681,
       "lon": 139.767
@@ -1825,7 +1829,8 @@
         "山手線",
         "私鉄各線",
         "中央本線（中央東線）",
-        "湘南新宿ライン"
+        "湘南新宿ライン",
+        "埼京線"
       ],
       "lat": 35.69,
       "lon": 139.7
@@ -1877,7 +1882,16 @@
         "中央本線（中央東線）"
       ],
       "lat": 35.656,
-      "lon": 139.338
+      "lon": 139.338,
+      "walkAreas": [
+        "八王子市街"
+      ],
+      "nearbyPlaces": [
+        {
+          "name": "高尾山",
+          "access": "高尾駅方面へ移動"
+        }
+      ]
     },
     {
       "id": "yokohama-sta",
@@ -1908,7 +1922,8 @@
         "東海道新幹線",
         "東海道線",
         "上野東京ライン",
-        "湘南新宿ライン"
+        "湘南新宿ライン",
+        "御殿場線"
       ],
       "lat": 35.256,
       "lon": 139.155
@@ -1958,7 +1973,8 @@
       "lines": [
         "北陸新幹線",
         "信越本線",
-        "北しなの線"
+        "北しなの線",
+        "しなの鉄道線"
       ],
       "lat": 36.643,
       "lon": 138.188,
@@ -1976,7 +1992,8 @@
       "region": "甲信越",
       "operator": "各鉄道事業者",
       "lines": [
-        "北陸新幹線"
+        "北陸新幹線",
+        "しなの鉄道線"
       ],
       "lat": 36.342,
       "lon": 138.635
@@ -5599,7 +5616,8 @@
       "region": "甲信越",
       "operator": "JR東海",
       "lines": [
-        "JR身延線"
+        "JR身延線",
+        "身延線"
       ],
       "lat": 35.425751,
       "lon": 138.472359,
@@ -5614,7 +5632,8 @@
       "region": "甲信越",
       "operator": "JR東日本",
       "lines": [
-        "中央本線（中央東線）"
+        "中央本線（中央東線）",
+        "小海線"
       ],
       "lat": 35.863808,
       "lon": 138.316351,
@@ -7133,7 +7152,8 @@
       "operator": "JR東海",
       "lines": [
         "JR東海道本線(熱海～浜松)",
-        "JR御殿場線"
+        "JR御殿場線",
+        "御殿場線"
       ],
       "lat": 35.103011,
       "lon": 138.860104,
@@ -9951,6 +9971,101 @@
       "lat": 35.2974,
       "lon": 139.5807,
       "source": "curated"
+    },
+    {
+      "id": "akabane-sta",
+      "name": "赤羽駅",
+      "type": "station",
+      "prefecture": "東京都",
+      "city": "北区",
+      "region": "関東",
+      "operator": "JR東日本",
+      "lines": [
+        "東北本線",
+        "埼京線"
+      ],
+      "lat": 35.7776,
+      "lon": 139.7208
+    },
+    {
+      "id": "takao-sta",
+      "name": "高尾駅",
+      "type": "station",
+      "prefecture": "東京都",
+      "city": "八王子市",
+      "region": "関東",
+      "operator": "JR東日本",
+      "lines": [
+        "中央本線（中央東線）"
+      ],
+      "lat": 35.6421,
+      "lon": 139.2823,
+      "walkAreas": [
+        "高尾山"
+      ],
+      "nearbyPlaces": [
+        {
+          "name": "高尾山",
+          "access": "高尾駅から徒歩・路線バス"
+        }
+      ]
+    },
+    {
+      "id": "komoro-sta",
+      "name": "小諸駅",
+      "type": "station",
+      "prefecture": "長野県",
+      "city": "小諸市",
+      "region": "甲信越",
+      "operator": "しなの鉄道",
+      "lines": [
+        "しなの鉄道線",
+        "小海線"
+      ],
+      "lat": 36.3273,
+      "lon": 138.4254
+    },
+    {
+      "id": "koumi-sta",
+      "name": "小海駅",
+      "type": "station",
+      "prefecture": "長野県",
+      "city": "南佐久郡小海町",
+      "region": "甲信越",
+      "operator": "JR東日本",
+      "lines": [
+        "小海線"
+      ],
+      "lat": 36.0887,
+      "lon": 138.4833
+    },
+    {
+      "id": "minobu-sta",
+      "name": "身延駅",
+      "type": "station",
+      "prefecture": "山梨県",
+      "city": "南巨摩郡身延町",
+      "region": "甲信越",
+      "operator": "JR東海",
+      "lines": [
+        "身延線"
+      ],
+      "lat": 35.3592,
+      "lon": 138.455
+    },
+    {
+      "id": "gotemba-sta",
+      "name": "御殿場駅",
+      "type": "station",
+      "prefecture": "静岡県",
+      "city": "御殿場市",
+      "region": "東海",
+      "operator": "JR東海",
+      "lines": [
+        "御殿場線"
+      ],
+      "lat": 35.3006,
+      "lon": 138.9347
     }
   ],
   "routes": [
@@ -9966,7 +10081,10 @@
         "kashiwazaki-sta",
         "naoetsu-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "shinetsu-banetsusai-through",
@@ -9977,7 +10095,10 @@
         "niitsu-sta",
         "rail-1122624"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "hakushin",
@@ -9987,7 +10108,10 @@
         "niigata-sta",
         "shibata-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "uetsu",
@@ -10003,7 +10127,10 @@
         "rail-1121450",
         "akita-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "banetsusai",
@@ -10017,7 +10144,10 @@
         "inawashiro-sta",
         "koriyama-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "yahiko",
@@ -10028,7 +10158,10 @@
         "tsubamesanjo-sta",
         "yahiko-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "joetsu",
@@ -10043,7 +10176,10 @@
         "shibukawa-sta",
         "takasaki-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "tadami",
@@ -10054,7 +10190,10 @@
         "rail-1122728",
         "aizuwakamatsu-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "iiyama",
@@ -10067,7 +10206,10 @@
         "iiyama-sta",
         "nagano-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "myoko-haneuma",
@@ -10078,7 +10220,10 @@
         "joetsumyoko-sta",
         "myokokogen-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "nihonkai-hisui",
@@ -10088,7 +10233,10 @@
         "naoetsu-sta",
         "itoigawa-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "hokuhoku",
@@ -10099,7 +10247,10 @@
         "tokamachi-sta",
         "echigoyuzawa-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "third-sector",
+      "fareMultiplier": 1.2,
+      "speedFactor": 1.25
     },
     {
       "id": "niigata-airport-bus",
@@ -10184,7 +10335,10 @@
         "sapporo-sta",
         "asahikawa-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "hokkaido-muroran",
@@ -10195,7 +10349,10 @@
         "noboribetsu-sta",
         "tomakomai-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "hokkaido-muroran-branch",
@@ -10205,7 +10362,10 @@
         "noboribetsu-sta",
         "muroran-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "hokkaido-chitose",
@@ -10218,7 +10378,10 @@
         "minami-chitose-sta",
         "tomakomai-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "hokkaido-sekisho",
@@ -10229,7 +10392,10 @@
         "yubari-sta",
         "shintoku-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "hokkaido-nemuro",
@@ -10242,7 +10408,10 @@
         "akkeshi-sta",
         "nemuro-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "hokkaido-soya",
@@ -10253,7 +10422,10 @@
         "nayoro-sta",
         "wakkanai-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "hokkaido-sekihoku",
@@ -10265,7 +10437,10 @@
         "kitami-sta",
         "abashiri-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "hokkaido-furano",
@@ -10276,7 +10451,10 @@
         "biei-sta",
         "furano-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "hokkaido-furano-shintoku-bus",
@@ -10298,7 +10476,10 @@
         "shiretoko-shari-sta",
         "abashiri-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "hokkaido-hidaka",
@@ -10308,7 +10489,10 @@
         "tomakomai-sta",
         "mukawa-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "hokkaido-kushiro-airport-bus",
@@ -10465,7 +10649,10 @@
         "omagari-sta",
         "akita-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "yamagata-shinkansen",
@@ -10480,7 +10667,10 @@
         "yamagata-sta",
         "shinjo-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "tohoku-mainline",
@@ -10488,6 +10678,8 @@
       "type": "rail",
       "stops": [
         "tokyo-sta",
+        "ueno-sta",
+        "akabane-sta",
         "omiya-sta",
         "oyama-sta",
         "utsunomiya-sta",
@@ -10506,7 +10698,10 @@
         "hanamaki-sta",
         "iwate-morioka-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "ou-mainline",
@@ -10528,7 +10723,10 @@
         "yonezawa-sta",
         "fukushima-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "hachinohe-line",
@@ -10538,7 +10736,10 @@
         "hachinohe-sta",
         "kuji-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "ominato-line",
@@ -10548,7 +10749,10 @@
         "noheji-sta",
         "ominato-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "gono-line",
@@ -10558,7 +10762,10 @@
         "kawabe-sta",
         "goshogawara-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "yamada-line",
@@ -10568,7 +10775,10 @@
         "iwate-morioka-sta",
         "miyako-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "kamaishi-line",
@@ -10579,7 +10789,10 @@
         "rail-1120914",
         "kamaishi-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "sanriku-rail",
@@ -10590,7 +10803,10 @@
         "miyako-sta",
         "kamaishi-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "third-sector",
+      "fareMultiplier": 1.2,
+      "speedFactor": 1
     },
     {
       "id": "senseki-line",
@@ -10605,7 +10821,10 @@
         "yamoto-sta",
         "ishinomaki-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "ishinomaki-line",
@@ -10615,7 +10834,10 @@
         "ishinomaki-sta",
         "onagawa-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "rikuu-east",
@@ -10627,7 +10849,10 @@
         "rail-1122118",
         "shinjo-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "rikuu-west",
@@ -10637,7 +10862,10 @@
         "shinjo-sta",
         "sakata-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "banetsu-east",
@@ -10647,7 +10875,10 @@
         "koriyama-sta",
         "iwaki-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "joban-line",
@@ -10659,7 +10890,10 @@
         "iwaki-sta",
         "rail-1122929"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "sendai-airport-line",
@@ -10670,7 +10904,10 @@
         "natori-sta",
         "sendai-airport"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "aomori-airport-bus",
@@ -10766,7 +11003,10 @@
         "ikebukuro-sta",
         "ueno-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "chuo-kanto",
@@ -10776,6 +11016,7 @@
         "tokyo-sta",
         "shinjuku-sta",
         "hachioji-sta",
+        "takao-sta",
         "rail-1131113",
         "otsuki-sta",
         "rail-1131129",
@@ -10785,7 +11026,10 @@
         "okaya-sta",
         "shiojiri-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "joban-kanto",
@@ -10802,7 +11046,10 @@
         "mito-sta",
         "hitachi-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "tsukuba-express",
@@ -10815,7 +11062,10 @@
         "moriya-sta",
         "tsukuba-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 1.25
     },
     {
       "id": "takasaki-line",
@@ -10826,7 +11076,10 @@
         "kumagaya-sta",
         "takasaki-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "sobu-line",
@@ -10836,7 +11089,10 @@
         "tokyo-sta",
         "chiba-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "haneda-access",
@@ -10846,7 +11102,10 @@
         "shinagawa-sta",
         "haneda-airport"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "nikko-access",
@@ -10881,7 +11140,10 @@
         "rail-1141636",
         "toyama-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "shinano-line",
@@ -10892,7 +11154,10 @@
         "matsumoto-sta",
         "shiojiri-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "fuji-bus",
@@ -10922,7 +11187,10 @@
         "nagoya-sta",
         "chubu-airport"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "ise-access",
@@ -10933,7 +11201,10 @@
         "tsu-sta",
         "ise-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "kansai-airport-access",
@@ -10947,7 +11218,10 @@
         "rail-1162802",
         "kansai-airport"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "kumano-bus",
@@ -10991,7 +11265,10 @@
         "nagatoshi-sta",
         "shimonoseki-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "hakubi-line",
@@ -11004,7 +11281,10 @@
         "rail-1163425",
         "yonago-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "miyajima-ferry",
@@ -11024,7 +11304,10 @@
         "okayama-sta",
         "takamatsu-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "kotoku-line",
@@ -11037,7 +11320,10 @@
         "rail-1180225",
         "tokushima-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "yosan-line",
@@ -11058,7 +11344,10 @@
         "yawatahama-sta",
         "uwajima-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "dosan-line",
@@ -11075,7 +11364,10 @@
         "rail-1180153",
         "rail-1180156"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "konpira-bus",
@@ -11095,7 +11387,10 @@
         "takeo-onsen-sta",
         "nagasaki-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "kagoshima-mainline",
@@ -11121,7 +11416,10 @@
         "rail-1190406",
         "kagoshima-chuo-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "nippo-line",
@@ -11146,7 +11444,10 @@
         "kirishima-jingu-sta",
         "kagoshima-chuo-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "hohi-line",
@@ -11160,7 +11461,10 @@
         "rail-1192329",
         "oita-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "nagasaki-line",
@@ -11180,7 +11484,10 @@
         "rail-1190537",
         "nagasaki-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "sasebo-line",
@@ -11194,7 +11501,10 @@
         "rail-1191811",
         "sasebo-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "kagoshima-airport-bus",
@@ -11234,7 +11544,10 @@
         "naha-airport",
         "naha-kencho-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "naha-port-bus",
@@ -11311,7 +11624,10 @@
         "maebashi-sta",
         "takasaki-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "tobu-isesaki",
@@ -11324,7 +11640,10 @@
         "tatebayashi-sta",
         "isesaki-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 0.9
     },
     {
       "id": "tobu-noda",
@@ -11336,7 +11655,10 @@
         "nagareyama-otakanomori-sta",
         "kashiwa-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 0.9
     },
     {
       "id": "seibu-chichibu",
@@ -11347,7 +11669,10 @@
         "hanno-sta",
         "chichibu-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 0.9
     },
     {
       "id": "chichibu-railway",
@@ -11358,7 +11683,10 @@
         "nagatoro-sta",
         "chichibu-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 0.9
     },
     {
       "id": "tobu-nikko-kanto",
@@ -11368,7 +11696,10 @@
         "tochigi-sta",
         "nikko-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 0.9
     },
     {
       "id": "mito-line",
@@ -11380,7 +11711,10 @@
         "tomobe-sta",
         "mito-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "sotobo-line",
@@ -11391,7 +11725,10 @@
         "katsuura-sta",
         "awa-kamogawa-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "uchibo-line",
@@ -11403,7 +11740,10 @@
         "tateyama-sta",
         "awa-kamogawa-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "ginza-line-east",
@@ -11413,7 +11753,10 @@
         "ueno-sta",
         "asakusa-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 0.9
     },
     {
       "id": "yokosuka-line",
@@ -11429,7 +11772,10 @@
         "tokyo-sta",
         "chiba-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "enoden",
@@ -11440,7 +11786,10 @@
         "enoshima-sta",
         "fujisawa-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "agatsuma-line",
@@ -11451,7 +11800,10 @@
         "shibukawa-sta",
         "naganohara-kusatsuguchi-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "kusatsu-bus",
@@ -11473,7 +11825,10 @@
         "rail-9921621",
         "aizuwakamatsu-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "third-sector",
+      "fareMultiplier": 1.2,
+      "speedFactor": 0.95
     },
     {
       "id": "karasuyama-line",
@@ -11483,7 +11838,10 @@
         "utsunomiya-sta",
         "nasukarasuyama-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "ashio-railway",
@@ -11493,7 +11851,10 @@
         "kiryu-sta",
         "ashio-area"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "shinetsu-line-kanto",
@@ -11503,7 +11864,10 @@
         "takasaki-sta",
         "yokokawa-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "karuizawa-bus",
@@ -11524,7 +11888,10 @@
         "joshu-tomioka-sta",
         "shimonita-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 0.9
     },
     {
       "id": "kururi-line",
@@ -11534,7 +11901,10 @@
         "kisarazu-sta",
         "kururi-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "kitakami-line",
@@ -11544,7 +11914,10 @@
         "kitakami-sta",
         "yokote-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "ginzan-bus",
@@ -11577,7 +11950,10 @@
         "nanao-sta",
         "wakuraonsen-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "tateyama-railway",
@@ -11588,7 +11964,10 @@
         "tateyama-toyama-sta",
         "tateyama-area"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 0.9
     },
     {
       "id": "kurobe-access",
@@ -11608,7 +11987,10 @@
         "otsuki-sta",
         "kawaguchiko-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 0.9
     },
     {
       "id": "chuo-tokai",
@@ -11621,9 +12003,13 @@
         "rail-1141115",
         "nakatsugawa-sta",
         "rail-1141131",
-        "shiojiri-sta"
+        "shiojiri-sta",
+        "matsumoto-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "shimizu-port-access",
@@ -11724,7 +12110,10 @@
         "nagano-sta",
         "yudanaka-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 0.9
     },
     {
       "id": "togakushi-access",
@@ -11753,9 +12142,14 @@
       "stops": [
         "fuji-sta",
         "fujinomiya-sta",
-        "rail-1140220"
+        "minobu-sta",
+        "rail-1140220",
+        "kofu-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "izu-hakone-sunzu",
@@ -11765,7 +12159,10 @@
         "mishima-sta",
         "shuzenji-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 0.9
     },
     {
       "id": "mie-kansai-line",
@@ -11782,7 +12179,10 @@
         "rail-1160708",
         "osaka-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "mie-kisei-line",
@@ -11802,7 +12202,10 @@
         "rail-1163938",
         "wakayama-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "mie-sangu-line",
@@ -11813,7 +12216,10 @@
         "ise-sta",
         "rail-1151211"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "mie-iga-line",
@@ -11823,7 +12229,10 @@
         "rail-1150907",
         "rail-9953104"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "nara-sakurai-line",
@@ -11834,7 +12243,10 @@
         "rail-1163705",
         "rail-1163710"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "nara-kashihara-line",
@@ -11844,7 +12256,10 @@
         "rail-3100201",
         "rail-3100217"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 0.9
     },
     {
       "id": "nara-wakayama-line",
@@ -11857,7 +12272,10 @@
         "rail-1163617",
         "wakayama-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "nara-yoshino-line",
@@ -11867,7 +12285,10 @@
         "rail-3100217",
         "rail-1163611"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 0.9
     },
     {
       "id": "wakayama-koya-line",
@@ -11877,7 +12298,10 @@
         "rail-1163617",
         "rail-3200742"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 0.9
     },
     {
       "id": "wakayama-koyasan-cable",
@@ -11887,7 +12311,10 @@
         "rail-3200742",
         "koyasan-area"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "fukui-obama-line",
@@ -11899,7 +12326,10 @@
         "rail-1142205",
         "higashi-maizuru-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "fukui-katsuyama-line",
@@ -11909,7 +12339,10 @@
         "fukui-sta",
         "rail-9941923"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 0.9
     },
     {
       "id": "tokaido-sanyo-mainline",
@@ -11973,7 +12406,10 @@
         "shimonoseki-sta",
         "kokura-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "tsuyama-line",
@@ -11983,7 +12419,10 @@
         "okayama-sta",
         "tsuyama-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "kishin-line",
@@ -11995,7 +12434,10 @@
         "tsuyama-sta",
         "rail-1163425"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "inbi-line",
@@ -12006,7 +12448,10 @@
         "chizu-sta",
         "tsuyama-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "geibi-line",
@@ -12017,7 +12462,10 @@
         "miyoshi-sta",
         "bingo-shobara-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "kisuki-line",
@@ -12027,7 +12475,10 @@
         "shinji-sta",
         "kisuki-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "yamaguchi-line",
@@ -12039,7 +12490,10 @@
         "tsuwano-sta",
         "masuda-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "kawagoe-line-game",
@@ -12049,7 +12503,10 @@
         "omiya-sta",
         "kawagoe-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "ibusuki-line-game",
@@ -12059,7 +12516,10 @@
         "kagoshima-chuo-sta",
         "ibusuki-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "kure-line-game",
@@ -12069,7 +12529,10 @@
         "hiroshima-sta",
         "kure-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "nakamura-line-game",
@@ -12079,7 +12542,10 @@
         "kochi-sta",
         "nakamura-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "third-sector",
+      "fareMultiplier": 1.2,
+      "speedFactor": 1
     },
     {
       "id": "hita-line-game",
@@ -12091,7 +12557,10 @@
         "hita-sta",
         "kurume-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "uji-line-game",
@@ -12102,7 +12571,10 @@
         "uji-sta",
         "nara-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "miyazu-line-game",
@@ -12113,7 +12585,10 @@
         "miyazu-sta",
         "amanohashidate-area"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "iwami-ginzan-access",
@@ -12136,7 +12611,10 @@
         "komatsu-sta",
         "kagaonsen-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "third-sector",
+      "fareMultiplier": 1.2,
+      "speedFactor": 1
     },
     {
       "id": "ainokaze-toyama",
@@ -12151,7 +12629,10 @@
         "rail-9942520",
         "itoigawa-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "third-sector",
+      "fareMultiplier": 1.2,
+      "speedFactor": 1
     },
     {
       "id": "hapi-line-fukui",
@@ -12165,7 +12646,10 @@
         "awaraonsen-sta",
         "kagaonsen-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "jr-hokuriku-mainline",
@@ -12177,7 +12661,10 @@
         "rail-1141511",
         "tsuruga-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "nishitetsu-tenjin-omuta",
@@ -12188,7 +12675,10 @@
         "nishitetsu-kurume-sta",
         "rail-1190328"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 0.9
     },
     {
       "id": "fukuoka-chikuho",
@@ -12199,7 +12689,10 @@
         "nogata-sta",
         "iizuka-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "fukuoka-subway-airport",
@@ -12211,7 +12704,10 @@
         "tenjin-sta",
         "meinohama-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 0.9
     },
     {
       "id": "gomen-nahari-line",
@@ -12221,7 +12717,10 @@
         "gomen-sta",
         "aki-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "third-sector",
+      "fareMultiplier": 1.2,
+      "speedFactor": 1
     },
     {
       "id": "jr-chikuhi-line",
@@ -12231,7 +12730,10 @@
         "meinohama-sta",
         "chikuzenmaebaru-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "sakai-line",
@@ -12241,7 +12743,10 @@
         "yonago-sta",
         "sakaiminato-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "osaka-loop-south",
@@ -12253,7 +12758,10 @@
         "tennoji-sta",
         "loop-shinimamiya"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "osaka-midosuji",
@@ -12264,7 +12772,10 @@
         "namba-sta",
         "tennoji-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "yokohama-port-access",
@@ -12364,7 +12875,10 @@
         "myokokogen-sta",
         "nagano-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "third-sector",
+      "fareMultiplier": 1.2,
+      "speedFactor": 1
     },
     {
       "id": "noto-railway",
@@ -12375,7 +12889,10 @@
         "wakuraonsen-sta",
         "rail-9941807"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "third-sector",
+      "fareMultiplier": 1.2,
+      "speedFactor": 1
     },
     {
       "id": "joetsu-shinkansen-full",
@@ -12391,7 +12908,10 @@
         "tsubamesanjo-sta",
         "niigata-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "tohoku-shinkansen-full",
@@ -12414,7 +12934,10 @@
         "hachinohe-sta",
         "shin-aomori-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "tokaido-sanyo-shinkansen-full",
@@ -12442,7 +12965,10 @@
         "kokura-sta",
         "hakata-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "hokuriku-shinkansen-full",
@@ -12469,7 +12995,10 @@
         "echizen-takefu-sta",
         "tsuruga-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "kyushu-shinkansen-full",
@@ -12482,7 +13011,10 @@
         "kumamoto-sta",
         "kagoshima-chuo-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "limited-hokuto-route",
@@ -12496,7 +13028,10 @@
         "shin-hakodate-hokuto-sta",
         "hakodate-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "limited-soya-route",
@@ -12508,7 +13043,10 @@
         "nayoro-sta",
         "wakkanai-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "limited-okhotsk-route",
@@ -12521,7 +13059,10 @@
         "kitami-sta",
         "abashiri-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "limited-kamui-route",
@@ -12531,23 +13072,32 @@
         "sapporo-sta",
         "asahikawa-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "limited-azusa-route",
-      "name": "中央線特急（あずさ）",
+      "name": "中央東線特急（あずさ）",
       "type": "rail",
       "stops": [
-        "tokyo-sta",
         "shinjuku-sta",
         "hachioji-sta",
+        "takao-sta",
         "otsuki-sta",
+        "rail-1131129",
         "kofu-sta",
         "rail-1131139",
+        "kamisuwa-sta",
+        "okaya-sta",
         "shiojiri-sta",
         "matsumoto-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "limited-shinano-route",
@@ -12562,7 +13112,10 @@
         "matsumoto-sta",
         "nagano-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "limited-hitachi-route",
@@ -12577,7 +13130,10 @@
         "hitachi-sta",
         "iwaki-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "limited-inaho-route",
@@ -12593,7 +13149,10 @@
         "rail-1121450",
         "akita-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "limited-hida-route",
@@ -12606,7 +13165,10 @@
         "gero-sta",
         "takayama-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "igr-galaxy",
@@ -12618,7 +13180,10 @@
         "ninohe-sta",
         "metoki-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "third-sector",
+      "fareMultiplier": 1.2,
+      "speedFactor": 1
     },
     {
       "id": "aoimori-railway",
@@ -12631,7 +13196,10 @@
         "noheji-sta",
         "aomori-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "third-sector",
+      "fareMultiplier": 1.2,
+      "speedFactor": 1
     },
     {
       "id": "senzan-line",
@@ -12644,7 +13212,10 @@
         "yamadera-sta",
         "yamagata-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "senseki-tohoku-line",
@@ -12657,7 +13228,10 @@
         "yamoto-sta",
         "ishinomaki-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "air-new-chitose-sendai-flight",
@@ -12921,7 +13495,10 @@
         "minami-otari-sta",
         "itoigawa-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "chuo-tatsuno",
@@ -12932,7 +13509,10 @@
         "rail-1131150",
         "shiojiri-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "iida-line",
@@ -12945,7 +13525,10 @@
         "komagane-sta",
         "rail-1131150"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "goto-nagasaki-ferry",
@@ -13220,7 +13803,10 @@
         "minami-chitose-sta",
         "new-chitose-airport"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "naruto-line",
@@ -13230,7 +13816,10 @@
         "naruto-sta",
         "rail-1180225"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "takamatsu-shodoshima-ferry",
@@ -13261,7 +13850,10 @@
         "narita-sta",
         "narita-airport"
       ],
-      "speedClass": "regional"
+      "speedClass": "regional",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "narita-express",
@@ -13273,7 +13865,10 @@
         "narita-sta",
         "narita-airport"
       ],
-      "speedClass": "express"
+      "speedClass": "express",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "air-narita-new-chitose",
@@ -13366,7 +13961,10 @@
         "narita-sta",
         "narita-airport"
       ],
-      "speedClass": "express"
+      "speedClass": "express",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "narita-express-yokohama",
@@ -13379,7 +13977,10 @@
         "narita-sta",
         "narita-airport"
       ],
-      "speedClass": "express"
+      "speedClass": "express",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "sunrise-seto",
@@ -13395,7 +13996,10 @@
         "okayama-sta",
         "takamatsu-sta"
       ],
-      "speedClass": "express"
+      "speedClass": "express",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "sunrise-izumo",
@@ -13414,7 +14018,10 @@
         "matsue-sta",
         "izumoshi-sta"
       ],
-      "speedClass": "express"
+      "speedClass": "express",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "hokkaido-shinkansen-full",
@@ -13424,7 +14031,10 @@
         "shin-aomori-sta",
         "shin-hakodate-hokuto-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "tokyo-monorail",
@@ -13434,7 +14044,10 @@
         "hamamatsucho-sta",
         "haneda-airport"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 0.9
     },
     {
       "id": "hamamatsucho-takeshiba-access",
@@ -13454,7 +14067,10 @@
         "rail-1161514",
         "nishi-maizuru-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "maizuru-port-access",
@@ -13682,7 +14298,10 @@
         "rail-1160708",
         "nara-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "osaka-hanwa-wakayama-direct",
@@ -13695,7 +14314,10 @@
         "rail-1162626",
         "wakayama-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "jr-kosei-tokaido-sanyo",
@@ -13714,7 +14336,10 @@
         "kobe-sta",
         "himeji-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "sakurajima-line",
@@ -13724,7 +14349,10 @@
         "nishikujo-sta",
         "sakurajima-sta"
       ],
-      "speedClass": "urban"
+      "speedClass": "urban",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "sannomiya-terminal-walk",
@@ -13755,7 +14383,10 @@
         "tokushima-sta",
         "anan-sta"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "air-kagoshima-haneda",
@@ -13794,7 +14425,10 @@
         "fujisawa-sta",
         "odawara-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     },
     {
       "id": "shonan-shinjuku-line",
@@ -13812,7 +14446,123 @@
         "fujisawa-sta",
         "odawara-sta"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
+    },
+    {
+      "id": "shinano-railway-line",
+      "name": "しなの鉄道線",
+      "type": "rail",
+      "stops": [
+        "nagano-sta",
+        "ueda-sta",
+        "komoro-sta",
+        "karuizawa-sta"
+      ],
+      "speedClass": "trunk",
+      "operatorType": "third-sector",
+      "fareMultiplier": 1.2,
+      "speedFactor": 1
+    },
+    {
+      "id": "koumi-line",
+      "name": "小海線",
+      "type": "rail",
+      "stops": [
+        "komoro-sta",
+        "koumi-sta",
+        "rail-1131139"
+      ],
+      "speedClass": "local",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
+    },
+    {
+      "id": "gotemba-line",
+      "name": "御殿場線（沼津〜小田原）",
+      "type": "rail",
+      "stops": [
+        "rail-1150104",
+        "gotemba-sta",
+        "odawara-sta"
+      ],
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
+    },
+    {
+      "id": "chuo-shinonoi-direct",
+      "name": "中央東線・篠ノ井線直通",
+      "type": "rail",
+      "stops": [
+        "tokyo-sta",
+        "shinjuku-sta",
+        "hachioji-sta",
+        "takao-sta",
+        "rail-1131113",
+        "otsuki-sta",
+        "rail-1131129",
+        "kofu-sta",
+        "rail-1131139",
+        "kamisuwa-sta",
+        "okaya-sta",
+        "shiojiri-sta",
+        "matsumoto-sta"
+      ],
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
+    },
+    {
+      "id": "kawagoe-saikyo-direct",
+      "name": "川越線・埼京線直通",
+      "type": "rail",
+      "stops": [
+        "kawagoe-sta",
+        "omiya-sta",
+        "akabane-sta",
+        "ikebukuro-sta",
+        "shinjuku-sta"
+      ],
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
+    },
+    {
+      "id": "limited-kaiji-route",
+      "name": "中央東線特急（かいじ）",
+      "type": "rail",
+      "stops": [
+        "shinjuku-sta",
+        "hachioji-sta",
+        "otsuki-sta",
+        "rail-1131129",
+        "kofu-sta"
+      ],
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
+    },
+    {
+      "id": "limited-kaiji-kawaguchiko-route",
+      "name": "中央東線特急（かいじ・河口湖方面）",
+      "type": "rail",
+      "stops": [
+        "shinjuku-sta",
+        "otsuki-sta",
+        "kawaguchiko-sta"
+      ],
+      "speedClass": "trunk",
+      "operatorType": "jr",
+      "fareMultiplier": 1,
+      "speedFactor": 1
     }
   ],
   "coordinateNote": "緯度・経度は地図表示用の概略座標。観光拠点は代表位置。 追加駅の座標はstation_databaseの駅データを参照。",
@@ -13889,8 +14639,12 @@
           "back": 10
         },
         "ueno-tokyo-line": {
-          "out": 9,
-          "back": 10
+          "out": 7,
+          "back": 8
+        },
+        "chuo-shinonoi-direct": {
+          "out": 1,
+          "back": 2
         }
       }
     },
@@ -14031,6 +14785,22 @@
         "shonan-shinjuku-line": {
           "out": 14,
           "back": 15
+        },
+        "chuo-shinonoi-direct": {
+          "out": 7,
+          "back": 8
+        },
+        "kawagoe-saikyo-direct": {
+          "out": 14,
+          "back": 15
+        },
+        "limited-kaiji-route": {
+          "out": 9,
+          "back": 10
+        },
+        "limited-kaiji-kawaguchiko-route": {
+          "out": 9,
+          "back": 10
         }
       }
     },
@@ -15017,8 +15787,8 @@
     "mito-sta": {
       "rail": {
         "joban-kanto": {
-          "out": 1,
-          "back": 2
+          "out": 7,
+          "back": 8
         },
         "limited-hitachi-route": {
           "out": 1,
@@ -15139,12 +15909,20 @@
         "shonan-shinjuku-line": {
           "out": 1,
           "back": 2
+        },
+        "kawagoe-saikyo-direct": {
+          "out": 5,
+          "back": 6
         }
       }
     },
     "kawagoe-sta": {
       "rail": {
         "kawagoe-line-game": {
+          "out": 1,
+          "back": 2
+        },
+        "kawagoe-saikyo-direct": {
           "out": 1,
           "back": 2
         }
@@ -15251,6 +16029,14 @@
         "limited-azusa-route": {
           "out": 1,
           "back": 2
+        },
+        "chuo-shinonoi-direct": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-kaiji-route": {
+          "out": 1,
+          "back": 2
         }
       }
     },
@@ -15263,6 +16049,10 @@
         "shonan-shinjuku-line": {
           "out": 1,
           "back": 2
+        },
+        "gotemba-line": {
+          "out": 3,
+          "back": 4
         }
       }
     },
@@ -15273,6 +16063,18 @@
           "back": 2
         },
         "chuo-kanto": {
+          "out": 1,
+          "back": 2
+        },
+        "chuo-shinonoi-direct": {
+          "out": 1,
+          "back": 2
+        },
+        "minobu-line": {
+          "out": 3,
+          "back": 4
+        },
+        "limited-kaiji-route": {
           "out": 1,
           "back": 2
         }
@@ -15295,6 +16097,10 @@
         "limited-azusa-route": {
           "out": 7,
           "back": 8
+        },
+        "chuo-shinonoi-direct": {
+          "out": 1,
+          "back": 2
         }
       }
     },
@@ -15319,6 +16125,10 @@
         "iiyama": {
           "out": 9,
           "back": 10
+        },
+        "shinano-railway-line": {
+          "out": 1,
+          "back": 2
         }
       }
     },
@@ -16033,8 +16843,8 @@
     "ueno-sta": {
       "rail": {
         "joban-kanto": {
-          "out": 1,
-          "back": 2
+          "out": 7,
+          "back": 8
         },
         "limited-hitachi-route": {
           "out": 1,
@@ -16077,8 +16887,8 @@
     "kitasenju-sta": {
       "rail": {
         "joban-kanto": {
-          "out": 1,
-          "back": 2
+          "out": 7,
+          "back": 8
         },
         "tsukuba-express": {
           "out": 3,
@@ -16103,6 +16913,10 @@
         "shonan-shinjuku-line": {
           "out": 1,
           "back": 2
+        },
+        "kawagoe-saikyo-direct": {
+          "out": 3,
+          "back": 4
         }
       }
     },
@@ -16177,8 +16991,8 @@
     "tsuchiura-sta": {
       "rail": {
         "joban-kanto": {
-          "out": 1,
-          "back": 2
+          "out": 7,
+          "back": 8
         },
         "limited-hitachi-route": {
           "out": 1,
@@ -16497,8 +17311,8 @@
     "toride-sta": {
       "rail": {
         "joban-kanto": {
-          "out": 1,
-          "back": 2
+          "out": 7,
+          "back": 8
         }
       }
     },
@@ -16517,8 +17331,8 @@
     "kashiwa-sta": {
       "rail": {
         "joban-kanto": {
-          "out": 1,
-          "back": 2
+          "out": 7,
+          "back": 8
         },
         "limited-hitachi-route": {
           "out": 1,
@@ -16533,8 +17347,8 @@
     "abiko-sta": {
       "rail": {
         "joban-kanto": {
-          "out": 1,
-          "back": 2
+          "out": 7,
+          "back": 8
         }
       }
     },
@@ -16739,12 +17553,28 @@
         "fuji-kyuko": {
           "out": 3,
           "back": 4
+        },
+        "chuo-shinonoi-direct": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-kaiji-route": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-kaiji-kawaguchiko-route": {
+          "out": 3,
+          "back": 4
         }
       }
     },
     "kawaguchiko-sta": {
       "rail": {
         "fuji-kyuko": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-kaiji-kawaguchiko-route": {
           "out": 1,
           "back": 2
         }
@@ -16781,6 +17611,10 @@
           "back": 10
         },
         "chuo-kanto": {
+          "out": 9,
+          "back": 10
+        },
+        "chuo-shinonoi-direct": {
           "out": 9,
           "back": 10
         }
@@ -16999,6 +17833,10 @@
         "chuo-kanto": {
           "out": 1,
           "back": 2
+        },
+        "chuo-shinonoi-direct": {
+          "out": 1,
+          "back": 2
         }
       }
     },
@@ -17079,12 +17917,28 @@
         "chuo-kanto": {
           "out": 1,
           "back": 2
+        },
+        "chuo-shinonoi-direct": {
+          "out": 1,
+          "back": 2
+        },
+        "koumi-line": {
+          "out": 3,
+          "back": 4
         }
       }
     },
     "rail-1131129": {
       "rail": {
         "chuo-kanto": {
+          "out": 1,
+          "back": 2
+        },
+        "chuo-shinonoi-direct": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-kaiji-route": {
           "out": 1,
           "back": 2
         }
@@ -17959,6 +18813,10 @@
         "tokaido-sanyo-mainline": {
           "out": 1,
           "back": 2
+        },
+        "gotemba-line": {
+          "out": 3,
+          "back": 4
         }
       }
     },
@@ -18121,6 +18979,10 @@
     "kamisuwa-sta": {
       "rail": {
         "chuo-kanto": {
+          "out": 1,
+          "back": 2
+        },
+        "chuo-shinonoi-direct": {
           "out": 1,
           "back": 2
         }
@@ -18871,6 +19733,10 @@
         "chuo-kanto": {
           "out": 3,
           "back": 4
+        },
+        "chuo-shinonoi-direct": {
+          "out": 3,
+          "back": 4
         }
       }
     },
@@ -19025,6 +19891,82 @@
     "zushi-sta": {
       "rail": {
         "yokosuka-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "takao-sta": {
+      "rail": {
+        "chuo-kanto": {
+          "out": 1,
+          "back": 2
+        },
+        "chuo-shinonoi-direct": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "akabane-sta": {
+      "rail": {
+        "tohoku-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "kawagoe-saikyo-direct": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "ueda-sta": {
+      "rail": {
+        "shinano-railway-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "komoro-sta": {
+      "rail": {
+        "shinano-railway-line": {
+          "out": 1,
+          "back": 2
+        },
+        "koumi-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "karuizawa-sta": {
+      "rail": {
+        "shinano-railway-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "koumi-sta": {
+      "rail": {
+        "koumi-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "minobu-sta": {
+      "rail": {
+        "minobu-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "gotemba-sta": {
+      "rail": {
+        "gotemba-line": {
           "out": 1,
           "back": 2
         }
