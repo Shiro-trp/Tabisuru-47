@@ -2870,13 +2870,14 @@ function getTransportTimetableEventsForDay(dayStart) {
  const events=[],dateOffset=Math.floor(dayStart/1440)-Math.floor(demoGame.minutes/1440),dateKey=addDateDays(gameDateKey(),dateOffset);
  for(const service of transportServices){
   const disruption=getServiceDisruption(service,dateKey);
-  if(disruption?.status==="suspended")continue;
+  if(disruption?.status==="suspended"&&!Array.isArray(disruption.affectedSegmentKeys))continue;
   for(const run of getTransportServiceRunsForDay(service,dayStart)){
+   const maxIndex=getMaxServiceStopIndex(service,0,run.stops[0]?.departure??run.originDeparture);
    run.stops.forEach((stop,index)=>{
-    if(!stop)return;
+    if(!stop||index>maxIndex)return;
     const delay=getRunDelayMinutes(disruption,index,service,run.id,dateKey);
     if(index>0&&run.stops[index-1])events.push({type:"arrival",time:stop.arrival+delay,service,runId:run.id,nodeId:stop.nodeId,stopIndex:index,delayMinutes:delay});
-    if(index<run.stops.length-1)events.push({type:"departure",time:stop.departure+delay,service,runId:run.id,nodeId:stop.nodeId,stopIndex:index,delayMinutes:delay});
+    if(index<maxIndex)events.push({type:"departure",time:stop.departure+delay,service,runId:run.id,nodeId:stop.nodeId,stopIndex:index,delayMinutes:delay});
    });
   }
  }
@@ -3593,7 +3594,18 @@ function getTransportDisruptionsForNode(node=getCurrentNode()){
  if(!node)return [];
  const unique=new Map();
  getTimetableServices().filter(service=>service.stops?.includes(node.id)).forEach(service=>{
-  const key=service.routeId||service.id,disruption=getServiceDisruption(service);if(!disruption||unique.has(key))return;
+  const key=service.routeId||service.id,disruption=getServiceDisruption(service);if(!disruption)return;
+  const affected=Array.isArray(disruption.affectedSegmentKeys)?disruption.affectedSegmentKeys:[];
+  if(affected.length){
+   const routeStops=getTransportRouteById(service.routeId)?.stops||service.stops||[];
+   const index=routeStops.indexOf(node.id);
+   const nearby=affected.some(segment=>{
+    const parts=segment.split("|"),a=routeStops.indexOf(parts[0]),b=routeStops.indexOf(parts[1]);
+    return a>=0&&b>=0&&(Math.abs(index-a)<=1||Math.abs(index-b)<=1);
+   });
+   if(!nearby)return;
+  }
+  if(unique.has(key))return;
   const routeName=getTransportRouteById(service.routeId)?.name||service.name;
   unique.set(key,{...disruption,service,routeName,mode:serviceMode(service)});
  });
@@ -3606,9 +3618,20 @@ function getNationalTransportDisruptions(){
   const key=service.routeId||service.id;if(unique.has(key))return;
   const disruption=getServiceDisruption(service);if(!disruption)return;
   const route=getTransportRouteById(service.routeId),stops=(route?.stops?.length?route.stops:service.stops||[]).map(id=>getTransportNodeById(id)).filter(Boolean);
-  const affected=stops.map((node,index)=>({node,index,area:getWeatherAreaForNode(node).key})).filter(item=>item.area===disruption.region);
-  let from=affected[0]?.node,to=affected[affected.length-1]?.node;
-  if(affected.length===1){const index=affected[0].index;from=stops[Math.max(0,index-1)]||affected[0].node;to=stops[Math.min(stops.length-1,index+1)]||affected[0].node;}
+  const affected=Array.isArray(disruption.affectedSegmentKeys)?disruption.affectedSegmentKeys:[];
+  let from=null,to=null;
+  if(affected.length){
+   const matches=[];
+   for(let i=0;i<stops.length-1;i++){
+    const segment=[stops[i].id,stops[i+1].id].sort().join("|");
+    if(affected.includes(segment))matches.push(i);
+   }
+   if(matches.length){from=stops[matches[0]];to=stops[matches[matches.length-1]+1];}
+  }else{
+   const region=disruption.region;
+   const matching=stops.filter(node=>getWeatherAreaForNode(node).key===region);
+   from=matching[0]||null;to=matching[matching.length-1]||null;
+  }
   if(!from||!to){from=stops[0];to=stops[stops.length-1];}
   unique.set(key,{...disruption,service,routeName:route?.name||service.name,mode:serviceMode(service),sectionFrom:from?.name||"",sectionTo:to?.name||""});
  });
