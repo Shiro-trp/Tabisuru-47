@@ -13874,6 +13874,10 @@
         "sanin-line": {
           "out": 9,
           "back": 10
+        },
+        "osaka-midosuji": {
+          "out": 1,
+          "back": 2
         }
       }
     },
@@ -13906,6 +13910,14 @@
         "mie-kisei-line": {
           "out": 11,
           "back": 12
+        },
+        "chubu-airport-access": {
+          "out": 1,
+          "back": 2
+        },
+        "ise-access": {
+          "out": 13,
+          "back": 14
         }
       }
     },
