@@ -1,5 +1,5 @@
 {
-  "version": 40,
+  "version": 41,
   "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。 離島フェリーターミナルへの接続バスおよび宮古〜多良間航路を追加。 広島・福岡ハブ空港を中心に航空便を整理し、快速エアポート・鳴門方面直通列車・神戸〜鳴門高速バス・小豆島フェリーを追加。 快速エアポート・鳴門線直通・神戸三宮〜高速鳴門バス・小豆島土庄港フェリーの停車駅を実際の接続に合わせて修正。 成田線・成田エクスプレスと成田空港ハブ発着の国内線を追加。 成田エクスプレスの新宿・横浜方面直通系統を追加し、旧重複アクセス経路を整理。 列車種別を普通・快速・新快速・快速エアポート・特急・寝台特急・新幹線に整理し、区間運転は普通列車として統合。サンライズ瀬戸・出雲を唯一の夜行列車として追加。 新幹線は各駅・準速達・速達の3タイプに分類し、路線・区間別の運行間隔と停車パターンを設定。東海道・山陽新幹線は新大阪を境に区間別本数を管理。 同一区間の列車種別は発車オフセットを設定し、同時刻への集中を抑制。 秋田・山形・北海道・西九州新幹線にも種別と運行サービスを追加。 山陽新幹線の各駅タイプは新大阪〜博多間で60分間隔を基本とする。 小笠原・対馬・種子島・松山〜呉・八幡浜〜別府と新日本海フェリー主要航路を追加。長距離船はtravelMinutesByLegとstopoverMinutesで所要時間・寄港時間を管理。 種子島フェリーはプリンセスわかさの鹿児島08:40発・西之表12:10着／西之表13:45発・鹿児島17:25着を採用。 沖縄本島から安座真港・本部港へのアクセスバスを追加。 小浜線の運行区間を東舞鶴駅まで延長。 東舞鶴駅〜西舞鶴駅の市内連絡バスを追加し、舞鶴港方面への接続を補完。 全国の同一路線・同一始発駅で行先が分かれる列車は、原則として短距離3本＋長距離直通1本の4本サイクルに統一。 東京・大宮・高崎・福島・盛岡の新幹線ホームを駅別に再編。はやぶさ＋こまち、やまびこ＋つばさの併結運転を発車案内に反映。 在来線普通列車は都市圏外の県境を基本的に運転区間の境界として分割。サンライズ・成田エクスプレスの連結表示を追加。 飯山線の戸狩野沢温泉駅・飯山駅の順序を修正し、宮古〜多良間航路の復路方向属性を補正。 鹿児島〜名瀬〜那覇の上下便を追加し、名瀬港での接続時刻を実ダイヤに合わせて設定。 岩切駅・利府駅の整理に合わせて利府支線サービスを削除し、仙石東北ラインの停車拠点を簡略化。 東京圏の在来線運転間隔を都市階層に合わせて再編。都心〜近郊は10〜15分、近郊〜地方都市は30分、郊外区間は60分を基本とし、東北本線・東海道本線は東京〜大宮／横浜とその先を区間分割。 東海道本線は東京〜横浜を10分間隔、横浜〜熱海を30分間隔とする区間分割を追加。常磐線の復路も取手〜北千住を接続する停車順に修正。 未登録拠点の湯河原駅を停車駅配列から除外し、区間列車の名称を実際の停車区間に合わせて修正。 全国の在来線普通・快速系サービスの未設定運転間隔243件を補完。都市圏は5〜30分、地方幹線は30〜60分、ローカル線は60〜240分を基本に地域階層別で設定。 都市圏接続の往復間隔を再点検し、関西空港アクセス・中央線郊外区間・常磐線県境区間の不自然な本数差を補正。 路線別の発車時刻オフセット基準を各方向の最短運転間隔に統一し、都市圏・地方幹線・ローカル線で列車パターンが不自然に離れる問題を抑制。新幹線の区間別設定は維持。 ver.0.5.1：幹線の普通・快速列車は原則120分以内、ローカル線は240分以内に運行間隔を補正。飯山線の復路も飯山駅で分割し、往路と同じ接続拠点に統一。新幹線の路線別運行間隔を上越30分・東北15分・北陸20分・東海道10分・山陽15分・九州20分・西九州60分・北海道60分に整理。北海道新幹線（新青森〜新函館北斗）と函館本線の新函館北斗駅接続は既存登録を確認し維持。大阪環状線を全周19拠点で構成し、大和路快速・関空快速・紀州路快速の直通経路を追加。湖西線経由の敦賀発新快速（大阪・京都・米原・三宮・姫路）と北陸本線普通列車を追加し、JR京都線普通列車に新大阪を反映。 九州主要幹線の重複普通列車データを削除し、既存の運行間隔を維持。 屋久島航路の重複登録を解消し、鹿児島空港から羽田・那覇への直行便を追加。 全国点検：停車駅・方向・種別が完全一致する重複普通列車14件を整理し、既存の運行間隔設定を維持。 奄美大島フェリーの表示名を鹿児島・名瀬・那覇の接続が分かる名称に整理。鹿児島〜名瀬は毎日18:00発・所要約11時間、名瀬〜鹿児島は毎日21:20発・所要約11時間10分のゲーム内ダイヤ。 ver.0.7.3：信越本線の新潟〜新津・新潟〜長岡・長岡〜直江津を区間運転化し、長岡〜直江津は上下各60分間隔。新潟〜五泉の磐越西線直通列車を上下各120分間隔で設定。 往復運行間隔の整合と横須賀〜逗子〜鎌倉〜横浜〜東京〜千葉直通を反映（v0.8.2）。 札幌〜旭川の函館本線に普通列車の上下サービスを追加し、大和路快速の重複停車を解消。",
   "services": [
     {
@@ -15220,739 +15220,3136 @@
   ],
   "routeSchedules": {
     "shinetsu_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "shinetsu-niitsu-out",
+        "shinetsu-nagaoka-out",
+        "shinetsu-naoetsu-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "shinetsu_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "shinetsu-niitsu-back",
+        "shinetsu-nagaoka-back",
+        "shinetsu-naoetsu-back"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hakushin_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "hakushin-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hakushin_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "hakushin-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "uetsu_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "uetsu-out-local-pref-2",
+        "uetsu-short-out",
+        "uetsu-tohoku-out-local-pref-2",
+        "uetsu-tohoku-short-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "uetsu_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "uetsu-back-local-pref-1",
+        "uetsu-back-local-pref-2",
+        "uetsu-tohoku-back-local-pref-1",
+        "uetsu-tohoku-back-local-pref-2"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "banetsusai_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "banetsusai-out-local-pref-1",
+        "banetsusai-out-local-pref-2"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "banetsusai_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "banetsusai-back-local-pref-1",
+        "banetsusai-back-local-pref-2"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "yahiko_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "yahiko-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "yahiko_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "yahiko-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "tadami_out": {
-      "baseIntervalMinutes": 240
+      "baseIntervalMinutes": 240,
+      "serviceIds": [
+        "tadami-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "tadami_back": {
-      "baseIntervalMinutes": 240
+      "baseIntervalMinutes": 240,
+      "serviceIds": [
+        "tadami-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "myoko-haneuma_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "myoko-haneuma-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "myoko-haneuma_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "myoko-haneuma-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nihonkai-hisui_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "nihonkai-hisui-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nihonkai-hisui_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "nihonkai-hisui-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokuhoku_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokuhoku-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokuhoku_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokuhoku-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-hakodate_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-hakodate-short-out",
+        "hokkaido-hakodate-section-01-out",
+        "hokkaido-hakodate-section-02-out",
+        "hokkaido-hakodate-section-03-out",
+        "hokkaido-hakodate-sapporo-asahikawa-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-muroran_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "hokkaido-muroran-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-muroran_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "hokkaido-muroran-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-muroran-branch_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-muroran-branch-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-muroran-branch_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-muroran-branch-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-chitose_out": {
-      "baseIntervalMinutes": 15
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "hokkaido-chitose-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-chitose_back": {
-      "baseIntervalMinutes": 15
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "hokkaido-chitose-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-sekisho_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "hokkaido-sekisho-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-sekisho_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "hokkaido-sekisho-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-nemuro_out": {
-      "baseIntervalMinutes": 90
+      "baseIntervalMinutes": 90,
+      "serviceIds": [
+        "hokkaido-nemuro-short-out",
+        "hokkaido-nemuro-section-01-out",
+        "hokkaido-nemuro-section-02-out",
+        "hokkaido-nemuro-section-03-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-soya_out": {
-      "baseIntervalMinutes": 240
+      "baseIntervalMinutes": 240,
+      "serviceIds": [
+        "hokkaido-soya-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-soya_back": {
-      "baseIntervalMinutes": 240
+      "baseIntervalMinutes": 240,
+      "serviceIds": [
+        "hokkaido-soya-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-sekihoku_out": {
-      "baseIntervalMinutes": 240
+      "baseIntervalMinutes": 240,
+      "serviceIds": [
+        "hokkaido-sekihoku-out-local",
+        "hokkaido-sekihoku-short-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-sekihoku_back": {
-      "baseIntervalMinutes": 240
+      "baseIntervalMinutes": 240,
+      "serviceIds": [
+        "hokkaido-sekihoku-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-furano_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "hokkaido-furano-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-furano_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "hokkaido-furano-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-senmou_out": {
-      "baseIntervalMinutes": 240
+      "baseIntervalMinutes": 240,
+      "serviceIds": [
+        "hokkaido-senmou-out-local",
+        "hokkaido-senmou-short-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-senmou_back": {
-      "baseIntervalMinutes": 240
+      "baseIntervalMinutes": 240,
+      "serviceIds": [
+        "hokkaido-senmou-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-hidaka_out": {
-      "baseIntervalMinutes": 240
+      "baseIntervalMinutes": 240,
+      "serviceIds": [
+        "hokkaido-hidaka-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-hidaka_back": {
-      "baseIntervalMinutes": 240
+      "baseIntervalMinutes": 240,
+      "serviceIds": [
+        "hokkaido-hidaka-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "tohoku-mainline_out": {
-      "baseIntervalMinutes": 10
+      "baseIntervalMinutes": 10,
+      "serviceIds": [
+        "tohoku-mainline-short-out",
+        "utsunomiya-line-kanto-out-local-pref-1",
+        "utsunomiya-line-kanto-out-local-pref-2",
+        "utsunomiya-line-kanto-short-out",
+        "tohoku-mainline-kanto-out-local",
+        "tohoku-mainline-section-02-out",
+        "tohoku-mainline-section-03-out",
+        "tohoku-mainline-section-04-out",
+        "tohoku-mainline-section-05-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ou-mainline_out": {
-      "baseIntervalMinutes": 90
+      "baseIntervalMinutes": 90,
+      "serviceIds": [
+        "ou-mainline-short-out-pref-2",
+        "ou-mainline-section-01-out",
+        "ou-mainline-section-02-out",
+        "ou-mainline-section-03-out",
+        "ou-mainline-section-04-out",
+        "ou-mainline-section-05-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hachinohe-line_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "hachinohe-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hachinohe-line_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "hachinohe-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ominato-line_out": {
-      "baseIntervalMinutes": 240
+      "baseIntervalMinutes": 240,
+      "serviceIds": [
+        "ominato-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ominato-line_back": {
-      "baseIntervalMinutes": 240
+      "baseIntervalMinutes": 240,
+      "serviceIds": [
+        "ominato-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "gono-line_out": {
-      "baseIntervalMinutes": 180
+      "baseIntervalMinutes": 180,
+      "serviceIds": [
+        "gono-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "gono-line_back": {
-      "baseIntervalMinutes": 180
+      "baseIntervalMinutes": 180,
+      "serviceIds": [
+        "gono-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "yamada-line_out": {
-      "baseIntervalMinutes": 240
+      "baseIntervalMinutes": 240,
+      "serviceIds": [
+        "yamada-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "yamada-line_back": {
-      "baseIntervalMinutes": 240
+      "baseIntervalMinutes": 240,
+      "serviceIds": [
+        "yamada-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kamaishi-line_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "kamaishi-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kamaishi-line_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "kamaishi-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "sanriku-rail_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "sanriku-rail-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "sanriku-rail_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "sanriku-rail-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "senseki-line_out": {
-      "baseIntervalMinutes": 15
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "senseki-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "senseki-line_back": {
-      "baseIntervalMinutes": 15
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "senseki-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ishinomaki-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ishinomaki-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ishinomaki-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ishinomaki-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "rikuu-east_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "rikuu-east-out-local-pref-2",
+        "rikuu-east-short-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "rikuu-east_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "rikuu-east-back-local-pref-1",
+        "rikuu-east-back-local-pref-2"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "rikuu-west_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "rikuu-west-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "rikuu-west_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "rikuu-west-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "banetsu-east_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "banetsu-east-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "banetsu-east_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "banetsu-east-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "joban-line_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "joban-line-out-local",
+        "joban-line-short-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "joban-line_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "joban-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "sendai-airport-line_out": {
-      "baseIntervalMinutes": 15
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "sendai-airport-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "sendai-airport-line_back": {
-      "baseIntervalMinutes": 15
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "sendai-airport-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "yamanote_out": {
-      "baseIntervalMinutes": 10
+      "baseIntervalMinutes": 10,
+      "serviceIds": [
+        "yamanote-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "yamanote_back": {
-      "baseIntervalMinutes": 10
+      "baseIntervalMinutes": 10,
+      "serviceIds": [
+        "yamanote-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "chuo-kanto_out": {
-      "baseIntervalMinutes": 15
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "chuo-kanto-short-out-pref-1",
+        "chuo-kanto-short-out-pref-2",
+        "chuo-kanto-section-01-out",
+        "chuo-kanto-section-02-out-pref-1",
+        "chuo-kanto-section-02-out-pref-2",
+        "chuo-kanto-section-03-out-pref-1",
+        "chuo-kanto-section-03-out-pref-2"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "joban-kanto_out": {
-      "baseIntervalMinutes": 15
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "joban-kanto-out-local-pref-1",
+        "joban-kanto-out-local-pref-2",
+        "joban-kanto-out-local-pref-3",
+        "joban-kanto-short-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "joban-kanto_back": {
-      "baseIntervalMinutes": 15
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "joban-kanto-back-local-pref-1",
+        "joban-kanto-back-local-pref-2",
+        "joban-kanto-back-local-pref-3"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "tsukuba-express_out": {
-      "baseIntervalMinutes": 10
+      "baseIntervalMinutes": 10,
+      "serviceIds": [
+        "tsukuba-express-out-local-pref-1",
+        "tsukuba-express-out-local-pref-2"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "tsukuba-express_back": {
-      "baseIntervalMinutes": 10
+      "baseIntervalMinutes": 10,
+      "serviceIds": [
+        "tsukuba-express-back-local-pref-1",
+        "tsukuba-express-back-local-pref-2"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "takasaki-line_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "takasaki-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "takasaki-line_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "takasaki-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "sobu-line_out": {
-      "baseIntervalMinutes": 15
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "sobu-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "sobu-line_back": {
-      "baseIntervalMinutes": 15
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "sobu-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "narita-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "narita-access-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "narita-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "narita-access-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "haneda-access_out": {
-      "baseIntervalMinutes": 10
+      "baseIntervalMinutes": 10,
+      "serviceIds": [
+        "haneda-access-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "haneda-access_back": {
-      "baseIntervalMinutes": 10
+      "baseIntervalMinutes": 10,
+      "serviceIds": [
+        "haneda-access-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "takayama-line_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "takayama-line-short-out",
+        "takayama-line-section-02-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "shinano-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "shinano-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "shinano-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "shinano-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "chubu-airport-access_out": {
-      "baseIntervalMinutes": 15
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "chubu-airport-access-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "chubu-airport-access_back": {
-      "baseIntervalMinutes": 15
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "chubu-airport-access-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ise-access_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "ise-access-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ise-access_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "ise-access-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kansai-airport-access_out": {
-      "baseIntervalMinutes": 15
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "kansai-airport-access-out-local"
+      ],
+      "serviceKinds": [
+        "rapid"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kansai-airport-access_back": {
-      "baseIntervalMinutes": 15
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "kansai-airport-access-back-local"
+      ],
+      "serviceKinds": [
+        "rapid"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "sanin-line_out": {
-      "baseIntervalMinutes": 90
+      "baseIntervalMinutes": 90,
+      "serviceIds": [
+        "sanin-line-short-out-pref-1",
+        "sanin-line-short-out-pref-2",
+        "sanin-line-short-out-pref-3",
+        "sanin-line-section-01-out",
+        "sanin-line-section-02-out",
+        "sanin-line-section-03-out",
+        "sanin-line-section-04-out",
+        "sanin-line-section-05-out",
+        "sanin-line-section-06-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hakubi-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hakubi-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hakubi-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hakubi-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "seto-ohashi_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "seto-ohashi-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "seto-ohashi_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "seto-ohashi-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kotoku-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "kotoku-line-out-local-pref-2",
+        "kotoku-line-short-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kotoku-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "kotoku-line-back-local-pref-1",
+        "kotoku-line-back-local-pref-2"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "yosan-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "yosan-line-short-out-pref-1",
+        "yosan-line-short-out-pref-2",
+        "yosan-line-west-out-local",
+        "yosan-line-west-short-out",
+        "yosan-line-section-01-out",
+        "yosan-line-section-02-out-pref-1",
+        "yosan-line-section-02-out-pref-2",
+        "yosan-line-section-03-out",
+        "yosan-line-section-04-out",
+        "yosan-line-section-05-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "dosan-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "dosan-line-short-out",
+        "dosan-line-section-01-out",
+        "dosan-line-section-02-out-pref-1",
+        "dosan-line-section-02-out-pref-2",
+        "dosan-line-section-03-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kagoshima-mainline_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "kagoshima-mainline-short-out-pref-1",
+        "kagoshima-mainline-short-out-pref-2",
+        "kagoshima-mainline-short-out-pref-4",
+        "kagoshima-rapid-mojiko-hakata",
+        "kagoshima-mainline-section-01-out",
+        "kagoshima-mainline-section-02-out-pref-1",
+        "kagoshima-mainline-section-02-out-pref-2",
+        "kagoshima-mainline-section-02-out-pref-3",
+        "kagoshima-mainline-section-03-out",
+        "kagoshima-mainline-section-04-out"
+      ],
+      "serviceKinds": [
+        "local",
+        "rapid"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nippo-line_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "nippo-line-out-local-pref-1",
+        "nippo-line-out-local-pref-2",
+        "nippo-line-out-local-pref-3",
+        "nippo-line-out-local-pref-4"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nippo-line_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "nippo-line-back-local-pref-1",
+        "nippo-line-back-local-pref-2",
+        "nippo-line-back-local-pref-3",
+        "nippo-line-back-local-pref-4"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hohi-line_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "hohi-line-out-local-pref-1",
+        "hohi-line-out-local-pref-2"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hohi-line_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "hohi-line-back-local-pref-1",
+        "hohi-line-back-local-pref-2"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nagasaki-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "nagasaki-line-out-local-pref-1",
+        "nagasaki-line-out-local-pref-2"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nagasaki-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "nagasaki-line-back-local-pref-1",
+        "nagasaki-line-back-local-pref-2"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "sasebo-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "sasebo-line-out-local-pref-1",
+        "sasebo-line-out-local-pref-2"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "sasebo-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "sasebo-line-back-local-pref-1",
+        "sasebo-line-back-local-pref-2"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "naha-monorail_out": {
-      "baseIntervalMinutes": 10
+      "baseIntervalMinutes": 10,
+      "serviceIds": [
+        "naha-monorail-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "naha-monorail_back": {
-      "baseIntervalMinutes": 10
+      "baseIntervalMinutes": 10,
+      "serviceIds": [
+        "naha-monorail-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "tohoku-mainline_back": {
-      "baseIntervalMinutes": 10
+      "baseIntervalMinutes": 10,
+      "serviceIds": [
+        "utsunomiya-line-kanto-back-local-pref-1",
+        "utsunomiya-line-kanto-back-local-pref-2",
+        "tohoku-mainline-kanto-back-local",
+        "tohoku-mainline-section-01-back",
+        "tohoku-mainline-section-02-back",
+        "tohoku-mainline-section-03-back",
+        "tohoku-mainline-section-04-back",
+        "tohoku-mainline-section-05-back"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ryomo-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ryomo-line-out-local-pref-1",
+        "ryomo-line-out-local-pref-2",
+        "ryomo-line-short-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ryomo-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ryomo-line-back-local-pref-1",
+        "ryomo-line-back-local-pref-2"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "tobu-isesaki_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "tobu-isesaki-out-local-pref-2",
+        "tobu-isesaki-short-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "tobu-isesaki_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "tobu-isesaki-back-local-pref-1",
+        "tobu-isesaki-back-local-pref-2"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "tobu-noda_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "tobu-noda-out-local",
+        "tobu-noda-short-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "tobu-noda_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "tobu-noda-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "seibu-chichibu_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "seibu-chichibu-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "seibu-chichibu_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "seibu-chichibu-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "chichibu-railway_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "chichibu-railway-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "chichibu-railway_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "chichibu-railway-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "tobu-nikko-kanto_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "tobu-nikko-kanto-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "tobu-nikko-kanto_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "tobu-nikko-kanto-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "mito-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "mito-line-out-local",
+        "mito-line-short-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "mito-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "mito-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "sotobo-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "sotobo-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "sotobo-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "sotobo-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "uchibo-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "uchibo-line-out-local",
+        "uchibo-line-short-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "uchibo-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "uchibo-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ginza-line-east_out": {
-      "baseIntervalMinutes": 5
+      "baseIntervalMinutes": 5,
+      "serviceIds": [
+        "ginza-line-east-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ginza-line-east_back": {
-      "baseIntervalMinutes": 5
+      "baseIntervalMinutes": 5,
+      "serviceIds": [
+        "ginza-line-east-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "yokosuka-line_out": {
-      "baseIntervalMinutes": 15
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "yokosuka-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "yokosuka-line_back": {
-      "baseIntervalMinutes": 15
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "yokosuka-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "enoden_out": {
-      "baseIntervalMinutes": 12
+      "baseIntervalMinutes": 12,
+      "serviceIds": [
+        "enoden-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "enoden_back": {
-      "baseIntervalMinutes": 12
+      "baseIntervalMinutes": 12,
+      "serviceIds": [
+        "enoden-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "agatsuma-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "agatsuma-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "agatsuma-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "agatsuma-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "tobu-kinugawa-aizu_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "tobu-kinugawa-aizu-out-local-pref-2",
+        "tobu-kinugawa-aizu-short-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "tobu-kinugawa-aizu_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "tobu-kinugawa-aizu-back-local-pref-1",
+        "tobu-kinugawa-aizu-back-local-pref-2"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "karasuyama-line_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "karasuyama-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "karasuyama-line_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "karasuyama-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ashio-railway_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "ashio-railway-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ashio-railway_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "ashio-railway-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "shinetsu-line-kanto_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "shinetsu-line-kanto-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "shinetsu-line-kanto_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "shinetsu-line-kanto-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "joshin-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "joshin-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "joshin-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "joshin-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kururi-line_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "kururi-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kururi-line_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "kururi-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kitakami-line_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "kitakami-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kitakami-line_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "kitakami-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nanao-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "nanao-line-out-local",
+        "nanao-line-short-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nanao-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "nanao-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "tateyama-railway_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "tateyama-railway-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "tateyama-railway_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "tateyama-railway-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "fuji-kyuko_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "fuji-kyuko-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "fuji-kyuko_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "fuji-kyuko-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "chuo-tokai_out": {
-      "baseIntervalMinutes": 45
+      "baseIntervalMinutes": 45,
+      "serviceIds": [
+        "chuo-tokai-short-out",
+        "chuo-tokai-section-02-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nagano-electric-railway_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "nagano-electric-railway-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nagano-electric-railway_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "nagano-electric-railway-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "minobu-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "minobu-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "minobu-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "minobu-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "izu-hakone-sunzu_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "izu-hakone-sunzu-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "izu-hakone-sunzu_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "izu-hakone-sunzu-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "mie-kansai-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "mie-kansai-line-out-local-pref-1",
+        "mie-kansai-line-out-local-pref-2",
+        "mie-kansai-line-short-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "mie-kansai-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "mie-kansai-line-back-local-pref-1",
+        "mie-kansai-line-back-local-pref-2"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "mie-kisei-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "mie-kisei-line-out-local",
+        "mie-kisei-line-short-out",
+        "wakayama-kisei-line-out-local",
+        "wakayama-kisei-line-short-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "mie-kisei-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "mie-kisei-line-back-local",
+        "wakayama-kisei-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "mie-sangu-line_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "mie-sangu-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "mie-sangu-line_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "mie-sangu-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "mie-iga-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "mie-iga-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "mie-iga-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "mie-iga-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nara-sakurai-line_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "nara-sakurai-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nara-sakurai-line_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "nara-sakurai-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nara-kashihara-line_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "nara-kashihara-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nara-kashihara-line_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "nara-kashihara-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nara-wakayama-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "nara-wakayama-line-out-local",
+        "nara-wakayama-line-short-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nara-wakayama-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "nara-wakayama-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nara-yoshino-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "nara-yoshino-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nara-yoshino-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "nara-yoshino-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "wakayama-koya-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "wakayama-koya-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "wakayama-koya-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "wakayama-koya-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "wakayama-koyasan-cable_out": {
-      "baseIntervalMinutes": 15
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "wakayama-koyasan-cable-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "wakayama-koyasan-cable_back": {
-      "baseIntervalMinutes": 15
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "wakayama-koyasan-cable-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "fukui-obama-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "fukui-obama-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "fukui-obama-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "fukui-obama-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "fukui-katsuyama-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "fukui-katsuyama-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "fukui-katsuyama-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "fukui-katsuyama-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "tokaido-sanyo-mainline_out": {
-      "baseIntervalMinutes": 10
+      "baseIntervalMinutes": 10,
+      "serviceIds": [
+        "tokaido-sanyo-mainline-short-out-pref-3",
+        "sanyo-kanmon-rail-out-local",
+        "tokaido-rapid-toyohashi-ogaki",
+        "tokaido-newrapid-toyohashi-maibara",
+        "sanyo-newrapid-maibara-himeji",
+        "tokaido-sanyo-mainline-section-01-out-pref-1",
+        "tokaido-sanyo-mainline-section-01-out-pref-2",
+        "tokaido-sanyo-mainline-section-02-out",
+        "tokaido-sanyo-mainline-section-03-out",
+        "tokaido-sanyo-mainline-section-04-out",
+        "tokaido-sanyo-mainline-section-05-out",
+        "tokaido-sanyo-mainline-section-06-out",
+        "tokaido-sanyo-mainline-section-07-out",
+        "tokaido-sanyo-mainline-section-08-out",
+        "tokaido-sanyo-mainline-section-09-out-pref-1",
+        "tokaido-sanyo-mainline-section-09-out-pref-2",
+        "tokaido-sanyo-mainline-section-10-out-pref-1",
+        "tokaido-sanyo-mainline-section-10-out-pref-2",
+        "tokaido-yokohama-odawara-out"
+      ],
+      "serviceKinds": [
+        "local",
+        "new-rapid",
+        "rapid"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "tsuyama-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "tsuyama-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "tsuyama-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "tsuyama-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kishin-line_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "kishin-line-out-local-pref-2",
+        "kishin-line-short-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kishin-line_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "kishin-line-back-local-pref-1",
+        "kishin-line-back-local-pref-2"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "inbi-line_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "inbi-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "inbi-line_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "inbi-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "geibi-line_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "geibi-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "geibi-line_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "geibi-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kisuki-line_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "kisuki-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kisuki-line_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "kisuki-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "yamaguchi-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "yamaguchi-line-out-local-pref-2",
+        "yamaguchi-line-short-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "yamaguchi-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "yamaguchi-line-back-local-pref-1",
+        "yamaguchi-line-back-local-pref-2"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kawagoe-line-game_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "kawagoe-line-game-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kawagoe-line-game_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "kawagoe-line-game-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ibusuki-line-game_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ibusuki-line-game-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ibusuki-line-game_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ibusuki-line-game-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kure-line-game_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "kure-line-game-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kure-line-game_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "kure-line-game-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "yosan-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "yosan-line-west-back-local",
+        "yosan-line-section-01-back",
+        "yosan-line-section-02-back-pref-1",
+        "yosan-line-section-02-back-pref-2",
+        "yosan-line-section-03-back",
+        "yosan-line-section-04-back",
+        "yosan-line-section-05-back",
+        "yosan-line-west-short-back"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nakamura-line-game_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "nakamura-line-game-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nakamura-line-game_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "nakamura-line-game-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hita-line-game_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "hita-line-game-out-local",
+        "hita-line-game-short-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hita-line-game_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "hita-line-game-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "uji-line-game_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "uji-line-game-out-local",
+        "uji-miyakoji-rapid-out"
+      ],
+      "serviceKinds": [
+        "local",
+        "rapid"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "uji-line-game_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "uji-line-game-back-local",
+        "uji-miyakoji-rapid-back"
+      ],
+      "serviceKinds": [
+        "local",
+        "rapid"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "miyazu-line-game_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "miyazu-line-game-out-local",
+        "limited-hashidate-down"
+      ],
+      "serviceKinds": [
+        "limited-express",
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "miyazu-line-game_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "miyazu-line-game-back-local",
+        "limited-hashidate-up"
+      ],
+      "serviceKinds": [
+        "limited-express",
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ir-ishikawa_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "ir-ishikawa-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ir-ishikawa_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "ir-ishikawa-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ainokaze-toyama_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ainokaze-toyama-out-local",
+        "ainokaze-toyama-short-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ainokaze-toyama_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ainokaze-toyama-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hapi-line-fukui_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hapi-line-fukui-out-local",
+        "hapi-line-fukui-short-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hapi-line-fukui_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hapi-line-fukui-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "jr-hokuriku-mainline_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "jr-hokuriku-mainline-out-local-pref-2",
+        "jr-hokuriku-mainline-short-out",
+        "tsuruga-newrapid-maibara-back",
+        "hokuriku-local-tsuruga-maibara-back"
+      ],
+      "serviceKinds": [
+        "local",
+        "new-rapid"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "jr-hokuriku-mainline_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "jr-hokuriku-mainline-back-local-pref-1",
+        "jr-hokuriku-mainline-back-local-pref-2",
+        "tsuruga-newrapid-maibara-out",
+        "hokuriku-local-tsuruga-maibara-out"
+      ],
+      "serviceKinds": [
+        "local",
+        "new-rapid"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nishitetsu-tenjin-omuta_out": {
-      "baseIntervalMinutes": 15
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "nishitetsu-tenjin-omuta-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nishitetsu-tenjin-omuta_back": {
-      "baseIntervalMinutes": 15
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "nishitetsu-tenjin-omuta-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "fukuoka-chikuho_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "fukuoka-chikuho-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "fukuoka-chikuho_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "fukuoka-chikuho-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "fukuoka-subway-airport_out": {
-      "baseIntervalMinutes": 5
+      "baseIntervalMinutes": 5,
+      "serviceIds": [
+        "fukuoka-subway-airport-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "fukuoka-subway-airport_back": {
-      "baseIntervalMinutes": 5
+      "baseIntervalMinutes": 5,
+      "serviceIds": [
+        "fukuoka-subway-airport-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "gomen-nahari-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "gomen-nahari-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "gomen-nahari-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "gomen-nahari-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "jr-chikuhi-line_out": {
-      "baseIntervalMinutes": 15
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "jr-chikuhi-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "jr-chikuhi-line_back": {
-      "baseIntervalMinutes": 15
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "jr-chikuhi-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "sakai-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "sakai-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "sakai-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "sakai-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "osaka-loop-south_out": {
-      "baseIntervalMinutes": 10
+      "baseIntervalMinutes": 10,
+      "serviceIds": [
+        "osaka-loop-south-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "osaka-loop-south_back": {
-      "baseIntervalMinutes": 10
+      "baseIntervalMinutes": 10,
+      "serviceIds": [
+        "osaka-loop-south-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "osaka-midosuji_out": {
-      "baseIntervalMinutes": 5
+      "baseIntervalMinutes": 5,
+      "serviceIds": [
+        "osaka-midosuji-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "osaka-midosuji_back": {
-      "baseIntervalMinutes": 5
+      "baseIntervalMinutes": 5,
+      "serviceIds": [
+        "osaka-midosuji-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "tokaido-sanyo-mainline_back": {
-      "baseIntervalMinutes": 10
+      "baseIntervalMinutes": 10,
+      "serviceIds": [
+        "sanyo-kanmon-rail-back-local",
+        "tokaido-rapid-ogaki-toyohashi",
+        "tokaido-newrapid-maibara-toyohashi",
+        "sanyo-newrapid-himeji-maibara",
+        "tokaido-sanyo-mainline-section-01-back-pref-1",
+        "tokaido-sanyo-mainline-section-01-back-pref-2",
+        "tokaido-sanyo-mainline-section-02-back",
+        "tokaido-sanyo-mainline-section-03-back",
+        "tokaido-sanyo-mainline-section-04-back",
+        "tokaido-sanyo-mainline-section-05-back",
+        "tokaido-sanyo-mainline-section-06-back",
+        "tokaido-sanyo-mainline-section-07-back",
+        "tokaido-sanyo-mainline-section-08-back",
+        "tokaido-sanyo-mainline-section-09-back-pref-1",
+        "tokaido-sanyo-mainline-section-09-back-pref-2",
+        "tokaido-sanyo-mainline-section-10-back-pref-1",
+        "tokaido-sanyo-mainline-section-10-back-pref-2",
+        "tokaido-yokohama-shinagawa-back"
+      ],
+      "serviceKinds": [
+        "local",
+        "new-rapid",
+        "rapid"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "shinano-railway-hokushin_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "shinano-railway-hokushin-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "shinano-railway-hokushin_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "shinano-railway-hokushin-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "noto-railway_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "noto-railway-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "noto-railway_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "noto-railway-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "tohoku-shinkansen-full_out": {
       "baseIntervalMinutes": 15,
@@ -15967,7 +18364,10 @@
             "fast": 15
           }
         }
-      ]
+      ],
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "tohoku-shinkansen-full_back": {
       "baseIntervalMinutes": 15,
@@ -15982,7 +18382,10 @@
             "fast": 15
           }
         }
-      ]
+      ],
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "tokaido-sanyo-shinkansen-full_out": {
       "baseIntervalMinutes": 10,
@@ -16009,7 +18412,10 @@
             "short-turn": 15
           }
         }
-      ]
+      ],
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "tokaido-sanyo-shinkansen-full_back": {
       "baseIntervalMinutes": 10,
@@ -16036,7 +18442,10 @@
             "short-turn": 10
           }
         }
-      ]
+      ],
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "hokuriku-shinkansen-full_out": {
       "baseIntervalMinutes": 20,
@@ -16063,7 +18472,10 @@
             "short-turn": 20
           }
         }
-      ]
+      ],
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "hokuriku-shinkansen-full_back": {
       "baseIntervalMinutes": 20,
@@ -16090,7 +18502,10 @@
             "short-turn": 20
           }
         }
-      ]
+      ],
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "kyushu-shinkansen-full_out": {
       "baseIntervalMinutes": 20,
@@ -16105,7 +18520,10 @@
             "fast": 20
           }
         }
-      ]
+      ],
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "kyushu-shinkansen-full_back": {
       "baseIntervalMinutes": 20,
@@ -16120,67 +18538,150 @@
             "fast": 20
           }
         }
-      ]
+      ],
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "limited-hokuto-route_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "limited-hokuto-route_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "limited-soya-route_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "limited-soya-route_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "limited-okhotsk-route_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "limited-okhotsk-route_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "limited-kamui-route_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "limited-kamui-route_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "limited-azusa-route_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "limited-azusa-route_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "limited-shinano-route_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "limited-shinano-route_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "limited-hitachi-route_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "limited-hitachi-route_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "limited-inaho-route_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "limited-inaho-route_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "limited-hida-route_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "limited-hida-route_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "sanin-line_back": {
-      "baseIntervalMinutes": 90
+      "baseIntervalMinutes": 90,
+      "serviceIds": [
+        "sanin-line-section-01-back",
+        "sanin-line-section-02-back",
+        "sanin-line-section-03-back",
+        "sanin-line-section-04-back",
+        "sanin-line-section-05-back",
+        "sanin-line-section-06-back"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "dosan-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "dosan-line-section-01-back",
+        "dosan-line-section-02-back-pref-1",
+        "dosan-line-section-02-back-pref-2",
+        "dosan-line-section-03-back"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "joetsu-shinkansen-full_out": {
       "baseIntervalMinutes": 30,
@@ -16195,7 +18696,10 @@
             "fast": 30
           }
         }
-      ]
+      ],
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "joetsu-shinkansen-full_back": {
       "baseIntervalMinutes": 30,
@@ -16210,947 +18714,3828 @@
             "fast": 30
           }
         }
-      ]
+      ],
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "igr-galaxy_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "igr-morioka-metoki-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "igr-galaxy_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "igr-metoki-morioka-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "aoimori-railway_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "aoimori-metoki-aomori-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "aoimori-railway_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "aoimori-aomori-metoki-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "senzan-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "senzan-line-out-local-pref-1",
+        "senzan-line-out-local-pref-2"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "senzan-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "senzan-line-back-local-pref-1",
+        "senzan-line-back-local-pref-2"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "senseki-tohoku-line_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "senseki-tohoku-out-rapid"
+      ],
+      "serviceKinds": [
+        "rapid"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "senseki-tohoku-line_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "senseki-tohoku-back-rapid"
+      ],
+      "serviceKinds": [
+        "rapid"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kagoshima-mainline_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "kagoshima-rapid-hakata-mojiko",
+        "kagoshima-mainline-section-01-back",
+        "kagoshima-mainline-section-02-back-pref-1",
+        "kagoshima-mainline-section-02-back-pref-2",
+        "kagoshima-mainline-section-02-back-pref-3",
+        "kagoshima-mainline-section-03-back",
+        "kagoshima-mainline-section-04-back"
+      ],
+      "serviceKinds": [
+        "local",
+        "rapid"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "niigata-airport-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "niigata-airport-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "niigata-airport-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "niigata-airport-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "niigata-port-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "niigata-port-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "niigata-port-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "niigata-port-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "naoetsu-port-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "naoetsu-port-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "naoetsu-port-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "naoetsu-port-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ryotsu-sado-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ryotsu-sado-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ryotsu-sado-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ryotsu-sado-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ogi-sado-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ogi-sado-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ogi-sado-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ogi-sado-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "niigata-ryotsu-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "niigata-ryotsu-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "niigata-ryotsu-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "niigata-ryotsu-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "naoetsu-ogi-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "naoetsu-ogi-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "naoetsu-ogi-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "naoetsu-ogi-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-furano-shintoku-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-furano-shintoku-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-furano-shintoku-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-furano-shintoku-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-kushiro-airport-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-kushiro-airport-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-kushiro-airport-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-kushiro-airport-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-soya-misaki-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-soya-misaki-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-soya-misaki-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-soya-misaki-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-wakkanai-port-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-wakkanai-port-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-wakkanai-port-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-wakkanai-port-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-rishiri-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-rishiri-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-rishiri-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-rishiri-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-shiretoko-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-shiretoko-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-shiretoko-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-shiretoko-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-erimo-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-erimo-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-erimo-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-erimo-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-chitose-airport-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-chitose-airport-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-chitose-airport-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-chitose-airport-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-otaru-port-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-otaru-port-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-otaru-port-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-otaru-port-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-hakodate-port-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-hakodate-port-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-hakodate-port-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-hakodate-port-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-muroran-port-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-muroran-port-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-muroran-port-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-muroran-port-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-tomakomai-port-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-tomakomai-port-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-tomakomai-port-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-tomakomai-port-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-otaru-akita-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "hokkaido-otaru-akita-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "hokkaido-hakodate-aomori-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-hakodate-aomori-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-hakodate-aomori-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-hakodate-aomori-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-hakodate-oma-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-hakodate-oma-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-hakodate-oma-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-hakodate-oma-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-tomakomai-hachinohe-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-tomakomai-hachinohe-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-tomakomai-hachinohe-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-tomakomai-hachinohe-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "aomori-airport-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "aomori-airport-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "aomori-airport-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "aomori-airport-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "sendai-port-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "sendai-port-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "sendai-port-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "sendai-port-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "towada-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "towada-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "towada-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "towada-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "zao-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "zao-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "zao-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "zao-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "sendai-tomakomai-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "sendai-tomakomai-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "sendai-tomakomai-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "sendai-tomakomai-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "aomori-port-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "aomori-port-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "aomori-port-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "aomori-port-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hachinohe-port-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hachinohe-port-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hachinohe-port-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hachinohe-port-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "akita-port-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "akita-port-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "akita-port-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "akita-port-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nikko-access_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "nikko-access-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nikko-access_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "nikko-access-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hakone-access_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hakone-access-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hakone-access_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hakone-access-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "fuji-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "fuji-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "fuji-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "fuji-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "shirakawa-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "shirakawa-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "shirakawa-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "shirakawa-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kumano-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "kumano-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kumano-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "kumano-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "miyajima-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "miyajima-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "miyajima-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "miyajima-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "konpira-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "konpira-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "konpira-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "konpira-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kagoshima-airport-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "kagoshima-airport-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kagoshima-airport-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "kagoshima-airport-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "takachiho-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "takachiho-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "takachiho-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "takachiho-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "sakurajima-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "sakurajima-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "sakurajima-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "sakurajima-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "naha-port-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "naha-port-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "naha-port-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "naha-port-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "okinawa-tour-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "okinawa-tour-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "okinawa-tour-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "okinawa-tour-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ishigaki-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ishigaki-flight-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ishigaki-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ishigaki-flight-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "miyako-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "miyako-flight-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "miyako-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "miyako-flight-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "komatsu-airport-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "komatsu-airport-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "komatsu-airport-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "komatsu-airport-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "echizen-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "echizen-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "echizen-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "echizen-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kusatsu-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "kusatsu-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kusatsu-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "kusatsu-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "karuizawa-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "karuizawa-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "karuizawa-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "karuizawa-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ginzan-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ginzan-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ginzan-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ginzan-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ouchijuku-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ouchijuku-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ouchijuku-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ouchijuku-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kurobe-access_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "kurobe-access-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kurobe-access_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "kurobe-access-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "shimizu-port-access_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "shimizu-port-access-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "shimizu-port-access_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "shimizu-port-access-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "shimizu-toi-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "shimizu-toi-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "shimizu-toi-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "shimizu-toi-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nagoya-port-access_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "nagoya-port-access-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nagoya-port-access_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "nagoya-port-access-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nagoya-sendai-tomakomai-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "nagoya-sendai-tomakomai-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nagoya-sendai-tomakomai-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "nagoya-sendai-tomakomai-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "tsuruga-port-access_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "tsuruga-port-access-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "tsuruga-port-access_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "tsuruga-port-access-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "tsuruga-tomakomai-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "tsuruga-tomakomai-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "tsuruga-tomakomai-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "tsuruga-tomakomai-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "fushiki-toyama-port-access_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "fushiki-toyama-port-access-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "fushiki-toyama-port-access_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "fushiki-toyama-port-access-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kanazawa-port-access_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "kanazawa-port-access-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kanazawa-port-access_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "kanazawa-port-access-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kamikochi-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "kamikochi-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kamikochi-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "kamikochi-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "togakushi-access_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "togakushi-access-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "togakushi-access_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "togakushi-access-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "shin-hotaka-access_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "shin-hotaka-access-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "shin-hotaka-access_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "shin-hotaka-access-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "iwami-ginzan-access_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "iwami-ginzan-access-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "iwami-ginzan-access_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "iwami-ginzan-access-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "yokohama-port-access_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "yokohama-port-access-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "yokohama-port-access_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "yokohama-port-access-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "osaka-port-access_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "osaka-port-access-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "osaka-port-access_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "osaka-port-access-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "shimonoseki-port-access_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "shimonoseki-port-access-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "shimonoseki-port-access_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "shimonoseki-port-access-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "takamatsu-port-access_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "takamatsu-port-access-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "takamatsu-port-access_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "takamatsu-port-access-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hakata-port-access_out": {
-      "baseIntervalMinutes": 20
+      "baseIntervalMinutes": 20,
+      "serviceIds": [
+        "hakata-port-access-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hakata-port-access_back": {
-      "baseIntervalMinutes": 20
+      "baseIntervalMinutes": 20,
+      "serviceIds": [
+        "hakata-port-access-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hiroshima-airport-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hiroshima-airport-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hiroshima-airport-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hiroshima-airport-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kagoshima-port-access_out": {
-      "baseIntervalMinutes": 20
+      "baseIntervalMinutes": 20,
+      "serviceIds": [
+        "kagoshima-port-access-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kagoshima-port-access_back": {
-      "baseIntervalMinutes": 20
+      "baseIntervalMinutes": 20,
+      "serviceIds": [
+        "kagoshima-port-access-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kagoshima-yakushima-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "kagoshima-yakushima-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kagoshima-yakushima-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "kagoshima-yakushima-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "haneda-naha-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "haneda-naha-flight-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "haneda-naha-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "haneda-naha-flight-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kansai-naha-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "kansai-naha-flight-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kansai-naha-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "kansai-naha-flight-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "fukuoka-naha-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "fukuoka-naha-flight-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "fukuoka-naha-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "fukuoka-naha-flight-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-new-chitose-sendai-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-new-chitose-sendai-flight-out",
+        "air-new-chitose-sendai-flight-out-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-new-chitose-sendai-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-new-chitose-sendai-flight-back",
+        "air-new-chitose-sendai-flight-back-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-new-chitose-haneda-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-new-chitose-haneda-flight-out",
+        "air-new-chitose-haneda-flight-out-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-new-chitose-haneda-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-new-chitose-haneda-flight-back",
+        "air-new-chitose-haneda-flight-back-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-new-chitose-chubu-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-new-chitose-chubu-flight-out",
+        "air-new-chitose-chubu-flight-out-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-new-chitose-chubu-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-new-chitose-chubu-flight-back",
+        "air-new-chitose-chubu-flight-back-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-new-chitose-kansai-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-new-chitose-kansai-flight-out",
+        "air-new-chitose-kansai-flight-out-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-new-chitose-kansai-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-new-chitose-kansai-flight-back",
+        "air-new-chitose-kansai-flight-back-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-new-chitose-fukuoka-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-new-chitose-fukuoka-flight-out",
+        "air-new-chitose-fukuoka-flight-out-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-new-chitose-fukuoka-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-new-chitose-fukuoka-flight-back",
+        "air-new-chitose-fukuoka-flight-back-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-new-chitose-naha-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-new-chitose-naha-flight-out",
+        "air-new-chitose-naha-flight-out-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-new-chitose-naha-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-new-chitose-naha-flight-back",
+        "air-new-chitose-naha-flight-back-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-sendai-haneda-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-sendai-haneda-flight-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-sendai-haneda-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-sendai-haneda-flight-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-sendai-chubu-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-sendai-chubu-flight-out",
+        "air-sendai-chubu-flight-out-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-sendai-chubu-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-sendai-chubu-flight-back",
+        "air-sendai-chubu-flight-back-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-sendai-kansai-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-sendai-kansai-flight-out",
+        "air-sendai-kansai-flight-out-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-sendai-kansai-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-sendai-kansai-flight-back",
+        "air-sendai-kansai-flight-back-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-sendai-fukuoka-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-sendai-fukuoka-flight-out",
+        "air-sendai-fukuoka-flight-out-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-sendai-fukuoka-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-sendai-fukuoka-flight-back",
+        "air-sendai-fukuoka-flight-back-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-sendai-naha-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-sendai-naha-flight-out",
+        "air-sendai-naha-flight-out-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-sendai-naha-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-sendai-naha-flight-back",
+        "air-sendai-naha-flight-back-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-haneda-chubu-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-haneda-chubu-flight-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-haneda-chubu-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-haneda-chubu-flight-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-haneda-kansai-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-haneda-kansai-flight-out",
+        "air-haneda-kansai-flight-out-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-haneda-kansai-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-haneda-kansai-flight-back",
+        "air-haneda-kansai-flight-back-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-haneda-fukuoka-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-haneda-fukuoka-flight-out",
+        "air-haneda-fukuoka-flight-out-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-haneda-fukuoka-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-haneda-fukuoka-flight-back",
+        "air-haneda-fukuoka-flight-back-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-chubu-kansai-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-chubu-kansai-flight-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-chubu-kansai-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-chubu-kansai-flight-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-chubu-fukuoka-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-chubu-fukuoka-flight-out",
+        "air-chubu-fukuoka-flight-out-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-chubu-fukuoka-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-chubu-fukuoka-flight-back",
+        "air-chubu-fukuoka-flight-back-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-chubu-naha-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-chubu-naha-flight-out",
+        "air-chubu-naha-flight-out-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-chubu-naha-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-chubu-naha-flight-back",
+        "air-chubu-naha-flight-back-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-kansai-fukuoka-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-kansai-fukuoka-flight-out",
+        "air-kansai-fukuoka-flight-out-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-kansai-fukuoka-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-kansai-fukuoka-flight-back",
+        "air-kansai-fukuoka-flight-back-lcc"
+      ],
+      "serviceKinds": [
+        "flight",
+        "lcc"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-niigata-sendai-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-niigata-sendai-flight-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-niigata-sendai-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-niigata-sendai-flight-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-kushiro-new-chitose-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-kushiro-new-chitose-flight-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-kushiro-new-chitose-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-kushiro-new-chitose-flight-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-aomori-new-chitose-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-aomori-new-chitose-flight-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-aomori-new-chitose-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-aomori-new-chitose-flight-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-narita-haneda-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-narita-haneda-flight-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-narita-haneda-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-narita-haneda-flight-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-hiroshima-kansai-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-hiroshima-kansai-flight-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-hiroshima-kansai-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-hiroshima-kansai-flight-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-kagoshima-fukuoka-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-kagoshima-fukuoka-flight-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-kagoshima-fukuoka-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-kagoshima-fukuoka-flight-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-komatsu-chubu-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-komatsu-chubu-flight-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-komatsu-chubu-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-komatsu-chubu-flight-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "oito_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "oito-east-out-local",
+        "oito-west-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "oito_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "oito-east-back-local",
+        "oito-west-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "chuo-tatsuno_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "chuo-tatsuno-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "chuo-tatsuno_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "chuo-tatsuno-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "iida-line_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "iida-line-out-local",
+        "iida-inaji-out"
+      ],
+      "serviceKinds": [
+        "limited-express",
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "iida-line_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "iida-line-back-local",
+        "iida-inaji-back"
+      ],
+      "serviceKinds": [
+        "limited-express",
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "goto-nagasaki-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "goto-nagasaki-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "goto-nagasaki-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "goto-nagasaki-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "sakaiminato-oki-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "sakaiminato-oki-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "sakaiminato-oki-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "sakaiminato-oki-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ishigaki-yonaguni-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ishigaki-yonaguni-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ishigaki-yonaguni-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ishigaki-yonaguni-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "naha-tokashiki-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "naha-tokashiki-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "naha-tokashiki-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "naha-tokashiki-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "naha-kerama-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "naha-kerama-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "naha-kerama-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "naha-kerama-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "naha-kumejima-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "naha-kumejima-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "naha-kumejima-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "naha-kumejima-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "naha-tonaki-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "naha-tonaki-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "naha-tonaki-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "naha-tonaki-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "naha-aguni-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "naha-aguni-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "naha-aguni-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "naha-aguni-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ishigaki-taketomi-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ishigaki-taketomi-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ishigaki-taketomi-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ishigaki-taketomi-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ishigaki-kohama-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ishigaki-kohama-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ishigaki-kohama-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ishigaki-kohama-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ishigaki-kuroshima-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ishigaki-kuroshima-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ishigaki-kuroshima-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ishigaki-kuroshima-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ishigaki-hateruma-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ishigaki-hateruma-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ishigaki-hateruma-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ishigaki-hateruma-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ishigaki-hatoma-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ishigaki-hatoma-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ishigaki-hatoma-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ishigaki-hatoma-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ishigaki-iriomote-ohara-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ishigaki-iriomote-ohara-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ishigaki-iriomote-ohara-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ishigaki-iriomote-ohara-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ishigaki-iriomote-uehara-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ishigaki-iriomote-uehara-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ishigaki-iriomote-uehara-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ishigaki-iriomote-uehara-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "azama-kudaka-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "azama-kudaka-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "azama-kudaka-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "azama-kudaka-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "motobu-ie-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "motobu-ie-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "motobu-ie-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "motobu-ie-ferry-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nagasaki-port-access_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "nagasaki-port-access-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "nagasaki-port-access_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "nagasaki-port-access-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "sakaiminato-port-access_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "sakaiminato-port-access-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "sakaiminato-port-access_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "sakaiminato-port-access-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ishigaki-port-access_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ishigaki-port-access-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ishigaki-port-access_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "ishigaki-port-access-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "naha-tomari-access_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "naha-tomari-access-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "naha-tomari-access_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "naha-tomari-access-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "miyako-port-access_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "miyako-port-access-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "miyako-port-access_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "miyako-port-access-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "miyako-tarama-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "miyako-tarama-ferry-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "joetsu_out": {
       "baseIntervalMinutes": 60,
       "cycleMinutes": 240,
-      "pattern": "3 越後湯沢行 + 1 水上行"
+      "pattern": "3 越後湯沢行 + 1 水上行",
+      "serviceIds": [
+        "joetsu-nagaoka-yuzawa-out",
+        "joetsu-yuzawa-minakami-out",
+        "joetsu-minakami-takasaki-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "joetsu_back": {
       "baseIntervalMinutes": 60,
       "cycleMinutes": 240,
-      "pattern": "1 水上発長岡行 + 3 越後湯沢発長岡行"
+      "pattern": "1 水上発長岡行 + 3 越後湯沢発長岡行",
+      "serviceIds": [
+        "joetsu-nagaoka-yuzawa-back",
+        "joetsu-yuzawa-minakami-back",
+        "joetsu-minakami-takasaki-back"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "ou-mainline_back": {
-      "baseIntervalMinutes": 90
+      "baseIntervalMinutes": 90,
+      "serviceIds": [
+        "ou-mainline-section-01-back",
+        "ou-mainline-section-02-back",
+        "ou-mainline-section-03-back",
+        "ou-mainline-section-04-back",
+        "ou-mainline-section-05-back"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "chuo-kanto_back": {
-      "baseIntervalMinutes": 15
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "chuo-kanto-section-01-back",
+        "chuo-kanto-section-02-back-pref-1",
+        "chuo-kanto-section-02-back-pref-2",
+        "chuo-kanto-section-03-back-pref-1",
+        "chuo-kanto-section-03-back-pref-2"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "chuo-tokai_back": {
-      "baseIntervalMinutes": 45
+      "baseIntervalMinutes": 45,
+      "serviceIds": [
+        "chuo-tokai-section-01-back",
+        "chuo-tokai-section-02-back"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-hakodate_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "hokkaido-hakodate-section-01-back",
+        "hokkaido-hakodate-section-02-back",
+        "hokkaido-hakodate-section-03-back",
+        "hokkaido-hakodate-asahikawa-sapporo-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "hokkaido-nemuro_back": {
-      "baseIntervalMinutes": 90
+      "baseIntervalMinutes": 90,
+      "serviceIds": [
+        "hokkaido-nemuro-section-01-back",
+        "hokkaido-nemuro-section-02-back",
+        "hokkaido-nemuro-section-03-back"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "takayama-line_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "takayama-line-section-01-back",
+        "takayama-line-section-02-back"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-hiroshima-fukuoka-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-hiroshima-fukuoka-flight-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-hiroshima-fukuoka-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-hiroshima-fukuoka-flight-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-yonago-hiroshima-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-yonago-hiroshima-flight-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-yonago-hiroshima-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-yonago-hiroshima-flight-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-kochi-hiroshima-flight_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-kochi-hiroshima-flight-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-kochi-hiroshima-flight_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-kochi-hiroshima-flight-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "rapid-airport_out": {
-      "baseIntervalMinutes": 15
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "rapid-airport-out"
+      ],
+      "serviceKinds": [
+        "rapid-airport"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "rapid-airport_back": {
-      "baseIntervalMinutes": 15
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "rapid-airport-back"
+      ],
+      "serviceKinds": [
+        "rapid-airport"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "naruto-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "naruto-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "naruto-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "naruto-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kobe-awaji-naruto-bus_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "kobe-awaji-naruto-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "kobe-awaji-naruto-bus_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "kobe-awaji-naruto-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "takamatsu-shodoshima-ferry_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "takamatsu-shodoshima-out"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "takamatsu-shodoshima-ferry_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "takamatsu-shodoshima-back"
+      ],
+      "serviceKinds": [
+        "ferry"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "naruto-station-access-bus_out": {
-      "baseIntervalMinutes": 20
+      "baseIntervalMinutes": 20,
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "naruto-station-access-bus_back": {
-      "baseIntervalMinutes": 20
+      "baseIntervalMinutes": 20,
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "shodoshima-island-access-bus_out": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "shodoshima-island-access-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "shodoshima-island-access-bus_back": {
-      "baseIntervalMinutes": 30
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "shodoshima-island-access-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "narita-express_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "narita-express-out"
+      ],
+      "serviceKinds": [
+        "limited-express"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "narita-express_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "narita-express-back"
+      ],
+      "serviceKinds": [
+        "limited-express"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-narita-new-chitose_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-narita-new-chitose-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-narita-new-chitose_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-narita-new-chitose-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-narita-sendai_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-narita-sendai-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-narita-sendai_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-narita-sendai-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-narita-niigata_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-narita-niigata-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-narita-niigata_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-narita-niigata-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-narita-chubu_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-narita-chubu-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-narita-chubu_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-narita-chubu-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-narita-kansai_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-narita-kansai-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-narita-kansai_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-narita-kansai-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-narita-hiroshima_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-narita-hiroshima-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-narita-hiroshima_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-narita-hiroshima-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-narita-fukuoka_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-narita-fukuoka-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-narita-fukuoka_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-narita-fukuoka-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-narita-naha_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-narita-naha-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-narita-naha_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-narita-naha-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "narita-express-shinjuku_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "narita-express-shinjuku-out"
+      ],
+      "serviceKinds": [
+        "limited-express"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "narita-express-shinjuku_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "narita-express-shinjuku-back"
+      ],
+      "serviceKinds": [
+        "limited-express"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "narita-express-yokohama_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "narita-express-yokohama-out"
+      ],
+      "serviceKinds": [
+        "limited-express"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "narita-express-yokohama_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "narita-express-yokohama-back"
+      ],
+      "serviceKinds": [
+        "limited-express"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "sunrise-seto_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "sunrise-seto-down"
+      ],
+      "serviceKinds": [
+        "sleeper-express"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "sunrise-seto_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "sunrise-seto-up"
+      ],
+      "serviceKinds": [
+        "sleeper-express"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "sunrise-izumo_out": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "sunrise-izumo-down"
+      ],
+      "serviceKinds": [
+        "sleeper-express"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "sunrise-izumo_back": {
-      "baseIntervalMinutes": 120
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "sunrise-izumo-up"
+      ],
+      "serviceKinds": [
+        "sleeper-express"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "akita-shinkansen_out": {
       "baseIntervalMinutes": 60,
@@ -17165,7 +22550,10 @@
             "fast": 60
           }
         }
-      ]
+      ],
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "akita-shinkansen_back": {
       "baseIntervalMinutes": 60,
@@ -17180,7 +22568,10 @@
             "fast": 60
           }
         }
-      ]
+      ],
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "yamagata-shinkansen_out": {
       "baseIntervalMinutes": 60,
@@ -17195,7 +22586,10 @@
             "fast": 60
           }
         }
-      ]
+      ],
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "yamagata-shinkansen_back": {
       "baseIntervalMinutes": 60,
@@ -17210,7 +22604,10 @@
             "fast": 60
           }
         }
-      ]
+      ],
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "nishi-kyushu-shinkansen_out": {
       "baseIntervalMinutes": 60,
@@ -17225,7 +22622,10 @@
             "fast": 60
           }
         }
-      ]
+      ],
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "nishi-kyushu-shinkansen_back": {
       "baseIntervalMinutes": 60,
@@ -17240,7 +22640,10 @@
             "fast": 60
           }
         }
-      ]
+      ],
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "hokkaido-shinkansen-full_out": {
       "baseIntervalMinutes": 60,
@@ -17255,7 +22658,10 @@
             "fast": 60
           }
         }
-      ]
+      ],
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "hokkaido-shinkansen-full_back": {
       "baseIntervalMinutes": 60,
@@ -17270,7 +22676,10 @@
             "fast": 60
           }
         }
-      ]
+      ],
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "kagoshima-amami-okinawa-ferry": {
       "id": "kagoshima-amami-okinawa-ferry",
@@ -17281,7 +22690,10 @@
         "naze-port",
         "naha-port"
       ],
-      "speedClass": "trunk"
+      "speedClass": "trunk",
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "amami-naze-access": {
       "id": "amami-naze-access",
@@ -17291,25 +22703,82 @@
         "naze-port",
         "amami-area"
       ],
-      "speedClass": "local"
+      "speedClass": "local",
+      "serviceIds": [],
+      "serviceKinds": [],
+      "serviceModes": []
     },
     "mugi-line_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "mugi-line-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "mugi-line_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "mugi-line-back"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-kagoshima-haneda_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-kagoshima-haneda-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-kagoshima-haneda_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-kagoshima-haneda-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-kagoshima-naha_out": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-kagoshima-naha-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     },
     "air-kagoshima-naha_back": {
-      "baseIntervalMinutes": 60
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-kagoshima-naha-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     }
   }
 }
