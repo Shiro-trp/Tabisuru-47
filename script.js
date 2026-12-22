@@ -1613,24 +1613,27 @@ function recordTravelLog(type,details={}){
 }
 function saveCompletedTravelRecord(extra={}) {
   const modeLabel=modeNames()[state.mode]||"旅行";
-  const startedAt=state.mode==="flag"?Number(demoGame.flagStartedAtMinutes):Number(demoGame.scoreStartedAt);
+  const startedAt=state.mode==="flag"?Number(demoGame.flagStartedAtMinutes):state.mode==="score"?Number(demoGame.scoreStartedAt):360;
+  const elapsedMinutes=Number.isFinite(startedAt)?Math.max(0,demoGame.minutes-startedAt):Math.max(0,demoGame.minutes-360);
+  const actualDays=Math.max(1,Math.floor(elapsedMinutes/1440)+1);
   const record={
     id:extra.id||"trip-"+Date.now(),
     finishedAt:new Date().toISOString(),
     status:"cleared",
     mode:state.mode,
     modeLabel,
-    days:Number(state.settings.days)||Math.max(1,Math.floor(demoGame.minutes/1440)+1),
+    days:state.mode==="score"?(Number(state.settings.days)||actualDays):actualDays,
     startNode:demoGame.startNodeId||state.settings.startNode?.id||null,
     finalNode:demoGame.station?.id||null,
     startDate:demoGame.startDate||null,
-    elapsedMinutes:Number.isFinite(startedAt)?Math.max(0,demoGame.minutes-startedAt):Math.max(0,demoGame.minutes-360),
+    elapsedMinutes,
     money:Number(demoGame.money)||0,
     visitedCount:(demoGame.visitedPlaces||[]).length,
     visitedPlaces:(demoGame.visitedPlaces||[]).slice(),
     visitedStations:(state.mode==="score"&&Array.isArray(demoGame.scoreVisitedStations)?demoGame.scoreVisitedStations:[demoGame.startNodeId,demoGame.station?.id].filter(Boolean)).slice(),
     travelLog:(demoGame.travelLog||[]).map(item=>({...item})),
-    travelDays:[...new Set((demoGame.travelLog||[]).map(item=>item.date).filter(Boolean))],
+    travelDays:[...new Set([demoGame.startDate,gameDateKey(),...(demoGame.travelLog||[]).map(item=>item.date)].filter(Boolean))],
+    attractionHistory:(demoGame.travelLog||[]).filter(item=>item.type==="attraction").map(item=>({...item})),
     transportHistory:(demoGame.travelLog||[]).filter(item=>item.type==="transport"||item.type==="taxi").map(item=>({...item})),
     foodHistory:(demoGame.travelLog||[]).filter(item=>item.type==="meal").map(item=>({...item})),
     lodgingHistory:(demoGame.travelLog||[]).filter(item=>item.type==="lodging").map(item=>({...item})),
@@ -4589,6 +4592,7 @@ function registerPrefectureStamp(prefecture){
  const rally=getStampRallyState();
  if(rally.prefectures.includes(prefecture))return null;
  rally.prefectures.push(prefecture);
+ recordTravelLog("event",{title:"都道府県スタンプ獲得",detail:prefecture,eventType:"stamp"});
  const count=rally.prefectures.length;
  const milestones=[{count:5,reward:5000},{count:10,reward:15000},{count:20,reward:35000},{count:30,reward:60000},{count:47,reward:100000}];
  const earned=milestones.filter(item=>count>=item.count&&!rally.rewards.includes(item.count));
