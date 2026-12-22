@@ -943,7 +943,7 @@ Object.assign(uiTextEn, {"厚岸産生牡蠣":"Akkeshi Raw Oyster","厚岸の生
 Object.assign(uiTextEn, {"各方面の次発・次々発の行き先も確認できます。街で観光や買い物をしてから戻ることも、発車時刻まで時間を進めることもできます。":"Check the destinations of the next and following departures in each direction. You can explore or shop in town and return, or advance time to the departure.","この列車まで待つ":"Wait for This Train","まもなく発車":"Departing soon","次発":"Next","次々発":"Following","降車駅":"Get off at","行先 ":"Destination ","交通機関を選び直す":"Choose Another Transport Mode"});
 let uiTextEnKeys = Object.keys(uiTextEn).sort((a,b)=>b.length-a.length);
 let englishDictionaryLoaded = false;
-const englishDictionaryReady = fetch("data/i18n-en.json?v=20261222-008")
+const englishDictionaryReady = fetch("data/i18n-en.json?v=20261222-009")
   .then(response => { if(!response.ok) throw new Error("English dictionary unavailable"); return response.json(); })
   .then(dictionary => {
     Object.assign(uiTextEn, dictionary);
@@ -1557,7 +1557,7 @@ Promise.all([transportNodesReady,transportServicesReady]).then(()=>{
 let placeDataByNodeId = {};
 let dishCatalogById = {};
 const dishesDataReady = fetch("data/dishes.json?v=20261222-003").then(response=>{if(!response.ok)throw new Error("料理データを読み込めませんでした");return response.json();}).then(data=>{dishCatalogById=Object.fromEntries((data.dishes||[]).map(dish=>[dish.id,dish]));return dishCatalogById;}).catch(error=>{console.warn("料理データ:",error.message);return {};});
-const placesDataReady = fetch("data/places.json?v=20261222-007")
+const placesDataReady = fetch("data/places.json?v=20261222-008")
   .then(response => {
     if (!response.ok) throw new Error("施設データを読み込めませんでした");
     return response.json();
