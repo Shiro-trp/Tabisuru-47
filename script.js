@@ -2772,17 +2772,16 @@ function getServiceSuspensionStopLimit(service,fromIndex,maxIndex,departure){
  const dayOffset=Math.floor(departure/1440)-Math.floor(demoGame.minutes/1440);
  const dateKey=addDateDays(gameDateKey(),dayOffset),disruption=getServiceDisruption(service,dateKey);
  if(disruption?.status!=="suspended")return maxIndex;
- const stops=service.stops||[],areas=stops.map(id=>{const node=getTransportNodeById(id);return node?getWeatherAreaForNode(node).key:"";});
- const affectedKeys=Array.isArray(disruption.affectedAreaKeys)&&disruption.affectedAreaKeys.length?disruption.affectedAreaKeys:[disruption.region];
- const affected=[];areas.forEach((area,index)=>{if(affectedKeys.includes(area)||area===disruption.region)affected.push(index);});
- if(!affected.length)return maxIndex;
- const first=affected[0],last=affected[affected.length-1];
- // A train already inside the affected area may run within that area,
- // but must not continue beyond its final affected stop.
- if(fromIndex>=first&&fromIndex<=last)return Math.min(maxIndex,last);
- // A train approaching a suspended section must terminate at the last
- // station before the affected area, not at the first station inside it.
- if(fromIndex<first&&maxIndex>=first)return Math.max(fromIndex,first-1);
+ const stops=service.stops||[];
+ const affectedSegments=Array.isArray(disruption.affectedSegmentKeys)?disruption.affectedSegmentKeys:[];
+ // No section is specified for this suspension: the entire service is suspended.
+ if(!affectedSegments.length)return fromIndex;
+ // A segment key identifies the exact adjacent pair of stations, not a broad
+ // weather area. Stop immediately before the first closed segment ahead.
+ for(let index=Math.max(0,fromIndex);index<stops.length-1&&index<maxIndex;index++){
+  const key=[stops[index],stops[index+1]].sort().join("|");
+  if(affectedSegments.includes(key))return Math.min(maxIndex,index);
+ }
  return maxIndex;
 }
 function getMaxServiceStopIndex(service,fromIndex,departure) {
@@ -3463,7 +3462,14 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
   if(!result){const roll=stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|"+mode+"-incident")%100;if(roll<2.2)result={status:"suspended",delayMinutes:0,region,weather:weather.condition,cause:mode==="flight"?"機材点検":"船舶点検",routeId:routeKey,temporary:true,recoveryAt:540+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|"+mode+"-recovery")%600)};else if(roll<6.5)result={status:"delayed",delayMinutes:15+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|"+mode+"-incident-delay")%4)*15,region,weather:weather.condition,cause:mode==="flight"?"機材繰り":"港内混雑",routeId:routeKey};}
  }else if(weatherAffected){
   const roll=stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|impact-type")%100;
-  if(isLocal||roll<35)result={status:"suspended",delayMinutes:0,region,weather:weather.condition,cause:weather.warningLabel,routeId:routeKey};
+  if(isLocal||roll<35){
+   const affectedSegmentKeys=stops.slice(1).flatMap((id,index)=>{
+    const left=getTransportNodeById(stops[index]),right=getTransportNodeById(id);
+    const leftArea=left?getWeatherAreaForNode(left).key:"",rightArea=right?getWeatherAreaForNode(right).key:"";
+    return warnedRegions.includes(leftArea)||warnedRegions.includes(rightArea)?[[stops[index],id].sort().join("|")]:[];
+   });
+   result={status:"suspended",delayMinutes:0,region,weather:weather.condition,cause:weather.warningLabel,routeId:routeKey,affectedSegmentKeys};
+  }
   else result={status:"delayed",delayMinutes:10+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|delay")%5)*10,region,weather:weather.condition,cause:weather.warningLabel,routeId:routeKey};
  }else{
   const roll=stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|incident")%100;
@@ -3503,7 +3509,7 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
    const affectedRegion=affectedWeather?.region||region;
    const affectedCondition=affectedWeather?.condition||weather.condition;
    if(candidateWeatherAffected&&(affectedLocal||impactRoll<35)){
-    shared={status:"suspended",delayMinutes:0,region:affectedRegion,weather:affectedCondition,cause:affectedWeather?.warningLabel||"同一区間の運休",routeId:routeKey,affectedAreaKeys:[...new Set(sharedSegmentNodes.map(id=>getTransportNodeById(id)).filter(Boolean).map(node=>getWeatherAreaForNode(node).key).filter(key=>getWeatherForRegion(key,dateKey,0).warning))]};
+    shared={status:"suspended",delayMinutes:0,region:affectedRegion,weather:affectedCondition,cause:affectedWeather?.warningLabel||"同一区間の運休",routeId:routeKey,affectedSegmentKeys:affectedStops.slice(1).flatMap((id,index)=>serviceSegments.has([affectedStops[index],id].sort().join("|"))?[[affectedStops[index],id].sort().join("|")]:[])};
    }else{
     shared={status:"delayed",delayMinutes:10+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+affectedRouteId+"|delay")%5)*10,region:affectedRegion,weather:affectedCondition,cause:candidateWeatherAffected?(affectedWeather?.warningLabel||"同一区間の遅延"):"同一区間の輸送障害",routeId:routeKey};
    }
@@ -3523,7 +3529,7 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
   const miniService=transportServices.find(item=>item.kind==="shinkansen"&&(/こまち|つばさ/.test(item.displayName||item.name))&&item.stops?.some(id=>stops.includes(id)));
   if(miniService){const miniDelay=getServiceDisruption(miniService,dateKey,new Set([...visited,routeKey]));if(miniDelay?.status==="delayed")result={...miniDelay,routeId:routeKey,cause:"ミニ新幹線の遅延波及"};}
  }
- if(result?.status==="suspended"&&!result.affectedAreaKeys?.length&&warnedRegions.length)result.affectedAreaKeys=warnedRegions;
+ 
  transportDisruptionCache.set(cacheKey,result);
  if(transportDisruptionCache.size>5000)transportDisruptionCache.delete(transportDisruptionCache.keys().next().value);
  return resolveTransportDisruptionState(result,dateKey);
