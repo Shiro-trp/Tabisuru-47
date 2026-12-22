@@ -8598,5 +8598,20 @@
   "最終受付": "Last admission",
   "営業開始待ち": "Wait until opening",
   "季節営業期間外": "Outside the seasonal opening period",
-  "本日は休業日です": "Closed today"
+  "本日は休業日です": "Closed today",
+  "公共交通機関を2回利用する": "Use public transport twice",
+  "宿泊施設に1泊する": "Stay overnight once",
+  "異なる2種類の交通機関を利用する": "Use two different modes of transport",
+  "宿泊施設に2泊する": "Stay overnight twice",
+  "異なる3種類の交通機関を利用する": "Use three different modes of transport",
+  "異なる3種類の宿泊施設に泊まる": "Stay at three different types of lodging",
+  "ジャンル「": "Cuisine: ",
+  "」の異なる料理を3種類味わう": " — try three different dishes",
+  "同じ料理が複数店舗にあっても1種類として数えます。": "The same dish counts only once, even when offered by multiple restaurants.",
+  "列車・バス・船・航空機などの公共交通機関を2回利用しよう。": "Use public transport such as trains, buses, ferries, or aircraft twice.",
+  "列車・バス・船・航空機など、異なる2種類の公共交通機関を利用しよう。": "Use two different modes of public transport, such as trains, buses, ferries, or aircraft.",
+  "列車・バス・船・航空機など、異なる3種類の公共交通機関を利用しよう。": "Use three different modes of public transport, such as trains, buses, ferries, or aircraft.",
+  "旅行中に宿泊施設を1回利用しよう。": "Stay at a lodging facility once during your trip.",
+  "旅行中に宿泊施設を2回利用しよう。": "Stay at lodging facilities twice during your trip.",
+  "ビジネスホテル・旅館・リゾートホテルなど、異なる3種類の宿泊施設を利用しよう。": "Stay at three different types of accommodation, such as a business hotel, ryokan, or resort."
 }
