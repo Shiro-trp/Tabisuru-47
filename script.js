@@ -2778,15 +2778,27 @@ function isOvernightFerryService(service){
 function serviceEndMinute(service,fromIndex=0) {
  const mode=serviceMode(service);
  if(mode==="flight")return 22*60;
- if(mode==="rail"||mode==="bus"||mode==="walk")return 25*60-1;
- if(mode==="ferry")return isOvernightFerryService(service)?2879:25*60-1;
  if(mode==="shinkansen")return 1440;
- const stops=(service.stops||[]).map(id=>transportNodes.find(n=>n.id===id)).filter(Boolean),station=stops[Math.min(Math.max(0,fromIndex),Math.max(0,stops.length-1))]||stops[0];
- const city=String(station?.city||""),prefecture=String(station?.prefecture||""),lineCount=(station?.lines||[]).length,text=[service.id,service.routeId,service.name].join(" ");
- const urban=/東京都|千代田区|中央区|港区|新宿区|渋谷区|豊島区|台東区|墨田区|江東区|品川区|目黒区|大田区|世田谷区|中野区|杉並区|北区|荒川区|板橋区|練馬区|足立区|葛飾区|江戸川区|横浜市|川崎市|さいたま市|千葉市|大阪市|京都市|神戸市|名古屋市|福岡市/.test(city)||(["東京都","大阪府"].includes(prefecture)&&lineCount>=2);
- const regional=/札幌市|仙台市|新潟市|長岡市|金沢市|富山市|長野市|静岡市|浜松市|岐阜市|岡山市|広島市|高松市|松山市|北九州市|熊本市|鹿児島市/.test(city);
- const sparse=/只見|飯山|大糸|木次|五能|釧網|秘境|tadami|iiyama|ooito|kisuki|gonou|senmo/i.test(text),local=/磐越西線|磐越東線|飯山線|只見線|大糸線|木次線|五能線|釧網本線|山田線|大湊線|津軽線|芸備線|因美線|姫新線|吉備線/.test(text);
- if(urban)return 1440;if(sparse||local)return 1290;if(regional)return 1410;return 1350;
+ if(mode==="ferry")return isOvernightFerryService(service)?2879:25*60-1;
+ if(mode==="bus"||mode==="walk"||mode==="taxi")return 25*60-1;
+ const route=transportRoutes.find(item=>item.id===service.routeId);
+ const stops=(service.stops||[]).map(id=>transportNodes.find(n=>n.id===id)).filter(Boolean);
+ const station=stops[Math.min(Math.max(0,fromIndex),Math.max(0,stops.length-1))]||stops[0];
+ const city=String(station?.city||""),prefecture=String(station?.prefecture||"");
+ const lineCount=(station?.lines||[]).length;
+ const text=[service.id,service.routeId,service.name,route?.name].join(" ");
+ const urbanCity=/東京都|千代田区|中央区|港区|新宿区|渋谷区|豊島区|台東区|墨田区|江東区|品川区|目黒区|大田区|世田谷区|中野区|杉並区|北区|荒川区|板橋区|練馬区|足立区|葛飾区|江戸川区|横浜市|川崎市|さいたま市|千葉市|大阪市|京都市|神戸市|名古屋市|福岡市/.test(city);
+ const majorCity=/札幌市|仙台市|新潟市|長岡市|金沢市|富山市|長野市|静岡市|浜松市|岐阜市|岡山市|広島市|高松市|松山市|北九州市|熊本市|鹿児島市/.test(city);
+ const localRoute=route?.speedClass==="local"||/只見|飯山|大糸|木次|五能|釧網|山田線|大湊線|津軽線|芸備線|因美線|姫新線|吉備線|秘境|tadami|iiyama|ooito|kisuki|gonou|senmo/i.test(text);
+ const sparseRoute=/只見|飯山|大糸|木次|五能|釧網|山田線|大湊線|津軽線|秘境|tadami|iiyama|ooito|kisuki|gonou|senmo/i.test(text);
+ if(urbanCity||(["東京都","大阪府"].includes(prefecture)&&lineCount>=2))return 1500;
+ if(localRoute){
+  if(sparseRoute)return 1260; // 21:00
+  if(majorCity||lineCount>=2)return 1350; // 22:30
+  return 1290; // 21:30
+ }
+ if(majorCity)return 1440; // 24:00
+ return 1410; // 23:30
 }
 function getServiceSuspensionStopLimit(service,fromIndex,maxIndex,departure){
  const dayOffset=Math.floor(departure/1440)-Math.floor(demoGame.minutes/1440);
@@ -2819,7 +2831,7 @@ function getMaxServiceStopIndex(service,fromIndex,departure) {
  }
  const originDeparture=getServiceRunOriginDeparture(service,fromIndex,departure);
  const operatingDayStart=Math.floor(originDeparture/1440)*1440;
- const deadline=operatingDayStart+(type==="shinkansen"?1440:type==="flight"?22*60:25*60);
+ const deadline=operatingDayStart+serviceEndMinute(service,0);
  if(departure>deadline)return fromIndex;
  for(let i=fromIndex+1;i<service.stops.length;i++){
   if(departure+travelEstimate(service,fromIndex,i).minutes>deadline)break;
