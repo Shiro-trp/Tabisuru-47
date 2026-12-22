@@ -1555,6 +1555,7 @@ Promise.all([transportNodesReady,transportServicesReady]).then(()=>{
 });
 
 let placeDataByNodeId = {};
+let dishCatalogById = {};
 const placesDataReady = fetch("data/places.json?v=20261222-003")
   .then(response => {
     if (!response.ok) throw new Error("施設データを読み込めませんでした");
@@ -1562,6 +1563,7 @@ const placesDataReady = fetch("data/places.json?v=20261222-003")
   })
   .then(data => {
     placeDataByNodeId = Object.fromEntries((data.places||[]).map(place=>[place.nodeId,place]));
+    dishCatalogById = Object.fromEntries((data.dishes||[]).map(dish=>[dish.id,dish]));
     return placeDataByNodeId;
   })
   .catch(error => {
@@ -4323,8 +4325,8 @@ function getTownPlaces() {
     const currentMonth=currentGameDate().getUTCMonth()+1;
     const sourceAttractions=(record.attractions||[]);
     const attractions=sourceAttractions.filter(p=>p.category!=="食文化体験"&&!isOnsen(p)).map(p=>({...p,id:"visit:"+record.nodeId+":"+p.id,category:isSkiArea(p)?"娯楽":p.category||"観光地",icon:p.icon||"landmark",cost:Number(p.cost)||0,duration:Number(p.duration)||45,openingTime:p.openingTime||"09:00",closingTime:p.closingTime||"17:00",openingHours:p.openingHours||"09:00〜17:00",accessMinutes:Math.max(0,Number(p.accessMinutes)||0),accessCost:Math.max(0,Number(p.accessCost)||0),accessMode:p.accessMode||"徒歩・周辺交通",totalCost:(Number(p.cost)||0)+(Number(p.accessCost)||0),totalDuration:(Number(p.duration)||45)+(Number(p.accessMinutes)||0),stamina:5,score:30,isAttraction:p.facilityType!=="lottery-counter"}));
-    const restaurants=(record.restaurants||[]).slice(0,3).map(p=>({...p,id:"restaurant:"+record.nodeId+":"+p.id,category:"飲食店",icon:"utensils",cuisine:p.cuisine,signatureDish:p.signatureDish,description:p.description,isAttraction:false}));
-    const localFood=sourceAttractions.filter(p=>p.category==="食文化体験").slice(0,Math.max(0,3-restaurants.length)).map(p=>({...p,id:"restaurant:"+record.nodeId+":"+p.id,category:"飲食店",icon:"utensils",cuisine:p.cuisine||cuisineFor(p.name),signatureDish:p.name,description:p.description||p.name+"を地域の飲食店で味わおう。",isAttraction:false,isLocalSpecialty:true}));
+    const restaurants=(record.restaurants||[]).slice(0,3).map(p=>{const dish=(p.dishIds||[]).map(id=>dishCatalogById[id]).find(Boolean);return {...p,id:"restaurant:"+record.nodeId+":"+p.id,category:"飲食店",icon:"utensils",cuisine:p.cuisine||dish?.cuisine,signatureDish:dish?.name||p.signatureDish||"",description:p.description,isAttraction:false};});
+    const localFood=sourceAttractions.filter(p=>p.category==="食文化体験").slice(0,Math.max(0,3-restaurants.length)).map(p=>{const dish=dishCatalogById[p.dishId];return {...p,id:"restaurant:"+record.nodeId+":"+p.id,category:"飲食店",icon:"utensils",cuisine:p.cuisine||dish?.cuisine||cuisineFor(p.name),signatureDish:dish?.name||p.name,description:p.description||p.name+"を地域の飲食店で味わおう。",isAttraction:false,isLocalSpecialty:true};});
     const lodging=(record.lodging||[]).slice(0,3).map(p=>{const rates=getLodgingRates(p);return {...p,id:"lodging:"+record.nodeId+":"+p.id,category:"宿泊施設",icon:"bed",weekdayCost:rates.weekdayCost,weekendCost:rates.weekendCost,cost:rates.currentCost,checkInTime:"16:00",checkOutTime:"10:00",duration:60,stamina:-20,score:0,isAttraction:false};});
     const onsenLodging=sourceAttractions.filter(isOnsen).slice(0,Math.max(0,3-lodging.length)).map(p=>({...p,id:"onsen:"+record.nodeId+":"+p.id,category:"宿泊施設",icon:"bed",lodgingType:"温泉旅館",isOnsen:true,cost:/草津|有馬|箱根|登別|由布院|道後|銀山/.test(p.name)?11000:9000,description:p.name+"の温泉を楽しめる宿。日帰り入浴と宿泊を選べます。",duration:60,stamina:0,score:0,isAttraction:false}));
     const souvenirShops=(record.souvenirShops||[]).map(shop=>({...shop,id:"souvenir:"+shop.id,shopId:shop.id,category:"お土産ショップ",icon:"gift",cost:0,duration:5,isAttraction:false}));
