@@ -1937,9 +1937,25 @@ function renderFlagTargetsPanel() {
   const targets=demoGame.flagTargets;
   const done=targets.filter(target=>completed.has(target.id)).length;
   const percent=Math.round(done/targets.length*100);
-  return '<section class="game-panel flag-hub-panel"><div class="flag-hub-heading"><div><span class="mission-tag">FLAG CHALLENGE</span><h2>目的地</h2></div><strong>'+done+' / '+targets.length+' 達成</strong></div><div class="flag-progress-track"><span style="width:'+percent+'%"></span></div><div class="flag-target-list">'+targets.map((target,index)=>{const isDone=completed.has(target.id);return '<div class="flag-target-item '+(isDone?'is-complete':'')+'"><span>'+(isDone?'✓':index+1)+'</span><div><strong>'+escapeGameText(target.name)+'</strong><small>'+escapeGameText(target.prefecture)+'・'+escapeGameText(target.nodeName||"拠点不明")+'（拠点）</small></div><em>'+(isDone?'達成':'未達成')+'</em></div>';}).join("")+'</div></section>';
+  return '<section class="game-panel flag-hub-panel"><div class="flag-hub-heading"><div><span class="mission-tag">FLAG CHALLENGE</span><h2>目的地</h2></div><strong>'+done+' / '+targets.length+' 達成</strong></div><div class="flag-progress-track"><span style="width:'+percent+'%"></span></div><div class="flag-target-list">'+targets.map((target,index)=>{const isDone=completed.has(target.id);return '<div class="flag-target-item '+(isDone?'is-complete':'')+'"><span>'+(isDone?'✓':index+1)+'</span><div><strong>'+escapeGameText(target.name)+'</strong><small>'+escapeGameText(target.prefecture)+'・'+escapeGameText(target.nodeName||"拠点不明")+'（拠点）</small></div><em>'+(isDone?'達成':'未達成')+'</em></div>';}).join("")+'</div><button class="game-outline-button flag-retire-button" id="flag-retire" type="button">リタイアする</button></section>';
 }
 
+function retireFlagChallenge(){
+ if(state.mode!=="flag"||demoGame.flagCompleted||demoGame.flagRetired)return;
+ if(!window.confirm("フラッグモードをリタイアしますか？\\n現在の進行状況を旅行記録に保存して終了します。"))return;
+ demoGame.flagRetired=true;
+ const targets=Array.isArray(demoGame.flagTargets)?demoGame.flagTargets:[];
+ const completed=(demoGame.flagCompletedTargets||[]).slice();
+ const elapsedMinutes=Math.max(0,demoGame.minutes-(Number(demoGame.flagStartedAtMinutes)||0));
+ saveCompletedTravelRecord({
+  status:"retired",endReason:"retired",mode:"flag",modeLabel:"フラッグモード",
+  flagType:state.settings.flagType,
+  flagTargets:targets.map(target=>({id:target.id,name:target.name,prefecture:target.prefecture,nodeName:target.nodeName})),
+  completedTargets:completed,transportCost:Number(demoGame.flagTransportCost)||0,elapsedMinutes
+ });
+ renderGameFrame("フラッグチャレンジをリタイア",'<div class="game-panel score-result-panel"><span class="mission-tag">RETIRED</span><h2>リタイアしました</h2><p>達成した目的地：'+completed.length+' / '+targets.length+'か所</p><p>所要時間：約'+Math.floor(elapsedMinutes/60)+'時間'+(elapsedMinutes%60)+'分</p><p>交通費：¥'+(Number(demoGame.flagTransportCost)||0).toLocaleString("ja-JP")+'</p><p>ここまでの進行状況は旅行記録に保存されました。</p><button class="game-main-button" id="flag-retired-home" type="button">タイトル画面へ</button></div>',"タイトル画面へ",goHome);
+ $("#flag-retired-home")?.addEventListener("click",goHome);
+}
 function renderLotteryScreen(resultMessage="",returnAction=renderTownScreen){
  const prizes=[{rank:"1等",amount:1000000,threshold:1},{rank:"2等",amount:500000,threshold:5},{rank:"3等",amount:100000,threshold:50},{rank:"4等",amount:50000,threshold:200},{rank:"5等",amount:10000,threshold:1000},{rank:"6等",amount:3000,threshold:5000}];
  const prizeRows=prizes.map(p=>'<div class="game-panel"><strong>'+p.rank+'</strong><span>　¥'+p.amount.toLocaleString("ja-JP")+'</span></div>').join("");
@@ -1963,11 +1979,10 @@ function renderLotteryScreen(resultMessage="",returnAction=renderTownScreen){
   demoGame.lastLotteryResult={rank:count+"枚まとめ買い",prize:totalPrize,count,prizeCounts:counts,drawnAt:gameDateKey()};
   const detail=prizes.map(p=>'<p>'+p.rank+'：'+counts[p.rank]+'本（'+(counts[p.rank]*p.amount).toLocaleString("ja-JP")+'円）</p>').join("");
   const result='<h3>'+count+'枚の抽選結果</h3>'+detail+'<hr><p><strong>購入金額：¥'+cost.toLocaleString("ja-JP")+'</strong></p><p><strong>払戻総額：¥'+totalPrize.toLocaleString("ja-JP")+'</strong></p><p><strong>差引：'+(totalPrize-cost>=0?'+':'−')+'¥'+Math.abs(totalPrize-cost).toLocaleString("ja-JP")+'</strong></p>';
-  if(totalPrize===0)playGameEffect("lose");
-  else if(totalPrize>=100000)playGameEffect("bigachieve");
-  else playGameEffect("smallachieve");
+  const resultEffect=totalPrize===0?"lose":totalPrize>=100000?"bigachieve":"smallachieve";
   saveCurrentTrip();
   renderLotteryScreen(result,returnAction);
+  playGameEffect(resultEffect);
  }));
 }
 const HORSE_RACECOURSES={
@@ -2022,12 +2037,14 @@ function renderHorseRacingScreen(){
   for(const horse of race.horses){roll-=horse.chance;if(roll<0){winner=horse;break;}}
   race.winner=winner.id;race.finished=true;
   const ticketHorse=race.horses.find(h=>h.id===race.ticket.horseId);
+  let resultEffect;
   if(race.winner===race.ticket.horseId){
    race.payout=Math.floor(race.ticket.amount*ticketHorse.odds);
    demoGame.money+=race.payout;
-   playGameEffect(race.payout>=100000?"bigachieve":"smallachieve");
-  }else{race.payout=0;playGameEffect("lose");}
+   resultEffect=race.payout>=100000?"bigachieve":"smallachieve";
+  }else{race.payout=0;resultEffect="lose";}
   saveCurrentTrip();renderHorseRacingScreen();
+  playGameEffect(resultEffect);
  });
  $("#next-horse-race")?.addEventListener("click",()=>{createHorseRace();saveCurrentTrip();renderHorseRacingScreen();});
 }
@@ -2058,6 +2075,7 @@ function renderStationScreen(){
  $("#planned-route-next")?.addEventListener("click",launchPlannedRouteLeg);
  $("#planned-route-cancel")?.addEventListener("click",()=>{demoGame.plannedRoute=null;saveCurrentTrip();renderStationScreen();});
  const retire=$("#score-retire");if(retire)retire.addEventListener("click",()=>{if(window.confirm("スコアアタックをリタイアしますか？\n現在のスコアと旅行記録は保存されます。"))finishScoreAttack("retired");});
+ const flagRetire=$("#flag-retire");if(flagRetire)flagRetire.addEventListener("click",retireFlagChallenge);
 }
 
 function transferNodeLabel(node){
