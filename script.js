@@ -3225,14 +3225,11 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",m
   });
  }else if(mode==="prefecture"){
   const pref=(prefectures||[])[0];if(!pref)return;
-  const capital=WEATHER_PREFECTURE_CAPITALS[pref]||pref;
-  const groups=new Map();
+  const capital=WEATHER_PREFECTURE_CAPITALS[pref]||pref,groups=new Map();
   transportNodes.filter(node=>node.prefecture===pref&&node.city&&Number.isFinite(Number(node.lon))&&Number.isFinite(Number(node.lat))).forEach(node=>{
-   const city=String(node.city).replace(/[市区町村]$/,"");
-   if(!city||groups.has(city))return;
+   const city=String(node.city).replace(/[市区町村]$/,"");if(!city||groups.has(city))return;
    const point=transportMapPoint(map,node);if(!point)return;
-   const area=getWeatherAreaForNode(node);
-   groups.set(city,{label:city,city,weather:getWeatherForRegion(area.key),point});
+   const area=getWeatherAreaForNode(node);groups.set(city,{label:city,city,weather:getWeatherForRegion(area.key),point});
   });
   const preferred=capital.replace(/[市区町村]$/,"");
   const sorted=[...groups.values()].sort((a,b)=>(a.city===preferred?-1:0)-(b.city===preferred?-1:0));
@@ -3258,14 +3255,27 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",m
   const view=map.viewBox.baseVal,rect=map.getBoundingClientRect(),wrapRect=wrapper.getBoundingClientRect();
   if(!view.width||!view.height||!rect.width||!rect.height)return;
   const scale=Math.min(rect.width/view.width,rect.height/view.height),offsetX=(rect.width-view.width*scale)/2,offsetY=(rect.height-view.height*scale)/2;
-  entries.forEach(entry=>{
-   const x=rect.left-wrapRect.left+offsetX+(entry.point.x-view.x)*scale;
-   const y=rect.top-wrapRect.top+offsetY+(entry.point.y-view.y)*scale;
-   entry.card.style.left=x+"px";entry.card.style.top=y+"px";
-  });
+  const placed=[],bounds={width:wrapper.clientWidth,height:wrapper.clientHeight};
+  const offsets=[[0,0],[0,-42],[0,42],[-48,0],[48,0],[-48,-42],[48,-42],[-48,42],[48,42],[0,-84],[0,84],[-96,0],[96,0],[-96,-42],[96,-42],[-96,42],[96,42]];
+  entries.map(entry=>({...entry,anchorX:rect.left-wrapRect.left+offsetX+(entry.point.x-view.x)*scale,anchorY:rect.top-wrapRect.top+offsetY+(entry.point.y-view.y)*scale}))
+   .sort((a,b)=>a.anchorY-b.anchorY||a.anchorX-b.anchorX)
+   .forEach(entry=>{
+    const card=entry.card,w=card.offsetWidth||78,h=card.offsetHeight||38;
+    let chosen=null,best=null,bestScore=Infinity;
+    offsets.forEach(([dx,dy])=>{
+     const x=Math.max(w/2+3,Math.min(bounds.width-w/2-3,entry.anchorX+dx));
+     const y=Math.max(h/2+3,Math.min(bounds.height-h/2-3,entry.anchorY+dy));
+     const box={left:x-w/2,right:x+w/2,top:y-h/2,bottom:y+h/2};
+     const overlaps=placed.some(other=>box.left<other.right+5&&box.right>other.left-5&&box.top<other.bottom+5&&box.bottom>other.top-5);
+     const score=Math.hypot(x-entry.anchorX,y-entry.anchorY);
+     if(!overlaps&&score<bestScore){chosen={x,y,box};bestScore=score;}
+     if(overlaps&&score<bestScore){best={x,y,box};bestScore=score;}
+    });
+    chosen=chosen||best;
+    if(chosen){card.style.left=chosen.x+"px";card.style.top=chosen.y+"px";placed.push(chosen.box);}
+   });
  };
- update();
- map.addEventListener("mapviewchange",update);
+ update();map.addEventListener("mapviewchange",update);
  if("ResizeObserver" in window){const observer=new ResizeObserver(update);observer.observe(wrapper);observer.observe(map);}
 }
 function weatherSummaryMarkup(weather,english=false){
@@ -3389,8 +3399,12 @@ function getNationalTransportDisruptions(){
   if(!["rail","shinkansen"].includes(serviceMode(service)))return;
   const key=service.routeId||service.id;if(unique.has(key))return;
   const disruption=getServiceDisruption(service);if(!disruption)return;
-  const route=getTransportRouteById(service.routeId);
-  unique.set(key,{...disruption,service,routeName:route?.name||service.name,mode:serviceMode(service)});
+  const route=getTransportRouteById(service.routeId),stops=(route?.stops?.length?route.stops:service.stops||[]).map(id=>getTransportNodeById(id)).filter(Boolean);
+  const affected=stops.map((node,index)=>({node,index,area:getWeatherAreaForNode(node).key})).filter(item=>item.area===disruption.region);
+  let from=affected[0]?.node,to=affected[affected.length-1]?.node;
+  if(affected.length===1){const index=affected[0].index;from=stops[Math.max(0,index-1)]||affected[0].node;to=stops[Math.min(stops.length-1,index+1)]||affected[0].node;}
+  if(!from||!to){from=stops[0];to=stops[stops.length-1];}
+  unique.set(key,{...disruption,service,routeName:route?.name||service.name,mode:serviceMode(service),sectionFrom:from?.name||"",sectionTo:to?.name||""});
  });
  return [...unique.values()].sort((a,b)=>(a.status==="suspended"?0:1)-(b.status==="suspended"?0:1)||a.routeName.localeCompare(b.routeName,"ja"));
 }
@@ -3400,7 +3414,7 @@ function renderNationalTransportDisruptions(){
   const status=item.status==="suspended"?(english?"Suspended":"運休"):(english?"Delayed "+item.delayMinutes+" min":"遅延 "+item.delayMinutes+"分");
   const causes={"大雨":"Heavy rain","大雪":"Heavy snow","強風":"Strong wind","停電":"Power outage","人身事故":"Passenger incident","車両点検":"Vehicle inspection","信号確認":"Signal check","設備点検":"Equipment inspection"};
   const cause=english?(causes[item.cause]||item.cause):item.cause;
-  return '<article class="national-disruption-row '+(item.status==="suspended"?"is-suspended":"is-delayed")+'"><div class="national-disruption-main"><strong>'+escapeGameText(item.routeName)+'</strong><b>'+status+'</b></div><div class="national-disruption-meta"><span>'+(english?"Cause: ":"原因：")+escapeGameText(cause)+'</span><small>'+escapeGameText(String(item.region||"").replace("::","・"))+' · '+weatherConditionLabel(item.weather,english)+'</small></div></article>';
+  return '<article class="national-disruption-row '+(item.status==="suspended"?"is-suspended":"is-delayed")+'"><div class="national-disruption-main"><strong>'+escapeGameText(item.routeName)+'</strong><b>'+status+'</b></div><div class="national-disruption-section"><span>'+(english?"Affected section":"影響区間")+'</span><strong>'+escapeGameText(item.sectionFrom||"")+' ～ '+escapeGameText(item.sectionTo||"")+'</strong></div><div class="national-disruption-meta"><span>'+(english?"Cause: ":"原因：")+escapeGameText(cause)+'</span><small>'+escapeGameText(String(item.region||"").replace("::","・"))+' · '+weatherConditionLabel(item.weather,english)+'</small></div></article>';
  }).join("");
  const body='<div class="setup-progress">NATIONAL TRANSPORT STATUS</div><h1>'+(english?"Nationwide Rail Status":"全国の運休・遅延情報")+'</h1><p class="game-lead">'+(english?"Simulated in-game service information. Weather-related incidents follow the in-game forecast.":"全国の鉄道路線の運休・遅延状況を一覧で確認できます。天候による影響はゲーム内の天気予報と連動します。")+'</p><div class="national-disruption-list">'+(rows||'<div class="game-panel"><strong>'+(english?"No service disruptions":"現在、運休・遅延情報はありません")+'</strong></div>')+'</div><p class="muted">'+(english?"This is a game simulation, not real-world service information.":"※ ゲーム内のシミュレーション情報です。実際の運行情報ではありません。")+'</p>';
  renderGameFrame(english?"Nationwide Rail Status":"全国の運休・遅延情報",body,"拠点に戻る",renderStationScreen);
