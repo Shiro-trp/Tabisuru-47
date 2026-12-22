@@ -1543,6 +1543,7 @@ const transportServicesReady = fetch("data/transport-services.json?v=20261222-00
   .then(data => {
     transportServicesData = data;
     transportServices = Array.isArray(data.services) ? data.services : [];
+    timetableServicesCache=null;
     return transportServices;
   })
   .catch(error => {
@@ -3373,8 +3374,10 @@ function recordCurrentEnvironmentEvents(node){
  });
  return changed;
 }
+let timetableServicesCache=null;
 function getTimetableServices() {
-  return transportServices.flatMap(splitLongLocalService);
+  if(!timetableServicesCache)timetableServicesCache=transportServices.flatMap(splitLongLocalService);
+  return timetableServicesCache;
 }
 function getAvailableRouteGroups() {
  const current=getCurrentNode();if(!current)return [];
@@ -3952,11 +3955,11 @@ function attachTokyoMapSwitcher(containerId,map) {
   setTokyoMapPart(map,"mainland",containerId);
 }
 
+let prefectureSvgTextPromise=null;
 function loadPrefectureSvg(containerId, selectedPrefecture=null, onSelect=null, options={}) {
   const container=document.getElementById(containerId);
   if(!container)return;
-  fetch("assets/maps/japan-prefectures.svg")
-    .then(response=>{if(!response.ok)throw new Error("地図データを読み込めませんでした");return response.text();})
+  (prefectureSvgTextPromise||(prefectureSvgTextPromise=fetch("assets/maps/japan-prefectures.svg").then(response=>{if(!response.ok)throw new Error("地図データを読み込めませんでした");return response.text();}).catch(error=>{prefectureSvgTextPromise=null;throw error;})))
     .then(svg=>{
       container.innerHTML=svg;
       const map=container.querySelector("svg");
