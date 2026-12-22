@@ -1,6 +1,6 @@
 {
-  "version": 33,
-  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。 空港・港の施設拡充：空港・港81拠点の飲食店を地域料理に合わせて整備し、全空港にゲーム内オリジナル展望デッキ、主要港に展望テラス・港のミュージアムを追加。 お土産コレクション追加：47都道府県の主要拠点にお土産ショップを設置。 北海道のお土産ショップを札幌駅に設置。 お土産ショップを各都道府県の第二拠点にも追加。 お土産ショップを地域ごとの主要拠点に分散配置。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 全交通拠点に飲食店・宿泊施設を最低1件ずつ配置するよう不足分を補完。 奄美大島観光拠点・名瀬港に観光施設、飲食店、宿泊施設を追加。 白石駅に白石城を観光地として追加。岩切駅・利府駅の拠点整理に伴い施設データを削除。 白石城の季節別開館時間・年末休館を公式情報に合わせて反映。 USJを桜島駅の街歩き観光地へ移管。桜島駅周辺に重複していた飲食店・宿泊施設は既存登録を維持し、USJ専用の重複施設レコードを削除。 スタンプラリー施設追加：主要駅前の宝くじ売り場からゲーム内通貨で抽選可能に変更。札幌・新潟・東京・中京（名古屋）・京都・小倉の6競馬場を街歩きモードから利用できるように追加・整備。 五泉駅にゲーム内オリジナルの飲食店・宿泊施設を追加。 観光分類を整理：観光施設・城郭・歴史・美術館・博物館系を観光地へ統合。商業施設をお土産ショップへ統合し、競馬場見学・宝くじ売り場・レジャー施設を娯楽に分類。 宝くじ売り場を全国60の主要都市・拠点駅に配置（既存売り場を含む）。スキー場は娯楽として扱い、温泉を含む名称でも宿泊施設に誤分類しない。 v0.8.0: add curated prefectural local-food specialties at capital-city hubs; limit displayed restaurant and lodging choices to three each. 観光地未設定の駅・港拠点に周辺散策スポットを追加（v0.8.2）。 v0.8.5: remove generic auto-generated restaurant entries and replace with regional specialties and B-grade local dishes, categorized for cuisine missions. 料理カタログを店舗データから分離し、料理ID・都道府県タグで一元管理。店舗はdishIdsを参照し、食文化体験はdishIdを参照。 料理カタログをdata/dishes.jsonへ分離。飲食店はdishIds、食文化体験はdishIdで参照。 地域名を含む一般的な料理名を整理し、地域情報は料理カタログのタグに集約。 削除済み拠点・未登録バス停に残っていた孤立施設データを削除。京都駅の重複した湯豆腐データを統合。",
+  "version": 34,
+  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。 空港・港の施設拡充：空港・港81拠点の飲食店を地域料理に合わせて整備し、全空港にゲーム内オリジナル展望デッキ、主要港に展望テラス・港のミュージアムを追加。 お土産コレクション追加：47都道府県の主要拠点にお土産ショップを設置。 北海道のお土産ショップを札幌駅に設置。 お土産ショップを各都道府県の第二拠点にも追加。 お土産ショップを地域ごとの主要拠点に分散配置。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 全交通拠点に飲食店・宿泊施設を最低1件ずつ配置するよう不足分を補完。 奄美大島観光拠点・名瀬港に観光施設、飲食店、宿泊施設を追加。 白石駅に白石城を観光地として追加。岩切駅・利府駅の拠点整理に伴い施設データを削除。 白石城の季節別開館時間・年末休館を公式情報に合わせて反映。 USJを桜島駅の街歩き観光地へ移管。桜島駅周辺に重複していた飲食店・宿泊施設は既存登録を維持し、USJ専用の重複施設レコードを削除。 スタンプラリー施設追加：主要駅前の宝くじ売り場からゲーム内通貨で抽選可能に変更。札幌・新潟・東京・中京（名古屋）・京都・小倉の6競馬場を街歩きモードから利用できるように追加・整備。 五泉駅にゲーム内オリジナルの飲食店・宿泊施設を追加。 観光分類を整理：観光施設・城郭・歴史・美術館・博物館系を観光地へ統合。商業施設をお土産ショップへ統合し、競馬場見学・宝くじ売り場・レジャー施設を娯楽に分類。 宝くじ売り場を全国60の主要都市・拠点駅に配置（既存売り場を含む）。スキー場は娯楽として扱い、温泉を含む名称でも宿泊施設に誤分類しない。 v0.8.0: add curated prefectural local-food specialties at capital-city hubs; limit displayed restaurant and lodging choices to three each. 観光地未設定の駅・港拠点に周辺散策スポットを追加（v0.8.2）。 v0.8.5: remove generic auto-generated restaurant entries and replace with regional specialties and B-grade local dishes, categorized for cuisine missions. 料理カタログを店舗データから分離し、料理ID・都道府県タグで一元管理。店舗はdishIdsを参照し、食文化体験はdishIdを参照。 料理カタログをdata/dishes.jsonへ分離。飲食店はdishIds、食文化体験はdishIdで参照。 地域名を含む一般的な料理名を整理し、地域情報は料理カタログのタグに集約。 削除済み拠点・未登録バス停に残っていた孤立施設データを削除。京都駅の重複した湯豆腐データを統合。 飲食店名から重複する地域名を整理し、料理名と提供地域を分離。",
   "places": [
     {
       "nodeId": "niigata-sta",
@@ -115,7 +115,7 @@
       "restaurants": [
         {
           "id": "food-local-niigata-sta-60",
-          "name": "新潟イタリアンの専門店",
+          "name": "イタリアンの専門店",
           "cuisine": "洋食",
           "description": "地元の名物料理「新潟イタリアン」を味わえる店。",
           "source": "curated",
@@ -211,7 +211,7 @@
       "restaurants": [
         {
           "id": "food-local-niitsu-sta-fallback",
-          "name": "新潟イタリアンの専門店",
+          "name": "イタリアンの専門店",
           "cuisine": "洋食",
           "description": "地元の名物料理「新潟イタリアン」を味わえる店。",
           "source": "curated",
@@ -423,7 +423,7 @@
       "restaurants": [
         {
           "id": "food-local-higashisanjo-sta-fallback",
-          "name": "新潟イタリアンの専門店",
+          "name": "イタリアンの専門店",
           "cuisine": "洋食",
           "description": "地元の名物料理「新潟イタリアン」を味わえる店。",
           "source": "curated",
@@ -647,7 +647,7 @@
       "restaurants": [
         {
           "id": "food-local-nagaoka-sta-63",
-          "name": "新潟イタリアンの専門店",
+          "name": "イタリアンの専門店",
           "cuisine": "洋食",
           "description": "地元の名物料理「新潟イタリアン」を味わえる店。",
           "source": "curated",
@@ -757,7 +757,7 @@
       "restaurants": [
         {
           "id": "food-local-kashiwazaki-sta-fallback",
-          "name": "新潟イタリアンの専門店",
+          "name": "イタリアンの専門店",
           "cuisine": "洋食",
           "description": "地元の名物料理「新潟イタリアン」を味わえる店。",
           "source": "curated",
@@ -966,7 +966,7 @@
       "restaurants": [
         {
           "id": "food-local-tokamachi-sta-fallback",
-          "name": "新潟イタリアンの専門店",
+          "name": "イタリアンの専門店",
           "cuisine": "洋食",
           "description": "地元の名物料理「新潟イタリアン」を味わえる店。",
           "source": "curated",
@@ -1170,7 +1170,7 @@
       "restaurants": [
         {
           "id": "food-local-myokokogen-sta-fallback",
-          "name": "新潟イタリアンの専門店",
+          "name": "イタリアンの専門店",
           "cuisine": "洋食",
           "description": "地元の名物料理「新潟イタリアン」を味わえる店。",
           "source": "curated",
@@ -1451,7 +1451,7 @@
       "restaurants": [
         {
           "id": "food-local-niigata-port-fallback",
-          "name": "新潟イタリアンの専門店",
+          "name": "イタリアンの専門店",
           "cuisine": "洋食",
           "description": "地元の名物料理「新潟イタリアン」を味わえる店。",
           "source": "curated",
@@ -1604,7 +1604,7 @@
       "restaurants": [
         {
           "id": "food-local-naoetsu-port-fallback",
-          "name": "新潟イタリアンの専門店",
+          "name": "イタリアンの専門店",
           "cuisine": "洋食",
           "description": "地元の名物料理「新潟イタリアン」を味わえる店。",
           "source": "curated",
@@ -1707,7 +1707,7 @@
       "restaurants": [
         {
           "id": "food-local-hakodate-sta-6",
-          "name": "函館ご当地バーガーの専門店",
+          "name": "ハンバーガーの専門店",
           "cuisine": "バーガー",
           "description": "地元の名物料理「函館ご当地バーガー」を味わえる店。",
           "source": "curated",
@@ -2426,7 +2426,7 @@
       "restaurants": [
         {
           "id": "food-local-new-chitose-airport-fallback",
-          "name": "函館ご当地バーガーの専門店",
+          "name": "ハンバーガーの専門店",
           "cuisine": "バーガー",
           "description": "地元の名物料理「函館ご当地バーガー」を味わえる店。",
           "source": "curated",
@@ -2699,7 +2699,7 @@
       "restaurants": [
         {
           "id": "curated-akkeshi-oyster",
-          "name": "厚岸の生牡蠣を味わう店",
+          "name": "生牡蠣を味わう店",
           "cuisine": "寿司・海鮮",
           "description": "厚岸の名産である牡蠣を味わえる飲食店。提供状況や食べ方は店舗・季節によって異なる。",
           "source": "curated",
@@ -3315,7 +3315,7 @@
       "restaurants": [
         {
           "id": "food-local-shiretoko-shari-sta-fallback",
-          "name": "函館ご当地バーガーの専門店",
+          "name": "ハンバーガーの専門店",
           "cuisine": "バーガー",
           "description": "地元の名物料理「函館ご当地バーガー」を味わえる店。",
           "source": "curated",
@@ -3969,7 +3969,7 @@
       "restaurants": [
         {
           "id": "food-local-shiretoko-misaki-fallback",
-          "name": "函館ご当地バーガーの専門店",
+          "name": "ハンバーガーの専門店",
           "cuisine": "バーガー",
           "description": "地元の名物料理「函館ご当地バーガー」を味わえる店。",
           "source": "curated",
@@ -6160,7 +6160,7 @@
       "restaurants": [
         {
           "id": "food-local-fukushima-sta-26",
-          "name": "福島の焼き鳥の専門店",
+          "name": "焼き鳥の専門店",
           "cuisine": "肉料理",
           "description": "地元の名物料理「福島の焼き鳥」を味わえる店。",
           "source": "curated",
@@ -6392,7 +6392,7 @@
       "restaurants": [
         {
           "id": "food-local-iwaki-sta-fallback",
-          "name": "福島の焼き鳥の専門店",
+          "name": "焼き鳥の専門店",
           "cuisine": "肉料理",
           "description": "地元の名物料理「福島の焼き鳥」を味わえる店。",
           "source": "curated",
@@ -6739,7 +6739,7 @@
       "restaurants": [
         {
           "id": "food-local-mito-sta-31",
-          "name": "水戸納豆料理の専門店",
+          "name": "納豆料理の専門店",
           "cuisine": "郷土料理",
           "description": "地元の名物料理「水戸納豆料理」を味わえる店。",
           "source": "curated",
@@ -8212,7 +8212,7 @@
       "restaurants": [
         {
           "id": "food-local-odawara-sta-fallback",
-          "name": "よこすか海軍カレーの専門店",
+          "name": "海軍カレーの専門店",
           "cuisine": "カレー",
           "description": "地元の名物料理「よこすか海軍カレー」を味わえる店。",
           "source": "curated",
@@ -10073,7 +10073,7 @@
       "restaurants": [
         {
           "id": "food-local-osaka-sta-95",
-          "name": "大阪たこ焼きの専門店",
+          "name": "たこ焼きの専門店",
           "cuisine": "粉もの",
           "description": "地元の名物料理「大阪たこ焼き」を味わえる店。",
           "source": "curated",
@@ -10084,7 +10084,7 @@
         },
         {
           "id": "food-local-osaka-sta-96",
-          "name": "大阪お好み焼きの専門店",
+          "name": "お好み焼きの専門店",
           "cuisine": "粉もの",
           "description": "地元の名物料理「大阪お好み焼き」を味わえる店。",
           "source": "curated",
@@ -10095,7 +10095,7 @@
         },
         {
           "id": "food-local-osaka-sta-97",
-          "name": "新世界の串カツの専門店",
+          "name": "串カツの専門店",
           "cuisine": "揚げ物",
           "description": "地元の名物料理「新世界の串カツ」を味わえる店。",
           "source": "curated",
@@ -12656,7 +12656,7 @@
       "restaurants": [
         {
           "id": "food-local-kokura-sta-132",
-          "name": "小倉発祥焼うどんの専門店",
+          "name": "焼うどんの専門店",
           "cuisine": "焼きそば",
           "description": "地元の名物料理「小倉発祥焼うどん」を味わえる店。",
           "source": "curated",
@@ -12667,7 +12667,7 @@
         },
         {
           "id": "food-local-kokura-sta-133",
-          "name": "門司焼きカレーの専門店",
+          "name": "焼きカレーの専門店",
           "cuisine": "カレー",
           "description": "地元の名物料理「門司焼きカレー」を味わえる店。",
           "source": "curated",
@@ -14063,7 +14063,7 @@
       "restaurants": [
         {
           "id": "food-local-narita-airport-fallback",
-          "name": "銚子つりきんめ料理の専門店",
+          "name": "つりきんめ料理の専門店",
           "cuisine": "寿司・海鮮",
           "description": "地元の名物料理「銚子つりきんめ料理」を味わえる店。",
           "source": "curated",
@@ -14693,7 +14693,7 @@
       "restaurants": [
         {
           "id": "food-local-kansai-airport-fallback",
-          "name": "大阪たこ焼きの専門店",
+          "name": "たこ焼きの専門店",
           "cuisine": "粉もの",
           "description": "地元の名物料理「大阪たこ焼き」を味わえる店。",
           "source": "curated",
@@ -14744,7 +14744,7 @@
       "restaurants": [
         {
           "id": "food-local-osaka-port-fallback",
-          "name": "大阪お好み焼きの専門店",
+          "name": "お好み焼きの専門店",
           "cuisine": "粉もの",
           "description": "地元の名物料理「大阪お好み焼き」を味わえる店。",
           "source": "curated",
@@ -15509,7 +15509,7 @@
       "restaurants": [
         {
           "id": "food-local-fukuoka-airport-fallback",
-          "name": "小倉発祥焼うどんの専門店",
+          "name": "焼うどんの専門店",
           "cuisine": "焼きそば",
           "description": "地元の名物料理「小倉発祥焼うどん」を味わえる店。",
           "source": "curated",
@@ -15611,7 +15611,7 @@
       "restaurants": [
         {
           "id": "food-local-hakata-port-fallback",
-          "name": "門司焼きカレーの専門店",
+          "name": "焼きカレーの専門店",
           "cuisine": "カレー",
           "description": "地元の名物料理「門司焼きカレー」を味わえる店。",
           "source": "curated",
@@ -17961,7 +17961,7 @@
       "restaurants": [
         {
           "id": "food-local-tsuchiura-sta-fallback",
-          "name": "水戸納豆料理の専門店",
+          "name": "納豆料理の専門店",
           "cuisine": "郷土料理",
           "description": "地元の名物料理「水戸納豆料理」を味わえる店。",
           "source": "curated",
@@ -18649,7 +18649,7 @@
       "restaurants": [
         {
           "id": "food-local-awa-kamogawa-sta-fallback",
-          "name": "銚子つりきんめ料理の専門店",
+          "name": "つりきんめ料理の専門店",
           "cuisine": "寿司・海鮮",
           "description": "地元の名物料理「銚子つりきんめ料理」を味わえる店。",
           "source": "curated",
@@ -18762,7 +18762,7 @@
       "restaurants": [
         {
           "id": "food-local-tomobe-sta-fallback",
-          "name": "水戸納豆料理の専門店",
+          "name": "納豆料理の専門店",
           "cuisine": "郷土料理",
           "description": "地元の名物料理「水戸納豆料理」を味わえる店。",
           "source": "curated",
@@ -18875,7 +18875,7 @@
       "restaurants": [
         {
           "id": "food-local-yokosuka-sta-49",
-          "name": "よこすか海軍カレーの専門店",
+          "name": "海軍カレーの専門店",
           "cuisine": "カレー",
           "description": "地元の名物料理「よこすか海軍カレー」を味わえる店。",
           "source": "curated",
@@ -19080,7 +19080,7 @@
       "restaurants": [
         {
           "id": "food-local-fujisawa-sta-fallback",
-          "name": "よこすか海軍カレーの専門店",
+          "name": "海軍カレーの専門店",
           "cuisine": "カレー",
           "description": "地元の名物料理「よこすか海軍カレー」を味わえる店。",
           "source": "curated",
@@ -20074,7 +20074,7 @@
       "restaurants": [
         {
           "id": "food-local-abiko-sta-fallback",
-          "name": "銚子つりきんめ料理の専門店",
+          "name": "つりきんめ料理の専門店",
           "cuisine": "寿司・海鮮",
           "description": "地元の名物料理「銚子つりきんめ料理」を味わえる店。",
           "source": "curated",
@@ -24033,7 +24033,7 @@
       "restaurants": [
         {
           "id": "food-local-rail-1122728-fallback",
-          "name": "福島の焼き鳥の専門店",
+          "name": "焼き鳥の専門店",
           "cuisine": "肉料理",
           "description": "地元の名物料理「福島の焼き鳥」を味わえる店。",
           "source": "curated",
@@ -25498,7 +25498,7 @@
       "restaurants": [
         {
           "id": "food-local-rail-1162626-fallback",
-          "name": "新世界の串カツの専門店",
+          "name": "串カツの専門店",
           "cuisine": "揚げ物",
           "description": "地元の名物料理「新世界の串カツ」を味わえる店。",
           "source": "curated",
@@ -25915,7 +25915,7 @@
       "restaurants": [
         {
           "id": "food-local-rail-1161630-fallback",
-          "name": "境港の海鮮料理の専門店",
+          "name": "海鮮料理の専門店",
           "cuisine": "寿司・海鮮",
           "description": "地元の名物料理「境港の海鮮料理」を味わえる店。",
           "source": "curated",
@@ -34626,7 +34626,7 @@
       "restaurants": [
         {
           "id": "food-local-tenjin-sta-fallback",
-          "name": "小倉発祥焼うどんの専門店",
+          "name": "焼うどんの専門店",
           "cuisine": "焼きそば",
           "description": "地元の名物料理「小倉発祥焼うどん」を味わえる店。",
           "source": "curated",
@@ -34677,7 +34677,7 @@
       "restaurants": [
         {
           "id": "food-local-kurosaki-sta-fallback",
-          "name": "門司焼きカレーの専門店",
+          "name": "焼きカレーの専門店",
           "cuisine": "カレー",
           "description": "地元の名物料理「門司焼きカレー」を味わえる店。",
           "source": "curated",
@@ -34852,7 +34852,7 @@
       "restaurants": [
         {
           "id": "food-local-iizuka-sta-fallback",
-          "name": "小倉発祥焼うどんの専門店",
+          "name": "焼うどんの専門店",
           "cuisine": "焼きそば",
           "description": "地元の名物料理「小倉発祥焼うどん」を味わえる店。",
           "source": "curated",
@@ -34903,7 +34903,7 @@
       "restaurants": [
         {
           "id": "food-local-yukuhashi-sta-fallback",
-          "name": "門司焼きカレーの専門店",
+          "name": "焼きカレーの専門店",
           "cuisine": "カレー",
           "description": "地元の名物料理「門司焼きカレー」を味わえる店。",
           "source": "curated",
@@ -35062,7 +35062,7 @@
       "restaurants": [
         {
           "id": "food-local-tennoji-sta-fallback",
-          "name": "大阪たこ焼きの専門店",
+          "name": "たこ焼きの専門店",
           "cuisine": "粉もの",
           "description": "地元の名物料理「大阪たこ焼き」を味わえる店。",
           "source": "curated",
@@ -35136,7 +35136,7 @@
       "restaurants": [
         {
           "id": "food-local-namba-sta-fallback",
-          "name": "大阪お好み焼きの専門店",
+          "name": "お好み焼きの専門店",
           "cuisine": "粉もの",
           "description": "地元の名物料理「大阪お好み焼き」を味わえる店。",
           "source": "curated",
@@ -35216,7 +35216,7 @@
       "restaurants": [
         {
           "id": "food-local-sakaiminato-sta-110",
-          "name": "境港の海鮮料理の専門店",
+          "name": "海鮮料理の専門店",
           "cuisine": "寿司・海鮮",
           "description": "地元の名物料理「境港の海鮮料理」を味わえる店。",
           "source": "curated",
@@ -35444,7 +35444,7 @@
       "restaurants": [
         {
           "id": "food-local-meinohama-sta-fallback",
-          "name": "小倉発祥焼うどんの専門店",
+          "name": "焼うどんの専門店",
           "cuisine": "焼きそば",
           "description": "地元の名物料理「小倉発祥焼うどん」を味わえる店。",
           "source": "curated",
@@ -36600,7 +36600,7 @@
       "restaurants": [
         {
           "id": "food-local-echigo-kawaguchi-sta-fallback",
-          "name": "新潟イタリアンの専門店",
+          "name": "イタリアンの専門店",
           "cuisine": "洋食",
           "description": "地元の名物料理「新潟イタリアン」を味わえる店。",
           "source": "curated",
@@ -37478,7 +37478,7 @@
       "restaurants": [
         {
           "id": "shodoshima-food-somen",
-          "name": "小豆島の手延べそうめん店",
+          "name": "手延べそうめん店",
           "cuisine": "うどん",
           "description": "小豆島の名産、手延べそうめんを味わえる。",
           "source": "curated",
@@ -37489,7 +37489,7 @@
         },
         {
           "id": "shodoshima-food-olive",
-          "name": "小豆島のオリーブ料理店",
+          "name": "オリーブ料理店",
           "cuisine": "うどん",
           "description": "オリーブを使った島の料理を楽しめる。",
           "source": "curated",
@@ -37625,7 +37625,7 @@
       "restaurants": [
         {
           "id": "awaji-food-beef",
-          "name": "淡路島の淡路牛料理店",
+          "name": "淡路牛料理店",
           "cuisine": "粉もの",
           "description": "淡路牛を使った料理を楽しめる。",
           "source": "curated",
@@ -37636,7 +37636,7 @@
         },
         {
           "id": "awaji-food-onion",
-          "name": "淡路島の玉ねぎ料理店",
+          "name": "玉ねぎ料理店",
           "cuisine": "粉もの",
           "description": "淡路島産玉ねぎを使った料理を楽しめる。",
           "source": "curated",
@@ -37947,7 +37947,7 @@
       "restaurants": [
         {
           "id": "ogasawara-food-1",
-          "name": "父島の島料理店",
+          "name": "島料理店",
           "cuisine": "丼もの",
           "description": "島の食材を使った料理。",
           "source": "curated",
@@ -38448,7 +38448,7 @@
       "restaurants": [
         {
           "id": "food-local-sakaiminato-port-fallback",
-          "name": "境港の海鮮料理の専門店",
+          "name": "海鮮料理の専門店",
           "cuisine": "寿司・海鮮",
           "description": "地元の名物料理「境港の海鮮料理」を味わえる店。",
           "source": "curated",
@@ -40805,7 +40805,7 @@
       "restaurants": [
         {
           "id": "amami-keihan-dining",
-          "name": "奄美鶏飯の専門店",
+          "name": "鶏飯の専門店",
           "cuisine": "郷土料理",
           "description": "地元の名物料理「鶏飯」を味わえる店。",
           "source": "original",
@@ -40816,7 +40816,7 @@
         },
         {
           "id": "amami-naze-cafe",
-          "name": "奄美島野菜定食の店",
+          "name": "島野菜定食の店",
           "cuisine": "定食",
           "description": "地元の名物料理「島野菜定食」を味わえる店。",
           "source": "original",
@@ -40929,7 +40929,7 @@
       "restaurants": [
         {
           "id": "food-local-nishikujo-sta-fallback",
-          "name": "新世界の串カツの専門店",
+          "name": "串カツの専門店",
           "cuisine": "揚げ物",
           "description": "地元の名物料理「新世界の串カツ」を味わえる店。",
           "source": "curated",
@@ -40981,7 +40981,7 @@
       "restaurants": [
         {
           "id": "food-shinimamiya-01",
-          "name": "新世界の串カツ店",
+          "name": "串カツ店",
           "cuisine": "揚げ物",
           "description": "新世界名物の串カツを楽しめる飲食店。",
           "source": "curated",
@@ -41033,7 +41033,7 @@
       "restaurants": [
         {
           "id": "food-tsuruhashi-01",
-          "name": "鶴橋の焼肉店",
+          "name": "焼肉店",
           "cuisine": "肉料理",
           "description": "鶴橋周辺で親しまれる焼肉を楽しめる店。",
           "source": "curated",
@@ -41044,7 +41044,7 @@
         },
         {
           "id": "food-tsuruhashi-02",
-          "name": "鶴橋の韓国料理店",
+          "name": "韓国料理店",
           "cuisine": "粉もの",
           "description": "チヂミやスンドゥブなどの韓国料理を楽しめる店。",
           "source": "curated",
