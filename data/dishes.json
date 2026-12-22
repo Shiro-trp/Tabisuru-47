@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "note": "料理の独立カタログ。料理IDで飲食店・地域の食文化体験と関連付ける。prefecturesとregionTagsは提供地域を示す。 一般的な料理名から地名の接頭辞を整理し、地域タグで提供地域を管理。",
+  "version": 3,
+  "note": "料理の独立カタログ。料理IDで飲食店・地域の食文化体験と関連付ける。prefecturesとregionTagsは提供地域を示す。 一般的な料理名から地名の接頭辞を整理し、地域タグで提供地域を管理。 削除した重複食文化体験の参照IDを整理。",
   "dishes": [
     {
       "id": "dish-1y68igh",
@@ -3673,7 +3673,6 @@
         "京都府"
       ],
       "sourceIds": [
-        "foodexp-1uc1cin",
         "food-specialty-v080-京都"
       ]
     },
