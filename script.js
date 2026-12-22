@@ -943,7 +943,7 @@ Object.assign(uiTextEn, {"厚岸産生牡蠣":"Akkeshi Raw Oyster","厚岸の生
 Object.assign(uiTextEn, {"各方面の次発・次々発の行き先も確認できます。街で観光や買い物をしてから戻ることも、発車時刻まで時間を進めることもできます。":"Check the destinations of the next and following departures in each direction. You can explore or shop in town and return, or advance time to the departure.","この列車まで待つ":"Wait for This Train","まもなく発車":"Departing soon","次発":"Next","次々発":"Following","降車駅":"Get off at","行先 ":"Destination ","交通機関を選び直す":"Choose Another Transport Mode"});
 let uiTextEnKeys = Object.keys(uiTextEn).sort((a,b)=>b.length-a.length);
 let englishDictionaryLoaded = false;
-const englishDictionaryReady = fetch("data/i18n-en.json?v=20261222-005")
+const englishDictionaryReady = fetch("data/i18n-en.json?v=20261222-006")
   .then(response => { if(!response.ok) throw new Error("English dictionary unavailable"); return response.json(); })
   .then(dictionary => {
     Object.assign(uiTextEn, dictionary);
@@ -1401,6 +1401,7 @@ async function renderGamePlaceholder() {
   demoGame.difficulty = state.settings.difficulty;
   demoGame.visitedPlaces = [];
   demoGame.travelLog = [];
+  demoGame.loggedEnvironmentEventKeys = [];
   demoGame.stampRally = { prefectures: [], rewards: [], sheets: [] };
   demoGame.horseRacing = null; demoGame.horseRaceNumber = 0; demoGame.lastLotteryResult = null;
   demoGame.stampNotice = null;
@@ -2073,6 +2074,7 @@ function getHubSceneryClass(station){
 }
 function renderStationScreen(){
  const s=demoGame.station;
+ if(recordCurrentEnvironmentEvents(s))saveCurrentTrip();
  const hasTransportToday=getStationTransportModes().length>0;
  const trainsClosed=isTrainServiceClosedToday(getCurrentNode(),getTimetableServices());
  showSubScreen('<div class="station-hero station-hero-fixed '+getHubSceneryClass(s)+'"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><h1>'+escapeGameText(s.name)+'</h1><p>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</p><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div>'+renderWeatherSummary(s)+renderTransportDisruptionNotice(getCurrentNode(),true)+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+renderThemeStampNotice()+renderPlannedRoutePanel()+
@@ -3198,6 +3200,29 @@ function renderTransportDisruptionNotice(node=getCurrentNode(),compact=false){
  return '<div class="game-panel transport-disruption-notice" role="alert"><strong>⚠ '+heading+'</strong><p>'+summary+'</p><ul>'+rows+'</ul>'+(disruptions.length>(compact?2:8)?'<small>'+(english?"And ":"ほか")+(disruptions.length-(compact?2:8))+(english?" more":"路線")+'</small>':"")+'</div>';
 }
 
+function recordCurrentEnvironmentEvents(node){
+ if(!node)return false;
+ if(!Array.isArray(demoGame.loggedEnvironmentEventKeys))demoGame.loggedEnvironmentEventKeys=[];
+ let changed=false;
+ const dateKey=gameDateKey(),weather=getWeatherForRegion(node.region,dateKey);
+ if(["rain","heavyRain","snow","heavySnow"].includes(weather.condition)){
+  const key="weather:"+dateKey+":"+node.region;
+  if(!demoGame.loggedEnvironmentEventKeys.includes(key)){
+   demoGame.loggedEnvironmentEventKeys.push(key);
+   recordTravelLog("event",{title:"天候",detail:node.region+"："+weatherConditionLabel(weather.condition),eventType:"weather"});
+   changed=true;
+  }
+ }
+ getTransportDisruptionsForNode(node).forEach(item=>{
+  const key="disruption:"+dateKey+":"+item.routeId;
+  if(demoGame.loggedEnvironmentEventKeys.includes(key))return;
+  demoGame.loggedEnvironmentEventKeys.push(key);
+  const status=item.status==="suspended"?"運休":"約"+item.delayMinutes+"分遅延";
+  recordTravelLog("event",{title:"交通トラブル",detail:item.routeName+"："+status,eventType:"disruption",routeId:item.routeId});
+  changed=true;
+ });
+ return changed;
+}
 function getTimetableServices() {
   return transportServices.flatMap(splitLongLocalService);
 }
