@@ -47,24 +47,12 @@ function buildScoreMissionCandidates(difficulty,startNode){
       if(attractions.filter(item=>item.region===region).length>=3)candidates.push({type:"region_attractions",key:"region:"+region,target:region,targetCount:3,title:region+"地方の観光地を3つ訪問",description:region+"地方にある対象観光地を3か所訪問しよう。"});
     });
     if(reachableModes.size)candidates.push({type:"transport_rides",key:"transport-rides-2",targetCount:2,title:"公共交通機関を2回利用する",description:"列車・バス・船・航空機などの公共交通機関を2回利用しよう。"});
-    if(reachableLodgings.length)candidates.push({type:"lodging_stays",key:"lodging-stays-1",targetCount:1,title:"宿泊施設に1泊する",description:"旅行中に宿泊施設を1回利用しよう。"});
+
   }
   if(difficulty==="normal"){
-    const cuisineTypes=["ラーメン","うどん","そば","焼きそば","丼もの","カレー","粉もの","餃子","肉料理","鍋・汁物","揚げ物","寿司・海鮮","洋食","バーガー","スイーツ・軽食","郷土料理","麺類","定食","軽食・ご飯もの"];
-    cuisineTypes.forEach(cuisine=>{
-      const dishIds=new Set();
-      Object.values(placeDataByNodeId||{}).forEach(record=>{
-        if(!reachableNodeIds.has(record.nodeId))return;
-        const foods=[
-          ...(record.restaurants||[]).map(item=>({cuisine:item.cuisine,dishIds:item.dishIds||[]})),
-          ...(record.attractions||[]).filter(item=>item.category==="食文化体験").map(item=>({cuisine:item.cuisine||dishCatalogById?.[item.dishId]?.cuisine,dishIds:[item.dishId]}))
-        ];
-        foods.filter(item=>item.cuisine===cuisine).forEach(item=>(item.dishIds||[]).forEach(id=>{if(id)dishIds.add(id);}));
-      });
-      if(dishIds.size>=3)candidates.push({type:"cuisine_visits",key:"cuisine:"+cuisine,target:cuisine,targetCount:3,title:"ジャンル「"+cuisine+"」の異なる料理を3種類味わう",description:"同じ料理が複数店舗にあっても1種類として数えます。"});
-    });
+
     if(reachableModes.size>=2)candidates.push({type:"transport_modes",key:"transport-modes-2",targetCount:2,title:"異なる2種類の交通機関を利用する",description:"列車・バス・船・航空機など、異なる2種類の公共交通機関を利用しよう。"});
-    if(reachableLodgings.length>=2)candidates.push({type:"lodging_stays",key:"lodging-stays-2",targetCount:2,title:"宿泊施設に2泊する",description:"旅行中に宿泊施設を2回利用しよう。"});
+
   }
   if(difficulty==="hard"){
     transportRoutes.filter(route=>route.type==="rail"&&Array.isArray(route.stops)&&route.stops.length>=4&&route.stops.length<=12).forEach(route=>{
@@ -76,7 +64,7 @@ function buildScoreMissionCandidates(difficulty,startNode){
       candidates.push({type:"line_stations",key:"line:"+route.id,target:route.id,targetName:route.name,stationIds:route.stops.slice(),targetCount:route.stops.length,title:route.name+"の全駅に立ち寄る",description:"対象路線の"+route.stops.length+"駅すべてに立ち寄ろう。"});
     });
     if(reachableModes.size>=3)candidates.push({type:"transport_modes",key:"transport-modes-3",targetCount:3,title:"異なる3種類の交通機関を利用する",description:"列車・バス・船・航空機など、異なる3種類の公共交通機関を利用しよう。"});
-    if(lodgingTypes.size>=3)candidates.push({type:"lodging_types",key:"lodging-types-3",targetCount:3,title:"異なる3種類の宿泊施設に泊まる",description:"ビジネスホテル・旅館・リゾートホテルなど、異なる3種類の宿泊施設を利用しよう。"});
+
   }
   return candidates;
 }
