@@ -2748,18 +2748,34 @@ function serviceEndMinute(service,fromIndex=0) {
  const sparse=/只見|飯山|大糸|木次|五能|釧網|秘境|tadami|iiyama|ooito|kisuki|gonou|senmo/i.test(text),local=/磐越西線|磐越東線|飯山線|只見線|大糸線|木次線|五能線|釧網本線|山田線|大湊線|津軽線|芸備線|因美線|姫新線|吉備線/.test(text);
  if(urban)return 1440;if(sparse||local)return 1290;if(regional)return 1410;return 1350;
 }
+function getServiceSuspensionStopLimit(service,fromIndex,maxIndex,departure){
+ const dayOffset=Math.floor(departure/1440)-Math.floor(demoGame.minutes/1440);
+ const dateKey=addDateDays(gameDateKey(),dayOffset),disruption=getServiceDisruption(service,dateKey);
+ if(disruption?.status!=="suspended"||!disruption.region)return maxIndex;
+ const stops=service.stops||[],areas=stops.map(id=>{const node=getTransportNodeById(id);return node?getWeatherAreaForNode(node).key:"";});
+ const affected=[];areas.forEach((area,index)=>{if(area===disruption.region)affected.push(index);});
+ if(!affected.length)return maxIndex;
+ const first=affected[0],last=affected[affected.length-1];
+ // A train already inside the affected area may run to its last stop there,
+ // but cannot cross into the next weather area.
+ if(fromIndex>=first&&fromIndex<=last)return Math.min(maxIndex,last);
+ // A train approaching the affected area terminates at its boundary.
+ if(fromIndex<first&&maxIndex>=first)return first;
+ return maxIndex;
+}
 function getMaxServiceStopIndex(service,fromIndex,departure) {
+ let max=fromIndex;
  if(serviceMode(service)==="shinkansen"){
-  const dayStart=Math.floor(departure/1440)*1440,dayEnd=dayStart+1440;
-  const terminalIndex=(service.stops||[]).length-1;
+  const dayEnd=Math.floor(departure/1440)*1440+1440,terminalIndex=(service.stops||[]).length-1;
   if(terminalIndex<=fromIndex||departure+travelEstimate(service,fromIndex,terminalIndex).minutes>dayEnd)return fromIndex;
-  let max=fromIndex;
   for(let i=fromIndex+1;i<=terminalIndex;i++){if(departure+travelEstimate(service,fromIndex,i).minutes>dayEnd)break;max=i;}
-  return max;
+ }else if(service.kind==="sleeper-express"||serviceMode(service)==="ferry"){
+  max=service.stops.length-1;
+ }else{
+  const dayStart=Math.floor(departure/1440)*1440,cutoff=dayStart+(departure===dayStart?60:1500);
+  for(let i=fromIndex+1;i<service.stops.length;i++){if(departure+travelEstimate(service,fromIndex,i).minutes>cutoff)break;max=i;}
  }
- if(service.kind==="sleeper-express"||serviceMode(service)==="ferry")return service.stops.length-1;
- const dayStart=Math.floor(departure/1440)*1440;const cutoff=dayStart+(departure===dayStart?60:1500);let max=fromIndex;
- for(let i=fromIndex+1;i<service.stops.length;i++){if(departure+travelEstimate(service,fromIndex,i).minutes>cutoff)break;max=i;}return max;
+ return getServiceSuspensionStopLimit(service,fromIndex,max,departure);
 }
 // 全国共通ダイヤグラム：各サービスの始発便を列車・便単位で生成し、全停車駅が同じ運行インスタンスを参照する。
 const transportTimetableDayCache = new Map();
@@ -2882,9 +2898,9 @@ function getNextDeparture(service,fromIndex,nowMinutes,dayEnd=null) {
   if(dayEnd!==null&&base>=dayEnd)break;
   const dateOffset=Math.floor(base/1440)-Math.floor(demoGame.minutes/1440);
   const dateKey=addDateDays(gameDateKey(),dateOffset),disruption=getServiceDisruption(service,dateKey);
-  if(disruption?.status==="suspended")continue;
-  const delayMinutes=disruption?.delayMinutes||0;
   const runs=getTransportServiceRunsForDay(service,base);
+  if(disruption?.status==="suspended"&&!runs.some(run=>run.stops[fromIndex]&&getMaxServiceStopIndex(service,fromIndex,run.stops[fromIndex].departure)>fromIndex))continue;
+  const delayMinutes=disruption?.delayMinutes||0;
   for(const run of runs){
    const stop=run.stops[fromIndex];if(!stop)continue;
    const departure=stop.departure+delayMinutes;
