@@ -1,6 +1,6 @@
 {
-  "version": 35,
-  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。 空港・港の施設拡充：空港・港81拠点の飲食店を地域料理に合わせて整備し、全空港にゲーム内オリジナル展望デッキ、主要港に展望テラス・港のミュージアムを追加。 お土産コレクション追加：47都道府県の主要拠点にお土産ショップを設置。 北海道のお土産ショップを札幌駅に設置。 お土産ショップを各都道府県の第二拠点にも追加。 お土産ショップを地域ごとの主要拠点に分散配置。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 全交通拠点に飲食店・宿泊施設を最低1件ずつ配置するよう不足分を補完。 奄美大島観光拠点・名瀬港に観光施設、飲食店、宿泊施設を追加。 白石駅に白石城を観光地として追加。岩切駅・利府駅の拠点整理に伴い施設データを削除。 白石城の季節別開館時間・年末休館を公式情報に合わせて反映。 USJを桜島駅の街歩き観光地へ移管。桜島駅周辺に重複していた飲食店・宿泊施設は既存登録を維持し、USJ専用の重複施設レコードを削除。 スタンプラリー施設追加：主要駅前の宝くじ売り場からゲーム内通貨で抽選可能に変更。札幌・新潟・東京・中京（名古屋）・京都・小倉の6競馬場を街歩きモードから利用できるように追加・整備。 五泉駅にゲーム内オリジナルの飲食店・宿泊施設を追加。 観光分類を整理：観光施設・城郭・歴史・美術館・博物館系を観光地へ統合。商業施設をお土産ショップへ統合し、競馬場見学・宝くじ売り場・レジャー施設を娯楽に分類。 宝くじ売り場を全国60の主要都市・拠点駅に配置（既存売り場を含む）。スキー場は娯楽として扱い、温泉を含む名称でも宿泊施設に誤分類しない。 v0.8.0: add curated prefectural local-food specialties at capital-city hubs; limit displayed restaurant and lodging choices to three each. 観光地未設定の駅・港拠点に周辺散策スポットを追加（v0.8.2）。 v0.8.5: remove generic auto-generated restaurant entries and replace with regional specialties and B-grade local dishes, categorized for cuisine missions. 料理カタログを店舗データから分離し、料理ID・都道府県タグで一元管理。店舗はdishIdsを参照し、食文化体験はdishIdを参照。 料理カタログをdata/dishes.jsonへ分離。飲食店はdishIds、食文化体験はdishIdで参照。 地域名を含む一般的な料理名を整理し、地域情報は料理カタログのタグに集約。 削除済み拠点・未登録バス停に残っていた孤立施設データを削除。京都駅の重複した湯豆腐データを統合。 飲食店名から重複する地域名を整理し、料理名と提供地域を分離。 飲食店ごとに料理ID・価格・提供可能曜日・所要時間・満腹度を持つメニュー情報を追加。",
+  "version": 36,
+  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。 空港・港の施設拡充：空港・港81拠点の飲食店を地域料理に合わせて整備し、全空港にゲーム内オリジナル展望デッキ、主要港に展望テラス・港のミュージアムを追加。 お土産コレクション追加：47都道府県の主要拠点にお土産ショップを設置。 北海道のお土産ショップを札幌駅に設置。 お土産ショップを各都道府県の第二拠点にも追加。 お土産ショップを地域ごとの主要拠点に分散配置。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 全交通拠点に飲食店・宿泊施設を最低1件ずつ配置するよう不足分を補完。 奄美大島観光拠点・名瀬港に観光施設、飲食店、宿泊施設を追加。 白石駅に白石城を観光地として追加。岩切駅・利府駅の拠点整理に伴い施設データを削除。 白石城の季節別開館時間・年末休館を公式情報に合わせて反映。 USJを桜島駅の街歩き観光地へ移管。桜島駅周辺に重複していた飲食店・宿泊施設は既存登録を維持し、USJ専用の重複施設レコードを削除。 スタンプラリー施設追加：主要駅前の宝くじ売り場からゲーム内通貨で抽選可能に変更。札幌・新潟・東京・中京（名古屋）・京都・小倉の6競馬場を街歩きモードから利用できるように追加・整備。 五泉駅にゲーム内オリジナルの飲食店・宿泊施設を追加。 観光分類を整理：観光施設・城郭・歴史・美術館・博物館系を観光地へ統合。商業施設をお土産ショップへ統合し、競馬場見学・宝くじ売り場・レジャー施設を娯楽に分類。 宝くじ売り場を全国60の主要都市・拠点駅に配置（既存売り場を含む）。スキー場は娯楽として扱い、温泉を含む名称でも宿泊施設に誤分類しない。 v0.8.0: add curated prefectural local-food specialties at capital-city hubs; limit displayed restaurant and lodging choices to three each. 観光地未設定の駅・港拠点に周辺散策スポットを追加（v0.8.2）。 v0.8.5: remove generic auto-generated restaurant entries and replace with regional specialties and B-grade local dishes, categorized for cuisine missions. 料理カタログを店舗データから分離し、料理ID・都道府県タグで一元管理。店舗はdishIdsを参照し、食文化体験はdishIdを参照。 料理カタログをdata/dishes.jsonへ分離。飲食店はdishIds、食文化体験はdishIdで参照。 地域名を含む一般的な料理名を整理し、地域情報は料理カタログのタグに集約。 削除済み拠点・未登録バス停に残っていた孤立施設データを削除。京都駅の重複した湯豆腐データを統合。 飲食店名から重複する地域名を整理し、料理名と提供地域を分離。 飲食店ごとに料理ID・価格・提供可能曜日・所要時間・満腹度を持つメニュー情報を追加。 料理ジャンルの表記ゆれ（蕎麦/そば、寿司/寿司・海鮮）を統一。",
   "places": [
     {
       "nodeId": "niigata-sta",
@@ -98,7 +98,7 @@
           "id": "food-specialty-v080-新潟",
           "name": "へぎそば",
           "category": "食文化体験",
-          "cuisine": "蕎麦",
+          "cuisine": "そば",
           "description": "布海苔をつなぎに使い、ひと口ずつ盛り付ける新潟のそば。",
           "duration": 45,
           "cost": 0,
@@ -109,7 +109,7 @@
           "closingTime": "21:00",
           "openingHours": "10:00〜21:00",
           "source": "curated",
-          "dishId": "dish-158ep4y"
+          "dishId": "dish-13zvsej"
         }
       ],
       "restaurants": [
@@ -3156,7 +3156,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-1m8cwml"
+          "dishId": "dish-1m8cwml",
+          "cuisine": "寿司・海鮮"
         },
         {
           "id": "attr-lv1q4n",
@@ -3699,7 +3700,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-x2fxfb"
+          "dishId": "dish-x2fxfb",
+          "cuisine": "寿司・海鮮"
         },
         {
           "id": "curated-new-003",
@@ -3879,7 +3881,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-p0cr7f"
+          "dishId": "dish-p0cr7f",
+          "cuisine": "ラーメン"
         },
         {
           "id": "facility-lottery-sapporo-sta",
@@ -7964,7 +7967,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-lgpyhb"
+          "dishId": "dish-lgpyhb",
+          "cuisine": "丼もの"
         },
         {
           "id": "facility-lottery-aomori-sta",
@@ -8792,7 +8796,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-o5bacw"
+          "dishId": "dish-o5bacw",
+          "cuisine": "寿司・海鮮"
         }
       ],
       "restaurants": [
@@ -9132,7 +9137,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-108i090"
+          "dishId": "dish-108i090",
+          "cuisine": "麺類"
         },
         {
           "id": "foodexp-10ulrtd",
@@ -9151,7 +9157,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-1nqx18v"
+          "dishId": "dish-1sv8yk2",
+          "cuisine": "そば"
         },
         {
           "id": "curated-new-006",
@@ -9917,7 +9924,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-bmdck7"
+          "dishId": "dish-bmdck7",
+          "cuisine": "肉料理"
         },
         {
           "id": "facility-lottery-sendai-sta",
@@ -10590,7 +10598,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-1pm7u70"
+          "dishId": "dish-1pm7u70",
+          "cuisine": "鍋・汁物"
         },
         {
           "id": "curated-new-008",
@@ -11141,7 +11150,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-1ouaoog"
+          "dishId": "dish-ksuak9",
+          "cuisine": "そば"
         },
         {
           "id": "facility-lottery-yamagata-sta",
@@ -11781,7 +11791,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-tgch24"
+          "dishId": "dish-tgch24",
+          "cuisine": "ラーメン"
         },
         {
           "id": "facility-lottery-fukushima-sta",
@@ -12692,7 +12703,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-1w90861"
+          "dishId": "dish-1w90861",
+          "cuisine": "郷土料理"
         },
         {
           "id": "curated-new-018",
@@ -13016,7 +13028,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-1i4xcl9"
+          "dishId": "dish-1i4xcl9",
+          "cuisine": "餃子"
         },
         {
           "id": "curated-new-017",
@@ -13783,7 +13796,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-11shc0k"
+          "dishId": "dish-11shc0k",
+          "cuisine": "郷土料理"
         },
         {
           "id": "curated-new-022",
@@ -15026,7 +15040,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-1t4plku"
+          "dishId": "dish-1t4plku",
+          "cuisine": "ラーメン"
         },
         {
           "id": "curated-new-028",
@@ -15791,7 +15806,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-8a916l"
+          "dishId": "dish-lgwugg",
+          "cuisine": "そば"
         },
         {
           "id": "facility-lottery-nagano-sta",
@@ -16939,7 +16955,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-191ro0n"
+          "dishId": "dish-191ro0n",
+          "cuisine": "うどん"
         },
         {
           "id": "attr-u1zxlw",
@@ -17534,7 +17551,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-owrenb"
+          "dishId": "dish-owrenb",
+          "cuisine": "うどん"
         },
         {
           "id": "curated-tokai-meoto-iwa",
@@ -18183,7 +18201,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-1c09onj"
+          "dishId": "dish-1c09onj",
+          "cuisine": "郷土料理"
         },
         {
           "id": "curated-new-050",
@@ -18694,7 +18713,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-11kkmcd"
+          "dishId": "dish-11kkmcd",
+          "cuisine": "寿司・海鮮"
         },
         {
           "id": "attr-1c5jjqn",
@@ -19408,7 +19428,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-1hli9z"
+          "dishId": "dish-1hli9z",
+          "cuisine": "鍋・汁物"
         },
         {
           "id": "facility-lottery-himeji-sta",
@@ -20205,7 +20226,7 @@
           "id": "food-specialty-v080-島根",
           "name": "出雲そば",
           "category": "食文化体験",
-          "cuisine": "蕎麦",
+          "cuisine": "そば",
           "description": "そばの実を甘皮ごと挽くことで色と香りが豊かな出雲名物。",
           "duration": 45,
           "cost": 0,
@@ -20216,7 +20237,7 @@
           "closingTime": "21:00",
           "openingHours": "10:00〜21:00",
           "source": "curated",
-          "dishId": "dish-1owsvlk"
+          "dishId": "dish-11voktd"
         }
       ],
       "restaurants": [
@@ -20999,7 +21020,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-1cupc1i"
+          "dishId": "dish-1cupc1i",
+          "cuisine": "郷土料理"
         },
         {
           "id": "curated-new-052",
@@ -21311,7 +21333,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-14hb2xg"
+          "dishId": "dish-14hb2xg",
+          "cuisine": "郷土料理"
         },
         {
           "id": "curated-chugoku-karato-market",
@@ -21466,7 +21489,7 @@
           "id": "food-specialty-v080-山口",
           "name": "瓦そば",
           "category": "食文化体験",
-          "cuisine": "蕎麦",
+          "cuisine": "そば",
           "description": "熱した瓦の上で茶そばや具材を焼き、温かいつゆで味わう名物。",
           "duration": 45,
           "cost": 0,
@@ -21477,7 +21500,7 @@
           "closingTime": "21:00",
           "openingHours": "10:00〜21:00",
           "source": "curated",
-          "dishId": "dish-1a63dcc"
+          "dishId": "dish-94vbel"
         }
       ],
       "restaurants": [
@@ -21800,7 +21823,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-ke73mq"
+          "dishId": "dish-ke73mq",
+          "cuisine": "うどん"
         },
         {
           "id": "facility-lottery-takamatsu-sta",
@@ -22119,7 +22143,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-fwqhh6"
+          "dishId": "dish-fwqhh6",
+          "cuisine": "丼もの"
         },
         {
           "id": "facility-lottery-matsuyama-sta",
@@ -22421,7 +22446,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-1st5s1g"
+          "dishId": "dish-1st5s1g",
+          "cuisine": "郷土料理"
         },
         {
           "id": "facility-lottery-kochi-sta",
@@ -22580,7 +22606,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-1yig3hd"
+          "dishId": "dish-1yig3hd",
+          "cuisine": "ラーメン"
         },
         {
           "id": "curated-new-053",
@@ -23339,7 +23366,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-mtszdm"
+          "dishId": "dish-mtszdm",
+          "cuisine": "郷土料理"
         },
         {
           "id": "attr-kin6ps",
@@ -23706,7 +23734,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-12b3f7f"
+          "dishId": "dish-12b3f7f",
+          "cuisine": "ラーメン"
         },
         {
           "id": "attr-jghet2",
@@ -24340,7 +24369,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-1oweg5h"
+          "dishId": "dish-1oweg5h",
+          "cuisine": "揚げ物"
         },
         {
           "id": "facility-lottery-beppu-sta",
@@ -24784,7 +24814,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-4d7ose"
+          "dishId": "dish-4d7ose",
+          "cuisine": "肉料理"
         },
         {
           "id": "attr-ruuk33",
@@ -25296,7 +25327,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-d54jm"
+          "dishId": "dish-d54jm",
+          "cuisine": "麺類"
         },
         {
           "id": "facility-lottery-naha-kencho-sta",
@@ -29899,7 +29931,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-3271el"
+          "dishId": "dish-3271el",
+          "cuisine": "郷土料理"
         },
         {
           "id": "facility-lottery-toyama-sta",
@@ -29920,7 +29953,7 @@
           "id": "food-specialty-v080-富山",
           "name": "ます寿司",
           "category": "食文化体験",
-          "cuisine": "寿司",
+          "cuisine": "寿司・海鮮",
           "description": "鱒を酢飯にのせ、笹で包んで押した富山の郷土寿司。",
           "duration": 45,
           "cost": 0,
@@ -29931,7 +29964,7 @@
           "closingTime": "21:00",
           "openingHours": "10:00〜21:00",
           "source": "curated",
-          "dishId": "dish-178urbq"
+          "dishId": "dish-nzgsq"
         }
       ],
       "restaurants": [
@@ -30122,7 +30155,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-jpx3dr"
+          "dishId": "dish-jpx3dr",
+          "cuisine": "郷土料理"
         },
         {
           "id": "curated-new-048",
@@ -30452,7 +30486,8 @@
           "closingTime": "17:00",
           "openingHours": "09:00〜17:00",
           "priceClass": "free",
-          "dishId": "dish-1flw4eh"
+          "dishId": "dish-ekggno",
+          "cuisine": "そば"
         },
         {
           "id": "facility-lottery-fukui-sta",
