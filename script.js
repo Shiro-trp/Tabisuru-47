@@ -4544,8 +4544,12 @@ function renderLodgingScreen(place) {
     const fullnessRecovered=demoGame.fullness-fullnessBefore;
     const plan={bedMinute:currentNow,wakeMinute:wakeAbsolute%1440,sleepMinutes:stayMinutes};
     demoGame.lastSleep={bedtime:formatGameClockMinute(currentNow),wakeTime:formatSleepTime(wakeAbsolute%1440),sleepMinutes:stayMinutes,recovered:staminaRecovered,fullnessRecovered,facility:place.name,checkInTime:"16:00〜02:00",checkOutTime:"10:00"};
-    recordTravelLog("lodging",{placeId:place.id,placeName:place.name,cost:currentCost,durationMinutes:stayMinutes,staminaRecovered,fullnessRecovered,bedtime:demoGame.lastSleep.bedtime,wakeTime:demoGame.lastSleep.wakeTime});
-    saveCurrentTrip();renderSleepResult(place,plan,staminaRecovered,fullnessRecovered);
+    recordTravelLog("lodging",{placeId:place.id,placeName:place.name,lodgingType:place.lodgingType,cost:currentCost,durationMinutes:stayMinutes,staminaRecovered,fullnessRecovered,bedtime:demoGame.lastSleep.bedtime,wakeTime:demoGame.lastSleep.wakeTime});
+    const clearedLodgingMissions=state.mode==="score"?updateScoreMissions():[];
+    saveCurrentTrip();
+    if(demoGame.scoreFinished)return;
+    if(clearedLodgingMissions.length)showScoreMissionClear(clearedLodgingMissions,()=>renderSleepResult(place,plan,staminaRecovered,fullnessRecovered));
+    else renderSleepResult(place,plan,staminaRecovered,fullnessRecovered);
   });
 }
 function renderSleepResult(place,plan,recovered,fullnessRecovered=0) {
