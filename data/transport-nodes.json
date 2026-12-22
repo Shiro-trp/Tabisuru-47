@@ -13801,8 +13801,6 @@
       "name": "湘南新宿ライン",
       "type": "rail",
       "stops": [
-        "utsunomiya-sta",
-        "oyama-sta",
         "takasaki-sta",
         "kumagaya-sta",
         "omiya-sta",
