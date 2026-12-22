@@ -3213,7 +3213,7 @@ async function renderNationalWeather(level="national",selectedRegion="",selected
  let pageTitle=english?"National Weather":"全国の天気",backAction=renderStationScreen,backLabel=english?"Back to Hub":"拠点に戻る";
  if(level==="national"){
   body+='<div class="prefecture-map-wrap weather-prefecture-map-wrap weather-national-map-wrap"><div class="prefecture-map prefecture-map--national" id="weather-japan-map"></div><div class="weather-map-zoom-controls" aria-label="地図の拡大縮小"><button type="button" data-map-zoom="in" aria-label="拡大">＋</button><button type="button" data-map-zoom="out" aria-label="縮小">－</button><button type="button" data-map-zoom="reset" aria-label="全体表示">全体</button></div></div>';
-  body+='<div class="weather-map-grid">';
+  body+=renderWeatherIslandCard(english);\n  body+='<div class="weather-map-grid">';
   WEATHER_REGION_PREFECTURES.forEach(region=>{
    const samples=region.cities.map(([city,label])=>{const pref=region.prefectures.find(p=>transportNodes.some(n=>n.prefecture===p&&(String(n.city||"").includes(city)||String(n.name||"").includes(city))))||region.prefectures[0];const area=getWeatherAreaForPrefecture(pref,city);return {city:label,weather:getWeatherForRegion(area.key)};});
    const main=samples[0]?.weather||getWeatherForRegion(region.prefectures[0]+"::全域");
@@ -3222,7 +3222,7 @@ async function renderNationalWeather(level="national",selectedRegion="",selected
   body+='</div>';
   body+='<p class="national-weather-note">'+(english?"Select a region to view prefectural capitals, then select a prefecture to view local areas.":"地方ブロックを押すと各都道府県の県庁所在地、都道府県を押すと県内の地域別天気を表示します。")+'</p>';
  }else if(level==="region"&&regionName){
-  body+='<div class="prefecture-map-wrap weather-prefecture-map-wrap"><div class="prefecture-map prefecture-map--national" id="weather-japan-map"></div></div>';
+  body+='<div class="prefecture-map-wrap weather-prefecture-map-wrap"><div class="prefecture-map prefecture-map--national" id="weather-japan-map"></div></div>';\n  if(selectedRegion==="関東甲信")body+=renderWeatherIslandCard(english);
   pageTitle=(english?WEATHER_EN_REGION[selectedRegion]:selectedRegion)+" · "+(english?"Weather":"天気");
   backAction=renderNationalWeather;backLabel=english?"All Japan":"全国";
   body+='<div class="weather-map-prefecture-grid">';
@@ -3249,9 +3249,9 @@ async function renderNationalWeather(level="national",selectedRegion="",selected
  subContent.querySelectorAll("[data-weather-region]").forEach(button=>button.addEventListener("click",()=>renderNationalWeather("region",button.dataset.weatherRegion)));
  subContent.querySelectorAll("[data-weather-prefecture]").forEach(button=>button.addEventListener("click",()=>renderNationalWeather("prefecture",selectedRegion,button.dataset.weatherPrefecture)));
  if(level==="national"){
-  loadPrefectureSvg("weather-japan-map",null,pref=>{const region=WEATHER_REGION_PREFECTURES.find(item=>item.prefectures.includes(pref));if(region)renderNationalWeather("region",region.name);},{zoom:true,zoomOptions:{bounded:true,minScale:.38,maxScale:4.5,panMargin:.06}});
+  loadPrefectureSvg("weather-japan-map",null,pref=>{const region=WEATHER_REGION_PREFECTURES.find(item=>item.prefectures.includes(pref));if(region)renderNationalWeather("region",region.name);},{zoom:true,zoomOptions:{bounded:true,minScale:.38,maxScale:4.5,panMargin:.06},onMapReady:map=>placeWeatherPrefectureCards(map,subContent.querySelector(".weather-national-map-wrap"),null)});
  }else if(level==="region"&&regionName){
-  loadPrefectureSvg("weather-japan-map",null,pref=>{if(regionName.prefectures.includes(pref))renderNationalWeather("prefecture",selectedRegion,pref);},{zoom:false,prefectures:regionName.prefectures});
+  loadPrefectureSvg("weather-japan-map",null,pref=>{if(regionName.prefectures.includes(pref))renderNationalWeather("prefecture",selectedRegion,pref);},{zoom:false,prefectures:regionName.prefectures,onMapReady:map=>placeWeatherPrefectureCards(map,subContent.querySelector(".weather-prefecture-map-wrap"),regionName.prefectures,selectedRegion)});
  }else if(level==="prefecture"&&selectedPrefecture){
   loadPrefectureSvg("weather-prefecture-map",selectedPrefecture,null,{zoom:false});
  }
