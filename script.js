@@ -3254,7 +3254,7 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",m
  });
  const update=()=>{
   const rect=map.getBoundingClientRect(),wr=wrapper.getBoundingClientRect(),matrix=map.getScreenCTM();if(!rect.width||!rect.height||!matrix)return;
-  const placed=[],bounds={width:wrapper.clientWidth,height:wrapper.clientHeight};
+  const placed=[],bounds={width:wrapper.clientWidth,height:wrapper.clientHeight},view=map.viewBox.baseVal;
   const candidates=[];
   for(let radius=34;radius<=Math.max(bounds.width,bounds.height);radius+=28){
    for(let angle=0;angle<Math.PI*2;angle+=Math.PI/8)candidates.push([Math.cos(angle)*radius,Math.sin(angle)*radius]);
@@ -3263,7 +3263,8 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",m
   entries.map(e=>{screenPoint.x=e.point.x;screenPoint.y=e.point.y;const client=screenPoint.matrixTransform(matrix);return {...e,ax:client.x-wr.left,ay:client.y-wr.top,clientX:client.x,clientY:client.y};}).forEach(e=>{
    const w=e.card.offsetWidth||100,h=e.card.offsetHeight||66;
    const margin=7;
-   const insideMap=e.clientX>=rect.left+margin&&e.clientY>=rect.top+margin&&e.clientX<=rect.right-margin&&e.clientY<=rect.bottom-margin;
+   const insideView=e.point.x>=view.x&&e.point.x<=view.x+view.width&&e.point.y>=view.y&&e.point.y<=view.y+view.height;
+   const insideMap=insideView&&e.clientX>=rect.left+margin&&e.clientY>=rect.top+margin&&e.clientX<=rect.right-margin&&e.clientY<=rect.bottom-margin;
    const insideWrapper=e.ax>=margin&&e.ay>=margin&&e.ax<=bounds.width-margin&&e.ay<=bounds.height-margin;
    if(!insideMap||!insideWrapper){e.card.style.display="none";e.line.style.display="none";e.dot.style.display="none";return;}
    e.line.style.display="";e.dot.style.display="";let chosen=null,best=Infinity;
@@ -3276,7 +3277,8 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",m
   lines.setAttribute("viewBox","0 0 "+bounds.width+" "+bounds.height);lines.setAttribute("width",bounds.width);lines.setAttribute("height",bounds.height);
  };
  let updateTimer=null;
- const scheduleUpdate=()=>{if(updateTimer!==null)clearTimeout(updateTimer);updateTimer=setTimeout(()=>{updateTimer=null;update();},160);};
+ const hideCallouts=()=>entries.forEach(e=>{e.card.style.display="none";e.line.style.display="none";e.dot.style.display="none";});
+ const scheduleUpdate=()=>{hideCallouts();if(updateTimer!==null)clearTimeout(updateTimer);updateTimer=setTimeout(()=>{updateTimer=null;update();},420);};
  update();map.addEventListener("mapviewchange",scheduleUpdate);if("ResizeObserver"in window){const observer=new ResizeObserver(scheduleUpdate);observer.observe(wrapper);observer.observe(map);}
 }
 function weatherSummaryMarkup(weather,english=false){
