@@ -2751,9 +2751,10 @@ function serviceEndMinute(service,fromIndex=0) {
 function getServiceSuspensionStopLimit(service,fromIndex,maxIndex,departure){
  const dayOffset=Math.floor(departure/1440)-Math.floor(demoGame.minutes/1440);
  const dateKey=addDateDays(gameDateKey(),dayOffset),disruption=getServiceDisruption(service,dateKey);
- if(disruption?.status!=="suspended"||!disruption.region)return maxIndex;
+ if(disruption?.status!=="suspended")return maxIndex;
  const stops=service.stops||[],areas=stops.map(id=>{const node=getTransportNodeById(id);return node?getWeatherAreaForNode(node).key:"";});
- const affected=[];areas.forEach((area,index)=>{if(area===disruption.region)affected.push(index);});
+ const affectedKeys=Array.isArray(disruption.affectedAreaKeys)&&disruption.affectedAreaKeys.length?disruption.affectedAreaKeys:[disruption.region];
+ const affected=[];areas.forEach((area,index)=>{if(affectedKeys.includes(area)||area===disruption.region)affected.push(index);});
  if(!affected.length)return maxIndex;
  const first=affected[0],last=affected[affected.length-1];
  // A train already inside the affected area may run to its last stop there,
@@ -2845,10 +2846,10 @@ function getTransportTimetableEventsForDay(dayStart) {
  for(const service of transportServices){
   const disruption=getServiceDisruption(service,dateKey);
   if(disruption?.status==="suspended")continue;
-  const delay=disruption?.delayMinutes||0;
   for(const run of getTransportServiceRunsForDay(service,dayStart)){
    run.stops.forEach((stop,index)=>{
     if(!stop)return;
+    const delay=getRunDelayMinutes(disruption,index);
     if(index>0&&run.stops[index-1])events.push({type:"arrival",time:stop.arrival+delay,service,runId:run.id,nodeId:stop.nodeId,stopIndex:index,delayMinutes:delay});
     if(index<run.stops.length-1)events.push({type:"departure",time:stop.departure+delay,service,runId:run.id,nodeId:stop.nodeId,stopIndex:index,delayMinutes:delay});
    });
@@ -2878,9 +2879,9 @@ function getNextDeparture(service,fromIndex,nowMinutes,dayEnd=null) {
   const dateKey=addDateDays(gameDateKey(),dateOffset),disruption=getServiceDisruption(service,dateKey);
   const runs=getTransportServiceRunsForDay(service,base);
   if(disruption?.status==="suspended"&&!runs.some(run=>run.stops[fromIndex]&&getMaxServiceStopIndex(service,fromIndex,run.stops[fromIndex].departure)>fromIndex))continue;
-  const delayMinutes=disruption?.delayMinutes||0;
   for(const run of runs){
    const stop=run.stops[fromIndex];if(!stop)continue;
+   const delayMinutes=getRunDelayMinutes(disruption,fromIndex);
    const departure=stop.departure+delayMinutes;
    if(departure<nowMinutes||(dayEnd!==null&&departure>=dayEnd))continue;
    if(isRouteDepartureSlotTakenByLongerService(service,fromIndex,stop.departure))continue;
@@ -3383,7 +3384,7 @@ function getDailyWeatherAffectedRoutes(dateKey){
 function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
  if(!service)return null;
  const mode=serviceMode(service),routeKey=service.routeId||service.id,cacheKey=dateKey+"|"+routeKey;
- if(transportDisruptionCache.has(cacheKey))return transportDisruptionCache.get(cacheKey);
+ if(transportDisruptionCache.has(cacheKey))return resolveTransportDisruptionState(transportDisruptionCache.get(cacheKey),dateKey);
  const routeInfo=getTransportRouteById(service.routeId);
  const stops=routeInfo?.stops?.length?routeInfo.stops:(service.stops||[]);
  const regions=[...new Set(stops.map(id=>{const node=getTransportNodeById(id);return node?getWeatherAreaForNode(node).key:null;}).filter(Boolean))];
@@ -3402,7 +3403,13 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
   else result={status:"delayed",delayMinutes:10+(stableGameHash(dateKey+"|"+routeKey+"|delay")%5)*10,region,weather:weather.condition,cause:weather.warningLabel,routeId:routeKey};
  }else{
   const roll=stableGameHash(dateKey+"|"+routeKey+"|incident")%100;
-  if(roll<2){const cause=["停電","車両点検","人身事故","信号確認"][stableGameHash(dateKey+"|"+routeKey+"|cause")%4];result={status:"delayed",delayMinutes:10+(stableGameHash(dateKey+"|"+routeKey+"|delay")%4)*10,region,weather:weather.condition,cause,routeId:routeKey};}
+  if(roll<0.8){
+   const cause=["停電","車両故障"][stableGameHash(dateKey+"|"+routeKey+"|cause")%2];
+   result={status:"suspended",delayMinutes:0,region,weather:weather.condition,cause,routeId:routeKey,temporary:true,recoveryAt:540+(stableGameHash(dateKey+"|"+routeKey+"|recovery")%600)};
+  }else if(roll<3){
+   const cause=["車両点検","人身事故","信号確認"][stableGameHash(dateKey+"|"+routeKey+"|cause")%3];
+   result={status:"delayed",delayMinutes:10+(stableGameHash(dateKey+"|"+routeKey+"|delay")%4)*10,region,weather:weather.condition,cause,routeId:routeKey};
+  }
  }
  // Share weather-related suspension/delay across services that traverse the
  // same physical rail section, even when their timetable route IDs differ.
@@ -3431,7 +3438,7 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
    const affectedRegion=affectedWeather?.region||region;
    const affectedCondition=affectedWeather?.condition||weather.condition;
    if(candidateWeatherAffected&&(affectedLocal||impactRoll<35)){
-    shared={status:"suspended",delayMinutes:0,region:affectedRegion,weather:affectedCondition,cause:affectedWeather?.warningLabel||"同一区間の運休",routeId:routeKey};
+    shared={status:"suspended",delayMinutes:0,region:affectedRegion,weather:affectedCondition,cause:affectedWeather?.warningLabel||"同一区間の運休",routeId:routeKey,affectedAreaKeys:[...new Set(affectedStops.map(id=>getTransportNodeById(id)).filter(Boolean).map(node=>getWeatherAreaForNode(node).key).filter(key=>getWeatherForRegion(key,dateKey,0).warning))]};
    }else{
     shared={status:"delayed",delayMinutes:10+(stableGameHash(dateKey+"|"+affectedRouteId+"|delay")%5)*10,region:affectedRegion,weather:affectedCondition,cause:candidateWeatherAffected?(affectedWeather?.warningLabel||"同一区間の遅延"):"同一区間の輸送障害",routeId:routeKey};
    }
@@ -3451,9 +3458,23 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
   const miniService=transportServices.find(item=>item.kind==="shinkansen"&&(/こまち|つばさ/.test(item.displayName||item.name))&&item.stops?.some(id=>stops.includes(id)));
   if(miniService){const miniDelay=getServiceDisruption(miniService,dateKey,new Set([...visited,routeKey]));if(miniDelay?.status==="delayed")result={...miniDelay,routeId:routeKey,cause:"ミニ新幹線の遅延波及"};}
  }
+ if(result?.status==="suspended"&&!result.affectedAreaKeys?.length&&warnedRegions.length)result.affectedAreaKeys=warnedRegions;
  transportDisruptionCache.set(cacheKey,result);
  if(transportDisruptionCache.size>5000)transportDisruptionCache.delete(transportDisruptionCache.keys().next().value);
- return result;
+ return resolveTransportDisruptionState(result,dateKey);
+}
+function resolveTransportDisruptionState(disruption,dateKey){
+ if(!disruption?.temporary)return disruption;
+ const dayOffset=Math.round((new Date(dateKey+"T00:00:00Z")-new Date(gameDateKey()+"T00:00:00Z"))/86400000);
+ const minute=dayOffset===0?demoGame.minutes%1440:dayOffset>0?0:1440;
+ if(minute<disruption.recoveryAt)return disruption;
+ const elapsed=minute-disruption.recoveryAt;
+ if(elapsed>=90)return null;
+ return {...disruption,status:"delayed",delayMinutes:Math.max(5,20-Math.floor(elapsed/10)*2),recovered:true};
+}
+function getRunDelayMinutes(disruption,stopIndex){
+ const initial=Math.max(0,Number(disruption?.delayMinutes)||0);
+ return Math.max(0,initial-Math.max(0,Number(stopIndex)||0)*2);
 }
 function isLimitedExpressService(service){
  return /limited-express|sleeper-express/.test(String(service?.kind||""))||/特急|エクスプレス/.test(String(service?.displayName||""));
