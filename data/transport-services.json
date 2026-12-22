@@ -6622,7 +6622,8 @@
         "14:00",
         "18:00",
         "22:00"
-      ]
+      ],
+      "overnight": true
     },
     {
       "id": "hokkaido-hakodate-aomori-ferry-back",
@@ -6649,7 +6650,8 @@
         "14:00",
         "18:00",
         "22:00"
-      ]
+      ],
+      "overnight": true
     },
     {
       "id": "hokkaido-hakodate-oma-ferry-out",
@@ -6846,7 +6848,8 @@
       ],
       "departureTimes": [
         "19:00"
-      ]
+      ],
+      "overnight": true
     },
     {
       "id": "sendai-tomakomai-ferry-back",
@@ -6865,7 +6868,8 @@
       ],
       "departureTimes": [
         "19:00"
-      ]
+      ],
+      "overnight": true
     },
     {
       "id": "aomori-port-bus-out",
@@ -7575,7 +7579,8 @@
       ],
       "departureTimes": [
         "19:00"
-      ]
+      ],
+      "overnight": true
     },
     {
       "id": "nagoya-sendai-tomakomai-ferry-back",
@@ -7595,7 +7600,8 @@
       ],
       "departureTimes": [
         "19:00"
-      ]
+      ],
+      "overnight": true
     },
     {
       "id": "tsuruga-port-access-out",
@@ -7639,7 +7645,8 @@
       ],
       "travelMinutesByLeg": [
         1235
-      ]
+      ],
+      "overnight": true
     },
     {
       "id": "tsuruga-tomakomai-ferry-back",
@@ -7661,7 +7668,8 @@
       ],
       "travelMinutesByLeg": [
         1260
-      ]
+      ],
+      "overnight": true
     },
     {
       "id": "fushiki-toyama-port-access-out",
@@ -13267,7 +13275,8 @@
       ],
       "travelMinutesByLeg": [
         1260
-      ]
+      ],
+      "overnight": true
     },
     {
       "id": "maizuru-otaru-back",
@@ -13292,7 +13301,8 @@
       ],
       "travelMinutesByLeg": [
         1305
-      ]
+      ],
+      "overnight": true
     },
     {
       "id": "niigata-otaru-out",
@@ -13313,11 +13323,13 @@
         6
       ],
       "departureTimes": [
-        "12:00"
+        "12:00",
+        "23:30"
       ],
       "travelMinutesByLeg": [
         990
-      ]
+      ],
+      "overnight": true
     },
     {
       "id": "niigata-otaru-back",
@@ -13338,11 +13350,13 @@
         6
       ],
       "departureTimes": [
-        "16:45"
+        "16:45",
+        "23:30"
       ],
       "travelMinutesByLeg": [
         990
-      ]
+      ],
+      "overnight": true
     },
     {
       "id": "takeshiba-ogasawara-out",
@@ -13365,7 +13379,8 @@
       ],
       "travelMinutesByLeg": [
         1440
-      ]
+      ],
+      "overnight": true
     },
     {
       "id": "takeshiba-ogasawara-back",
@@ -13388,7 +13403,8 @@
       ],
       "travelMinutesByLeg": [
         1440
-      ]
+      ],
+      "overnight": true
     },
     {
       "id": "hakata-tsushima-izuhara-out",
@@ -13415,7 +13431,8 @@
       ],
       "travelMinutesByLeg": [
         280
-      ]
+      ],
+      "overnight": true
     },
     {
       "id": "hakata-tsushima-izuhara-back",
@@ -13442,7 +13459,8 @@
       ],
       "travelMinutesByLeg": [
         280
-      ]
+      ],
+      "overnight": true
     },
     {
       "id": "hakata-tsushima-hitakatsu-out",
@@ -13468,7 +13486,8 @@
       ],
       "travelMinutesByLeg": [
         295
-      ]
+      ],
+      "overnight": true
     },
     {
       "id": "hakata-tsushima-hitakatsu-back",
@@ -13494,7 +13513,8 @@
       ],
       "travelMinutesByLeg": [
         295
-      ]
+      ],
+      "overnight": true
     },
     {
       "id": "kagoshima-tanegashima-out",
@@ -13645,7 +13665,8 @@
       ],
       "travelMinutesByLeg": [
         170
-      ]
+      ],
+      "overnight": true
     },
     {
       "id": "yawatahama-beppu-back",
@@ -13676,7 +13697,8 @@
       ],
       "travelMinutesByLeg": [
         165
-      ]
+      ],
+      "overnight": true
     },
     {
       "id": "tsuruga-niigata-akita-tomakomai-out",
@@ -13708,7 +13730,8 @@
         990,
         70,
         0
-      ]
+      ],
+      "overnight": true
     },
     {
       "id": "tsuruga-niigata-akita-tomakomai-back",
@@ -13740,7 +13763,8 @@
         60,
         120,
         0
-      ]
+      ],
+      "overnight": true
     },
     {
       "id": "tokyo-monorail-out",
@@ -14298,7 +14322,8 @@
       ],
       "travelMinutesByLeg": [
         660
-      ]
+      ],
+      "overnight": true
     },
     {
       "id": "naze-naha-ferry-out",
@@ -14324,7 +14349,8 @@
       ],
       "travelMinutesByLeg": [
         790
-      ]
+      ],
+      "overnight": true
     },
     {
       "id": "naha-naze-ferry-back",
@@ -14350,7 +14376,8 @@
       ],
       "travelMinutesByLeg": [
         810
-      ]
+      ],
+      "overnight": true
     },
     {
       "id": "naze-kagoshima-ferry-back",
@@ -14376,7 +14403,8 @@
       ],
       "travelMinutesByLeg": [
         670
-      ]
+      ],
+      "overnight": true
     },
     {
       "id": "amami-naze-access-out",
