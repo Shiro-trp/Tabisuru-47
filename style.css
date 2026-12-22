@@ -1776,3 +1776,18 @@ body:has(#title-screen:not([hidden])) {
  .pass-duration-price{font-size:11px}
  .pass-card{padding:10px}
 }
+
+
+/* v1.0.0 development: weather and transport alerts */
+.weather-summary{margin:12px 0;border-color:rgba(75,112,139,.28);background:rgba(239,246,250,.88)}
+.weather-summary-main{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:7px 0}
+.weather-summary-main strong{font-size:1.05rem}
+.weather-summary-main b{font-size:1.25rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.weather-summary small{color:var(--muted,#687782)}
+.transport-disruption-notice{margin:12px 0;border-color:rgba(177,92,56,.48);background:rgba(255,245,237,.96);color:#633d2b}
+.transport-disruption-notice>strong{display:block;color:#8c3e20}
+.transport-disruption-notice p{margin:6px 0}
+.transport-disruption-notice ul{margin:6px 0 0;padding-left:1.25rem}
+.transport-disruption-notice li{margin:3px 0}
+.flag-retire-button,.score-retire-button{margin-top:12px}
+@media(prefers-color-scheme:dark){.weather-summary{background:rgba(35,52,65,.92);color:#e8edf0}.transport-disruption-notice{background:rgba(78,48,35,.92);color:#f6e7dc}.transport-disruption-notice>strong{color:#ffb58d}}
