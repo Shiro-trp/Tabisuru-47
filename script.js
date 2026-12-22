@@ -3259,7 +3259,8 @@ async function renderNationalWeather(level="national",selectedRegion="",selected
   body+='</div>';
   body+='<p class="national-weather-note">'+(english?"Select a region to view prefectural capitals, then select a prefecture to view local areas.":"地方ブロックを押すと各都道府県の県庁所在地、都道府県を押すと県内の地域別天気を表示します。")+'</p>';
  }else if(level==="region"&&regionName){
-  body+='<div class="prefecture-map-wrap weather-prefecture-map-wrap"><div class="prefecture-map prefecture-map--national" id="weather-japan-map"></div></div>';\n  if(selectedRegion==="関東甲信")body+=renderWeatherIslandCard(english);
+  body+='<div class="prefecture-map-wrap weather-prefecture-map-wrap"><div class="prefecture-map prefecture-map--national" id="weather-japan-map"></div></div>';
+  if(selectedRegion==="関東甲信")body+=renderWeatherIslandCard(english);
   pageTitle=(english?WEATHER_EN_REGION[selectedRegion]:selectedRegion)+" · "+(english?"Weather":"天気");
   backAction=renderNationalWeather;backLabel=english?"All Japan":"全国";
   body+='<div class="weather-map-prefecture-grid">';
