@@ -3223,6 +3223,20 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",m
    const area=getWeatherAreaForNode(node),weather=getWeatherForRegion(area.key);
    entries.push({label:region.name,city:label||city||pref,weather,point,region:region.name});
   });
+ }else if(mode==="prefecture"){
+  const pref=(prefectures||[])[0];if(!pref)return;
+  const capital=WEATHER_PREFECTURE_CAPITALS[pref]||pref;
+  const groups=new Map();
+  transportNodes.filter(node=>node.prefecture===pref&&node.city&&Number.isFinite(Number(node.lon))&&Number.isFinite(Number(node.lat))).forEach(node=>{
+   const city=String(node.city).replace(/[市区町村]$/,"");
+   if(!city||groups.has(city))return;
+   const point=transportMapPoint(map,node);if(!point)return;
+   const area=getWeatherAreaForNode(node);
+   groups.set(city,{label:city,city,weather:getWeatherForRegion(area.key),point});
+  });
+  const preferred=capital.replace(/[市区町村]$/,"");
+  const sorted=[...groups.values()].sort((a,b)=>(a.city===preferred?-1:0)-(b.city===preferred?-1:0));
+  entries.push(...sorted.slice(0,4));
  }else{
   const visible=prefectures||[...new Set(transportNodes.map(node=>node.prefecture))];
   visible.forEach(pref=>{
@@ -3234,9 +3248,10 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",m
   });
  }
  entries.forEach(entry=>{
-  const card=document.createElement("button");card.type="button";card.className="weather-prefecture-chip weather-city-chip weather-"+entry.weather.condition;
+  const card=document.createElement(mode==="prefecture"?"div":"button");
+  if(mode!=="prefecture"){card.type="button";card.addEventListener("click",event=>{event.stopPropagation();if(entry.region)renderNationalWeather("region",entry.region);else renderNationalWeather("prefecture",selectedRegion,entry.pref);});}
+  card.className="weather-prefecture-chip weather-city-chip weather-"+entry.weather.condition;
   card.innerHTML='<strong>'+escapeGameText(entry.label)+'</strong><span>'+escapeGameText(entry.city)+' '+weatherConditionIcon(entry.weather.condition)+' '+entry.weather.temperature+'°</span>';
-  card.addEventListener("click",event=>{event.stopPropagation();if(entry.region)renderNationalWeather("region",entry.region);else renderNationalWeather("prefecture",selectedRegion,entry.pref);});
   layer.appendChild(card);entry.card=card;
  });
  const update=()=>{
