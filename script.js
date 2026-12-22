@@ -1516,7 +1516,7 @@ let transportServicesData = {};
 let lastTransportEvents = []; // 直近の時間進行で発生した全国の発着イベント
 let passCatalog = {version:1,jrPasses:[],prefecturePasses:[]};
 const passCatalogReady = fetch("data/passes.json?v=20261220-2").then(r=>{if(!r.ok)throw new Error("フリーパスデータを読み込めませんでした");return r.json();}).then(data=>{passCatalog=data;return data;}).catch(error=>{console.warn("フリーパス:",error.message);return passCatalog;});
-const transportNodesReady = fetch("data/transport-nodes.json?v=20261222-002")
+const transportNodesReady = fetch("data/transport-nodes.json?v=20261222-003")
   .then(response => {
     if (!response.ok) throw new Error("交通データを読み込めませんでした");
     return response.json();
@@ -1530,7 +1530,7 @@ const transportNodesReady = fetch("data/transport-nodes.json?v=20261222-002")
     console.warn("交通データ:", error.message);
     return [];
   });
-const transportServicesReady = fetch("data/transport-services.json?v=20261222-002")
+const transportServicesReady = fetch("data/transport-services.json?v=20261222-003")
   .then(response => {
     if (!response.ok) throw new Error("運行サービスデータを読み込めませんでした");
     return response.json();
@@ -1544,6 +1544,10 @@ const transportServicesReady = fetch("data/transport-services.json?v=20261222-00
     console.warn("運行サービス:", error.message);
     return [];
   });
+Promise.all([transportNodesReady,transportServicesReady]).then(()=>{
+ const report=validateTransportTimetableData();
+ if(report.issues.length===0)console.info("全国ダイヤグラム検証完了:",report.serviceCount+"便系統 / "+report.stationCount+"拠点 / "+report.routeCount+"路線");
+});
 
 let placeDataByNodeId = {};
 const placesDataReady = fetch("data/places.json?v=20261222-003")
@@ -2709,6 +2713,23 @@ function getMaxServiceStopIndex(service,fromIndex,departure) {
 }
 // 全国共通ダイヤグラム：各サービスの始発便を列車・便単位で生成し、全停車駅が同じ運行インスタンスを参照する。
 const transportTimetableDayCache = new Map();
+function validateTransportTimetableData() {
+ const issues=[];
+ const nodeIds=new Set(transportNodes.map(node=>node.id));
+ const routeIds=new Set(transportRoutes.map(route=>route.id));
+ const serviceIds=new Set();
+ for(const service of transportServices){
+  if(!service.id||serviceIds.has(service.id))issues.push("重複または未設定の運行ID: "+(service.id||"(empty)"));
+  serviceIds.add(service.id);
+  if(!routeIds.has(service.routeId))issues.push("路線未登録: "+service.id+" / "+service.routeId);
+  if(!Array.isArray(service.stops)||service.stops.length<2)issues.push("停車駅不足: "+service.id);
+  else for(const nodeId of service.stops)if(!nodeIds.has(nodeId))issues.push("駅未登録: "+service.id+" / "+nodeId);
+  if(service.intervalMinutes!==undefined&&(!Number.isFinite(Number(service.intervalMinutes))||Number(service.intervalMinutes)<=0))issues.push("運転間隔不正: "+service.id);
+  if(Array.isArray(service.departureTimes))for(const time of service.departureTimes)if(!/^([01]?[0-9]|2[0-3]):[0-5][0-9]$/.test(String(time)))issues.push("発車時刻形式不正: "+service.id+" / "+time);
+ }
+ if(issues.length)console.warn("ダイヤグラム検証で問題を検出しました",issues);
+ return {serviceCount:transportServices.length,stationCount:transportNodes.length,routeCount:transportRoutes.length,issues};
+}
 function getTransportServiceRunsForDay(service,dayStart) {
  const cacheKey=String(service.id)+"|"+dayStart;
  if(transportTimetableDayCache.has(cacheKey))return transportTimetableDayCache.get(cacheKey);
