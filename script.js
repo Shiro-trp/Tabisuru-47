@@ -1517,7 +1517,7 @@ let transportServicesData = {};
 let lastTransportEvents = []; // 直近の時間進行で発生した全国の発着イベント
 let passCatalog = {version:1,jrPasses:[],prefecturePasses:[]};
 const passCatalogReady = fetch("data/passes.json?v=20261220-2").then(r=>{if(!r.ok)throw new Error("フリーパスデータを読み込めませんでした");return r.json();}).then(data=>{passCatalog=data;return data;}).catch(error=>{console.warn("フリーパス:",error.message);return passCatalog;});
-const transportNodesReady = fetch("data/transport-nodes.json?v=20261222-006")
+const transportNodesReady = fetch("data/transport-nodes.json?v=20261222-007")
   .then(response => {
     if (!response.ok) throw new Error("交通データを読み込めませんでした");
     return response.json();
@@ -1532,7 +1532,7 @@ const transportNodesReady = fetch("data/transport-nodes.json?v=20261222-006")
     console.warn("交通データ:", error.message);
     return [];
   });
-const transportServicesReady = fetch("data/transport-services.json?v=20261222-004")
+const transportServicesReady = fetch("data/transport-services.json?v=20261222-005")
   .then(response => {
     if (!response.ok) throw new Error("運行サービスデータを読み込めませんでした");
     return response.json();
@@ -3241,7 +3241,7 @@ function renderDetailedTimetable(){
   "sunrise-seto":"tokaido-sanyo-mainline","sunrise-izumo":"tokaido-sanyo-mainline",
   "limited-hida-route":"takayama-line","limited-inaho-route":"uetsu","limited-shirasagi-route":"tokaido-sanyo-mainline",
   "limited-thunderbird-route":"tokyo-ueno-tokyo","jr-hokuriku-mainline":"tokyo-ueno-tokyo",
-  "tohoku-mainline":"tokyo-ueno-tokyo","tokaido-sanyo-mainline":"tokyo-ueno-tokyo","joban-kanto":"tokyo-ueno-tokyo",
+  "tohoku-mainline":"tokyo-ueno-tokyo","tokaido-sanyo-mainline":"tokyo-ueno-tokyo","joban-kanto":"tokyo-ueno-tokyo","ueno-tokyo-line":"tokyo-ueno-tokyo","shonan-shinjuku-line":"tokyo-ueno-tokyo",
   "narita-access":"tokyo-yokosuka-sobu","yokosuka-line":"tokyo-yokosuka-sobu","sobu-line":"tokyo-yokosuka-sobu",
   "agatsuma-line":"joetsu","limited-nanki-route":"mie-kisei-line","limited-kuroshio-route":"mie-kisei-line",
   "limited-yakumo-route":"hakubi-line","limited-superhakuto-route":"sanin-line","limited-shiokaze-route":"yosan-line",
