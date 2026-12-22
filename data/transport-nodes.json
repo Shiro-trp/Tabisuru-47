@@ -13032,8 +13032,8 @@
         "shin-yokohama-sta",
         "odawara-sta",
         "atami-sta",
-        "shin-fuji-sta",
         "mishima-sta",
+        "shin-fuji-sta",
         "shizuoka-sta",
         "kakegawa-sta",
         "hamamatsu-sta",
@@ -14946,6 +14946,10 @@
         "shonan-shinjuku-line": {
           "out": 5,
           "back": 6
+        },
+        "yokohama-line": {
+          "out": 1,
+          "back": 2
         }
       }
     },
@@ -16150,6 +16154,10 @@
         "limited-kaiji-route": {
           "out": 1,
           "back": 2
+        },
+        "yokohama-line": {
+          "out": 2,
+          "back": 1
         }
       }
     },
@@ -20096,7 +20104,40 @@
           "back": 2
         }
       }
-    }
+    },
+    "shin-yokohama-sta": {
+      "rail": {
+        "yokohama-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "higashi-kanagawa-sta": {
+      "rail": {
+        "yokohama-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "machida-sta": {
+      "rail": {
+        "yokohama-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "hashimoto-kanagawa-sta": {
+      "rail": {
+        "yokohama-line": {
+          "out": 1,
+          "back": 2
+        }
+      }
+    },
+    "shin-fuji-sta": {}
   },
   "platformLayoutNote": "全国の鉄道発着駅ごとに路線別ホーム配置を設定。主要10駅は個別設定、それ以外は路線系統単位のゲーム用簡略配置。普通・快速・新快速・特急など同一路線系統の列車種別はホームを共有する。実在駅の番線・配線を完全再現するものではない。"
 }
