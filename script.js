@@ -2831,7 +2831,7 @@ function getMaxServiceStopIndex(service,fromIndex,departure) {
  }
  const originDeparture=getServiceRunOriginDeparture(service,fromIndex,departure);
  const operatingDayStart=Math.floor(originDeparture/1440)*1440;
- const deadline=operatingDayStart+serviceEndMinute(service,0);
+ const deadline=operatingDayStart+serviceEndMinute(service,fromIndex);
  if(departure>deadline)return fromIndex;
  for(let i=fromIndex+1;i<service.stops.length;i++){
   if(departure+travelEstimate(service,fromIndex,i).minutes>deadline)break;
