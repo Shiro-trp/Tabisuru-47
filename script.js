@@ -2468,12 +2468,13 @@ function serviceSpeedMultiplier(service) {
     if(/こだま|つばめ|なすの|たにがわ|あさま|つるぎ/.test(name))return 3.25;
     return 3.6;
   }
-  if(service.kind==="sleeper-express")return 1.2;
-  if(service.kind==="limited-express")return 1.6;
-  if(service.kind==="new-rapid")return 1.4;
-  if(["rapid","rapid-airport"].includes(service.kind))return 1.25;
   const route=transportRoutes.find(item=>item.id===service.routeId);
-  return (route?.speedClass==="local"?0.8:1)*(Number(route?.speedFactor)||1);
+  const routeFactor=Number(route?.speedFactor)||1;
+  if(service.kind==="sleeper-express")return 1.2*routeFactor;
+  if(service.kind==="limited-express")return 1.6*routeFactor;
+  if(service.kind==="new-rapid")return 1.4*routeFactor;
+  if(["rapid","rapid-airport"].includes(service.kind))return 1.25*routeFactor;
+  return (route?.speedClass==="local"?0.8:1)*routeFactor;
 }
 function travelEstimate(service,fromIndex,toIndex) {
   let km=0;
@@ -3179,7 +3180,10 @@ function renderBoardingScreen(selectedMode=null){
    if(!directionSequences.every(sequence=>sequence[stopIndex]===commonDirectionStops[stopIndex])){commonDirectionStops=commonDirectionStops.slice(0,stopIndex);break;}
   }
   const directionTarget=transportNodes.find(node=>node.id===(commonDirectionStops.at(-1)||first.service.stops[first.service.stops.length-1]));
-  const loopDirection=first.service.loopDirection;\n  const loopTarget=transportNodes.find(node=>node.id===first.service.stops[from+1]);\n  const directionLabel=loopDirection?(state.language==="en"?loopDirection+" · Toward "+escapeGameText(loopTarget?.name||directionTarget?.name||first.terminal?.name||""):escapeGameText(loopDirection+"・"+(loopTarget?.name||directionTarget?.name||first.terminal?.name||"この方面").replace(/駅$/,"")+"方面")):state.language==="en"?"Toward "+escapeGameText(directionTarget?.name||first.terminal?.name||""):escapeGameText((directionTarget?.name||first.terminal?.name||"この方面").replace(/駅$/,"")+"方面");
+  const loopDirection=first.service.loopDirection;
+  const loopDirectionLabel=state.language==="en"?(loopDirection==="外回り"?"Outer loop":"Inner loop"):loopDirection;
+  const loopTarget=transportNodes.find(node=>node.id===first.service.stops[from+1]);
+  const directionLabel=loopDirection?(state.language==="en"?loopDirectionLabel+" · Toward "+escapeGameText(loopTarget?.name||directionTarget?.name||first.terminal?.name||""):escapeGameText(loopDirection+"・"+(loopTarget?.name||directionTarget?.name||first.terminal?.name||"この方面").replace(/駅$/,"")+"方面")):state.language==="en"?"Toward "+escapeGameText(directionTarget?.name||first.terminal?.name||""):escapeGameText((directionTarget?.name||first.terminal?.name||"この方面").replace(/駅$/,"")+"方面");
   const trainName=first.service.displayName||serviceKindLabel(first.service.kind,first.service);
   const waitLabel=state.language==="en"?"Wait for this train · "+first.waitMinutes+" min":"この列車まで待つ（約"+first.waitMinutes+"分）";
   const waitButton=first.waitMinutes>0
@@ -3235,7 +3239,8 @@ function renderDetailedTimetable(){
  if(isTrainServiceClosedToday(current,allServices)){renderGameFrame("駅・交通拠点の発車案内",'<div class="game-panel train-closed-notice"><strong>本日の列車は終了しました</strong><p class="muted">始発列車の1時間前から時刻表と移動が利用できます。</p></div>');return;}
  const services=allServices.filter(s=>s.stops?.includes(current.id)),groups=new Map(),dayEnd=getTrainServiceDisplayEnd(current,services);
  // 在来線は路線系統ごとに上下ホームを分ける。特急は走行する在来線系統のホームを共用する。
- const platformLineAliases={\n  "chuo-shinonoi-direct":"chuo-kanto","limited-kaiji-route":"limited-azusa-route","limited-kaiji-kawaguchiko-route":"fuji-kyuko","kawagoe-saikyo-direct":"shonan-shinjuku-line","shinano-railway-line":"shinano-railway-hokushin",
+ const platformLineAliases={
+  "chuo-shinonoi-direct":"chuo-kanto","limited-kaiji-route":"limited-azusa-route","limited-kaiji-kawaguchiko-route":"fuji-kyuko","kawagoe-saikyo-direct":"shonan-shinjuku-line","shinano-railway-line":"shinano-railway-hokushin",
   "limited-azusa-route":"chuo-kanto","limited-hitachi-route":"tokyo-ueno-tokyo",
   "narita-express":"narita-access","narita-express-shinjuku":"narita-access","narita-express-yokohama":"narita-access",
   "sunrise-seto":"tokaido-sanyo-mainline","sunrise-izumo":"tokaido-sanyo-mainline",
@@ -3331,7 +3336,8 @@ function renderDetailedTimetable(){
    const routeKey=service.routeId||service.id;
    platform=nonRailPlatformNumbers[mode]?.get(routeKey)||1;
   }
-  const boardCategory=current.id==="tokyo-sta"&&mode==="rail"?(service.boardCategory||(["tohoku-mainline","takasaki-line","ueno-tokyo-line"].includes(service.routeId)?"東北本線＆高崎線":["joban-kanto","limited-hitachi-route"].includes(service.routeId)?"常磐線":service.routeId==="tokaido-sanyo-mainline"?"東海道線":"")):"";\n  const key=mode+":"+boardCategory+":"+platform;if(!groups.has(key))groups.set(key,{mode,platform,category:boardCategory,departures:[]});
+  const boardCategory=current.id==="tokyo-sta"&&mode==="rail"?(service.boardCategory||(["tohoku-mainline","takasaki-line","ueno-tokyo-line"].includes(service.routeId)?"東北本線＆高崎線":["joban-kanto","limited-hitachi-route"].includes(service.routeId)?"常磐線":service.routeId==="tokaido-sanyo-mainline"?"東海道線":"")):"";
+  const key=mode+":"+boardCategory+":"+platform;if(!groups.has(key))groups.set(key,{mode,platform,category:boardCategory,departures:[]});
   let cursor=demoGame.minutes;for(let i=0;i<4;i++){
    let next=getNextDeparture(service,from,cursor,dayEnd);if(!next)break;
    // 同じホームを使う別列車と発車時刻が重ならないよう、最低3分の間隔を確保する。
@@ -3363,7 +3369,8 @@ function renderDetailedTimetable(){
    "fukushima-sta":{11:"東北新幹線（仙台方面）11番線",12:"東北新幹線（東京方面）12番線",13:"山形新幹線（山形方面）13番線",14:"山形新幹線（東京方面）14番線"},
    "iwate-morioka-sta":{11:"東北新幹線（新青森方面）11番線",12:"東北新幹線（東京方面）12番線",13:"秋田新幹線（秋田方面）13番線",14:"秋田新幹線（東京方面）14番線"}
   };
-  const names={rail:(group.category?group.category+"・":"")+group.platform+"番線",shinkansen:stationPlatformNames[current.id]?.[group.platform]||"新幹線 "+group.platform+"番線",bus:"バス "+group.platform+"番のりば",ferry:"フェリー "+group.platform+"番のりば",flight:"搭乗口 "+group.platform};
+  const categoryLabel=group.category&&state.language==="en"?({"東海道線":"Tokaido Line","東北本線＆高崎線":"Tohoku Main Line & Takasaki Line","常磐線":"Joban Line"}[group.category]||group.category):group.category;
+  const names={rail:(categoryLabel?categoryLabel+(state.language==="en"?" · ":"・"):"")+group.platform+(state.language==="en"?" Track":"番線"),shinkansen:stationPlatformNames[current.id]?.[group.platform]||"新幹線 "+group.platform+"番線",bus:"バス "+group.platform+"番のりば",ferry:"フェリー "+group.platform+"番のりば",flight:"搭乗口 "+group.platform};
   const displayDepartures=[];
   group.departures.sort((a,b)=>a.departure-b.departure).forEach(item=>{
    const mergeAtStation=isWithinCoupledSection(item.service,item.fromIndex);
@@ -3371,7 +3378,7 @@ function renderDetailedTimetable(){
    if(existing){existing.terminals.push(item.terminal?.name||"");existing.coupled=true;}
    else displayDepartures.push({...item,terminals:[item.terminal?.name||""],coupled:!!mergeAtStation});
   });
-  const rows=displayDepartures.slice(0,4).map(x=>{const route=transportRoutes.find(r=>r.id===x.service.routeId);const badge=x.coupled?x.service.coupledLabel:serviceKindLabel(x.service.kind,x.service);const coupledLines={"hayabusa-komachi":"東北・秋田新幹線","yamabiko-tsubasa":"東北・山形新幹線","sunrise-twin":"東海道・山陽本線","narita-express":"成田空港線"};const line=group.category||(x.coupled?(coupledLines[x.service.coupledGroup]||route?.name||serviceModeLabel(group.mode)):(route?.name||serviceModeLabel(group.mode)));return '<div class="departure-board-row"><strong class="departure-time">'+formatClock(x.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(x.service.kind,x.service)+'">'+escapeGameText(badge)+'</span><span class="departure-destination">'+escapeGameText([...new Set(x.terminals)].join("・"))+'</span><span class="departure-line">'+escapeGameText(line)+'</span></div>';}).join("")||'<div class="departure-board-row departure-board-empty">この方向の発車予定はありません</div>';
+  const rows=displayDepartures.slice(0,4).map(x=>{const route=transportRoutes.find(r=>r.id===x.service.routeId);const badge=x.coupled?x.service.coupledLabel:serviceKindLabel(x.service.kind,x.service);const coupledLines={"hayabusa-komachi":"東北・秋田新幹線","yamabiko-tsubasa":"東北・山形新幹線","sunrise-twin":"東海道・山陽本線","narita-express":"成田空港線"};const line=categoryLabel||(x.coupled?(coupledLines[x.service.coupledGroup]||route?.name||serviceModeLabel(group.mode)):(route?.name||serviceModeLabel(group.mode)));return '<div class="departure-board-row"><strong class="departure-time">'+formatClock(x.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(x.service.kind,x.service)+'">'+escapeGameText(badge)+'</span><span class="departure-destination">'+escapeGameText([...new Set(x.terminals)].join("・"))+'</span><span class="departure-line">'+escapeGameText(line)+'</span></div>';}).join("")||'<div class="departure-board-row departure-board-empty">この方向の発車予定はありません</div>';
   return '<section class="platform-board platform-board-'+group.mode+'"><header><strong>'+names[group.mode]+'</strong><span class="platform-type platform-mode-'+group.mode+'">'+(group.mode==="rail"?"鉄道":group.mode==="shinkansen"?"新幹線":group.mode==="bus"?"バス":group.mode==="ferry"?"船":"航空")+'</span></header>'+rows+'</section>';
  }).join("");
  const closedNotice=isTrainServiceClosedToday(current,services)?'<div class="game-panel train-closed-notice"><strong>本日の列車は終了しました</strong></div>':"";
