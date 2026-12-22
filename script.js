@@ -3292,7 +3292,7 @@ function getServiceDisruption(service,dateKey=gameDateKey()){
  const region=weather.region||routeRegions[0];
  const weatherRisk={sunny:0,cloudy:0.001,rain:0.006,heavyRain:0.032,snow:0.026,heavySnow:0.05}[weather.condition]||0;
  const modeRisk=mode==="ferry"||mode==="flight"?0.006:0;
- const chance=Math.min(0.075,0.003+weatherRisk+modeRisk);
+ const chance=Math.min(0.09,0.012+weatherRisk+modeRisk);
  const incidentRoll=stableGameHash(dateKey+"|"+routeKey+"|incident")/4294967296;
  let result=null;
  if(incidentRoll<chance){
