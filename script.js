@@ -2773,11 +2773,12 @@ function getServiceSuspensionStopLimit(service,fromIndex,maxIndex,departure){
  const affected=[];areas.forEach((area,index)=>{if(affectedKeys.includes(area)||area===disruption.region)affected.push(index);});
  if(!affected.length)return maxIndex;
  const first=affected[0],last=affected[affected.length-1];
- // A train already inside the affected area may run to its last stop there,
- // but cannot cross into the next weather area.
+ // A train already inside the affected area may run within that area,
+ // but must not continue beyond its final affected stop.
  if(fromIndex>=first&&fromIndex<=last)return Math.min(maxIndex,last);
- // A train approaching the affected area terminates at its boundary.
- if(fromIndex<first&&maxIndex>=first)return first;
+ // A train approaching a suspended section must terminate at the last
+ // station before the affected area, not at the first station inside it.
+ if(fromIndex<first&&maxIndex>=first)return Math.max(fromIndex,first-1);
  return maxIndex;
 }
 function getMaxServiceStopIndex(service,fromIndex,departure) {
@@ -3529,8 +3530,8 @@ function resolveTransportDisruptionState(disruption,dateKey){
  const minute=dayOffset===0?demoGame.minutes%1440:dayOffset>0?0:1440;
  if(minute<disruption.recoveryAt)return disruption;
  const elapsed=minute-disruption.recoveryAt;
- if(elapsed>=90)return null;
- return {...disruption,status:"delayed",delayMinutes:Math.max(5,20-Math.floor(elapsed/10)*2),recovered:true};
+ if(elapsed>=180)return null;
+ return {...disruption,status:"delayed",delayMinutes:Math.max(5,25-Math.floor(elapsed/15)*2),recovered:true};
 }
 function getRunDelayMinutes(disruption,stopIndex,service=null,runId="",dateKey=gameDateKey()){
  const initial=Math.max(0,Number(disruption?.delayMinutes)||0);
@@ -3964,12 +3965,12 @@ function renderTimetable() {
    const journeyIndex=journeys.push(first)-1;
    const passNote=estimate.passDiscount>0?" · パス割引 -¥"+estimate.passDiscount.toLocaleString("ja-JP"):"";
    const trainName=service.displayName||serviceKindLabel(service.kind,service);
-   const firstDelay=getServiceDisruptionLabel(service,state.language==="en");
+   const firstDelay=first.delayMinutes>0?(state.language==="en"?"Delayed "+first.delayMinutes+" min":"約"+first.delayMinutes+"分遅延"):"";
     const firstCard='<div class="line-departure-item is-boardable"><div class="line-departure-main"><strong class="line-departure-time">'+formatClock(first.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(service.kind,service)+'">'+escapeGameText(serviceKindLabel(service.kind,service))+'</span><span class="line-departure-train">'+escapeGameText(trainName)+'</span><span class="line-departure-destination">行先 '+escapeGameText(destination?.name||"")+'</span>'+(firstDelay?'<span class="line-departure-delay">'+escapeGameText(firstDelay)+'</span>':'')+'</div><div class="line-departure-action"><label for="route-destination-'+journeyIndex+'">降車駅</label><select class="route-destination-select" id="route-destination-'+journeyIndex+'">'+options+'</select><button class="route-select" data-route-journey="'+journeyIndex+'">この列車に乗る</button><small>所要 約'+estimate.minutes+'分 · ¥'+estimate.fare.toLocaleString("ja-JP")+passNote+'</small></div></div>';
    let later="";
    if(list[1]){
     const next=list[1],nextDestination=transportNodes.find(node=>node.id===next.service.stops[next.maxIndex]);
-    const nextDelay=getServiceDisruptionLabel(next.service,state.language==="en");
+    const nextDelay=next.delayMinutes>0?(state.language==="en"?"Delayed "+next.delayMinutes+" min":"約"+next.delayMinutes+"分遅延"):"";
     later='<div class="line-departure-next"><div class="line-departure-next-main"><span>次発</span><strong>'+formatClock(next.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(next.service.kind,next.service)+'">'+escapeGameText(serviceKindLabel(next.service.kind,next.service))+'</span><b>'+escapeGameText(next.service.displayName||serviceKindLabel(next.service.kind,next.service))+'</b><small>行先 '+escapeGameText(nextDestination?.name||"")+'</small>'+(nextDelay?'<span class="line-departure-delay">'+escapeGameText(nextDelay)+'</span>':'')+'</div></div>';
    }
    return '<section class="line-departure-group"><header><strong>'+(direction==="out"?"下り・方面A":"上り・方面B")+'</strong><span>'+escapeGameText(group.name)+'</span></header>'+firstCard+(later?'<div class="line-departure-following">'+later+'</div>':"")+'</section>';
