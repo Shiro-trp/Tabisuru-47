@@ -4530,7 +4530,11 @@ function renderSleepResult(place,plan,recovered,fullnessRecovered=0) {
   renderGameFrame("チェックアウト",'<div class="game-panel sleep-result"><h2>'+escapeGameText(place.name)+'</h2><p>チェックイン：'+formatGameClockMinute(plan.bedMinute)+' ／ チェックアウト：'+formatSleepTime(plan.wakeMinute)+'</p><p>宿泊時間：'+Math.floor(plan.sleepMinutes/60)+'時間</p><p>体力回復：<strong>+'+recovered+'</strong></p><p>満腹度回復：<strong>+'+fullnessRecovered+'</strong></p>'+renderStatusBar()+'</div>',"街に戻る",()=>{startGameBgm();renderTownScreen();});
 }
 
-function getMealMenuForCuisine(cuisine,signatureDish="") {
+function getMealMenuForCuisine(cuisine,signatureDish="",restaurant=null) {
+  if(Array.isArray(restaurant?.menuItems)&&restaurant.menuItems.length){
+    const weekday=currentGameDate().getUTCDay();
+    return restaurant.menuItems.filter(item=>item.available!==false&&(!Array.isArray(item.availableDays)||item.availableDays.includes(weekday))).map(item=>({id:item.id,tier:item.tier,name:signatureDish+(item.nameSuffix||""),description:item.description,cost:Number(item.price)||0,time:Number(item.durationMinutes)||40,fullness:Number(item.fullness)||6}));
+  }
   if(signatureDish)return [
     {tier:"ご当地名物・軽め",name:signatureDish+"（小盛り）",description:"この土地ならではの名物を気軽に味わう。",cost:900,time:25,fullness:4},
     {tier:"ご当地名物",name:signatureDish,description:"地域で親しまれている名物料理を楽しむ。",cost:1500,time:40,fullness:7},
@@ -4549,7 +4553,7 @@ function getMealMenuForCuisine(cuisine,signatureDish="") {
   return (menus[cuisine]||menus["定食"]).map((item,index)=>({tier:["軽食","普通の食事","豪華な食事"][index],name:item[0],description:item[1],cost:item[2],time:item[3],fullness:item[4]}));
 }
 function renderMealScreen(place) {
-  const menu=getMealMenuForCuisine(place.cuisine,place.signatureDish||"");
+  const menu=getMealMenuForCuisine(place.cuisine,place.signatureDish||"",place);
   const cards=menu.map((item,index)=>{
     const canPay=demoGame.money>=item.cost;
     const canEat=demoGame.fullness<getFullnessMax();
