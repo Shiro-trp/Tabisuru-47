@@ -1945,3 +1945,16 @@ body:has(#title-screen:not([hidden])) {
  .weather-map-local-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:350px){.station-name-weather-main{align-items:flex-start}.station-name-weather-forecast{min-width:96px}.weather-map-grid{grid-template-columns:1fr}}
+
+/* Weather screens use the shared geographic SVG map. */
+.weather-prefecture-map-wrap{max-width:100%;margin:12px auto;padding:8px;background:#e8eff0;border-radius:12px}
+.weather-prefecture-map-wrap .prefecture-map--national{min-height:260px;height:42svh;display:flex;align-items:center;justify-content:center}
+.weather-prefecture-map-wrap .prefecture-map--national svg{width:100%;height:42svh;max-height:430px;touch-action:none}
+.weather-prefecture-map-wrap--detail{max-width:100%;padding:8px}
+.weather-prefecture-map-wrap--detail .prefecture-map--detail svg{width:100%;max-height:330px;touch-action:none}
+.weather-prefecture-map-wrap .prefecture-map [data-prefecture].is-muted{opacity:.16}
+@media(max-width:600px){
+ .weather-prefecture-map-wrap .prefecture-map--national{min-height:230px;height:34svh}
+ .weather-prefecture-map-wrap .prefecture-map--national svg{height:34svh;max-height:320px}
+ .weather-prefecture-map-wrap--detail .prefecture-map--detail svg{max-height:280px}
+}
