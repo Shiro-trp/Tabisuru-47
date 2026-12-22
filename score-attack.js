@@ -34,26 +34,33 @@ function buildScoreMissionCandidates(difficulty,startNode){
   const reachKm=remainingDays<=1?450:remainingDays===2?900:remainingDays<=3?1200:remainingDays<=5?2200:3200;
   const allAttractions=getScoreAttractionPool();
   const attractions=startNode&&Number.isFinite(startNode.lat)&&Number.isFinite(startNode.lon)?allAttractions.filter(item=>distanceKm(startNode,item)<=reachKm):allAttractions;
+  const reachableNodes=transportNodes.filter(node=>!startNode||distanceKm(startNode,node)<=reachKm);
+  const reachableNodeIds=new Set(reachableNodes.map(node=>node.id));
+  const reachableModes=new Set(transportServices.filter(service=>(service.stops||[]).some(id=>reachableNodeIds.has(id))).map(service=>{
+    const mode=serviceMode(service);return mode==="shinkansen"?"rail":mode;
+  }).filter(Boolean));
+  const reachableLodgings=Object.values(placeDataByNodeId||{}).filter(record=>reachableNodeIds.has(record.nodeId)).flatMap(record=>record.lodging||[]);
+  const lodgingTypes=new Set(reachableLodgings.map(item=>item.lodgingType).filter(Boolean));
   const candidates=[];
   if(difficulty==="easy"){
     [...new Set(attractions.map(item=>item.region).filter(Boolean))].forEach(region=>{
       if(attractions.filter(item=>item.region===region).length>=3)candidates.push({type:"region_attractions",key:"region:"+region,target:region,targetCount:3,title:region+"地方の観光地を3つ訪問",description:region+"地方にある対象観光地を3か所訪問しよう。"});
     });
+    if(reachableModes.size)candidates.push({type:"transport_rides",key:"transport-rides-2",targetCount:2,title:"公共交通機関を2回利用する",description:"列車・バス・船・航空機などの公共交通機関を2回利用しよう。"});
+    if(reachableLodgings.length)candidates.push({type:"lodging_stays",key:"lodging-stays-1",targetCount:1,title:"宿泊施設に1泊する",description:"旅行中に宿泊施設を1回利用しよう。"});
   }
   if(difficulty==="normal"){
-    const eligibleNodes=transportNodes.filter(node=>node.prefecture&&(!startNode||distanceKm(startNode,node)<=reachKm));
     const cuisineTypes=["ラーメン","うどん","そば","焼きそば","丼もの","カレー","粉もの","餃子","肉料理","鍋・汁物","揚げ物","寿司・海鮮","洋食","バーガー","スイーツ・軽食","郷土料理","麺類","定食","軽食・ご飯もの"];
     cuisineTypes.forEach(cuisine=>{
-      const restaurantIds=new Set();
+      const dishIds=new Set();
       Object.values(placeDataByNodeId||{}).forEach(record=>{
-        const node=transportNodes.find(item=>item.id===record.nodeId);
-        if(!node||!eligibleNodes.some(item=>item.id===node.id))return;
-        (record.restaurants||[]).filter(restaurant=>restaurant.cuisine===cuisine).forEach(restaurant=>{
-          restaurantIds.add(record.nodeId+":"+restaurant.id);
-        });
+        if(!reachableNodeIds.has(record.nodeId))return;
+        (record.restaurants||[]).filter(restaurant=>restaurant.cuisine===cuisine).forEach(restaurant=>(restaurant.dishIds||[]).forEach(id=>dishIds.add(id)));
       });
-      if(restaurantIds.size>=3)candidates.push({type:"cuisine_visits",key:"cuisine:"+cuisine,target:cuisine,targetCount:3,title:cuisine+"のご当地グルメを3店舗で味わう",description:"ジャンル「"+cuisine+"」のご当地グルメを3店舗で味わおう。"});
+      if(dishIds.size>=3)candidates.push({type:"cuisine_visits",key:"cuisine:"+cuisine,target:cuisine,targetCount:3,title:"ジャンル「"+cuisine+"」の異なる料理を3種類味わう",description:"同じ料理が複数店舗にあっても1種類として数えます。"});
     });
+    if(reachableModes.size>=2)candidates.push({type:"transport_modes",key:"transport-modes-2",targetCount:2,title:"異なる2種類の交通機関を利用する",description:"列車・バス・船・航空機など、異なる2種類の公共交通機関を利用しよう。"});
+    if(reachableLodgings.length>=2)candidates.push({type:"lodging_stays",key:"lodging-stays-2",targetCount:2,title:"宿泊施設に2泊する",description:"旅行中に宿泊施設を2回利用しよう。"});
   }
   if(difficulty==="hard"){
     transportRoutes.filter(route=>route.type==="rail"&&Array.isArray(route.stops)&&route.stops.length>=4&&route.stops.length<=12).forEach(route=>{
@@ -64,6 +71,8 @@ function buildScoreMissionCandidates(difficulty,startNode){
       if(total>500)return;
       candidates.push({type:"line_stations",key:"line:"+route.id,target:route.id,targetName:route.name,stationIds:route.stops.slice(),targetCount:route.stops.length,title:route.name+"の全駅に立ち寄る",description:"対象路線の"+route.stops.length+"駅すべてに立ち寄ろう。"});
     });
+    if(reachableModes.size>=3)candidates.push({type:"transport_modes",key:"transport-modes-3",targetCount:3,title:"異なる3種類の交通機関を利用する",description:"列車・バス・船・航空機など、異なる3種類の公共交通機関を利用しよう。"});
+    if(lodgingTypes.size>=3)candidates.push({type:"lodging_types",key:"lodging-types-3",targetCount:3,title:"異なる3種類の宿泊施設に泊まる",description:"ビジネスホテル・旅館・リゾートホテルなど、異なる3種類の宿泊施設を利用しよう。"});
   }
   return candidates;
 }
@@ -103,45 +112,27 @@ function initializeScoreAttack(startNode){
 }
 function getScoreMissionProgress(mission){
   const visited=new Set(demoGame.visitedPlaces||[]);
-  if(mission.type==="seasonal_attractions"){
-    return (demoGame.scoreSeasonalVisits||[]).filter(item=>item.season===mission.target).length;
-  }
-  if(mission.type==="region_attractions"||mission.type==="prefecture_attractions"){
-    return getScoreAttractionPool().filter(item=>visited.has(item.id)&&(mission.type==="region_attractions"?item.region===mission.target:item.prefecture===mission.target)).length;
-  }
-  if(mission.type==="region_cities"){
-    return new Set(getScoreAttractionPool().filter(item=>visited.has(item.id)&&item.region===mission.target).map(item=>item.city)).size;
-  }
-  if(mission.type==="different_prefectures"){
-    return new Set(getScoreAttractionPool().filter(item=>visited.has(item.id)&&item.region===mission.target).map(item=>item.prefecture)).size;
-  }
-  if(mission.type==="different_regions"){
-    return new Set(getScoreAttractionPool().filter(item=>visited.has(item.id)).map(item=>item.region).filter(Boolean)).size;
-  }
-  if(mission.type==="iconic_attractions"){
-    return getScoreAttractionPool().filter(item=>visited.has(item.id)&&item.source==="curated").length;
-  }
+  if(mission.type==="seasonal_attractions")return (demoGame.scoreSeasonalVisits||[]).filter(item=>item.season===mission.target).length;
+  if(mission.type==="region_attractions"||mission.type==="prefecture_attractions")return getScoreAttractionPool().filter(item=>visited.has(item.id)&&(mission.type==="region_attractions"?item.region===mission.target:item.prefecture===mission.target)).length;
+  if(mission.type==="region_cities")return new Set(getScoreAttractionPool().filter(item=>visited.has(item.id)&&item.region===mission.target).map(item=>item.city)).size;
+  if(mission.type==="different_prefectures")return new Set(getScoreAttractionPool().filter(item=>visited.has(item.id)&&item.region===mission.target).map(item=>item.prefecture)).size;
+  if(mission.type==="different_regions")return new Set(getScoreAttractionPool().filter(item=>visited.has(item.id)).map(item=>item.region).filter(Boolean)).size;
+  if(mission.type==="iconic_attractions")return getScoreAttractionPool().filter(item=>visited.has(item.id)&&item.source==="curated").length;
   if(mission.type==="cuisine_visits"){
-    const visitedIds=new Set(demoGame.scoreVisitedRestaurants||[]);
-    let count=0;
+    const visitedIds=new Set(demoGame.scoreVisitedRestaurants||[]),dishIds=new Set();
     Object.values(placeDataByNodeId||{}).forEach(record=>{
-      (record.restaurants||[]).filter(r=>r.cuisine===mission.target&&visitedIds.has(record.nodeId+":"+r.id)).forEach(()=>count++);
+      (record.restaurants||[]).filter(restaurant=>restaurant.cuisine===mission.target&&visitedIds.has(record.nodeId+":"+restaurant.id)).forEach(restaurant=>(restaurant.dishIds||[]).forEach(id=>dishIds.add(id)));
     });
-    return count;
+    return dishIds.size;
   }
-  if(mission.type==="prefecture_ramen"){
-    const visitedIds=new Set(demoGame.scoreVisitedRestaurants||[]);
-    let count=0;
-    Object.values(placeDataByNodeId||{}).forEach(record=>{
-      const node=transportNodes.find(item=>item.id===record.nodeId);
-      if(node&&node.prefecture===mission.target)(record.restaurants||[]).filter(r=>r.cuisine==="ラーメン"&&visitedIds.has(record.nodeId+":"+r.id)).forEach(()=>count++);
-    });
-    return count;
+  const travelLog=Array.isArray(demoGame.travelLog)?demoGame.travelLog:[];
+  if(mission.type==="transport_rides")return travelLog.filter(item=>item.type==="transport").length;
+  if(mission.type==="transport_modes"){
+    return new Set(travelLog.filter(item=>item.type==="transport").map(item=>item.mode==="shinkansen"?"rail":item.mode).filter(Boolean)).size;
   }
-  if(mission.type==="line_stations"){
-    const visitedStations=new Set(demoGame.scoreVisitedStations||[]);
-    return mission.stationIds.filter(id=>visitedStations.has(id)).length;
-  }
+  if(mission.type==="lodging_stays")return travelLog.filter(item=>item.type==="lodging").length;
+  if(mission.type==="lodging_types")return new Set(travelLog.filter(item=>item.type==="lodging").map(item=>item.lodgingType).filter(Boolean)).size;
+  if(mission.type==="line_stations")return mission.stationIds.filter(id=>(demoGame.scoreVisitedStations||[]).includes(id)).length;
   return 0;
 }
 function updateScoreMissions(){
