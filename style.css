@@ -1641,3 +1641,100 @@ body:has(#title-screen:not([hidden])) {
  .pass-duration-option{min-height:76px}
  .pass-duration-price{font-size:12px}
 }
+
+
+/* v0.8.14: unified readability and responsive layout across all game screens */
+:root{--ui-radius:12px;--ui-shadow:0 3px 14px rgba(38,59,75,.055);--ui-muted:#65747b;--ui-focus:rgba(75,112,91,.28)}
+.sub-screen{font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.55}
+.sub-content{width:min(100%,860px);margin:clamp(18px,4vh,38px) auto 48px}
+.sub-content h1,.sub-content h2,.sub-content h3{line-height:1.35;letter-spacing:.01em}
+.sub-content h1{margin:0 0 16px;font-size:clamp(23px,4vw,32px);font-weight:700}
+.sub-content h2{font-size:clamp(17px,2.6vw,21px);font-weight:700}
+.sub-content h3{font-size:16px;font-weight:700}
+.sub-content p{line-height:1.65}
+.game-topbar{gap:12px;padding:0 0 12px;margin-bottom:14px}
+.game-topbar h1{font-size:clamp(21px,3.6vw,29px);font-weight:700}
+.game-eyebrow{font-family:system-ui,-apple-system,sans-serif;font-size:10px;letter-spacing:.1em}
+.game-clock{font-size:13px;font-weight:650}
+.game-panel,.panel,.setup-panel,.route-card,.line-departure-group,.place-card,.place-detail,.transfer-search-panel,.transfer-route-card,.souvenir-card,.pass-card,.stamp-notice-card,.mission-panel,.sleep-panel,.sleep-result,.feedback-panel{border-radius:var(--ui-radius);box-shadow:var(--ui-shadow)}
+.game-panel{padding:clamp(13px,2.5vw,19px);margin:0 0 12px}
+.game-panel>h2:first-child,.game-panel>h3:first-child{margin-top:0}
+.game-lead{font-size:13px;line-height:1.6;color:#586a72}
+.muted,.game-panel .muted{color:var(--ui-muted)}
+.game-action-grid{gap:9px}
+.game-action-card{min-height:96px;padding:13px;border-radius:10px;transition:border-color .15s,background .15s,transform .15s}
+.game-action-card strong{font-size:15px;line-height:1.4}
+.game-action-card span{font-size:12px;line-height:1.45}
+.game-action-card:hover,.game-action-card:focus-visible{border-color:#82998b;background:#f7faf7;outline:2px solid var(--ui-focus);outline-offset:1px}
+.game-main-button,.game-outline-button,.game-quiet-button,.action-button,.game-back-button,.line-departure-wait,.pass-buy-button{min-height:40px;border-radius:8px;font-weight:650;line-height:1.35}
+.game-main-button,.action-button,.pass-buy-button{padding:10px 15px}
+.game-outline-button{padding:9px 13px}
+.game-main-button:focus-visible,.game-outline-button:focus-visible,.game-quiet-button:focus-visible,.action-button:focus-visible,.game-back-button:focus-visible,.game-action-card:focus-visible,.game-menu-dialog button:focus-visible,.sub-content button:focus-visible{outline:2px solid #648a75;outline-offset:2px}
+.sub-content button:disabled{opacity:.48;cursor:not-allowed}
+.sub-content input:not([type=checkbox]):not([type=radio]):not([type=range]),.sub-content select,.sub-content textarea,.form-row input,.form-row select{min-height:40px;max-width:100%;border:1px solid #c7d0d0;border-radius:8px;padding:9px 11px;background:#fff;color:var(--ink);font:inherit}
+.sub-content textarea{line-height:1.55;resize:vertical}
+.sub-content input:focus-visible,.sub-content select:focus-visible,.sub-content textarea:focus-visible{outline:2px solid #648a75;outline-offset:1px;border-color:#648a75}
+.sub-content label{line-height:1.5}
+.sub-content table{width:100%;border-collapse:collapse;font-size:13px}
+.sub-content th,.sub-content td{padding:9px 10px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.sub-content th{background:#f3f5f2;font-weight:700}
+.route-list{gap:9px}
+.route-card{padding:13px;border-radius:10px}
+.route-card h2{font-size:16px;line-height:1.4}
+.route-card p{line-height:1.55}
+.place-list,.rest-list,.souvenir-shop-list{gap:10px}
+.place-card{padding:13px;border-radius:10px}
+.place-info{min-width:0}
+.place-info p,.place-meta,.place-hours{line-height:1.5;overflow-wrap:anywhere}
+.town-tabs{position:sticky;top:0;z-index:5;padding:7px 0;background:rgba(242,240,233,.96);backdrop-filter:blur(8px)}
+.town-tab{min-height:36px;padding:7px 11px;border-radius:20px}
+.departure-board,.platform-board{border-radius:10px;overflow:hidden}
+.departure-board-row,.platform-board>div{min-width:0;overflow-wrap:anywhere}
+.line-departure-group{border-radius:10px}
+.line-departure-item{padding:11px 12px}
+.setup-progress{border-radius:20px}
+.setup-panel,.panel{padding:clamp(14px,2.6vw,22px);border-radius:12px}
+.setup-actions{gap:9px}
+.sub-header{font-family:system-ui,-apple-system,sans-serif}
+.sub-brand{font-size:14px;font-weight:700}
+.text-button{min-height:36px;font-weight:650}
+.game-back-button{background:#fff}
+.game-back-button:hover{background:#edf3ef}
+.dialog-heading h2{font-family:system-ui,-apple-system,sans-serif;font-size:20px;font-weight:700}
+.settings-dialog,.game-menu-dialog{border-radius:14px;box-shadow:0 16px 48px rgba(20,35,43,.2)}
+@media(max-width:600px){
+ .sub-screen{padding:12px 12px 30px}
+ .sub-content{margin:16px auto 32px}
+ .game-topbar{align-items:center;gap:7px;margin-bottom:12px}
+ .game-topbar h1{font-size:21px}
+ .game-topbar-actions{gap:6px}
+ .game-clock{font-size:11px}
+ .game-panel{padding:12px;margin-bottom:10px}
+ .game-action-grid{gap:7px}
+ .game-action-card{min-height:82px;padding:10px;gap:5px}
+ .game-action-card strong{font-size:13px}
+ .game-action-card span{font-size:11px}
+ .travel-status{gap:6px}
+ .travel-status>div{padding:8px 7px;min-width:0}
+ .travel-status strong{font-size:13px;overflow-wrap:anywhere}
+ .travel-status span{font-size:10px}
+ .station-overlay{padding:18px}
+ .station-overlay h1{font-size:30px}
+ .station-time{font-size:16px}
+ .route-card{padding:11px}
+ .route-card-head{flex-wrap:wrap}
+ .sub-content button,.sub-content a{max-width:100%}
+ .setup-actions{margin-top:16px}
+ .confirmation-list>div{gap:3px;padding:9px 0}
+ .town-tabs{margin:0 -2px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+ .town-tab{flex:0 0 auto}
+}
+@media(max-width:380px){
+ .sub-screen{padding-right:9px;padding-left:9px}
+ .game-topbar h1{font-size:19px}
+ .game-back-button{padding:6px 8px;font-size:10px}
+ .game-clock{font-size:10px}
+ .game-action-card{min-height:78px;padding:8px}
+ .travel-status>div{padding:7px 5px}
+}
+@media(prefers-reduced-motion:reduce){.game-action-card,.sleep-transition-overlay,.sleep-transition-moon{animation:none!important;transition:none!important}}
