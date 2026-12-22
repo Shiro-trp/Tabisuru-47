@@ -3409,7 +3409,8 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
  if(mode==="rail"&&stops.length>1){
   const serviceSegments=new Set(stops.slice(1).map((id,index)=>[stops[index],id].sort().join("|")));
   let shared=null;
-  for(const affectedRouteId of daily.selected){
+  const candidateRouteIds=[...new Set([...daily.selected,...getTimetableServices().filter(item=>serviceMode(item)==="rail").map(item=>item.routeId||item.id)])];
+  for(const affectedRouteId of candidateRouteIds){
    if(affectedRouteId===routeKey)continue;
    const affectedRoute=getTransportRouteById(affectedRouteId);
    const affectedService=getTimetableServices().find(item=>(item.routeId||item.id)===affectedRouteId&&serviceMode(item)==="rail");
@@ -3417,15 +3418,18 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
    if(!affectedService||affectedStops.length<2)continue;
    const overlaps=affectedStops.slice(1).some((id,index)=>serviceSegments.has([affectedStops[index],id].sort().join("|")));
    if(!overlaps)continue;
+   const affectedWeather=affectedStops.map(id=>getTransportNodeById(id)).filter(Boolean).map(node=>getWeatherAreaForNode(node).key).map(key=>getWeatherForRegion(key,dateKey,0)).find(item=>item.warning);
+   const candidateWeatherAffected=!!affectedWeather&&daily.selected.has(affectedRouteId);
+   const candidateIncident=stableGameHash(dateKey+"|"+affectedRouteId+"|incident")%100<2;
+   if(!candidateWeatherAffected&&!candidateIncident)continue;
    const affectedLocal=affectedRoute?.speedClass==="local"||/ローカル線|支線/.test((affectedService.name||"")+" "+affectedRouteId);
    const impactRoll=stableGameHash(dateKey+"|"+affectedRouteId+"|impact-type")%100;
-   const affectedWeather=affectedStops.map(id=>getTransportNodeById(id)).filter(Boolean).map(node=>getWeatherAreaForNode(node).key).map(key=>getWeatherForRegion(key,dateKey,0)).find(item=>item.warning);
    const affectedRegion=affectedWeather?.region||region;
    const affectedCondition=affectedWeather?.condition||weather.condition;
-   if(affectedLocal||impactRoll<35){
+   if(candidateWeatherAffected&&(affectedLocal||impactRoll<35)){
     shared={status:"suspended",delayMinutes:0,region:affectedRegion,weather:affectedCondition,cause:affectedWeather?.warningLabel||"同一区間の運休",routeId:routeKey};
    }else{
-    shared={status:"delayed",delayMinutes:10+(stableGameHash(dateKey+"|"+affectedRouteId+"|delay")%5)*10,region:affectedRegion,weather:affectedCondition,cause:affectedWeather?.warningLabel||"同一区間の遅延",routeId:routeKey};
+    shared={status:"delayed",delayMinutes:10+(stableGameHash(dateKey+"|"+affectedRouteId+"|delay")%5)*10,region:affectedRegion,weather:affectedCondition,cause:candidateWeatherAffected?(affectedWeather?.warningLabel||"同一区間の遅延"):"同一区間の輸送障害",routeId:routeKey};
    }
    if(shared.status==="suspended")break;
   }
