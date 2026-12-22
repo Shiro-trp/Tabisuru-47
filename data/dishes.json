@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "note": "料理の独立カタログ。料理IDで飲食店・地域の食文化体験と関連付ける。prefecturesとregionTagsは提供地域を示す。 一般的な料理名から地名の接頭辞を整理し、地域タグで提供地域を管理。 削除した重複食文化体験の参照IDを整理。",
+  "version": 4,
+  "note": "料理の独立カタログ。料理IDで飲食店・地域の食文化体験と関連付ける。prefecturesとregionTagsは提供地域を示す。 一般的な料理名から地名の接頭辞を整理し、地域タグで提供地域を管理。 削除した重複食文化体験の参照IDを整理。 料理ジャンルの表記ゆれを統一。",
   "dishes": [
     {
       "id": "dish-1y68igh",
@@ -708,9 +708,9 @@
       ]
     },
     {
-      "id": "dish-1ouaoog",
+      "id": "dish-ksuak9",
       "name": "そば",
-      "cuisine": "蕎麦",
+      "cuisine": "そば",
       "description": "山形そばを地域の飲食店で味わう食文化体験。",
       "prefectures": [
         "山形県"
@@ -1273,26 +1273,6 @@
       "id": "dish-13zvsej",
       "name": "へぎそば",
       "cuisine": "そば",
-      "description": "地域で親しまれている料理。",
-      "prefectures": [
-        "新潟県"
-      ],
-      "regions": [
-        "甲信越"
-      ],
-      "regionTags": [
-        "新潟県"
-      ],
-      "sourceIds": [
-        "food-local-yahiko-sta-fallback",
-        "food-local-joetsumyoko-sta-fallback",
-        "food-local-ogi-port-fallback"
-      ]
-    },
-    {
-      "id": "dish-158ep4y",
-      "name": "へぎそば",
-      "cuisine": "蕎麦",
       "description": "布海苔をつなぎに使い、ひと口ずつ盛り付ける新潟のそば。",
       "prefectures": [
         "新潟県"
@@ -1304,7 +1284,10 @@
         "新潟県"
       ],
       "sourceIds": [
-        "food-specialty-v080-新潟"
+        "food-specialty-v080-新潟",
+        "food-local-yahiko-sta-fallback",
+        "food-local-joetsumyoko-sta-fallback",
+        "food-local-ogi-port-fallback"
       ]
     },
     {
@@ -1450,9 +1433,9 @@
       ]
     },
     {
-      "id": "dish-178urbq",
+      "id": "dish-nzgsq",
       "name": "ます寿司",
-      "cuisine": "寿司",
+      "cuisine": "寿司・海鮮",
       "description": "鱒を酢飯にのせ、笹で包んで押した富山の郷土寿司。",
       "prefectures": [
         "富山県"
@@ -1548,9 +1531,9 @@
       ]
     },
     {
-      "id": "dish-1nqx18v",
+      "id": "dish-1sv8yk2",
       "name": "わんこそば",
-      "cuisine": "蕎麦",
+      "cuisine": "そば",
       "description": "わんこそばを地域の飲食店で味わう食文化体験。",
       "prefectures": [
         "岩手県"
@@ -1624,9 +1607,9 @@
       ]
     },
     {
-      "id": "dish-1flw4eh",
+      "id": "dish-ekggno",
       "name": "越前おろしそば",
-      "cuisine": "蕎麦",
+      "cuisine": "そば",
       "description": "越前おろしそばを地域の飲食店で味わう食文化体験。",
       "prefectures": [
         "福井県"
@@ -1898,24 +1881,7 @@
         "food-local-rail-1161215-fallback",
         "food-local-yamaguchi-sta-fallback",
         "food-local-hagi-sta-fallback",
-        "food-local-hofu-sta-fallback"
-      ]
-    },
-    {
-      "id": "dish-1a63dcc",
-      "name": "瓦そば",
-      "cuisine": "蕎麦",
-      "description": "熱した瓦の上で茶そばや具材を焼き、温かいつゆで味わう名物。",
-      "prefectures": [
-        "山口県"
-      ],
-      "regions": [
-        "中国"
-      ],
-      "regionTags": [
-        "山口県"
-      ],
-      "sourceIds": [
+        "food-local-hofu-sta-fallback",
         "food-specialty-v080-山口"
       ]
     },
@@ -2873,30 +2839,6 @@
       "id": "dish-11voktd",
       "name": "出雲そば",
       "cuisine": "そば",
-      "description": "地域で親しまれている料理。",
-      "prefectures": [
-        "島根県"
-      ],
-      "regions": [
-        "中国"
-      ],
-      "regionTags": [
-        "島根県"
-      ],
-      "sourceIds": [
-        "food-local-izumoshi-sta-113",
-        "food-local-rail-1170102-fallback",
-        "food-local-rail-1170121-fallback",
-        "food-local-kisuki-sta-fallback",
-        "food-local-hamada-sta-fallback",
-        "food-local-tsuwano-sta-fallback",
-        "food-local-iwami-ginzan-area-fallback"
-      ]
-    },
-    {
-      "id": "dish-1owsvlk",
-      "name": "出雲そば",
-      "cuisine": "蕎麦",
       "description": "そばの実を甘皮ごと挽くことで色と香りが豊かな出雲名物。",
       "prefectures": [
         "島根県"
@@ -2908,7 +2850,14 @@
         "島根県"
       ],
       "sourceIds": [
-        "food-specialty-v080-島根"
+        "food-specialty-v080-島根",
+        "food-local-izumoshi-sta-113",
+        "food-local-rail-1170102-fallback",
+        "food-local-rail-1170121-fallback",
+        "food-local-kisuki-sta-fallback",
+        "food-local-hamada-sta-fallback",
+        "food-local-tsuwano-sta-fallback",
+        "food-local-iwami-ginzan-area-fallback"
       ]
     },
     {
@@ -3101,9 +3050,9 @@
       ]
     },
     {
-      "id": "dish-8a916l",
+      "id": "dish-lgwugg",
       "name": "信州そば",
-      "cuisine": "蕎麦",
+      "cuisine": "そば",
       "description": "信州そばを地域の飲食店で味わう食文化体験。",
       "prefectures": [
         "長野県"
