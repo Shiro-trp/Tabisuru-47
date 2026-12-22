@@ -1598,3 +1598,46 @@ body:has(#title-screen:not([hidden])) {
 /* Boarding screen navigation back to the station and free exploration */
 .boarding-return-row{display:flex;justify-content:flex-start;margin:12px 0 4px}
 .boarding-return-row button{min-height:38px;padding:8px 14px}
+
+/* v0.8.13: consistent navigation, pass duration choices and sleep transition */
+.game-topbar{align-items:center;gap:12px;margin-bottom:16px;padding-bottom:12px}
+.game-topbar-title{min-width:0}
+.game-topbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:0}
+.game-topbar-actions .game-clock{white-space:nowrap;font-size:14px}
+.game-back-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer}
+.game-back-button:hover,.game-back-button:focus-visible{background:#edf2ef;outline:2px solid rgba(80,112,96,.25);outline-offset:2px}
+.game-back-button:disabled{opacity:.45;cursor:not-allowed}
+.town-game-topbar{margin-bottom:14px}
+.town-heading-actions{display:flex;align-items:center;gap:8px}
+.game-footer{display:none}
+.pass-card{border-radius:10px;box-shadow:0 2px 9px rgba(38,59,75,.045)}
+.pass-duration-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:16px 0 8px}
+.pass-duration-heading strong{font-size:13px}
+.pass-duration-heading small{color:#718087;font-size:10px}
+.pass-duration-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pass-duration-option{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:82px;padding:9px 5px;border:1px solid var(--line);border-radius:9px;background:#f8f9f6;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.pass-duration-option input{position:absolute;opacity:0;pointer-events:none}
+.pass-duration-option.is-selected{border:2px solid #527b68;background:#edf4ee;padding:8px 4px;box-shadow:0 0 0 2px rgba(82,123,104,.08)}
+.pass-duration-option:focus-within{outline:2px solid rgba(82,123,104,.35);outline-offset:2px}
+.pass-duration-days{display:flex;align-items:baseline;gap:3px;font-size:25px;font-weight:700;line-height:1.1;color:#385b49}
+.pass-duration-days small{font-size:11px;font-weight:500}
+.pass-duration-price{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.pass-purchase-summary{display:flex;justify-content:space-between;align-items:center;margin:12px 0 9px;padding:10px 12px;border-radius:7px;background:#f2f4f0;color:#66746c;font-size:12px}
+.pass-purchase-summary strong{color:var(--ink);font-size:17px;font-variant-numeric:tabular-nums}
+.pass-buy-button{border-radius:8px;min-height:44px}
+.pass-buy-button:disabled{background:#aeb8b3;color:#fff;cursor:not-allowed}
+.sleep-transition-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:rgba(22,37,49,.88);color:#fff;animation:sleep-overlay-in .35s ease-out}
+.sleep-transition-card{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.sleep-transition-moon{font-size:48px;line-height:1;color:#f0dba8;animation:sleep-moon-pulse 1.8s ease-in-out infinite}
+.sleep-transition-card strong{font-size:22px;letter-spacing:.12em}
+.sleep-transition-card>span:last-child{font-size:13px;color:rgba(255,255,255,.75)}
+@keyframes sleep-overlay-in{from{opacity:0}to{opacity:1}}
+@keyframes sleep-moon-pulse{0%,100%{transform:translateY(0);opacity:.8}50%{transform:translateY(-5px);opacity:1}}
+@media(max-width:520px){
+ .game-topbar{align-items:flex-start}
+ .game-topbar-actions{flex-direction:column-reverse;align-items:flex-end;gap:7px}
+ .game-topbar-actions .game-clock{font-size:12px}
+ .game-back-button{min-height:35px;padding:7px 9px;font-size:11px}
+ .pass-duration-option{min-height:76px}
+ .pass-duration-price{font-size:12px}
+}
