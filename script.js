@@ -3373,7 +3373,7 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
  const regions=[...new Set(stops.map(id=>{const node=getTransportNodeById(id);return node?getWeatherAreaForNode(node).key:null;}).filter(Boolean))];
  const weather=regions.map(region=>getWeatherForRegion(region,dateKey,0)).sort((x,y)=>Number(y.warning)-Number(x.warning))[0]||getWeatherForRegion("全国",dateKey,0);
  const region=weather.region||regions[0]||"全国";
- const isLocal=mode==="rail"&&(stops.length<=3||/ローカル|支線/.test(service.name+" "+routeKey));
+ const routeInfo=getTransportRouteById(service.routeId),isLocal=mode==="rail"&&(routeInfo?.speedClass==="local"||/ローカル線|支線/.test(service.name+" "+routeKey));
  let result=null;
  if(mode==="shinkansen"){
   const technical=stableGameHash(dateKey+"|"+routeKey+"|technical")%100;
