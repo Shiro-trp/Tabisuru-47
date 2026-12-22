@@ -2085,10 +2085,11 @@ function renderStationScreen(){
  const hubWeatherArea=getWeatherAreaForNode(getCurrentNode()||s),hubWeather=getWeatherForRegion(hubWeatherArea.key),hubWeatherTheme="weather-"+hubWeather.condition;
   showSubScreen('<div class="station-hero station-hero-fixed '+getHubSceneryClass(s)+' '+hubWeatherTheme+'"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><button class="station-name-weather" id="open-national-weather-name" type="button"><span class="station-name-weather-prefecture">'+escapeGameText(s.prefecture)+'</span><span class="station-name-weather-main"><span class="station-name-weather-place"><strong>'+escapeGameText(s.name)+'</strong><small>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</small></span><span class="station-name-weather-forecast"><span>'+weatherConditionIcon(hubWeather.condition)+' '+weatherConditionLabel(hubWeather.condition,state.language==="en")+'</span><strong>'+hubWeather.temperature+'°C</strong><small>'+escapeGameText(hubWeatherArea.area)+'</small><em>'+(state.language==="en"?"▶ View weather":"▶ 天気を確認")+'</em></span></span></button><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div>'+renderTransportDisruptionNotice(getCurrentNode(),true)+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+renderThemeStampNotice()+renderPlannedRoutePanel()+
  '<div class="station-primary-actions"><button class="game-main-button" id="open-boarding" '+(hasTransportToday?'':'disabled')+'>'+gameIcon("train",19)+' '+(hasTransportToday?'公共交通機関に乗る':trainsClosed?'本日の列車は終了しました':'本日の公共交通機関は終了しました')+'</button><button class="game-outline-button" id="open-timetable">時刻表</button>'+(state.mode==="flag"?"":'<button class="game-outline-button" id="open-transfer-guide">乗換案内</button>')+'</div>'+
- '<div class="game-action-grid"><button class="game-action-card" id="open-passes"><strong>フリーパス</strong><span>乗り放題パスを購入・確認</span></button><button class="game-action-card" id="open-map">'+gameIcon("map",25)+'<strong>全国マップ</strong><span>路線と都市のつながり</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",25)+'<strong>街へ行く</strong><span>'+escapeGameText(s.city)+'を観光する</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",25)+'<strong>旅の記録</strong><span>これまでの旅を確認</span></button><button class="game-action-card" id="open-stamp-rally">'+gameIcon("gift",25)+'<strong>スタンプラリー</strong><span>全国47都道府県のスタンプを集めよう</span></button><button class="game-action-card" id="open-rest">'+gameIcon("heart",25)+'<strong>休憩する</strong><span>拠点で時間を過ごす</span></button><button class="game-action-card" id="open-souvenir-collection">'+gameIcon("gift",25)+'<strong>お土産図鑑</strong><span>集めたお土産を確認</span></button><button class="game-action-card taxi-action-card" id="call-taxi">'+gameIcon("taxi",25)+'<strong>タクシーを呼ぶ</strong><span>50km圏内の拠点へ</span></button></div>');
+ '<div class="game-action-grid"><button class="game-action-card" id="open-national-disruptions"><strong>全国の運行情報</strong><span>運休・遅延路線を確認</span></button><button class="game-action-card" id="open-passes"><strong>フリーパス</strong><span>乗り放題パスを購入・確認</span></button><button class="game-action-card" id="open-map">'+gameIcon("map",25)+'<strong>全国マップ</strong><span>路線と都市のつながり</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",25)+'<strong>街へ行く</strong><span>'+escapeGameText(s.city)+'を観光する</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",25)+'<strong>旅の記録</strong><span>これまでの旅を確認</span></button><button class="game-action-card" id="open-stamp-rally">'+gameIcon("gift",25)+'<strong>スタンプラリー</strong><span>全国47都道府県のスタンプを集めよう</span></button><button class="game-action-card" id="open-rest">'+gameIcon("heart",25)+'<strong>休憩する</strong><span>拠点で時間を過ごす</span></button><button class="game-action-card" id="open-souvenir-collection">'+gameIcon("gift",25)+'<strong>お土産図鑑</strong><span>集めたお土産を確認</span></button><button class="game-action-card taxi-action-card" id="call-taxi">'+gameIcon("taxi",25)+'<strong>タクシーを呼ぶ</strong><span>50km圏内の拠点へ</span></button></div>');
  $("#stamp-notice-close")?.addEventListener("click",()=>$("#stamp-notice-overlay")?.remove());
  $("#open-boarding").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(()=>renderBoardingScreen()));
  $("#open-stamp-rally").addEventListener("click",renderStampRally);
+ $("#open-national-disruptions")?.addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderNationalTransportDisruptions));
  $("#open-passes").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady,passCatalogReady]).then(renderPassShop));
  $("#open-timetable").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderDetailedTimetable));
  $("#open-transfer-guide")?.addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderTransferGuide));
@@ -3266,6 +3267,18 @@ function getTransportNodeById(id){
  if(!transportNodeLookupCache||transportNodeLookupCache.size!==transportNodes.length)transportNodeLookupCache=new Map(transportNodes.map(node=>[node.id,node]));
  return transportNodeLookupCache.get(id)||null;
 }
+
+function getDisruptionCause(weather,mode,seed){
+ if(weather.condition==="heavyRain")return "大雨";
+ if(weather.condition==="heavySnow"||weather.condition==="snow")return "大雪";
+ const roll=stableGameHash(seed+"|cause")%100;
+ if(roll<25)return "強風";
+ if(roll<43)return "停電";
+ if(roll<64)return "人身事故";
+ if(roll<78)return "車両点検";
+ if(roll<90)return "信号確認";
+ return mode==="ferry"?"強風":"設備点検";
+}
 function getServiceDisruption(service,dateKey=gameDateKey()){
  if(!service)return null;
  const mode=serviceMode(service),routeKey=service.routeId||service.id,cacheKey=dateKey+"|"+routeKey+"|"+mode;
@@ -3276,15 +3289,16 @@ function getServiceDisruption(service,dateKey=gameDateKey()){
  const severity={sunny:0,cloudy:1,rain:2,snow:2,heavyRain:3,heavySnow:4};
  const weather=routeRegions.map(region=>getWeatherForRegion(region,dateKey,0)).sort((a,b)=>(severity[b.condition]||0)-(severity[a.condition]||0))[0];
  const region=weather.region||routeRegions[0];
- const weatherRisk={sunny:0,cloudy:0.001,rain:0.006,heavyRain:0.022,snow:0.018,heavySnow:0.04}[weather.condition]||0;
+ const weatherRisk={sunny:0,cloudy:0.001,rain:0.006,heavyRain:0.032,snow:0.026,heavySnow:0.05}[weather.condition]||0;
  const modeRisk=mode==="ferry"||mode==="flight"?0.006:0;
  const chance=Math.min(0.075,0.003+weatherRisk+modeRisk);
  const incidentRoll=stableGameHash(dateKey+"|"+routeKey+"|incident")/4294967296;
  let result=null;
  if(incidentRoll<chance){
   const severity=stableGameHash(dateKey+"|"+routeKey+"|severity")/4294967296;
-  if(severity<(weather.condition==="heavySnow"||weather.condition==="heavyRain"?0.34:0.16))result={status:"suspended",delayMinutes:0,region,weather:weather.condition,routeId:routeKey};
-  else result={status:"delayed",delayMinutes:10+(stableGameHash(dateKey+"|"+routeKey+"|delay")%4)*10,region,weather:weather.condition,routeId:routeKey};
+  const cause=getDisruptionCause(weather,mode,dateKey+"|"+routeKey);
+  if(severity<(weather.condition==="heavySnow"||weather.condition==="heavyRain"?0.34:0.16))result={status:"suspended",delayMinutes:0,region,weather:weather.condition,cause,routeId:routeKey};
+  else result={status:"delayed",delayMinutes:10+(stableGameHash(dateKey+"|"+routeKey+"|delay")%4)*10,region,weather:weather.condition,cause,routeId:routeKey};
  }
  transportDisruptionCache.set(cacheKey,result);
  if(transportDisruptionCache.size>5000)transportDisruptionCache.delete(transportDisruptionCache.keys().next().value);
@@ -3299,6 +3313,29 @@ function getTransportDisruptionsForNode(node=getCurrentNode()){
   if(disruption)unique.set(key,{...disruption,service,routeName:getTransportRouteById(service.routeId)?.name||service.name,mode:serviceMode(service)});
  });
  return [...unique.values()].sort((a,b)=>a.routeName.localeCompare(b.routeName,"ja"));
+}
+
+function getNationalTransportDisruptions(){
+ const unique=new Map();
+ getTimetableServices().forEach(service=>{
+  if(!["rail","shinkansen"].includes(serviceMode(service)))return;
+  const key=service.routeId||service.id;if(unique.has(key))return;
+  const disruption=getServiceDisruption(service);if(!disruption)return;
+  const route=getTransportRouteById(service.routeId);
+  unique.set(key,{...disruption,service,routeName:route?.name||service.name,mode:serviceMode(service)});
+ });
+ return [...unique.values()].sort((a,b)=>(a.status==="suspended"?0:1)-(b.status==="suspended"?0:1)||a.routeName.localeCompare(b.routeName,"ja"));
+}
+function renderNationalTransportDisruptions(){
+ const english=state.language==="en",items=getNationalTransportDisruptions();
+ const rows=items.map(item=>{
+  const status=item.status==="suspended"?(english?"Suspended":"運休"):(english?"Delayed "+item.delayMinutes+" min":"遅延 "+item.delayMinutes+"分");
+  const causes={"大雨":"Heavy rain","大雪":"Heavy snow","強風":"Strong wind","停電":"Power outage","人身事故":"Passenger incident","車両点検":"Vehicle inspection","信号確認":"Signal check","設備点検":"Equipment inspection"};
+  const cause=english?(causes[item.cause]||item.cause):item.cause;
+  return '<article class="national-disruption-row '+(item.status==="suspended"?"is-suspended":"is-delayed")+'"><div class="national-disruption-main"><strong>'+escapeGameText(item.routeName)+'</strong><b>'+status+'</b></div><div class="national-disruption-meta"><span>'+(english?"Cause: ":"原因：")+escapeGameText(cause)+'</span><small>'+escapeGameText(String(item.region||"").replace("::","・"))+' · '+weatherConditionLabel(item.weather,english)+'</small></div></article>';
+ }).join("");
+ const body='<div class="setup-progress">NATIONAL TRANSPORT STATUS</div><h1>'+(english?"Nationwide Rail Status":"全国の運休・遅延情報")+'</h1><p class="game-lead">'+(english?"Simulated in-game service information. Weather-related incidents follow the in-game forecast.":"全国の鉄道路線の運休・遅延状況を一覧で確認できます。天候による影響はゲーム内の天気予報と連動します。")+'</p><div class="national-disruption-list">'+(rows||'<div class="game-panel"><strong>'+(english?"No service disruptions":"現在、運休・遅延情報はありません")+'</strong></div>')+'</div><p class="muted">'+(english?"This is a game simulation, not real-world service information.":"※ ゲーム内のシミュレーション情報です。実際の運行情報ではありません。")+'</p>';
+ renderGameFrame(english?"Nationwide Rail Status":"全国の運休・遅延情報",body,"拠点に戻る",renderStationScreen);
 }
 function renderTransportDisruptionNotice(node=getCurrentNode(),compact=false){
  const disruptions=getTransportDisruptionsForNode(node);if(!disruptions.length)return "";
