@@ -2494,3 +2494,18 @@ body:has(#sub-screen:not([hidden]) .weather-prefecture-map-wrap){
  .weather-city-chip strong{font-size:10px}.weather-city-chip span{font-size:8px}
  .weather-prefecture-map-wrap--detail .weather-city-chip{width:72px;max-width:72px}
 }
+
+
+/* Refined weather map labels: compact, editorial and collision-managed by JS. */
+.weather-prefecture-cards{overflow:hidden;isolation:isolate}
+.weather-city-chip{width:82px!important;max-width:82px!important;min-height:39px!important;padding:5px 7px!important;gap:3px!important;border:1px solid rgba(255,255,255,.92)!important;border-radius:10px!important;background:rgba(250,252,252,.97)!important;color:#263b4b!important;box-shadow:0 3px 12px rgba(25,48,58,.2)!important;backdrop-filter:blur(7px);font-size:10px!important;line-height:1.12!important}
+.weather-city-chip strong{font-size:11px!important;font-weight:800;letter-spacing:.01em}
+.weather-city-chip span{font-size:9px!important;color:#526875!important}
+.weather-city-chip.weather-rain,.weather-city-chip.weather-snow{border-color:#9ab8cc!important;background:#f2f8fc!important}
+.weather-city-chip.weather-heavyRain,.weather-city-chip.weather-heavySnow{border-color:#c58d80!important;background:#fff4f0!important}
+.weather-city-chip.weather-cloudy{background:#f5f5ef!important}
+.weather-city-chip:focus-visible{outline:2px solid #1d6c9c;outline-offset:2px}
+.national-disruption-section{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;padding:8px 10px;border-radius:8px;background:#f2f5f4}
+.national-disruption-section>span{flex:0 0 auto;color:#65736f;font-size:11px}
+.national-disruption-section>strong{min-width:0;text-align:right;font-size:13px;line-height:1.35;color:#263b4b}
+@media(max-width:520px){.weather-city-chip{width:72px!important;max-width:72px!important;min-height:36px!important;padding:4px 5px!important}.weather-city-chip strong{font-size:10px!important}.weather-city-chip span{font-size:8px!important}.national-disruption-section{align-items:flex-start;flex-direction:column;gap:3px}.national-disruption-section>strong{text-align:left}}
