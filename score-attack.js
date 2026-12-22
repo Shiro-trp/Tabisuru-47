@@ -143,6 +143,7 @@ function updateScoreMissions(){
     mission.progress=getScoreMissionProgress(mission);
     if(mission.progress>=mission.targetCount){
       mission.completed=true;
+      if(typeof recordTravelLog==="function")recordTravelLog("event",{title:"ミッション達成",detail:mission.title,eventType:"mission"});
       const points=SCORE_POINTS[mission.difficulty]||0;
       demoGame.score+=points;
       demoGame.scoreMissionHistory=demoGame.scoreMissionHistory||[];
