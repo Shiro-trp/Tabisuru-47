@@ -13771,5 +13771,336 @@
     "全国500〜600拠点を目安とするが、数合わせよりも地域バランス・路線網・下車価値を優先する。",
     "駅・港・空港の重複登録を避け、複数路線は同じ地点に紐づける。",
     "追加駅の座標補助出典：station_database（CC BY 4.0）。"
-  ]
+  ],
+  "platformLayouts": {
+    "tokyo-sta": {
+      "rail": {
+        "yamanote": {
+          "out": 5,
+          "back": 6
+        },
+        "chuo-kanto": {
+          "out": 1,
+          "back": 2
+        },
+        "joban-kanto": {
+          "out": 7,
+          "back": 8
+        },
+        "tohoku-mainline": {
+          "out": 7,
+          "back": 8
+        },
+        "tokaido-sanyo-mainline": {
+          "out": 9,
+          "back": 10
+        },
+        "sobu-line": {
+          "out": 3,
+          "back": 4
+        },
+        "yokosuka-line": {
+          "out": 3,
+          "back": 4
+        },
+        "limited-azusa-route": {
+          "out": 1,
+          "back": 2
+        },
+        "limited-hitachi-route": {
+          "out": 7,
+          "back": 8
+        },
+        "narita-express": {
+          "out": 3,
+          "back": 4
+        },
+        "narita-express-shinjuku": {
+          "out": 3,
+          "back": 4
+        },
+        "narita-express-yokohama": {
+          "out": 3,
+          "back": 4
+        },
+        "sunrise-seto": {
+          "out": 9,
+          "back": 10
+        },
+        "sunrise-izumo": {
+          "out": 9,
+          "back": 10
+        }
+      }
+    },
+    "osaka-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 3,
+          "back": 4
+        },
+        "jr-kosei-tokaido-sanyo": {
+          "out": 3,
+          "back": 4
+        },
+        "kansai-airport-access": {
+          "out": 5,
+          "back": 6
+        },
+        "mie-kansai-line": {
+          "out": 1,
+          "back": 2
+        },
+        "osaka-loop-south": {
+          "out": 1,
+          "back": 2
+        },
+        "osaka-yamatoji-direct": {
+          "out": 1,
+          "back": 2
+        },
+        "osaka-hanwa-wakayama-direct": {
+          "out": 1,
+          "back": 2
+        },
+        "jr-hokuriku-mainline": {
+          "out": 9,
+          "back": 10
+        },
+        "mie-kisei-line": {
+          "out": 9,
+          "back": 10
+        },
+        "sanin-line": {
+          "out": 9,
+          "back": 10
+        }
+      }
+    },
+    "nagoya-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 3,
+          "back": 4
+        },
+        "chuo-tokai": {
+          "out": 7,
+          "back": 8
+        },
+        "mie-kansai-line": {
+          "out": 11,
+          "back": 12
+        },
+        "limited-shinano-route": {
+          "out": 7,
+          "back": 8
+        },
+        "limited-hida-route": {
+          "out": 11,
+          "back": 12
+        },
+        "jr-hokuriku-mainline": {
+          "out": 7,
+          "back": 8
+        },
+        "mie-kisei-line": {
+          "out": 11,
+          "back": 12
+        }
+      }
+    },
+    "kyoto-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 4,
+          "back": 5
+        },
+        "jr-kosei-tokaido-sanyo": {
+          "out": 4,
+          "back": 5
+        },
+        "sanin-line": {
+          "out": 31,
+          "back": 32
+        },
+        "uji-line-game": {
+          "out": 8,
+          "back": 9
+        },
+        "jr-hokuriku-mainline": {
+          "out": 6,
+          "back": 7
+        },
+        "miyazu-line-game": {
+          "out": 30,
+          "back": 31
+        }
+      }
+    },
+    "shinjuku-sta": {
+      "rail": {
+        "yamanote": {
+          "out": 14,
+          "back": 15
+        },
+        "chuo-kanto": {
+          "out": 7,
+          "back": 8
+        },
+        "limited-azusa-route": {
+          "out": 9,
+          "back": 10
+        },
+        "narita-express-shinjuku": {
+          "out": 5,
+          "back": 6
+        }
+      }
+    },
+    "yokohama-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 5,
+          "back": 6
+        },
+        "yokosuka-line": {
+          "out": 9,
+          "back": 10
+        },
+        "narita-express-yokohama": {
+          "out": 7,
+          "back": 8
+        },
+        "sunrise-seto": {
+          "out": 7,
+          "back": 8
+        },
+        "sunrise-izumo": {
+          "out": 7,
+          "back": 8
+        }
+      }
+    },
+    "sendai-sta": {
+      "rail": {
+        "tohoku-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "joban-line": {
+          "out": 1,
+          "back": 2
+        },
+        "senseki-line": {
+          "out": 9,
+          "back": 10
+        },
+        "senzan-line": {
+          "out": 6,
+          "back": 7
+        },
+        "senseki-tohoku-line": {
+          "out": 1,
+          "back": 2
+        },
+        "sendai-airport-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "hakata-sta": {
+      "rail": {
+        "kagoshima-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "fukuoka-subway-airport": {
+          "out": 1,
+          "back": 2
+        },
+        "nippo-line": {
+          "out": 3,
+          "back": 4
+        },
+        "nagasaki-line": {
+          "out": 3,
+          "back": 4
+        },
+        "sasebo-line": {
+          "out": 3,
+          "back": 4
+        }
+      }
+    },
+    "sapporo-sta": {
+      "rail": {
+        "hokkaido-chitose": {
+          "out": 5,
+          "back": 6
+        },
+        "hokkaido-hakodate": {
+          "out": 7,
+          "back": 8
+        },
+        "rapid-airport": {
+          "out": 5,
+          "back": 6
+        },
+        "limited-hokuto-route": {
+          "out": 7,
+          "back": 8
+        },
+        "limited-soya-route": {
+          "out": 7,
+          "back": 8
+        },
+        "limited-okhotsk-route": {
+          "out": 7,
+          "back": 8
+        },
+        "limited-kamui-route": {
+          "out": 7,
+          "back": 8
+        }
+      }
+    },
+    "okayama-sta": {
+      "rail": {
+        "tokaido-sanyo-mainline": {
+          "out": 1,
+          "back": 2
+        },
+        "seto-ohashi": {
+          "out": 8,
+          "back": 9
+        },
+        "tsuyama-line": {
+          "out": 9,
+          "back": 10
+        },
+        "hakubi-line": {
+          "out": 3,
+          "back": 4
+        },
+        "yosan-line": {
+          "out": 6,
+          "back": 7
+        },
+        "dosan-line": {
+          "out": 6,
+          "back": 7
+        },
+        "sunrise-seto": {
+          "out": 6,
+          "back": 7
+        },
+        "sunrise-izumo": {
+          "out": 6,
+          "back": 7
+        }
+      }
+    }
+  },
+  "platformLayoutNote": "主要駅のホーム番号はゲーム内の簡略配置。実在駅の番線を完全再現するものではない。路線の種別（普通・快速・新快速・特急）は同一路線の割当を共有する。"
 }
