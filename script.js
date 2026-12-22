@@ -2079,7 +2079,7 @@ function getHubSceneryClass(station){
 }
 function renderStationScreen(){
  const s=demoGame.station;
- if(recordCurrentEnvironmentEvents(s))saveCurrentTrip();
+ if(recordCurrentEnvironmentEvents(s)){saveCurrentTrip();if(!tripInProgress)return;}
  const hasTransportToday=getStationTransportModes().length>0;
  const trainsClosed=isTrainServiceClosedToday(getCurrentNode(),getTimetableServices());
  showSubScreen('<div class="station-hero station-hero-fixed '+getHubSceneryClass(s)+'"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><h1>'+escapeGameText(s.name)+'</h1><p>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</p><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div>'+renderWeatherSummary(s)+renderTransportDisruptionNotice(getCurrentNode(),true)+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+renderThemeStampNotice()+renderPlannedRoutePanel()+
