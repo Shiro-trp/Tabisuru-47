@@ -30,5 +30,9 @@ Do not update the app version until all of the following are checked:
 - Switching ja → en → ja → en does not lose or corrupt source text.
 - New content added during the release has matching dictionary entries.
 
+## v1.1.0 localization audit
+
+The v1.1.0 pass added 510 exact dictionary entries for newly added restaurant names/descriptions, missing transport service labels, souvenir-shop descriptions, and uncovered display categories. Continue checking new player-facing strings against the dictionary before every release.
+
 ## Important limitation
 There is no external machine-translation service running inside the offline game. “Automatic English support” is implemented by the development workflow: every future content addition must include its English dictionary entry in the same update, and the app applies it automatically at runtime. Unknown strings must not silently be treated as translated.
