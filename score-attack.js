@@ -246,9 +246,9 @@ function finishScoreAttack(status){
   tripInProgress=false;
   localStorage.removeItem(SAVE_KEY);
   updateResumeButton();
-  const title=status==="retired"?"スコアアタックをリタイアしました":status==="exhausted"?"体力切れでゲームオーバー":"スコアアタック終了！";
-  const label=status==="retired"?"RETIRED":status==="exhausted"?"GAME OVER":"TIME UP";
-  const explanation=status==="retired"?"旅行記録には保存しました。ランキングには登録されません。":status==="exhausted"?"体力が0になったため、旅行は強制終了しました。":"設定した旅行日数が終了しました。";
+  const title=status==="retired"?"スコアアタックをリタイアしました":status==="exhausted"?"体力切れでゲームオーバー":status==="bankrupt"?"所持金切れでゲームオーバー":"スコアアタック終了！";
+  const label=status==="retired"?"RETIRED":status==="exhausted"||status==="bankrupt"?"GAME OVER":"TIME UP";
+  const explanation=status==="retired"?"旅行記録には保存しました。ランキングには登録されません。":status==="exhausted"?"体力が0になったため、旅行は強制終了しました。":status==="bankrupt"?"所持金が0円になったため、旅行は強制終了しました。":"設定した旅行日数が終了しました。";
   const missionRows=record.missionHistory.map(item=>'<li>'+escapeGameText(item.title)+'（+'+Number(item.points||0).toLocaleString("ja-JP")+'pt）</li>').join("");
   setTimeout(()=>{
     renderGameFrame(title,'<div class="game-panel score-result-panel"><span class="mission-tag">'+label+'</span><h2>'+record.score.toLocaleString("ja-JP")+' pt</h2><p>旅行日数：'+record.days+'日</p><p>訪問した観光地：'+record.visitedCount+'か所</p><p>立ち寄った駅・拠点：'+record.visitedStationCount+'か所</p><p>利用した飲食店：'+record.visitedRestaurantCount+'店舗</p><p>達成ミッション：'+record.completedMissionCount+'件</p><p>残金：¥'+record.money.toLocaleString("ja-JP")+'</p><p>'+explanation+'</p>'+(missionRows?'<details><summary>達成したミッション</summary><ul>'+missionRows+'</ul></details>':'')+'<button class="game-main-button" id="score-result-home" type="button">タイトル画面へ</button></div>',"タイトル画面へ",goHome);
