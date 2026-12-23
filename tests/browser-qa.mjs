@@ -31,6 +31,10 @@ const context = await browser.newContext({
   serviceWorkers: "block",
 });
 const page = await context.newPage();
+await page.addInitScript(() => {
+  // Avoid a false registration error when Service Workers are blocked by Playwright.
+  Object.defineProperty(navigator, "serviceWorker", { configurable: true, value: undefined });
+});
 
 page.on("pageerror", error => report.pageErrors.push(error.message));
 page.on("console", message => {
@@ -76,8 +80,8 @@ try {
 
   // Timetable screen
   await page.locator("#open-timetable").click();
-  await page.locator(".game-topbar h1").waitFor({ state: "visible", timeout: 30000 });
-  check("時刻表画面を開ける", await page.locator(".game-topbar h1").innerText().then(v => v.includes("時刻表") || v.toLowerCase().includes("timetable")));
+  await page.locator(".departure-board-title").waitFor({ state: "visible", timeout: 30000 });
+  check("時刻表画面を開ける", await page.locator(".departure-board-title").innerText().then(v => v.includes("発車案内") || v.toLowerCase().includes("departure")));
   await page.locator("#game-back").click();
   await page.locator(".station-hero").waitFor({ state: "visible" });
 
