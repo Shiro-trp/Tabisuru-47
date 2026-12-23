@@ -72,7 +72,7 @@ jobs:
               `- Trigger: ${context.eventName}`,
               "",
               report
-            ].join("\\n");
+            ].join("\n");
             const issues = await github.rest.issues.listForRepo({
               owner: context.repo.owner,
               repo: context.repo.repo,
