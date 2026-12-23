@@ -2938,25 +2938,29 @@ function getNextDeparture(service,fromIndex,nowMinutes,dayEnd=null) {
  }
  return null;
 }
+let trainServiceDisplayEndCache=null;
 function getTrainServiceDisplayEnd(current,services){
  const now=demoGame.minutes,dayStart=Math.floor(now/1440)*1440,todayEnd=dayStart+1500;
  if(!current)return todayEnd;
+ const dateKey=gameDateKey(),seed=demoGame.disruptionSeed;
+ const cached=trainServiceDisplayEndCache;
+ if(cached&&cached.nodeId===current.id&&cached.now===now&&cached.dateKey===dateKey&&cached.seed===seed&&cached.services===services)return cached.value;
  const trains=services.filter(service=>["rail","shinkansen"].includes(serviceMode(service))&&service.stops?.includes(current.id));
- if(!trains.length)return todayEnd;
- let firstToday=Infinity,nextToday=Infinity,nextAny=Infinity;
- trains.forEach(service=>{
-  const from=service.stops.indexOf(current.id);
-  if(from<0||from>=service.stops.length-1)return;
-  const first=getNextDeparture(service,from,dayStart,todayEnd);
-  if(first)firstToday=Math.min(firstToday,first.departure);
-  const today=getNextDeparture(service,from,now,todayEnd);
-  if(today)nextToday=Math.min(nextToday,today.departure);
-  const any=getNextDeparture(service,from,now);
-  if(any)nextAny=Math.min(nextAny,any.departure);
- });
- if(nextToday!==Infinity)return todayEnd;
- if(nextAny!==Infinity&&nextAny-now<=60)return now+60+1;
- return todayEnd;
+ let value=todayEnd;
+ if(trains.length){
+  let nextToday=Infinity,nextAny=Infinity;
+  trains.forEach(service=>{
+   const from=service.stops.indexOf(current.id);
+   if(from<0||from>=service.stops.length-1)return;
+   const today=getNextDeparture(service,from,now,todayEnd);
+   if(today)nextToday=Math.min(nextToday,today.departure);
+   const any=getNextDeparture(service,from,now);
+   if(any)nextAny=Math.min(nextAny,any.departure);
+  });
+  if(nextToday===Infinity&&nextAny!==Infinity&&nextAny-now<=60)value=now+61;
+ }
+ trainServiceDisplayEndCache={nodeId:current.id,now,dateKey,seed,services,value};
+ return value;
 }
 function getTransportServiceDisplayEnd(current,services,service){
  const mode=serviceMode(service);
@@ -2964,25 +2968,33 @@ function getTransportServiceDisplayEnd(current,services,service){
  return Math.floor(demoGame.minutes/1440)*1440+1500;
 }
 
+let trainServiceClosedTodayCache=null;
 function isTrainServiceClosedToday(current,services){
  if(!current)return false;
- const trains=services.filter(service=>["rail","shinkansen"].includes(serviceMode(service))&&service.stops?.includes(current.id));
- if(!trains.length)return false;
  const now=demoGame.minutes,dayStart=Math.floor(now/1440)*1440,todayEnd=dayStart+1500;
- let firstToday=Infinity,nextToday=Infinity,nextAny=Infinity;
- trains.forEach(service=>{
-  const from=service.stops.indexOf(current.id);
-  if(from<0||from>=service.stops.length-1)return;
-  const first=getNextDeparture(service,from,dayStart,todayEnd);
-  if(first)firstToday=Math.min(firstToday,first.departure);
-  const today=getNextDeparture(service,from,now,todayEnd);
-  if(today)nextToday=Math.min(nextToday,today.departure);
-  const any=getNextDeparture(service,from,now);
-  if(any)nextAny=Math.min(nextAny,any.departure);
- });
- if(firstToday!==Infinity&&now<firstToday-60)return true;
- if(nextToday!==Infinity)return false;
- return !Number.isFinite(nextAny)||nextAny-now>60;
+ const dateKey=gameDateKey(),seed=demoGame.disruptionSeed;
+ const cached=trainServiceClosedTodayCache;
+ if(cached&&cached.nodeId===current.id&&cached.now===now&&cached.dateKey===dateKey&&cached.seed===seed&&cached.services===services)return cached.value;
+ const trains=services.filter(service=>["rail","shinkansen"].includes(serviceMode(service))&&service.stops?.includes(current.id));
+ let value=false;
+ if(trains.length){
+  let firstToday=Infinity,nextToday=Infinity,nextAny=Infinity;
+  trains.forEach(service=>{
+   const from=service.stops.indexOf(current.id);
+   if(from<0||from>=service.stops.length-1)return;
+   const first=getNextDeparture(service,from,dayStart,todayEnd);
+   if(first)firstToday=Math.min(firstToday,first.departure);
+   const today=getNextDeparture(service,from,now,todayEnd);
+   if(today)nextToday=Math.min(nextToday,today.departure);
+   const any=getNextDeparture(service,from,now);
+   if(any)nextAny=Math.min(nextAny,any.departure);
+  });
+  if(firstToday!==Infinity&&now<firstToday-60)value=true;
+  else if(nextToday!==Infinity)value=false;
+  else value=!Number.isFinite(nextAny)||nextAny-now>60;
+ }
+ trainServiceClosedTodayCache={nodeId:current.id,now,dateKey,seed,services,value};
+ return value;
 }
 function getCurrentNode() {
   return transportNodes.find(node=>node.id===demoGame.station.id)
