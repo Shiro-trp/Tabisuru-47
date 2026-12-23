@@ -26,6 +26,9 @@ const context = await browser.newContext({
   viewport: { width: 390, height: 844 },
   deviceScaleFactor: 1,
   reducedMotion: "reduce",
+  // The app registers a service worker that may reload the page on first control.
+  // Browser QA validates the app UI itself, so keep the test context deterministic.
+  serviceWorkers: "block",
 });
 const page = await context.newPage();
 
