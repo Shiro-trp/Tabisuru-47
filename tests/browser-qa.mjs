@@ -217,6 +217,9 @@ async function runSession(browser, config) {
         }
       }
       if (!moved) throw new Error("交通機関の選択後に拠点変更を確認できません");
+      if (config.requiredMode && sessionReport.transportMode !== config.requiredMode) {
+        throw new Error("指定交通機関 " + config.requiredMode + " での移動を確認できませんでした。実際の移動: " + (sessionReport.transportMode || "なし"));
+      }
     });
 
     await step("全国天気と地方・都道府県表示", async () => {
@@ -343,6 +346,7 @@ fs.writeFileSync(path.join(outputDir, "browser-qa.md"), [
   ...(report.repairs.length ? report.repairs.map(item => "- " + item) : ["- この実行ではゲーム本体の自動修正は行っていません。"]),
 ].join("\n"));
 
-if (report.summary.failed > 0 || report.summary.errors > 0 || report.summary.pageErrors > 0 || report.summary.consoleErrors > 0 || report.summary.failedRequests > 0 || report.summary.sessions !== 3) {
+const expectedSessionCount = 4;
+if (report.summary.failed > 0 || report.summary.errors > 0 || report.summary.pageErrors > 0 || report.summary.consoleErrors > 0 || report.summary.failedRequests > 0 || report.summary.sessions !== expectedSessionCount) {
   process.exitCode = 1;
 }
