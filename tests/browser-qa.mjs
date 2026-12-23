@@ -130,7 +130,7 @@ try {
   await page.locator("#go-town").click();
   await page.locator(".game-topbar h1").waitFor({ state: "visible", timeout: 30000 });
   check("街の画面を開ける", await page.locator(".game-topbar h1").count() === 1);
-  await page.locator("#game-back").click();
+  await page.locator("#town-to-station").click();
   await page.locator(".station-hero").waitFor({ state: "visible" });
 
   await page.locator("#open-souvenir-collection").click();
