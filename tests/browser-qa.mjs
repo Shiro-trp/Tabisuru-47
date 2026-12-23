@@ -196,10 +196,8 @@ try {
     await page.locator(".game-topbar h1, .game-panel").first().waitFor({ state: "visible", timeout: 20000 });
     check("宿泊施設の基本画面を開ける",
       await page.locator("text=チェックイン").count() > 0 || await page.locator("text=宿泊").count() > 0);
-    const returnButton = page.locator("#game-back");
-    if (await returnButton.count()) await returnButton.click();
-    else await page.locator("#town-to-station").click().catch(() => {});
-    await page.locator("#town-to-station").waitFor({ state: "visible", timeout: 15000 }).catch(() => {});
+    await page.locator("#place-back").click();
+    await lodgingCard.waitFor({ state: "visible", timeout: 15000 });
   } else {
     check("宿泊施設の基本画面を開ける", false, "この拠点に宿泊施設がありません");
   }
