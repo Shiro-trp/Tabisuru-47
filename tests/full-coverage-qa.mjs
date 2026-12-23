@@ -5,7 +5,7 @@ import path from "node:path";
 const BASE_URL = process.env.BASE_URL || "http://127.0.0.1:4173";
 const RESULTS = path.resolve("test-results");
 const MODE_TIMEOUT_MS = Number(process.env.MODE_TIMEOUT_MS || 12 * 60 * 1000);
-const MAX_PATH_DEPTH = 9;
+const MAX_PATH_DEPTH = 15;
 const EXCLUDED = /競馬|競輪|競艇|オートレース|宝くじ|馬券|賭け|賭博|ギャンブル|カジノ|betting|gambling|casino|lottery|wager|horse.?racing|prediction.?market/i;
 const DESTRUCTIVE = /リタイア|旅を終了|旅行を終了|タイトル画面へ|タイトルへ戻る|終了する|delete|reset|retire|quit|end trip/i;
 
@@ -81,8 +81,14 @@ async function checkTitleMenus(browser) {
           for (const selector of ["#bgm-volume", "#se-volume"]) {
             const input = page.locator(selector);
             if (await input.count()) {
-              await input.fill("0");
-              await input.fill("7");
+              await input.evaluate(node => {
+                node.value = "0";
+                node.dispatchEvent(new Event("input", { bubbles: true }));
+                node.dispatchEvent(new Event("change", { bubbles: true }));
+                node.value = "7";
+                node.dispatchEvent(new Event("input", { bubbles: true }));
+                node.dispatchEvent(new Event("change", { bubbles: true }));
+              });
             }
           }
           const language = page.locator("#language-select");
@@ -99,6 +105,7 @@ async function checkTitleMenus(browser) {
           ? page.locator('[id="' + item.id + '"]')
           : page.locator("#title-screen button:visible").nth(item.index);
         await clickAndSettle(locator, page);
+        await page.locator("#sub-content h1, #sub-content h2, #sub-content .game-panel").first().waitFor({ state: "visible", timeout: 10000 });
         const activeText = await page.locator("#sub-content").innerText().catch(() => "");
         if (!visibleText(activeText)) throw new Error("menu did not render content");
         report.titleMenus.push({ control: item, status: "passed", screen: safeLabel(activeText.slice(0, 120)) });
@@ -274,6 +281,7 @@ async function exploreMode(browser, mode) {
     const visitedScreens = new Set();
     const visitedPaths = new Set();
     let executed = 0;
+    let depthLimitHit = false;
 
     while (queue.length && Date.now() < deadline) {
       const item = queue.shift();
@@ -332,6 +340,7 @@ async function exploreMode(browser, mode) {
           continue;
         }
         if (item.depth >= MAX_PATH_DEPTH) {
+          depthLimitHit = true;
           modeReport.skipped.push({ screen: safeLabel(screen.title), control: descriptor, reason: "maximum navigation depth safety limit" });
           continue;
         }
@@ -369,8 +378,9 @@ async function exploreMode(browser, mode) {
       log("[" + mode + "] screens=" + visitedScreens.size + " controls=" + executed + " queue=" + queue.length);
     }
 
-    modeReport.coverageComplete = queue.length === 0;
+    modeReport.coverageComplete = queue.length === 0 && !depthLimitHit;
     modeReport.unvisitedPaths = queue.length;
+    modeReport.depthLimitHit = depthLimitHit;
     modeReport.status = modeReport.coverageComplete ? "coverage-complete" : "incomplete-time-budget";
     modeReport.finishedAt = new Date().toISOString();
 
