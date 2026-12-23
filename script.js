@@ -2945,7 +2945,7 @@ function getTrainServiceDisplayEnd(current,services){
  const dateKey=gameDateKey(),seed=demoGame.disruptionSeed;
  const cached=trainServiceDisplayEndCache;
  if(cached&&cached.nodeId===current.id&&cached.now===now&&cached.dateKey===dateKey&&cached.seed===seed&&cached.services===services)return cached.value;
- const trains=services.filter(service=>["rail","shinkansen"].includes(serviceMode(service))&&service.stops?.includes(current.id));
+ const trains=getTimetableServicesForNode(current.id).filter(service=>["rail","shinkansen"].includes(serviceMode(service)));
  let value=todayEnd;
  if(trains.length){
   let nextToday=Infinity,nextAny=Infinity;
@@ -3663,10 +3663,14 @@ function getDisruptionStatusLabel(disruption,english=false,service=null,dateKey=
  const maximum=getMaximumServiceDelayMinutes(disruption,service||disruption.service,dateKey)||Number(disruption.delayMinutes)||0;
  return english?"Delayed · max "+maximum+" min":"最大"+maximum+"分遅延";
 }
+let transportDisruptionsForNodeCache=null;
 function getTransportDisruptionsForNode(node=getCurrentNode()){
  if(!node)return [];
+ const services=getTimetableServicesForNode(node.id),now=demoGame.minutes,dateKey=gameDateKey(),seed=demoGame.disruptionSeed;
+ const cached=transportDisruptionsForNodeCache;
+ if(cached&&cached.nodeId===node.id&&cached.now===now&&cached.dateKey===dateKey&&cached.seed===seed&&cached.services===services)return cached.value.slice();
  const unique=new Map();
- getTimetableServices().filter(service=>service.stops?.includes(node.id)).forEach(service=>{
+ services.forEach(service=>{
   const key=service.routeId||service.id,disruption=getServiceDisruption(service);if(!disruption)return;
   const affected=Array.isArray(disruption.affectedSegmentKeys)?disruption.affectedSegmentKeys:[];
   if(affected.length){
@@ -3682,7 +3686,9 @@ function getTransportDisruptionsForNode(node=getCurrentNode()){
   const routeName=getTransportRouteById(service.routeId)?.name||service.name;
   unique.set(key,{...disruption,service,routeName,mode:serviceMode(service)});
  });
- return [...unique.values()].sort((a,b)=>a.routeName.localeCompare(b.routeName,"ja"));
+ const value=[...unique.values()].sort((a,b)=>a.routeName.localeCompare(b.routeName,"ja"));
+ transportDisruptionsForNodeCache={nodeId:node.id,now,dateKey,seed,services,value};
+ return value.slice();
 }
 function getNationalTransportDisruptions(){
  const unique=new Map();
@@ -3759,9 +3765,23 @@ function recordCurrentEnvironmentEvents(node){
  return changed;
 }
 let timetableServicesCache=null;
+let timetableServicesByStopCache=null;
 function getTimetableServices() {
   if(!timetableServicesCache)timetableServicesCache=transportServices.flatMap(splitLongLocalService);
   return timetableServicesCache;
+}
+// Build a stop index once so hub screens only inspect services that actually call here.
+function getTimetableServicesForNode(nodeId){
+ const services=getTimetableServices();
+ if(!timetableServicesByStopCache||timetableServicesByStopCache.services!==services){
+  const byStop=new Map();
+  services.forEach(service=>(service.stops||[]).forEach(id=>{
+   if(!byStop.has(id))byStop.set(id,[]);
+   byStop.get(id).push(service);
+  }));
+  timetableServicesByStopCache={services,byStop};
+ }
+ return timetableServicesByStopCache.byStop.get(nodeId)||[];
 }
 function getAvailableRouteGroups() {
  const current=getCurrentNode();if(!current)return [];
@@ -3787,20 +3807,24 @@ function journeyStopNames(journey) {
     .map(id=>transportNodes.find(node=>node.id===id)?.name||id);
 }
 function transportModeIcon(type){return ({rail:"train",shinkansen:"train",bus:"bus",ferry:"ship",flight:"plane"})[type]||"train";}
+let stationTransportModesCache=null;
 function getStationTransportModes(){
  const n=getCurrentNode();if(!n)return [];
- const services=getTimetableServices();
- return [...new Set(services.filter(s=>s.stops?.includes(n.id)).map(serviceMode).filter(t=>["rail","shinkansen","bus","ferry","flight","walk"].includes(t)))].filter(mode=>
-  services.some(service=>{
-   if(serviceMode(service)!==mode)return false;
-   const fromIndex=service.stops.indexOf(n.id);
-   const serviceDayEnd=getTransportServiceDisplayEnd(n,services,service);
-   return fromIndex>=0&&fromIndex<service.stops.length-1&&(
-    !!getNextDeparture(service,fromIndex,demoGame.minutes,serviceDayEnd)||
-    getServiceDisruption(service)?.status==="suspended"
-   );
-  })
- );
+ const services=getTimetableServicesForNode(n.id),now=demoGame.minutes,dateKey=gameDateKey(),seed=demoGame.disruptionSeed;
+ const cached=stationTransportModesCache;
+ if(cached&&cached.nodeId===n.id&&cached.now===now&&cached.dateKey===dateKey&&cached.seed===seed&&cached.services===services)return cached.value.slice();
+ const modes=new Set();
+ services.forEach(service=>{
+  const mode=serviceMode(service);
+  if(!["rail","shinkansen","bus","ferry","flight","walk"].includes(mode))return;
+  const fromIndex=service.stops.indexOf(n.id);
+  if(fromIndex<0||fromIndex>=service.stops.length-1)return;
+  const serviceDayEnd=getTransportServiceDisplayEnd(n,getTimetableServices(),service);
+  if(getNextDeparture(service,fromIndex,now,serviceDayEnd)||getServiceDisruption(service)?.status==="suspended")modes.add(mode);
+ });
+ const value=[...modes];
+ stationTransportModesCache={nodeId:n.id,now,dateKey,seed,services,value};
+ return value.slice();
 }
 function renderBoardingScreen(selectedMode=null){
  const modes=getStationTransportModes(),buttons=modes.map(type=>'<button class="transport-mode-choice '+(selectedMode===type?'is-selected':'')+'" data-transport-mode="'+type+'">'+gameIcon(transportModeIcon(type),24)+'<strong>'+serviceModeLabel(type)+'</strong></button>').join("");
