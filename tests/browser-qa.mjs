@@ -120,6 +120,7 @@ try {
   check("ブラウザの致命的な読み込み失敗がない", report.failedRequests.length === 0, JSON.stringify(report.failedRequests));
 } catch (error) {
   report.fatalError = error?.stack || String(error);
+  await page.screenshot({ path: path.join(outputDir, "failure.png"), fullPage: true }).catch(() => {});
   console.error(report.fatalError);
   process.exitCode = 1;
 } finally {
