@@ -5217,4 +5217,21 @@ document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "hidden") saveCurrentTrip();
 });
 
-// Browser back navigation uses the browser's default behavior.
+/* Prevent accidental browser-back navigation */
+(function setupBackNavigationGuard() {
+  history.pushState({ tabisuruGuard: true }, "", location.href);
+
+  window.addEventListener("popstate", () => {
+    if (!subScreen.hidden) {
+      // Keep the current game/setup screen open. Returning to the title
+      // must be an intentional action through the in-game menu.
+      history.pushState({ tabisuruGuard: true }, "", location.href);
+      return;
+    }
+
+    const leavePage = window.confirm("「旅する47」を終了してページを離れますか？");
+    if (!leavePage) {
+      history.pushState({ tabisuruGuard: true }, "", location.href);
+    }
+  });
+})();
