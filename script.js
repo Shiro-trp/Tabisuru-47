@@ -1826,7 +1826,6 @@ function advanceGame(minutes,travel={}) {
   const directStaminaRecovery=Math.max(0,Number(travel.staminaRecovery)||0);
   if(directStaminaRecovery>0)demoGame.stamina=Math.min(getStaminaMax(),demoGame.stamina+directStaminaRecovery);
   if(demoGame.stamina<=0){triggerStaminaGameOver();return;}
-  if(demoGame.money<=0)triggerMoneyGameOver();
 }
 function triggerStaminaGameOver(){
   if(!tripInProgress||demoGame.gameOver)return;
