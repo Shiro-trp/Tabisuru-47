@@ -1842,21 +1842,11 @@ function triggerStaminaGameOver(){
 
 // The full async startNewTrip above initializes the selected starting node.
 function renderGameFrame(title, body, backLabel="駅に戻る", backAction=renderStationScreen) {
-  const backControl=title==="移動中"?"":'<button class="game-back-button" id="game-back" data-game-back="true" type="button">'+gameIcon("back",17)+escapeGameText(backLabel)+'</button>';
+  const backControl=title==="移動中"?"":'<button class="game-back-button" id="game-back" type="button">'+gameIcon("back",17)+escapeGameText(backLabel)+'</button>';
   showSubScreen('<div class="game-topbar"><div class="game-topbar-title"><span class="game-eyebrow">TABISURU 47 · '+escapeGameText(title)+'</span><h1>'+escapeGameText(title)+'</h1></div><div class="game-topbar-actions">'+backControl+'<div class="game-clock">'+gameIcon("clock",17)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div>'+body);
-}
-// Delegate the back action from the persistent document so screen replacement
-// and asynchronous translation cannot detach its click handler.
-if(!document.documentElement.dataset.gameBackHandler){
-  document.documentElement.dataset.gameBackHandler="true";
-  document.addEventListener("click",event=>{
-    const back=event.target.closest("#sub-content [data-game-back='true']");
-    if(!back)return;
+  $("#game-back")?.addEventListener("click",event=>{
     event.preventDefault();
-    event.stopPropagation();
-    const title=back.closest(".game-topbar")?.querySelector("h1")?.textContent||"";
-    if(title==="移動の確認")renderTimetable();
-    else renderStationScreen();
+    backAction();
   });
 }
 function getTravelVehicleImage(mode) {
