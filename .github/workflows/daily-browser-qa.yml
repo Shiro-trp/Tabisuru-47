@@ -63,8 +63,8 @@ jobs:
         run: |
           mkdir -p test-results
           {
-            printf '%s\\n' '# 旅する47 修正・変更内容レポート' ''
-            printf '%s\\n' "- Commit: ${GITHUB_SHA}" "- Message: $(git log -1 --pretty=%s)" ''
+            printf '%s\n' '# 旅する47 修正・変更内容レポート' ''
+            printf '%s\n' "- Commit: ${GITHUB_SHA}" "- Message: $(git log -1 --pretty=%s)" ''
             echo '## Changed files'
             git diff --name-status HEAD^ HEAD || git show --format= --name-status HEAD
             echo
