@@ -84,6 +84,12 @@ try {
   await page.locator(".station-hero").waitFor({ state: "visible", timeout: 60000 });
   check("フリーモードで旅行を開始できる", await page.locator("#open-boarding").count() === 1);
   check("拠点名と天気が表示される", await page.locator("#open-national-weather-name").innerText().then(v => v.trim().length > 0));
+  // Randomly awarded stamp notices are legitimate modal UI; dismiss them before continuing.
+  const stampNotice = page.locator("#stamp-notice-overlay");
+  if (await stampNotice.isVisible().catch(() => false)) {
+    await page.locator("#stamp-notice-close").click();
+    await stampNotice.waitFor({ state: "hidden" });
+  }
 
   // Timetable screen
   await page.locator("#open-timetable").click();
