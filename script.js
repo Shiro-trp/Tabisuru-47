@@ -3612,7 +3612,6 @@ function getRunDelayMinutes(disruption,stopIndex,service=null,runId="",dateKey=g
   if(transportRunDelayCache.size>100000)transportRunDelayCache.delete(transportRunDelayCache.keys().next().value);
   return value;
  };
- const serviceKey=service?.id||service?.routeId||disruption?.routeId||"service";
  const variation=stableGameHash(ensureDisruptionSeed()+"|"+dateKey+"|"+serviceKey+"|"+String(runId||"default")+"|train-delay")%21-10;
  const trainDelay=Math.max(5,Math.min(60,Math.round((initial+variation)/5)*5));
  const affected=Array.isArray(disruption?.affectedSegmentKeys)?disruption.affectedSegmentKeys:[];
