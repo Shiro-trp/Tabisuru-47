@@ -340,6 +340,27 @@ async function playUntilTerminal(page, mode, deadline = Date.now() + PLAYTHROUGH
             }
           }
         }
+        if (mode === "flag") {
+          const flagTargetIndex = await page.evaluate(() => {
+            try {
+              const saved = JSON.parse(localStorage.getItem("tabisuru-current-trip-v1") || "null");
+              const game = saved?.game || {};
+              const completed = new Set(game.flagCompletedTargets || []);
+              const target = (game.flagTargets || []).find(item => !completed.has(item.id));
+              if (!target) return -1;
+              return getTownPlaces().findIndex(place => place.id === target.id);
+            } catch (_) { return -1; }
+          });
+          if (flagTargetIndex >= 0) {
+            const targetButton = page.locator('[data-visit="' + flagTargetIndex + '"]');
+            if (await targetButton.isVisible().catch(() => false) && await targetButton.isEnabled()) {
+              await targetButton.click();
+              actions.push("open-flag-target");
+              stalled = 0;
+              continue;
+            }
+          }
+        }
         const safeIndex = await page.locator('.place-card[data-place-category="観光地"] [data-visit]:not([disabled])').evaluateAll(nodes =>
           nodes.findIndex(node => !/競馬|競輪|競艇|宝くじ|賭け|賭博|ギャンブル|カジノ|lottery|casino|gambling|betting/i.test(node.closest(".place-card")?.innerText || ""))
         );
