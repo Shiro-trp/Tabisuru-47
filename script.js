@@ -4087,36 +4087,65 @@ function addTransportMarkers(map, selectedPrefecture=null, onNodeSelect=null) {
   const minGap=7.5;
   const maxShift=8;
   const nodes=transportNodes.filter(node=>Number.isFinite(node.lat)&&Number.isFinite(node.lon)&&(!selectedPrefecture||node.prefecture===selectedPrefecture));
+  // Cache each prefecture's SVG paths and bounds once instead of querying the DOM
+  // and forcing getBBox() for every transport hub.
+  const pathsByPrefecture=new Map();
+  map.querySelectorAll("[data-prefecture]").forEach(path=>{
+    const key=path.dataset.prefecture;
+    if(!pathsByPrefecture.has(key))pathsByPrefecture.set(key,[]);
+    pathsByPrefecture.get(key).push({
+      path,
+      minLon:Number(path.dataset.minLon),maxLon:Number(path.dataset.maxLon),
+      minLat:Number(path.dataset.minLat),maxLat:Number(path.dataset.maxLat),
+      bounds:path.getBBox()
+    });
+  });
   const points=[];
   nodes.forEach(node=>{
-    const paths=[...map.querySelectorAll('[data-prefecture="'+node.prefecture+'"]')];
-    const path=paths.find(candidate=>{
-      const minLon=Number(candidate.dataset.minLon),maxLon=Number(candidate.dataset.maxLon),minLat=Number(candidate.dataset.minLat),maxLat=Number(candidate.dataset.maxLat);
-      return [minLon,maxLon,minLat,maxLat].every(Number.isFinite)&&node.lon>=minLon&&node.lon<=maxLon&&node.lat>=minLat&&node.lat<=maxLat;
-    })||paths[0];
-    if(!path||path.classList.contains("is-hidden"))return;
-    const minLon=Number(path.dataset.minLon),maxLon=Number(path.dataset.maxLon),minLat=Number(path.dataset.minLat),maxLat=Number(path.dataset.maxLat);
+    const paths=pathsByPrefecture.get(node.prefecture)||[];
+    const entry=paths.find(candidate=>
+      [candidate.minLon,candidate.maxLon,candidate.minLat,candidate.maxLat].every(Number.isFinite)&&
+      node.lon>=candidate.minLon&&node.lon<=candidate.maxLon&&node.lat>=candidate.minLat&&node.lat<=candidate.maxLat
+    )||paths[0];
+    if(!entry||entry.path.classList.contains("is-hidden"))return;
+    const {minLon,maxLon,minLat,maxLat,bounds}=entry;
     if(![minLon,maxLon,minLat,maxLat].every(Number.isFinite)||maxLon===minLon||maxLat===minLat)return;
-    const bounds=path.getBBox();
     const x=bounds.x+(node.lon-minLon)/(maxLon-minLon)*bounds.width;
     const y=bounds.y+(maxLat-node.lat)/(maxLat-minLat)*bounds.height;
     points.push({node,x,y,baseX:x*scale,baseY:y*scale,px:x*scale,py:y*scale});
   });
 
-  // Move only overlapping markers, keeping every adjustment close to its true map position.
+  // Spatial buckets preserve the original pair order while avoiding comparisons
+  // between markers that cannot overlap. This keeps the 36-pass layout stable
+  // but reduces the work from all-pairs to nearby markers only.
+  const forces=points.map(()=>({x:0,y:0}));
   for(let pass=0;pass<36;pass++){
-    const forces=points.map(()=>({x:0,y:0}));
-    for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++){
-      const a=points[i],b=points[j],dx=b.px-a.px,dy=b.py-a.py;
-      let distance=Math.hypot(dx,dy);
-      if(distance>=minGap)continue;
-      if(distance<.01){distance=.01;}
-      const angle=distance===.01?((i*37+j*19)%360)*Math.PI/180:0;
-      const ux=distance===.01?Math.cos(angle):dx/distance;
-      const uy=distance===.01?Math.sin(angle):dy/distance;
-      const push=(minGap-distance)*.24;
-      forces[i].x-=ux*push;forces[i].y-=uy*push;
-      forces[j].x+=ux*push;forces[j].y+=uy*push;
+    const buckets=new Map();
+    points.forEach((point,index)=>{
+      const cellX=Math.floor(point.px/minGap),cellY=Math.floor(point.py/minGap),key=cellX+","+cellY;
+      if(!buckets.has(key))buckets.set(key,[]);
+      buckets.get(key).push(index);
+      forces[index].x=0;forces[index].y=0;
+    });
+    for(let i=0;i<points.length;i++){
+      const a=points[i],cellX=Math.floor(a.px/minGap),cellY=Math.floor(a.py/minGap),candidates=[];
+      for(let offsetX=-1;offsetX<=1;offsetX++)for(let offsetY=-1;offsetY<=1;offsetY++){
+        const nearby=buckets.get((cellX+offsetX)+","+(cellY+offsetY));
+        if(nearby)for(const j of nearby)if(j>i)candidates.push(j);
+      }
+      candidates.sort((a,b)=>a-b);
+      for(const j of candidates){
+        const b=points[j],dx=b.px-a.px,dy=b.py-a.py;
+        let distance=Math.hypot(dx,dy);
+        if(distance>=minGap)continue;
+        if(distance<.01){distance=.01;}
+        const angle=distance===.01?((i*37+j*19)%360)*Math.PI/180:0;
+        const ux=distance===.01?Math.cos(angle):dx/distance;
+        const uy=distance===.01?Math.sin(angle):dy/distance;
+        const push=(minGap-distance)*.24;
+        forces[i].x-=ux*push;forces[i].y-=uy*push;
+        forces[j].x+=ux*push;forces[j].y+=uy*push;
+      }
     }
     points.forEach((point,index)=>{
       let x=point.px+forces[index].x,y=point.py+forces[index].y;
@@ -4316,23 +4345,29 @@ function loadPrefectureSvg(containerId, selectedPrefecture=null, onSelect=null, 
     .catch(error=>{container.textContent=error.message;});
 }
 
+const transportMapPointCache=new WeakMap();
 function transportMapPoint(map,node){
  if(!node||!Number.isFinite(Number(node.lon))||!Number.isFinite(Number(node.lat)))return null;
- const lon=Number(node.lon),lat=Number(node.lat);
- const path=[...map.querySelectorAll('[data-prefecture="'+node.prefecture+'"]')].find(p=>lon>=Number(p.dataset.minLon)&&lon<=Number(p.dataset.maxLon)&&lat>=Number(p.dataset.minLat)&&lat<=Number(p.dataset.maxLat));
- if(!path)return null;
- const b=path.getBBox(),x0=Number(path.dataset.minLon),x1=Number(path.dataset.maxLon),y0=Number(path.dataset.minLat),y1=Number(path.dataset.maxLat);
- if(![x0,x1,y0,y1,b.x,b.y,b.width,b.height].every(Number.isFinite)||x1===x0||y1===y0||b.width<=0||b.height<=0)return null;
- const tx=(lon-x0)/(x1-x0),ty=(y1-lat)/(y1-y0);
- // Do not extrapolate stations beyond the geographic bounds of their prefecture.
- // Extrapolated points can create long stray lines toward a map corner.
- if(tx<0||tx>1||ty<0||ty>1)return null;
- const point={x:b.x+tx*b.width,y:b.y+ty*b.height};
- if(!Number.isFinite(point.x)||!Number.isFinite(point.y))return null;
- // A prefecture detail map may contain hidden neighboring prefecture shapes.
- // Ignore far-off points so a neighboring route cannot draw a stray line to a corner.
- const view=map.viewBox.baseVal;
- const marginX=view.width*.35,marginY=view.height*.35;
+ let cache=transportMapPointCache.get(map);
+ if(!cache){cache=new Map();transportMapPointCache.set(map,cache);}
+ let point=cache.get(node.id);
+ if(!point){
+  const lon=Number(node.lon),lat=Number(node.lat);
+  const path=[...map.querySelectorAll('[data-prefecture="'+node.prefecture+'"]')].find(p=>lon>=Number(p.dataset.minLon)&&lon<=Number(p.dataset.maxLon)&&lat>=Number(p.dataset.minLat)&&lat<=Number(p.dataset.maxLat));
+  if(!path){cache.set(node.id,null);return null;}
+  const b=path.getBBox(),x0=Number(path.dataset.minLon),x1=Number(path.dataset.maxLon),y0=Number(path.dataset.minLat),y1=Number(path.dataset.maxLat);
+  if(![x0,x1,y0,y1,b.x,b.y,b.width,b.height].every(Number.isFinite)||x1===x0||y1===y0||b.width<=0||b.height<=0){cache.set(node.id,null);return null;}
+  const tx=(lon-x0)/(x1-x0),ty=(y1-lat)/(y1-y0);
+  // Do not extrapolate stations beyond the geographic bounds of their prefecture.
+  if(tx<0||tx>1||ty<0||ty>1){cache.set(node.id,null);return null;}
+  point={x:b.x+tx*b.width,y:b.y+ty*b.height};
+  if(!Number.isFinite(point.x)||!Number.isFinite(point.y)){cache.set(node.id,null);return null;}
+  cache.set(node.id,point);
+ }
+ if(!point)return null;
+ // Apply the current viewBox margin on every call; the cached SVG coordinate itself
+ // remains valid when the user zooms or pans the same map.
+ const view=map.viewBox.baseVal,marginX=view.width*.35,marginY=view.height*.35;
  if(point.x<view.x-marginX||point.x>view.x+view.width+marginX||point.y<view.y-marginY||point.y>view.y+view.height+marginY)return null;
  return point;
 }
