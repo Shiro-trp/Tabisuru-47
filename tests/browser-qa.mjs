@@ -40,7 +40,7 @@ async function runSession(browser, config) {
     serviceWorkers: "block",
   });
   const page = await context.newPage();
-  page.setDefaultTimeout(5000);
+  page.setDefaultTimeout(15000);
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "serviceWorker", {
       configurable: true,

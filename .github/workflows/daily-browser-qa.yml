@@ -6,6 +6,14 @@ on:
   schedule:
     # 06:00 JST every day
     - cron: "0 21 * * *"
+  pull_request:
+    paths:
+      - "tests/**"
+      - ".github/workflows/daily-browser-qa.yml"
+      - "index.html"
+      - "script.js"
+      - "score-attack.js"
+      - "style.css"
   workflow_dispatch:
 
 permissions:
@@ -19,7 +27,7 @@ concurrency:
 jobs:
   browser-qa:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -53,10 +61,16 @@ jobs:
           cat /tmp/tabisuru-http.log
           exit 1
 
-      - name: Run browser playthrough
+      - name: Run existing browser smoke test
         run: node tests/browser-qa.mjs
         env:
           BASE_URL: http://127.0.0.1:4173
+
+      - name: Run all-mode interactive feature coverage
+        run: node tests/full-coverage-qa.mjs
+        env:
+          BASE_URL: http://127.0.0.1:4173
+          MODE_TIMEOUT_MS: 420000
 
       - name: Generate human-readable change report
         if: always()
@@ -88,6 +102,10 @@ jobs:
             const report = fs.existsSync(reportPath)
               ? fs.readFileSync(reportPath, "utf8")
               : "Browser QA did not produce a report. Check the workflow logs.";
+            const fullCoveragePath = "test-results/full-coverage-qa.md";
+            const fullCoverage = fs.existsSync(fullCoveragePath)
+              ? fs.readFileSync(fullCoveragePath, "utf8")
+              : "Full interactive coverage did not produce a report. Check the workflow logs.";
             const title = "Automated Browser QA Report";
             const runUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
             const changePath = "test-results/change-report.md";
@@ -100,6 +118,8 @@ jobs:
               `- Trigger: ${context.eventName}`,
               "",
               report,
+              "",
+              fullCoverage,
               "",
               changeReport
             ].join("\n");
