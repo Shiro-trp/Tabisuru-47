@@ -276,6 +276,20 @@ async function exploreMode(browser, mode) {
     const started = await startMode(page, mode);
     const baseline = started.storage;
     modeReport.setupControls = started.setupReport;
+    await page.locator("#back-home").click();
+    await page.locator("#game-menu-dialog").waitFor({ state: "visible", timeout: 5000 });
+    if (mode === "free" && await page.locator("#free-trip-end").isVisible().catch(() => false)) {
+      await page.locator("#free-trip-end").click();
+      modeReport.skipped.push({ control: "free-trip-end", reason: "confirmation is intentionally cancelled to preserve the isolated playthrough" });
+    }
+    await page.locator("#back-home").click();
+    await page.locator("#game-menu-dialog").waitFor({ state: "visible", timeout: 5000 });
+    await page.locator("#game-menu-return").click();
+    modeReport.skipped.push({ control: "game-menu-return", reason: "confirmation is intentionally cancelled to preserve the isolated playthrough" });
+    await page.locator("#back-home").click();
+    await page.locator("#game-menu-dialog").waitFor({ state: "visible", timeout: 5000 });
+    await page.locator("#game-menu-close").click();
+    modeReport.gameMenu = "opened, confirmation cancelled, close tested";
     const deadline = Date.now() + MODE_TIMEOUT_MS;
     const queue = [{ path: [], depth: 0 }];
     const visitedScreens = new Set();
