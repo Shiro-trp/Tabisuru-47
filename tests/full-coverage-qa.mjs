@@ -687,7 +687,8 @@ async function main() {
     failedRequests: report.failedRequests.length,
     errors: report.errors.length,
     incompleteModes: report.modes.filter(mode => mode.coverageComplete !== true || mode.repeatStatus !== "repeated").map(mode => mode.mode),
-    terminalModes: report.modes.map(mode => ({ mode: mode.mode, terminal: mode.terminal, completedTerminalRuns: mode.playthrough?.completedTerminalRuns || 0, restartCount: mode.playthrough?.restartCount || 0 })),\n    completedPlaythroughs: report.modes.reduce((sum, mode) => sum + (mode.playthrough?.completedTerminalRuns || 0), 0),\n    restarts: report.modes.reduce((sum, mode) => sum + (mode.playthrough?.restartCount || 0), 0),
+    terminalModes: report.modes.map(mode => ({ mode: mode.mode, terminal: mode.terminal, completedTerminalRuns: mode.playthrough?.completedTerminalRuns || 0, restartCount: mode.playthrough?.restartCount || 0 })),
+    completedPlaythroughs: report.modes.reduce((sum, mode) => sum + (mode.playthrough?.completedTerminalRuns || 0), 0),\n    restarts: report.modes.reduce((sum, mode) => sum + (mode.playthrough?.restartCount || 0), 0),
   };
 
   const markdown = [
@@ -701,7 +702,9 @@ async function main() {
     "- 操作失敗: " + report.summary.controlsFailed,
     "- 安全上または破壊的操作のためスキップ: " + report.summary.skipped,
     "- JS例外: " + report.summary.pageErrors,
-    "- Console error: " + report.summary.consoleErrors,\n    "- 完了した終端プレイ数: " + report.summary.completedPlaythroughs,\n    "- 再スタート回数: " + report.summary.restarts,
+    "- Console error: " + report.summary.consoleErrors,
+    "- 完了した終端プレイ数: " + report.summary.completedPlaythroughs,
+    "- 再スタート回数: " + report.summary.restarts,
     "- 通信失敗: " + report.summary.failedRequests,
     "",
     "## モード別結果",
