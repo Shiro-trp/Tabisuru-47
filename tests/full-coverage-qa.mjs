@@ -4,7 +4,8 @@ import path from "node:path";
 
 const BASE_URL = process.env.BASE_URL || "http://127.0.0.1:4173";
 const RESULTS = path.resolve("test-results");
-const MODE_TIMEOUT_MS = Number(process.env.MODE_TIMEOUT_MS || 12 * 60 * 1000);
+const MODE_TIMEOUT_MS = Number(process.env.MODE_TIMEOUT_MS || 5 * 60 * 1000);
+const PLAYTHROUGH_TIMEOUT_MS = Number(process.env.PLAYTHROUGH_TIMEOUT_MS || 3 * 60 * 1000);
 const MAX_PATH_DEPTH = 15;
 const EXCLUDED = /競馬|競輪|競艇|オートレース|宝くじ|馬券|賭け|賭博|ギャンブル|カジノ|betting|gambling|casino|lottery|wager|horse.?racing|prediction.?market/i;
 const DESTRUCTIVE = /リタイア|旅を終了|旅行を終了|タイトル画面へ|タイトルへ戻る|終了する|delete|reset|retire|quit|end trip/i;
@@ -242,6 +243,140 @@ async function currentScreenSignature(page) {
   return JSON.stringify(snapshot);
 }
 
+async function playUntilTerminal(page, mode) {
+  const deadline = Date.now() + PLAYTHROUGH_TIMEOUT_MS;
+  const actions = [];
+  let stalled = 0;
+  let terminal = "not-reached-within-time-budget";
+  while (Date.now() < deadline) {
+    const state = await page.evaluate(() => {
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem("tabisuru-current-trip-v1") || "null"); } catch (_) {}
+      const game = saved?.game || {};
+      return {
+        money: Number(game.money),
+        stamina: Number(game.stamina),
+        gameOver: !!game.gameOver,
+        flagCompleted: !!game.flagCompleted,
+        scoreFinished: !!game.scoreFinished,
+        scoreStatus: game.scoreStatus || null,
+        mode: saved?.mode || null,
+      };
+    });
+    const body = await page.locator("#sub-content").innerText().catch(() => "");
+    if (state.money <= 0) { terminal = "money-depleted"; break; }
+    if (state.gameOver || state.stamina <= 0 || /ゲームオーバー|GAME OVER|体力が尽きた/.test(body)) { terminal = "game-over"; break; }
+    if (state.flagCompleted || /すべての目的地を制覇|CHALLENGE CLEAR/.test(body)) { terminal = "game-clear"; break; }
+    if ((mode === "score" && state.scoreFinished) || /TIME UP|スコアアタック終了/.test(body)) { terminal = "game-clear"; break; }
+    if (/旅行お疲れさまでした|TRIP FINISHED/.test(body)) { terminal = "game-clear"; break; }
+
+    try {
+      if (await page.locator(".travel-animation").isVisible().catch(() => false)) {
+        await page.locator(".station-hero").waitFor({ state: "visible", timeout: 10000 });
+        actions.push("transport-animation-completed");
+        stalled = 0;
+        continue;
+      }
+      if (await page.locator("#confirm-visit").isVisible().catch(() => false)) {
+        await page.locator("#confirm-visit").click();
+        await page.waitForTimeout(500);
+        actions.push("visit-attraction");
+        stalled = 0;
+        continue;
+      }
+      if (await page.locator("#place-back").isVisible().catch(() => false)) {
+        await page.locator("#place-back").click();
+        actions.push("return-from-place");
+        stalled = 0;
+        continue;
+      }
+      if (await page.locator(".town-game-topbar").isVisible().catch(() => false)) {
+        const attraction = page.locator('.place-card[data-place-category="観光地"] [data-visit]:not([disabled])').filter({
+          has: page.locator("xpath=..")
+        });
+        const safeIndex = await page.locator('.place-card[data-place-category="観光地"] [data-visit]:not([disabled])').evaluateAll(nodes =>
+          nodes.findIndex(node => !/競馬|競輪|競艇|宝くじ|賭け|賭博|ギャンブル|カジノ|lottery|casino|gambling|betting/i.test(node.closest(".place-card")?.innerText || ""))
+        );
+        if (safeIndex >= 0) {
+          await page.locator('.place-card[data-place-category="観光地"] [data-visit]:not([disabled])').nth(safeIndex).click();
+          await page.waitForTimeout(350);
+          actions.push("open-attraction");
+          stalled = 0;
+          continue;
+        }
+        const back = page.locator("#town-to-station");
+        if (await back.isVisible().catch(() => false)) {
+          await back.click();
+          actions.push("town-to-station");
+          stalled = 0;
+          continue;
+        }
+      }
+      if (await page.locator(".station-hero").isVisible().catch(() => false)) {
+        const town = page.locator("#go-town");
+        if (await town.isVisible().catch(() => false)) {
+          await town.click();
+          actions.push("station-to-town");
+          stalled = 0;
+          continue;
+        }
+      }
+      if (await page.locator("#open-boarding").isVisible().catch(() => false) && await page.locator("#open-boarding").isEnabled()) {
+        await page.locator("#open-boarding").click();
+        await page.locator("[data-transport-mode]:visible").first().waitFor({ state: "visible", timeout: 10000 });
+        const modes = await page.locator("[data-transport-mode]:visible").evaluateAll(nodes => nodes.map(node => node.dataset.transportMode));
+        let boarded = false;
+        for (const transportMode of modes) {
+          await page.locator('[data-transport-mode="' + transportMode + '"]').click();
+          const journey = page.locator("[data-boarding-journey]:visible").first();
+          if (await journey.isVisible().catch(() => false)) {
+            await journey.click();
+            const confirm = page.locator("#confirm-board");
+            if (await confirm.isVisible().catch(() => false) && await confirm.isEnabled()) {
+              await confirm.click();
+              await page.locator(".station-hero").waitFor({ state: "visible", timeout: 30000 });
+              actions.push("board-" + transportMode);
+              boarded = true;
+              break;
+            }
+          }
+          const back = page.locator("#game-back");
+          if (await back.isVisible().catch(() => false)) await back.click();
+          if (transportMode !== modes[modes.length - 1]) {
+            await page.locator("#open-boarding").click().catch(() => {});
+            await page.locator("[data-transport-mode]:visible").first().waitFor({ state: "visible", timeout: 8000 }).catch(() => {});
+          }
+        }
+        if (boarded) { stalled = 0; continue; }
+      }
+      if (await page.locator("#town-rest").isVisible().catch(() => false)) {
+        await page.locator("#town-rest").click();
+        const restButton = page.locator("#sub-content button:visible").filter({ hasText: /休憩|仮眠|少し休む/ }).first();
+        if (await restButton.isVisible().catch(() => false)) {
+          await restButton.click();
+          actions.push("rest");
+          stalled = 0;
+          continue;
+        }
+      }
+      if (await page.locator("#game-back").isVisible().catch(() => false)) {
+        await page.locator("#game-back").click();
+        actions.push("game-back");
+        stalled = 0;
+        continue;
+      }
+      stalled++;
+      if (stalled >= 3) break;
+      await page.waitForTimeout(500);
+    } catch (error) {
+      actions.push("action-error:" + (error.message || String(error)).slice(0, 120));
+      stalled++;
+      if (stalled >= 3) break;
+    }
+  }
+  return { terminal, actions, actionCount: actions.length, stalled };
+}
+
 async function exploreMode(browser, mode) {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
@@ -424,25 +559,16 @@ async function exploreMode(browser, mode) {
       modeReport.actualTravel = { status: "not-completed", reason: error.message || String(error) };
     }
 
+    const playthrough = await playUntilTerminal(page, mode);
+    modeReport.playthrough = playthrough;
+    modeReport.terminal = playthrough.terminal;
     const terminal = await page.evaluate(() => {
       let save = null;
       try { save = JSON.parse(localStorage.getItem("tabisuru-current-trip-v1") || "null"); } catch (_) {}
       const game = save?.game || {};
-      return {
-        money: Number(game.money),
-        stamina: Number(game.stamina),
-        gameOver: !!game.gameOver,
-        flagCompleted: !!game.flagCompleted,
-        scoreFinished: !!game.scoreFinished,
-        scoreStatus: game.scoreStatus || null,
-        mode: save?.mode || null,
-      };
+      return { money: Number(game.money), stamina: Number(game.stamina), gameOver: !!game.gameOver, flagCompleted: !!game.flagCompleted, scoreFinished: !!game.scoreFinished, mode: save?.mode || null };
     });
     modeReport.terminalState = terminal;
-    if (terminal.money <= 0) modeReport.terminal = "money-depleted";
-    else if (terminal.gameOver || terminal.stamina <= 0) modeReport.terminal = "game-over";
-    else if (terminal.flagCompleted || (terminal.mode === "score" && terminal.scoreFinished)) modeReport.terminal = "game-clear";
-    else modeReport.terminal = "not-reached-in-this-run";
   } catch (error) {
     modeReport.status = "failed";
     modeReport.error = error.message || String(error);
