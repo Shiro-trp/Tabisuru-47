@@ -5217,5 +5217,4 @@ document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "hidden") saveCurrentTrip();
 });
 
-/* Prevent accidental browser-back navigation */
-()();
+// Browser back navigation uses the browser's default behavior.
