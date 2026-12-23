@@ -7,12 +7,9 @@ const translations = {
     setup:"旅行の準備", difficulty:"難易度", startSeason:"開始する季節", spring:"春", summer:"夏", autumn:"秋", winter:"冬", money:"初期所持金",
     start:"開始地点", random:"ランダムに選ぶ", startButton:"次へ",
     intro:"まずは共通設定を決めよう。", easy:"EASY", normal:"NORMAL", hard:"HARD",
-    rankingEmpty:"ランキング機能は今後追加します。", recordsEmpty:"旅行記録はまだありません。",
     chooseLocation:"開始地点はランダム、または駅・港・空港から選べます。",
     manualStart:"自分で選ぶ", startMethod:"開始地点の決め方", transportType:"交通機関", station:"駅", port:"港", airport:"空港",
     region:"地方", prefecture:"都道府県", place:"場所", selectRegion:"地方を選択", selectPrefecture:"都道府県を選択",
-    selectPlace:"場所を選択", placeDataPending:"駅・港・空港の一覧は、交通データの実装時に追加します。",
-    locationStep:"開始地点の選択", backStep:"戻る", nextStep:"次へ", randomStart:"ランダムに決定", useLocationConditions:"この条件で進む", locationPending:"場所の一覧は未実装のため、選択条件のみ保存します。",
     step1:"1. 共通設定", step2:"2. モード設定", step3:"3. 最終確認",
     modeSettings:"モード別設定", flagType:"チャレンジ形式", singleFlag:"単発フラッグ", continuousFlag:"連続フラッグ",
     days:"旅行日数", daysUnit:"日間", freeNote:"フリーモードでは目的地や日数を設定せず、自由に旅行できます。",
@@ -20,8 +17,6 @@ const translations = {
     confirm:"この内容で旅行を始めますか？", startTrip:"旅行を開始する",
     edit:"設定を変更する", selectedMode:"モード", selectedDifficulty:"難易度",
     selectedMoney:"初期所持金", selectedStart:"開始地点", selectedFlag:"形式",
-    selectedDays:"旅行日数", gamePreparing:"ゲーム画面の準備中",
-    gamePreparingNote:"現在は開始設定からゲーム画面への遷移を確認するための仮画面です。地図や移動機能は次の開発段階で実装します。",
     returnTitle:"タイトル画面へ", yen:"円", freeTravel:"自由旅行",
     "easy-name":"EASY", "normal-name":"NORMAL", "hard-name":"HARD"
   },
@@ -33,12 +28,9 @@ const translations = {
     setup:"Trip Preparation", difficulty:"Difficulty", startSeason:"Starting Season", spring:"Spring", summer:"Summer", autumn:"Autumn", winter:"Winter", money:"Starting Money",
     start:"Starting Location", random:"Choose randomly", startButton:"Next",
     intro:"Set the common travel conditions first.", easy:"EASY", normal:"NORMAL", hard:"HARD",
-    rankingEmpty:"Rankings will be added in a future update.", recordsEmpty:"There are no travel records yet.",
     chooseLocation:"Choose a random starting point or select a station, port or airport.",
     manualStart:"Choose manually", startMethod:"Starting Location Method", transportType:"Transport Type", station:"Station", port:"Port", airport:"Airport",
     region:"Region", prefecture:"Prefecture", place:"Location", selectRegion:"Select a region", selectPrefecture:"Select a prefecture",
-    selectPlace:"Select a location", placeDataPending:"Station, port and airport lists will be connected when transport data is added.",
-    locationStep:"Choose Starting Location", backStep:"Back", nextStep:"Next", randomStart:"Choose randomly", useLocationConditions:"Continue with these filters", locationPending:"The location list is not available yet; only these filters will be saved for now.",
     step1:"1. Common Settings", step2:"2. Mode Settings", step3:"3. Final Confirmation",
     modeSettings:"Mode Settings", flagType:"Challenge Type", singleFlag:"Single Flag", continuousFlag:"Continuous Flags",
     days:"Trip Duration", daysUnit:"days", freeNote:"Free Travel has no destination or day limit.",
@@ -46,8 +38,6 @@ const translations = {
     confirm:"Start the trip with these settings?", startTrip:"Start Trip",
     edit:"Change Settings", selectedMode:"Mode", selectedDifficulty:"Difficulty",
     selectedMoney:"Starting Money", selectedStart:"Starting Location", selectedFlag:"Format",
-    selectedDays:"Trip Duration", gamePreparing:"Preparing Game Screen",
-    gamePreparingNote:"This is a temporary screen to test the transition from setup. The map and travel features will be implemented next.",
     returnTitle:"Return to Title", yen:"JPY", freeTravel:"Free Travel",
     "easy-name":"EASY", "normal-name":"NORMAL", "hard-name":"HARD"
   }
@@ -573,8 +563,6 @@ Object.assign(uiTextEn, {
 "開始地点":"Starting Location",
 "ランダムに選ぶ":"Choose Randomly",
 "まずは共通設定を決めよう。":"Set the common settings first.",
-"ランキング機能は今後追加します。":"Rankings will be added in a future update.",
-"旅行記録はまだありません。":"There are no travel records yet.",
 "開始地点はランダム、または駅・港・空港から選べます。":"Choose a random starting point or select a station, port, or airport.",
 "自分で選ぶ":"Choose Manually",
 "開始地点の決め方":"Starting Location Method",
@@ -584,11 +572,9 @@ Object.assign(uiTextEn, {
 "地方を選択":"Select a Region",
 "都道府県を選択":"Select a Prefecture",
 "場所を選択":"Select a Location",
-"駅・港・空港の一覧は、交通データの実装時に追加します。":"Station, port, and airport lists will be available when transport data is added.",
 "開始地点の選択":"Starting Location Selection",
 "ランダムに決定":"Choose Randomly",
 "この条件で進む":"Continue",
-"場所の一覧は未実装のため、選択条件のみ保存します。":"The location list is not available yet; only the selected filters will be saved.",
 "1. 共通設定":"1. Common Settings",
 "2. モード設定":"2. Mode Settings",
 "3. 最終確認":"3. Final Confirmation",
@@ -599,14 +585,11 @@ Object.assign(uiTextEn, {
 "旅行日数":"Trip Duration",
 "日間":"days",
 "フリーモードでは目的地や日数を設定せず、自由に旅行できます。":"Free Travel has no destination or duration limit.",
-"目的地の選択機能は、地図・交通データとあわせて追加します。":"Destination selection will be added with the map and transport data.",
 "この内容で旅行を始めますか？":"Start your trip with these settings?",
 "旅行を開始する":"Start Trip",
 "設定を変更する":"Change Settings",
 "モード":"Mode",
 "形式":"Format",
-"ゲーム画面の準備中":"Preparing Game Screen",
-"現在は開始設定からゲーム画面への遷移を確認するための仮画面です。地図や移動機能は次の開発段階で実装します。":"This is a temporary screen to test the transition from setup. The map and travel features will be added in a later update.",
 "自由旅行":"Free Travel",
 "在来線":"Local Train",
 "新幹線":"Shinkansen",
@@ -1358,7 +1341,7 @@ function renderConfirmation() {
       const overwrite=window.confirm("前回の旅行データ（"+savedDate+"）があります。\n新しい旅行を始めると、前回のセーブデータは上書きされます。\n新しい旅行を始めますか？");
       if(!overwrite)return;
     }
-    await renderGamePlaceholder();
+    await startNewTrip();
   });
 }
 
@@ -1366,7 +1349,7 @@ function startNodeTypeLabel(type) {
   return type==="station"?"駅":type==="airport"?"空港":type==="destination"?"観光拠点":"港";
 }
 
-async function renderGamePlaceholder() {
+async function startNewTrip() {
   const [loadedNodes]=await Promise.all([transportNodesReady,transportServicesReady,placesDataReady,dishesDataReady,souvenirDataReady]);
   const eligibleTypes=["station","port","airport","destination"];
   let selectedStart=null;
@@ -1857,7 +1840,7 @@ function triggerStaminaGameOver(){
   },0);
 }
 
-// The full async renderGamePlaceholder above initializes the selected starting node.
+// The full async startNewTrip above initializes the selected starting node.
 function renderGameFrame(title, body, backLabel="駅に戻る", backAction=renderStationScreen) {
   const backControl=title==="移動中"?"":'<button class="game-back-button" id="game-back" data-game-back="true" type="button">'+gameIcon("back",17)+escapeGameText(backLabel)+'</button>';
   showSubScreen('<div class="game-topbar"><div class="game-topbar-title"><span class="game-eyebrow">TABISURU 47 · '+escapeGameText(title)+'</span><h1>'+escapeGameText(title)+'</h1></div><div class="game-topbar-actions">'+backControl+'<div class="game-clock">'+gameIcon("clock",17)+' '+gameDateLabel()+' '+gameTime()+'</div></div></div>'+body);
