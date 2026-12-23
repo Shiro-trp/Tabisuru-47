@@ -128,11 +128,20 @@ async function runSession(browser, config) {
       await page.locator('[data-mode="free"]').click();
       await page.locator("#common-next").click();
       await page.locator("#start-location-random").waitFor({ state: "visible", timeout: 15000 });
-      await page.locator("#start-location-random").click();
+      if (config.startNodeId) {
+        await page.evaluate(async (nodeId) => {
+          const nodes = await transportNodesReady;
+          const node = nodes.find(item => item.id === nodeId);
+          if (!node) throw new Error("指定した開始地点がありません: " + nodeId);
+          chooseStartNode(node);
+        }, config.startNodeId);
+      } else {
+        await page.locator("#start-location-random").click();
+      }
       await page.locator("#mode-next").click();
       await page.locator("#begin-trip").click();
       await page.locator(".station-hero").waitFor({ state: "visible", timeout: 30000 });
-      const station = (await page.locator("#open-national-weather-name").innerText()).trim();
+      const station = (await page.locator("#open-national-weather-name .station-name-weather-place strong").innerText()).trim();
       if (!station) throw new Error("拠点名が空です");
       sessionReport.initialStation = station;
     });
@@ -150,8 +159,8 @@ async function runSession(browser, config) {
       await page.locator("#resume-button").waitFor({ state: "visible", timeout: 15000 });
       await page.locator("#resume-button").click();
       await page.locator(".station-hero").waitFor({ state: "visible", timeout: 15000 });
-      const resumed = await page.locator("#open-national-weather-name").innerText();
-      if (!resumed.includes(saved.station)) throw new Error("保存地点と再開地点が一致しません");
+      const resumed = (await page.locator("#open-national-weather-name .station-name-weather-place strong").innerText()).trim();
+      if (resumed !== saved.station) throw new Error("保存地点と再開地点が一致しません");
     });
 
     await step("時刻表画面の表示", async () => {
@@ -164,14 +173,18 @@ async function runSession(browser, config) {
     });
 
     await step("交通機関選択と移動", async () => {
-      const before = (await page.locator("#open-national-weather-name").innerText()).trim();
+      const before = (await page.locator("#open-national-weather-name .station-name-weather-place strong").innerText()).trim();
       await page.locator("#open-boarding").click();
       await page.locator("[data-transport-mode]").first().waitFor({ state: "visible", timeout: 15000 });
       const modes = await page.locator("[data-transport-mode]").evaluateAll(nodes => nodes.map(node => node.dataset.transportMode));
       if (!modes.length) throw new Error("利用可能な交通機関がありません");
+      if (config.requiredMode && !modes.includes(config.requiredMode)) {
+        throw new Error("指定交通機関 " + config.requiredMode + " が開始地点で利用できません。利用可能: " + modes.join(", "));
+      }
       sessionReport.availableTransportModes = modes;
       sessionReport.checkedTransportModes = [];
-      for (const mode of modes) {
+      const orderedModes = config.requiredMode ? [config.requiredMode, ...modes.filter(mode => mode !== config.requiredMode)] : modes;
+      for (const mode of orderedModes) {
         await page.locator('[data-transport-mode="' + mode + '"]').click();
         await page.locator(".game-topbar h1, .line-departure-groups, .game-panel").first().waitFor({ state: "visible", timeout: 10000 });
         sessionReport.checkedTransportModes.push(mode);
@@ -179,7 +192,7 @@ async function runSession(browser, config) {
         await page.locator("[data-transport-mode]").first().waitFor({ state: "visible", timeout: 10000 });
       }
       let moved = false;
-      for (const mode of modes) {
+      for (const mode of orderedModes) {
         try {
           await page.locator('[data-transport-mode="' + mode + '"]').click();
           const candidate = page.locator("[data-boarding-journey]").first();
@@ -189,7 +202,7 @@ async function runSession(browser, config) {
           await candidate.click();
           await page.locator("#confirm-board").click();
           await page.locator(".station-hero").waitFor({ state: "visible", timeout: 30000 });
-          const after = (await page.locator("#open-national-weather-name").innerText()).trim();
+          const after = (await page.locator("#open-national-weather-name .station-name-weather-place strong").innerText()).trim();
           if (after && before && after !== before) {
             moved = true;
             sessionReport.transportMode = mode;
@@ -270,6 +283,7 @@ try {
     { id: "mobile-a", viewport: { width: 390, height: 844 } },
     { id: "mobile-b", viewport: { width: 430, height: 932 } },
     { id: "desktop", viewport: { width: 1365, height: 900 } },
+    { id: "airport-flight", viewport: { width: 390, height: 844 }, startNodeId: "new-chitose-airport", requiredMode: "flight" },
   ];
   for (const config of sessions) {
     try {
