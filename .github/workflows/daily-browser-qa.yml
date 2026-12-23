@@ -29,6 +29,10 @@ jobs:
         with:
           node-version: 22
 
+      - name: Check JavaScript syntax
+        run: |
+          find . -name "*.js" -not -path "./node_modules/*" -print0 | xargs -0 -n1 node --check
+
       - name: Install Playwright
         run: |
           npm install --no-save playwright
