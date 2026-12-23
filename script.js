@@ -2371,7 +2371,7 @@ function renderMissionPanel() {
   const transportCount=log.filter(item=>item.type==="transport"||item.type==="taxi").length;
   const mealCount=log.filter(item=>item.type==="meal").length,lodgingCount=log.filter(item=>item.type==="lodging").length;
   const totalDistance=log.reduce((sum,item)=>sum+(Number(item.distanceKm)||0),0);
-  let purpose=state.mode==="free"?'<p>目的地・旅行日数の制限はありません。好きな場所へ自由に旅を続けられます。</p>':'<p class="muted">このモードの目標・達成条件は、専用ルールの実装時に表示されます。</p>';
+  let purpose='<p>目的地・旅行日数の制限はありません。好きな場所へ自由に旅を続けられます。</p>';
   if(state.mode==="score")purpose='<p>制限時間内に観光地・目的地・ミッションを達成してスコアを伸ばそう。</p><p>現在のスコア：<strong>'+(demoGame.score||0).toLocaleString("ja-JP")+' pt</strong></p>';
   if(state.mode==="flag"){
     const flagElapsed=Math.max(0,demoGame.minutes-(Number(demoGame.flagStartedAtMinutes)||6*60));
