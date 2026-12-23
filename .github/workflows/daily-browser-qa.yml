@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -61,22 +63,19 @@ jobs:
         run: |
           mkdir -p test-results
           {
-            echo '# 旅する47 修正・変更内容レポート'
-            echo
-            echo '- Commit: $GITHUB_SHA'
-            echo '- Message: $(git log -1 --pretty=%s)'
-            echo
+            printf '%s\\n' '# 旅する47 修正・変更内容レポート' ''
+            printf '%s\\n' "- Commit: ${GITHUB_SHA}" "- Message: $(git log -1 --pretty=%s)" ''
             echo '## Changed files'
-            git diff-tree --no-commit-id --name-status -r HEAD || true
+            git diff --name-status HEAD^ HEAD || git show --format= --name-status HEAD
             echo
             echo '## Change summary'
-            git show --format= --stat HEAD || true
+            git show --format= --stat --oneline HEAD
             echo
-            echo '## Patch'
-            git show --format= --no-ext-diff --unified=2 HEAD -- tests/ .github/workflows/ || true
+            echo '## Patch (QA and workflow files)'
+            git show --format= --no-ext-diff --unified=2 HEAD -- tests/ .github/workflows/
             echo
             echo '## Safety note'
-            echo 'This report describes committed changes. It does not claim that the game was automatically repaired unless a game-source file is listed above.'
+            echo 'This report lists only files changed in the latest commit. It does not imply game-source repairs unless a game-source file is listed.'
           } > test-results/change-report.md
 
       - name: Publish latest QA report to GitHub issue
