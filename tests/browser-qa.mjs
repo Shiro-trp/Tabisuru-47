@@ -13,12 +13,15 @@ const report = {
   pageErrors: [],
   consoleErrors: [],
   failedRequests: [],
+  testErrors: [],
+  recoveryEvents: [],
 };
 
 function check(name, passed, details = "") {
   report.checks.push({ name, passed, details });
   console.log(`${passed ? "PASS" : "FAIL"}: ${name}${details ? " — " + details : ""}`);
-  if (!passed) throw new Error(`Browser QA failed: ${name}${details ? " — " + details : ""}`);
+  // Assertions are accumulated instead of aborting the entire playthrough.
+
 }
 
 const browser = await chromium.launch({ headless: true });
@@ -31,6 +34,10 @@ const context = await browser.newContext({
   serviceWorkers: "block",
 });
 const page = await context.newPage();
+// Keep accidental locator actions from consuming Playwright's 30-second default.
+// Explicit waitFor calls can still specify longer timeouts for page transitions.
+page.setDefaultTimeout(3000);
+
 await page.addInitScript(() => {
   // Provide a harmless Service Worker stub: Playwright blocks real workers in this
   // isolated context, while the app can still complete its registration path.
@@ -220,6 +227,7 @@ try {
   check("ブラウザの致命的な読み込み失敗がない", report.failedRequests.length === 0, JSON.stringify(report.failedRequests));
 } catch (error) {
   report.fatalError = error?.stack || String(error);
+  report.testErrors.push({ type: "HARNESS_FATAL", message: error?.message || String(error) });
   await page.screenshot({ path: path.join(outputDir, "failure.png"), fullPage: true }).catch(() => {});
   console.error(report.fatalError);
   process.exitCode = 1;
@@ -227,7 +235,7 @@ try {
   report.finishedAt = new Date().toISOString();
   report.summary = {
     passed: report.checks.filter(item => item.passed).length,
-    failed: report.checks.filter(item => !item.passed).length + (report.fatalError ? 1 : 0),
+    failed: report.checks.filter(item => !item.passed).length + report.testErrors.length,
   };
   fs.writeFileSync(path.join(outputDir, "browser-qa.json"), JSON.stringify(report, null, 2));
   fs.writeFileSync(path.join(outputDir, "browser-qa.md"), [
@@ -241,8 +249,14 @@ try {
     "## Checks",
     ...report.checks.map(item => `- [${item.passed ? "x" : " "}] ${item.name}${item.details ? " — " + item.details : ""}`),
     "",
-    "## Page errors",
+    "## Game JavaScript runtime errors",
     ...(report.pageErrors.length ? report.pageErrors.map(item => `- ${item}`) : ["- None"]),
+    "",
+    "## Test harness errors",
+    ...(report.testErrors.length ? report.testErrors.map(item => `- [${item.type}] ${item.message}`) : ["- None"]),
+    "",
+    "## Recovery events",
+    ...(report.recoveryEvents.length ? report.recoveryEvents.map(item => `- ${JSON.stringify(item)}`) : ["- None"]),
     "",
     "## Console errors",
     ...(report.consoleErrors.length ? report.consoleErrors.map(item => `- ${item}`) : ["- None"]),
