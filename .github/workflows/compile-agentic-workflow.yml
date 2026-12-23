@@ -2,23 +2,30 @@ name: Compile Agentic Workflows (mobile setup)
 
 on:
   workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - ".github/workflows/*.md"
+      - ".github/agents/*.agent.md"
+      - "AGENT_SETUP.md"
 
 permissions:
   contents: read
 
 concurrency:
-  group: gh-aw-mobile-compile
+  group: gh-aw-mobile-compile-${{ github.event.pull_request.number || 'manual' }}
   cancel-in-progress: false
 
 jobs:
   compile:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Checkout default branch sources
+      - name: Checkout workflow sources
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.event.pull_request.head.ref || 'main' }}
           fetch-depth: 0
           persist-credentials: false
 
@@ -33,6 +40,7 @@ jobs:
         run: gh aw compile --strict
 
       - name: Commit generated lock files to a unique feature branch
+        if: github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ secrets.GH_WORKFLOW_TOKEN }}
           RUN_NUMBER: ${{ github.run_number }}
