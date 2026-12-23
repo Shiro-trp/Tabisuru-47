@@ -1650,6 +1650,7 @@ function saveCompletedTravelRecord(extra={}) {
 }
 
 function saveCurrentTrip() {
+  if(tripInProgress&&Number(demoGame.money)<=0&&!demoGame.gameOver){triggerMoneyGameOver();return;}
   if(state.mode==="score"&&checkScoreAttackDeadline())return;
   if (!tripInProgress) return;
   try {
@@ -1824,7 +1825,8 @@ function advanceGame(minutes,travel={}) {
   // 船内休息など、移動完了時の回復をゲームオーバー判定より先に反映する。
   const directStaminaRecovery=Math.max(0,Number(travel.staminaRecovery)||0);
   if(directStaminaRecovery>0)demoGame.stamina=Math.min(getStaminaMax(),demoGame.stamina+directStaminaRecovery);
-  if(demoGame.stamina<=0)triggerStaminaGameOver();
+  if(demoGame.stamina<=0){triggerStaminaGameOver();return;}
+  if(demoGame.money<=0)triggerMoneyGameOver();
 }
 function triggerStaminaGameOver(){
   if(!tripInProgress||demoGame.gameOver)return;
@@ -1837,6 +1839,19 @@ function triggerStaminaGameOver(){
 
     renderGameFrame("ゲームオーバー",'<div class="game-panel score-result-panel"><span class="mission-tag">GAME OVER</span><h2>体力が尽きた</h2><p>体力が0になったため、旅行は強制終了しました。</p><p>訪問した観光地：'+record.visitedCount+'か所</p><p>最終地点：'+escapeGameText(demoGame.station?.name||"不明")+'</p><p>残金：¥'+record.money.toLocaleString("ja-JP")+'</p><button class="game-main-button" id="exhaustion-home" type="button">タイトル画面へ</button></div>',"タイトル画面へ",goHome);
     $("#exhaustion-home")?.addEventListener("click",goHome);
+  },0);
+}
+
+function triggerMoneyGameOver(){
+  if(!tripInProgress||demoGame.gameOver||Number(demoGame.money)>0)return;
+  demoGame.gameOver=true;
+  playGameOverSound();
+  setTimeout(()=>{
+    if(!tripInProgress)return;
+    if(state.mode==="score"){finishScoreAttack("bankrupt");return;}
+    const record=saveCompletedTravelRecord({status:"bankrupt",endReason:"money",mode:state.mode||"free",modeLabel:modeNames()[state.mode]||"旅行"});
+    renderGameFrame("ゲームオーバー",'<div class="game-panel score-result-panel"><span class="mission-tag">GAME OVER</span><h2>所持金が尽きた</h2><p>所持金が0円になったため、旅行は強制終了しました。</p><p>訪問した観光地：'+record.visitedCount+'か所</p><p>最終地点：'+escapeGameText(demoGame.station?.name||"不明")+'</p><p>残金：¥'+record.money.toLocaleString("ja-JP")+'</p><button class="game-main-button" id="money-gameover-home" type="button">タイトル画面へ</button></div>',"タイトル画面へ",goHome);
+    $("#money-gameover-home")?.addEventListener("click",goHome);
   },0);
 }
 
