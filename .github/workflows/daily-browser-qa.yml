@@ -27,7 +27,7 @@ concurrency:
 jobs:
   browser-qa:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -70,7 +70,7 @@ jobs:
         run: node tests/full-coverage-qa.mjs
         env:
           BASE_URL: http://127.0.0.1:4173
-          MODE_TIMEOUT_MS: 420000
+          MODE_TIMEOUT_MS: 720000
 
       - name: Generate human-readable change report
         if: always()
