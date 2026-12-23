@@ -3458,6 +3458,30 @@ function getDailyWeatherAffectedRoutes(dateKey){
  if(dailyWeatherAffectedRoutesCache.size>90)dailyWeatherAffectedRoutesCache.delete(dailyWeatherAffectedRoutesCache.keys().next().value);
  return result;
 }
+let railDisruptionSharingIndex=null;
+function getRailDisruptionSharingIndex(){
+ if(railDisruptionSharingIndex)return railDisruptionSharingIndex;
+ const serviceByRoute=new Map(),routeById=new Map(transportRoutes.map(route=>[route.id,route])),routeOrder=[],routeSegments=new Map(),routesBySegment=new Map();
+ getTimetableServices().forEach(service=>{
+  if(serviceMode(service)!=="rail")return;
+  const id=service.routeId||service.id;
+  if(!serviceByRoute.has(id)){serviceByRoute.set(id,service);routeOrder.push(id);}
+ });
+ routeOrder.forEach(id=>{
+  const service=serviceByRoute.get(id),route=routeById.get(id);
+  const stops=route?.stops?.length?route.stops:(service?.stops||[]);
+  const segments=new Set(stops.slice(1).map((nodeId,index)=>[stops[index],nodeId].sort().join("|")));
+  routeSegments.set(id,segments);
+  segments.forEach(segment=>{
+   if(!routesBySegment.has(segment))routesBySegment.set(segment,[]);
+   routesBySegment.get(segment).push(id);
+  });
+ });
+ railDisruptionSharingIndex={serviceByRoute,routeById,routeOrder,routeSegments,routesBySegment};
+ return railDisruptionSharingIndex;
+}
+const transportRunDelayCache=new Map();
+const transportMaximumDelayCache=new Map();
 function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
  if(!service)return null;
  const disruptionSeed=ensureDisruptionSeed();
@@ -3521,20 +3545,18 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
  if(mode==="rail"&&stops.length>1){
   const serviceSegments=new Set(stops.slice(1).map((id,index)=>[stops[index],id].sort().join("|")));
   let shared=null;
-  const railServices=getTimetableServices().filter(item=>serviceMode(item)==="rail");
-  const serviceByRoute=new Map();
-  railServices.forEach(item=>{const id=item.routeId||item.id;if(!serviceByRoute.has(id))serviceByRoute.set(id,item);});
-  const routeById=new Map(transportRoutes.map(item=>[item.id,item]));
-  const candidateRouteIds=[...new Set([...daily.selected,...serviceByRoute.keys()])];
+  const sharingIndex=getRailDisruptionSharingIndex();
+  const overlappingRoutes=new Set();
+  serviceSegments.forEach(segment=>(sharingIndex.routesBySegment.get(segment)||[]).forEach(id=>overlappingRoutes.add(id)));
+  // Preserve the original candidate order: selected weather routes first, then timetable route order.
+  const candidateRouteIds=[...daily.selected,...sharingIndex.routeOrder].filter((id,index,list)=>id!==routeKey&&overlappingRoutes.has(id)&&list.indexOf(id)===index);
   for(const affectedRouteId of candidateRouteIds){
-   if(affectedRouteId===routeKey)continue;
-   const affectedRoute=routeById.get(affectedRouteId);
-   const affectedService=serviceByRoute.get(affectedRouteId);
+   const affectedService=sharingIndex.serviceByRoute.get(affectedRouteId);
+   const affectedRoute=sharingIndex.routeById.get(affectedRouteId);
    const affectedStops=affectedRoute?.stops?.length?affectedRoute.stops:(affectedService?.stops||[]);
    if(!affectedService||affectedStops.length<2)continue;
-   const overlaps=affectedStops.slice(1).some((id,index)=>serviceSegments.has([affectedStops[index],id].sort().join("|")));
-   if(!overlaps)continue;
-   const sharedSegmentNodes=affectedStops.slice(1).flatMap((id,index)=>serviceSegments.has([affectedStops[index],id].sort().join("|"))?[affectedStops[index],id]:[]);
+   const affectedSegments=sharingIndex.routeSegments.get(affectedRouteId)||new Set();
+   const sharedSegmentNodes=affectedStops.slice(1).flatMap((id,index)=>affectedSegments.has([affectedStops[index],id].sort().join("|"))?[affectedStops[index],id]:[]);
    const affectedWeather=sharedSegmentNodes.map(id=>getTransportNodeById(id)).filter(Boolean).map(node=>getWeatherForRegion(getWeatherAreaForNode(node).key,dateKey,0)).find(item=>item.warning);
    const candidateWeatherAffected=!!affectedWeather&&daily.selected.has(affectedRouteId);
    const candidateIncident=stableGameHash(disruptionSeed+"|"+dateKey+"|"+affectedRouteId+"|incident")%100<2;
@@ -3582,29 +3604,43 @@ function getRunDelayMinutes(disruption,stopIndex,service=null,runId="",dateKey=g
  const initial=Math.max(0,Number(disruption?.delayMinutes)||0);
  if(!initial)return 0;
  const serviceKey=service?.id||service?.routeId||disruption?.routeId||"service";
+ const segmentKey=Array.isArray(disruption?.affectedSegmentKeys)?disruption.affectedSegmentKeys.join(","):"";
+ const cacheKey=dateKey+"|"+serviceKey+"|"+String(runId||"default")+"|"+Number(stopIndex||0)+"|"+initial+"|"+segmentKey;
+ if(transportRunDelayCache.has(cacheKey))return transportRunDelayCache.get(cacheKey);
+ const remember=value=>{
+  transportRunDelayCache.set(cacheKey,value);
+  if(transportRunDelayCache.size>100000)transportRunDelayCache.delete(transportRunDelayCache.keys().next().value);
+  return value;
+ };
  const variation=stableGameHash(ensureDisruptionSeed()+"|"+dateKey+"|"+serviceKey+"|"+String(runId||"default")+"|train-delay")%21-10;
  const trainDelay=Math.max(5,Math.min(60,Math.round((initial+variation)/5)*5));
  const affected=Array.isArray(disruption?.affectedSegmentKeys)?disruption.affectedSegmentKeys:[];
  if(affected.length&&Array.isArray(service?.stops)){
   const indexes=[];
   for(let i=0;i<service.stops.length-1;i++)if(affected.includes([service.stops[i],service.stops[i+1]].sort().join("|")))indexes.push(i);
-  if(!indexes.length)return 0;
+  if(!indexes.length)return remember(0);
   const index=Number(stopIndex)||0;
   const nearest=Math.min(...indexes.map(value=>Math.abs(index-value)));
-  if(nearest>2)return 0;
+  if(nearest>2)return remember(0);
   const segmentIndex=indexes.reduce((best,value)=>Math.abs(value-index)<Math.abs(best-index)?value:best,indexes[0]);
   const offset=index-segmentIndex;
   const factor=offset<0?Math.max(.2,1+offset*.35):offset===0?.65:Math.max(0,1-(offset-1)*.35);
-  return factor>0?Math.max(5,Math.round(trainDelay*factor/5)*5):0;
+  return remember(factor>0?Math.max(5,Math.round(trainDelay*factor/5)*5):0);
  }
- return Math.max(5,trainDelay-Math.max(0,Number(stopIndex)||0)*2);
+ return remember(Math.max(5,trainDelay-Math.max(0,Number(stopIndex)||0)*2));
 }
 function getMaximumServiceDelayMinutes(disruption,service,dateKey=gameDateKey()){
  if(!disruption||disruption.status!=="delayed")return 0;
+ const serviceKey=service?.id||service?.routeId||disruption.routeId||"service";
+ const cacheKey=dateKey+"|"+serviceKey+"|"+Number(disruption.delayMinutes||0)+"|"+(disruption.affectedSegmentKeys||[]).join(",");
+ if(transportMaximumDelayCache.has(cacheKey))return transportMaximumDelayCache.get(cacheKey);
  const dayOffset=Math.round((new Date(dateKey+"T00:00:00Z")-new Date(gameDateKey()+"T00:00:00Z"))/86400000);
  const dayStart=(Math.floor(demoGame.minutes/1440)+dayOffset)*1440;
  const runs=getTransportServiceRunsForDay(service,dayStart);
- return runs.reduce((maximum,run)=>Math.max(maximum,getRunDelayMinutes(disruption,0,service,run.id,dateKey)),getRunDelayMinutes(disruption,0,service,"",dateKey));
+ const maximum=runs.reduce((value,run)=>Math.max(value,getRunDelayMinutes(disruption,0,service,run.id,dateKey)),getRunDelayMinutes(disruption,0,service,"",dateKey));
+ transportMaximumDelayCache.set(cacheKey,maximum);
+ if(transportMaximumDelayCache.size>5000)transportMaximumDelayCache.delete(transportMaximumDelayCache.keys().next().value);
+ return maximum;
 }
 function getDisruptionStatusLabel(disruption,english=false,service=null,dateKey=gameDateKey()){
  if(!disruption)return "";
