@@ -56,6 +56,29 @@ jobs:
         env:
           BASE_URL: http://127.0.0.1:4173
 
+      - name: Generate human-readable change report
+        if: always()
+        run: |
+          mkdir -p test-results
+          {
+            echo '# 旅する47 修正・変更内容レポート'
+            echo
+            echo '- Commit: $GITHUB_SHA'
+            echo '- Message: $(git log -1 --pretty=%s)'
+            echo
+            echo '## Changed files'
+            git diff-tree --no-commit-id --name-status -r HEAD || true
+            echo
+            echo '## Change summary'
+            git show --format= --stat HEAD || true
+            echo
+            echo '## Patch'
+            git show --format= --no-ext-diff --unified=2 HEAD -- tests/ .github/workflows/ || true
+            echo
+            echo '## Safety note'
+            echo 'This report describes committed changes. It does not claim that the game was automatically repaired unless a game-source file is listed above.'
+          } > test-results/change-report.md
+
       - name: Publish latest QA report to GitHub issue
         if: always()
         uses: actions/github-script@v7
@@ -68,6 +91,8 @@ jobs:
               : "Browser QA did not produce a report. Check the workflow logs.";
             const title = "Automated Browser QA Report";
             const runUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const changePath = "test-results/change-report.md";
+            const changeReport = fs.existsSync(changePath) ? fs.readFileSync(changePath, "utf8") : "Change report was not generated.";
             const body = [
               "# Latest automated browser QA",
               "",
@@ -75,7 +100,9 @@ jobs:
               `- Commit: ${context.sha}`,
               `- Trigger: ${context.eventName}`,
               "",
-              report
+              report,
+              "",
+              changeReport
             ].join("\n");
             const issues = await github.rest.issues.listForRepo({
               owner: context.repo.owner,
