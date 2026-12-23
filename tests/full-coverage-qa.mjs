@@ -131,10 +131,6 @@ function buttonDescriptor(node, index) {
 async function locateButton(page, descriptor) {
   if (descriptor.id) return page.locator('[id="' + descriptor.id.replace(/"/g, '\\"') + '"]');
   const buttons = page.locator("#sub-content button:visible");
-  if (descriptor.text) {
-    const exact = page.getByRole("button", { name: descriptor.text, exact: true }).first();
-    if (await exact.count()) return exact;
-  }
   return buttons.nth(descriptor.index);
 }
 
@@ -142,20 +138,61 @@ async function startMode(page, mode) {
   await page.goto(BASE_URL, { waitUntil: "domcontentloaded", timeout: 30000 });
   await waitForApp(page);
   await page.locator('[data-mode="' + mode + '"]').click();
+  const setupReport = [];
+  const difficulty = page.locator("#difficulty");
+  if (await difficulty.count()) {
+    for (const option of await difficulty.locator("option").evaluateAll(nodes => nodes.map(node => node.value))) {
+      await difficulty.selectOption(option);
+      setupReport.push({ control: "difficulty", value: option });
+    }
+  }
+  const season = page.locator("#start-season");
+  for (const option of await season.locator("option").evaluateAll(nodes => nodes.map(node => node.value))) {
+    await season.selectOption(option);
+    setupReport.push({ control: "start-season", value: option });
+  }
+  const money = page.locator("#starting-money");
+  if (await money.count()) {
+    const options = await money.locator("option").evaluateAll(nodes => nodes.map(node => node.value));
+    for (const option of options) {
+      await money.selectOption(option);
+      setupReport.push({ control: "starting-money", value: option });
+    }
+    if (options.length) await money.selectOption(options[options.length - 1]);
+  }
+  if (await difficulty.count()) await difficulty.selectOption("easy");
+  await season.selectOption("spring");
   await page.locator("#common-next").click();
   await page.locator("#start-location-random").waitFor({ state: "visible", timeout: 15000 });
   await page.evaluate(async () => {
-    await transportNodesReady;
-    const preferred = transportNodes.find(node => node.id === "nagaoka-sta") || transportNodes.find(node => node.id === "tokyo-sta");
-    if (preferred) chooseStartNode(preferred);
-    else document.querySelector("#start-location-random").click();
+    const nodes = await transportNodesReady;
+    const preferred = nodes.find(node => node.id === "nagaoka-sta") || nodes.find(node => node.id === "tokyo-sta") || nodes.find(node => ["station", "port", "airport", "destination"].includes(node.type));
+    if (!preferred) throw new Error("テスト用の開始地点が見つかりません");
+    chooseStartNode(preferred);
   });
   await page.locator("#mode-next").waitFor({ state: "visible", timeout: 15000 });
   if (mode === "flag") {
-    await page.locator("#flag-type").selectOption("single");
+    const type = page.locator("#flag-type");
+    for (const option of await type.locator("option").evaluateAll(nodes => nodes.map(node => node.value))) {
+      await type.selectOption(option);
+      setupReport.push({ control: "flag-type", value: option });
+      if (option === "continuous") {
+        const count = page.locator("#flag-count");
+        for (const value of await count.locator("option").evaluateAll(nodes => nodes.map(node => node.value))) {
+          await count.selectOption(value);
+          setupReport.push({ control: "flag-count", value });
+        }
+      }
+    }
+    await type.selectOption("single");
   }
   if (mode === "score") {
-    await page.locator("#trip-days").selectOption("3");
+    const days = page.locator("#trip-days");
+    for (const option of await days.locator("option").evaluateAll(nodes => nodes.map(node => node.value))) {
+      await days.selectOption(option);
+      setupReport.push({ control: "trip-days", value: option });
+    }
+    await days.selectOption("3");
   }
   await page.locator("#mode-next").click();
   await page.locator("#begin-trip").click();
@@ -165,7 +202,7 @@ async function startMode(page, mode) {
       .filter(key => key !== null)
       .map(key => [key, localStorage.getItem(key)])
   ));
-  return baseline;
+  return { storage: baseline, setupReport };
 }
 
 async function restoreBaseline(page, baseline) {
@@ -229,7 +266,9 @@ async function exploreMode(browser, mode) {
   });
 
   try {
-    const baseline = await startMode(page, mode);
+    const started = await startMode(page, mode);
+    const baseline = started.storage;
+    modeReport.setupControls = started.setupReport;
     const deadline = Date.now() + MODE_TIMEOUT_MS;
     const queue = [{ path: [], depth: 0 }];
     const visitedScreens = new Set();
@@ -265,7 +304,18 @@ async function exploreMode(browser, mode) {
       });
 
       const descriptors = await page.locator("#sub-content button:visible").evaluateAll(nodes =>
-        nodes.map((node, index) => buttonDescriptor(node, index))
+        nodes.map((node, index) => {
+        const attrs = {};
+        for (const attr of node.attributes || []) if (attr.name.startsWith("data-")) attrs[attr.name] = attr.value;
+        return {
+          id: node.id || "",
+          text: (node.innerText || node.getAttribute("aria-label") || node.title || "").replace(/\\s+/g, " ").trim().slice(0, 100),
+          aria: node.getAttribute("aria-label") || "",
+          disabled: !!node.disabled || node.getAttribute("aria-disabled") === "true",
+          index,
+          attrs,
+        };
+      })
       );
       for (const descriptor of descriptors) {
         const label = descriptor.text || descriptor.id || "unnamed button";
