@@ -116,10 +116,13 @@ try {
   await page.locator("#map-air").click();
   await page.locator(".game-topbar h1").waitFor({ state: "visible" });
   check("空路マップへ進める", await page.locator(".game-topbar h1").innerText().then(v => v.includes("空路") || v.toLowerCase().includes("air")));
-  await page.locator("#game-back").click();
+  await page.locator("#map-back-types").click();
   await page.locator("#map-sea").click();
   await page.locator(".game-topbar h1").waitFor({ state: "visible" });
   check("航路マップへ進める", await page.locator(".game-topbar h1").innerText().then(v => v.includes("航路") || v.toLowerCase().includes("sea")));
+  await page.locator("#map-back-types").click();
+  await page.locator(".game-topbar h1").waitFor({ state: "visible" });
+  check("交通マップの種類へ戻れる", await page.locator("#map-land").count() === 1);
   await page.locator("#game-back").click();
   await page.locator(".station-hero").waitFor({ state: "visible" });
 
