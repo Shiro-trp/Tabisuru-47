@@ -2113,7 +2113,6 @@ function findTransferRoutes(originId,destinationId,allowedModes){
  const origin=transportNodes.find(node=>node.id===originId);
  if(!origin||origin.id===destinationId)return [];
  const allServices=getTimetableServices();
- if(isTrainServiceClosedToday(origin,allServices))return [];
  const dayEnd=getTrainServiceDisplayEnd(origin,allServices);
  const services=allServices.filter(service=>allowedModes.includes(serviceMode(service))&&serviceMode(service)!=="taxi");
  const queue=[{nodeId:origin.id,arrival:demoGame.minutes,legs:[],fare:0,transfers:0,visited:[origin.id]}];
@@ -3684,7 +3683,7 @@ function getTimetableServices() {
 }
 function getAvailableRouteGroups() {
  const current=getCurrentNode();if(!current)return [];
- const services=getTimetableServices();if(isTrainServiceClosedToday(current,services))return [];
+ const services=getTimetableServices();
  const groups=new Map(),dayEnd=getTrainServiceDisplayEnd(current,services);
  services.forEach(service=>{
   if(serviceMode(service)==="taxi")return;
@@ -3841,7 +3840,6 @@ function isWithinCoupledSection(service,fromIndex) {
 function renderDetailedTimetable(){
  const current=getCurrentNode();if(!current){renderTimetable();return;}
  const allServices=getTimetableServices();
- if(isTrainServiceClosedToday(current,allServices)){renderGameFrame("駅・交通拠点の発車案内",renderTransportDisruptionNotice(current)+'<div class="game-panel train-closed-notice"><strong>本日の列車は終了しました</strong><p class="muted">始発列車の1時間前から時刻表と移動が利用できます。</p></div>');return;}
  const services=allServices.filter(s=>s.stops?.includes(current.id)),groups=new Map(),platformConflictGroups=new Map(),dayEnd=getTrainServiceDisplayEnd(current,services);
  // 在来線は路線系統ごとに上下ホームを分ける。特急は走行する在来線系統のホームを共用する。
  const platformLineAliases={
