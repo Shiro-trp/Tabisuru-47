@@ -2144,7 +2144,8 @@ function findTransferRoutes(originId,destinationId,allowedModes){
    const fromIndex=service.stops.indexOf(current.nodeId);
    if(fromIndex<0||fromIndex>=service.stops.length-1)return;
    const ready=current.arrival+(incomingLeg?getTransferBufferMinutes(transferNode,incomingService,service):0);
-   const departure=getNextDeparture(service,fromIndex,ready,dayEnd);
+   const serviceDayEnd=getTransportServiceDisplayEnd(origin,allServices,service);
+   const departure=getNextDeparture(service,fromIndex,ready,serviceDayEnd);
    if(!departure)return;
    // Respect the service's actual last reachable stop for this departure.
    const maxToIndex=getMaxServiceStopIndex(service,fromIndex,departure.scheduledDeparture);
@@ -2284,18 +2285,18 @@ function renderPlannedRoutePanel(){
  return '<section class="game-panel planned-route-panel"><span class="mission-tag">PLANNED ROUTE</span><h2>目的地：'+escapeGameText(transportNodes.find(node=>node.id===plan.destinationId)?.name||"目的地")+'</h2><p>次の区間：'+escapeGameText(from?.name||"")+' → '+escapeGameText(to?.name||"")+'</p><p class="muted">区間 '+(plan.currentLeg+1)+' / '+plan.legs.length+'</p><button class="game-main-button" id="planned-route-next">次の交通機関を確認</button><button class="game-outline-button" id="planned-route-cancel">経路案内を終了</button></section>';
 }
 function launchPlannedRouteLeg(){
- if(isTrainServiceClosedToday(getCurrentNode(),getTimetableServices())){renderStationScreen();return;}
  const plan=demoGame?.plannedRoute;
  if(!plan||!plan.legs||plan.currentLeg>=plan.legs.length){demoGame.plannedRoute=null;renderStationScreen();return;}
  const leg=plan.legs[plan.currentLeg],service=getTimetableServices().find(item=>item.id===leg.serviceId);
  const fromIndex=service?.stops.indexOf(getCurrentNode()?.id)??-1,toIndex=service?.stops.indexOf(leg.toId)??-1;
  if(!service||fromIndex<0||toIndex<=fromIndex){renderGameFrame("乗換案内",'<div class="game-panel"><p>次の区間を現在地から利用できません。経路を再検索してください。</p></div>',"拠点に戻る",renderStationScreen);return;}
- const dayEnd=getTrainServiceDisplayEnd(getCurrentNode(),getTimetableServices());
+ if(["rail","shinkansen"].includes(serviceMode(service))&&isTrainServiceClosedToday(getCurrentNode(),getTimetableServices())){renderStationScreen();return;}
+ const allServices=getTimetableServices(),serviceDayEnd=getTransportServiceDisplayEnd(getCurrentNode(),allServices,service);
  const previousLeg=plan.legs[plan.currentLeg-1];
  const previousService=previousLeg?getTimetableServices().find(item=>item.id===previousLeg.serviceId):null;
  const transferNode=getCurrentNode();
  const readyTime=demoGame.minutes+(previousLeg?getTransferBufferMinutes(transferNode,previousService,service):0);
- const departure=getNextDeparture(service,fromIndex,readyTime,dayEnd);
+ const departure=getNextDeparture(service,fromIndex,readyTime,serviceDayEnd);
  if(!departure){renderGameFrame("乗換案内",'<div class="game-panel"><h2>本日の便は終了しました</h2><p>翌日の始発便は表示せず、翌日になってから経路を再検索できます。</p></div>',"拠点に戻る",renderStationScreen);return;}
  const estimate=travelEstimate(service,fromIndex,toIndex);
  confirmJourney({service,destination:transportNodes.find(node=>node.id===leg.toId),fromIndex,toIndex,...estimate,departure:departure.departure,waitMinutes:departure.waitMinutes,interval:serviceIntervalMinutes(service,fromIndex)});
@@ -2930,6 +2931,12 @@ function getTrainServiceDisplayEnd(current,services){
  if(nextAny!==Infinity&&nextAny-now<=60)return now+60+1;
  return todayEnd;
 }
+function getTransportServiceDisplayEnd(current,services,service){
+ const mode=serviceMode(service);
+ if(mode==="rail"||mode==="shinkansen")return getTrainServiceDisplayEnd(current,services);
+ return Math.floor(demoGame.minutes/1440)*1440+1500;
+}
+
 function isTrainServiceClosedToday(current,services){
  if(!current)return false;
  const trains=services.filter(service=>["rail","shinkansen"].includes(serviceMode(service))&&service.stops?.includes(current.id));
@@ -3684,14 +3691,14 @@ function getTimetableServices() {
 function getAvailableRouteGroups() {
  const current=getCurrentNode();if(!current)return [];
  const services=getTimetableServices();
- const groups=new Map(),dayEnd=getTrainServiceDisplayEnd(current,services);
+ const groups=new Map();
  services.forEach(service=>{
   if(serviceMode(service)==="taxi")return;
   const fromIndex=service.stops.indexOf(current.id);if(fromIndex<0||fromIndex>=service.stops.length-1)return;
   const route=transportRoutes.find(x=>x.id===service.routeId),name=route?.name||service.name,type=serviceMode(service),key=type+":"+name;
   if(!groups.has(key))groups.set(key,{id:key,name,type,directions:{out:[],back:[]}});
-  const direction=serviceDirection(service),first=getNextDeparture(service,fromIndex,demoGame.minutes,dayEnd);if(!first)return;
-  const second=getNextDeparture(service,fromIndex,first.departure+1,dayEnd);
+  const direction=serviceDirection(service),serviceDayEnd=getTransportServiceDisplayEnd(current,services,service),first=getNextDeparture(service,fromIndex,demoGame.minutes,serviceDayEnd);if(!first)return;
+  const second=getNextDeparture(service,fromIndex,first.departure+1,serviceDayEnd);
   [first,second].filter(Boolean).forEach(next=>{const maxIndex=getMaxServiceStopIndex(service,fromIndex,next.scheduledDeparture);if(maxIndex>fromIndex)groups.get(key).directions[direction].push({service,fromIndex,...next,maxIndex});});
  });
  return [...groups.values()].map(group=>{
@@ -3708,13 +3715,13 @@ function transportModeIcon(type){return ({rail:"train",shinkansen:"train",bus:"b
 function getStationTransportModes(){
  const n=getCurrentNode();if(!n)return [];
  const services=getTimetableServices();
- const dayEnd=getTrainServiceDisplayEnd(n,services);
  return [...new Set(services.filter(s=>s.stops?.includes(n.id)).map(serviceMode).filter(t=>["rail","shinkansen","bus","ferry","flight","walk"].includes(t)))].filter(mode=>
   services.some(service=>{
    if(serviceMode(service)!==mode)return false;
    const fromIndex=service.stops.indexOf(n.id);
+   const serviceDayEnd=getTransportServiceDisplayEnd(n,services,service);
    return fromIndex>=0&&fromIndex<service.stops.length-1&&(
-    !!getNextDeparture(service,fromIndex,demoGame.minutes,dayEnd)||
+    !!getNextDeparture(service,fromIndex,demoGame.minutes,serviceDayEnd)||
     getServiceDisruption(service)?.status==="suspended"
    );
   })
@@ -3731,18 +3738,18 @@ function renderBoardingScreen(selectedMode=null){
   document.querySelectorAll("[data-transport-mode]").forEach(button=>button.addEventListener("click",()=>renderBoardingScreen(button.dataset.transportMode)));
   return;
  }
- const current=getCurrentNode(),allServices=getTimetableServices(),dayEnd=getTrainServiceDisplayEnd(current,allServices);
+ const current=getCurrentNode(),allServices=getTimetableServices();
  const groups=new Map(),journeys=[];
  allServices.filter(service=>serviceMode(service)===selectedMode&&service.stops?.includes(current.id)).forEach(service=>{
   const fromIndex=service.stops.indexOf(current.id);
   if(fromIndex<0||fromIndex>=service.stops.length-1)return;
   const route=transportRoutes.find(item=>item.id===service.routeId);
   const groupKey=String(service.routeId||service.id)+":"+serviceDirection(service);
-  const disruption=getServiceDisruption(service);
+  const disruption=getServiceDisruption(service),serviceDayEnd=getTransportServiceDisplayEnd(current,allServices,service);
   if(!groups.has(groupKey))groups.set(groupKey,{key:groupKey,name:route?.name||service.name,direction:serviceDirection(service),disruption,items:[]});
   let cursor=demoGame.minutes;
   for(let count=0;count<3;count++){
-   const next=getNextDeparture(service,fromIndex,cursor,dayEnd);
+   const next=getNextDeparture(service,fromIndex,cursor,serviceDayEnd);
    if(!next)break;
    const maxIndex=getMaxServiceStopIndex(service,fromIndex,next.scheduledDeparture);
    if(maxIndex>fromIndex){
@@ -3840,7 +3847,7 @@ function isWithinCoupledSection(service,fromIndex) {
 function renderDetailedTimetable(){
  const current=getCurrentNode();if(!current){renderTimetable();return;}
  const allServices=getTimetableServices();
- const services=allServices.filter(s=>s.stops?.includes(current.id)),groups=new Map(),platformConflictGroups=new Map(),dayEnd=getTrainServiceDisplayEnd(current,services);
+ const services=allServices.filter(s=>s.stops?.includes(current.id)),groups=new Map(),platformConflictGroups=new Map();
  // 在来線は路線系統ごとに上下ホームを分ける。特急は走行する在来線系統のホームを共用する。
  const platformLineAliases={
   "chuo-shinonoi-direct":"chuo-kanto","limited-kaiji-route":"limited-azusa-route","limited-kaiji-kawaguchiko-route":"fuji-kyuko","kawagoe-saikyo-direct":"shonan-shinjuku-line","shinano-railway-line":"shinano-railway-hokushin",
@@ -3895,7 +3902,7 @@ function renderDetailedTimetable(){
  });
  services.forEach(service=>{
   const from=service.stops.indexOf(current.id);if(from<0||from>=service.stops.length-1)return;
-  const mode=serviceMode(service),direction=serviceDirection(service),route=transportRoutes.find(r=>r.id===service.routeId);
+  const mode=serviceMode(service),direction=serviceDirection(service),route=transportRoutes.find(r=>r.id===service.routeId),serviceDayEnd=getTransportServiceDisplayEnd(current,services,service);
   let platform;
   if(mode==="shinkansen"){
    const routeId=service.routeId||"";
@@ -3943,14 +3950,14 @@ function renderDetailedTimetable(){
   const key=mode+":"+boardCategory+":"+platform;if(!groups.has(key))groups.set(key,{mode,platform,category:boardCategory,departures:[]});
   const conflictKey=mode+":"+platform;if(!platformConflictGroups.has(conflictKey))platformConflictGroups.set(conflictKey,{departures:[]});
   let cursor=demoGame.minutes;for(let i=0;i<4;i++){
-   let next=getNextDeparture(service,from,cursor,dayEnd);if(!next)break;
+   let next=getNextDeparture(service,from,cursor,serviceDayEnd);if(!next)break;
    // 同じホームを使う別列車と発車時刻が重ならないよう、最低3分の間隔を確保する。
    const boardGroup=groups.get(key),conflictGroup=platformConflictGroups.get(conflictKey);
    for(let attempt=0;attempt<20;attempt++){
     const conflict=conflictGroup.departures.find(item=>Math.abs(item.departure-next.departure)<3&&!(item.service.coupledGroup&&item.service.coupledGroup===service.coupledGroup&&item.departure===next.departure));
     if(!conflict)break;
     cursor=conflict.departure+3;
-    next=getNextDeparture(service,from,cursor,dayEnd);
+    next=getNextDeparture(service,from,cursor,serviceDayEnd);
     if(!next)break;
    }
    if(!next)break;
@@ -4033,8 +4040,9 @@ function renderTimetable() {
  }));
 }
 function confirmJourney(journey) {
-  if(!journey||isTrainServiceClosedToday(getCurrentNode(),getTimetableServices()))return;
+  if(!journey)return;
   const {service,destination,minutes,fare,type,waitMinutes,departure}=journey;
+  if(["rail","shinkansen"].includes(serviceMode(service))&&isTrainServiceClosedToday(getCurrentNode(),getTimetableServices()))return;
   const stops=journeyStopNames(journey).map(escapeGameText).join(" → ");
   const fareItems=(journey.fareItems||[{label:"運賃",amount:fare}]).map(item=>escapeGameText(item.label)+" ¥"+Number(item.amount).toLocaleString("ja-JP")).join(" ＋ ");
   const sleeperRecovery=service.kind==="sleeper-express"?Math.min(50,Math.floor(minutes/60*5)):0;
