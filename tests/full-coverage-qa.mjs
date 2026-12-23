@@ -255,6 +255,9 @@ async function playUntilTerminal(page, mode, deadline = Date.now() + PLAYTHROUGH
       return {
         money: Number(game.money),
         stamina: Number(game.stamina),
+        fullness: Number(game.fullness),
+        fullnessMax: Number(game.fullnessMax) || 10,
+        minutes: Number(game.minutes) || 0,
         gameOver: !!game.gameOver,
         flagCompleted: !!game.flagCompleted,
         scoreFinished: !!game.scoreFinished,
@@ -290,6 +293,53 @@ async function playUntilTerminal(page, mode, deadline = Date.now() + PLAYTHROUGH
         continue;
       }
       if (await page.locator(".town-game-topbar").isVisible().catch(() => false)) {
+        const currentHour = Math.floor((state.minutes % 1440) / 60);
+        const needsMeal = Number.isFinite(state.fullness) && state.fullness <= Math.max(3, state.fullnessMax * 0.4);
+        if (needsMeal) {
+          const restaurantTab = page.locator('[data-category="飲食店"]');
+          if (await restaurantTab.isVisible().catch(() => false)) {
+            await restaurantTab.click();
+            const restaurant = page.locator('.place-card[data-place-category="飲食店"] [data-visit]:not([disabled])').first();
+            if (await restaurant.isVisible().catch(() => false)) {
+              await restaurant.click();
+              const meal = page.locator('[data-meal]:not([disabled])').first();
+              if (await meal.isVisible().catch(() => false)) {
+                await meal.click();
+                await page.locator(".sleep-result").waitFor({ state: "visible", timeout: 15000 });
+                actions.push("meal");
+                const back = page.locator("#game-back");
+                if (await back.isVisible().catch(() => false)) await back.click();
+                stalled = 0;
+                continue;
+              }
+              await page.locator("#game-back").click().catch(() => {});
+            }
+          }
+        }
+        const lodgingTime = currentHour >= 16 || currentHour < 2;
+        if (lodgingTime && (mode === "score" || state.stamina < 85)) {
+          const lodgingTab = page.locator('[data-category="宿泊施設"]');
+          if (await lodgingTab.isVisible().catch(() => false)) {
+            await lodgingTab.click();
+            const lodging = page.locator('.place-card[data-place-category="宿泊施設"] [data-visit]:not([disabled])').first();
+            if (await lodging.isVisible().catch(() => false)) {
+              await lodging.click();
+              const checkIn = page.locator("#confirm-sleep");
+              if (await checkIn.isVisible().catch(() => false) && await checkIn.isEnabled()) {
+                await checkIn.click();
+                await page.locator(".sleep-result, #money-gameover-home, #exhaustion-home, #score-result-home").first().waitFor({ state: "visible", timeout: 30000 });
+                actions.push("lodging");
+                if (await page.locator(".sleep-result").isVisible().catch(() => false)) {
+                  const back = page.locator("#game-back");
+                  if (await back.isVisible().catch(() => false)) await back.click();
+                }
+                stalled = 0;
+                continue;
+              }
+              await page.locator("#game-back").click().catch(() => {});
+            }
+          }
+        }
         const safeIndex = await page.locator('.place-card[data-place-category="観光地"] [data-visit]:not([disabled])').evaluateAll(nodes =>
           nodes.findIndex(node => !/競馬|競輪|競艇|宝くじ|賭け|賭博|ギャンブル|カジノ|lottery|casino|gambling|betting/i.test(node.closest(".place-card")?.innerText || ""))
         );
@@ -367,12 +417,28 @@ async function playUntilTerminal(page, mode, deadline = Date.now() + PLAYTHROUGH
         }
         if (boarded) { stalled = 0; continue; }
       }
-      if (await page.locator("#town-rest").isVisible().catch(() => false)) {
+      if (await page.locator(".station-hero").isVisible().catch(() => false)) {
+        const currentHour = Math.floor((state.minutes % 1440) / 60);
+        const needsMeal = Number.isFinite(state.fullness) && state.fullness <= Math.max(3, state.fullnessMax * 0.4);
+        if (needsMeal || ((currentHour >= 16 || currentHour < 2) && (mode === "score" || state.stamina < 85))) {
+          const town = page.locator("#go-town");
+          if (await town.isVisible().catch(() => false)) {
+            await town.click();
+            actions.push("station-to-town-for-needs");
+            stalled = 0;
+            continue;
+          }
+        }
+      }
+      if (await page.locator("#town-rest").isVisible().catch(() => false) && state.stamina < 75) {
         await page.locator("#town-rest").click();
-        const restButton = page.locator("#sub-content button:visible").filter({ hasText: /休憩|仮眠|少し休む/ }).first();
+        const restButton = page.locator("[data-rest]:not([disabled])").first();
         if (await restButton.isVisible().catch(() => false)) {
           await restButton.click();
+          await page.locator(".sleep-result").waitFor({ state: "visible", timeout: 12000 });
           actions.push("rest");
+          const back = page.locator("#game-back");
+          if (await back.isVisible().catch(() => false)) await back.click();
           stalled = 0;
           continue;
         }
@@ -404,6 +470,16 @@ async function playUntilTerminal(page, mode, deadline = Date.now() + PLAYTHROUGH
   return { terminal, actions, actionCount: actions.length, stalled };
 }
 
+async function returnToTitleAfterTerminal(page) {
+  const resultButton = page.locator(
+    "#money-gameover-home, #exhaustion-home, #flag-result-home, #score-result-home, #free-trip-finished-home"
+  ).first();
+  await resultButton.waitFor({ state: "visible", timeout: 15000 });
+  await resultButton.click();
+  await page.locator("#title-screen").waitFor({ state: "visible", timeout: 15000 });
+  return true;
+}
+
 async function repeatPlaythroughs(page, mode, baseline) {
   const deadline = Date.now() + PLAYTHROUGH_TIMEOUT_MS;
   const runs = [];
@@ -415,9 +491,22 @@ async function repeatPlaythroughs(page, mode, baseline) {
   // isolated run from the same clean baseline.
   while (Date.now() < deadline) {
     const run = await playUntilTerminal(page, mode, deadline);
+    const reachedTerminal = ["money-depleted", "game-over", "game-clear"].includes(run.terminal);
+    if (reachedTerminal) {
+      try {
+        run.returnedToTitle = await returnToTitleAfterTerminal(page);
+      } catch (error) {
+        run.returnedToTitle = false;
+        run.titleReturnError = (error.message || String(error)).slice(0, 180);
+      }
+    } else {
+      run.returnedToTitle = false;
+    }
     runs.push(run);
-    if (!["money-depleted", "game-over", "game-clear"].includes(run.terminal)) {
-      stopReason = run.stalled >= 3 ? "playthrough-stalled" : "time-budget-before-terminal";
+    if (!reachedTerminal || !run.returnedToTitle) {
+      stopReason = run.returnedToTitle === false && reachedTerminal
+        ? "terminal-result-did-not-return-to-title"
+        : run.stalled >= 3 ? "playthrough-stalled" : "time-budget-before-terminal";
       break;
     }
     lastTerminal = run.terminal;
@@ -431,7 +520,7 @@ async function repeatPlaythroughs(page, mode, baseline) {
   }
 
   const completedTerminalRuns = runs.filter(run =>
-    ["money-depleted", "game-over", "game-clear"].includes(run.terminal)
+    ["money-depleted", "game-over", "game-clear"].includes(run.terminal) && run.returnedToTitle === true
   ).length;
   return {
     runs,
@@ -645,6 +734,7 @@ async function exploreMode(browser, mode) {
       mode,
       runCount: playthrough.runCount,
       completedTerminalRuns: playthrough.completedTerminalRuns,
+      titleReturns: playthrough.completedTerminalRuns,
       restartCount: playthrough.restartCount,
       terminal: playthrough.terminal,
       stopReason: playthrough.stopReason,
@@ -692,6 +782,7 @@ async function main() {
     incompleteModes: report.modes.filter(mode => mode.coverageComplete !== true || mode.repeatStatus !== "repeated").map(mode => mode.mode),
     terminalModes: report.modes.map(mode => ({ mode: mode.mode, terminal: mode.terminal, completedTerminalRuns: mode.playthrough?.completedTerminalRuns || 0, restartCount: mode.playthrough?.restartCount || 0 })),
     completedPlaythroughs: report.modes.reduce((sum, mode) => sum + (mode.playthrough?.completedTerminalRuns || 0), 0),
+    titleReturns: report.modes.reduce((sum, mode) => sum + (mode.playthrough?.completedTerminalRuns || 0), 0),
     restarts: report.modes.reduce((sum, mode) => sum + (mode.playthrough?.restartCount || 0), 0),
   };
 
@@ -717,6 +808,7 @@ async function main() {
     "- JS例外: " + report.summary.pageErrors,
     "- Console error: " + report.summary.consoleErrors,
     "- 完了した終端プレイ数: " + report.summary.completedPlaythroughs,
+    "- タイトル画面まで帰還したプレイ数: " + report.summary.titleReturns,
     "- 再スタート回数: " + report.summary.restarts,
     "- 通信失敗: " + report.summary.failedRequests,
     "",
