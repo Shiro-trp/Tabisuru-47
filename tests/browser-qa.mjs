@@ -169,6 +169,15 @@ async function runSession(browser, config) {
       await page.locator("[data-transport-mode]").first().waitFor({ state: "visible", timeout: 15000 });
       const modes = await page.locator("[data-transport-mode]").evaluateAll(nodes => nodes.map(node => node.dataset.transportMode));
       if (!modes.length) throw new Error("利用可能な交通機関がありません");
+      sessionReport.availableTransportModes = modes;
+      sessionReport.checkedTransportModes = [];
+      for (const mode of modes) {
+        await page.locator('[data-transport-mode="' + mode + '"]').click();
+        await page.locator(".game-topbar h1, .line-departure-groups, .game-panel").first().waitFor({ state: "visible", timeout: 10000 });
+        sessionReport.checkedTransportModes.push(mode);
+        await page.locator("#game-back").click();
+        await page.locator("[data-transport-mode]").first().waitFor({ state: "visible", timeout: 10000 });
+      }
       let moved = false;
       for (const mode of modes) {
         try {
@@ -296,7 +305,7 @@ fs.writeFileSync(path.join(outputDir, "browser-qa.md"), [
   "- Harness errors: " + report.summary.errors,
   "",
   "## Session results",
-  ...report.sessions.map(item => "- " + item.id + ": " + item.passedSteps + "/" + item.steps.length + " passed, " + item.failedSteps + " failed, recoveries " + item.recovered),
+  ...report.sessions.map(item => "- " + item.id + ": " + item.passedSteps + "/" + item.steps.length + " passed, " + item.failedSteps + " failed, recoveries " + item.recovered + "; start " + (item.initialStation || "unknown") + "; tested modes " + (item.checkedTransportModes || []).join(", ") + "; trip " + (item.transportMode || "not completed") + " to " + (item.destination || "unknown")),
   "",
   "## Checks",
   ...report.checks.map(item => "- [" + (item.passed ? "x" : " ") + "] [" + item.session + "] " + item.name + (item.details ? " — " + item.details : "")),
@@ -320,6 +329,6 @@ fs.writeFileSync(path.join(outputDir, "browser-qa.md"), [
   ...(report.repairs.length ? report.repairs.map(item => "- " + item) : ["- この実行ではゲーム本体の自動修正は行っていません。"]),
 ].join("\n"));
 
-if (report.summary.failed > 0 || report.summary.errors > 0 || report.summary.pageErrors > 0) {
+if (report.summary.failed > 0 || report.summary.errors > 0 || report.summary.pageErrors > 0 || report.summary.consoleErrors > 0 || report.summary.failedRequests > 0 || report.summary.sessions !== 3) {
   process.exitCode = 1;
 }
