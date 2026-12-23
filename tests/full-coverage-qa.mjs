@@ -166,7 +166,7 @@ async function startMode(page, mode) {
       await money.selectOption(option);
       setupReport.push({ control: "starting-money", value: option });
     }
-    if (options.length) await money.selectOption(options[options.length - 1]);
+    if (options.length) await money.selectOption(mode === "free" ? options[0] : options[options.length - 1]);
   }
   if (await difficulty.count()) await difficulty.selectOption("easy");
   await season.selectOption("spring");
@@ -356,6 +356,34 @@ async function playUntilTerminal(page, mode, deadline = Date.now() + PLAYTHROUGH
           actions.push("town-to-station");
           stalled = 0;
           continue;
+        }
+      }
+      // Handle basic needs before boarding another service.
+      if (await page.locator(".station-hero").isVisible().catch(() => false)) {
+        const currentHour = Math.floor((state.minutes % 1440) / 60);
+        const needsMeal = Number.isFinite(state.fullness) && state.fullness <= Math.max(3, state.fullnessMax * 0.4);
+        const lodgingTime = currentHour >= 16 || currentHour < 2;
+        if (needsMeal || (lodgingTime && (mode === "score" || state.stamina < 85))) {
+          const town = page.locator("#go-town");
+          if (await town.isVisible().catch(() => false)) {
+            await town.click();
+            actions.push("station-to-town-for-needs");
+            stalled = 0;
+            continue;
+          }
+        }
+        if (state.stamina < 75 && await page.locator("#town-rest").isVisible().catch(() => false)) {
+          await page.locator("#town-rest").click();
+          const restButton = page.locator("[data-rest]:not([disabled])").first();
+          if (await restButton.isVisible().catch(() => false)) {
+            await restButton.click();
+            await page.locator(".sleep-result").waitFor({ state: "visible", timeout: 12000 });
+            actions.push("rest");
+            const back = page.locator("#game-back");
+            if (await back.isVisible().catch(() => false)) await back.click();
+            stalled = 0;
+            continue;
+          }
         }
       }
       if (await page.locator("#open-boarding").isVisible().catch(() => false) && await page.locator("#open-boarding").isEnabled()) {
