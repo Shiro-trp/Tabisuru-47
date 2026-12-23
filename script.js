@@ -585,7 +585,6 @@ Object.assign(uiTextEn, {
 "旅行日数":"Trip Duration",
 "日間":"days",
 "フリーモードでは目的地や日数を設定せず、自由に旅行できます。":"Free Travel has no destination or duration limit.",
-"目的地の選択機能は、地図・交通データとあわせて追加します。":"Destination selection will be added with the map and transport data.",
 "この内容で旅行を始めますか？":"Start your trip with these settings?",
 "旅行を開始する":"Start Trip",
 "設定を変更する":"Change Settings",
