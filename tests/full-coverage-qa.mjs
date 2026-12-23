@@ -484,6 +484,9 @@ async function exploreMode(browser, mode) {
     if (mode === "free" && await page.locator("#free-trip-end").isVisible().catch(() => false)) {
       await page.locator("#free-trip-end").click();
       modeReport.skipped.push({ control: "free-trip-end", reason: "confirmation is intentionally cancelled to preserve the isolated playthrough" });
+      // Cancelling the end-trip confirmation leaves the menu closed; reopen it explicitly.
+      await page.locator("#game-menu-dialog").waitFor({ state: "hidden", timeout: 5000 });
+      await page.locator("#back-home").click();
       await page.locator("#game-menu-dialog").waitFor({ state: "visible", timeout: 5000 });
     }
     // Never click the page's #back-home button while the game-menu dialog is open:
