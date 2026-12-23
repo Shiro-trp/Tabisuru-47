@@ -454,6 +454,8 @@ async function exploreMode(browser, mode) {
   });
   const page = await context.newPage();
   page.setDefaultTimeout(6000);
+  await context.tracing.start({ screenshots: true, snapshots: true, sources: true });
+  let traceSaved = false;
   const modeReport = {
     mode,
     startedAt: new Date().toISOString(),
@@ -595,8 +597,10 @@ async function exploreMode(browser, mode) {
             queue.push({ path: [...item.path, descriptor], depth: item.depth + 1 });
           }
         } catch (error) {
-          modeReport.controls.push({ screen: safeLabel(screen.title), control: descriptor, status: "failed", error: error.message || String(error) });
-          report.errors.push({ mode, screen: safeLabel(screen.title), control: label, error: error.message || String(error) });
+          const screenshot = path.join(RESULTS, mode + "-control-error-" + (modeReport.controls.length + 1) + ".png");
+          await page.screenshot({ path: screenshot, fullPage: true }).catch(() => {});
+          modeReport.controls.push({ screen: safeLabel(screen.title), control: descriptor, status: "failed", error: error.message || String(error), screenshot: path.basename(screenshot) });
+          report.errors.push({ mode, screen: safeLabel(screen.title), control: label, error: error.message || String(error), screenshot: path.basename(screenshot) });
         }
         if (Date.now() >= deadline) break;
       }
@@ -656,9 +660,26 @@ async function exploreMode(browser, mode) {
   } catch (error) {
     modeReport.status = "failed";
     modeReport.error = error.message || String(error);
-    report.errors.push({ mode, error: modeReport.error });
+    const screenshot = path.join(RESULTS, mode + "-fatal-error.png");
+    await page.screenshot({ path: screenshot, fullPage: true }).catch(() => {});
+    modeReport.screenshot = path.basename(screenshot);
+    report.errors.push({ mode, error: modeReport.error, screenshot: path.basename(screenshot) });
   } finally {
     modeReport.finishedAt = modeReport.finishedAt || new Date().toISOString();
+    const needsEvidence = modeReport.status === "failed" ||
+      (modeReport.controls || []).some(item => item.status === "failed") ||
+      modeReport.repeatStatus === "incomplete" ||
+      (modeReport.actualTravel && modeReport.actualTravel.status !== "passed");
+    if (needsEvidence && !traceSaved) {
+      const trace = path.join(RESULTS, mode + "-failure-trace.zip");
+      await context.tracing.stop({ path: trace }).then(() => {
+        traceSaved = true;
+        modeReport.trace = path.basename(trace);
+      }).catch(error => {
+        modeReport.traceError = error.message || String(error);
+      });
+    }
+    if (!traceSaved) await context.tracing.stop().catch(() => {});
     await context.close().catch(() => {});
   }
 }
