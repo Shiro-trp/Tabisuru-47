@@ -926,7 +926,7 @@ Object.assign(uiTextEn, {"厚岸産生牡蠣":"Akkeshi Raw Oyster","厚岸の生
 Object.assign(uiTextEn, {"各方面の次発・次々発の行き先も確認できます。街で観光や買い物をしてから戻ることも、発車時刻まで時間を進めることもできます。":"Check the destinations of the next and following departures in each direction. You can explore or shop in town and return, or advance time to the departure.","この列車まで待つ":"Wait for This Train","まもなく発車":"Departing soon","次発":"Next","次々発":"Following","降車駅":"Get off at","行先 ":"Destination ","交通機関を選び直す":"Choose Another Transport Mode"});
 let uiTextEnKeys = Object.keys(uiTextEn).sort((a,b)=>b.length-a.length);
 let englishDictionaryLoaded = false;
-const englishDictionaryReady = fetch("data/i18n-en.json?v=20261222-010")
+const englishDictionaryReady = fetch("data/i18n-en.json?v=20261223-001")
   .then(response => { if(!response.ok) throw new Error("English dictionary unavailable"); return response.json(); })
   .then(dictionary => {
     Object.assign(uiTextEn, dictionary);
@@ -2371,7 +2371,7 @@ function renderMissionPanel() {
   const transportCount=log.filter(item=>item.type==="transport"||item.type==="taxi").length;
   const mealCount=log.filter(item=>item.type==="meal").length,lodgingCount=log.filter(item=>item.type==="lodging").length;
   const totalDistance=log.reduce((sum,item)=>sum+(Number(item.distanceKm)||0),0);
-  let purpose=state.mode==="free"?'<p>目的地・旅行日数の制限はありません。好きな場所へ自由に旅を続けられます。</p>':'<p class="muted">このモードの目標・達成条件は、専用ルールの実装時に表示されます。</p>';
+  let purpose='<p>目的地・旅行日数の制限はありません。好きな場所へ自由に旅を続けられます。</p>';
   if(state.mode==="score")purpose='<p>制限時間内に観光地・目的地・ミッションを達成してスコアを伸ばそう。</p><p>現在のスコア：<strong>'+(demoGame.score||0).toLocaleString("ja-JP")+' pt</strong></p>';
   if(state.mode==="flag"){
     const flagElapsed=Math.max(0,demoGame.minutes-(Number(demoGame.flagStartedAtMinutes)||6*60));
@@ -2889,26 +2889,6 @@ function getTransportServiceRunsForDay(service,dayStart) {
  return runs;
 }
 const transportTimetableEventDayCache = new Map();
-function getTransportTimetableEventsForDay(dayStart) {
- if(transportTimetableEventDayCache.has(dayStart))return transportTimetableEventDayCache.get(dayStart);
- const events=[],dateOffset=Math.floor(dayStart/1440)-Math.floor(demoGame.minutes/1440),dateKey=addDateDays(gameDateKey(),dateOffset);
- for(const service of transportServices){
-  const disruption=getServiceDisruption(service,dateKey);
-  if(disruption?.status==="suspended"&&!Array.isArray(disruption.affectedSegmentKeys))continue;
-  for(const run of getTransportServiceRunsForDay(service,dayStart)){
-   const maxIndex=getMaxServiceStopIndex(service,0,run.stops[0]?.departure??run.originDeparture);
-   run.stops.forEach((stop,index)=>{
-    if(!stop||index>maxIndex)return;
-    const delay=getRunDelayMinutes(disruption,index,service,run.id,dateKey);
-    if(index>0&&run.stops[index-1])events.push({type:"arrival",time:stop.arrival+delay,service,runId:run.id,nodeId:stop.nodeId,stopIndex:index,delayMinutes:delay});
-    if(index<maxIndex)events.push({type:"departure",time:stop.departure+delay,service,runId:run.id,nodeId:stop.nodeId,stopIndex:index,delayMinutes:delay});
-   });
-  }
- }
- events.sort((a,b)=>a.time-b.time||a.runId.localeCompare(b.runId));
- transportTimetableEventDayCache.set(dayStart,events);
- return events;
-}
 function getNextDeparture(service,fromIndex,nowMinutes,dayEnd=null) {
  const dayStart=Math.floor(nowMinutes/1440)*1440;
  const firstDay=serviceMode(service)==="rail"&&nowMinutes-dayStart<60?-1:0;
