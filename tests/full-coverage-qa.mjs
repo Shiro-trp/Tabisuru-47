@@ -691,6 +691,15 @@ async function main() {
     completedPlaythroughs: report.modes.reduce((sum, mode) => sum + (mode.playthrough?.completedTerminalRuns || 0), 0),\n    restarts: report.modes.reduce((sum, mode) => sum + (mode.playthrough?.restartCount || 0), 0),
   };
 
+  const consoleErrorGroups = new Map();
+  for (const item of report.consoleErrors) {
+    const key = (item.mode || "unknown") + " | " + item.message;
+    const current = consoleErrorGroups.get(key) || { mode: item.mode || "unknown", message: item.message, count: 0 };
+    current.count++;
+    consoleErrorGroups.set(key, current);
+  }
+  report.summary.consoleErrorGroups = Array.from(consoleErrorGroups.values()).sort((a, b) => b.count - a.count);
+
   const markdown = [
     "# 旅する47 全機能プレイテスト",
     "",
@@ -708,7 +717,12 @@ async function main() {
     "- 通信失敗: " + report.summary.failedRequests,
     "",
     "## モード別結果",
-    ...report.modes.map(mode => "- " + mode.mode + ": " + mode.status + " / 画面 " + (mode.screens?.length || 0) + " / 操作 " + (mode.controls || []).filter(item => item.status === "clicked").length + " / 終端 " + mode.terminal),
+    ...report.modes.map(mode => "- " + mode.mode + ": " + mode.status + " / 画面 " + (mode.screens?.length || 0) + " / 操作 " + (mode.controls || []).filter(item => item.status === "clicked").length + " / 終端 " + mode.terminal + " / 完了プレイ " + (mode.playthrough?.completedTerminalRuns || 0) + " / 再スタート " + (mode.playthrough?.restartCount || 0)),
+    "",
+    "## Console error 詳細",
+    ...(report.summary.consoleErrorGroups.length
+      ? report.summary.consoleErrorGroups.slice(0, 30).map(item => "- [" + item.mode + "] " + item.count + "回: " + item.message)
+      : ["- なし"]),
     "",
     "## タイトル画面",
     ...report.titleMenus.map(item => "- " + (item.control.text || item.control.id) + ": " + item.status + (item.error ? " — " + item.error : "")),
