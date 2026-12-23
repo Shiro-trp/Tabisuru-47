@@ -2713,9 +2713,6 @@ function serviceDirection(service) {
   const last=service.stops?.[service.stops.length-1]||"";
   return first.localeCompare(last,"ja")<=0?"out":"back";
 }
-function serviceDirectionLabel(service) {
-  return serviceDirection(service)==="out"?"下り・方面A":"上り・方面B";
-}
 function getRouteScheduleGroup(service) {
   const key=String(service.routeId||service.id)+"_"+serviceDirection(service);
   return transportServicesData?.routeSchedules?.[key]||null;
@@ -2912,17 +2909,6 @@ function getTransportTimetableEventsForDay(dayStart) {
  transportTimetableEventDayCache.set(dayStart,events);
  return events;
 }
-function getTransportTimetableEventsBetween(startMinutes,endMinutes) {
- const events=[];
- if(!Number.isFinite(startMinutes)||!Number.isFinite(endMinutes)||endMinutes<=startMinutes)return events;
- const firstDay=Math.floor(startMinutes/1440)*1440,lastDay=Math.floor(endMinutes/1440)*1440;
- for(let day=firstDay;day<=lastDay;day+=1440){
-  for(const event of getTransportTimetableEventsForDay(day)){
-   if(event.time>startMinutes&&event.time<=endMinutes)events.push(event);
-  }
- }
- return events;
-}
 function getNextDeparture(service,fromIndex,nowMinutes,dayEnd=null) {
  const dayStart=Math.floor(nowMinutes/1440)*1440;
  const firstDay=serviceMode(service)==="rail"&&nowMinutes-dayStart<60?-1:0;
@@ -2944,10 +2930,6 @@ function getNextDeparture(service,fromIndex,nowMinutes,dayEnd=null) {
   }
  }
  return null;
-}
-function getServiceDayDepartureBounds(service,fromIndex,dayStart) {
- const departures=getTransportServiceRunsForDay(service,dayStart).map(run=>run.stops[fromIndex]).filter(stop=>stop&&stop.departure>=dayStart&&stop.departure<dayStart+1440&&!isRouteDepartureSlotTakenByLongerService(service,fromIndex,stop.departure)&&getMaxServiceStopIndex(service,fromIndex,stop.departure)>fromIndex).map(stop=>stop.departure).sort((a,b)=>a-b);
- return departures.length?{first:departures[0],last:departures[departures.length-1]}:null;
 }
 function getTrainServiceDisplayEnd(current,services){
  const now=demoGame.minutes,dayStart=Math.floor(now/1440)*1440,todayEnd=dayStart+1500;
@@ -3432,17 +3414,6 @@ function getTransportNodeById(id){
  return transportNodeLookupCache.get(id)||null;
 }
 
-function getDisruptionCause(weather,mode,seed){
- if(weather.condition==="heavyRain")return "大雨";
- if(weather.condition==="heavySnow"||weather.condition==="snow")return "大雪";
- const roll=stableGameHash(seed+"|cause")%100;
- if(roll<25)return "強風";
- if(roll<43)return "停電";
- if(roll<64)return "人身事故";
- if(roll<78)return "車両点検";
- if(roll<90)return "信号確認";
- return mode==="ferry"?"強風":"設備点検";
-}
 const dailyWeatherAffectedRoutesCache=new Map();
 function ensureDisruptionSeed(){
  if(!Number.isFinite(Number(demoGame.disruptionSeed))){demoGame.disruptionSeed=Math.floor(Math.random()*0x100000000)>>>0;if(tripInProgress)saveCurrentTrip();}
@@ -3622,9 +3593,6 @@ function getMaximumServiceDelayMinutes(disruption,service,dateKey=gameDateKey())
  const runs=getTransportServiceRunsForDay(service,dayStart);
  return runs.reduce((maximum,run)=>Math.max(maximum,getRunDelayMinutes(disruption,0,service,run.id,dateKey)),getRunDelayMinutes(disruption,0,service,"",dateKey));
 }
-function isLimitedExpressService(service){
- return /limited-express|sleeper-express/.test(String(service?.kind||""))||/特急|エクスプレス/.test(String(service?.displayName||""));
-}
 function getDisruptionStatusLabel(disruption,english=false,service=null,dateKey=gameDateKey()){
  if(!disruption)return "";
  if(disruption.status==="suspended"){
@@ -3634,7 +3602,6 @@ function getDisruptionStatusLabel(disruption,english=false,service=null,dateKey=
  const maximum=getMaximumServiceDelayMinutes(disruption,service||disruption.service,dateKey)||Number(disruption.delayMinutes)||0;
  return english?"Delayed · max "+maximum+" min":"最大"+maximum+"分遅延";
 }
-function getServiceDisruptionLabel(service,english=false){return getDisruptionStatusLabel(getServiceDisruption(service),english,service); }
 function getTransportDisruptionsForNode(node=getCurrentNode()){
  if(!node)return [];
  const unique=new Map();
@@ -4683,7 +4650,6 @@ function renderTransportMapHome(){
  $("#map-sea").addEventListener("click",()=>renderNationalTransportMap("ferry"));
  $("#map-air").addEventListener("click",()=>renderNationalTransportMap("flight"));
 }
-function renderNetworkMap(){renderTransportMapHome();}
 function renderNationMap(){Promise.all([transportNodesReady,transportServicesReady]).then(renderTransportMapHome);}
 
 
@@ -4978,19 +4944,6 @@ function formatSleepTime(minutes) {
   const value=((minutes%1440)+1440)%1440;
   return String(Math.floor(value/60)).padStart(2,"0")+":"+String(value%60).padStart(2,"0");
 }
-function getSleepPlan(bedtime,wakeTime) {
-  const bedParts=String(bedtime||"").split(":").map(Number);
-  const wakeParts=String(wakeTime||"").split(":").map(Number);
-  if(bedParts.length!==2||wakeParts.length!==2||![...bedParts,...wakeParts].every(Number.isFinite))return null;
-  const bedMinute=bedParts[0]*60+bedParts[1];
-  const wakeMinute=wakeParts[0]*60+wakeParts[1];
-  if(bedMinute<0||bedMinute>=1440||wakeMinute<0||wakeMinute>=1440)return null;
-  const now=demoGame.minutes%1440;
-  const waitMinutes=(bedMinute-now+1440)%1440;
-  const sleepMinutes=(wakeMinute-bedMinute+1440)%1440;
-  if(sleepMinutes===0||sleepMinutes>18*60)return null;
-  return {waitMinutes,sleepMinutes,totalMinutes:waitMinutes+sleepMinutes,bedMinute,wakeMinute,recovery:Math.min(getStaminaMax(),Math.floor(sleepMinutes/60*10))};
-}
 function getLodgingCheckoutAbsolute(now=demoGame.minutes%1440) {
   const dayStart=Math.floor(demoGame.minutes/1440)*1440;
   return dayStart+(now>=16*60?1440+10*60:10*60);
@@ -5258,45 +5211,10 @@ function visitPlace(index) {
 }
 
 /* Prefecture detail screen backed by the national SVG boundary data */
-function renderPrefectureMap(prefecture) {
-  renderGameFrame(prefecture,
-    '<button class="game-quiet-button" id="map-back-national">'+gameIcon("back",16)+' 全国マップへ戻る</button>'+
-    '<p class="game-lead">地図上の地点を選択してください。拡大・縮小にも対応しています。</p>'+
-    '<div class="prefecture-map-wrap prefecture-map-wrap--detail start-detail-map"><div class="tokyo-map-switch" id="selected-prefecture-map-tokyo-switch" hidden><span>表示範囲</span><button type="button" data-tokyo-part="mainland" class="is-active">本土</button><button type="button" data-tokyo-part="islands">島嶼部</button></div><div class="prefecture-map prefecture-map--detail" id="selected-prefecture-map">地図を読み込み中…</div></div>'+
-    '<div class="game-panel map-node-detail" id="map-node-detail"><p class="muted">地図上の点を押すと地点の詳細が表示されます。</p></div>');
-  $("#map-back-national").addEventListener("click",renderNationMap);
-  loadPrefectureSvg("selected-prefecture-map",prefecture,null,{showNodes:true,onNodeSelect:node=>{
-    const typeLabel=node.type==="station"?"駅":node.type==="airport"?"空港":node.type==="destination"?"観光拠点":"港";
-    const detail=$("#map-node-detail");
-    detail.innerHTML='<span class="route-type">'+typeLabel+'</span><h2>'+node.name+'</h2><p>'+node.prefecture+' '+node.city+'</p><p class="muted">'+(node.operator||"")+'</p><p class="muted">接続：'+(node.lines||[]).join("・")+'</p><button class="game-main-button" id="set-current-station">ここに決定</button>';
-    $("#set-current-station").addEventListener("click",()=>{
-      demoGame.station={id:node.id,name:node.name,prefecture:node.prefecture,city:node.city,region:node.region,type:typeLabel,lines:node.lines||[],walkAreas:node.walkAreas||[],nearbyPlaces:node.nearbyPlaces||[],spots:node.spots||[]};
-      renderStationScreen();
-    });
-  }},{zoom:true});
-}
-
 /* Save the active trip when the page is backgrounded or closed */
 window.addEventListener("pagehide", saveCurrentTrip);
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "hidden") saveCurrentTrip();
 });
 
-/* Prevent accidental browser-back navigation */
-(function setupBackNavigationGuard() {
-  history.pushState({ tabisuruGuard: true }, "", location.href);
-
-  window.addEventListener("popstate", () => {
-    if (!subScreen.hidden) {
-      // Keep the current game/setup screen open. Returning to the title
-      // must be an intentional action through the in-game menu.
-      history.pushState({ tabisuruGuard: true }, "", location.href);
-      return;
-    }
-
-    const leavePage = window.confirm("「旅する47」を終了してページを離れますか？");
-    if (!leavePage) {
-      history.pushState({ tabisuruGuard: true }, "", location.href);
-    }
-  });
-})();
+// Browser back navigation uses the browser's default behavior.
