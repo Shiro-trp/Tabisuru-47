@@ -688,7 +688,8 @@ async function main() {
     errors: report.errors.length,
     incompleteModes: report.modes.filter(mode => mode.coverageComplete !== true || mode.repeatStatus !== "repeated").map(mode => mode.mode),
     terminalModes: report.modes.map(mode => ({ mode: mode.mode, terminal: mode.terminal, completedTerminalRuns: mode.playthrough?.completedTerminalRuns || 0, restartCount: mode.playthrough?.restartCount || 0 })),
-    completedPlaythroughs: report.modes.reduce((sum, mode) => sum + (mode.playthrough?.completedTerminalRuns || 0), 0),\n    restarts: report.modes.reduce((sum, mode) => sum + (mode.playthrough?.restartCount || 0), 0),
+    completedPlaythroughs: report.modes.reduce((sum, mode) => sum + (mode.playthrough?.completedTerminalRuns || 0), 0),
+    restarts: report.modes.reduce((sum, mode) => sum + (mode.playthrough?.restartCount || 0), 0),
   };
 
   const consoleErrorGroups = new Map();
