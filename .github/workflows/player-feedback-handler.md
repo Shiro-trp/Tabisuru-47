@@ -47,6 +47,8 @@ safe-outputs:
 
 ## 対象Issueの確認
 
+このワークフローはGitHub Agentic Workflowsのコンパイラで生成するlockファイルを必要とする。
+
 1. issuesイベントではイベントのIssue番号を使う。workflow_dispatchでは入力issue_numberを使う。
 2. Issueを読み、タイトルが `[Player Feedback]` で始まり、本文に `Source: Website feedback form` が含まれることを確認する。
 3. 条件を満たさないIssueでは何も変更せず終了する。
