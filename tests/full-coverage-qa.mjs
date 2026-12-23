@@ -739,7 +739,7 @@ async function main() {
     "- 通信失敗: " + report.summary.failedRequests,
     "",
     "## モード別結果",
-    ...report.modes.map(mode => "- " + mode.mode + ": " + mode.status + " / 画面 " + (mode.screens?.length || 0) + " / 操作 " + (mode.controls || []).filter(item => item.status === "clicked").length + " / 終端 " + mode.terminal + " / 完了プレイ " + (mode.playthrough?.completedTerminalRuns || 0) + " / 再スタート " + (mode.playthrough?.restartCount || 0)),
+    ...report.modes.map(mode => "- " + mode.mode + ": " + mode.status + " / 画面 " + (mode.screens?.length || 0) + " / 操作 " + (mode.controls || []).filter(item => item.status === "clicked").length + " / 終端 " + mode.terminal + " / 完了プレイ " + (mode.playthrough?.completedTerminalRuns || 0) + " / 再スタート " + (mode.playthrough?.restartCount || 0) + ((mode.screenshot || mode.trace) ? " / 証拠 " + [mode.screenshot, mode.trace].filter(Boolean).join(", ") : "")),
     "",
     "## Console error 詳細",
     ...(report.summary.consoleErrorGroups.length
