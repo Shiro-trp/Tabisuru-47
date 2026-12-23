@@ -291,9 +291,6 @@ async function playUntilTerminal(page, mode) {
         continue;
       }
       if (await page.locator(".town-game-topbar").isVisible().catch(() => false)) {
-        const attraction = page.locator('.place-card[data-place-category="観光地"] [data-visit]:not([disabled])').filter({
-          has: page.locator("xpath=..")
-        });
         const safeIndex = await page.locator('.place-card[data-place-category="観光地"] [data-visit]:not([disabled])').evaluateAll(nodes =>
           nodes.findIndex(node => !/競馬|競輪|競艇|宝くじ|賭け|賭博|ギャンブル|カジノ|lottery|casino|gambling|betting/i.test(node.closest(".place-card")?.innerText || ""))
         );
@@ -602,7 +599,7 @@ async function main() {
     consoleErrors: report.consoleErrors.length,
     failedRequests: report.failedRequests.length,
     errors: report.errors.length,
-    incompleteModes: report.modes.filter(mode => mode.coverageComplete !== true).map(mode => mode.mode),
+    incompleteModes: report.modes.filter(mode => mode.coverageComplete !== true || mode.terminal === "not-reached-within-time-budget").map(mode => mode.mode),
     terminalModes: report.modes.filter(mode => mode.terminal !== "not-reached-in-this-run").map(mode => ({ mode: mode.mode, terminal: mode.terminal })),
   };
 
