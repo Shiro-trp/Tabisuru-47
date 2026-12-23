@@ -454,6 +454,8 @@ async function exploreMode(browser, mode) {
   });
   const page = await context.newPage();
   page.setDefaultTimeout(6000);
+  await context.tracing.start({ screenshots: true, snapshots: true, sources: true });
+  let traceSaved = false;
   const modeReport = {
     mode,
     startedAt: new Date().toISOString(),
@@ -595,8 +597,10 @@ async function exploreMode(browser, mode) {
             queue.push({ path: [...item.path, descriptor], depth: item.depth + 1 });
           }
         } catch (error) {
-          modeReport.controls.push({ screen: safeLabel(screen.title), control: descriptor, status: "failed", error: error.message || String(error) });
-          report.errors.push({ mode, screen: safeLabel(screen.title), control: label, error: error.message || String(error) });
+          const screenshot = path.join(RESULTS, mode + "-control-error-" + (modeReport.controls.length + 1) + ".png");
+          await page.screenshot({ path: screenshot, fullPage: true }).catch(() => {});
+          modeReport.controls.push({ screen: safeLabel(screen.title), control: descriptor, status: "failed", error: error.message || String(error), screenshot: path.basename(screenshot) });
+          report.errors.push({ mode, screen: safeLabel(screen.title), control: label, error: error.message || String(error), screenshot: path.basename(screenshot) });
         }
         if (Date.now() >= deadline) break;
       }
@@ -656,9 +660,26 @@ async function exploreMode(browser, mode) {
   } catch (error) {
     modeReport.status = "failed";
     modeReport.error = error.message || String(error);
-    report.errors.push({ mode, error: modeReport.error });
+    const screenshot = path.join(RESULTS, mode + "-fatal-error.png");
+    await page.screenshot({ path: screenshot, fullPage: true }).catch(() => {});
+    modeReport.screenshot = path.basename(screenshot);
+    report.errors.push({ mode, error: modeReport.error, screenshot: path.basename(screenshot) });
   } finally {
     modeReport.finishedAt = modeReport.finishedAt || new Date().toISOString();
+    const needsEvidence = modeReport.status === "failed" ||
+      (modeReport.controls || []).some(item => item.status === "failed") ||
+      modeReport.repeatStatus === "incomplete" ||
+      (modeReport.actualTravel && modeReport.actualTravel.status !== "passed");
+    if (needsEvidence && !traceSaved) {
+      const trace = path.join(RESULTS, mode + "-failure-trace.zip");
+      await context.tracing.stop({ path: trace }).then(() => {
+        traceSaved = true;
+        modeReport.trace = path.basename(trace);
+      }).catch(error => {
+        modeReport.traceError = error.message || String(error);
+      });
+    }
+    if (!traceSaved) await context.tracing.stop().catch(() => {});
     await context.close().catch(() => {});
   }
 }
@@ -718,7 +739,7 @@ async function main() {
     "- 通信失敗: " + report.summary.failedRequests,
     "",
     "## モード別結果",
-    ...report.modes.map(mode => "- " + mode.mode + ": " + mode.status + " / 画面 " + (mode.screens?.length || 0) + " / 操作 " + (mode.controls || []).filter(item => item.status === "clicked").length + " / 終端 " + mode.terminal + " / 完了プレイ " + (mode.playthrough?.completedTerminalRuns || 0) + " / 再スタート " + (mode.playthrough?.restartCount || 0)),
+    ...report.modes.map(mode => "- " + mode.mode + ": " + mode.status + " / 画面 " + (mode.screens?.length || 0) + " / 操作 " + (mode.controls || []).filter(item => item.status === "clicked").length + " / 終端 " + mode.terminal + " / 完了プレイ " + (mode.playthrough?.completedTerminalRuns || 0) + " / 再スタート " + (mode.playthrough?.restartCount || 0) + ((mode.screenshot || mode.trace) ? " / 証拠 " + [mode.screenshot, mode.trace].filter(Boolean).join(", ") : "")),
     "",
     "## Console error 詳細",
     ...(report.summary.consoleErrorGroups.length
