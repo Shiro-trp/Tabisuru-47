@@ -1509,7 +1509,7 @@ let transportServicesData = {};
 let lastTransportEvents = []; // 直近の時間進行で発生した全国の発着イベント
 let passCatalog = {version:1,jrPasses:[],prefecturePasses:[]};
 const passCatalogReady = fetch("data/passes.json?v=20261220-2").then(r=>{if(!r.ok)throw new Error("フリーパスデータを読み込めませんでした");return r.json();}).then(data=>{passCatalog=data;return data;}).catch(error=>{console.warn("フリーパス:",error.message);return passCatalog;});
-const transportNodesReady = fetch("data/transport-nodes.json?v=20261223-001")
+const transportNodesReady = fetch("data/transport-nodes.json?v=20261223-002")
   .then(response => {
     if (!response.ok) throw new Error("交通データを読み込めませんでした");
     return response.json();
@@ -1524,7 +1524,7 @@ const transportNodesReady = fetch("data/transport-nodes.json?v=20261223-001")
     console.warn("交通データ:", error.message);
     return [];
   });
-const transportServicesReady = fetch("data/transport-services.json?v=20261223-005")
+const transportServicesReady = fetch("data/transport-services.json?v=20261223-006")
   .then(response => {
     if (!response.ok) throw new Error("運行サービスデータを読み込めませんでした");
     return response.json();
@@ -2765,7 +2765,7 @@ function serviceEndMinute(service,fromIndex=0) {
  const sparseRoute=/只見|飯山|大糸|木次|五能|釧網|山田線|大湊線|津軽線|秘境|tadami|iiyama|ooito|kisuki|gonou|senmo/i.test(text);
  if(urbanCity||(["東京都","大阪府"].includes(prefecture)&&lineCount>=2))return 1500;
  if(localRoute){
-  if(sparseRoute)return 1260; // 21:00
+  if(sparseRoute)return 1290; // 21:30
   if(majorCity||lineCount>=2)return 1350; // 22:30
   return 1290; // 21:30
  }
@@ -3922,7 +3922,7 @@ function renderDetailedTimetable(){
   }
   else if(mode==="rail"){
    const stationLayout=transportPlatformLayouts[current.id]?.rail||{};
-   const assigned=stationLayout[service.routeId||service.id];
+   const assigned=stationLayout[service.id]||stationLayout[service.routeId||service.id];
    if(assigned&&Number.isFinite(assigned[direction])) {
     platform=assigned[direction];
    } else {
