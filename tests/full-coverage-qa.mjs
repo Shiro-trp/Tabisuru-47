@@ -318,6 +318,7 @@ async function exploreMode(browser, mode) {
         return {
           id: node.id || "",
           text: (node.innerText || node.getAttribute("aria-label") || node.title || "").replace(/\\s+/g, " ").trim().slice(0, 100),
+          context: (node.closest(".place-card, .game-panel, .route-card, article")?.innerText || "").replace(/\\s+/g, " ").trim().slice(0, 240),
           aria: node.getAttribute("aria-label") || "",
           disabled: !!node.disabled || node.getAttribute("aria-disabled") === "true",
           index,
@@ -327,7 +328,7 @@ async function exploreMode(browser, mode) {
       );
       for (const descriptor of descriptors) {
         const label = descriptor.text || descriptor.id || "unnamed button";
-        if (EXCLUDED.test(label + " " + descriptor.id)) {
+        if (EXCLUDED.test(label + " " + descriptor.id + " " + (descriptor.context || ""))) {
           modeReport.skipped.push({ screen: safeLabel(screen.title), control: descriptor, reason: "safety-excluded feature" });
           continue;
         }
