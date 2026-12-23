@@ -2099,19 +2099,57 @@ function renderStationScreen(){
 function transferNodeLabel(node){
  return node.name+"（"+(node.prefecture||"")+(node.city?"・"+node.city:"")+"）";
 }
+// Stable min-heap: preserves the former stable Array.sort ordering for equal route labels.
+function createTransferRouteQueue(){
+ const heap=[];
+ let sequence=0;
+ const compare=(a,b)=>a.item.arrival-b.item.arrival||a.item.fare-b.item.fare||a.item.transfers-b.item.transfers||a.sequence-b.sequence;
+ return {
+  get length(){return heap.length;},
+  push(item){
+   const entry={item,sequence:sequence++};
+   heap.push(entry);
+   let index=heap.length-1;
+   while(index>0){
+    const parent=Math.floor((index-1)/2);
+    if(compare(heap[parent],entry)<=0)break;
+    heap[index]=heap[parent];index=parent;
+   }
+   heap[index]=entry;
+  },
+  pop(){
+   if(!heap.length)return undefined;
+   const first=heap[0],last=heap.pop();
+   if(heap.length){
+    let index=0;
+    while(true){
+     const left=index*2+1,right=left+1;
+     if(left>=heap.length)break;
+     let child=left;
+     if(right<heap.length&&compare(heap[right],heap[left])<0)child=right;
+     if(compare(last,heap[child])<=0)break;
+     heap[index]=heap[child];index=child;
+    }
+    heap[index]=last;
+   }
+   return first.item;
+  }
+ };
+}
 function findTransferRoutes(originId,destinationId,allowedModes){
  const origin=transportNodes.find(node=>node.id===originId);
  if(!origin||origin.id===destinationId)return [];
  const allServices=getTimetableServices();
  const services=allServices.filter(service=>allowedModes.includes(serviceMode(service))&&serviceMode(service)!=="taxi");
- const queue=[{nodeId:origin.id,arrival:demoGame.minutes,legs:[],fare:0,transfers:0,visited:[origin.id]}];
- const labels=new Map([[origin.id,[queue[0]]]]);
+ const queue=createTransferRouteQueue();
+ const initial={nodeId:origin.id,arrival:demoGame.minutes,legs:[],fare:0,transfers:0,visited:[origin.id]};
+ queue.push(initial);
+ const labels=new Map([[origin.id,[initial]]]);
  const destinations=[];
  const dominates=(a,b)=>a.arrival<=b.arrival&&a.fare<=b.fare&&a.transfers<=b.transfers&&
   (a.arrival<b.arrival||a.fare<b.fare||a.transfers<b.transfers);
  while(queue.length){
-  queue.sort((a,b)=>a.arrival-b.arrival||a.fare-b.fare||a.transfers-b.transfers);
-  const current=queue.shift();
+  const current=queue.pop();
   // Skip candidates removed by a better label while they were waiting in the queue.
   if(!(labels.get(current.nodeId)||[]).includes(current))continue;
   if(current.nodeId===destinationId){
