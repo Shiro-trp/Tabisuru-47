@@ -20,6 +20,7 @@ jobs:
         with:
           ref: agentic/daily-qa-analysis
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Install GitHub CLI extension
         env:
