@@ -32,8 +32,15 @@ const context = await browser.newContext({
 });
 const page = await context.newPage();
 await page.addInitScript(() => {
-  // Avoid a false registration error when Service Workers are blocked by Playwright.
-  Object.defineProperty(navigator, "serviceWorker", { configurable: true, value: undefined });
+  // Provide a harmless Service Worker stub: Playwright blocks real workers in this
+  // isolated context, while the app can still complete its registration path.
+  Object.defineProperty(navigator, "serviceWorker", {
+    configurable: true,
+    value: {
+      register: async () => ({ update: async () => {}, addEventListener: () => {} }),
+      addEventListener: () => {},
+    },
+  });
 });
 
 page.on("pageerror", error => report.pageErrors.push(error.message));
@@ -124,6 +131,7 @@ try {
   await page.locator(".station-hero").waitFor({ state: "visible" });
 
   check("JavaScriptの実行時例外がない", report.pageErrors.length === 0, report.pageErrors.join(" | "));
+  check("ブラウザのコンソールエラーがない", report.consoleErrors.length === 0, report.consoleErrors.join(" | "));
   check("ブラウザの致命的な読み込み失敗がない", report.failedRequests.length === 0, JSON.stringify(report.failedRequests));
 } catch (error) {
   report.fatalError = error?.stack || String(error);
@@ -134,7 +142,7 @@ try {
   report.finishedAt = new Date().toISOString();
   report.summary = {
     passed: report.checks.filter(item => item.passed).length,
-    failed: report.checks.filter(item => !item.passed).length,
+    failed: report.checks.filter(item => !item.passed).length + (report.fatalError ? 1 : 0),
   };
   fs.writeFileSync(path.join(outputDir, "browser-qa.json"), JSON.stringify(report, null, 2));
   fs.writeFileSync(path.join(outputDir, "browser-qa.md"), [
