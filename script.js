@@ -2113,7 +2113,6 @@ function findTransferRoutes(originId,destinationId,allowedModes){
  const origin=transportNodes.find(node=>node.id===originId);
  if(!origin||origin.id===destinationId)return [];
  const allServices=getTimetableServices();
- const dayEnd=getTrainServiceDisplayEnd(origin,allServices);
  const services=allServices.filter(service=>allowedModes.includes(serviceMode(service))&&serviceMode(service)!=="taxi");
  const queue=[{nodeId:origin.id,arrival:demoGame.minutes,legs:[],fare:0,transfers:0,visited:[origin.id]}];
  const labels=new Map([[origin.id,[queue[0]]]]);
