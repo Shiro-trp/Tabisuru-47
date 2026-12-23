@@ -18,7 +18,7 @@ Whenever a feature, screen, facility, attraction, souvenir, transport service, p
 ## Data localization
 The English dictionary is loaded once from `data/i18n-en.json`. All values displayed to players should pass through `escapeGameText` or the DOM localization layer. This keeps Japanese source data intact for saves, comparisons, routing, and game logic.
 
-## Release gate for v0.7.9
+## Release gate for public releases
 Do not update the app version until all of the following are checked:
 - Title screen, settings, feedback screen, and souvenir encyclopedia.
 - Setup and every game mode.
@@ -26,6 +26,7 @@ Do not update the app version until all of the following are checked:
 - Rail, bus, ferry, flight, taxi, timetable, route search, passes, and maps.
 - Stamp rallies, lottery, horse racing, score attack, records, dialogs, notifications, and game-over/clear screens.
 - No unintended Japanese remains in English mode. Japanese proper nouns that are intentionally retained must be explicitly reviewed.
+- A fresh install can load all required game data while offline after the initial app-shell cache completes.
 - Switching ja → en → ja → en does not lose or corrupt source text.
 - New content added during the release has matching dictionary entries.
 
