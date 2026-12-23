@@ -24,6 +24,11 @@
             updateViaCache: "none"
           });
 
+          // Some automated browsers expose the ServiceWorkerContainer API but
+          // intentionally stub registration. Treat that as unavailable instead
+          // of throwing while trying to call update() on an empty result.
+          if (!registration || typeof registration.update !== "function") return;
+
           // Check for a newly published worker whenever the app is opened.
           registration.update().catch(error => {
             console.warn("Service Worker update check failed:", error);

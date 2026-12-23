@@ -27,7 +27,7 @@ concurrency:
 jobs:
   browser-qa:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -41,7 +41,7 @@ jobs:
 
       - name: Check JavaScript syntax
         run: |
-          find . -name "*.js" -not -path "./node_modules/*" -print0 | xargs -0 -n1 node --check
+          find . \( -name "*.js" -o -name "*.mjs" \) -not -path "./node_modules/*" -print0 | xargs -0 -n1 node --check
 
       - name: Install Playwright
         run: |
@@ -67,10 +67,12 @@ jobs:
           BASE_URL: http://127.0.0.1:4173
 
       - name: Run all-mode interactive feature coverage
+        if: github.event_name != 'pull_request'
         run: node tests/full-coverage-qa.mjs
         env:
           BASE_URL: http://127.0.0.1:4173
-          MODE_TIMEOUT_MS: 420000
+          MODE_TIMEOUT_MS: 240000
+          PLAYTHROUGH_TIMEOUT_MS: 120000
 
       - name: Generate human-readable change report
         if: always()

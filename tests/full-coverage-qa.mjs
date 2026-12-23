@@ -5,7 +5,7 @@ import path from "node:path";
 const BASE_URL = process.env.BASE_URL || "http://127.0.0.1:4173";
 const RESULTS = path.resolve("test-results");
 const MODE_TIMEOUT_MS = Number(process.env.MODE_TIMEOUT_MS || 5 * 60 * 1000);
-const PLAYTHROUGH_TIMEOUT_MS = Number(process.env.PLAYTHROUGH_TIMEOUT_MS || 3 * 60 * 1000);
+const PLAYTHROUGH_TIMEOUT_MS = Number(process.env.PLAYTHROUGH_TIMEOUT_MS || 8 * 60 * 1000);
 const MAX_PATH_DEPTH = 15;
 const EXCLUDED = /競馬|競輪|競艇|オートレース|宝くじ|馬券|賭け|賭博|ギャンブル|カジノ|betting|gambling|casino|lottery|wager|horse.?racing|prediction.?market/i;
 const DESTRUCTIVE = /リタイア|旅を終了|旅行を終了|タイトル画面へ|タイトルへ戻る|終了する|delete|reset|retire|quit|end trip/i;
@@ -243,8 +243,7 @@ async function currentScreenSignature(page) {
   return JSON.stringify(snapshot);
 }
 
-async function playUntilTerminal(page, mode) {
-  const deadline = Date.now() + PLAYTHROUGH_TIMEOUT_MS;
+async function playUntilTerminal(page, mode, deadline = Date.now() + PLAYTHROUGH_TIMEOUT_MS) {
   const actions = [];
   let stalled = 0;
   let terminal = "not-reached-within-time-budget";
@@ -305,15 +304,6 @@ async function playUntilTerminal(page, mode) {
         if (await back.isVisible().catch(() => false)) {
           await back.click();
           actions.push("town-to-station");
-          stalled = 0;
-          continue;
-        }
-      }
-      if (await page.locator(".station-hero").isVisible().catch(() => false)) {
-        const town = page.locator("#go-town");
-        if (await town.isVisible().catch(() => false)) {
-          await town.click();
-          actions.push("station-to-town");
           stalled = 0;
           continue;
         }
@@ -393,6 +383,15 @@ async function playUntilTerminal(page, mode) {
         stalled = 0;
         continue;
       }
+      if (await page.locator(".station-hero").isVisible().catch(() => false)) {
+        const town = page.locator("#go-town");
+        if (await town.isVisible().catch(() => false)) {
+          await town.click();
+          actions.push("station-to-town");
+          stalled = 0;
+          continue;
+        }
+      }
       stalled++;
       if (stalled >= 3) break;
       await page.waitForTimeout(500);
@@ -403,6 +402,47 @@ async function playUntilTerminal(page, mode) {
     }
   }
   return { terminal, actions, actionCount: actions.length, stalled };
+}
+
+async function repeatPlaythroughs(page, mode, baseline) {
+  const deadline = Date.now() + PLAYTHROUGH_TIMEOUT_MS;
+  const runs = [];
+  let lastTerminal = "not-reached-within-time-budget";
+  let stopReason = "time-budget";
+
+  // Continue until the time budget is exhausted. There is deliberately no
+  // fixed play-count limit: every natural terminal result starts a fresh,
+  // isolated run from the same clean baseline.
+  while (Date.now() < deadline) {
+    const run = await playUntilTerminal(page, mode, deadline);
+    runs.push(run);
+    if (!["money-depleted", "game-over", "game-clear"].includes(run.terminal)) {
+      stopReason = run.stalled >= 3 ? "playthrough-stalled" : "time-budget-before-terminal";
+      break;
+    }
+    lastTerminal = run.terminal;
+    if (Date.now() >= deadline) break;
+    try {
+      await restoreBaseline(page, baseline);
+    } catch (error) {
+      stopReason = "restart-failed: " + (error.message || String(error)).slice(0, 180);
+      break;
+    }
+  }
+
+  const completedTerminalRuns = runs.filter(run =>
+    ["money-depleted", "game-over", "game-clear"].includes(run.terminal)
+  ).length;
+  return {
+    runs,
+    runCount: runs.length,
+    completedTerminalRuns,
+    restartCount: Math.max(0, runs.length - 1),
+    terminal: lastTerminal,
+    stopReason,
+    actionCount: runs.reduce((sum, run) => sum + run.actionCount, 0),
+    repeated: completedTerminalRuns >= 2,
+  };
 }
 
 async function exploreMode(browser, mode) {
@@ -444,15 +484,22 @@ async function exploreMode(browser, mode) {
     if (mode === "free" && await page.locator("#free-trip-end").isVisible().catch(() => false)) {
       await page.locator("#free-trip-end").click();
       modeReport.skipped.push({ control: "free-trip-end", reason: "confirmation is intentionally cancelled to preserve the isolated playthrough" });
+      await page.locator("#game-menu-dialog").waitFor({ state: "visible", timeout: 5000 });
     }
+    // Never click the page's #back-home button while the game-menu dialog is open:
+    // the modal correctly intercepts pointer events. Close it through its own control.
+    await page.locator("#game-menu-close").click();
+    await page.locator("#game-menu-dialog").waitFor({ state: "hidden", timeout: 5000 });
     await page.locator("#back-home").click();
     await page.locator("#game-menu-dialog").waitFor({ state: "visible", timeout: 5000 });
     await page.locator("#game-menu-return").click();
     modeReport.skipped.push({ control: "game-menu-return", reason: "confirmation is intentionally cancelled to preserve the isolated playthrough" });
-    await page.locator("#back-home").click();
-    await page.locator("#game-menu-dialog").waitFor({ state: "visible", timeout: 5000 });
-    await page.locator("#game-menu-close").click();
-    modeReport.gameMenu = "opened, confirmation cancelled, close tested";
+    // The dialog handler dismisses the confirmation; close the menu explicitly if it remains open.
+    if (await page.locator("#game-menu-dialog").isVisible().catch(() => false)) {
+      await page.locator("#game-menu-close").click();
+      await page.locator("#game-menu-dialog").waitFor({ state: "hidden", timeout: 5000 });
+    }
+    modeReport.gameMenu = "opened, close tested, return confirmation cancelled";
     const deadline = Date.now() + MODE_TIMEOUT_MS;
     const queue = [{ path: [], depth: 0 }];
     const visitedScreens = new Set();
@@ -587,9 +634,18 @@ async function exploreMode(browser, mode) {
       modeReport.actualTravel = { status: "not-completed", reason: error.message || String(error) };
     }
 
-    const playthrough = await playUntilTerminal(page, mode);
+    const playthrough = await repeatPlaythroughs(page, mode, baseline);
     modeReport.playthrough = playthrough;
     modeReport.terminal = playthrough.terminal;
+    modeReport.repeatStatus = playthrough.repeated ? "repeated" : "incomplete";
+    report.terminalPlaythroughs.push({
+      mode,
+      runCount: playthrough.runCount,
+      completedTerminalRuns: playthrough.completedTerminalRuns,
+      restartCount: playthrough.restartCount,
+      terminal: playthrough.terminal,
+      stopReason: playthrough.stopReason,
+    });
     const terminal = await page.evaluate(() => {
       let save = null;
       try { save = JSON.parse(localStorage.getItem("tabisuru-current-trip-v1") || "null"); } catch (_) {}
@@ -630,9 +686,20 @@ async function main() {
     consoleErrors: report.consoleErrors.length,
     failedRequests: report.failedRequests.length,
     errors: report.errors.length,
-    incompleteModes: report.modes.filter(mode => mode.coverageComplete !== true || mode.terminal === "not-reached-within-time-budget").map(mode => mode.mode),
-    terminalModes: report.modes.filter(mode => mode.terminal !== "not-reached-in-this-run").map(mode => ({ mode: mode.mode, terminal: mode.terminal })),
+    incompleteModes: report.modes.filter(mode => mode.coverageComplete !== true || mode.repeatStatus !== "repeated").map(mode => mode.mode),
+    terminalModes: report.modes.map(mode => ({ mode: mode.mode, terminal: mode.terminal, completedTerminalRuns: mode.playthrough?.completedTerminalRuns || 0, restartCount: mode.playthrough?.restartCount || 0 })),
+    completedPlaythroughs: report.modes.reduce((sum, mode) => sum + (mode.playthrough?.completedTerminalRuns || 0), 0),
+    restarts: report.modes.reduce((sum, mode) => sum + (mode.playthrough?.restartCount || 0), 0),
   };
+
+  const consoleErrorGroups = new Map();
+  for (const item of report.consoleErrors) {
+    const key = (item.mode || "unknown") + " | " + item.message;
+    const current = consoleErrorGroups.get(key) || { mode: item.mode || "unknown", message: item.message, count: 0 };
+    current.count++;
+    consoleErrorGroups.set(key, current);
+  }
+  report.summary.consoleErrorGroups = Array.from(consoleErrorGroups.values()).sort((a, b) => b.count - a.count);
 
   const markdown = [
     "# 旅する47 全機能プレイテスト",
@@ -646,10 +713,17 @@ async function main() {
     "- 安全上または破壊的操作のためスキップ: " + report.summary.skipped,
     "- JS例外: " + report.summary.pageErrors,
     "- Console error: " + report.summary.consoleErrors,
+    "- 完了した終端プレイ数: " + report.summary.completedPlaythroughs,
+    "- 再スタート回数: " + report.summary.restarts,
     "- 通信失敗: " + report.summary.failedRequests,
     "",
     "## モード別結果",
-    ...report.modes.map(mode => "- " + mode.mode + ": " + mode.status + " / 画面 " + (mode.screens?.length || 0) + " / 操作 " + (mode.controls || []).filter(item => item.status === "clicked").length + " / 終端 " + mode.terminal),
+    ...report.modes.map(mode => "- " + mode.mode + ": " + mode.status + " / 画面 " + (mode.screens?.length || 0) + " / 操作 " + (mode.controls || []).filter(item => item.status === "clicked").length + " / 終端 " + mode.terminal + " / 完了プレイ " + (mode.playthrough?.completedTerminalRuns || 0) + " / 再スタート " + (mode.playthrough?.restartCount || 0)),
+    "",
+    "## Console error 詳細",
+    ...(report.summary.consoleErrorGroups.length
+      ? report.summary.consoleErrorGroups.slice(0, 30).map(item => "- [" + item.mode + "] " + item.count + "回: " + item.message)
+      : ["- なし"]),
     "",
     "## タイトル画面",
     ...report.titleMenus.map(item => "- " + (item.control.text || item.control.id) + ": " + item.status + (item.error ? " — " + item.error : "")),
