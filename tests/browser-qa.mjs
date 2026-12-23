@@ -148,6 +148,9 @@ try {
   await page.locator("#game-back").click();
   await page.locator(".station-hero").waitFor({ state: "visible" });
 
+  // Capture the station while the station screen is still visible.
+  // The station-name element is not present inside the boarding dialog.
+  const stationBeforeBoarding = await page.locator("#open-national-weather-name").innerText().catch(() => "");
   // Test an actual available transport candidate and complete one journey.
   await page.locator("#open-boarding").click();
   await page.locator("[data-transport-mode]").first().waitFor({ state: "visible", timeout: 30000 });
@@ -162,13 +165,13 @@ try {
       if (await destinationSelect.count()) {
         const options = await destinationSelect.locator("option").count();
         if (options > 0) {
-          const before = await page.locator(".station-name-weather-place strong").innerText();
+          const before = stationBeforeBoarding.trim();
           await candidate.click();
           await page.locator("#confirm-board").waitFor({ state: "visible", timeout: 20000 });
           await page.locator("#confirm-board").click();
           await page.locator(".station-hero").waitFor({ state: "visible", timeout: 60000 });
-          const after = await page.locator(".station-name-weather-place strong").innerText();
-          completedJourney = !!after && after !== before;
+          const after = await page.locator("#open-national-weather-name").innerText().catch(() => "");
+          completedJourney = !!after.trim() && !!before && after.trim() !== before.trim();
           if (completedJourney) break;
         }
       }
