@@ -327,6 +327,37 @@ async function playUntilTerminal(page, mode) {
           await page.locator('[data-transport-mode="' + transportMode + '"]').click();
           const journey = page.locator("[data-boarding-journey]:visible").first();
           if (await journey.isVisible().catch(() => false)) {
+            if (mode === "flag") {
+              const targetNodeId = await page.evaluate(() => {
+                try {
+                  const saved = JSON.parse(localStorage.getItem("tabisuru-current-trip-v1") || "null");
+                  const game = saved?.game || {};
+                  const completed = new Set(game.flagCompletedTargets || []);
+                  return (game.flagTargets || []).find(item => !completed.has(item.id))?.nodeId || null;
+                } catch (_) { return null; }
+              });
+              const destination = page.locator("#boarding-destination-0");
+              if (targetNodeId && await destination.count()) {
+                await page.evaluate(targetId => {
+                  const select = document.querySelector("#boarding-destination-0");
+                  const target = transportNodes.find(node => node.id === targetId);
+                  if (!select || !target) return;
+                  const options = Array.from(select.options).filter(option => option.value);
+                  let best = null;
+                  let bestDistance = Infinity;
+                  for (const option of options) {
+                    const node = transportNodes.find(item => item.id === option.value);
+                    if (!node) continue;
+                    const distance = distanceKm(node, target);
+                    if (distance < bestDistance) { bestDistance = distance; best = option.value; }
+                  }
+                  if (best) {
+                    select.value = best;
+                    select.dispatchEvent(new Event("change", { bubbles: true }));
+                  }
+                }, targetNodeId);
+              }
+            }
             await journey.click();
             const confirm = page.locator("#confirm-board");
             if (await confirm.isVisible().catch(() => false) && await confirm.isEnabled()) {
