@@ -39,6 +39,28 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh aw compile --strict
 
+      - name: Commit generated lock files to pull request branch
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GH_WORKFLOW_TOKEN }}
+          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          PR_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::Missing GH_WORKFLOW_TOKEN secret."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/workflows/*.lock.yml
+          if git diff --cached --quiet; then
+            echo "No lock-file changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: compile agentic workflows (run $RUN_NUMBER)"
+          git push "https://x-access-token:$GH_TOKEN@github.com/$PR_HEAD_REPO.git" HEAD:"$PR_HEAD_REF"
+
       - name: Commit generated lock files to a unique feature branch
         if: github.event_name == 'workflow_dispatch'
         env:
