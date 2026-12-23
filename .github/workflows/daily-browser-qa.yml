@@ -41,7 +41,7 @@ jobs:
 
       - name: Check JavaScript syntax
         run: |
-          find . -name "*.js" -not -path "./node_modules/*" -print0 | xargs -0 -n1 node --check
+          find . \( -name "*.js" -o -name "*.mjs" \) -not -path "./node_modules/*" -print0 | xargs -0 -n1 node --check
 
       - name: Install Playwright
         run: |
