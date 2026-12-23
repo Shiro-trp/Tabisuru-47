@@ -444,15 +444,22 @@ async function exploreMode(browser, mode) {
     if (mode === "free" && await page.locator("#free-trip-end").isVisible().catch(() => false)) {
       await page.locator("#free-trip-end").click();
       modeReport.skipped.push({ control: "free-trip-end", reason: "confirmation is intentionally cancelled to preserve the isolated playthrough" });
+      await page.locator("#game-menu-dialog").waitFor({ state: "visible", timeout: 5000 });
     }
+    // Never click the page's #back-home button while the game-menu dialog is open:
+    // the modal correctly intercepts pointer events. Close it through its own control.
+    await page.locator("#game-menu-close").click();
+    await page.locator("#game-menu-dialog").waitFor({ state: "hidden", timeout: 5000 });
     await page.locator("#back-home").click();
     await page.locator("#game-menu-dialog").waitFor({ state: "visible", timeout: 5000 });
     await page.locator("#game-menu-return").click();
     modeReport.skipped.push({ control: "game-menu-return", reason: "confirmation is intentionally cancelled to preserve the isolated playthrough" });
-    await page.locator("#back-home").click();
-    await page.locator("#game-menu-dialog").waitFor({ state: "visible", timeout: 5000 });
-    await page.locator("#game-menu-close").click();
-    modeReport.gameMenu = "opened, confirmation cancelled, close tested";
+    // The dialog handler dismisses the confirmation; close the menu explicitly if it remains open.
+    if (await page.locator("#game-menu-dialog").isVisible().catch(() => false)) {
+      await page.locator("#game-menu-close").click();
+      await page.locator("#game-menu-dialog").waitFor({ state: "hidden", timeout: 5000 });
+    }
+    modeReport.gameMenu = "opened, close tested, return confirmation cancelled";
     const deadline = Date.now() + MODE_TIMEOUT_MS;
     const queue = [{ path: [], depth: 0 }];
     const visitedScreens = new Set();
