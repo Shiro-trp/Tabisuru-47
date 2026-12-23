@@ -15,7 +15,27 @@ const report = {
   failedRequests: [],
   testErrors: [],
   recoveryEvents: [],
+  repairs: [],
 };
+
+async function safeAction(label, action) {
+  try { const result = await action(); consecutiveErrors = 0; return result; }
+  catch (error) {
+    consecutiveErrors++;
+    const entry = { label, message: error.message || String(error), consecutiveErrors, at: new Date().toISOString() };
+    report.testErrors.push({ type: 'RECOVERABLE_ACTION', ...entry });
+    const screenshot = path.join(outputDir, 'error-' + report.testErrors.length + '.png');
+    await page.screenshot({ path: screenshot, fullPage: true }).catch(() => {});
+    entry.screenshot = path.basename(screenshot);
+    if (consecutiveErrors >= 3) {
+      report.recoveryEvents.push({ type: 'RELOAD', reason: '3 consecutive action errors', label });
+      await page.goto(baseURL, { waitUntil: 'domcontentloaded', timeout: 15000 }).catch(e => report.testErrors.push({ type: 'RECOVERY_FAILED', message: e.message }));
+      consecutiveErrors = 0;
+    }
+    return undefined;
+  }
+}
+let consecutiveErrors = 0;
 
 function check(name, passed, details = "") {
   report.checks.push({ name, passed, details });
@@ -117,7 +137,7 @@ try {
 
   // Timetable screen
   await page.locator("#open-timetable").click();
-  await page.locator(".departure-board-title, .route-line-card").first().waitFor({ state: "visible", timeout: 30000 });
+  await safeAction("時刻表の表示待ち", () => page.locator(".departure-board-title, .route-line-card").first().waitFor({ state: "visible", timeout: 5000 }));
   check("時刻表画面を開ける", await page.locator(".departure-board-title, .route-line-card").count() > 0);
   const timetableHasDepartures = await page.locator(".line-departure-time, .line-departure-item").count() > 0;
   const timetableEmptyState = await page.locator(".game-panel").filter({ hasText: /本日の列車は終了しました|移動できる交通機関がありません|路線がありません|運行していません/ }).count() > 0;
@@ -256,7 +276,10 @@ try {
     ...(report.testErrors.length ? report.testErrors.map(item => `- [${item.type}] ${item.message}`) : ["- None"]),
     "",
     "## Recovery events",
-    ...(report.recoveryEvents.length ? report.recoveryEvents.map(item => `- ${JSON.stringify(item)}`) : ["- None"]),
+    ...(report.recoveryEvents.length ? report.recoveryEvents.map(item => "- " + JSON.stringify(item)) : ["- None"]),
+    "",
+    "## 修正・変更内容レポート",
+    ...(report.repairs.length ? report.repairs.map(item => "- " + item) : ["- このQA実行ではゲーム本体の自動修正は行っていません。検出事項はエラー・チェック欄に記録しています。"]),
     "",
     "## Console errors",
     ...(report.consoleErrors.length ? report.consoleErrors.map(item => `- ${item}`) : ["- None"]),
