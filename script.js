@@ -2110,10 +2110,10 @@ function transferNodeLabel(node){
  return node.name+"（"+(node.prefecture||"")+(node.city?"・"+node.city:"")+"）";
 }
 function findTransferRoutes(originId,destinationId,allowedModes){
- if(isTrainServiceClosedToday(getCurrentNode(),getTimetableServices()))return [];
  const origin=transportNodes.find(node=>node.id===originId);
  if(!origin||origin.id===destinationId)return [];
  const allServices=getTimetableServices();
+ if(isTrainServiceClosedToday(origin,allServices))return [];
  const dayEnd=getTrainServiceDisplayEnd(origin,allServices);
  const services=allServices.filter(service=>allowedModes.includes(serviceMode(service))&&serviceMode(service)!=="taxi");
  const queue=[{nodeId:origin.id,arrival:demoGame.minutes,legs:[],fare:0,transfers:0,visited:[origin.id]}];
