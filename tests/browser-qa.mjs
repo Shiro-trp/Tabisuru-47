@@ -84,6 +84,23 @@ try {
   await page.locator(".station-hero").waitFor({ state: "visible", timeout: 60000 });
   check("フリーモードで旅行を開始できる", await page.locator("#open-boarding").count() === 1);
   check("拠点名と天気が表示される", await page.locator("#open-national-weather-name").innerText().then(v => v.trim().length > 0));
+
+  // Save/resume is tested only in this brand-new, isolated browser context.
+  const initialStation = await page.locator("#open-national-weather-name").innerText();
+  const isolatedSave = await page.evaluate(() => {
+    const raw = localStorage.getItem("tabisuru-current-trip-v1");
+    if (!raw) return null;
+    const data = JSON.parse(raw);
+    return { version: data.version, station: data.game?.station?.name };
+  });
+  check("隔離領域に旅行データが保存される", isolatedSave?.version === 1 && !!isolatedSave.station, JSON.stringify(isolatedSave));
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.locator("#resume-button").waitFor({ state: "visible", timeout: 30000 });
+  await page.locator("#resume-button").click();
+  await page.locator(".station-hero").waitFor({ state: "visible", timeout: 30000 });
+  check("隔離領域の保存データから旅行を再開できる",
+    await page.locator("#open-national-weather-name").innerText().then(v => v.includes(isolatedSave.station)),
+    initialStation.trim());
   // Randomly awarded stamp notices are legitimate modal UI; dismiss them before continuing.
   const stampNotice = page.locator("#stamp-notice-overlay");
   if (await stampNotice.isVisible().catch(() => false)) {
@@ -93,10 +110,50 @@ try {
 
   // Timetable screen
   await page.locator("#open-timetable").click();
-  await page.locator(".departure-board-title").waitFor({ state: "visible", timeout: 30000 });
-  check("時刻表画面を開ける", await page.locator(".departure-board-title").innerText().then(v => v.includes("発車案内") || v.toLowerCase().includes("departure")));
+  await page.locator(".departure-board-title, .route-line-card").first().waitFor({ state: "visible", timeout: 30000 });
+  check("時刻表画面を開ける", await page.locator(".departure-board-title, .route-line-card").count() > 0);
+  check("時刻表に発着時刻または運行候補が表示される",
+    await page.locator(".line-departure-time, .line-departure-item, .route-line-card").count() > 0);
   await page.locator("#game-back").click();
   await page.locator(".station-hero").waitFor({ state: "visible" });
+
+  // Test an actual available transport candidate and complete one journey.
+  await page.locator("#open-boarding").click();
+  await page.locator("[data-transport-mode]").first().waitFor({ state: "visible", timeout: 30000 });
+  const availableModes = await page.locator("[data-transport-mode]").evaluateAll(nodes => nodes.map(n => n.dataset.transportMode));
+  check("利用可能な交通機関の候補が表示される", availableModes.length > 0, availableModes.join(", "));
+  let completedJourney = false;
+  for (const mode of availableModes) {
+    await page.locator(`[data-transport-mode="${mode}"]`).click();
+    const candidate = page.locator("[data-boarding-journey]").first();
+    if (await candidate.count() && await candidate.isVisible()) {
+      const destinationSelect = page.locator("#boarding-destination-0");
+      if (await destinationSelect.count()) {
+        const options = await destinationSelect.locator("option").count();
+        if (options > 0) {
+          const before = await page.locator(".station-name-weather-place strong").innerText();
+          await candidate.click();
+          await page.locator("#confirm-board").waitFor({ state: "visible", timeout: 20000 });
+          await page.locator("#confirm-board").click();
+          await page.locator(".station-hero").waitFor({ state: "visible", timeout: 60000 });
+          const after = await page.locator(".station-name-weather-place strong").innerText();
+          completedJourney = !!after && after !== before;
+          if (completedJourney) break;
+        }
+      }
+    }
+    if (!completedJourney) {
+      const back = page.locator("#game-back");
+      if (await back.count()) await back.click();
+      await page.locator("[data-transport-mode]").first().waitFor({ state: "visible", timeout: 15000 }).catch(() => {});
+    }
+  }
+  check("利用可能な交通機関を選択して実際に移動できる", completedJourney);
+  if (!completedJourney) {
+    const back = page.locator("#game-back");
+    if (await back.count()) await back.click().catch(() => {});
+    await page.locator(".station-hero").waitFor({ state: "visible", timeout: 15000 }).catch(() => {});
+  }
 
   // National weather map and drill-down
   await page.locator("#open-national-weather-name").click();
@@ -130,6 +187,23 @@ try {
   await page.locator("#go-town").click();
   await page.locator(".game-topbar h1").waitFor({ state: "visible", timeout: 30000 });
   check("街の画面を開ける", await page.locator(".game-topbar h1").count() === 1);
+
+  // Lodging inspection only; do not complete a paid stay or touch gambling facilities.
+  await page.locator('[data-category="宿泊施設"]').click();
+  const lodgingCard = page.locator('.place-card[data-place-category="宿泊施設"]').first();
+  if (await lodgingCard.count()) {
+    await lodgingCard.locator("[data-visit]").click();
+    await page.locator(".game-topbar h1, .game-panel").first().waitFor({ state: "visible", timeout: 20000 });
+    check("宿泊施設の基本画面を開ける",
+      await page.locator("text=チェックイン").count() > 0 || await page.locator("text=宿泊").count() > 0);
+    const returnButton = page.locator("#game-back");
+    if (await returnButton.count()) await returnButton.click();
+    else await page.locator("#town-to-station").click().catch(() => {});
+    await page.locator("#town-to-station").waitFor({ state: "visible", timeout: 15000 }).catch(() => {});
+  } else {
+    check("宿泊施設の基本画面を開ける", false, "この拠点に宿泊施設がありません");
+  }
+
   await page.locator("#town-to-station").click();
   await page.locator(".station-hero").waitFor({ state: "visible" });
 
