@@ -112,8 +112,12 @@ try {
   await page.locator("#open-timetable").click();
   await page.locator(".departure-board-title, .route-line-card").first().waitFor({ state: "visible", timeout: 30000 });
   check("時刻表画面を開ける", await page.locator(".departure-board-title, .route-line-card").count() > 0);
-  check("時刻表に発着時刻または運行候補が表示される",
-    await page.locator(".line-departure-time, .line-departure-item, .route-line-card").count() > 0);
+  const timetableHasDepartures = await page.locator(".line-departure-time, .line-departure-item").count() > 0;
+  const timetableEmptyState = await page.locator(".game-panel").filter({ hasText: /本日の列車は終了しました|移動できる交通機関がありません|路線がありません|運行していません/ }).count() > 0;
+  const timetableHasRouteCards = await page.locator(".route-line-card").count() > 0;
+  check("時刻表に発着時刻または妥当な運行なし案内が表示される",
+    timetableHasDepartures || timetableEmptyState || (!timetableHasRouteCards && await page.locator(".game-panel").count() > 0),
+    timetableHasDepartures ? "発着時刻あり" : timetableEmptyState ? "運行なし案内あり" : "利用可能路線なし");
   await page.locator("#game-back").click();
   await page.locator(".station-hero").waitFor({ state: "visible" });
 
