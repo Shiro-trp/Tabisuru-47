@@ -1,24 +1,31 @@
-name: Compile Agentic Workflow (mobile setup)
+name: Compile Agentic Workflows (mobile setup)
 
 on:
   workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - ".github/workflows/*.md"
+      - ".github/agents/*.agent.md"
+      - "AGENT_SETUP.md"
 
 permissions:
   contents: read
 
 concurrency:
-  group: gh-aw-mobile-compile
+  group: gh-aw-mobile-compile-${{ github.event.pull_request.number || 'manual' }}
   cancel-in-progress: false
 
 jobs:
   compile:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - name: Checkout the fixed agentic workflow branch
+      - name: Checkout workflow sources
         uses: actions/checkout@v4
         with:
-          ref: agentic/daily-qa-analysis
+          ref: ${{ github.event.pull_request.head.ref || 'main' }}
           fetch-depth: 0
           persist-credentials: false
 
@@ -27,25 +34,28 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh extension install github/gh-aw
 
-      - name: Compile and validate the agentic workflow
+      - name: Compile and validate all agentic workflows
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh aw compile --strict
 
-      - name: Commit generated lock file to the feature branch only
+      - name: Commit generated lock files to a unique feature branch
+        if: github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ secrets.GH_WORKFLOW_TOKEN }}
+          RUN_NUMBER: ${{ github.run_number }}
         run: |
           if [ -z "$GH_TOKEN" ]; then
-            echo "::error::Missing GH_WORKFLOW_TOKEN secret. Create a fine-grained PAT limited to this repository with Contents: Read and write, and Workflows: Read and write."
+            echo "::error::Missing GH_WORKFLOW_TOKEN secret."
             exit 1
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .github/workflows/daily-qa-analysis.lock.yml
+          git add .github/workflows/*.lock.yml
           if git diff --cached --quiet; then
             echo "No lock-file changes to commit."
             exit 0
           fi
-          git commit -m "chore: compile daily QA agent workflow"
-          git push "https://x-access-token:$GH_TOKEN@github.com/Shiro-trp/Tabisuru-47.git" HEAD:agentic/daily-qa-analysis
+          git commit -m "chore: compile agentic workflows (run $RUN_NUMBER)"
+          TARGET_BRANCH="agentic/compiled-workflows-$RUN_NUMBER"
+          git push "https://x-access-token:$GH_TOKEN@github.com/Shiro-trp/Tabisuru-47.git" HEAD:"$TARGET_BRANCH"

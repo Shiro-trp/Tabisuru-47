@@ -1,50 +1,43 @@
 # GitHub AI agents for 旅する47
 
-This repository defines a small, safety-bounded Copilot agent team.
+## 自動化フロー
 
-## Repository instructions and agents
+1. **毎日 06:00 JST** — `Daily Browser QA` が独立したPlaywrightコンテキスト4環境で点検する。
+2. **毎日 06:30 JST** — `daily-qa-analysis` が最新のQA結果を読み、日本語の分析Issueを作る。
+3. **毎朝 06:45 JST** — `qa-bug-fixer` が最新の分析Issueを確認する。明確な低リスク不具合だけを修正し、Draft PRを最大1件作る。判断不能・高リスク・環境障害なら変更しない。
+4. **毎朝 07:00 JST** — `pull-request-review` が直近24時間以内に更新された `bug` ラベル付きPRを独立レビューし、指摘・CI・セーブデータ影響をPRコメントにまとめる。
+5. **人間の承認** — 人間が差分・テスト・レビューを確認してマージする。AIは承認・マージ・リリース・デプロイを行わない。
 
-- `.github/copilot-instructions.md`: mandatory project-wide rules.
-- `.github/agents/qa-analyst.agent.md`: read-only QA investigation.
-- `.github/agents/bug-fixer.agent.md`: narrowly scoped fixes on a branch; PR only.
-- `.github/agents/code-reviewer.agent.md`: independent read-only PR review.
-- `.github/agents/release-auditor.agent.md`: read-only release/deployment verification.
-- `.github/pull_request_template.md`: required evidence and safety checklist.
+## モバイルでのコンパイル
 
-After these files are merged into the default branch, refresh the repository's Copilot Agents interface. Repository custom agents are selected from the agent picker. Copilot cloud agent/custom agent availability depends on the account's Copilot plan and repository settings.
+- `Compile Agentic Workflows (mobile setup)` はGitHub Actions上で公式 `gh-aw` CLIを実行する。
+- ソースはdefault branchから取得し、全ての `.github/workflows/*.md` をstrict modeでコンパイルする。
+- 生成した `.lock.yml` は実行ごとの専用ブランチ `agentic/compiled-workflows-<run number>` に保存する。
+- 生成ブランチからdefault branchへのPRを作り、人間が確認してマージする。mainへの直接pushはしない。
+- 必要なSecretは `COPILOT_GITHUB_TOKEN`（Copilotの推論用）と `GH_WORKFLOW_TOKEN`（コンパイル成果物を専用ブランチへ保存するため）。トークンをIssue・PR・チャット・ファイルへ貼らない。
+- Copilot FreeのAIクレジットには上限がある。上限到達時は停止し、追加課金を有効にしない。
 
-## Recommended operating procedure
+## 安全制限
 
-1. Run the deterministic Daily Browser QA workflow.
-2. Use **qa-analyst** to classify failures and provide evidence.
-3. Create a bounded Issue from the findings.
-4. Assign implementation to **bug-fixer** only when the root cause and allowed scope are clear.
-5. Use **code-reviewer** independently on the resulting PR.
-6. Use **release-auditor** to verify CI, browser QA, commit SHA, and deployment.
-7. A human reviews and merges. No agent may merge or deploy.
+- プレイヤーの実データ、実ブラウザプロファイル、永続ストレージを使わない。セーブデータの削除・初期化・上書き・移行は禁止。
+- 賭博、賭け、ベッティング、カジノ、金銭を伴う予測市場の機能は調査・テスト・変更しない。
+- ゲームルール、難易度、報酬、確率、交通網、路線、駅、時刻表、運賃、所要時間、大規模データは明示的な人間の許可なしに変更しない。
+- 依存関係、アーキテクチャ、ビルド、ワークフロー、エージェント、セキュリティ設定は自動修正しない。
+- 不明確な場合は変更せず、根拠と判断事項を報告する。
+- AIはmainへpushしない。force-push、自己マージ、release、deployは禁止。
+- テスト・文書・エージェント設定のみの変更ではゲームバージョンを上げない。
 
-## GitHub Agentic Workflows (gh-aw)
+## Agent files
 
-GitHub Agentic Workflows can add AI reasoning to GitHub Actions. It is separate from the repository's existing deterministic Playwright workflow. Keep syntax checks, browser automation, and deployment checks deterministic; use an agentic workflow for log interpretation, issue triage, and reporting.
+- `.github/agents/qa-analyst.agent.md`: 読み取り専用QA分析
+- `.github/agents/bug-fixer.agent.md`: 制限付き低リスク修正
+- `.github/agents/code-reviewer.agent.md`: 独立した読み取り専用PRレビュー
+- `.github/agents/release-auditor.agent.md`: リリース準備の読み取り専用確認
 
-Before enabling an agentic workflow:
+## Workflow source files
 
-1. Confirm the repository owner has access to the selected AI engine and its billing/usage terms.
-2. Install the official GitHub CLI extension: `gh extension install github/gh-aw`.
-3. Authenticate the chosen engine using GitHub's documented method. Do not put tokens in files, commits, issue comments, or workflow YAML. Configure required credentials only through GitHub's repository Actions secrets or supported organization billing.
-4. Create a Markdown workflow under `.github/workflows/`, review every trigger, permission, tool, network access, and safe output.
-5. Compile it using `gh aw compile` and commit both the Markdown source and generated `.lock.yml`.
-6. Review the generated lock file and security settings before merging.
-7. Start with read-only analysis and issue reporting. Do not grant automatic code writes, direct pushes, auto-merge, release, or deployment permissions.
+- `.github/workflows/daily-qa-analysis.md`
+- `.github/workflows/qa-bug-fixer.md`
+- `.github/workflows/pull-request-review.md`
 
-The agentic workflow has deliberately not been enabled by this setup change. It requires an authenticated engine and a locally generated/validated lock file. Do not add a hand-written placeholder lock file.
-
-## Security and data rules
-
-All agents must follow `.github/copilot-instructions.md`. In particular:
-- Use fresh, isolated browser contexts for tests.
-- Never access, clear, reset, overwrite, or migrate real player saves.
-- Never make speculative edits to game rules, balance, transport networks, timetables, fares, journey times, or large datasets.
-- Never test or modify gambling/betting/wagering functionality.
-- Never expose secrets or personal data.
-- Keep all changes on branches and submit PRs for human review.
+各Markdown workflowと生成された `.lock.yml` の両方をレビューしてから有効化すること。
