@@ -2347,9 +2347,34 @@ function getHubLandmarkArtwork(type,fill,accent){
  };
  return '<g fill="'+fill+'" stroke="'+fill+'" stroke-linejoin="round" stroke-linecap="round">'+(shapes[type]||shapes.oldtown)+'</g>';
 }
+// Illustration-first background manifest; keep the legacy renderer as a safe fallback.
+let hubIllustrationManifest=null;
+let hubIllustrationManifestPromise=null;
+function loadHubIllustrationManifest(){
+ if(hubIllustrationManifest)return Promise.resolve(hubIllustrationManifest);
+ if(!hubIllustrationManifestPromise){
+  hubIllustrationManifestPromise=fetch("data/backgrounds/manifest.json",{cache:"no-cache"})
+   .then(r=>{if(!r.ok)throw new Error("background manifest unavailable");return r.json();})
+   .then(data=>(hubIllustrationManifest=data))
+   .catch(()=>null);
+ }
+ return hubIllustrationManifestPromise;
+}
+loadHubIllustrationManifest();
+
 function getHubSceneryMarkup(station,weatherCondition="sunny"){
  const season=currentGameSeason(currentGameDate()),time=getGameTimeOfDayClass();
  const group=getHubBackgroundGroup(station),cls=getHubSceneryClass(station),localScene=getHubLocalScene(station);
+ const illustrationEntry=hubIllustrationManifest?.prototypes?.find(item=>item.hubName===String(station?.name||""));
+ const illustrationAsset=typeof illustrationEntry?.asset==="string"&&/^[\\w./-]+$/.test(illustrationEntry.asset)?illustrationEntry.asset:"";
+ if(illustrationAsset){
+  const focus=illustrationEntry.focus||{x:.5,y:.55};
+  const focusX=Math.max(0,Math.min(1,Number(focus.x)||.5))*100;
+  const focusY=Math.max(0,Math.min(1,Number(focus.y)||.55))*100;
+  const season=currentGameSeason(currentGameDate()),time=getGameTimeOfDayClass(),weather=weatherCondition||"sunny";
+  const label=illustrationEntry.hubName||station?.name||"日本の旅先";
+  return '<div class="hub-scene-image hub-scene-illustrated season-'+season+' '+time+'" data-weather="'+escapeGameText(weather)+'" role="img" aria-label="'+escapeGameText(label)+'の風景" style="--hub-art:url(\\''+illustrationAsset+'\\');--hub-focus-x:'+focusX+'%;--hub-focus-y:'+focusY+'%"><div class="hub-illustration-art"></div><div class="hub-illustration-atmosphere" aria-hidden="true"></div><div class="hub-illustration-weather" aria-hidden="true"></div></div>';
+ }
  const hubType=String(station?.type||""),isAirport=hubType==="airport"||hubType.includes("空港")||group==="airport",isPort=hubType==="port"||hubType.includes("港")||group==="port",isStation=hubType==="station";
  const terrain=(cls.match(/terrain-[a-z-]+/)||[])[0]||"terrain-rolling";
  const isCoast=terrain==="terrain-coast"||isPort||["amanohashidate","miyajima","coastal-town"].includes(group);
