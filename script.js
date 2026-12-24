@@ -3492,6 +3492,10 @@ const WEATHER_PREFECTURE_HUB_NAMES={
  "新潟県":["新潟市","長岡市","湯沢町","上越市","佐渡市"]
 };
 function getWeatherHubsForPrefecture(prefecture){
+ if(prefecture==="東京都"){
+  const mainlandNode=transportNodes.find(node=>node.id==="tokyo-sta"&&Number.isFinite(Number(node.lon))&&Number.isFinite(Number(node.lat)));
+  return mainlandNode?[{name:"東京（本州）",city:"東京（本州）",node:mainlandNode,area:{prefecture:"東京都",area:"本州・23区",key:"東京都::23区",label:"東京都・本州（23区）"}}]:[];
+ }
  const configured=WEATHER_PREFECTURE_HUB_NAMES[prefecture];
  const findHub=name=>transportNodes.find(node=>node.prefecture===prefecture&&String(node.city||"").includes(name)&&Number.isFinite(Number(node.lon))&&Number.isFinite(Number(node.lat)))
   ||transportNodes.find(node=>node.prefecture===prefecture&&String(node.name||"").includes(name)&&Number.isFinite(Number(node.lon))&&Number.isFinite(Number(node.lat)));
@@ -3535,7 +3539,7 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",m
   const pref=(prefectures||[])[0];if(!pref)return;
   getWeatherHubsForPrefecture(pref).forEach(hub=>{const point=transportMapPoint(map,hub.node,true);if(!point)return;entries.push({label:hub.name,city:hub.name,weather:getWeatherForRegion(hub.area.key,forecastDateKey,demoGame.minutes,hub.node),point});});
  }else{
-  (prefectures||[...new Set(transportNodes.map(n=>n.prefecture))]).forEach(pref=>{const capital=WEATHER_PREFECTURE_CAPITALS[pref]||pref,node=findNode(pref,capital)||transportNodes.find(n=>n.prefecture===pref&&Number.isFinite(Number(n.lon))&&Number.isFinite(Number(n.lat))),point=node&&transportMapPoint(map,node,true);if(!point)return;const area=pref==="東京都"?{key:"東京都::23区"}:getWeatherAreaForNode(node);entries.push({label:pref.replace(/[都道府県]$/,""),city:capital.replace(/市|区$/,""),weather:getWeatherForRegion(area.key,forecastDateKey),point,pref});});
+  (prefectures||[...new Set(transportNodes.map(n=>n.prefecture))]).forEach(pref=>{const capital=WEATHER_PREFECTURE_CAPITALS[pref]||pref,node=pref==="東京都"?transportNodes.find(n=>n.id==="tokyo-sta"):findNode(pref,capital)||transportNodes.find(n=>n.prefecture===pref&&Number.isFinite(Number(n.lon))&&Number.isFinite(Number(n.lat))),point=node&&transportMapPoint(map,node,true);if(!point)return;const area=pref==="東京都"?{key:"東京都::23区"}:getWeatherAreaForNode(node);entries.push({label:pref==="東京都"?"東京（本州）":pref.replace(/[都道府県]$/,""),city:pref==="東京都"?"東京（本州）":capital.replace(/市|区$/,""),weather:getWeatherForRegion(area.key,forecastDateKey),point,pref});});
  }
  entries.forEach(entry=>{
   const card=document.createElement(mode==="prefecture"?"div":"button");if(mode!=="prefecture"){card.type="button";card.addEventListener("click",e=>{e.stopPropagation();if(entry.region)renderNationalWeather("region",entry.region);else renderNationalWeather("prefecture",selectedRegion,entry.pref);});}
@@ -3629,9 +3633,9 @@ async function renderNationalWeather(level="national",selectedRegion="",selected
   backAction=()=>renderNationalWeather("national");backLabel=english?"All Japan":"全国";
   body+='<div class="weather-map-prefecture-grid">';
   regionName.prefectures.forEach(pref=>{
-   const capital=WEATHER_PREFECTURE_CAPITALS[pref],area=getWeatherAreaForPrefecture(pref,capital),weather=getWeatherForRegion(area.key,forecastDateKey,demoGame.minutes,transportNodes.find(n=>n.prefecture===pref&&(String(n.city||"").includes(capital)||String(n.name||"").includes(capital))));
+   const capital=WEATHER_PREFECTURE_CAPITALS[pref],area=pref==="東京都"?{prefecture:"東京都",area:"本州・23区",key:"東京都::23区",label:"東京都・本州（23区）"}:getWeatherAreaForPrefecture(pref,capital),weather=getWeatherForRegion(area.key,forecastDateKey,demoGame.minutes,transportNodes.find(n=>n.prefecture===pref&&(String(n.city||"").includes(capital)||String(n.name||"").includes(capital))));
    const climateLabel=english?weather.climate.replace("日本海側","Sea of Japan").replace("太平洋側","Pacific").replace("中央高地","Central Highlands").replace("瀬戸内","Setouchi").replace("北海道","Hokkaido").replace("南西諸島","Southwestern Islands"):weather.climateLabel;
-   body+='<button type="button" class="weather-map-prefecture weather-'+weather.condition+'" data-weather-prefecture="'+escapeGameText(pref)+'"><span class="weather-map-pref-name">'+escapeGameText(english?(WEATHER_EN_PREFECTURE[pref]||pref):pref)+'</span><small>'+escapeGameText(capital.replace(/市|区$/,""))+(english?"":"（県庁所在地）")+'</small><span class="weather-climate-tag">'+escapeGameText(climateLabel)+'</span>'+weatherSummaryMarkup(weather,english)+'<span class="weather-map-open">'+(english?"View local areas":"県内の地域を見る")+' ›</span></button>';
+   body+='<button type="button" class="weather-map-prefecture weather-'+weather.condition+'" data-weather-prefecture="'+escapeGameText(pref)+'"><span class="weather-map-pref-name">'+escapeGameText(english?(WEATHER_EN_PREFECTURE[pref]||pref):pref)+'</span><small>'+escapeGameText(pref==="東京都"?(english?"Tokyo (Honshu)":"東京（本州）"):capital.replace(/市|区$/,"")+(english?"":"（県庁所在地）"))+'</small><span class="weather-climate-tag">'+escapeGameText(climateLabel)+'</span>'+weatherSummaryMarkup(weather,english)+'<span class="weather-map-open">'+(english?"View local areas":"県内の地域を見る")+' ›</span></button>';
   });
   body+='</div>';
  }else if(level==="prefecture"&&selectedPrefecture){
@@ -3639,9 +3643,10 @@ async function renderNationalWeather(level="national",selectedRegion="",selected
   const capital=WEATHER_PREFECTURE_CAPITALS[selectedPrefecture],hubs=getWeatherHubsForPrefecture(selectedPrefecture);
   pageTitle=(english?(WEATHER_EN_PREFECTURE[selectedPrefecture]||selectedPrefecture):selectedPrefecture)+" · "+(english?"Local Weather":"地域別の天気");
   backAction=()=>renderNationalWeather("region",selectedRegion);backLabel=english?"Back to Region":"地方一覧";
-  body+='<div class="weather-map-capital"><span>'+(english?"Prefectural capital":"県庁所在地")+'</span><strong>'+escapeGameText(capital)+'</strong></div><div class="weather-map-local-grid">';
+  body+='<div class="weather-map-capital"><span>'+(english?"Mainland Tokyo":"本州側・都心部")+'</span><strong>'+escapeGameText(english?"Tokyo (Honshu)": "東京（本州・23区）") +'</strong></div><div class="weather-map-local-grid">';
   hubs.forEach(hub=>{const weather=getWeatherForRegion(hub.area.key,forecastDateKey,demoGame.minutes,hub.node),climateLabel=english?weather.climate.replace("日本海側","Sea of Japan").replace("太平洋側","Pacific").replace("中央高地","Central Highlands").replace("瀬戸内","Setouchi").replace("北海道","Hokkaido").replace("南西諸島","Southwestern Islands"):weather.climateLabel;body+='<article class="weather-map-local weather-'+weather.condition+'"><span>'+escapeGameText(hub.name)+'</span><small class="weather-map-local-cities">'+escapeGameText(hub.area.area)+'</small><span class="weather-climate-tag">'+escapeGameText(climateLabel)+'</span>'+weatherSummaryMarkup(weather,english)+'</article>';});
   body+='</div>';
+  if(selectedPrefecture==="東京都")body+=renderWeatherIslandCard(english,forecastDateKey);
   if(!hubs.length)body+='<p class="national-weather-note">'+(english?"No regional hubs are registered for this prefecture yet.":"この都道府県には地域別の主要拠点がまだ登録されていません。")+'</p>';
  }
  body+='<p class="national-weather-note">'+(english?"※ Simulated in-game weather, not real-time observations or forecasts.":"※ 天気・気温はゲーム内のシミュレーションです。現実の観測値・予報ではありません。交通機関の遅延・運休判定にも各停車地の地域別天気を使用します。")+'</p>';
