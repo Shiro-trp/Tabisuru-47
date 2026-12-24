@@ -2177,19 +2177,54 @@ function getHubScenerySvg(station){
  const sunX=890+(seed%150),sunY=dawn?245:dusk?265:night?95:90;
  let scenery="";
  if(urban){
-  const skyline=large?[{x:20,w:92,h:170},{x:132,w:70,h:115},{x:222,w:118,h:215},{x:360,w:76,h:145},{x:456,w:132,h:185},{x:610,w:82,h:125},{x:714,w:116,h:205},{x:850,w:78,h:150},{x:950,w:120,h:185},{x:1090,w:92,h:130}]
-   :medium?[{x:30,w:100,h:110},{x:155,w:84,h:82},{x:265,w:125,h:145},{x:420,w:90,h:100},{x:535,w:140,h:125},{x:705,w:86,h:90},{x:815,w:130,h:135},{x:975,w:95,h:105},{x:1090,w:90,h:80}]
-   :[{x:30,w:110,h:62},{x:170,w:92,h:48},{x:290,w:130,h:75},{x:455,w:95,h:55},{x:575,w:120,h:68},{x:725,w:100,h:50},{x:850,w:130,h:72},{x:1010,w:115,h:58}];
-  scenery+='<path d="M0 270 Q300 245 600 265 T1200 250V420H0Z" fill="'+(coast?"#789a9a":colors[2])+'"/>';
+  const city=String(station?.city||"");
+  const stationName=String(station?.name||"");
+  const tokyo=/東京都|千代田区|中央区|港区|新宿区|渋谷区|品川区|豊島区|文京区|台東区|墨田区|江東区|目黒区|世田谷区/.test(city+" "+stationName);
+  const osaka=/大阪市/.test(city)||/大阪駅|新大阪駅|梅田|なんば|天王寺/.test(stationName);
+  const metro=large&&!tokyo&&!osaka;
+  const local=cls.includes("scenery-urban-small");
+  const count=tokyo?17:osaka?14:metro?12:medium?10:local?7:8;
+  const minH=tokyo?105:osaka?90:metro?75:medium?58:local?28:38;
+  const maxH=tokyo?235:osaka?205:metro?175:medium?145:local?88:105;
+  const gap=tokyo?7:osaka?10:metro?13:medium?18:local?28:24;
+  let rng=(seed^0x9e3779b9)>>>0;
+  const rand=()=>{rng=(rng*1664525+1013904223)>>>0;return rng/4294967296;};
+  const skyline=[];
+  let x=-12;
+  for(let i=0;i<count;i++){
+   const w=(tokyo?42:osaka?48:metro?54:local?72:62)+Math.round(rand()*(tokyo?38:local?45:54));
+   const h=minH+Math.round(rand()*(maxH-minH));
+   skyline.push({x,w,h,kind:tokyo?(rand()<.58?"tower":"block"):osaka?(rand()<.38?"tower":"block"):local?(rand()<.25?"shop":"block"):(rand()<.32?"tower":"block")});
+   x+=w+gap+Math.round(rand()*(tokyo?8:18));
+  }
+  const base=coast?"#789a9a":colors[2];
+  scenery+='<path d="M0 270 Q300 245 600 265 T1200 250V420H0Z" fill="'+base+'"/>';
   skyline.forEach((b,i)=>{
    const y=292-b.h,w=b.w;
-   scenery+='<rect x="'+b.x+'" y="'+y+'" width="'+w+'" height="'+(b.h+100)+'" fill="'+(i%2?"#738b91":"#627c85")+'"/>';
-   scenery+='<path d="M'+(b.x+8)+' '+(y+14)+'h'+(w-16)+'" stroke="#a9b8b6" stroke-width="3" opacity=".5"/>';
-   for(let wx=b.x+12;wx<b.x+w-8;wx+=22)for(let wy=y+28;wy<292;wy+=25)scenery+='<rect x="'+wx+'" y="'+wy+'" width="8" height="9" rx="1" fill="'+(night?"#f4d99a":"#c7d4ce")+'" opacity="'+(night?".88":".45")+'"/>';
+   const fill=tokyo?(i%3===0?"#526d7b":"#647f8a"):osaka?(i%3===0?"#637984":"#7a8c8c"):local?(i%2?"#8a938b":"#778b8a"):(i%2?"#718891":"#647e87");
+   if(b.kind==="tower"&&(tokyo||osaka||metro)){
+    scenery+='<path d="M'+b.x+' 292V'+(y+18)+'l'+(w*.5)+' -18 '+(w*.5)+' 18V292Z" fill="'+fill+'"/>';
+    scenery+='<rect x="'+(b.x+w*.18)+'" y="'+(y+8)+'" width="'+(w*.64)+'" height="'+(292-y-8)+'" fill="'+fill+'"/>';
+   }else{
+    scenery+='<rect x="'+b.x+'" y="'+y+'" width="'+w+'" height="'+(292-y)+'" fill="'+fill+'"/>';
+    if(b.kind==="shop")scenery+='<path d="M'+(b.x-3)+' '+(y+18)+'h'+(w+6)+'l-7 -18h-'.concat(w-8)+'Z" fill="#b7a18a"/>';
+   }
+   if(tokyo||osaka||metro){
+    scenery+='<path d="M'+(b.x+5)+' '+(y+12)+'h'+(w-10)+'" stroke="#c4d1d0" stroke-width="2" opacity=".65"/>';
+    for(let wx=b.x+8;wx<b.x+w-6;wx+=Math.max(13,Math.floor(w/4)))for(let wy=y+27;wy<292;wy+=23)scenery+='<rect x="'+wx+'" y="'+wy+'" width="6" height="8" rx="1" fill="'+(night?"#ffe1a0":"#d1ded9")+'" opacity="'+(night?".92":".48")+'"/>';
+   }else{
+    for(let wx=b.x+10;wx<b.x+w-7;wx+=22)for(let wy=y+17;wy<292;wy+=25)scenery+='<rect x="'+wx+'" y="'+wy+'" width="8" height="9" rx="1" fill="'+(night?"#f4d99a":"#d1ded9")+'" opacity="'+(night?".86":".42")+'"/>';
+   }
+   if(tokyo&&b.h>170)scenery+='<path d="M'+(b.x+w*.5)+' '+y+'v-18" stroke="#536b78" stroke-width="3"/>';
   });
-  scenery+='<path d="M0 340 Q300 325 600 338 T1200 328V420H0Z" fill="#647d78"/>';
+  scenery+='<path d="M0 340 Q300 325 600 338 T1200 328V420H0Z" fill="'+(tokyo?"#52666b":osaka?"#5d706f":"#647d78")+'"/>';
+  if(local||(!tokyo&&!osaka&&!metro)){
+   scenery+='<path d="M0 310Q180 285 360 310T720 302T1200 310V365H0Z" fill="#8b9a8d" opacity=".8"/>';
+   for(let i=0;i<5;i++){const hx=35+i*245+(seed%33),hy=318+(i%2)*8;scenery+='<path d="M'+hx+' '+hy+'v-34h48v34" fill="#a99a7e"/><path d="M'+(hx-5)+' '+(hy-34)+'l29 -20 29 20Z" fill="#756e62"/>';}
+  }
   if(coast)scenery+='<path d="M0 302Q240 288 470 305T900 294T1200 300V420H0Z" fill="#5596a5"/>';
-  if(cls.includes("landmark-tokyo"))scenery+='<g fill="#d9d5c3" stroke="#8d7765" stroke-width="4"><path d="M1015 300 1040 135 1065 300Z"/><path d="M1027 220h26M1022 255h36"/></g>';
+  if(tokyo)scenery+='<path d="M1015 292 1030 225 1040 125 1050 225 1065 292Z" fill="#d9d5c3" stroke="#8d7765" stroke-width="4"/>';
+  if(osaka)scenery+='<g><path d="M1005 292v-42h18v-22h44v22h18v42Z" fill="#e8e2d1" stroke="#59656a" stroke-width="3"/><path d="M1018 250l27 -18 27 18M1025 228l20 -17 20 17" fill="none" stroke="#59656a" stroke-width="4"/></g>';
   if(cls.includes("landmark-nagaoka"))scenery+='<g fill="none" stroke="#e7c18a" stroke-width="4"><circle cx="1010" cy="135" r="34"/><circle cx="1080" cy="180" r="22"/></g>';
   if(cls.includes("landmark-matsumoto"))scenery+='<path d="M930 300v-65h24v-22h38v22h24v65z" fill="#eee9d8" stroke="#293f48" stroke-width="5"/>';
  }else if(mountain){
