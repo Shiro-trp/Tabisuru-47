@@ -3444,16 +3444,17 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",m
  const lines=document.createElementNS("http://www.w3.org/2000/svg","svg");lines.setAttribute("class","weather-callout-lines");lines.setAttribute("aria-hidden","true");layer.appendChild(lines);
  const entries=[],findNode=(pref,city)=>transportNodes.find(n=>n.prefecture===pref&&Number.isFinite(Number(n.lon))&&Number.isFinite(Number(n.lat))&&(String(n.city||"").includes(city)||String(n.name||"").includes(city)));
  if(mode==="national"){
-  WEATHER_REGION_PREFECTURES.forEach(region=>{const [city,label]=region.cities[0]||[],pref=region.prefectures.find(p=>findNode(p,city))||region.prefectures[0],node=findNode(pref,city)||transportNodes.find(n=>n.prefecture===pref&&Number.isFinite(Number(n.lon))&&Number.isFinite(Number(n.lat))),point=node&&transportMapPoint(map,node);if(!point)return;const area=getWeatherAreaForNode(node);entries.push({label:region.name,city:label||city||pref,weather:getWeatherForRegion(area.key,addDateDays(gameDateKey(),weatherForecastOffset),demoGame.minutes,node),point,region:region.name});});
+  WEATHER_REGION_PREFECTURES.forEach(region=>{const [city,label]=region.cities[0]||[],pref=region.prefectures.find(p=>findNode(p,city))||region.prefectures[0],node=findNode(pref,city)||transportNodes.find(n=>n.prefecture===pref&&Number.isFinite(Number(n.lon))&&Number.isFinite(Number(n.lat))),point=node&&transportMapPoint(map,node,true);if(!point)return;const area=getWeatherAreaForNode(node);entries.push({label:region.name,city:label||city||pref,weather:getWeatherForRegion(area.key,addDateDays(gameDateKey(),weatherForecastOffset),demoGame.minutes,node),point,region:region.name});});
  }else if(mode==="prefecture"){
   const pref=(prefectures||[])[0];if(!pref)return;
-  getWeatherHubsForPrefecture(pref).forEach(hub=>{const point=transportMapPoint(map,hub.node);if(!point)return;entries.push({label:hub.name,city:hub.name,weather:getWeatherForRegion(hub.area.key,addDateDays(gameDateKey(),weatherForecastOffset),demoGame.minutes,hub.node),point});});
+  getWeatherHubsForPrefecture(pref).forEach(hub=>{const point=transportMapPoint(map,hub.node,true);if(!point)return;entries.push({label:hub.name,city:hub.name,weather:getWeatherForRegion(hub.area.key,addDateDays(gameDateKey(),weatherForecastOffset),demoGame.minutes,hub.node),point});});
  }else{
-  (prefectures||[...new Set(transportNodes.map(n=>n.prefecture))]).forEach(pref=>{const capital=WEATHER_PREFECTURE_CAPITALS[pref]||pref,node=findNode(pref,capital)||transportNodes.find(n=>n.prefecture===pref&&Number.isFinite(Number(n.lon))&&Number.isFinite(Number(n.lat))),point=node&&transportMapPoint(map,node);if(!point)return;const area=pref==="東京都"?{key:"東京都::23区"}:getWeatherAreaForNode(node);entries.push({label:pref.replace(/[都道府県]$/,""),city:capital.replace(/市|区$/,""),weather:getWeatherForRegion(area.key,addDateDays(gameDateKey(),weatherForecastOffset)),point,pref});});
+  (prefectures||[...new Set(transportNodes.map(n=>n.prefecture))]).forEach(pref=>{const capital=WEATHER_PREFECTURE_CAPITALS[pref]||pref,node=findNode(pref,capital)||transportNodes.find(n=>n.prefecture===pref&&Number.isFinite(Number(n.lon))&&Number.isFinite(Number(n.lat))),point=node&&transportMapPoint(map,node,true);if(!point)return;const area=pref==="東京都"?{key:"東京都::23区"}:getWeatherAreaForNode(node);entries.push({label:pref.replace(/[都道府県]$/,""),city:capital.replace(/市|区$/,""),weather:getWeatherForRegion(area.key,addDateDays(gameDateKey(),weatherForecastOffset)),point,pref});});
  }
  entries.forEach(entry=>{
   const card=document.createElement(mode==="prefecture"?"div":"button");if(mode!=="prefecture"){card.type="button";card.addEventListener("click",e=>{e.stopPropagation();if(entry.region)renderNationalWeather("region",entry.region);else renderNationalWeather("prefecture",selectedRegion,entry.pref);});}
   card.className="weather-city-chip weather-"+entry.weather.condition;
+  card.hidden=true;
   card.innerHTML='<strong>'+escapeGameText(entry.city)+'</strong><span class="weather-callout-condition">'+weatherConditionIcon(entry.weather.condition)+' '+escapeGameText(weatherConditionLabel(entry.weather.condition,state.language==="en"))+(entry.weather.warning?' <b class="weather-callout-alert">⚠</b>':'')+'</span><span class="weather-callout-temperature">'+entry.weather.temperature+'℃</span>';
   layer.appendChild(card);entry.card=card;entry.line=document.createElementNS("http://www.w3.org/2000/svg","line");entry.line.setAttribute("class","weather-callout-line");lines.appendChild(entry.line);entry.dot=document.createElementNS("http://www.w3.org/2000/svg","circle");entry.dot.setAttribute("r","4");entry.dot.setAttribute("class","weather-callout-dot"+(entry.weather.warning?" is-warning":""));lines.appendChild(entry.dot);
  });
@@ -3471,8 +3472,8 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",m
    const insideView=e.point.x>=view.x&&e.point.x<=view.x+view.width&&e.point.y>=view.y&&e.point.y<=view.y+view.height;
    const insideMap=insideView&&e.clientX>=rect.left+margin&&e.clientY>=rect.top+margin&&e.clientX<=rect.right-margin&&e.clientY<=rect.bottom-margin;
    const insideWrapper=e.ax>=margin&&e.ay>=margin&&e.ax<=bounds.width-margin&&e.ay<=bounds.height-margin;
-   if(!insideMap||!insideWrapper){e.card.style.display="none";e.line.style.display="none";e.dot.style.display="none";return;}
-   e.line.style.display="";e.dot.style.display="";
+   if(!insideMap||!insideWrapper){e.card.hidden=true;e.line.style.display="none";e.dot.style.display="none";return;}
+   e.card.hidden=false;e.line.style.display="";e.dot.style.display="";
    let chosen=null,best=Infinity;
    const scorePosition=(x,y)=>{
     if(x<w/2+5||x>bounds.width-w/2-5||y<h/2+5||y>bounds.height-h/2-5)return;
@@ -3495,8 +3496,8 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",m
      for(let x=w/2+6;x<=bounds.width-w/2-6;x+=stepX)scorePosition(x,y);
     }
    }
-   if(!chosen){e.card.style.display="none";e.line.style.display="none";e.dot.style.display="none";return;}
-   e.card.style.display="flex";e.card.style.left=chosen.x+"px";e.card.style.top=chosen.y+"px";placed.push(chosen.box);
+   if(!chosen){e.card.hidden=true;e.line.style.display="none";e.dot.style.display="none";return;}
+   e.card.hidden=false;e.card.style.left=chosen.x+"px";e.card.style.top=chosen.y+"px";placed.push(chosen.box);
    const endX=Math.max(chosen.box.left,Math.min(chosen.box.right,e.ax)),endY=Math.max(chosen.box.top,Math.min(chosen.box.bottom,e.ay));
    e.line.setAttribute("x1",e.ax);e.line.setAttribute("y1",e.ay);e.line.setAttribute("x2",endX);e.line.setAttribute("y2",endY);e.line.setAttribute("class","weather-callout-line"+(e.weather.warning?" is-warning":""));e.line.setAttribute("data-city",e.city||e.label||"");e.dot.setAttribute("cx",e.ax);e.dot.setAttribute("cy",e.ay);
   });
@@ -4728,7 +4729,7 @@ function loadPrefectureSvg(containerId, selectedPrefecture=null, onSelect=null, 
 }
 
 const transportMapPointCache=new WeakMap();
-function transportMapPoint(map,node){
+function transportMapPoint(map,node,ignoreViewBounds=false){
  if(!node||!Number.isFinite(Number(node.lon))||!Number.isFinite(Number(node.lat)))return null;
  let cache=transportMapPointCache.get(map);
  if(!cache){cache=new Map();transportMapPointCache.set(map,cache);}
@@ -4825,7 +4826,7 @@ function getTransportGeoProjection(map){
  let count=0;
  transportNodes.forEach(node=>{
   if(!Number.isFinite(node.lon)||!Number.isFinite(node.lat))return;
-  const point=transportMapPoint(map,node);
+  const point=transportMapPoint(map,node,true);
   if(!point)return;
   const row=[1,node.lon,node.lat];
   for(let i=0;i<3;i++){
@@ -4969,7 +4970,7 @@ function drawTransportMap(map,mode,prefecture,detailId){
  const markers=transportNodes.filter(n=>ids.has(n.id)&&(!prefecture||n.prefecture===prefecture)&&(mode==="ferry"?["port","destination","station"].includes(n.type):mode==="flight"?n.type==="airport":["station","destination"].includes(n.type)));
  const markerGroup=document.createElementNS(ns,"g");markerGroup.setAttribute("class","transport-map-markers");
  markers.forEach(node=>{
-  const p=transportMapPoint(map,node);if(!p)return;
+  const p=transportMapPoint(map,node,true);if(!p)return;
   const marker=document.createElementNS(ns,"g");marker.setAttribute("class","transport-map-marker marker-"+node.type+" is-interactive");marker.setAttribute("transform","translate("+p.x+" "+p.y+")");marker.setAttribute("tabindex","0");marker.setAttribute("role","button");
   const circle=document.createElementNS(ns,"circle");circle.setAttribute("r",markerRadius);marker.appendChild(circle);
   const title=document.createElementNS(ns,"title");title.textContent=node.name;marker.appendChild(title);
