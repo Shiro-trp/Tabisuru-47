@@ -16,7 +16,6 @@ const APP_SHELL = [
   "./assets/icons/bus.png",
   "./assets/icons/sinkansen.png",
   "./assets/icons/train.png",
-  "./assets/backgrounds/hub-coastal-lighthouse.webp"
 ];
 
 self.addEventListener("install", event => {
