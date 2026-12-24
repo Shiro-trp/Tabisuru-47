@@ -2212,9 +2212,9 @@ function getHubScenerySvg(station){
  if(season==="春"){
   for(let i=0;i<9;i++){const x=70+i*135+(seed%31),y=290+(i%3)*13;scenery+='<g fill="#e8b8c7" opacity=".9"><circle cx="'+x+'" cy="'+y+'" r="13"/><circle cx="'+(x+10)+'" cy="'+(y-8)+'" r="10"/></g><path d="M'+x+' '+(y+8)+'v35" stroke="#6c795d" stroke-width="5"/>';}
  }else if(season==="秋"){
-  for(let i=0;i<8;i++){const x=90+i*150+(seed%27);scenery+='<path d="M'+x+' 330v-50" stroke="#6b7658" stroke-width="6"/><circle cx="'+x+' 275" r="19" fill="'+(i%2?"#b97c4e":"#d1a15c")+'"/>';}
+  for(let i=0;i<8;i++){const x=90+i*150+(seed%27);scenery+='<path d="M'+x+' 330v-50" stroke="#6b7658" stroke-width="6"/><circle cx="'+x+'" cy="275" r="19" fill="'+(i%2?"#b97c4e":"#d1a15c")+'"/>';}
  }else if(season==="夏"){
-  for(let i=0;i<7;i++){const x=80+i*175;scenery+='<path d="M'+x+' 330v-45" stroke="#536f50" stroke-width="6"/><circle cx="'+x+' 278" r="24" fill="#4f8059"/>';}
+  for(let i=0;i<7;i++){const x=80+i*175;scenery+='<path d="M'+x+' 330v-45" stroke="#536f50" stroke-width="6"/><circle cx="'+x+'" cy="278" r="24" fill="#4f8059"/>';}
  }else{
   scenery+='<path d="M0 350Q250 325 500 350T1000 340T1200 345V420H0Z" fill="#d8dfdf" opacity=".55"/>';
  }
