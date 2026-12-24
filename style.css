@@ -2722,370 +2722,6 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 .station-hero.scenery-rural-rice{background:linear-gradient(180deg,#b9d8df 0%,#e7e6c9 52%,#91ad75 53%,#78965f 100%)}
 
 
-/* v1.3.0 — calm, travel-focused station scenery */
-.station-hero.station-hero-fixed {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  background: linear-gradient(180deg,#a9cbd8 0%,#d9e4dc 56%,#a9b89a 57%,#6f876d 100%);
-}
-.station-hero.station-hero-fixed .station-scenery {
-  overflow: hidden;
-  background:
-    linear-gradient(180deg,rgba(245,248,239,.04) 0%,rgba(245,248,239,.02) 54%,rgba(36,63,55,.08) 100%);
-}
-.station-hero.station-hero-fixed .station-scenery::before {
-  content:"";
-  position:absolute;
-  left:-5%;right:-5%;bottom:18%;
-  height:36%;
-  background:linear-gradient(180deg,#9aab91,#718a75);
-  clip-path:polygon(0 76%,16% 42%,29% 63%,45% 18%,61% 62%,76% 30%,100% 70%,100% 100%,0 100%);
-  opacity:.82;
-}
-.station-hero.station-hero-fixed .station-sun {
-  width:44px;height:44px;right:17%;top:16%;
-  opacity:.88;box-shadow:0 0 30px rgba(255,235,190,.28);
-}
-.station-hero.station-hero-fixed .station-overlay {
-  background:linear-gradient(90deg,rgba(20,43,48,.62) 0%,rgba(20,43,48,.26) 58%,rgba(20,43,48,0) 100%)!important;
-  text-shadow:0 1px 8px rgba(13,31,36,.42);
-}
-.station-hero.station-hero-fixed .station-name-weather-prefecture,
-.station-hero.station-hero-fixed .station-name-weather-place strong,
-.station-hero.station-hero-fixed .station-name-weather-place small,
-.station-hero.station-hero-fixed .station-time { color:#fff; }
-.station-hero.station-hero-fixed .station-name-weather-forecast {
-  background:rgba(248,248,239,.88);
-  color:#29434a;
-  box-shadow:0 3px 14px rgba(20,43,48,.12);
-  text-shadow:none;
-}
-.station-hero.station-hero-fixed.time-morning .station-scenery {
-  background:linear-gradient(180deg,rgba(255,210,164,.2),rgba(255,238,212,0) 58%,rgba(48,62,54,.12));
-}
-.station-hero.station-hero-fixed.time-day .station-scenery { background:rgba(255,255,255,.025); }
-.station-hero.station-hero-fixed.time-dusk {
-  background:linear-gradient(180deg,#d89b83 0%,#e7c4a4 54%,#8b7d73 55%,#5d625d 100%);
-}
-.station-hero.station-hero-fixed.time-dusk .station-scenery {
-  background:linear-gradient(180deg,rgba(205,104,79,.18),rgba(47,39,48,.18));
-}
-.station-hero.station-hero-fixed.time-night {
-  background:linear-gradient(180deg,#243c58 0%,#536779 57%,#344c50 58%,#263b39 100%);
-}
-.station-hero.station-hero-fixed.time-night .station-scenery {
-  background:radial-gradient(1px 1px at 18% 22%,rgba(255,255,255,.8) 98%,transparent),radial-gradient(1px 1px at 76% 18%,rgba(255,255,255,.7) 98%,transparent),linear-gradient(180deg,rgba(11,27,48,.34),rgba(11,27,48,.16));
-}
-.station-hero.station-hero-fixed.time-night .station-sun {
-  width:30px;height:30px;background:#e5e8d9;box-shadow:0 0 22px rgba(214,231,244,.22);
-}
-.station-hero.station-hero-fixed.weather-rain .station-scenery,
-.station-hero.station-hero-fixed.weather-heavyRain .station-scenery,
-.station-hero.station-hero-fixed.weather-cloudy .station-scenery {
-  background:linear-gradient(180deg,rgba(54,75,88,.24),rgba(38,55,62,.2));
-}
-.station-hero.station-hero-fixed.weather-snow .station-scenery,
-.station-hero.station-hero-fixed.weather-heavySnow .station-scenery {
-  background:linear-gradient(180deg,rgba(240,248,250,.24),rgba(207,226,231,.12));
-}
-@media(max-width:480px) {
-  .station-hero.station-hero-fixed .station-sun { width:34px;height:34px; }
-}
-.station-hero.station-hero-fixed .station-scenery::before { opacity:.68; }
-.station-hero.station-hero-fixed .station-sun {
-  width:34px!important;height:34px!important;
-  right:15%;top:15%;
-  opacity:.82;box-shadow:0 0 22px rgba(255,235,190,.22);
-}
-.station-hero.station-hero-fixed .station-overlay {
-  background:linear-gradient(180deg,rgba(18,38,45,.38),rgba(18,38,45,.62))!important;
-  text-shadow:0 1px 5px rgba(0,0,0,.58);
-}
-.station-hero.station-hero-fixed .station-name-weather {
-  padding:12px 14px;
-  border-radius:10px;
-  background:rgba(20,40,47,.42);
-  box-shadow:0 2px 12px rgba(12,26,31,.12);
-  backdrop-filter:blur(2px);
-}
-.station-hero.station-hero-fixed .station-name-weather-prefecture,
-.station-hero.station-hero-fixed .station-name-weather-place strong,
-.station-hero.station-hero-fixed .station-name-weather-place small,
-.station-hero.station-hero-fixed .station-time { color:#fff!important; }
-.station-hero.station-hero-fixed .station-name-weather-forecast {
-  color:#233b43!important;background:rgba(250,249,239,.94)!important;
-  text-shadow:none!important;
-}
-.station-hero.station-hero-fixed.time-night .station-overlay {
-  background:linear-gradient(180deg,rgba(10,25,43,.42),rgba(10,25,43,.72))!important;
-}
-
-
-/* v1.3.4 — rebuild station hero as one calm landscape; no floating panels or stacked shapes */
-.station-hero.station-hero-fixed{
-  display:block!important;
-  height:220px!important;min-height:220px!important;
-  margin:0 0 10px!important;
-  overflow:hidden!important;
-  isolation:isolate;
-  background:linear-gradient(180deg,#a9cbd8 0%,#dce6df 66%,#9aaa91 67%,#71866f 100%)!important;
-  color:#fff;
-}
-.station-hero.station-hero-fixed .station-scenery{
-  position:absolute;inset:0;overflow:hidden;
-  background:linear-gradient(180deg,rgba(255,255,255,.02) 0%,rgba(255,255,255,0) 55%,rgba(35,57,49,.12) 100%)!important;
-}
-.station-hero.station-hero-fixed .station-scenery::before{display:none!important;content:none!important}
-.station-hero.station-hero-fixed .station-sun{
-  display:block;width:38px;height:38px;right:13%;top:16%;
-  opacity:.78;box-shadow:0 0 24px rgba(255,235,190,.2);
-}
-.station-hero.station-hero-fixed .station-overlay{
-  position:relative;z-index:2;box-sizing:border-box;
-  display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;
-  height:220px!important;min-height:220px!important;
-  padding:15px 18px 14px!important;margin:0;
-  background:linear-gradient(90deg,rgba(24,45,49,.42),rgba(24,45,49,.08) 78%,transparent)!important;
-  text-shadow:0 1px 4px rgba(15,32,34,.48);
-}
-.station-hero.station-hero-fixed .game-eyebrow{font-size:10px;letter-spacing:.13em;color:rgba(255,255,255,.86)}
-.station-hero.station-hero-fixed .station-name-weather{
-  display:block;width:100%;max-width:none;box-sizing:border-box;
-  margin:7px 0 0!important;padding:0!important;
-  border:0!important;border-radius:0!important;
-  background:transparent!important;box-shadow:none!important;
-  backdrop-filter:none!important;color:#fff;text-align:left;
-}
-.station-hero.station-hero-fixed .station-name-weather-main{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:5px;
-}
-.station-hero.station-hero-fixed .station-name-weather-place{min-width:0;gap:3px}
-.station-hero.station-hero-fixed .station-name-weather-prefecture,
-.station-hero.station-hero-fixed .station-name-weather-place strong,
-.station-hero.station-hero-fixed .station-name-weather-place small,
-.station-hero.station-hero-fixed .station-time{color:#fff!important}
-.station-hero.station-hero-fixed .station-name-weather-place strong{font-size:clamp(24px,5vw,32px);line-height:1.2}
-.station-hero.station-hero-fixed .station-name-weather-place small{font-size:12px}
-.station-hero.station-hero-fixed .station-name-weather-forecast{
-  display:flex;flex:0 0 auto;min-width:0;gap:2px;align-items:flex-end;
-  padding:0!important;border:0!important;border-radius:0!important;
-  background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;
-  color:#fff!important;text-shadow:0 1px 4px rgba(15,32,34,.48)!important;
-}
-.station-hero.station-hero-fixed .station-name-weather-forecast>span{font-size:12px}
-.station-hero.station-hero-fixed .station-name-weather-forecast>strong{font-size:25px;color:#fff}
-.station-hero.station-hero-fixed .station-name-weather-forecast small{font-size:10px;color:rgba(255,255,255,.9)}
-.station-hero.station-hero-fixed .station-name-weather-forecast em{font-size:10px;font-style:normal;color:#fff}
-.station-hero.station-hero-fixed .station-time{margin-top:11px;font-size:13px;font-weight:600}
-.station-hero.station-hero-fixed.time-dusk{
-  background:linear-gradient(180deg,#dba38e 0%,#edd0b2 66%,#a28c7a 67%,#716e65 100%)!important;
-}
-.station-hero.station-hero-fixed.time-night{
-  background:linear-gradient(180deg,#263e59 0%,#687989 66%,#465c59 67%,#2f4843 100%)!important;
-}
-.station-hero.station-hero-fixed.time-night .station-overlay{
-  background:linear-gradient(90deg,rgba(12,26,43,.52),rgba(12,26,43,.12) 78%,transparent)!important;
-}
-.station-hero.station-hero-fixed.weather-rain,
-.station-hero.station-hero-fixed.weather-heavyRain,
-.station-hero.station-hero-fixed.weather-cloudy{filter:saturate(.78)}
-@media(max-width:560px){
-  .station-hero.station-hero-fixed,.station-hero.station-hero-fixed .station-overlay{
-    height:220px!important;min-height:220px!important;
-  }
-  .station-hero.station-hero-fixed .station-overlay{padding:14px 15px 13px!important}
-  .station-hero.station-hero-fixed .station-name-weather-main{gap:7px}
-  .station-hero.station-hero-fixed .station-name-weather-forecast>strong{font-size:22px}
-}
-
-
-
-/* v1.3.5 — natural, open station landscapes */
-.station-hero.station-hero-fixed{
-  height:220px!important;min-height:220px!important;
-  overflow:hidden!important;isolation:isolate;
-  background:linear-gradient(180deg,#9fc5d3 0%,#c8d9d5 43%,#e3dfc9 68%,#a9b79b 100%)!important;
-}
-.station-hero.station-hero-fixed .station-scenery{
-  position:absolute;inset:0;overflow:hidden;background:transparent!important;
-}
-.station-hero.station-hero-fixed .station-scenery::before{
-  content:"";display:block!important;position:absolute;left:-4%;right:-4%;bottom:13%;
-  height:37%;opacity:.62;
-  background:linear-gradient(180deg,#9eafa0,#829b8a);
-  clip-path:polygon(0 70%,12% 48%,23% 61%,37% 25%,49% 55%,62% 18%,75% 57%,88% 34%,100% 62%,100% 100%,0 100%);
-}
-.station-hero.station-hero-fixed .station-sun{
-  display:block;width:48px;height:48px;right:16%;top:15%;
-  opacity:.9;box-shadow:0 0 34px rgba(255,238,190,.28);
-}
-.station-hero.station-hero-fixed .station-overlay{
-  position:relative;z-index:2;box-sizing:border-box;
-  display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;
-  height:220px!important;min-height:220px!important;padding:15px 18px 14px!important;
-  background:transparent!important;
-  text-shadow:0 1px 3px rgba(24,42,42,.68),0 0 10px rgba(24,42,42,.18);
-}
-.station-hero.station-hero-fixed .game-eyebrow{color:rgba(255,255,255,.96)}
-.station-hero.station-hero-fixed .station-name-weather{
-  display:block;width:100%;max-width:none;box-sizing:border-box;margin:7px 0 0!important;
-  padding:0!important;border:0!important;border-radius:0!important;
-  background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;
-  color:#fff;text-align:left;
-}
-.station-hero.station-hero-fixed .station-name-weather-main{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:5px;
-}
-.station-hero.station-hero-fixed .station-name-weather-place{min-width:0;gap:3px}
-.station-hero.station-hero-fixed .station-name-weather-prefecture,
-.station-hero.station-hero-fixed .station-name-weather-place strong,
-.station-hero.station-hero-fixed .station-name-weather-place small,
-.station-hero.station-hero-fixed .station-time{color:#fff!important}
-.station-hero.station-hero-fixed .station-name-weather-place strong{font-size:clamp(24px,5vw,32px);line-height:1.2}
-.station-hero.station-hero-fixed .station-name-weather-place small{font-size:12px}
-.station-hero.station-hero-fixed .station-name-weather-forecast{
-  display:flex;flex:0 0 auto;min-width:0;gap:2px;align-items:flex-end;
-  padding:0!important;border:0!important;border-radius:0!important;
-  background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;
-  color:#fff!important;text-shadow:0 1px 3px rgba(24,42,42,.68)!important;
-}
-.station-hero.station-hero-fixed .station-name-weather-forecast>span{font-size:12px}
-.station-hero.station-hero-fixed .station-name-weather-forecast>strong{font-size:25px;color:#fff}
-.station-hero.station-hero-fixed .station-name-weather-forecast small,
-.station-hero.station-hero-fixed .station-name-weather-forecast em{font-size:10px;color:#fff}
-.station-hero.station-hero-fixed .station-name-weather-forecast em{font-style:normal}
-.station-hero.station-hero-fixed .station-time{margin-top:11px;font-size:13px;font-weight:600}
-/* Time and weather tint the whole scene gently; no opaque lower-half overlay. */
-.station-hero.station-hero-fixed.time-morning{background-image:linear-gradient(180deg,rgba(255,211,169,.22),rgba(255,239,213,.04) 70%),linear-gradient(180deg,#a9cbd8 0%,#dce6df 58%,#b8c6aa 100%)!important}
-.station-hero.station-hero-fixed.time-dusk{background-image:linear-gradient(180deg,#dba18b 0%,#eed0b0 58%,#b4a38a 100%)!important}
-.station-hero.station-hero-fixed.time-night{background-image:linear-gradient(180deg,#314c68 0%,#657989 58%,#536b65 100%)!important}
-.station-hero.station-hero-fixed.time-night .station-scenery{background:radial-gradient(1px 1px at 18% 22%,rgba(255,255,255,.8) 98%,transparent),radial-gradient(1px 1px at 76% 18%,rgba(255,255,255,.7) 98%,transparent)!important}
-.station-hero.station-hero-fixed.time-night .station-sun{width:30px;height:30px;background:#e7eadf;box-shadow:0 0 20px rgba(220,233,244,.25)}
-.station-hero.station-hero-fixed.weather-rain,
-.station-hero.station-hero-fixed.weather-heavyRain,
-.station-hero.station-hero-fixed.weather-cloudy{filter:saturate(.82)}
-.station-hero.station-hero-fixed.weather-snow,
-.station-hero.station-hero-fixed.weather-heavySnow{filter:saturate(.72) brightness(1.04)}
-@media(max-width:560px){
-  .station-hero.station-hero-fixed,.station-hero.station-hero-fixed .station-overlay{height:220px!important;min-height:220px!important}
-  .station-hero.station-hero-fixed .station-overlay{padding:14px 15px 13px!important}
-  .station-hero.station-hero-fixed .station-name-weather-main{gap:7px}
-  .station-hero.station-hero-fixed .station-name-weather-forecast>strong{font-size:22px}
-}
-
-/* v1.3.6 — distinct full-width landscapes, compact horizontal hub card */
-.station-hero.station-hero-fixed{
-  width:100%;height:190px!important;min-height:190px!important;
-  aspect-ratio: 16 / 7;overflow:hidden!important;
-}
-.station-hero.station-hero-fixed .station-overlay{
-  height:190px!important;min-height:190px!important;
-  padding:12px 16px 11px!important;
-  background:linear-gradient(90deg,rgba(15,35,42,.22),rgba(15,35,42,0) 68%)!important;
-}
-.station-hero.station-hero-fixed .station-scenery::before{
-  left:-2%;right:-2%;bottom:0;height:48%;opacity:.9;
-  background:linear-gradient(180deg,#91a78d,#647e6d);
-  clip-path:polygon(0 60%,12% 42%,25% 57%,39% 25%,52% 53%,66% 18%,80% 48%,91% 30%,100% 44%,100% 100%,0 100%);
-}
-.station-hero.station-hero-fixed .station-scenery::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,219,170,.12),transparent 62%);
-}
-/* Time-of-day is a tint layer, not a replacement background: keep every region distinct. */
-.station-hero.station-hero-fixed.time-morning .station-scenery::after{
-  background:linear-gradient(115deg,rgba(255,194,137,.3),transparent 66%);
-}
-.station-hero.station-hero-fixed.time-dusk .station-scenery::after{
-  background:linear-gradient(180deg,rgba(226,137,111,.35),rgba(255,203,153,.13) 55%,transparent);
-}
-.station-hero.station-hero-fixed.time-night .station-scenery::after{
-  background:linear-gradient(180deg,rgba(18,38,67,.58),rgba(28,49,67,.18) 62%,rgba(18,39,43,.22));
-}
-.station-hero.station-hero-fixed.time-night .station-sun{background:#e8edf0;box-shadow:0 0 22px rgba(230,240,255,.35)}
-@media(max-width:560px){
-  .station-hero.station-hero-fixed{height:180px!important;min-height:180px!important;aspect-ratio:16/8}
-  .station-hero.station-hero-fixed .station-overlay{height:180px!important;min-height:180px!important;padding:10px 13px!important}
-  .station-hero.station-hero-fixed .station-name-weather-place strong{font-size:clamp(21px,5.6vw,27px)}
-  .station-hero.station-hero-fixed .station-time{margin-top:7px;font-size:12px}
-}
-
-
-/* v1.3.8 — restore recognizable local landmarks and enlarge the landscape */
-.station-hero.station-hero-fixed{height:224px!important;min-height:224px!important;aspect-ratio:16/7;overflow:hidden!important}
-.station-hero.station-hero-fixed .station-overlay{height:224px!important;min-height:224px!important;padding:12px 16px 12px!important;background:linear-gradient(90deg,rgba(12,30,38,.24),transparent 76%)!important}
-.station-hero.station-hero-fixed .station-scenery::before{bottom:0;height:67%;opacity:.96}
-@media(max-width:560px){.station-hero.station-hero-fixed,.station-hero.station-hero-fixed .station-overlay{height:210px!important;min-height:210px!important}.station-hero.station-hero-fixed .station-overlay{padding:10px 13px!important}.station-hero.station-hero-fixed .station-name-weather-place strong{font-size:clamp(21px,5.6vw,27px)}}
-
-/* v1.3.12 — landmark silhouettes and stronger mountain scale */
-.station-hero.station-hero-fixed.landmark-nagoya .station-scenery::before{left:-2%;right:-2%;bottom:10%;height:64%;opacity:1;background:linear-gradient(180deg,#9eafb0 0%,#718990 100%);clip-path:polygon(0 100%,0 69%,7% 69%,7% 48%,15% 48%,15% 69%,23% 69%,23% 34%,31% 34%,31% 69%,38% 69%,38% 14%,46% 14%,46% 69%,54% 69%,54% 31%,62% 31%,62% 69%,70% 69%,70% 4%,80% 4%,80% 69%,89% 69%,89% 43%,96% 43%,96% 69%,100% 69%,100% 100%)}
-.station-hero.station-hero-fixed.landmark-matsumoto .station-scenery::before{left:-4%;right:-4%;bottom:5%;height:84%;opacity:1;background:linear-gradient(145deg,#a7bba9 0%,#748f7b 52%,#4c6c59 100%);clip-path:polygon(0 100%,0 61%,13% 31%,24% 58%,39% 8%,53% 55%,69% 13%,84% 58%,100% 28%,100% 100%)}
-.station-hero.station-hero-fixed.landmark-nakatsugawa .station-scenery::before{left:-5%;right:-5%;bottom:0;height:96%;opacity:1;background:linear-gradient(145deg,#b5c8b6 0%,#819b84 38%,#587b65 100%);clip-path:polygon(0 100%,0 55%,10% 20%,20% 53%,34% 0,47% 47%,60% 9%,73% 53%,86% 15%,100% 43%,100% 100%)}
-@media(max-width:560px){.station-hero.station-hero-fixed,.station-hero.station-hero-fixed .station-overlay{height:224px!important;min-height:224px!important}}
-.station-hero.station-hero-fixed .station-scenery{overflow:hidden}
-@media(max-width:560px){.station-hero.station-hero-fixed,.station-hero.station-hero-fixed .station-overlay{height:224px!important;min-height:224px!important}}
-.station-hero.station-hero-fixed.landmark-nakatsugawa .station-scenery::before{height:100%!important;bottom:0}
-.station-hero.station-hero-fixed.landmark-regional .station-scenery::before{height:83%!important;bottom:0;opacity:1}
-@media(max-width:560px){.station-hero.station-hero-fixed,.station-hero.station-hero-fixed .station-overlay{height:238px!important;min-height:238px!important}.station-hero.station-hero-fixed .station-overlay{padding:12px 14px!important}}
-@media(max-width:560px){
-}
-
-
-/* v1.3.21 — separate scenery, platform and rails; compact horizontal station card */
-.station-hero.station-hero-fixed{
-  height:174px!important;min-height:174px!important;aspect-ratio:16/5!important;
-  isolation:isolate;overflow:hidden!important;
-}
-.station-hero.station-hero-fixed .station-scenery{
-  position:absolute;inset:0;z-index:0;overflow:hidden;
-}
-.station-hero.station-hero-fixed .station-sun{z-index:0}
-.station-hero.station-hero-fixed .station-scenery::before,
-.station-hero.station-hero-fixed .station-scenery::after{z-index:0}
-.station-hero.station-hero-fixed .station-overlay{
-  position:relative;z-index:4!important;
-  height:174px!important;min-height:174px!important;
-  padding:8px 16px 9px!important;
-  justify-content:flex-end;
-  background:linear-gradient(90deg,rgba(15,35,42,.2),rgba(15,35,42,0) 72%)!important;
-}
-.station-hero.station-hero-fixed .station-name-weather{margin-top:3px!important}
-.station-hero.station-hero-fixed .station-name-weather-main{margin-top:3px!important}
-.station-hero.station-hero-fixed .station-name-weather-place strong{font-size:clamp(22px,4.8vw,29px)!important}
-.station-hero.station-hero-fixed .station-time{margin-top:5px!important;font-size:12px!important}
-@media(max-width:560px){
- .station-hero.station-hero-fixed{height:164px!important;min-height:164px!important;aspect-ratio:16/6!important}
- .station-hero.station-hero-fixed .station-overlay{height:164px!important;min-height:164px!important;padding:7px 12px 8px!important}
- .station-hero.station-hero-fixed .station-name-weather-place strong{font-size:clamp(21px,5vw,25px)!important}
- .station-hero.station-hero-fixed .station-name-weather-place small{font-size:10px!important}
- .station-hero.station-hero-fixed .station-name-weather-forecast>strong{font-size:21px!important}
- .station-hero.station-hero-fixed .station-name-weather-forecast em{font-size:9px!important}
- .station-hero.station-hero-fixed .station-time{font-size:11px!important;margin-top:4px!important}
-}
-@media(max-width:560px){
-}
-
-
-/* v1.3.25 — return to the original two-scene background system.
-   Only urban and rural scenes remain; foreground track/platform and landmark
-   silhouettes are disabled so the landscape stays open and readable. */
-.station-hero.station-hero-fixed{
-  height:224px!important;min-height:224px!important;aspect-ratio:16/7!important;
-  overflow:hidden!important;
-}
-.station-hero.station-hero-fixed .station-scenery{position:absolute;inset:0;overflow:hidden;z-index:0}
-.station-hero.station-hero-fixed .station-scenery::before{left:0;right:0;opacity:.96;z-index:0}
-.station-hero.station-hero-fixed .station-overlay{
-  position:relative;z-index:4!important;height:224px!important;min-height:224px!important;
-  padding:12px 16px!important;
-  background:linear-gradient(90deg,rgba(20,43,48,.62) 0%,rgba(20,43,48,.26) 58%,rgba(20,43,48,0) 100%)!important;
-}
-@media(max-width:560px){
- .station-hero.station-hero-fixed,.station-hero.station-hero-fixed .station-overlay{height:210px!important;min-height:210px!important}
- .station-hero.station-hero-fixed .station-overlay{padding:10px 13px!important}
-}
-
 /* v1.3.26: clear, lightweight loading transitions for travel screens */
 .travel-loading-overlay{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:rgba(17,31,37,.48);backdrop-filter:blur(3px);opacity:1;transition:opacity .18s ease}
 .travel-loading-overlay.is-leaving{opacity:0;pointer-events:none}
@@ -3107,344 +2743,78 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 @keyframes travel-loading-dot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){.travel-loading-overlay *{animation:none!important;transition:none!important}}
 
-/* v1.3.28: restore original station-card proportions and layered depth */
-.station-hero.station-hero-fixed{
-  height:auto!important;
-  min-height:300px!important;
-  aspect-ratio:auto;
-  overflow:hidden;
-}
-.station-hero.station-hero-fixed .station-overlay{
-  height:auto!important;
-  min-height:300px!important;
-  padding:24px!important;
-  justify-content:flex-end;
-}
-.station-hero.station-hero-fixed .station-scenery{inset:0;overflow:hidden}
-.station-hero.station-hero-fixed .station-scenery:before{
-  content:"";position:absolute;left:-5%;right:-5%;bottom:20%;height:58%;
-  background:linear-gradient(180deg,#a5b7a0 0%,#718c7c 100%);
-  clip-path:polygon(0 70%,12% 35%,25% 66%,39% 8%,54% 59%,68% 21%,83% 64%,100% 34%,100% 100%,0 100%);
-  opacity:.96;
-}
-.station-hero.station-hero-fixed .station-overlay{
-  background:linear-gradient(90deg,rgba(17,35,43,.58),rgba(17,35,43,.12) 76%,transparent)!important;
-}
-@media(max-width:560px){
- .station-hero.station-hero-fixed{height:auto!important;min-height:260px!important}
- .station-hero.station-hero-fixed .station-overlay{height:auto!important;min-height:260px!important;padding:18px!important}
- .station-hero.station-hero-fixed .station-scenery:before{bottom:17%}
-}
-
-/* v1.3.29: SVG scenery is the single responsive source of station artwork */
-.station-hero.station-hero-fixed .station-scenery{position:absolute!important;inset:0!important;overflow:hidden!important;z-index:0!important;background:none!important}
-.station-hero.station-hero-fixed .station-scenery::before,
-.station-hero.station-hero-fixed .station-scenery::after{content:none!important;display:none!important}
-.station-hero.station-hero-fixed .station-scenery-svg{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important}
-.station-hero.station-hero-fixed .station-overlay{position:relative!important;z-index:2!important}
-.travel-loading-icon{display:grid!important;place-items:center!important}
-.travel-loading-icon svg{display:block;width:58px;height:58px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.travel-loading-scene{display:grid;place-items:center}
-@media(max-width:560px){
- .station-hero.station-hero-fixed .station-scenery-svg{width:100%!important;height:100%!important}
-}
-
 /* SVG moon icon uses the same vector geometry at every viewport. */
 .sleep-transition-moon{display:grid;place-items:center;width:58px;height:58px;font-size:0!important}.sleep-transition-moon svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 
 
-/* v1.3.32 — painterly scenery atlas replaces procedural SVG geometry */
+
+/* HUB BACKGROUND SYSTEM v1.3.49
+   Single source of truth: SVG markup supplies scenery; CSS only controls layout.
+   Visual hierarchy: bright atmosphere -> terrain -> local silhouette -> transport foreground.
+*/
+.station-hero.station-hero-fixed{
+ display:block!important;position:relative!important;width:100%;height:224px!important;min-height:224px!important;
+ margin:0 0 10px!important;overflow:hidden!important;isolation:isolate!important;aspect-ratio:16/7!important;
+ background:#c5d7d9!important;color:#fff!important;
+}
 .station-hero.station-hero-fixed .station-scenery{
- position:absolute!important;inset:0!important;overflow:hidden!important;
- z-index:0!important;background:none!important;
+ position:absolute!important;inset:0!important;z-index:0!important;overflow:hidden!important;
+ background:none!important;filter:none!important;
 }
-.station-hero.station-hero-fixed .station-scenery::before,
-.station-hero.station-hero-fixed .station-scenery::after{content:none!important;display:none!important}
-.station-hero.station-hero-fixed .hub-scene-image{
- position:absolute;inset:-1%;width:102%;height:102%;
- background-image:none;
- background-size:400% 200%;background-repeat:no-repeat;
- filter:saturate(.94) contrast(.97);
- transform:scale(1.015);
-}
-.station-hero.station-hero-fixed .hub-scene-image.scene-0{background-position:0% 0%}
-.station-hero.station-hero-fixed .hub-scene-image.scene-1{background-position:33.3333% 0%}
-.station-hero.station-hero-fixed .hub-scene-image.scene-2{background-position:66.6667% 0%}
-.station-hero.station-hero-fixed .hub-scene-image.scene-3{background-position:100% 0%}
-.station-hero.station-hero-fixed .hub-scene-image.scene-4{background-position:0% 100%}
-.station-hero.station-hero-fixed .hub-scene-image.scene-5{background-position:33.3333% 100%}
-.station-hero.station-hero-fixed .hub-scene-image.scene-6{background-position:66.6667% 100%}
-.station-hero.station-hero-fixed .hub-scene-image.scene-7{background-position:100% 100%}
-.station-hero.station-hero-fixed .hub-scene-image.season-春::after{background:linear-gradient(180deg,rgba(255,224,236,.09),rgba(53,82,48,.12))}
-.station-hero.station-hero-fixed .hub-scene-image.season-夏::after{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(25,76,44,.17))}
-.station-hero.station-hero-fixed .hub-scene-image.season-秋::after{background:linear-gradient(180deg,rgba(255,187,126,.18),rgba(83,49,31,.15))}
-.station-hero.station-hero-fixed .hub-scene-image.season-冬::after{background:linear-gradient(180deg,rgba(218,235,255,.22),rgba(52,73,92,.17))}
-.station-hero.station-hero-fixed .hub-scene-image.time-night::after{background:linear-gradient(180deg,rgba(7,20,43,.55),rgba(13,28,49,.68))}
-.station-hero.station-hero-fixed .hub-scene-image.time-dusk::after{background:linear-gradient(180deg,rgba(225,112,83,.18),rgba(54,35,54,.26))}
-.station-hero.station-hero-fixed .hub-scene-image.time-morning::after{background:linear-gradient(180deg,rgba(255,220,178,.17),rgba(255,241,216,.08))}
-.station-hero.station-hero-fixed .station-overlay{position:relative!important;z-index:2!important}
-@media(max-width:560px){
- .station-hero.station-hero-fixed .hub-scene-image{inset:0;width:100%;height:100%}
-}
-
-/* Natural valley illustration is the default for rural and mountain hubs. */
-.station-hero.station-hero-fixed .hub-scene-image.scene-8{
- background-image:none;
- background-size:cover;background-position:center 54%;
-}
-
-/* Additional painterly landscape plates: rice plains, snow mountains, and coast. */
-.station-hero.station-hero-fixed .hub-scene-image.scene-9{
- background-image:none;
- background-size:cover;background-position:center 58%;
-}
-.station-hero.station-hero-fixed .hub-scene-image.scene-10{
- background-image:none;
- background-size:cover;background-position:center 52%;
-}
-.station-hero.station-hero-fixed .hub-scene-image.scene-11{
- background-image:none;
- background-size:cover;background-position:center 54%;
-}
-
-/* Keep the illustration dominant; fade only the lower text area for legibility. */
-.station-hero.station-hero-fixed .station-overlay{
- background:linear-gradient(180deg,transparent 0%,rgba(10,24,32,.05) 48%,rgba(10,24,32,.42) 100%)!important;
-}
-
-
-/* v1.3.33 — destination-card scenery treatment.
-   Reuse verified local artwork only; keep the atlas as a safe fallback. */
-.station-hero.station-hero-fixed .hub-scene-image{
-  background-color:#91a7a3;
-  background-repeat:no-repeat;
-  background-position:center;
-  will-change:filter;
-}
-.station-hero.station-hero-fixed .hub-scene-image.background-group-tokyo-metropolitan,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-urban,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-sapporo{
-  filter:saturate(.88) contrast(1.04) brightness(.98);
-}
-.station-hero.station-hero-fixed .hub-scene-image.background-group-rice-country,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-niigata{
-  background-image:none;
-  background-size:cover;background-position:center 58%;
-}
-.station-hero.station-hero-fixed .hub-scene-image.background-group-rural,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-mountain-village,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-kusatsu-onsen{
-  background-image:none;
-  background-size:cover;background-position:center 54%;
-}
-.station-hero.station-hero-fixed .hub-scene-image.background-group-hakodate,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-coastal-town,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-port,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-yokohama,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-amanohashidate,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-miyajima{
-  background-image:none;
-  background-size:cover;background-position:center 54%;
-}
-.station-hero.station-hero-fixed .hub-scene-image.background-group-matsumoto,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-castle-town,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-kyoto{
-  filter:saturate(.92) contrast(1.02);
-}
-/* Seasons alter the scene's atmosphere without hiding its underlying details. */
-.station-hero.station-hero-fixed .hub-scene-image.season-春{filter:saturate(1.08) brightness(1.035)}
-.station-hero.station-hero-fixed .hub-scene-image.season-夏{filter:saturate(1.13) contrast(1.025) brightness(1.025)}
-.station-hero.station-hero-fixed .hub-scene-image.season-秋{filter:saturate(1.12) sepia(.12) brightness(.98)}
-.station-hero.station-hero-fixed .hub-scene-image.season-冬{filter:saturate(.78) contrast(1.04) brightness(1.02)}
-/* Time-of-day overlays retain detail while giving morning, dusk and night distinct moods. */
-.station-hero.station-hero-fixed .hub-scene-image.time-morning::after{
-  background:linear-gradient(115deg,rgba(255,220,174,.24),rgba(255,241,216,.05) 62%,rgba(24,42,52,.12));
-}
-.station-hero.station-hero-fixed .hub-scene-image.time-day::after{
-  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(20,40,48,.13));
-}
-.station-hero.station-hero-fixed .hub-scene-image.time-dusk::after{
-  background:linear-gradient(115deg,rgba(239,137,103,.28),rgba(74,47,64,.16) 58%,rgba(19,31,45,.32));
-}
-.station-hero.station-hero-fixed .hub-scene-image.time-night::after{
-  background:linear-gradient(180deg,rgba(8,20,44,.48),rgba(13,27,47,.58));
-}
-
-
-/* v1.3.34 — finish shared scenery-group coverage with verified assets. */
-.station-hero.station-hero-fixed .hub-scene-image.background-group-port,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-hakodate,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-coastal-town,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-yokohama,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-amanohashidate,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-miyajima{
- background-image:none;
- background-size:cover;background-position:center 54%;
-}
-.station-hero.station-hero-fixed .hub-scene-image.background-group-rice-country,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-niigata,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-nagaoka{
- background-image:none;
- background-size:cover;background-position:center 58%;
-}
-.station-hero.station-hero-fixed .hub-scene-image.background-group-rural,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-mountain-village,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-kusatsu-onsen{
- background-image:none;
- background-size:cover;background-position:center 54%;
-}
-.station-hero.station-hero-fixed .hub-scene-image.background-group-airport{
- background-position:center 46%;
- filter:saturate(.82) contrast(1.06);
-}
-.station-hero.station-hero-fixed .hub-scene-image.background-group-tokyo-metropolitan,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-urban,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-sapporo,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-yokohama{
- background-position:center 52%;
-}
-.station-hero.station-hero-fixed .hub-scene-image.background-group-fuji-view{
- background-position:center 56%;
-}
-.station-hero.station-hero-fixed .hub-scene-image.background-group-kyoto,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-castle-town,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-matsumoto{
- background-position:center 56%;
-}
-
-
-/* v1.3.35 — restrained silhouette scenery; no reused destination landmarks. */
-.station-hero.station-hero-fixed .hub-scene-image{
- background-image:none!important;
- background-color:#9eafa7;
- background-size:cover;
- filter:none!important;
-}
-.station-hero.station-hero-fixed .hub-scene-image.background-group-rice-country::before,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-mountain-village::before,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-rural::before{
- background:linear-gradient(180deg,transparent 0 40%,rgba(67,91,68,.2) 40% 100%);
- clip-path:polygon(0 65%,14% 30%,27% 59%,43% 12%,57% 54%,73% 22%,88% 56%,100% 35%,100% 100%,0 100%);
-}
-.station-hero.station-hero-fixed .hub-scene-image.background-group-coastal-town::before,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-port::before{
- clip-path:polygon(0 57%,18% 57%,18% 42%,30% 42%,30% 57%,48% 57%,48% 32%,62% 32%,62% 57%,78% 57%,78% 45%,90% 45%,90% 57%,100% 57%,100% 100%,0 100%);
-}
-.station-hero.station-hero-fixed .hub-scene-image.season-春::after{background:linear-gradient(180deg,rgba(250,218,230,.18),rgba(44,73,60,.18))}
-.station-hero.station-hero-fixed .hub-scene-image.season-夏::after{background:linear-gradient(180deg,rgba(255,246,197,.10),rgba(27,68,43,.25))}
-.station-hero.station-hero-fixed .hub-scene-image.season-秋::after{background:linear-gradient(180deg,rgba(242,174,111,.20),rgba(79,52,35,.22))}
-.station-hero.station-hero-fixed .hub-scene-image.season-冬::after{background:linear-gradient(180deg,rgba(219,235,249,.30),rgba(59,76,91,.25))}
-.station-hero.station-hero-fixed .hub-scene-image.time-morning::after{background:linear-gradient(115deg,rgba(255,218,168,.28),rgba(255,242,220,.08) 65%)}
-.station-hero.station-hero-fixed .hub-scene-image.time-dusk::after{background:linear-gradient(115deg,rgba(224,120,94,.28),rgba(59,42,60,.24))}
-.station-hero.station-hero-fixed .hub-scene-image.time-night::after{background:linear-gradient(180deg,rgba(7,20,43,.58),rgba(13,28,49,.68))}
-/* Airport terminals and runways: long, low profile instead of a city tower skyline. */
-.station-hero.station-hero-fixed .hub-scene-image.background-group-airport::before{
-  inset:48% 0 14%;
-  clip-path:polygon(0 55%,18% 55%,18% 32%,32% 32%,32% 55%,48% 55%,48% 18%,63% 18%,63% 55%,80% 55%,80% 42%,100% 42%,100% 100%,0 100%);
-  opacity:.58;
-}
-/* Fuji-area views: mountain profile, kept separate from generic urban and rural groups. */
-.station-hero.station-hero-fixed .hub-scene-image.background-group-fuji-view::before{
-  inset:8% 0 13%;
-  background:linear-gradient(180deg,rgba(88,119,132,.22),rgba(54,83,76,.44));
-  clip-path:polygon(0 82%,20% 72%,35% 46%,50% 0,65% 46%,80% 72%,100% 82%,100% 100%,0 100%);
-  opacity:.82;
-}
-/* Kyoto / temple-town silhouette: restrained layered roofs, not a copied landmark. */
-.station-hero.station-hero-fixed .hub-scene-image.background-group-kyoto::before{
-  inset:34% 0 14%;
-  clip-path:polygon(0 66%,12% 66%,18% 46%,24% 66%,36% 66%,42% 38%,48% 66%,60% 66%,66% 49%,72% 66%,84% 66%,90% 43%,96% 66%,100% 66%,100% 100%,0 100%);
-  opacity:.68;
-}
-
-
-/* v1.3.42 — restore illustrated scenery for every ordinary hub.
-   Generic polygon skylines are removed; the location-appropriate raster scene is the
-   actual landscape. Exact-hub landmark silhouettes remain layered above it. */
-.station-hero.station-hero-fixed .hub-scene-image{
- background-color:#526b68!important;
- background-repeat:no-repeat!important;
- background-position:center!important;
- background-size:cover!important;
- filter:saturate(1.14) contrast(1.12) brightness(1.01)!important;
-}
-.station-hero.station-hero-fixed .hub-scene-image.scene-0,
-.station-hero.station-hero-fixed .hub-scene-image.scene-1,
-.station-hero.station-hero-fixed .hub-scene-image.scene-2,
-.station-hero.station-hero-fixed .hub-scene-image.scene-3,
-.station-hero.station-hero-fixed .hub-scene-image.scene-4,
-.station-hero.station-hero-fixed .hub-scene-image.scene-5,
-.station-hero.station-hero-fixed .hub-scene-image.scene-6,
-.station-hero.station-hero-fixed .hub-scene-image.scene-7{
- background-image:none!important;
- background-size:400% 200%!important;
-}
-.station-hero.station-hero-fixed .hub-scene-image.scene-0{background-position:0% 0%!important}
-.station-hero.station-hero-fixed .hub-scene-image.scene-1{background-position:33.3333% 0%!important}
-.station-hero.station-hero-fixed .hub-scene-image.scene-2{background-position:66.6667% 0%!important}
-.station-hero.station-hero-fixed .hub-scene-image.scene-3{background-position:100% 0%!important}
-.station-hero.station-hero-fixed .hub-scene-image.scene-4{background-position:0% 100%!important}
-.station-hero.station-hero-fixed .hub-scene-image.scene-5{background-position:33.3333% 100%!important}
-.station-hero.station-hero-fixed .hub-scene-image.scene-6{background-position:66.6667% 100%!important}
-.station-hero.station-hero-fixed .hub-scene-image.scene-7{background-position:100% 100%!important}
-.station-hero.station-hero-fixed .hub-scene-image.scene-8{
- background-image:none!important;
- background-size:cover!important;background-position:center 54%!important;
-}
-.station-hero.station-hero-fixed .hub-scene-image.scene-9{
- background-image:none!important;
- background-size:cover!important;background-position:center 58%!important;
-}
-.station-hero.station-hero-fixed .hub-scene-image.scene-10{
- background-image:none!important;
- background-size:cover!important;background-position:center 52%!important;
-}
-.station-hero.station-hero-fixed .hub-scene-image.scene-11{
- background-image:none!important;
- background-size:cover!important;background-position:center 54%!important;
-}
-/* Keep seasonal atmosphere, but do not wash out the underlying landscape. */
-.station-hero.station-hero-fixed .hub-scene-image.season-春{filter:saturate(1.18) contrast(1.10) brightness(1.04)!important}
-.station-hero.station-hero-fixed .hub-scene-image.season-夏{filter:saturate(1.24) contrast(1.12) brightness(1.03)!important}
-.station-hero.station-hero-fixed .hub-scene-image.season-秋{filter:saturate(1.20) contrast(1.12) sepia(.08) brightness(1.00)!important}
-.station-hero.station-hero-fixed .hub-scene-image.season-冬{filter:saturate(.92) contrast(1.15) brightness(1.03)!important}
-.station-hero.station-hero-fixed .hub-scene-image.time-night::after{
- background:linear-gradient(180deg,rgba(7,20,43,.38),rgba(13,28,49,.48))!important;
-}
-.station-hero.station-hero-fixed .hub-scene-image.time-dusk::after{
- background:linear-gradient(115deg,rgba(224,120,83,.20),rgba(54,35,54,.18))!important;
-}
-
-
-/* v1.3.43: replace every legacy hub backdrop with the new hand-drawn landscape SVG. */
-.station-hero.station-hero-fixed .station-scenery,
-.station-hero.station-hero-fixed .hub-scene-image.hub-scene-new{
- position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
- overflow:hidden!important;background:none!important;background-image:none!important;
- background-color:transparent!important;filter:none!important;
-}
-.station-hero.station-hero-fixed .hub-scene-image.hub-scene-new::before,
-.station-hero.station-hero-fixed .hub-scene-image.hub-scene-new::after,
 .station-hero.station-hero-fixed .station-scenery::before,
 .station-hero.station-hero-fixed .station-scenery::after,
-.station-hero.station-hero-fixed .hub-scene-image::before,
-.station-hero.station-hero-fixed .hub-scene-image::after{
- content:none!important;display:none!important;background:none!important;
- background-image:none!important;clip-path:none!important;filter:none!important;
-}
+.station-hero.station-hero-fixed .station-sun{display:none!important;content:none!important}
+.station-hero.station-hero-fixed .hub-scene-image,
 .station-hero.station-hero-fixed .hub-scene-image.hub-scene-new{
- z-index:0!important;opacity:1!important;transform:none!important;
+ position:absolute!important;inset:0!important;z-index:0!important;width:100%!important;height:100%!important;
+ overflow:hidden!important;opacity:1!important;transform:none!important;background:none!important;
+ background-image:none!important;background-color:transparent!important;filter:none!important;
 }
+.station-hero.station-hero-fixed .hub-scene-image::before,
+.station-hero.station-hero-fixed .hub-scene-image::after{display:none!important;content:none!important}
 .station-hero.station-hero-fixed .hub-landscape-svg{
- display:block!important;width:100%!important;height:100%!important;
- min-width:100%!important;min-height:100%!important;object-fit:cover!important;
+ display:block!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;
+ object-fit:cover!important;overflow:hidden!important;
 }
-.station-hero.station-hero-fixed .station-overlay{position:relative;z-index:2}
-
-/* The title screen no longer loads the retired seasonal photo backgrounds. */
-.scenery{background:none!important;background-image:none!important;background-color:transparent!important}
-
-/* v1.3.46 — restore the title landscape and give transport hubs a visible sense of place. */
-.scenery{background:linear-gradient(180deg,#91bfd0,#e4d9bd 62%,#78927c)!important}
+.station-hero.station-hero-fixed .station-overlay{
+ position:relative!important;z-index:3!important;box-sizing:border-box!important;display:flex!important;
+ height:224px!important;min-height:224px!important;padding:10px 16px!important;margin:0!important;
+ flex-direction:column!important;justify-content:flex-end!important;align-items:stretch!important;
+ background:linear-gradient(180deg,transparent 35%,rgba(35,52,57,.04) 55%,rgba(35,52,57,.38) 100%)!important;
+ text-shadow:0 1px 4px rgba(25,42,47,.42)!important;
+}
+.station-hero.station-hero-fixed .game-eyebrow{font-size:10px;color:rgba(255,255,255,.95)}
+.station-hero.station-hero-fixed .station-name-weather{
+ display:block;width:100%;max-width:none;box-sizing:border-box;margin:4px 0 0!important;padding:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ backdrop-filter:none!important;color:#fff;text-align:left;
+}
+.station-hero.station-hero-fixed .station-name-weather-main{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:3px}
+.station-hero.station-hero-fixed .station-name-weather-place{min-width:0;gap:3px}
+.station-hero.station-hero-fixed .station-name-weather-prefecture,
+.station-hero.station-hero-fixed .station-name-weather-place strong,
+.station-hero.station-hero-fixed .station-name-weather-place small,
+.station-hero.station-hero-fixed .station-time{color:#fff!important}
+.station-hero.station-hero-fixed .station-name-weather-place strong{font-size:clamp(22px,4.8vw,29px)!important;line-height:1.2}
+.station-hero.station-hero-fixed .station-name-weather-place small{font-size:11px}
+.station-hero.station-hero-fixed .station-name-weather-forecast{
+ display:flex;flex:0 0 auto;min-width:0;gap:2px;align-items:flex-end;padding:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ backdrop-filter:none!important;color:#fff!important;text-shadow:0 1px 4px rgba(25,42,47,.45)!important;
+}
+.station-hero.station-hero-fixed .station-name-weather-forecast>span{font-size:12px}
+.station-hero.station-hero-fixed .station-name-weather-forecast>strong{font-size:23px;color:#fff}
+.station-hero.station-hero-fixed .station-name-weather-forecast small,
+.station-hero.station-hero-fixed .station-name-weather-forecast em{font-size:10px;color:#fff}
+.station-hero.station-hero-fixed .station-name-weather-forecast em{font-style:normal}
+.station-hero.station-hero-fixed .station-time{margin-top:5px!important;font-size:12px!important;font-weight:600}
+.scenery{position:relative;background:linear-gradient(180deg,#b9d2df,#e1d9cb 62%,#a8b394)!important}
 .title-landscape{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
-.station-hero.station-hero-fixed .hub-landscape-svg{overflow:hidden}
+.travel-loading-icon svg{display:block;width:58px;height:58px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:560px){
+ .station-hero.station-hero-fixed,.station-hero.station-hero-fixed .station-overlay{height:210px!important;min-height:210px!important}
+ .station-hero.station-hero-fixed .station-overlay{padding:8px 12px!important}
+ .station-hero.station-hero-fixed .station-name-weather-place strong{font-size:clamp(21px,5vw,25px)!important}
+ .station-hero.station-hero-fixed .station-name-weather-forecast>strong{font-size:20px}
+ .station-hero.station-hero-fixed .station-time{font-size:11px!important;margin-top:4px!important}
+}
