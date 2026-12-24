@@ -3703,7 +3703,9 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
    result={status:"suspended",delayMinutes:0,region,weather:weather.condition,cause,routeId:routeKey,temporary:true,recoveryAt:540+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|recovery")%600)};
   }else if(roll<6.5){
    const cause=["車両点検","人身事故","信号確認"][stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|cause")%3];
-   result={status:"delayed",delayMinutes:10+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|delay")%4)*10,region,weather:weather.condition,cause,routeId:routeKey};
+   // 人身事故は長時間の運転見合わせ・確認を伴う場合があるため、まれに90分超の大幅遅延を発生させる。
+   const delayMinutes=cause==="人身事故"?95+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|major-delay")%6)*5:10+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|delay")%4)*10;
+   result={status:"delayed",delayMinutes,region,weather:weather.condition,cause,routeId:routeKey};
   }
  }else if(mode==="bus"){
   // Bus services are affected by road traffic and road conditions, never railway incidents.
@@ -3804,7 +3806,7 @@ function getRunDelayMinutes(disruption,stopIndex,service=null,runId="",dateKey=g
   return value;
  };
  const variation=stableGameHash(ensureDisruptionSeed()+"|"+dateKey+"|"+serviceKey+"|"+String(runId||"default")+"|train-delay")%21-10;
- const trainDelay=Math.max(5,Math.min(60,Math.round((initial+variation)/5)*5));
+ const trainDelay=Math.max(5,Math.min(150,Math.round((initial+variation)/5)*5));
  const affected=Array.isArray(disruption?.affectedSegmentKeys)?disruption.affectedSegmentKeys:[];
  if(affected.length&&Array.isArray(service?.stops)){
   const indexes=[];
@@ -3828,7 +3830,13 @@ function getMaximumServiceDelayMinutes(disruption,service,dateKey=gameDateKey())
  const dayOffset=Math.round((new Date(dateKey+"T00:00:00Z")-new Date(gameDateKey()+"T00:00:00Z"))/86400000);
  const dayStart=(Math.floor(demoGame.minutes/1440)+dayOffset)*1440;
  const runs=getTransportServiceRunsForDay(service,dayStart);
- const maximum=runs.reduce((value,run)=>Math.max(value,getRunDelayMinutes(disruption,0,service,run.id,dateKey)),getRunDelayMinutes(disruption,0,service,"",dateKey));
+ // 区間限定の遅延は、影響区間の次駅まで進んだ時点の遅延を最大値として表示する。
+ const affected=Array.isArray(disruption.affectedSegmentKeys)?disruption.affectedSegmentKeys:[];
+ const affectedStopIndexes=affected.length&&Array.isArray(service?.stops)
+  ?service.stops.slice(1).flatMap((id,index)=>affected.includes([service.stops[index],id].sort().join("|"))?[index+1]:[])
+  :[0];
+ const getRunMaximum=run=>affectedStopIndexes.reduce((value,index)=>Math.max(value,getRunDelayMinutes(disruption,index,service,run?.id||"",dateKey)),0);
+ const maximum=runs.reduce((value,run)=>Math.max(value,getRunMaximum(run)),getRunMaximum(null));
  transportMaximumDelayCache.set(cacheKey,maximum);
  if(transportMaximumDelayCache.size>5000)transportMaximumDelayCache.delete(transportMaximumDelayCache.keys().next().value);
  return maximum;
