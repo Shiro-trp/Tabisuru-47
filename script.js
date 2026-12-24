@@ -2378,7 +2378,7 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
   for(let i=0;i<count;i++){
    // 建物幅を配置間隔以上にし、隣接・重複させて連続した街区を作る。
    const x=Math.round(i*step-4+mod(seed+i*23,5));
-   const bw=Math.round(step*(1.02+mod(seed+i*11,16)/100));
+   const bw=Math.round(step*(1.18+mod(seed+i*11,12)/100));
    const base=urbanLarge?128:urbanMedium?105:78;
    const variation=urbanLarge?145:urbanMedium?104:76;
    const h=base+mod(seed*3+i*37,variation);
