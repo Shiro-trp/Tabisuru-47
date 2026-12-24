@@ -2124,9 +2124,14 @@ function getHubSceneryClass(station){
  return "scenery-rural "+getHubTerrainClass(station);
 }
 function getHubTerrainClass(station){
- const city=String(station?.city||"");
- const place=[station?.name,city,station?.prefecture].filter(Boolean).join(" ");
- if(/港|フェリー|海岸|岬|浜|島|熱海|伊東|下田|小田原|鎌倉|逗子|三浦|横須賀|館山|銚子|鴨川|勝浦|鴨川|氷見|七尾|輪島|敦賀|舞鶴|境港|萩|下関|尾道|呉|今治|高知|室戸|串本|白浜|長崎|佐世保|天草|日南|宮古島|石垣|那覇|小樽|函館|釧路|網走|稚内/.test(place))return "terrain-coast";
+ const city=String(station?.city||"").replace(/[都道府県]/g,"");
+ const stationName=String(station?.name||"");
+ const place=[stationName,city].filter(Boolean).join(" ");
+ // 沿岸県・港区・「浜」「島」を含む地名だけでは海辺にしない。
+ // 市町村名で沿岸性が明確な場所と、港湾施設・海岸駅を個別に判定する。
+ const coastalCities=/小樽市|函館市|室蘭市|釧路市|根室市|網走市|稚内市|青森市|八戸市|むつ市|宮古市|釜石市|大船渡市|気仙沼市|石巻市|塩竈市|仙台市宮城野区|いわき市|日立市|銚子市|館山市|横須賀市|三浦市|藤沢市|鎌倉市|逗子市|熱海市|伊東市|下田市|沼津市|焼津市|御前崎市|浜松市中央区|新潟市中央区|村上市|糸魚川市|佐渡市|氷見市|七尾市|輪島市|敦賀市|小浜市|舞鶴市|宮津市|境港市|米子市|萩市|下関市|尾道市|呉市|今治市|高知市|室戸市|土佐清水市|串本町|白浜町|田辺市|和歌山市|神戸市垂水区|明石市|姫路市|鳥羽市|志摩市|伊勢市|長崎市|佐世保市|島原市|天草市|別府市|大分市|日南市|宮崎市|鹿児島市|枕崎市|指宿市|那覇市|石垣市|宮古島市/;
+ const coastalStation=/港駅|港町駅|フェリーターミナル|海岸駅|マリーナ|漁港|埠頭|波止場|海浜公園/;
+ if(coastalCities.test(city)||coastalStation.test(stationName))return "terrain-coast";
  if(/山間|山岳|山麓|山あい|岳|峠|高原|渓谷|白馬|妙高|魚沼|十日町|飯山|高山|飛騨|奥飛騨|箱根|日光|那須|軽井沢|富良野|美瑛|阿蘇|霧島|高千穂|由布|白川|津川|只見|会津|湯沢町|南魚沼|奥多摩|秩父|中津川|木曽|大町|安曇野/.test(place))return "terrain-mountain";
  if(/新潟|長岡|三条|燕|庄内|酒田|鶴岡|秋田|大潟|佐賀平野|越後平野|岡山|帯広|十勝|筑紫平野|関東平野|濃尾平野/.test(place))return "terrain-plain";
  return "terrain-rolling";
