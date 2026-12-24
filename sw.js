@@ -1,44 +1,21 @@
-const CACHE_NAME = "tabisuru47-shell-v380";
+const CACHE_NAME = "tabisuru47-shell-v381";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./style.css",
   "./script.js",
   "./data/passes.json",
-  "./data/i18n-en.json",
-  "./data/dishes.json",
   "./data/transport-nodes.json",
   "./data/transport-services.json",
-  "./data/places.json",
-  "./data/souvenirs.json",
   "./score-attack.js",
   "./manifest.json",
-  "./assets/maps/japan-prefectures.svg",
-  "./assets/backgrounds/spring.jpg",
-  "./assets/backgrounds/summer.jpg",
-  "./assets/backgrounds/autumn.jpg",
-  "./assets/backgrounds/winter.jpg",
   "./assets/icons/tabisuru-icon.png",
   "./assets/icons/taxi.png",
   "./assets/icons/plane.png",
   "./assets/icons/ferry.png",
   "./assets/icons/bus.png",
   "./assets/icons/sinkansen.png",
-  "./assets/icons/train.png",
-  "./assets/sounds/bgm/bgm.mp3",
-  "./assets/sounds/bgm/titlebgm.mp3",
-  "./assets/sounds/effect/click.mp3",
-  "./assets/sounds/effect/train.mp3",
-  "./assets/sounds/effect/bus.mp3",
-  "./assets/sounds/effect/ferry.mp3",
-  "./assets/sounds/effect/plane.mp3",
-  "./assets/sounds/effect/settlement.mp3",
-  "./assets/sounds/effect/gameover.mp3",
-  "./assets/sounds/effect/gameclear.mp3",
-  "./assets/sounds/effect/missionclear.mp3",
-  "./assets/sounds/effect/smallachieve.mp3",
-  "./assets/sounds/effect/bigachieve.mp3",
-  "./assets/sounds/effect/lose.mp3"
+  "./assets/icons/train.png"
 ];
 
 self.addEventListener("install", event => {
