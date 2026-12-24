@@ -4736,3 +4736,29 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 .station-hero.station-hero-fixed .hub-scene-image.time-dusk::after{
  background:linear-gradient(115deg,rgba(224,120,83,.20),rgba(54,35,54,.18))!important;
 }
+
+
+/* v1.3.43: replace every legacy hub backdrop with the new hand-drawn landscape SVG. */
+.station-hero.station-hero-fixed .station-scenery,
+.station-hero.station-hero-fixed .hub-scene-image.hub-scene-new{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ overflow:hidden!important;background:none!important;background-image:none!important;
+ background-color:transparent!important;filter:none!important;
+}
+.station-hero.station-hero-fixed .hub-scene-image.hub-scene-new::before,
+.station-hero.station-hero-fixed .hub-scene-image.hub-scene-new::after,
+.station-hero.station-hero-fixed .station-scenery::before,
+.station-hero.station-hero-fixed .station-scenery::after,
+.station-hero.station-hero-fixed .hub-scene-image::before,
+.station-hero.station-hero-fixed .hub-scene-image::after{
+ content:none!important;display:none!important;background:none!important;
+ background-image:none!important;clip-path:none!important;filter:none!important;
+}
+.station-hero.station-hero-fixed .hub-scene-image.hub-scene-new{
+ z-index:0!important;opacity:1!important;transform:none!important;
+}
+.station-hero.station-hero-fixed .hub-landscape-svg{
+ display:block!important;width:100%!important;height:100%!important;
+ min-width:100%!important;min-height:100%!important;object-fit:cover!important;
+}
+.station-hero.station-hero-fixed .station-overlay{position:relative;z-index:2}
