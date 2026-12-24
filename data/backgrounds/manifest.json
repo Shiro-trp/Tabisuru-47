@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "systemVersion": "2.0",
+  "description": "Illustration-first hub backgrounds. Unassigned entries intentionally fall back to the legacy renderer.",
+  "defaults": {
+    "fit": "cover",
+    "position": "50% 50%",
+    "seasonalEffects": true,
+    "weatherEffects": true
+  },
+  "prototypes": [
+    {
+      "id": "niigata",
+      "hubName": "新潟駅",
+      "asset": null,
+      "terrain": "plain-coastal-river",
+      "urbanScale": "large",
+      "hubType": "station",
+      "focus": {
+        "x": 0.52,
+        "y": 0.56
+      },
+      "landmarks": [
+        {
+          "id": "bandai-bridge",
+          "name": "萬代橋",
+          "role": "primary",
+          "render": "integrated-in-illustration"
+        },
+        {
+          "id": "shinano-river",
+          "name": "信濃川",
+          "role": "landscape",
+          "render": "integrated-in-illustration"
+        }
+      ],
+      "climate": {
+        "snow": "moderate",
+        "vegetation": "temperate"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "nagaoka",
+      "hubName": "長岡駅",
+      "asset": null,
+      "terrain": "plain-river",
+      "urbanScale": "medium",
+      "hubType": "station",
+      "focus": {
+        "x": 0.5,
+        "y": 0.56
+      },
+      "landmarks": [
+        {
+          "id": "shinano-river",
+          "name": "信濃川",
+          "role": "landscape",
+          "render": "integrated-in-illustration"
+        },
+        {
+          "id": "echigo-hills",
+          "name": "東山方面の山並み",
+          "role": "background",
+          "render": "integrated-in-illustration"
+        }
+      ],
+      "climate": {
+        "snow": "heavy",
+        "vegetation": "temperate"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "tokyo",
+      "hubName": "東京駅",
+      "asset": null,
+      "terrain": "urban-plain",
+      "urbanScale": "metropolis",
+      "hubType": "station",
+      "focus": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "landmarks": [
+        {
+          "id": "tokyo-station-marunouchi",
+          "name": "東京駅丸の内駅舎",
+          "role": "primary",
+          "render": "integrated-in-illustration"
+        }
+      ],
+      "climate": {
+        "snow": "rare",
+        "vegetation": "urban"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "mountain-station-template",
+      "hubName": "山間部の代表駅（選定後に確定）",
+      "asset": null,
+      "terrain": "mountain-valley",
+      "urbanScale": "rural",
+      "hubType": "station",
+      "focus": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "landmarks": [],
+      "climate": {
+        "snow": "regional",
+        "vegetation": "mountain"
+      },
+      "status": "template"
+    },
+    {
+      "id": "port-template",
+      "hubName": "代表港（選定後に確定）",
+      "asset": null,
+      "terrain": "coastal-harbor",
+      "urbanScale": "varies",
+      "hubType": "port",
+      "focus": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "landmarks": [],
+      "climate": {
+        "snow": "regional",
+        "vegetation": "coastal"
+      },
+      "status": "template"
+    },
+    {
+      "id": "airport-template",
+      "hubName": "代表空港（選定後に確定）",
+      "asset": null,
+      "terrain": "airport-plain",
+      "urbanScale": "varies",
+      "hubType": "airport",
+      "focus": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "landmarks": [],
+      "climate": {
+        "snow": "regional",
+        "vegetation": "varies"
+      },
+      "status": "template"
+    }
+  ]
+}
