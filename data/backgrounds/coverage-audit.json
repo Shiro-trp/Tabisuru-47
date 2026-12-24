@@ -292,7 +292,10 @@
       "behavior": "Separate island ridgelines and island ground treatment; coastal water remains layered independently."
     },
     "classificationCorrection": "completed",
-    "individualImageAssets": "not yet registered"
+    "individualImageAssets": "not yet registered",
+    "smallTownScaleMapping": "corrected",
+    "sceneFamilyDiagnosticAttribute": "data-art-family",
+    "backgroundFallback": "legacy renderer remains available for every hub"
   },
   "classificationReview": {
     "version": "rule-reviewed-v1",
@@ -341,6 +344,30 @@
         "terrain": "inland-plain-or-basin",
         "family": "major-city-urban-fabric"
       }
+    ]
+  },
+  "fullCoverageQualityCheck": {
+    "checkedAt": "2026-12-24",
+    "sourceNodeCount": 600,
+    "coverageEntryCount": 600,
+    "missingCoverageIds": [],
+    "orphanCoverageIds": [],
+    "duplicateCoverageIds": [],
+    "allHaveSceneFamily": true,
+    "allHaveVisualDirection": true,
+    "allAssetsRegistered": false,
+    "assetRegisteredCount": 0,
+    "allAssigned": true,
+    "typeCounts": {
+      "station": 481,
+      "destination": 37,
+      "airport": 16,
+      "port": 66
+    },
+    "limitations": [
+      "The renderer still draws fallback SVG scenes for entries without a registered illustration asset.",
+      "Classification is rule-reviewed but not manually verified against on-site imagery for all 600 hubs.",
+      "A structural audit cannot replace visual inspection on real mobile and desktop browsers."
     ]
   }
 }
