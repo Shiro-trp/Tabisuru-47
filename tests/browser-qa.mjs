@@ -125,19 +125,20 @@ async function runSession(browser, config) {
             image.dataset.season === expectedSeason &&
             Number.parseFloat(getComputedStyle(image).opacity) >= 0.95 &&
             !!rect && rect.width > 0 && rect.height > 0;
-        }, season, { timeout: 12000 }).catch(() => {
-          const image = document.querySelector("#title-background-image");
-          const rect = image?.getBoundingClientRect();
-          throw new Error("タイトル背景が表示されていません: " + JSON.stringify({
-            expectedSeason: season,
-            src: image?.getAttribute("src"),
-            complete: image?.complete,
-            naturalWidth: image?.naturalWidth,
-            actualSeason: image?.dataset?.season,
-            opacity: image ? getComputedStyle(image).opacity : null,
-            width: rect?.width,
-            height: rect?.height
-          }));
+        }, season, { timeout: 12000 }).catch(async () => {
+          const details = await page.locator("#title-background-image").evaluate(image => {
+            const rect = image.getBoundingClientRect();
+            return {
+              src: image.getAttribute("src"),
+              complete: image.complete,
+              naturalWidth: image.naturalWidth,
+              actualSeason: image.dataset.season,
+              opacity: getComputedStyle(image).opacity,
+              width: rect.width,
+              height: rect.height
+            };
+          }).catch(() => ({}));
+          throw new Error("タイトル背景が表示されていません: " + JSON.stringify({ expectedSeason: season, ...details }));
         });
         sessionReport.titleBackgrounds.push(await page.locator("#title-background-image").evaluate(image => ({
           season: image.dataset.season,
@@ -354,7 +355,7 @@ try {
   const sessions = [
     { id: "mobile-a", viewport: { width: 390, height: 844 }, startNodeId: "nagaoka-sta" },
     { id: "mobile-b", viewport: { width: 430, height: 932 }, startNodeId: "niigata-sta" },
-    { id: "desktop", viewport: { width: 1365, height: 900 }, startNodeId: "tokyo-sta" },
+    { id: "desktop", viewport: { width: 1365, height: 900 }, startNodeId: "nagaoka-sta" },
     { id: "airport-flight", viewport: { width: 390, height: 844 }, startNodeId: "new-chitose-airport", requiredMode: "flight" },
   ];
   for (const config of sessions) {
