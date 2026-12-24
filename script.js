@@ -2577,9 +2577,31 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
   const focusX=Math.max(0,Math.min(1,Number(focus.x)||.5))*100;
   const focusY=Math.max(0,Math.min(1,Number(focus.y)||.55))*100;
   const season=currentGameSeason(currentGameDate()),time=getGameTimeOfDayClass(),weather=weatherCondition||"sunny";
-  const label=illustrationEntry.hubName||station?.name||"日本の旅先";
+  const label=localScene?.label||illustrationEntry.hubName||station?.name||"日本の旅先";
+  const illustrationFamily=String(illustrationEntry.artFamily||hubIllustrationEntry?.artFamily||"");
+  const illustrationSeed=hubId.split("").reduce((n,ch)=>(n*31+ch.charCodeAt(0))>>>0,0);
+  const isRuralIllustration=/rural-station-landscape|mountain-valley-settlement|regional-town-or-landscape/.test(illustrationFamily);
+  const ruralVariant=isRuralIllustration?illustrationSeed%4:-1;
+  const localLandmarkType=getHubLocalLandmarkType(station);
+  const landmarkBaseY=/major-city|regional-city/.test(illustrationFamily)?292:/suburban/.test(illustrationFamily)?312:/coastal|island|port/.test(illustrationFamily)?348:330;
+  const landmarkScale=/tokyo-station-tower/.test(localLandmarkType)?1.02:/mountain|gorge|volcano|cliffs/.test(localLandmarkType)?1.08:1;
+  const landmarkX=/bridge|river/.test(localLandmarkType)?690:770;
+  const landmarkY=landmarkBaseY-176*landmarkScale;
+  const landmarkOverlay=localLandmarkType
+   ?'<g data-landmark-overlay="'+escapeGameText(localLandmarkType)+'"><ellipse cx="'+(landmarkX+90*landmarkScale)+'" cy="'+(landmarkBaseY+3)+'" rx="'+(94*landmarkScale)+'" ry="5" fill="#263d3d" opacity=".2"/><g transform="translate('+landmarkX+' '+landmarkY+') scale('+landmarkScale+')" fill="#596f70" stroke="#435b5e" stroke-width="1.5" stroke-linejoin="round" opacity=".92">'+getHubLandmarkArtwork(localLandmarkType,"#71888a","#c5d4cf")+'</g></g>'
+   :"";
+  const ruralOverlay=ruralVariant===0
+   ?'<g fill="none" stroke="#d5c89e" stroke-width="3" opacity=".62"><path d="M30 316 Q250 292 470 316 T910 315 T1190 305 M0 345 Q230 320 460 346 T920 344 T1200 334"/><path d="M170 310 L145 390 M420 310 L445 390 M730 310 L705 390 M1010 305 L1040 390" stroke-width="2"/></g>'
+   :ruralVariant===1
+    ?'<g opacity=".78"><path d="M70 350 H1130" stroke="#536c55" stroke-width="5" opacity=".5"/>'+[150,300,450,600,750,900,1050].map((x,i)=>'<g transform="translate('+x+' '+(326+(i%2)*8)+')"><path d="M0 8 V34" stroke="#665b48" stroke-width="5"/><circle cx="0" cy="0" r="17" fill="#668365"/><circle cx="-11" cy="7" r="10" fill="#78916d"/><circle cx="11" cy="7" r="10" fill="#78916d"/></g>').join("")+'</g>'
+    :ruralVariant===2
+     ?'<g transform="translate(860 270)" stroke="#435b4d" stroke-width="3" stroke-linejoin="round"><path d="M0 36 L62 0 L124 36 V82 H0Z" fill="#718b75"/><path d="M-9 38 L62 -8 L133 38" fill="none" stroke="#4b6554" stroke-width="9"/><path d="M52 51 H72 V82 H52Z" fill="#d6c9a6"/><path d="M16 48 H34 V64 H16Z M90 48 H108 V64 H90Z" fill="#d6e0d5"/></g>'
+     :'<g fill="none" stroke="#6e9eaa" stroke-linecap="round" opacity=".72"><path d="M0 350 C190 330 310 371 500 350 S850 330 1200 360" stroke-width="22"/><path d="M0 345 C190 325 310 366 500 345 S850 325 1200 355" stroke="#d7e7df" stroke-width="3"/></g>';
+  const illustrationOverlay=(landmarkOverlay||ruralOverlay)
+   ?'<svg class="hub-illustration-overlay" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+ruralOverlay+landmarkOverlay+'</svg>'
+   :"";
   const stationTrackOverlay=String(station?.type||"")==="station"?'<div class="hub-illustration-rail" aria-hidden="true"></div>':"";
-  return '<div class="hub-scene-image hub-scene-illustrated season-'+season+' '+time+'" data-weather="'+escapeGameText(weather)+'" role="img" aria-label="'+escapeGameText(label)+'の風景" style="--hub-art:url('+illustrationAsset+');--hub-focus-x:'+focusX+'%;--hub-focus-y:'+focusY+'%"><div class="hub-illustration-art"></div><div class="hub-illustration-atmosphere" aria-hidden="true"></div><div class="hub-illustration-weather" aria-hidden="true"></div>'+stationTrackOverlay+'</div>';
+  return '<div class="hub-scene-image hub-scene-illustrated season-'+season+' '+time+'" data-weather="'+escapeGameText(weather)+'" data-hub-id="'+escapeGameText(hubId)+'" data-art-family="'+escapeGameText(illustrationFamily)+'" data-rural-variant="'+(ruralVariant>=0?String(ruralVariant):"")+'" data-landmark-type="'+escapeGameText(localLandmarkType)+'" role="img" aria-label="'+escapeGameText(label)+'の風景" style="--hub-art:url('+illustrationAsset+');--hub-focus-x:'+focusX+'%;--hub-focus-y:'+focusY+'%"><div class="hub-illustration-art"></div>'+illustrationOverlay+'<div class="hub-illustration-atmosphere" aria-hidden="true"></div><div class="hub-illustration-weather" aria-hidden="true"></div>'+stationTrackOverlay+'</div>';
  }
  const hubType=String(station?.type||""),isAirport=hubType==="airport"||hubType.includes("空港")||group==="airport",isPort=hubType==="port"||hubType.includes("港")||group==="port",isStation=hubType==="station";
  const coverageEntry=getHubCoverageEntry(station);
