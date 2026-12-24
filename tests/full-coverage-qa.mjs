@@ -407,9 +407,14 @@ async function playUntilTerminal(page, mode, deadline = Date.now() + PLAYTHROUGH
           }
         }
       }
-      if (await page.locator("#open-boarding").isVisible().catch(() => false) && await page.locator("#open-boarding").isEnabled()) {
-        await page.locator("#open-boarding").click();
-        await page.locator("[data-transport-mode]:visible").first().waitFor({ state: "visible", timeout: 10000 });
+      const visibleModeButtons = page.locator("[data-transport-mode]:visible");
+      const boardingAlreadyOpen = await visibleModeButtons.count() > 0;
+      const openBoarding = page.locator("#open-boarding");
+      if (boardingAlreadyOpen || (await openBoarding.isVisible().catch(() => false) && await openBoarding.isEnabled().catch(() => false))) {
+        if (!boardingAlreadyOpen) {
+          await openBoarding.click();
+          await page.locator("[data-transport-mode]:visible").first().waitFor({ state: "visible", timeout: 10000 });
+        }
         const modes = await page.locator("[data-transport-mode]:visible").evaluateAll(nodes => nodes.map(node => node.dataset.transportMode));
         let boarded = false;
         for (const transportMode of modes) {
@@ -458,10 +463,15 @@ async function playUntilTerminal(page, mode, deadline = Date.now() + PLAYTHROUGH
             }
           }
           const back = page.locator("#game-back");
-          if (await back.isVisible().catch(() => false)) await back.click();
-          if (transportMode !== modes[modes.length - 1]) {
-            await page.locator("#open-boarding").click().catch(() => {});
-            await page.locator("[data-transport-mode]:visible").first().waitFor({ state: "visible", timeout: 8000 }).catch(() => {});
+          if (await back.isVisible().catch(() => false)) {
+            await clickAndSettle(back, page);
+            if (!(await page.locator("[data-transport-mode]:visible").count())) {
+              const reopen = page.locator("#open-boarding");
+              if (await reopen.isVisible().catch(() => false) && await reopen.isEnabled().catch(() => false)) {
+                await reopen.click();
+                await page.locator("[data-transport-mode]:visible").first().waitFor({ state: "visible", timeout: 8000 }).catch(() => {});
+              }
+            }
           }
         }
         if (boarded) { stalled = 0; continue; }
@@ -493,9 +503,24 @@ async function playUntilTerminal(page, mode, deadline = Date.now() + PLAYTHROUGH
         }
       }
       if (await page.locator("#game-back").isVisible().catch(() => false)) {
-        await page.locator("#game-back").click();
-        actions.push("game-back");
-        stalled = 0;
+        const beforeBack = await currentScreenSignature(page);
+        await clickAndSettle(page.locator("#game-back"), page);
+        const afterBack = await currentScreenSignature(page);
+        const backStillVisible = await page.locator("#game-back").isVisible().catch(() => false);
+        if (afterBack === beforeBack && backStillVisible) {
+          const screen = JSON.parse(afterBack);
+          actions.push("game-back-no-change:" + safeLabel(screen.title));
+          stalled++;
+          if (stalled >= 3) {
+            const screenshot = path.join(RESULTS, mode + "-playthrough-stalled.png");
+            await page.screenshot({ path: screenshot, fullPage: true }).catch(() => {});
+            report.errors.push({ mode, type: "BACK_BUTTON_NO_CHANGE", screen: safeLabel(screen.title), screenshot: path.basename(screenshot) });
+            break;
+          }
+        } else {
+          actions.push("game-back");
+          stalled = 0;
+        }
         continue;
       }
       if (await page.locator(".station-hero").isVisible().catch(() => false)) {
