@@ -2771,3 +2771,132 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 .station-hero.landmark-naha .station-scenery{background:linear-gradient(180deg,rgba(250,211,155,.12),rgba(26,77,89,.32))}
 
 .station-hero.landmark-fukui .station-ridge::after{width:50%;height:58%;background:#b8c6c2;clip-path:polygon(0 100%,0 60%,18% 60%,18% 28%,36% 28%,36% 55%,54% 55%,54% 8%,72% 8%,72% 42%,88% 42%,88% 62%,100% 62%,100% 100%)}
+
+
+/* v1.3.0 — calm, travel-focused station scenery */
+.station-hero.station-hero-fixed {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(180deg,#a9cbd8 0%,#d9e4dc 56%,#a9b89a 57%,#6f876d 100%);
+}
+.station-hero.station-hero-fixed .station-scenery {
+  overflow: hidden;
+  background:
+    linear-gradient(180deg,rgba(245,248,239,.04) 0%,rgba(245,248,239,.02) 54%,rgba(36,63,55,.08) 100%);
+}
+.station-hero.station-hero-fixed .station-scenery::before {
+  content:"";
+  position:absolute;
+  left:-5%;right:-5%;bottom:18%;
+  height:36%;
+  background:linear-gradient(180deg,#9aab91,#718a75);
+  clip-path:polygon(0 76%,16% 42%,29% 63%,45% 18%,61% 62%,76% 30%,100% 70%,100% 100%,0 100%);
+  opacity:.82;
+}
+.station-hero.station-hero-fixed .station-sun {
+  width:44px;height:44px;right:17%;top:16%;
+  opacity:.88;box-shadow:0 0 30px rgba(255,235,190,.28);
+}
+.station-hero.station-hero-fixed .station-ridge {
+  left:-3%;right:-3%;bottom:12%;height:30%;
+  background:linear-gradient(180deg,#718a70,#526e5c);
+  clip-path:polygon(0 35%,100% 0,100% 100%,0 100%);
+  opacity:.94;
+}
+.station-hero.station-hero-fixed .station-ridge::after {
+  left:50%;bottom:0;right:auto;
+  width:min(42%,280px);height:56%;
+  transform:translateX(-50%);
+  opacity:.94;
+  filter:none;
+}
+.station-hero.station-hero-fixed .station-platform,
+.station-hero.station-hero-fixed .station-track { display:none!important; }
+.station-hero.station-hero-fixed .station-overlay {
+  background:linear-gradient(90deg,rgba(20,43,48,.62) 0%,rgba(20,43,48,.26) 58%,rgba(20,43,48,0) 100%)!important;
+  text-shadow:0 1px 8px rgba(13,31,36,.42);
+}
+.station-hero.station-hero-fixed .station-name-weather-prefecture,
+.station-hero.station-hero-fixed .station-name-weather-place strong,
+.station-hero.station-hero-fixed .station-name-weather-place small,
+.station-hero.station-hero-fixed .station-time { color:#fff; }
+.station-hero.station-hero-fixed .station-name-weather-forecast {
+  background:rgba(248,248,239,.88);
+  color:#29434a;
+  box-shadow:0 3px 14px rgba(20,43,48,.12);
+  text-shadow:none;
+}
+.station-hero.station-hero-fixed.scenery-urban {
+  background:linear-gradient(180deg,#a8c6d4 0%,#e4e1d3 58%,#85979a 59%,#63777a 100%);
+}
+.station-hero.station-hero-fixed.scenery-urban .station-scenery::before {
+  height:27%;bottom:19%;
+  background:linear-gradient(180deg,#8a9b9b,#657b7d);
+  clip-path:polygon(0 65%,10% 65%,10% 30%,18% 30%,18% 60%,29% 60%,29% 12%,39% 12%,39% 57%,51% 57%,51% 0,63% 0,63% 55%,74% 55%,74% 24%,85% 24%,85% 65%,100% 65%,100% 100%,0 100%);
+}
+.station-hero.station-hero-fixed.scenery-rural-mountain {
+  background:linear-gradient(180deg,#a9c8d4 0%,#dfe5d9 56%,#a7b99b 57%,#637f6d 100%);
+}
+.station-hero.station-hero-fixed.scenery-rural-mountain .station-scenery::before {
+  height:56%;bottom:17%;
+  background:linear-gradient(140deg,#8b9f91,#526f67);
+  clip-path:polygon(0 100%,0 60%,17% 20%,31% 65%,48% 0,67% 64%,82% 18%,100% 72%,100% 100%);
+}
+.station-hero.station-hero-fixed.scenery-rural-coast {
+  background:linear-gradient(180deg,#a9ced9 0%,#e0e7dc 48%,#7fb2b7 49%,#4e8993 100%);
+}
+.station-hero.station-hero-fixed.scenery-rural-coast .station-scenery::before {
+  bottom:35%;height:23%;
+  background:#7b9386;
+  clip-path:polygon(0 80%,16% 47%,31% 70%,46% 30%,63% 65%,81% 40%,100% 73%,100% 100%,0 100%);
+}
+.station-hero.station-hero-fixed.scenery-rural-coast .station-ridge {
+  bottom:12%;height:22%;
+  background:linear-gradient(180deg,#4e929b,#347582);
+  clip-path:polygon(0 22%,100% 0,100% 100%,0 100%);
+}
+.station-hero.station-hero-fixed.scenery-rural-rice {
+  background:linear-gradient(180deg,#b6d4dc 0%,#e8e8d2 53%,#a9bf83 54%,#78965f 100%);
+}
+.station-hero.station-hero-fixed.scenery-rural-rice .station-scenery::before {
+  bottom:18%;height:22%;
+  background:repeating-linear-gradient(90deg,#93ad76 0 18%,#a9bd83 18% 20%);
+  clip-path:polygon(0 25%,100% 0,100% 100%,0 100%);
+}
+.station-hero.station-hero-fixed.scenery-rural-rice .station-ridge { display:none; }
+.station-hero.station-hero-fixed.scenery-rural {
+  background:linear-gradient(180deg,#b3d0d5 0%,#e4e5d5 55%,#a6b99a 56%,#748c6d 100%);
+}
+.station-hero.station-hero-fixed.time-morning .station-scenery {
+  background:linear-gradient(180deg,rgba(255,210,164,.2),rgba(255,238,212,0) 58%,rgba(48,62,54,.12));
+}
+.station-hero.station-hero-fixed.time-day .station-scenery { background:rgba(255,255,255,.025); }
+.station-hero.station-hero-fixed.time-dusk {
+  background:linear-gradient(180deg,#d89b83 0%,#e7c4a4 54%,#8b7d73 55%,#5d625d 100%);
+}
+.station-hero.station-hero-fixed.time-dusk .station-scenery {
+  background:linear-gradient(180deg,rgba(205,104,79,.18),rgba(47,39,48,.18));
+}
+.station-hero.station-hero-fixed.time-night {
+  background:linear-gradient(180deg,#243c58 0%,#536779 57%,#344c50 58%,#263b39 100%);
+}
+.station-hero.station-hero-fixed.time-night .station-scenery {
+  background:radial-gradient(1px 1px at 18% 22%,rgba(255,255,255,.8) 98%,transparent),radial-gradient(1px 1px at 76% 18%,rgba(255,255,255,.7) 98%,transparent),linear-gradient(180deg,rgba(11,27,48,.34),rgba(11,27,48,.16));
+}
+.station-hero.station-hero-fixed.time-night .station-sun {
+  width:30px;height:30px;background:#e5e8d9;box-shadow:0 0 22px rgba(214,231,244,.22);
+}
+.station-hero.station-hero-fixed.weather-rain .station-scenery,
+.station-hero.station-hero-fixed.weather-heavyRain .station-scenery,
+.station-hero.station-hero-fixed.weather-cloudy .station-scenery {
+  background:linear-gradient(180deg,rgba(54,75,88,.24),rgba(38,55,62,.2));
+}
+.station-hero.station-hero-fixed.weather-snow .station-scenery,
+.station-hero.station-hero-fixed.weather-heavySnow .station-scenery {
+  background:linear-gradient(180deg,rgba(240,248,250,.24),rgba(207,226,231,.12));
+}
+@media(max-width:480px) {
+  .station-hero.station-hero-fixed .station-sun { width:34px;height:34px; }
+  .station-hero.station-hero-fixed .station-ridge::after { width:44%;height:50%; }
+}
