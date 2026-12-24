@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "systemVersion": "2.0",
-  "description": "Coverage-first rollout: assign a broad, place-aware background direction to every hub before detailed refinement. Unassigned entries fall back to the legacy renderer.",
+  "systemVersion": "2.1",
+  "description": "Coverage-first runtime integration: all 600 hubs use their indexed scene family, hub type and broad terrain classification. Unverified local landmarks are withheld until verified; image assets remain independently tracked.",
   "defaults": {
     "fit": "cover",
     "position": "50% 50%",
@@ -203,7 +203,13 @@
       }
     ],
     "priorityRule": "Coverage first; do not finish one hub while the rest remain unassigned.",
-    "assetRule": "Use broad, consistent regional scene families as an interim baseline; never reuse a unique landmark outside its actual locality."
+    "assetRule": "Use broad, consistent regional scene families as an interim baseline; never reuse a unique landmark outside its actual locality.",
+    "runtimeIntegration": {
+      "status": "implemented",
+      "coverageIndex": "data/backgrounds/coverage.json",
+      "landmarkPolicy": "Do not draw city/prefecture-level landmark silhouettes at unrelated hubs; add only verified hub-specific landmarks.",
+      "assetStatus": "No new per-hub image assets are implied by this integration."
+    }
   },
   "coverageIndex": "data/backgrounds/coverage.json",
   "coverageSummary": {
