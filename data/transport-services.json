@@ -19068,14 +19068,9 @@
     },
     "chuo-kanto_out": {
       "serviceIds": [
-        "chuo-kanto-short-out-pref-1",
-        "chuo-kanto-short-out-pref-2",
-        "chuo-kanto-section-01-out",
-        "chuo-kanto-section-02-out-pref-1",
         "chuo-kanto-section-02-out-pref-2",
         "chuo-kanto-section-03-out-pref-1",
         "chuo-kanto-section-03-out-pref-2",
-        "chuo-tokyo-shinjuku-out",
         "chuo-kofu-kobuchizawa-out",
         "chuo-kofu-okaya-out",
         "chuo-kanto-section-02-back-pref-1-mirror",
@@ -25056,10 +25051,8 @@
     },
     "chuo-kanto_back": {
       "serviceIds": [
-        "chuo-kanto-section-01-back",
         "chuo-kanto-section-02-back-pref-1",
         "chuo-kanto-section-03-back-pref-1",
-        "chuo-shinjuku-tokyo-back",
         "chuo-kofu-kobuchizawa-back",
         "chuo-kofu-okaya-back",
         "chuo-kanto-section-02-out-pref-2-mirror",
@@ -25944,9 +25937,7 @@
       "baseIntervalMinutes": 30
     },
     "chuo-shinonoi-direct_out": {
-      "serviceIds": [
-        "chuo-shinonoi-matsumoto-out"
-      ],
+      "serviceIds": [],
       "serviceKinds": [
         "local"
       ],
@@ -25956,9 +25947,7 @@
       "baseIntervalMinutes": 120
     },
     "chuo-shinonoi-direct_back": {
-      "serviceIds": [
-        "chuo-shinonoi-matsumoto-back"
-      ],
+      "serviceIds": [],
       "serviceKinds": [
         "local"
       ],
