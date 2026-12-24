@@ -1018,6 +1018,20 @@ function applyLanguage() {
   translateUiDom(document);
 }
 
+function runWithTravelLoading(kind,label,task){
+ const icons={map:"🗾",timetable:"🚉",transport:"🚆"};
+ const overlay=document.createElement("div");
+ overlay.className="travel-loading-overlay";
+ overlay.setAttribute("role","status");
+ overlay.setAttribute("aria-live","polite");
+ overlay.innerHTML='<div class="travel-loading-card"><div class="travel-loading-scene travel-loading-'+kind+'"><span class="travel-loading-icon">'+(icons[kind]||"🚆")+'</span><span class="travel-loading-track"></span></div><strong>'+escapeGameText(label)+'</strong><span class="travel-loading-dots"><i></i><i></i><i></i></span></div>';
+ document.body.appendChild(overlay);
+ const finish=()=>{overlay.classList.add("is-leaving");window.setTimeout(()=>overlay.remove(),180);};
+ requestAnimationFrame(()=>window.setTimeout(()=>{
+  try{Promise.resolve(task()).finally(finish);}catch(error){finish();console.error("Travel screen loading failed:",error);}
+ },120));
+}
+
 function showSubScreen(content) {
   stopGameEffects();
   titleScreen.hidden = true;
@@ -2112,13 +2126,13 @@ function renderStationScreen(){
  '<div class="station-primary-actions"><button class="game-main-button" id="open-boarding" '+(hasTransportToday?'':'disabled')+'>'+gameIcon("train",19)+' '+'公共交通機関に乗る'+'</button><button class="game-outline-button" id="open-timetable">時刻表</button>'+(state.mode==="flag"?"":'<button class="game-outline-button" id="open-transfer-guide">乗換案内</button>')+'</div>'+
  '<div class="game-action-grid"><button class="game-action-card" id="open-national-disruptions"><strong>全国の運行情報</strong><span>運休・遅延路線を確認</span></button><button class="game-action-card" id="open-passes"><strong>フリーパス</strong><span>乗り放題パスを購入・確認</span></button><button class="game-action-card" id="open-map">'+gameIcon("map",25)+'<strong>全国マップ</strong><span>路線と都市のつながり</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",25)+'<strong>街へ行く</strong><span>'+escapeGameText(s.city)+'を観光する</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",25)+'<strong>旅の記録</strong><span>これまでの旅を確認</span></button><button class="game-action-card" id="open-stamp-rally">'+gameIcon("gift",25)+'<strong>スタンプラリー</strong><span>全国47都道府県のスタンプを集めよう</span></button><button class="game-action-card" id="open-rest">'+gameIcon("heart",25)+'<strong>休憩する</strong><span>拠点で時間を過ごす</span></button><button class="game-action-card" id="open-souvenir-collection">'+gameIcon("gift",25)+'<strong>お土産図鑑</strong><span>集めたお土産を確認</span></button><button class="game-action-card taxi-action-card" id="call-taxi">'+gameIcon("taxi",25)+'<strong>タクシーを呼ぶ</strong><span>50km圏内の拠点へ</span></button></div>');
  $("#stamp-notice-close")?.addEventListener("click",()=>$("#stamp-notice-overlay")?.remove());
- $("#open-boarding").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(()=>renderBoardingScreen()));
+ $("#open-boarding").addEventListener("click",()=>runWithTravelLoading("transport","交通機関を準備しています",()=>Promise.all([transportNodesReady,transportServicesReady]).then(()=>renderBoardingScreen())));
  $("#open-stamp-rally").addEventListener("click",renderStampRally);
- $("#open-national-disruptions")?.addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderNationalTransportDisruptions));
+ $("#open-national-disruptions")?.addEventListener("click",()=>runWithTravelLoading("transport","運行情報を確認しています",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderNationalTransportDisruptions)));
  $("#open-passes").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady,passCatalogReady]).then(renderPassShop));
- $("#open-timetable").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderDetailedTimetable));
+ $("#open-timetable").addEventListener("click",()=>runWithTravelLoading("timetable","時刻表を読み込んでいます",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderDetailedTimetable)));
  $("#open-transfer-guide")?.addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderTransferGuide));
- $("#open-map").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderTransportMapHome));$("#open-national-weather-hero")?.addEventListener("click",()=>{weatherForecastOffset=0;renderNationalWeather();});$("#open-national-weather-name")?.addEventListener("click",()=>{weatherForecastOffset=0;renderNationalWeather();});
+ $("#open-map").addEventListener("click",()=>runWithTravelLoading("map","全国マップを準備しています",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderTransportMapHome)));$("#open-national-weather-hero")?.addEventListener("click",()=>{weatherForecastOffset=0;renderNationalWeather();});$("#open-national-weather-name")?.addEventListener("click",()=>{weatherForecastOffset=0;renderNationalWeather();});
  $("#go-town").addEventListener("click",renderTownScreen);$("#open-mission").addEventListener("click",renderMissionPanel);
  $("#call-taxi").addEventListener("click",renderTaxiScreen);$("#open-rest").addEventListener("click",()=>renderRestScreen("station"));
  $("#open-souvenir-collection").addEventListener("click",()=>renderSouvenirEncyclopedia(renderStationScreen));
