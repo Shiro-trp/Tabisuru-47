@@ -2654,6 +2654,7 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
     ?" L"+(x+bw*.2)+" "+(y+7)+" L"+(x+bw*.2)+" "+(y-12)+" L"+(x+bw*.8)+" "+(y-12)+" L"+(x+bw*.8)+" "+(y+7)
     :mod(seed+i,4)===0?" Q"+(x+bw*.5)+" "+(y-17)+" "+(x+bw)+" "+y:" L"+(x+bw)+" "+(y+5);
    const fill=mod(seed+i*3,4)===0?silhouetteBack:silhouette;
+   buildings.push('<ellipse cx="'+(x+bw/2)+'" cy="352" rx="'+(bw*.58)+'" ry="4" fill="#263a3a" opacity=".16"/>');
    buildings.push('<path d="M'+x+' 350 L'+x+' '+(y+8)+roof+' L'+(x+bw)+' 350Z" fill="'+fill+'" stroke="'+outline+'" stroke-width="2" stroke-linejoin="round"/>');
    if(bw>30)buildings.push('<path d="M'+(x+8)+' '+(y+25)+' h6 v9 h-6z M'+(x+21)+' '+(y+25)+' h6 v9 h-6z M'+(x+8)+' '+(y+45)+' h6 v9 h-6z" fill="'+windowColor+'" opacity="'+(isNight?".8":".42")+'"/>');
   }
@@ -2671,6 +2672,7 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
    if(roofType===0)roof='M'+(x-8)+' '+(y-h)+' L'+(x+w/2)+' '+(y-h-23)+' L'+(x+w+8)+' '+(y-h)+'Z';
    else if(roofType===1)roof='M'+(x-7)+' '+(y-h+2)+' L'+(x+10)+' '+(y-h-15)+' L'+(x+w+6)+' '+(y-h-15)+' L'+(x+w+9)+' '+(y-h+2)+'Z';
    else roof='M'+(x-8)+' '+(y-h)+' Q'+(x+w/2)+' '+(y-h-27)+' '+(x+w+8)+' '+(y-h)+'Z';
+   houses.push('<ellipse cx="'+(x+w/2)+'" cy="352" rx="'+(w*.58)+'" ry="4" fill="#263a3a" opacity=".16"/>');
    houses.push('<path d="M'+x+' '+y+' L'+x+' '+(y-h)+' L'+(x+w)+' '+(y-h)+' L'+(x+w)+' '+(y+30)+' L'+x+' '+(y+30)+'Z" fill="'+silhouetteBack+'" stroke="'+outline+'" stroke-width="2"/><path d="'+roof+'" fill="'+silhouette+'" stroke="'+outline+'" stroke-width="2"/>');
   }
  }
@@ -2713,15 +2715,15 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
  if(isUrban){
   groundMarkup='<path d="M0 350 Q300 350 600 350 Q900 350 1200 350 L1200 420 L0 420Z" fill="'+(isNight?"#829093":"#b5bebd")+'"/><path d="M0 366 H1200 M0 405 H1200" stroke="#e0e3dc" stroke-width="4" opacity=".65"/><path d="M0 386 H1200" stroke="#8c9999" stroke-width="5" stroke-dasharray="28 18" opacity=".58"/>';
  }else if(terrain==="terrain-plain"&&!isCoastalTown){
-  groundMarkup='<path d="M0 350 Q240 330 480 352 Q760 374 1200 344 L1200 420 L0 420Z" fill="'+field+'"/><path d="M0 370 L1200 395 M0 402 L1200 370 M220 350 L180 420 M560 352 L600 420 M920 352 L980 420" stroke="#d4d0b6" stroke-width="4" opacity=".58"/><path d="M0 388 Q300 366 600 390 T1200 382" fill="none" stroke="'+tree+'" stroke-width="3" opacity=".38"/>';
+  groundMarkup='<path d="M0 350 H1200 V420 H0Z" fill="'+field+'"/><path d="M0 370 L1200 395 M0 402 L1200 370 M220 350 L180 420 M560 352 L600 420 M920 352 L980 420" stroke="#d4d0b6" stroke-width="4" opacity=".58"/><path d="M0 388 Q300 366 600 390 T1200 382" fill="none" stroke="'+tree+'" stroke-width="3" opacity=".38"/>';
  }else if(terrain==="terrain-mountain"){
-  groundMarkup='<path d="M0 350 Q250 320 470 353 Q760 380 1200 344 L1200 420 L0 420Z" fill="'+field+'"/><path d="M0 372 Q250 350 470 375 T950 370 T1200 360" fill="none" stroke="'+tree+'" stroke-width="5" opacity=".55"/>';
+  groundMarkup='<path d="M0 350 H1200 V420 H0Z" fill="'+field+'"/><path d="M0 372 Q250 350 470 375 T950 370 T1200 360" fill="none" stroke="'+tree+'" stroke-width="5" opacity=".55"/>';
  }else if(isIsland){
-  groundMarkup='<path d="M0 344 Q300 330 600 348 Q900 360 1200 340 L1200 420 L0 420Z" fill="#a9b39d"/><path d="M0 366 Q210 350 410 372 T820 365 T1200 370" fill="none" stroke="'+tree+'" stroke-width="6" opacity=".48"/>';
+  groundMarkup='<path d="M0 350 H1200 V420 H0Z" fill="#a9b39d"/><path d="M0 366 Q210 350 410 372 T820 365 T1200 370" fill="none" stroke="'+tree+'" stroke-width="6" opacity=".48"/>';
  }else if(isCoast){
-  groundMarkup='<path d="M0 344 Q300 330 600 348 Q900 360 1200 340 L1200 420 L0 420Z" fill="'+(isPort?"#9ba9a8":"#b7b4a4")+'"/>';
+  groundMarkup='<path d="M0 350 H1200 V420 H0Z" fill="'+(isPort?"#9ba9a8":"#b7b4a4")+'"/>';
  }else{
-  groundMarkup='<path d="M0 350 Q250 328 500 352 Q780 377 1200 345 L1200 420 L0 420Z" fill="'+field+'"/><path d="M0 382 Q280 354 560 384 T1200 376" fill="none" stroke="'+tree+'" stroke-width="5" opacity=".42"/>';
+  groundMarkup='<path d="M0 350 H1200 V420 H0Z" fill="'+field+'"/><path d="M0 382 Q280 354 560 384 T1200 376" fill="none" stroke="'+tree+'" stroke-width="5" opacity=".42"/>';
  }
  const treeShapes='<g fill="'+tree+'"><path d="M0 354 Q18 306 38 354 Q54 316 75 354 Q94 300 116 354 L116 420 L0 420Z"/><path d="M1080 354 Q1100 312 1120 354 Q1140 304 1160 354 Q1180 322 1200 354 L1200 420 L1080 420Z"/></g>';
  // 拠点の背景ファミリーに応じて、樹林・田畑・街路・海岸の中景を追加。
@@ -2752,7 +2754,7 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
   return "";
  })();
  const sceneName=label+"・"+(isAirport?"空港":isPort?"港":isStation?"駅":"周辺の風景");
- return '<div class="hub-scene-image hub-scene-new season-'+season+' '+time+'" data-background-group="'+group+'" data-terrain="'+terrain+'" data-art-family="'+escapeGameText(artFamily)+'" data-rural-variant="'+(ruralVariant>=0?String(ruralVariant):"")+'" data-hub-id="'+escapeGameText(String(station?.id||""))+'" data-landmark-type="'+escapeGameText(landmarkType)+'" role="img" aria-label="'+escapeGameText(sceneName)+'"><svg class="hub-landscape-svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hub-sky-'+seed+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+skyTop+'"/><stop offset="1" stop-color="'+skyBottom+'"/></linearGradient></defs><rect width="1200" height="420" fill="url(#hub-sky-'+seed+')"/>'+stars+sun+clouds+terrainMarkup+landmarkBackdrop+sea+buildings.join("")+houses.join("")+landmark+groundMarkup+treeShapes+vegetation+ruralVariantMarkup+ruralDetails+urbanDetails+coastDetails+airport+terminalDetails+stationForeground+portForeground+weatherOverlay+'</svg></div>';
+ return '<div class="hub-scene-image hub-scene-new season-'+season+' '+time+'" data-background-group="'+group+'" data-terrain="'+terrain+'" data-art-family="'+escapeGameText(artFamily)+'" data-rural-variant="'+(ruralVariant>=0?String(ruralVariant):"")+'" data-hub-id="'+escapeGameText(String(station?.id||""))+'" data-landmark-type="'+escapeGameText(landmarkType)+'" role="img" aria-label="'+escapeGameText(sceneName)+'"><svg class="hub-landscape-svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hub-sky-'+seed+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+skyTop+'"/><stop offset="1" stop-color="'+skyBottom+'"/></linearGradient></defs><rect width="1200" height="420" fill="url(#hub-sky-'+seed+')"/>'+stars+sun+clouds+terrainMarkup+landmarkBackdrop+sea+groundMarkup+buildings.join("")+houses.join("")+landmark+treeShapes+vegetation+ruralVariantMarkup+ruralDetails+urbanDetails+coastDetails+airport+terminalDetails+stationForeground+portForeground+weatherOverlay+'</svg></div>';
 }
  
 // SVGの図形をCanvasへラスタライズし、微細な紙・空気感のテクスチャを重ねる。
