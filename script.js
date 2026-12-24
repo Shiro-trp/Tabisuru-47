@@ -3454,7 +3454,7 @@ async function renderNationalWeather(level="national",selectedRegion="",selected
  await transportNodesReady;
  const english=state.language==="en",regionName=WEATHER_REGION_PREFECTURES.find(item=>item.name===selectedRegion),forecastDateKey=addDateDays(gameDateKey(),weatherForecastOffset);
  const title=english?"Weather Map":"全国の天気";
- const forecastDate=new Date(forecastDateKey+"T00:00:00Z"),forecastDateLabel=(forecastDate.getUTCMonth()+1)+"月"+forecastDate.getUTCDate()+"日";
+ const forecastDate=new Date(forecastDateKey+"T00:00:00Z"),forecastDateLabel=english?(forecastDate.getUTCMonth()+1)+"/"+forecastDate.getUTCDate():((forecastDate.getUTCMonth()+1)+"月"+forecastDate.getUTCDate()+"日");
  const dateLine='<div class="weather-map-date"><div class="weather-map-day-tabs" role="group" aria-label="'+(english?"Forecast day":"予報日")+'"><button type="button" class="'+(weatherForecastOffset===0?"is-active":"")+'" data-weather-day="0" aria-pressed="'+(weatherForecastOffset===0)+'">'+(english?"Today":"今日")+'</button><button type="button" class="'+(weatherForecastOffset===1?"is-active":"")+'" data-weather-day="1" aria-pressed="'+(weatherForecastOffset===1)+'">'+(english?"Tomorrow":"明日")+'</button></div><span>'+(english?"Forecast · ":"予報日 · ")+forecastDateLabel+'</span></div>';
  let body='<div class="national-weather-intro weather-map-intro"><span class="game-eyebrow">TABISURU 47 · WEATHER MAP</span><p>'+(english?"Explore weather from Japan-wide regions down to prefectural local areas.":"全国から地方、都道府県、県内の地域へ。地図感覚で天気を確認できます。")+'</p>'+dateLine+'</div>';
  let pageTitle=english?"National Weather":"全国の天気",backAction=renderStationScreen,backLabel=english?"Back to Hub":"拠点に戻る";
