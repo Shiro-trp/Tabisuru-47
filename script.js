@@ -92,18 +92,18 @@ const gameAudio = {
   }
 };
 gameAudio.bgm.loop = true;
-gameAudio.bgm.preload = "auto";
+gameAudio.bgm.preload = "none";
 gameAudio.bgm.volume = audioSettings.bgm;
 gameAudio.titleBgm.loop = true;
-gameAudio.titleBgm.preload = "auto";
+gameAudio.titleBgm.preload = "none";
 gameAudio.titleBgm.volume = audioSettings.bgm;
-gameAudio.gameOver.preload = "auto";
+gameAudio.gameOver.preload = "none";
 gameAudio.gameOver.volume = audioSettings.se;
-gameAudio.gameClear.preload = "auto";
+gameAudio.gameClear.preload = "none";
 gameAudio.gameClear.volume = audioSettings.se;
-gameAudio.missionClear.preload = "auto";
+gameAudio.missionClear.preload = "none";
 gameAudio.missionClear.volume = audioSettings.se;
-gameAudio.click.preload = "auto";
+gameAudio.click.preload = "none";
 let bgmStarted = false;
 let titleBgmStarted = false;
 
@@ -179,7 +179,7 @@ function playGameEffect(name) {
   effect.pause();
   effect.currentTime = 0;
   effect.volume = audioSettings.se * (name === "click" ? 0.5 : 1);
-  effect.preload = "auto";
+  effect.preload = "none";
   // 精算音は画面遷移後も最後まで再生するため、画面切替時の停止対象から除外する。
   if (name !== "settlement" && name !== "click") activeGameEffects.add(effect);
   effect.onended = () => { if (name !== "click") activeGameEffects.delete(effect); };
