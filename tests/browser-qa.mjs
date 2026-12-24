@@ -36,7 +36,7 @@ async function runSession(browser, config) {
   const context = await browser.newContext({
     viewport: config.viewport,
     deviceScaleFactor: 1,
-    reducedMotion: "reduce",
+    reducedMotion: "no-preference",
     serviceWorkers: "block",
   });
   const page = await context.newPage();
@@ -106,6 +106,10 @@ async function runSession(browser, config) {
   }
 
   try {
+    // Load the real app stylesheet before inspecting weather CSS; about:blank has no app styles.
+    await page.goto(baseURL, { waitUntil: "domcontentloaded", timeout: 30000 });
+    await page.locator("#title-screen").waitFor({ state: "visible", timeout: 15000 });
+
     await step("雨・雪の不均一な降り方", async () => {
       const result = await page.evaluate(() => {
         const scene = document.createElement("div");
