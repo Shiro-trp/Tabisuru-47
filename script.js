@@ -2516,19 +2516,8 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
  }else{
   terrainMarkup='<path d="M0 296 Q115 225 250 282 Q390 214 530 278 Q665 226 805 284 Q940 214 1080 274 Q1140 252 1200 278 L1200 370 L0 370Z" fill="'+far+'"/><path d="M0 334 Q170 292 330 330 Q510 292 680 333 Q880 286 1040 330 Q1120 309 1200 329 L1200 380 L0 380Z" fill="'+mountain+'"/>';
  }
- const landmarkClass=getHubLandmarkClass(station);
- const landmarkShapeByClass={
-  "landmark-tokyo-station":"station","landmark-tokyo-tower":"tower","landmark-skytree":"tower","landmark-kaminarimon":"temple","landmark-fuji":"mountain",
-  "landmark-sapporo":"tower","landmark-aomori":"bridge","landmark-iwate":"mountain","landmark-sendai":"tower","landmark-akita":"oldtown","landmark-yamagata":"temple","landmark-fukushima":"castle",
-  "landmark-ibaraki":"oldtown","landmark-tochigi":"shrine","landmark-gunma":"steam","landmark-saitama":"tower","landmark-chiba":"tower","landmark-yokohama":"port",
-  "landmark-niigata":"bridge","landmark-nagaoka":"bridge","landmark-toyama":"mountain","landmark-kanazawa":"castle","landmark-fukui":"cliffs","landmark-matsumoto":"castle","landmark-gifu":"gassho",
-  "landmark-shizuoka":"coast","landmark-aichi":"castle","landmark-mie":"bridge","landmark-shiga":"castle","landmark-kyoto":"pagoda","landmark-osaka":"castle","landmark-kobe":"port","landmark-hyogo":"castle",
-  "landmark-nara":"temple","landmark-wakayama":"temple","landmark-tottori":"dunes","landmark-shimane":"shrine","landmark-okayama":"oldtown","landmark-hiroshima":"torii","landmark-yamaguchi":"bridge",
-  "landmark-tokushima":"whirlpool","landmark-kagawa":"castle","landmark-ehime":"castle","landmark-kochi":"castle","landmark-fukuoka":"tower","landmark-saga":"tower","landmark-nagasaki":"port",
-  "landmark-kumamoto":"castle","landmark-oita":"steam","landmark-miyazaki":"gorge","landmark-kagoshima":"volcano","landmark-naha":"castle"
- };
- const fallbackShape={"北海道":"tower","青森県":"bridge","岩手県":"mountain","宮城県":"islands","秋田県":"oldtown","山形県":"temple","福島県":"castle","茨城県":"oldtown","栃木県":"shrine","群馬県":"steam","埼玉県":"tower","千葉県":"temple","東京都":"station","神奈川県":"buddha","新潟県":"bridge","富山県":"mountain","石川県":"castle","福井県":"cliffs","山梨県":"mountain","長野県":"castle","岐阜県":"gassho","静岡県":"coast","愛知県":"castle","三重県":"bridge","滋賀県":"castle","京都府":"sandbar","大阪府":"castle","兵庫県":"castle","奈良県":"temple","和歌山県":"temple","鳥取県":"dunes","島根県":"shrine","岡山県":"oldtown","広島県":"torii","山口県":"bridge","徳島県":"whirlpool","香川県":"castle","愛媛県":"castle","高知県":"castle","福岡県":"station","佐賀県":"tower","長崎県":"port","熊本県":"castle","大分県":"steam","宮崎県":"gorge","鹿児島県":"volcano","沖縄県":"castle"};
- // First-pass nationwide scenes intentionally omit unverified city/prefecture landmarks.\n const landmarkType="";
+ // First-pass nationwide scenes intentionally omit unverified city/prefecture landmarks.
+ const landmarkType="";
  const landmark=landmarkType?'<g transform="translate('+(760+mod(seed,150))+' 142) scale(1.12 1.12)" opacity=".96">'+getHubLandmarkArtwork(landmarkType,silhouette,"#b9c9c8")+'</g>':"";
  const label=localScene?.label||station?.name||"日本の旅先";
  const stars=isNight?Array.from({length:28},(_,i)=>{const x=mod(seed*13+i*97,1180),y=18+mod(seed*7+i*41,145);return '<circle cx="'+x+'" cy="'+y+'" r="'+(i%5===0?2:1.2)+'" fill="#f0f3ed" opacity=".72"/>';}).join(""):"";
