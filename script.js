@@ -2311,9 +2311,9 @@ function getHubScenerySvg(station){
   scenery+='<path d="M0 340 Q300 325 600 338 T1200 328V420H0Z" fill="'+(tokyo?"#52666b":osaka?"#5d706f":"#647d78")+'"/>';
   if(local||(!tokyo&&!osaka&&!metro)){
    scenery+='<path d="M0 310Q180 285 360 310T720 302T1200 310V365H0Z" fill="#8b9a8d" opacity=".8"/>';
-   for(let i=0;i<5;i++){const hx=35+i*245+(seed%33),hy=318+(i%2)*8;scenery+='<path d="M'+hx+' '+hy+'v-34h48v34" fill="#a99a7e"/><path d="M'+(hx-5)+' '+(hy-34)+'l29 -20 29 20Z" fill="#756e62"/>';}
+   for(let i=0;i<5;i++){const hx=35+i*245+(seed%33),hy=318+(i%2)*8;const wall="#b7aa91",roof=i%2?"#655b52":"#75685c";scenery+='<g><rect x="'+hx+'" y="'+(hy-32)+'" width="58" height="32" fill="'+wall+'" stroke="#625d53" stroke-width="2"/><path d="M'+(hx-7)+' '+(hy-32)+'L'+(hx+29)+' '+(hy-56)+'L'+(hx+65)+' '+(hy-32)+'Z" fill="'+roof+'" stroke="#514c45" stroke-width="3" stroke-linejoin="round"/><path d="M'+(hx+7)+' '+(hy-20)+'h10v20H'+(hx+7)+'Z" fill="#746653"/><rect x="'+(hx+34)+'" y="'+(hy-23)+'" width="12" height="10" fill="#d5e3df" stroke="#6b665b" stroke-width="1.5"/></g>';}
   }
-  if(coast)scenery+='<path d="M0 302Q240 288 470 305T900 294T1200 300V420H0Z" fill="#5596a5"/>';
+  if(coast)scenery+='<path d="M0 346Q240 326 470 344T900 334T1200 340V420H0Z" fill="#43899a"/><path d="M0 356Q240 337 470 354T900 344T1200 350" fill="none" stroke="#c8e1dc" stroke-width="5" opacity=".8"/><path d="M120 333l150 -8 42 18H95Z" fill="#8c9a88"/><path d="M780 338l180 -12 55 16H750Z" fill="#819487"/><path d="M210 372h210M830 384h170" stroke="#d5e5df" stroke-width="3" opacity=".55"/>';
   if(tokyo)scenery+='<path d="M1015 292 1030 225 1040 125 1050 225 1065 292Z" fill="#d9d5c3" stroke="#8d7765" stroke-width="4"/>';
   if(osaka)scenery+='<g><path d="M1005 292v-42h18v-22h44v22h18v42Z" fill="#e8e2d1" stroke="#59656a" stroke-width="3"/><path d="M1018 250l27 -18 27 18M1025 228l20 -17 20 17" fill="none" stroke="#59656a" stroke-width="4"/></g>';
   if(landmark==="landmark-nagaoka")scenery+='<g fill="none" stroke="#e7c18a" stroke-width="4"><circle cx="1010" cy="135" r="34"/><circle cx="1080" cy="180" r="22"/></g>';
@@ -2336,7 +2336,7 @@ function getHubScenerySvg(station){
   scenery+='<path d="M0 330Q250 290 500 330T950 315T1200 320V420H0Z" fill="'+ground+'"/>';
  }
  if(!urban&&landmark==="landmark-fuji")scenery+='<path d="M555 330 765 72 830 145 900 72 1115 330Z" fill="#718d87"/><path d="M765 72 798 124 827 111 850 144 900 72 875 154 845 134 815 160 790 132Z" fill="#f2f0e7"/>';
- scenery+=getHubLandmarkSvg(landmark);
+ if(landmark){scenery+='<ellipse cx="990" cy="244" rx="170" ry="112" fill="#f2e5c5" opacity=".13"/>';scenery+='<g class="hub-landmark-feature" transform="translate(-150 -25) scale(1.15)">'+getHubLandmarkSvg(landmark)+'</g>';}
  if(!urban&&season==="春"&&(plain||cls.includes("terrain-rolling"))){
   for(let i=0;i<9;i++){const x=70+i*135+(seed%31),y=290+(i%3)*13;scenery+='<g fill="#e8b8c7" opacity=".9"><circle cx="'+x+'" cy="'+y+'" r="13"/><circle cx="'+(x+10)+'" cy="'+(y-8)+'" r="10"/></g><path d="M'+x+' '+(y+8)+'v35" stroke="#6c795d" stroke-width="5"/>';}
  }else if(!urban&&season==="秋"&&(plain||cls.includes("terrain-rolling"))){
@@ -2350,7 +2350,8 @@ function getHubScenerySvg(station){
   ?'<circle cx="'+sunX+'" cy="95" r="27" fill="#e6edf4"/><g fill="#fff" opacity=".8"><circle cx="170" cy="62" r="2"/><circle cx="350" cy="105" r="2"/><circle cx="720" cy="52" r="2"/><circle cx="1080" cy="80" r="2"/></g>'
   :'<circle cx="'+sunX+'" cy="'+sunY+'" r="'+(dawn||dusk?34:42)+'" fill="'+(dusk?"#f2a078":dawn?"#f6d1a4":"#f8e7b6")+'" opacity=".95"/>';
  const shade=night?".32":dusk?".10":".02";
- return '<svg class="station-scenery-svg" data-season="'+season+'" data-time="'+time+'" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+(urban?"市街地":coast?"海辺":mountain?"山間部":plain?"平野":"郊外")+'の風景"><defs><linearGradient id="sceneSky" x2="0" y2="1"><stop stop-color="'+sky+'"/><stop offset="1" stop-color="'+(night?"#53677a":dusk?"#e7b18e":colors[1])+'"/></linearGradient></defs><rect width="1200" height="420" fill="url(#sceneSky)"/>'+skyObjects+scenery+'<path d="M0 365 1200 345V420H0Z" fill="#4a5551"/><path d="M0 374 1200 354" stroke="#c6c1a9" stroke-width="7"/><path d="M0 394 1200 374" stroke="#222d2c" stroke-width="12"/><path d="M0 402 1200 382" stroke="#8d9186" stroke-width="3"/><rect width="1200" height="420" fill="'+(night?"#07152c":dusk?"#e16f52":dawn?"#f0a978":"#fff")+'" opacity="'+shade+'"/></svg>';
+ const foreground=coast?'<path d="M0 394Q260 378 520 395T1040 388T1200 390V420H0Z" fill="#315f69"/><path d="M0 397Q260 382 520 398T1040 391T1200 393" stroke="#b9d7d2" stroke-width="4" fill="none"/><path d="M0 412H1200" stroke="#d3c9ad" stroke-width="8"/>':'<path d="M0 365 1200 345V420H0Z" fill="#4a5551"/><path d="M0 374 1200 354" stroke="#c6c1a9" stroke-width="7"/><path d="M0 394 1200 374" stroke="#222d2c" stroke-width="12"/><path d="M0 402 1200 382" stroke="#8d9186" stroke-width="3"/>';
+ return '<svg class="station-scenery-svg" data-season="'+season+'" data-time="'+time+'" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+(urban?(coast?"港町":"市街地"):coast?"海辺":mountain?"山間部":plain?"平野":"郊外")+'の風景"><defs><linearGradient id="sceneSky" x2="0" y2="1"><stop stop-color="'+sky+'"/><stop offset="1" stop-color="'+(night?"#53677a":dusk?"#e7b18e":colors[1])+'"/></linearGradient></defs><rect width="1200" height="420" fill="url(#sceneSky)"/>'+skyObjects+scenery+foreground+'<rect width="1200" height="420" fill="'+(night?"#07152c":dusk?"#e16f52":dawn?"#f0a978":"#fff")+'" opacity="'+shade+'"/></svg>';
 }
 
 function renderStationScreen(){
