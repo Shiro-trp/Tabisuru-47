@@ -284,6 +284,12 @@
     ],
     "unverifiedCityOrPrefectureLandmarkSilhouettes": "disabled",
     "imageAssetCount": 0,
-    "note": "All hubs now consume the broad first-pass scene family, scale and terrain metadata in the legacy-safe renderer. This is a functional coverage implementation, not completion of 600 individually illustrated image assets."
+    "note": "All hubs now consume the broad first-pass scene family, scale and terrain metadata in the legacy-safe renderer. This is a functional coverage implementation, not completion of 600 individually illustrated image assets.",
+    "islandSceneTreatment": {
+      "status": "implemented",
+      "coverageFamily": "island-landscape / island-town-and-coast / island-ferry-harbor",
+      "rendererClass": "terrain-island",
+      "behavior": "Separate island ridgelines and island ground treatment; coastal water remains layered independently."
+    }
   }
 }
