@@ -2586,13 +2586,28 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
   const isRuralIllustration=/rural-station-landscape|mountain-valley-settlement|regional-town-or-landscape/.test(illustrationFamily);
   const ruralVariant=isRuralIllustration?illustrationSeed%4:-1;
   const localLandmarkType=getHubLocalLandmarkType(station);
-  const landmarkBaseY=/major-city/.test(illustrationFamily)?304:/regional-city/.test(illustrationFamily)?312:/regional-town|suburban/.test(illustrationFamily)?310:/port|harbor/.test(illustrationFamily)?365:/coastal|island/.test(illustrationFamily)?306:/mountain-valley/.test(illustrationFamily)?326:330;
-  const landmarkScale=/tokyo-station-tower/.test(localLandmarkType)?1.02:/mountain|gorge|volcano|cliffs/.test(localLandmarkType)?1.08:1;
-  const landmarkX=/bridge|river/.test(localLandmarkType)?690:770;
-  const landmarkY=landmarkBaseY-176*landmarkScale;
-  const landmarkOverlay=localLandmarkType
-   ?'<g data-landmark-overlay="'+escapeGameText(localLandmarkType)+'"><ellipse cx="'+(landmarkX+90*landmarkScale)+'" cy="'+(landmarkBaseY+3)+'" rx="'+(94*landmarkScale)+'" ry="5" fill="#263d3d" opacity=".2"/><g transform="translate('+landmarkX+' '+landmarkY+') scale('+landmarkScale+')" fill="#596f70" stroke="#435b5e" stroke-width="1.5" stroke-linejoin="round" opacity=".92">'+getHubLandmarkArtwork(localLandmarkType,"#71888a","#c5d4cf")+'</g></g>'
-   :"";
+  // ランドマークは遠景（山・タワー等）と近景（橋・川・建造物）で縮尺・地面位置・描画層を分離する。
+  const landmarkFarTypes=new Set(["mountain","tower","mountain-range","fuji","volcano","cliffs","islands","gorge","sandbar","dunes","whirlpool","hakodate-mountain-view","sapporo-tv-tower","yokohama-landmark-tower"]);
+  let landmarkFarMarkup="",landmarkNearMarkup="",landmarkDepth="";
+  if(localLandmarkType==="tokyo-station-tower"){
+   landmarkDepth="mixed";
+   landmarkFarMarkup='<g data-landmark-overlay="'+localLandmarkType+'" data-landmark-depth="far" transform="translate(930 160) scale(.62)" opacity=".92">'+getHubLandmarkArtwork("tower","#71888a","#c5d4cf")+'</g>';
+   landmarkNearMarkup='<g data-landmark-overlay="'+localLandmarkType+'" data-landmark-depth="near" transform="translate(575 205) scale(1.05)" opacity=".96">'+getHubLandmarkArtwork("tokyo-station","#596f70","#c5d4cf")+'</g>';
+  }else if(localLandmarkType==="shinano-river-hills"){
+   landmarkDepth="mixed";
+   landmarkFarMarkup='<g data-landmark-overlay="'+localLandmarkType+'" data-landmark-depth="far" transform="translate(515 105) scale(.95)" opacity=".88">'+getHubLandmarkArtwork("mountain-range","#71888a","#c5d4cf")+'</g>';
+   landmarkNearMarkup='<g data-landmark-overlay="'+localLandmarkType+'" data-landmark-depth="near"><path d="M0 333 C170 310 300 354 465 333 S790 310 960 337 S1090 350 1200 326 L1200 400 H0Z" fill="#719da8" opacity=".82"/><path d="M0 337 C170 314 300 358 465 337 S790 314 960 341 S1090 354 1200 330" fill="none" stroke="#d5e4df" stroke-width="4" opacity=".78"/></g>';
+  }else if(localLandmarkType){
+   const isFar=landmarkFarTypes.has(localLandmarkType);
+   landmarkDepth=isFar?"far":"near";
+   const scale=isFar?(["sapporo-tv-tower","yokohama-landmark-tower"].includes(localLandmarkType) ? 0.68 : 0.82):(["bridge-bandai","bridge-aomori","bridge-suspension","bridge-wooden"].includes(localLandmarkType)?1.42:1.18);
+   const x=isFar?760:(localLandmarkType.startsWith("bridge-")?610:735);
+   const baseY=isFar?292:392;
+   const y=baseY-176*scale;
+   const artwork='<g data-landmark-overlay="'+escapeGameText(localLandmarkType)+'" data-landmark-depth="'+landmarkDepth+'"><ellipse cx="'+(x+90*scale)+'" cy="'+(baseY+2)+'" rx="'+(94*scale)+'" ry="'+(5*scale)+'" fill="#263d3d" opacity="'+(isFar?".10":".22")+'"/><g transform="translate('+x+' '+y+') scale('+scale+')" fill="#596f70" stroke="#435b5e" stroke-width="1.5" stroke-linejoin="round" opacity="'+(isFar?".82":".96")+'">'+getHubLandmarkArtwork(localLandmarkType,"#71888a","#c5d4cf")+'</g></g>';
+   if(isFar)landmarkFarMarkup=artwork;else landmarkNearMarkup=artwork;
+  }
+  const landmarkLayerMarkup=(markup,depth)=>markup?'<svg class="hub-illustration-landmark-layer landmark-'+depth+'" data-landmark-layer="'+depth+'" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+markup+'</svg>':"";
   const ruralOverlay=ruralVariant===0
    ?'<g fill="none" stroke="#d5c89e" stroke-width="3" opacity=".62"><path d="M30 316 Q250 292 470 316 T910 315 T1190 305 M0 345 Q230 320 460 346 T920 344 T1200 334"/><path d="M170 310 L145 390 M420 310 L445 390 M730 310 L705 390 M1010 305 L1040 390" stroke-width="2"/></g>'
    :ruralVariant===1
@@ -2600,11 +2615,12 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
     :ruralVariant===2
      ?'<g transform="translate(860 270)" stroke="#435b4d" stroke-width="3" stroke-linejoin="round"><path d="M0 36 L62 0 L124 36 V82 H0Z" fill="#718b75"/><path d="M-9 38 L62 -8 L133 38" fill="none" stroke="#4b6554" stroke-width="9"/><path d="M52 51 H72 V82 H52Z" fill="#d6c9a6"/><path d="M16 48 H34 V64 H16Z M90 48 H108 V64 H90Z" fill="#d6e0d5"/></g>'
      :'<g fill="none" stroke="#6e9eaa" stroke-linecap="round" opacity=".72"><path d="M0 350 C190 330 310 371 500 350 S850 330 1200 360" stroke-width="22"/><path d="M0 345 C190 325 310 366 500 345 S850 325 1200 355" stroke="#d7e7df" stroke-width="3"/></g>';
-  const illustrationOverlay=(landmarkOverlay||ruralOverlay)
-   ?'<svg class="hub-illustration-overlay" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+ruralOverlay+landmarkOverlay+'</svg>'
+  const illustrationOverlay=ruralOverlay
+   ?'<svg class="hub-illustration-overlay" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+ruralOverlay+'</svg>'
    :"";
+  const landmarkLayerOverlays=landmarkLayerMarkup(landmarkFarMarkup,"far")+landmarkLayerMarkup(landmarkNearMarkup,"near");
   const stationTrackOverlay=String(station?.type||"")==="station"?'<div class="hub-illustration-rail" aria-hidden="true"></div>':"";
-  return '<div class="hub-scene-image hub-scene-illustrated season-'+season+' '+time+'" data-weather="'+escapeGameText(weather)+'" data-hub-id="'+escapeGameText(hubId)+'" data-art-family="'+escapeGameText(illustrationFamily)+'" data-rural-variant="'+(ruralVariant>=0?String(ruralVariant):"")+'" data-landmark-type="'+escapeGameText(localLandmarkType)+'" data-background-asset="'+escapeGameText(illustrationAsset)+'" role="img" aria-label="'+escapeGameText(label)+'の風景" style="--hub-art:url('+illustrationAsset+');--hub-focus-x:'+focusX+'%;--hub-focus-y:'+focusY+'%"><div class="hub-illustration-art"></div>'+illustrationOverlay+'<div class="hub-illustration-atmosphere" aria-hidden="true"></div><div class="hub-illustration-weather" aria-hidden="true"></div>'+stationTrackOverlay+'</div>';
+  return '<div class="hub-scene-image hub-scene-illustrated season-'+season+' '+time+'" data-weather="'+escapeGameText(weather)+'" data-hub-id="'+escapeGameText(hubId)+'" data-art-family="'+escapeGameText(illustrationFamily)+'" data-rural-variant="'+(ruralVariant>=0?String(ruralVariant):"")+'" data-landmark-type="'+escapeGameText(localLandmarkType)+'" data-landmark-depth="'+escapeGameText(landmarkDepth)+'" data-background-asset="'+escapeGameText(illustrationAsset)+'" role="img" aria-label="'+escapeGameText(label)+'の風景" style="--hub-art:url('+illustrationAsset+');--hub-focus-x:'+focusX+'%;--hub-focus-y:'+focusY+'%"><div class="hub-illustration-art"></div>'+illustrationOverlay+landmarkLayerOverlays+'<div class="hub-illustration-atmosphere" aria-hidden="true"></div><div class="hub-illustration-weather" aria-hidden="true"></div>'+stationTrackOverlay+'</div>';
  }
  const hubType=String(station?.type||""),isAirport=hubType==="airport"||hubType.includes("空港")||group==="airport",isPort=hubType==="port"||hubType.includes("港")||group==="port",isStation=hubType==="station";
  const coverageEntry=getHubCoverageEntry(station);
