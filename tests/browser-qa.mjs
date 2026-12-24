@@ -118,7 +118,7 @@ async function runSession(browser, config) {
           scene.className = "hub-scene-illustrated";
           scene.dataset.weather = kind;
           const style = getComputedStyle(weather);
-          return {kind, images: style.backgroundImage, size: style.backgroundSize, animation: style.animationName};
+          return {kind, images: style.backgroundImage, size: style.backgroundSize, animation: style.animationName, duration: style.animationDuration, opacity: style.opacity};
         });
         scene.remove();
         return styles;
@@ -126,8 +126,9 @@ async function runSession(browser, config) {
       if (result.some(item => item.images === "none" || item.animation === "none")) {
         throw new Error("雨雪の複数レイヤーまたは動きが不足しています: " + JSON.stringify(result));
       }
-      if (result[0].images === result[1].images || result[2].images === result[3].images) {
-        throw new Error("通常と強い雨雪の表現に差がありません");
+      if (result[0].duration === result[1].duration || result[2].duration === result[3].duration ||
+          Number(result[0].opacity) >= Number(result[1].opacity) || Number(result[2].opacity) >= Number(result[3].opacity)) {
+        throw new Error("通常と強い雨雪の密度・速度に差がありません");
       }
     });
 
