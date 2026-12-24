@@ -603,11 +603,11 @@
         {
           "id": "stay-1rgngcq",
           "name": "新発田市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -722,11 +722,11 @@
         {
           "id": "stay-skw037",
           "name": "村上市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -871,11 +871,11 @@
         {
           "id": "stay-18o0e3k",
           "name": "三条市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -1134,11 +1134,11 @@
         {
           "id": "stay-1kgfqx9",
           "name": "弥彦村の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -1453,11 +1453,11 @@
         {
           "id": "stay-107v4tf",
           "name": "柏崎市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -1566,11 +1566,11 @@
         {
           "id": "stay-nkqdqw",
           "name": "魚沼市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -1848,11 +1848,11 @@
         {
           "id": "stay-5w177z",
           "name": "十日町市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -2238,11 +2238,11 @@
         {
           "id": "stay-153q5k1",
           "name": "妙高市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -2654,11 +2654,11 @@
         {
           "id": "stay-vlp7cw",
           "name": "新潟市東区の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -2767,11 +2767,11 @@
         {
           "id": "stay-1n16a32",
           "name": "新潟市中央区の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -2880,11 +2880,11 @@
         {
           "id": "stay-12sjd4d",
           "name": "佐渡市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -2993,11 +2993,11 @@
         {
           "id": "stay-1h3d2fk",
           "name": "佐渡市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -3106,11 +3106,11 @@
         {
           "id": "stay-qpuz2e",
           "name": "上越市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -3272,11 +3272,11 @@
         {
           "id": "stay-1a0kcz7",
           "name": "函館市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -3521,11 +3521,11 @@
         {
           "id": "stay-4h6jnr",
           "name": "長万部町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -3650,11 +3650,11 @@
         {
           "id": "stay-1sp5net",
           "name": "ニセコ町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -3801,11 +3801,11 @@
         {
           "id": "stay-t2l01f",
           "name": "小樽市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -4150,11 +4150,11 @@
         {
           "id": "stay-pow27a",
           "name": "登別市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -4263,11 +4263,11 @@
         {
           "id": "stay-suow4s",
           "name": "室蘭市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -4500,11 +4500,11 @@
         {
           "id": "stay-zcr42z",
           "name": "千歳市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -4613,11 +4613,11 @@
         {
           "id": "stay-1earu49",
           "name": "千歳市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -4726,11 +4726,11 @@
         {
           "id": "stay-nfl4ae",
           "name": "夕張市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -4839,11 +4839,11 @@
         {
           "id": "stay-19h42jz",
           "name": "新得町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -4952,11 +4952,11 @@
         {
           "id": "stay-1u88i2u",
           "name": "帯広市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -5083,11 +5083,11 @@
         {
           "id": "stay-olbh6l",
           "name": "釧路市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -5196,11 +5196,11 @@
         {
           "id": "stay-1aptssw",
           "name": "厚岸町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -5309,11 +5309,11 @@
         {
           "id": "stay-agdfvk",
           "name": "根室市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -5561,11 +5561,11 @@
         {
           "id": "stay-7okaom",
           "name": "名寄市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -5674,11 +5674,11 @@
         {
           "id": "stay-1nmoo7h",
           "name": "稚内市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -5787,11 +5787,11 @@
         {
           "id": "stay-1dl23ja",
           "name": "遠軽町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -5900,11 +5900,11 @@
         {
           "id": "stay-936t9b",
           "name": "北見市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -6042,11 +6042,11 @@
         {
           "id": "stay-1ijcahf",
           "name": "網走市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -6155,11 +6155,11 @@
         {
           "id": "stay-1hyd0ph",
           "name": "美瑛町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -6268,11 +6268,11 @@
         {
           "id": "stay-1gz8get",
           "name": "富良野市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -6381,11 +6381,11 @@
         {
           "id": "stay-ga2bnq",
           "name": "弟子屈町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -6494,11 +6494,11 @@
         {
           "id": "stay-flgv6o",
           "name": "斜里町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -6607,11 +6607,11 @@
         {
           "id": "stay-1r0qaey",
           "name": "むかわ町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -6720,11 +6720,11 @@
         {
           "id": "stay-1iuhjdu",
           "name": "釧路市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -6833,11 +6833,11 @@
         {
           "id": "stay-16g7rlc",
           "name": "稚内市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -6946,11 +6946,11 @@
         {
           "id": "stay-9jya3i",
           "name": "小樽市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -7059,11 +7059,11 @@
         {
           "id": "stay-1n20kbi",
           "name": "函館市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -7172,11 +7172,11 @@
         {
           "id": "stay-1syf2nb",
           "name": "室蘭市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -7285,11 +7285,11 @@
         {
           "id": "stay-wpelwn",
           "name": "苫小牧市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -8375,11 +8375,11 @@
         {
           "id": "stay-783vtc",
           "name": "弘前市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -8633,11 +8633,11 @@
         {
           "id": "stay-1wapcdn",
           "name": "野辺地町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -8746,11 +8746,11 @@
         {
           "id": "stay-1nhi6um",
           "name": "青森市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -8879,11 +8879,11 @@
         {
           "id": "stay-87b0ry",
           "name": "大間町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -8992,11 +8992,11 @@
         {
           "id": "stay-1pq7cj2",
           "name": "八戸市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -9105,11 +9105,11 @@
         {
           "id": "stay-1gc540w",
           "name": "青森市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -9636,11 +9636,11 @@
         {
           "id": "stay-1pukcus",
           "name": "花巻市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -9749,11 +9749,11 @@
         {
           "id": "stay-16m42zy",
           "name": "宮古市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -9874,11 +9874,11 @@
         {
           "id": "stay-11i5o77",
           "name": "釜石市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -10435,11 +10435,11 @@
         {
           "id": "stay-1ecaou7",
           "name": "仙台市・塩竈市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -10548,11 +10548,11 @@
         {
           "id": "stay-m2kgsj",
           "name": "名取市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -11005,11 +11005,11 @@
         {
           "id": "stay-1fz2szv",
           "name": "横手市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -11118,11 +11118,11 @@
         {
           "id": "stay-1orbcvh",
           "name": "秋田市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -11598,11 +11598,11 @@
         {
           "id": "stay-jx0159",
           "name": "酒田市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -11759,11 +11759,11 @@
         {
           "id": "stay-15rc09e",
           "name": "鶴岡市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -12164,11 +12164,11 @@
         {
           "id": "stay-nhij27",
           "name": "会津若松市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -12307,11 +12307,11 @@
         {
           "id": "stay-fjcdp7",
           "name": "いわき市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -12841,11 +12841,11 @@
         {
           "id": "stay-1lzoq51",
           "name": "水戸市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -12984,11 +12984,11 @@
         {
           "id": "stay-xdbi79",
           "name": "つくば市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -13306,11 +13306,11 @@
         {
           "id": "stay-1liwn9m",
           "name": "日光市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -13433,11 +13433,11 @@
         {
           "id": "stay-7lew62",
           "name": "前橋市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -13897,11 +13897,11 @@
         {
           "id": "stay-baeq39",
           "name": "川越市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -14172,11 +14172,11 @@
         {
           "id": "stay-nalcx1",
           "name": "成田市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -14954,11 +14954,11 @@
         {
           "id": "stay-bwtj5b",
           "name": "八王子市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -15568,11 +15568,11 @@
         {
           "id": "stay-gvbxs9",
           "name": "甲府市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -15726,11 +15726,11 @@
         {
           "id": "stay-1vzrpcf",
           "name": "松本市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -16207,11 +16207,11 @@
         {
           "id": "stay-1lie7of",
           "name": "岐阜市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -16368,11 +16368,11 @@
         {
           "id": "stay-14sqn4h",
           "name": "高山市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -17471,11 +17471,11 @@
         {
           "id": "stay-1tgekee",
           "name": "津市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -17658,11 +17658,11 @@
         {
           "id": "stay-16kfvqj",
           "name": "伊勢市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -17845,11 +17845,11 @@
         {
           "id": "stay-1dd1ecd",
           "name": "大津市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -18975,11 +18975,11 @@
         {
           "id": "stay-sqjwug",
           "name": "奈良市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -19156,11 +19156,11 @@
         {
           "id": "stay-1yilkqc",
           "name": "和歌山市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -19735,11 +19735,11 @@
         {
           "id": "stay-5emn5o",
           "name": "豊岡市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -20001,11 +20001,11 @@
         {
           "id": "stay-u25rkj",
           "name": "鳥取市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -20126,11 +20126,11 @@
         {
           "id": "stay-1tprt1d",
           "name": "米子市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -20319,11 +20319,11 @@
         {
           "id": "stay-195lioz",
           "name": "松江市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -20553,11 +20553,11 @@
         {
           "id": "stay-tgppc0",
           "name": "出雲市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -20958,11 +20958,11 @@
         {
           "id": "stay-1pmydh1",
           "name": "倉敷市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -21440,11 +21440,11 @@
         {
           "id": "stay-1fe22k5",
           "name": "下関市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -22063,11 +22063,11 @@
         {
           "id": "stay-1a67883",
           "name": "丸亀市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -22241,11 +22241,11 @@
         {
           "id": "stay-nvxji8",
           "name": "松山市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -22366,11 +22366,11 @@
         {
           "id": "stay-pcfszq",
           "name": "宇和島市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -22544,11 +22544,11 @@
         {
           "id": "stay-1rq9ltq",
           "name": "高知市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -23286,11 +23286,11 @@
         {
           "id": "stay-1pq9a2k",
           "name": "佐賀市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -23672,11 +23672,11 @@
         {
           "id": "stay-d4h0up",
           "name": "佐世保市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -24150,11 +24150,11 @@
         {
           "id": "stay-f28aal",
           "name": "阿蘇市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -24307,11 +24307,11 @@
         {
           "id": "stay-1t7s6gd",
           "name": "大分市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -24467,11 +24467,11 @@
         {
           "id": "stay-5nmwmu",
           "name": "別府市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -24770,11 +24770,11 @@
         {
           "id": "stay-1mgsl4n",
           "name": "宮崎市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -25247,11 +25247,11 @@
         {
           "id": "stay-1auvhx0",
           "name": "指宿市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -25498,11 +25498,11 @@
         {
           "id": "stay-1ixznrf",
           "name": "那覇市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -25641,11 +25641,11 @@
         {
           "id": "stay-1blktuy",
           "name": "成田市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -25754,11 +25754,11 @@
         {
           "id": "stay-lrta38",
           "name": "大田区の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -25867,11 +25867,11 @@
         {
           "id": "stay-106rr9g",
           "name": "横浜市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -26326,11 +26326,11 @@
         {
           "id": "stay-35c8do",
           "name": "常滑市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -26767,11 +26767,11 @@
         {
           "id": "stay-vkl5wg",
           "name": "泉佐野市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -26880,11 +26880,11 @@
         {
           "id": "stay-lkyg4o",
           "name": "大阪市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -27518,11 +27518,11 @@
         {
           "id": "stay-9cxdr5",
           "name": "三原市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -27631,11 +27631,11 @@
         {
           "id": "stay-zn8fw8",
           "name": "下関市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -27923,11 +27923,11 @@
         {
           "id": "stay-1cv6enm",
           "name": "高松市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -28203,11 +28203,11 @@
         {
           "id": "stay-capzy3",
           "name": "福岡市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -28316,11 +28316,11 @@
         {
           "id": "stay-f7qnof",
           "name": "霧島市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -28429,11 +28429,11 @@
         {
           "id": "stay-mryu8b",
           "name": "福岡市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -28542,11 +28542,11 @@
         {
           "id": "stay-64spk3",
           "name": "鹿児島市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -29410,11 +29410,11 @@
         {
           "id": "stay-1ehl8lt",
           "name": "那覇市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -29523,11 +29523,11 @@
         {
           "id": "stay-1s0ccat",
           "name": "那覇市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -30424,11 +30424,11 @@
         {
           "id": "stay-1cliigm",
           "name": "小松市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -30873,11 +30873,11 @@
         {
           "id": "stay-1axmxv9",
           "name": "小松市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -31927,11 +31927,11 @@
         {
           "id": "stay-ignrln",
           "name": "春日部市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -32040,11 +32040,11 @@
         {
           "id": "stay-195vwzp",
           "name": "長瀞町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -32153,11 +32153,11 @@
         {
           "id": "stay-5w6kgb",
           "name": "秩父市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -32278,11 +32278,11 @@
         {
           "id": "stay-1tzk34y",
           "name": "飯能市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -32391,11 +32391,11 @@
         {
           "id": "stay-103adfl",
           "name": "守谷市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -32518,11 +32518,11 @@
         {
           "id": "stay-11oi13i",
           "name": "土浦市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -32631,11 +32631,11 @@
         {
           "id": "stay-1yblg50",
           "name": "日立市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -32880,11 +32880,11 @@
         {
           "id": "stay-toqkbt",
           "name": "栃木市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -32993,11 +32993,11 @@
         {
           "id": "stay-qjh4np",
           "name": "足利市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -33118,11 +33118,11 @@
         {
           "id": "stay-1gngqtx",
           "name": "佐野市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -33231,11 +33231,11 @@
         {
           "id": "stay-1s92d8r",
           "name": "伊勢崎市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -33344,11 +33344,11 @@
         {
           "id": "stay-191p2cu",
           "name": "桐生市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -33581,11 +33581,11 @@
         {
           "id": "stay-dq1hk2",
           "name": "勝浦市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -33712,11 +33712,11 @@
         {
           "id": "stay-1brvi1c",
           "name": "木更津市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -33825,11 +33825,11 @@
         {
           "id": "stay-oxnolo",
           "name": "館山市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -33950,11 +33950,11 @@
         {
           "id": "stay-1t182oa",
           "name": "鴨川市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -34187,11 +34187,11 @@
         {
           "id": "stay-1wy2gwg",
           "name": "笠間市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -34497,11 +34497,11 @@
         {
           "id": "stay-1ow8whq",
           "name": "横須賀市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -34752,11 +34752,11 @@
         {
           "id": "stay-b20x45",
           "name": "鎌倉市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -35001,11 +35001,11 @@
         {
           "id": "stay-18aqwy7",
           "name": "渋川市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -35114,11 +35114,11 @@
         {
           "id": "stay-7dz5h7",
           "name": "みなかみ町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -35227,11 +35227,11 @@
         {
           "id": "stay-31ksex",
           "name": "長野原町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -35519,11 +35519,11 @@
         {
           "id": "stay-3vu2bb",
           "name": "日光市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -35774,11 +35774,11 @@
         {
           "id": "stay-njaxhi",
           "name": "那須塩原市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -35887,11 +35887,11 @@
         {
           "id": "stay-1owojck",
           "name": "那須烏山市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -36185,11 +36185,11 @@
         {
           "id": "stay-1yg6ars",
           "name": "富岡市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -36298,11 +36298,11 @@
         {
           "id": "stay-1c3y3li",
           "name": "下仁田町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -36411,11 +36411,11 @@
         {
           "id": "stay-10ugex2",
           "name": "安中市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -36524,11 +36524,11 @@
         {
           "id": "stay-1hp20zp",
           "name": "取手市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -36637,11 +36637,11 @@
         {
           "id": "stay-i2so1f",
           "name": "流山市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -36750,11 +36750,11 @@
         {
           "id": "stay-wsn80c",
           "name": "柏市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -36863,11 +36863,11 @@
         {
           "id": "stay-muc22y",
           "name": "我孫子市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -36976,11 +36976,11 @@
         {
           "id": "stay-5lf59k",
           "name": "君津市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -37213,11 +37213,11 @@
         {
           "id": "stay-4wnsnr",
           "name": "久慈市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -37326,11 +37326,11 @@
         {
           "id": "stay-yge6bs",
           "name": "白石市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -37439,11 +37439,11 @@
         {
           "id": "stay-xe5p7u",
           "name": "大崎市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -37552,11 +37552,11 @@
         {
           "id": "stay-1af56kp",
           "name": "大館市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -38364,11 +38364,11 @@
         {
           "id": "stay-o4vei8",
           "name": "相馬市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -38644,11 +38644,11 @@
         {
           "id": "stay-eptf1n",
           "name": "むつ市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -38757,11 +38757,11 @@
         {
           "id": "stay-1j7nj07",
           "name": "五所川原市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -38870,11 +38870,11 @@
         {
           "id": "stay-pzed33",
           "name": "田舎館村の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -38983,11 +38983,11 @@
         {
           "id": "stay-2og9oy",
           "name": "女川町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -39535,11 +39535,11 @@
         {
           "id": "stay-dfhj2s",
           "name": "津幡町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -39648,11 +39648,11 @@
         {
           "id": "stay-19biort",
           "name": "七尾市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -39761,11 +39761,11 @@
         {
           "id": "stay-h35jro",
           "name": "七尾市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -40258,11 +40258,11 @@
         {
           "id": "stay-l3h93k",
           "name": "敦賀市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -40371,11 +40371,11 @@
         {
           "id": "stay-j8y852",
           "name": "高岡市・射水市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -40484,11 +40484,11 @@
         {
           "id": "stay-pi0ji7",
           "name": "金沢市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -40597,11 +40597,11 @@
         {
           "id": "stay-cb7qe1",
           "name": "大月市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -40740,11 +40740,11 @@
         {
           "id": "stay-tvr95a",
           "name": "富士河口湖町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -41146,11 +41146,11 @@
         {
           "id": "stay-1sdfj15",
           "name": "塩尻市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -41426,11 +41426,11 @@
         {
           "id": "stay-j94fw1",
           "name": "大垣市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -41681,11 +41681,11 @@
         {
           "id": "stay-7xb09",
           "name": "下呂市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -41842,11 +41842,11 @@
         {
           "id": "stay-1y4r4ub",
           "name": "中津川市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -42363,11 +42363,11 @@
         {
           "id": "stay-15ebiu1",
           "name": "静岡市清水区の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -42482,11 +42482,11 @@
         {
           "id": "stay-npi4po",
           "name": "静岡市清水区の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -42595,11 +42595,11 @@
         {
           "id": "stay-19af1cp",
           "name": "伊豆市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -42708,11 +42708,11 @@
         {
           "id": "stay-rc8qy",
           "name": "名古屋市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -43024,11 +43024,11 @@
         {
           "id": "stay-qorufw",
           "name": "山ノ内町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -43453,11 +43453,11 @@
         {
           "id": "stay-3wcbd0",
           "name": "富士市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -43602,11 +43602,11 @@
         {
           "id": "stay-mqkud",
           "name": "富士宮市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -43715,11 +43715,11 @@
         {
           "id": "stay-121is3i",
           "name": "伊豆市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -43828,11 +43828,11 @@
         {
           "id": "stay-1m0imb8",
           "name": "遠野市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -43941,11 +43941,11 @@
         {
           "id": "stay-kx2pbe",
           "name": "柴田郡柴田町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -44054,11 +44054,11 @@
         {
           "id": "stay-11lejpp",
           "name": "能代市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -44167,11 +44167,11 @@
         {
           "id": "stay-14v0hd2",
           "name": "由利本荘市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -44280,11 +44280,11 @@
         {
           "id": "stay-ay3lk6",
           "name": "鶴岡市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -44429,11 +44429,11 @@
         {
           "id": "stay-20thla",
           "name": "南陽市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -44542,11 +44542,11 @@
         {
           "id": "stay-1rjbodd",
           "name": "南会津郡只見町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -44655,11 +44655,11 @@
         {
           "id": "stay-1mmviwg",
           "name": "南会津郡南会津町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -44768,11 +44768,11 @@
         {
           "id": "stay-hi9lay",
           "name": "北茨城市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -44881,11 +44881,11 @@
         {
           "id": "stay-ce7zqt",
           "name": "相模原市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -44994,11 +44994,11 @@
         {
           "id": "stay-ej6e2q",
           "name": "富山市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -45125,11 +45125,11 @@
         {
           "id": "stay-do4xtk",
           "name": "滑川市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -45238,11 +45238,11 @@
         {
           "id": "stay-14awcm5",
           "name": "下新川郡入善町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -45387,11 +45387,11 @@
         {
           "id": "stay-1wipieq",
           "name": "魚津市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -45500,11 +45500,11 @@
         {
           "id": "stay-157qo0s",
           "name": "羽咋市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -45613,11 +45613,11 @@
         {
           "id": "stay-1h0aue0",
           "name": "鳳珠郡穴水町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -45726,11 +45726,11 @@
         {
           "id": "stay-zdnf8o",
           "name": "敦賀市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -45839,11 +45839,11 @@
         {
           "id": "stay-1oy7w38",
           "name": "南巨摩郡身延町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -45952,11 +45952,11 @@
         {
           "id": "stay-1p4chhd",
           "name": "北杜市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -46065,11 +46065,11 @@
         {
           "id": "stay-pde96q",
           "name": "笛吹市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -46178,11 +46178,11 @@
         {
           "id": "stay-1vrlj4m",
           "name": "木曽郡木曽町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -46291,11 +46291,11 @@
         {
           "id": "stay-1f50zzc",
           "name": "瑞浪市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -46404,11 +46404,11 @@
         {
           "id": "stay-w66arj",
           "name": "湖西市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -46517,11 +46517,11 @@
         {
           "id": "stay-1dp0xig",
           "name": "安城市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -46630,11 +46630,11 @@
         {
           "id": "stay-10drk4x",
           "name": "春日井市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -46743,11 +46743,11 @@
         {
           "id": "stay-rt9swb",
           "name": "大府市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -46856,11 +46856,11 @@
         {
           "id": "stay-1hwpnyd",
           "name": "春日井市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -46969,11 +46969,11 @@
         {
           "id": "stay-13wjzmd",
           "name": "長浜市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -47206,11 +47206,11 @@
         {
           "id": "stay-46wlrd",
           "name": "草津市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -47455,11 +47455,11 @@
         {
           "id": "stay-jls6k3",
           "name": "福知山市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -47568,11 +47568,11 @@
         {
           "id": "stay-tvrugp",
           "name": "京都市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -47681,11 +47681,11 @@
         {
           "id": "stay-8kx10q",
           "name": "泉佐野市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -47794,11 +47794,11 @@
         {
           "id": "stay-1mhjnl2",
           "name": "泉佐野市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -47925,11 +47925,11 @@
         {
           "id": "stay-1elm40y",
           "name": "赤穂郡上郡町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -48038,11 +48038,11 @@
         {
           "id": "stay-1rclqiq",
           "name": "尼崎市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -48187,11 +48187,11 @@
         {
           "id": "stay-12g4bo3",
           "name": "美方郡香美町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -48306,11 +48306,11 @@
         {
           "id": "stay-q2ow2c",
           "name": "豊岡市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -48419,11 +48419,11 @@
         {
           "id": "stay-1nb7j3f",
           "name": "相生市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -48532,11 +48532,11 @@
         {
           "id": "stay-flvel2",
           "name": "東伯郡北栄町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -48651,11 +48651,11 @@
         {
           "id": "stay-1w3eqc8",
           "name": "安来市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -48764,11 +48764,11 @@
         {
           "id": "stay-x23gbe",
           "name": "松江市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -48877,11 +48877,11 @@
         {
           "id": "stay-1jkwgc9",
           "name": "大田市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -48990,11 +48990,11 @@
         {
           "id": "stay-12fmz5b",
           "name": "笠岡市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -49103,11 +49103,11 @@
         {
           "id": "stay-4tlco8",
           "name": "新見市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -49216,11 +49216,11 @@
         {
           "id": "stay-1bq2txn",
           "name": "総社市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -49329,11 +49329,11 @@
         {
           "id": "stay-10o5xpi",
           "name": "広島市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -49442,11 +49442,11 @@
         {
           "id": "stay-1ck9ytq",
           "name": "岩国市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -49555,11 +49555,11 @@
         {
           "id": "stay-1kpcjut",
           "name": "周南市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -49668,11 +49668,11 @@
         {
           "id": "stay-1k33v7f",
           "name": "山陽小野田市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -49781,11 +49781,11 @@
         {
           "id": "stay-8jbsjk",
           "name": "三好市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -49906,11 +49906,11 @@
         {
           "id": "stay-nmxsm",
           "name": "三好市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -50019,11 +50019,11 @@
         {
           "id": "stay-vb3wsx",
           "name": "鳴門市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -50132,11 +50132,11 @@
         {
           "id": "stay-8a4sir",
           "name": "三好市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -50257,11 +50257,11 @@
         {
           "id": "stay-1xw2076",
           "name": "板野郡板野町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -50376,11 +50376,11 @@
         {
           "id": "stay-njtvnt",
           "name": "観音寺市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -50489,11 +50489,11 @@
         {
           "id": "stay-1gxf4f9",
           "name": "さぬき市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -50602,11 +50602,11 @@
         {
           "id": "stay-1k2trb4",
           "name": "四国中央市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -50715,11 +50715,11 @@
         {
           "id": "stay-2e8no0",
           "name": "西条市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -50828,11 +50828,11 @@
         {
           "id": "stay-1xac1no",
           "name": "高岡郡中土佐町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -50941,11 +50941,11 @@
         {
           "id": "stay-1tzk7dk",
           "name": "大牟田市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -51054,11 +51054,11 @@
         {
           "id": "stay-1ho4rep",
           "name": "北九州市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -51167,11 +51167,11 @@
         {
           "id": "stay-u9ndcj",
           "name": "西松浦郡有田町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -51292,11 +51292,11 @@
         {
           "id": "stay-ojxye",
           "name": "藤津郡太良町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -51405,11 +51405,11 @@
         {
           "id": "stay-1u060ee",
           "name": "三養基郡基山町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -51518,11 +51518,11 @@
         {
           "id": "stay-1n1qyho",
           "name": "神埼郡吉野ヶ里町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -51631,11 +51631,11 @@
         {
           "id": "stay-vp9d7l",
           "name": "杵島郡江北町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -51744,11 +51744,11 @@
         {
           "id": "stay-f2wa4l",
           "name": "鹿島市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -51857,11 +51857,11 @@
         {
           "id": "stay-g2d34p",
           "name": "諫早市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -51970,11 +51970,11 @@
         {
           "id": "stay-poqc4",
           "name": "諫早市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -52083,11 +52083,11 @@
         {
           "id": "stay-18buqld",
           "name": "佐世保市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -52196,11 +52196,11 @@
         {
           "id": "stay-1v8welp",
           "name": "諫早市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -52309,11 +52309,11 @@
         {
           "id": "stay-mri396",
           "name": "西彼杵郡長与町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -52422,11 +52422,11 @@
         {
           "id": "stay-76h3g",
           "name": "長崎市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -52535,11 +52535,11 @@
         {
           "id": "stay-1mcj2ck",
           "name": "佐世保市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -52648,11 +52648,11 @@
         {
           "id": "stay-8r19xj",
           "name": "八代市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -52897,11 +52897,11 @@
         {
           "id": "stay-1xj0y6o",
           "name": "阿蘇市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -53010,11 +53010,11 @@
         {
           "id": "stay-1j37lam",
           "name": "宇城市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -53123,11 +53123,11 @@
         {
           "id": "stay-lak6lo",
           "name": "佐伯市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -53236,11 +53236,11 @@
         {
           "id": "stay-t5frer",
           "name": "宇佐市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -53349,11 +53349,11 @@
         {
           "id": "stay-14lfdr1",
           "name": "竹田市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -53462,11 +53462,11 @@
         {
           "id": "stay-ybuq8r",
           "name": "佐伯市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -53575,11 +53575,11 @@
         {
           "id": "stay-v1g173",
           "name": "豊後大野市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -53688,11 +53688,11 @@
         {
           "id": "stay-15o0ys0",
           "name": "杵築市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -53801,11 +53801,11 @@
         {
           "id": "stay-d404ez",
           "name": "児湯郡高鍋町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -53914,11 +53914,11 @@
         {
           "id": "stay-10zm4dn",
           "name": "日置市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -54163,11 +54163,11 @@
         {
           "id": "stay-122ng14",
           "name": "四日市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -54654,11 +54654,11 @@
         {
           "id": "stay-19s7tnd",
           "name": "北牟婁郡紀北町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -54767,11 +54767,11 @@
         {
           "id": "stay-1wn8ikj",
           "name": "熊野市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -54880,11 +54880,11 @@
         {
           "id": "stay-153ubr7",
           "name": "伊賀市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -54999,11 +54999,11 @@
         {
           "id": "stay-u1ecdh",
           "name": "伊賀市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -55254,11 +55254,11 @@
         {
           "id": "stay-hpk11e",
           "name": "生駒郡斑鳩町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -55379,11 +55379,11 @@
         {
           "id": "stay-tke4ud",
           "name": "天理市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -55498,11 +55498,11 @@
         {
           "id": "stay-nl4dan",
           "name": "桜井市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -55907,11 +55907,11 @@
         {
           "id": "stay-1kwd1kz",
           "name": "御所市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -56020,11 +56020,11 @@
         {
           "id": "stay-1y7pauh",
           "name": "五條市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -56133,11 +56133,11 @@
         {
           "id": "stay-tmmrql",
           "name": "橋本市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -56246,11 +56246,11 @@
         {
           "id": "stay-8horev",
           "name": "御坊市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -56359,11 +56359,11 @@
         {
           "id": "stay-1lojy6x",
           "name": "田辺市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -56478,11 +56478,11 @@
         {
           "id": "stay-14ek17m",
           "name": "西牟婁郡白浜町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -56603,11 +56603,11 @@
         {
           "id": "stay-1ww377d",
           "name": "東牟婁郡那智勝浦町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -56716,11 +56716,11 @@
         {
           "id": "stay-rj1ceb",
           "name": "新宮市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -56829,11 +56829,11 @@
         {
           "id": "stay-bo33t6",
           "name": "伊都郡高野町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -56942,11 +56942,11 @@
         {
           "id": "stay-1f1co6v",
           "name": "小浜市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -57067,11 +57067,11 @@
         {
           "id": "stay-v6nnf1",
           "name": "大飯郡高浜町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -57180,11 +57180,11 @@
         {
           "id": "stay-4gu6x3",
           "name": "勝山市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -57293,11 +57293,11 @@
         {
           "id": "stay-1ahtpr8",
           "name": "沼津市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -57424,11 +57424,11 @@
         {
           "id": "stay-unlmo5",
           "name": "彦根市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -57555,11 +57555,11 @@
         {
           "id": "stay-8fmaxd",
           "name": "岡崎市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -57668,11 +57668,11 @@
         {
           "id": "stay-yxrho1",
           "name": "刈谷市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -57971,11 +57971,11 @@
         {
           "id": "stay-jp16g8",
           "name": "高梁市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -58102,11 +58102,11 @@
         {
           "id": "stay-26vt8i",
           "name": "三次市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -58233,11 +58233,11 @@
         {
           "id": "stay-22xkrg",
           "name": "庄原市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -58364,11 +58364,11 @@
         {
           "id": "stay-11eepkj",
           "name": "松江市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -58495,11 +58495,11 @@
         {
           "id": "stay-1j0kqeg",
           "name": "雲南市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -58626,11 +58626,11 @@
         {
           "id": "stay-cqtcls",
           "name": "江津市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -58775,11 +58775,11 @@
         {
           "id": "stay-1d3g7xe",
           "name": "浜田市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -58906,11 +58906,11 @@
         {
           "id": "stay-d5ggdf",
           "name": "益田市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -59055,11 +59055,11 @@
         {
           "id": "stay-1ct89uj",
           "name": "津和野町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -59231,11 +59231,11 @@
         {
           "id": "stay-1zgy98",
           "name": "山口市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -59362,11 +59362,11 @@
         {
           "id": "stay-r1gwh4",
           "name": "長門市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -59493,11 +59493,11 @@
         {
           "id": "stay-l3l2q5",
           "name": "倉吉市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -59606,11 +59606,11 @@
         {
           "id": "stay-1kxhusz",
           "name": "智頭町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -59791,11 +59791,11 @@
         {
           "id": "stay-1c88f2u",
           "name": "諏訪市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -59958,11 +59958,11 @@
         {
           "id": "stay-kmr84",
           "name": "松島町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -60119,11 +60119,11 @@
         {
           "id": "stay-p3uvbk",
           "name": "藤沢市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -60417,11 +60417,11 @@
         {
           "id": "stay-5mulx6",
           "name": "最上郡最上町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -60548,11 +60548,11 @@
         {
           "id": "stay-zvdk4",
           "name": "近江八幡市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -60679,11 +60679,11 @@
         {
           "id": "stay-1mhw1o0",
           "name": "大田市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -60810,11 +60810,11 @@
         {
           "id": "stay-dlhdvb",
           "name": "柳井市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -60941,11 +60941,11 @@
         {
           "id": "stay-gnarnz",
           "name": "養父市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -61090,11 +61090,11 @@
         {
           "id": "stay-1dph6ru",
           "name": "尾道市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -61312,11 +61312,11 @@
         {
           "id": "stay-rs6o83",
           "name": "呉市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -61461,11 +61461,11 @@
         {
           "id": "stay-1omjbm9",
           "name": "萩市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -61695,11 +61695,11 @@
         {
           "id": "stay-1tjypnt",
           "name": "今治市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -61856,11 +61856,11 @@
         {
           "id": "stay-1jg48gs",
           "name": "大洲市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -62005,11 +62005,11 @@
         {
           "id": "stay-zewefy",
           "name": "四万十市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -62166,11 +62166,11 @@
         {
           "id": "stay-1xf2nos",
           "name": "日田市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -62315,11 +62315,11 @@
         {
           "id": "stay-xtsfzc",
           "name": "宇治市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -62440,11 +62440,11 @@
         {
           "id": "stay-zr2lij",
           "name": "宮津市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -62571,11 +62571,11 @@
         {
           "id": "stay-hhcoxz",
           "name": "亀岡市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -62702,11 +62702,11 @@
         {
           "id": "stay-4u0uvv",
           "name": "鳥栖市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -62851,11 +62851,11 @@
         {
           "id": "stay-7ncun3",
           "name": "霧島市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -63505,11 +63505,11 @@
         {
           "id": "stay-4cnyao",
           "name": "防府市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -63618,11 +63618,11 @@
         {
           "id": "stay-1ya4ote",
           "name": "奥州市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -63731,11 +63731,11 @@
         {
           "id": "stay-19i76y4",
           "name": "五泉市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -63844,11 +63844,11 @@
         {
           "id": "stay-57rj2e",
           "name": "上伊那郡辰野町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -63957,11 +63957,11 @@
         {
           "id": "stay-15xiwde",
           "name": "朝来市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -64307,11 +64307,11 @@
         {
           "id": "stay-1eban8q",
           "name": "新居浜市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -64420,11 +64420,11 @@
         {
           "id": "stay-4jk7jr",
           "name": "坂出市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -64533,11 +64533,11 @@
         {
           "id": "stay-rwy8sl",
           "name": "須崎市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -64646,11 +64646,11 @@
         {
           "id": "stay-x38hpt",
           "name": "佐伯市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -64759,11 +64759,11 @@
         {
           "id": "stay-101w8gg",
           "name": "延岡市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -64884,11 +64884,11 @@
         {
           "id": "stay-12b7ak3",
           "name": "日向市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -64997,11 +64997,11 @@
         {
           "id": "stay-1yimq16",
           "name": "都城市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -65110,11 +65110,11 @@
         {
           "id": "stay-1i5pnn8",
           "name": "玉名市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -65347,11 +65347,11 @@
         {
           "id": "stay-1g885i5",
           "name": "尾鷲市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -65460,11 +65460,11 @@
         {
           "id": "stay-1l4s1iw",
           "name": "宇佐市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -65697,11 +65697,11 @@
         {
           "id": "stay-7g87ae",
           "name": "越前市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -65810,11 +65810,11 @@
         {
           "id": "stay-1tsi7za",
           "name": "鯖江市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -65923,11 +65923,11 @@
         {
           "id": "stay-1fzuezs",
           "name": "福岡市中央区の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -66036,11 +66036,11 @@
         {
           "id": "stay-1ql24yd",
           "name": "北九州市八幡西区の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -66397,11 +66397,11 @@
         {
           "id": "stay-du4vqp",
           "name": "飯塚市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -66510,11 +66510,11 @@
         {
           "id": "stay-1ndj6u1",
           "name": "行橋市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -66623,11 +66623,11 @@
         {
           "id": "stay-4mzcc2",
           "name": "糸島市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -66736,11 +66736,11 @@
         {
           "id": "stay-1k5xss",
           "name": "久留米市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -67133,11 +67133,11 @@
         {
           "id": "stay-1ejc3tp",
           "name": "境港市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -67258,11 +67258,11 @@
         {
           "id": "stay-oxiday",
           "name": "香美市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -67371,11 +67371,11 @@
         {
           "id": "stay-1rrbcqf",
           "name": "安芸市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -67496,11 +67496,11 @@
         {
           "id": "stay-ts5jlo",
           "name": "津幡町・小矢部市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -67609,11 +67609,11 @@
         {
           "id": "stay-12us897",
           "name": "福岡市西区の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -67722,11 +67722,11 @@
         {
           "id": "stay-1jym6d8",
           "name": "南国市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -68095,11 +68095,11 @@
         {
           "id": "stay-g5w7ww",
           "name": "立山町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -68208,11 +68208,11 @@
         {
           "id": "stay-177huwg",
           "name": "多度津町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -68321,11 +68321,11 @@
         {
           "id": "stay-1tn951y",
           "name": "阿賀町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -68452,11 +68452,11 @@
         {
           "id": "stay-lced7x",
           "name": "猪苗代町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -68565,11 +68565,11 @@
         {
           "id": "stay-rpms7h",
           "name": "三戸町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -68926,11 +68926,11 @@
         {
           "id": "stay-lmyfq6",
           "name": "三沢市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -69039,11 +69039,11 @@
         {
           "id": "stay-8yl4xo",
           "name": "多賀城市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -69152,11 +69152,11 @@
         {
           "id": "stay-1vxr6e3",
           "name": "塩竈市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -69265,11 +69265,11 @@
         {
           "id": "stay-cfwa7d",
           "name": "松島町の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -69378,11 +69378,11 @@
         {
           "id": "stay-ontcl9",
           "name": "東松島市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -69491,11 +69491,11 @@
         {
           "id": "stay-1iqth7",
           "name": "仙台市青葉区の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -69604,11 +69604,11 @@
         {
           "id": "stay-g4kvc5",
           "name": "仙台市青葉区の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -69717,11 +69717,11 @@
         {
           "id": "stay-zigxwi",
           "name": "山形市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -69830,11 +69830,11 @@
         {
           "id": "stay-1xdf6rn",
           "name": "塩竈市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -70067,11 +70067,11 @@
         {
           "id": "stay-1914km",
           "name": "長岡市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -70216,11 +70216,11 @@
         {
           "id": "stay-1neoq8e",
           "name": "安曇野市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -70365,11 +70365,11 @@
         {
           "id": "stay-9z56d8",
           "name": "大町市の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -70514,11 +70514,11 @@
         {
           "id": "stay-ynqzkq",
           "name": "白馬村の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
@@ -70663,11 +70663,11 @@
         {
           "id": "stay-1gh2jfp",
           "name": "小谷村の宿泊施設",
-          "lodgingType": "旅館",
-          "cost": 14000,
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
           "description": "地域での滞在に利用できる宿泊施設。",
-          "weekdayCost": 14000,
-          "weekendCost": 18000,
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
