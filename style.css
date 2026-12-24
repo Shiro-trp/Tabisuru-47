@@ -3519,3 +3519,35 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
  .station-hero.station-hero-fixed .station-time{font-size:11px!important;margin-top:4px!important}
  .station-hero.station-hero-fixed .station-ridge{bottom:19%!important;height:50%!important}
 }
+
+
+/* v1.3.24 — restore the earlier open urban skyline composition.
+   Keep the skyline tall and continuous; confine platform/rail graphics to a
+   narrow foreground strip so they cannot merge with the buildings. */
+.station-hero.station-hero-fixed.scenery-urban{
+  background:linear-gradient(180deg,#8fb9cc 0%,#d8dfd7 53%,#718b91 54%,#354f5b 100%)!important;
+}
+.station-hero.station-hero-fixed.scenery-urban .station-scenery::before{
+  left:-2%!important;right:-2%!important;bottom:14%!important;height:78%!important;
+  opacity:1!important;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 3.8%,rgba(235,224,183,.72) 3.8% 4.15%,transparent 4.15% 7.6%),
+    linear-gradient(180deg,#718d98 0%,#425f6d 100%)!important;
+  clip-path:polygon(0 100%,0 44%,5% 44%,5% 26%,10% 26%,10% 51%,15% 51%,15% 12%,22% 12%,22% 48%,27% 48%,27% 32%,32% 32%,32% 0,41% 0,41% 45%,47% 45%,47% 18%,53% 18%,53% 49%,59% 49%,59% 8%,68% 8%,68% 44%,74% 44%,74% 25%,81% 25%,81% 50%,87% 50%,87% 15%,94% 15%,94% 42%,100% 42%,100% 100%)!important;
+}
+.station-hero.station-hero-fixed.scenery-urban .station-ridge{
+  left:0!important;right:0!important;bottom:8%!important;height:10%!important;
+  z-index:1!important;opacity:1!important;
+  background:linear-gradient(180deg,#536d78,#293f4b)!important;
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%)!important;
+}
+.station-hero.station-hero-fixed.scenery-urban .station-ridge::after{display:none!important}
+.station-hero.station-hero-fixed.scenery-urban .station-platform{bottom:8%!important;height:8%!important;z-index:2!important}
+.station-hero.station-hero-fixed.scenery-urban .station-track{bottom:0!important;height:8%!important;z-index:3!important}
+.station-hero.station-hero-fixed.scenery-urban .station-overlay{
+  background:linear-gradient(90deg,rgba(15,35,42,.2),rgba(15,35,42,0) 72%)!important;
+}
+@media(max-width:560px){
+  .station-hero.station-hero-fixed.scenery-urban .station-scenery::before{bottom:14%!important;height:78%!important}
+  .station-hero.station-hero-fixed.scenery-urban .station-ridge{bottom:8%!important;height:10%!important}
+}
