@@ -2198,6 +2198,7 @@ const HUB_LOCAL_SCENES={
  "tokyo-sta":{className:"local-scene-tokyo",label:"東京駅丸の内駅舎"},
  "kamakura-sta":{className:"local-scene-kanagawa",label:"鎌倉大仏と寺社の屋根"},
  "niigata-sta":{className:"local-scene-niigata",label:"萬代橋と信濃川"},
+ "nagaoka-sta":{className:"local-scene-nagaoka",label:"信濃川と東山方面の山並み"},
  "tateyama-area":{className:"local-scene-toyama",label:"立山連峰"},
  "kanazawa-sta":{className:"local-scene-ishikawa",label:"金沢城の石川門"},
  "echizen-area":{className:"local-scene-fukui",label:"東尋坊の断崖"},
@@ -2231,6 +2232,57 @@ const HUB_LOCAL_SCENES={
  "sakurai-area":{className:"local-scene-kagoshima",label:"桜島"},
  "naha-kencho-sta":{className:"local-scene-okinawa",label:"首里城の城郭"}
 };
+const HUB_LOCAL_LANDMARK_TYPES={
+ "sapporo-sta":"sapporo-tv-tower",
+ "aomori-sta":"bridge-aomori",
+ "iwate-morioka-sta":"mountain",
+ "matsushima-kaigan-sta":"islands",
+ "kakunodate-sta":"kakunodate-oldtown",
+ "yamadera-sta":"yamadera-temple",
+ "aizuwakamatsu-sta":"castle-aizu",
+ "mito-sta":"garden",
+ "nikko-area":"nikko-shrine",
+ "kusatsu-area":"kusatsu-yubatake",
+ "kawagoe-sta":"kawagoe-bell",
+ "narita-sta":"naritasan-temple",
+ "tokyo-sta":"tokyo-station",
+ "kamakura-sta":"buddha",
+ "niigata-sta":"bridge-bandai",
+ "nagaoka-sta":"shinano-river-hills",
+ "tateyama-area":"mountain-range",
+ "kanazawa-sta":"castle-kanazawa-gate",
+ "echizen-area":"cliffs",
+ "fuji-area":"fuji",
+ "matsumoto-sta":"castle-matsumoto",
+ "shirakawa-area":"gassho",
+ "atami-sta":"coast",
+ "nagoya-sta":"castle-nagoya",
+ "ise-sta":"bridge-wooden",
+ "rail-1160102":"castle-hikone",
+ "amanohashidate-area":"sandbar",
+ "osaka-sta":"castle-osaka",
+ "himeji-sta":"castle-himeji",
+ "nara-sta":"todaiji-hall",
+ "koyasan-area":"pagoda",
+ "tottori-sta":"dunes",
+ "izumoshi-sta":"izumo-shrine",
+ "kurashiki-sta":"kurashiki-canal",
+ "miyajima-area":"torii",
+ "shimonoseki-sta":"bridge-suspension",
+ "naruto-sta":"whirlpool",
+ "takamatsu-sta":"takamatsu-moat",
+ "matsuyama-sta":"castle-matsuyama",
+ "kochi-sta":"castle-kochi",
+ "rail-1190202":"mojiko-station",
+ "rail-1190504":"yoshinogari-watchtower",
+ "nagasaki-sta":"port",
+ "kumamoto-sta":"castle-kumamoto",
+ "beppu-sta":"beppu-steam",
+ "takachiho-area":"gorge",
+ "sakurai-area":"volcano",
+ "naha-kencho-sta":"castle-shuri"
+};
+function getHubLocalLandmarkType(station){return HUB_LOCAL_LANDMARK_TYPES[String(station?.id||"")]||"";}
 function getHubLocalScene(station){return HUB_LOCAL_SCENES[String(station?.id||"")]||null;}
 function getHubLocalSceneClass(station){return getHubLocalScene(station)?.className||"";}
 
@@ -2401,9 +2453,46 @@ function getHubLandmarkArtwork(type,fill,accent){
   whirlpool:'<path d="M0 152 Q40 120 78 152 Q112 180 180 138 L180 176 L0 176Z"/><path d="M28 126 Q68 91 108 126 Q133 150 157 121 M50 144 Q81 119 111 144" fill="none" stroke="'+accent+'" stroke-width="7" stroke-linecap="round"/>',
   oldtown:'<path d="M8 176 L8 116 Q24 91 48 116 L48 176 M52 176 L52 90 Q75 65 98 90 L98 176 M103 176 L103 108 Q128 84 153 108 L153 176Z"/><path d="M8 116 Q28 89 48 116 M52 90 Q76 59 98 90 M103 108 Q128 78 153 108" fill="none" stroke="'+accent+'" stroke-width="7"/>',
   port:'<path d="M0 176 L0 126 Q26 107 53 126 L53 176 M64 176 L64 95 Q88 67 113 95 L113 176 M125 176 L125 119 Q153 99 180 119 L180 176Z"/><path d="M0 158 Q45 143 90 158 Q135 143 180 158" fill="none" stroke="'+accent+'" stroke-width="6"/>',
-  coast:'<path d="M0 176 Q35 120 72 145 Q112 95 145 133 Q165 149 180 176Z"/><path d="M0 150 Q40 132 78 153 Q120 127 180 148" fill="none" stroke="'+accent+'" stroke-width="7"/>'
+  coast:'<path d="M0 176 Q35 120 72 145 Q112 95 145 133 Q165 149 180 176Z"/><path d="M0 150 Q40 132 78 153 Q120 127 180 148" fill="none" stroke="'+accent+'" stroke-width="7"/>' ,
+  "sapporo-tv-tower":'<path d="M80 20 L100 20 L108 48 L103 56 L99 164 L81 164 L77 56 L72 48Z"/><path d="M65 48 H115 V62 H65Z M72 72 H108 V83 H72Z" fill="'+accent+'"/><path d="M88 8 H92 V20 H88Z M55 166 H125 V176 H55Z"/>',
+  "bridge-aomori":'<path d="M0 138 H180 V151 H0Z"/><path d="M75 138 L82 24 H94 L103 138Z" /><path d="M88 28 L10 132 M88 28 L35 132 M88 28 L145 132 M88 28 L170 132" fill="none" stroke="'+accent+'" stroke-width="3"/><path d="M0 151 Q90 160 180 151" fill="none" stroke="'+fill+'" stroke-width="5"/>',
+  "bridge-bandai":'<path d="M0 90 Q90 83 180 90 L180 104 Q90 97 0 104Z"/><path d="M4 104 Q18 166 32 104 M34 104 Q48 166 62 104 M64 104 Q78 166 92 104 M94 104 Q108 166 122 104 M124 104 Q138 166 152 104 M154 104 Q168 166 178 104" fill="none" stroke="'+fill+'" stroke-width="7"/><path d="M0 88 H180" stroke="'+accent+'" stroke-width="5"/>',
+  "bridge-suspension":'<path d="M0 136 H180 V147 H0Z"/><path d="M32 136 V24 H43 V136 M137 136 V24 H148 V136" fill="none" stroke="'+fill+'" stroke-width="8"/><path d="M36 28 Q90 88 144 28 M36 28 Q20 52 0 64 M144 28 Q160 52 180 64" fill="none" stroke="'+accent+'" stroke-width="4"/>'+Array.from({length:9},(_,i)=>'<path d="M'+(12+i*19)+' '+(58+Math.abs(4-i)*5)+' V136" stroke="'+accent+'" stroke-width="2"/>').join(""),
+  "bridge-wooden":'<path d="M0 125 Q90 82 180 125 L180 139 Q90 101 0 139Z"/><path d="M8 112 Q90 70 172 112 M8 121 Q90 82 172 121" fill="none" stroke="'+accent+'" stroke-width="5"/><path d="M22 119 V143 M48 105 V132 M74 95 V123 M106 95 V123 M132 105 V132 M158 119 V143" stroke="'+fill+'" stroke-width="4"/>',
+  "tokyo-station":'<path d="M4 176 V108 H28 V89 Q45 55 66 89 V108 H114 V88 Q136 52 157 88 V108 H176 V176Z"/><path d="M0 105 Q45 75 90 105 L90 114 Q45 88 0 114Z M90 105 Q135 75 180 105 L180 114 Q135 88 90 114Z" fill="'+accent+'"/><path d="M17 126 H33 V151 H17Z M43 126 H58 V151 H43Z M68 126 H84 V151 H68Z M98 126 H114 V151 H98Z M123 126 H139 V151 H123Z M149 126 H165 V151 H149Z" fill="'+accent+'" opacity=".8"/><path d="M0 160 H180" stroke="'+accent+'" stroke-width="5"/>',
+  "shinano-river-hills":'<path d="M0 132 Q30 78 63 112 Q91 44 126 104 Q151 72 180 120 L180 176 H0Z"/><path d="M0 145 Q42 126 86 144 T180 140 V176 H0Z" fill="'+accent+'"/><path d="M0 156 Q42 147 84 158 T180 153" fill="none" stroke="'+fill+'" stroke-width="4"/>',
+  "mountain-range":'<path d="M0 176 L26 112 L43 132 L76 42 L98 104 L120 64 L143 118 L158 96 L180 176Z"/><path d="M62 71 L76 42 L91 78 L80 71 L76 80Z M108 89 L120 64 L134 96 L122 87 L118 94Z" fill="'+accent+'"/>',
+  "fuji":'<path d="M0 176 Q42 104 73 46 Q88 18 103 46 Q139 112 180 176Z"/><path d="M62 67 Q88 18 103 46 L118 76 Q105 68 96 79 Q85 66 75 80Z" fill="'+accent+'"/>',
+  "garden":'<path d="M0 151 Q42 132 88 151 T180 148 V176 H0Z"/><path d="M18 142 Q22 92 50 94 Q76 94 78 142 M89 142 Q95 76 123 78 Q153 79 156 142" fill="none" stroke="'+fill+'" stroke-width="10"/><path d="M12 145 Q48 126 82 145 M82 145 Q122 123 164 145" fill="none" stroke="'+accent+'" stroke-width="6"/><circle cx="44" cy="91" r="7" fill="'+accent+'"/><circle cx="118" cy="73" r="7" fill="'+accent+'"/>',
+  "kakunodate-oldtown":'<path d="M4 176 V102 L45 72 L86 102 V176Z M92 176 V112 L134 83 L176 112 V176Z"/><path d="M0 104 L45 63 L91 104 L81 112 L45 82 L10 112Z M88 113 L134 74 L180 113 L170 121 L134 94 L98 121Z" fill="'+accent+'"/><path d="M12 130 H78 M100 138 H168" stroke="'+accent+'" stroke-width="4"/>',
+  "kawagoe-bell":'<path d="M58 176 V78 H122 V176Z"/><path d="M44 82 L90 52 L136 82 L126 92 L90 72 L54 92Z M52 54 L90 26 L128 54 L118 63 L90 44 L62 63Z" fill="'+accent+'"/><path d="M78 100 H102 V127 H78Z M85 130 H95 V145 H85Z"/><path d="M90 26 V12" stroke="'+fill+'" stroke-width="5"/>',
+  "kurashiki-canal":'<path d="M0 118 H180 V176 H0Z"/><path d="M8 118 V54 H60 V118 M66 118 V42 H122 V118 M128 118 V62 H174 V118Z"/><path d="M2 54 Q34 34 66 54 M60 42 Q94 20 128 42 M122 62 Q150 44 180 62" fill="none" stroke="'+accent+'" stroke-width="7"/><path d="M0 145 Q45 130 90 145 T180 144" fill="none" stroke="'+accent+'" stroke-width="5"/>',
+  "yamadera-temple":'<path d="M18 176 L18 115 L162 115 L162 176Z"/><path d="M4 115 Q90 65 176 115 L164 126 Q90 91 16 126Z M30 91 Q90 48 150 91 L140 102 Q90 74 40 102Z" fill="'+accent+'"/><path d="M0 176 L0 151 L28 134 L50 151 L74 128 L96 148 L120 124 L145 147 L180 128 L180 176Z"/>',
+  "naritasan-temple":'<path d="M58 176 V105 H122 V176Z"/><path d="M48 108 Q90 76 132 108 L124 118 H56Z M54 80 Q90 51 126 80 L118 90 H62Z M64 54 Q90 32 116 54 L108 64 H72Z" fill="'+accent+'"/><path d="M84 34 V16 H96 V34 M74 130 H106 V152 H74Z"/>',
+  "todaiji-hall":'<path d="M10 176 V88 H170 V176Z"/><path d="M0 89 Q90 35 180 89 L168 102 Q90 65 12 102Z M24 68 Q90 22 156 68 L146 79 Q90 49 34 79Z" fill="'+accent+'"/><path d="M36 112 V176 M144 112 V176 M76 108 V176 H104 V108Z" fill="none" stroke="'+accent+'" stroke-width="5"/>',
+  "nikko-shrine":'<path d="M30 176 V92 H52 V176 M128 176 V92 H150 V176"/><path d="M12 88 Q90 42 168 88 L154 101 Q90 66 26 101Z M24 66 Q90 22 156 66 L143 78 Q90 48 37 78Z" fill="'+accent+'"/><path d="M55 112 H125 V139 H55Z M70 139 V176 M110 139 V176" fill="none" stroke="'+fill+'" stroke-width="5"/>',
+  "izumo-shrine":'<path d="M30 176 V104 H150 V176Z"/><path d="M8 104 Q90 36 172 104 L158 118 Q90 66 22 118Z" fill="'+accent+'"/><path d="M68 76 L60 44 L72 44 L90 66 L108 44 L120 44 L112 76" fill="none" stroke="'+fill+'" stroke-width="7"/><path d="M90 42 V15" stroke="'+accent+'" stroke-width="5"/>',
+  "sapporo-tv-tower":'<path d="M78 24 H102 L110 52 L102 62 L98 160 H82 L78 62 L70 52Z"/><path d="M62 46 H118 V61 H62Z M70 76 H110 V88 H70Z" fill="'+accent+'"/><path d="M90 8 V24 M54 166 H126 V176 H54Z" stroke="'+fill+'" stroke-width="5"/>',
+  "yoshinogari-watchtower":'<path d="M78 64 H102 V176 H78Z"/><path d="M56 66 L90 38 L124 66 L116 76 L90 55 L64 76Z M64 38 L90 16 L116 38 L108 48 L90 33 L72 48Z" fill="'+accent+'"/><path d="M66 82 H114 M66 104 H114 M66 126 H114" stroke="'+accent+'" stroke-width="4"/>',
+  "kusatsu-yubatake":'<path d="M12 116 H168 V176 H12Z"/><path d="M0 104 H180 V116 H0Z M18 120 V164 M48 120 V164 M78 120 V164 M108 120 V164 M138 120 V164 M168 120 V164" fill="none" stroke="'+accent+'" stroke-width="5"/><path d="M42 100 Q20 70 45 45 Q65 22 48 5 M92 100 Q72 69 96 43 Q115 22 102 4 M140 100 Q120 72 144 48 Q162 28 150 10" fill="none" stroke="'+fill+'" stroke-width="7" stroke-linecap="round"/>',
+  "beppu-steam":'<path d="M0 176 Q36 146 72 176 M70 176 Q108 142 144 176 M132 176 Q158 150 180 176" fill="none" stroke="'+fill+'" stroke-width="7"/><path d="M38 158 Q12 126 42 94 Q66 68 48 38 M96 156 Q70 120 100 88 Q126 62 110 28 M148 156 Q126 130 150 104 Q168 84 158 58" fill="none" stroke="'+accent+'" stroke-width="9" stroke-linecap="round"/>',
+  "castle-aizu":'<path d="M35 176 V104 H145 V176Z"/><path d="M48 104 Q90 78 132 104 L122 114 H58Z M56 80 Q90 56 124 80 L114 90 H66Z M66 57 Q90 38 114 57 L106 67 H74Z" fill="'+accent+'"/><path d="M77 128 H103 V176 H77Z"/>',
+  "castle-kanazawa-gate":'<path d="M8 176 V96 H62 V176 M118 176 V96 H172 V176"/><path d="M0 96 Q35 58 70 96 L62 108 H8Z M110 96 Q145 58 180 96 L172 108 H118Z" fill="'+accent+'"/><path d="M62 176 V126 H118 V176Z M54 126 Q90 96 126 126 L118 136 H62Z" fill="'+fill+'"/>',
+  "castle-matsumoto":'<path d="M42 176 V104 H138 V176Z"/><path d="M32 106 Q90 72 148 106 L138 116 H42Z M48 80 Q90 51 132 80 L122 91 H58Z M60 56 Q90 32 120 56 L112 67 H68Z" fill="'+accent+'"/><path d="M74 126 H106 V176 H74Z"/>',
+  "castle-nagoya":'<path d="M30 176 V108 H150 V176Z"/><path d="M18 108 Q90 66 162 108 L150 120 H30Z M38 82 Q90 47 142 82 L132 94 H48Z M52 57 Q90 28 128 57 L118 69 H62Z M68 34 Q90 17 112 34 L106 44 H74Z" fill="'+accent+'"/><path d="M82 124 H98 V176 H82Z"/>',
+  "castle-hikone":'<path d="M52 176 V102 H128 V176Z"/><path d="M40 102 Q90 75 140 102 L130 112 H50Z M50 76 Q90 51 130 76 L120 87 H60Z M62 52 Q90 32 118 52 L108 62 H72Z" fill="'+accent+'"/><path d="M82 124 H98 V176 H82Z"/>',
+  "castle-osaka":'<path d="M24 176 L42 132 H138 L156 176Z"/><path d="M38 132 Q90 99 142 132 L132 142 H48Z M48 105 Q90 76 132 105 L122 116 H58Z M58 79 Q90 55 122 79 L112 90 H68Z M70 54 Q90 37 110 54 L104 65 H76Z" fill="'+accent+'"/><path d="M80 145 H100 V176 H80Z"/>',
+  "castle-himeji":'<path d="M18 176 V132 H162 V176Z"/><path d="M30 132 Q90 95 150 132 L140 142 H40Z M42 105 Q90 72 138 105 L128 116 H52Z M54 78 Q90 49 126 78 L116 89 H64Z M66 52 Q90 31 114 52 L106 63 H74Z" fill="'+accent+'"/><path d="M82 124 H98 V176 H82Z"/>',
+  "castle-matsuyama":'<path d="M20 176 L34 132 H146 L160 176Z"/><path d="M42 132 Q90 96 138 132 L128 142 H52Z M54 104 Q90 76 126 104 L116 115 H64Z M66 77 Q90 57 114 77 L106 88 H74Z" fill="'+accent+'"/><path d="M80 142 H100 V176 H80Z"/>',
+  "castle-kochi":'<path d="M42 176 V116 H138 V176Z"/><path d="M32 116 Q90 80 148 116 L138 126 H42Z M48 88 Q90 58 132 88 L122 99 H58Z M62 62 Q90 42 118 62 L108 73 H72Z" fill="'+accent+'"/><path d="M78 136 H102 V176 H78Z"/>',
+  "castle-kumamoto":'<path d="M12 176 L28 132 L48 110 L132 110 L152 132 L168 176Z"/><path d="M38 110 Q90 76 142 110 L132 120 H48Z M52 83 Q90 53 128 83 L118 94 H62Z M66 57 Q90 36 114 57 L106 68 H74Z" fill="'+accent+'"/><path d="M78 140 H102 V176 H78Z"/>',
+  "castle-shuri":'<path d="M8 176 V112 H172 V176Z"/><path d="M0 112 Q90 75 180 112 L168 124 H12Z M18 88 Q90 50 162 88 L150 100 H30Z" fill="'+accent+'"/><path d="M36 124 H144 V140 H36Z M54 140 V176 M126 140 V176" fill="none" stroke="'+fill+'" stroke-width="5"/>',
+  "takamatsu-moat":'<path d="M0 142 Q90 130 180 142 V176 H0Z"/><path d="M16 92 H164 V142 H16Z M4 92 Q90 60 176 92 L164 104 H16Z" fill="'+accent+'"/><path d="M0 156 Q90 148 180 156" fill="none" stroke="'+accent+'" stroke-width="5"/>',
+  "mojiko-station":'<path d="M8 176 V82 H172 V176Z"/><path d="M0 82 Q90 52 180 82 L168 94 H12Z" fill="'+accent+'"/><path d="M22 104 H52 V150 H22Z M62 104 H90 V150 H62Z M100 104 H128 V150 H100Z M138 104 H158 V150 H138Z" fill="'+accent+'" opacity=".7"/><path d="M0 160 H180" stroke="'+accent+'" stroke-width="5"/>'
  };
- return '<g fill="'+fill+'" stroke="'+fill+'" stroke-linejoin="round" stroke-linecap="round">'+(shapes[type]||shapes.oldtown)+'</g>';
+ const baseType=String(type||"").split("-")[0];
+ const artwork=shapes[type]||shapes[baseType]||shapes.oldtown;
+ return '<g fill="'+fill+'" stroke="'+fill+'" stroke-linejoin="round" stroke-linecap="round">'+artwork+'</g>';
 }
 // Nationwide coverage metadata: the same renderer now uses each hub's assigned scene family.
 let hubCoverageIndex=null;
@@ -2558,8 +2647,19 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
   terrainMarkup='<path d="M0 296 Q115 225 250 282 Q390 214 530 278 Q665 226 805 284 Q940 214 1080 274 Q1140 252 1200 278 L1200 370 L0 370Z" fill="'+far+'"/><path d="M0 334 Q170 292 330 330 Q510 292 680 333 Q880 286 1040 330 Q1120 309 1200 329 L1200 380 L0 380Z" fill="'+mountain+'"/>';
  }
  // First-pass nationwide scenes intentionally omit unverified city/prefecture landmarks.
- const landmarkType="";
- const landmark=landmarkType?'<g transform="translate('+(760+mod(seed,150))+' 142) scale(1.12 1.12)" opacity=".96">'+getHubLandmarkArtwork(landmarkType,silhouette,"#b9c9c8")+'</g>':"";
+ const landmarkType=getHubLocalLandmarkType(station);
+ const landmarkBackdrop=landmarkType==="bridge-bandai"
+  ?'<path d="M0 286 Q180 267 360 286 T720 282 T1200 280 L1200 356 L0 356Z" fill="'+water+'" opacity=".78"/><path d="M0 304 Q200 290 400 306 T800 303 T1200 298" fill="none" stroke="#d9e5e0" stroke-width="3" opacity=".5"/>'
+  :landmarkType==="shinano-river-hills"
+   ?'<path d="M0 244 Q170 216 340 244 T680 238 T1020 230 T1200 242 L1200 330 L0 330Z" fill="'+far+'"/><path d="M0 300 Q220 280 440 302 T880 296 T1200 290 L1200 362 L0 362Z" fill="'+water+'" opacity=".82"/><path d="M0 322 Q220 306 440 325 T880 318 T1200 314" fill="none" stroke="#d9e5e0" stroke-width="3" opacity=".48"/>'
+   :"";
+ const landmarkLandscape=/mountain|fuji|cliffs|gorge|dunes|islands|sandbar|coast|volcano/.test(landmarkType);
+ const landmarkBridge=/bridge/.test(landmarkType);
+ const landmarkWide=/station|oldtown|canal|garden|moat|river|port/.test(landmarkType);
+ const landmarkScale=landmarkLandscape?1.72:landmarkBridge?1.5:landmarkWide?1.34:1.2;
+ const landmarkX=landmarkLandscape?690+mod(seed,90):landmarkBridge?640+mod(seed,100):isUrban?735+mod(seed,110):780+mod(seed,90);
+ const landmarkY=landmarkLandscape?65:landmarkBridge?130:landmarkWide?155:142;
+ const landmark=landmarkType?'<g transform="translate('+landmarkX+' '+landmarkY+') scale('+landmarkScale+' '+landmarkScale+')" opacity=".9">'+getHubLandmarkArtwork(landmarkType,silhouetteBack,"#c7d5d2")+'</g>':"";
  const label=localScene?.label||station?.name||"日本の旅先";
  const stars=isNight?Array.from({length:28},(_,i)=>{const x=mod(seed*13+i*97,1180),y=18+mod(seed*7+i*41,145);return '<circle cx="'+x+'" cy="'+y+'" r="'+(i%5===0?2:1.2)+'" fill="#f0f3ed" opacity=".72"/>';}).join(""):"";
  const sun=isNight?'<path d="M1040 64 Q1080 18 1123 61 Q1093 49 1076 84 Q1060 91 1040 64Z" fill="#e4e8e4"/>':'<circle cx="1030" cy="82" r="34" fill="#fff0c8" opacity=".92"/>';
@@ -2606,7 +2706,7 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
   return "";
  })();
  const sceneName=label+"・"+(isAirport?"空港":isPort?"港":isStation?"駅":"周辺の風景");
- return '<div class="hub-scene-image hub-scene-new season-'+season+' '+time+'" data-background-group="'+group+'" data-terrain="'+terrain+'" data-art-family="'+escapeGameText(artFamily)+'" data-hub-id="'+escapeGameText(String(station?.id||""))+'" role="img" aria-label="'+escapeGameText(sceneName)+'"><svg class="hub-landscape-svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hub-sky-'+seed+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+skyTop+'"/><stop offset="1" stop-color="'+skyBottom+'"/></linearGradient></defs><rect width="1200" height="420" fill="url(#hub-sky-'+seed+')"/>'+stars+sun+clouds+terrainMarkup+sea+buildings.join("")+houses.join("")+landmark+groundMarkup+treeShapes+vegetation+ruralDetails+urbanDetails+coastDetails+airport+terminalDetails+stationForeground+portForeground+weatherOverlay+'</svg></div>';
+ return '<div class="hub-scene-image hub-scene-new season-'+season+' '+time+'" data-background-group="'+group+'" data-terrain="'+terrain+'" data-art-family="'+escapeGameText(artFamily)+'" data-hub-id="'+escapeGameText(String(station?.id||""))+'" data-landmark-type="'+escapeGameText(landmarkType)+'" role="img" aria-label="'+escapeGameText(sceneName)+'"><svg class="hub-landscape-svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hub-sky-'+seed+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+skyTop+'"/><stop offset="1" stop-color="'+skyBottom+'"/></linearGradient></defs><rect width="1200" height="420" fill="url(#hub-sky-'+seed+')"/>'+stars+sun+clouds+terrainMarkup+landmarkBackdrop+sea+buildings.join("")+houses.join("")+landmark+groundMarkup+treeShapes+vegetation+ruralDetails+urbanDetails+coastDetails+airport+terminalDetails+stationForeground+portForeground+weatherOverlay+'</svg></div>';
 }
  
 // SVGの図形をCanvasへラスタライズし、微細な紙・空気感のテクスチャを重ねる。
