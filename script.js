@@ -3704,7 +3704,7 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
   }else if(roll<6.5){
    const cause=["車両点検","人身事故","信号確認"][stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|cause")%3];
    // 人身事故は長時間の運転見合わせ・確認を伴う場合があるため、まれに90分超の大幅遅延を発生させる。
-   const delayMinutes=cause==="人身事故"?95+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|major-delay")%6)*5:10+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|delay")%4)*10;
+   const delayMinutes=cause==="人身事故"?105+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|major-delay")%6)*5:10+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|delay")%4)*10;
    result={status:"delayed",delayMinutes,region,weather:weather.condition,cause,routeId:routeKey};
   }
  }else if(mode==="bus"){
