@@ -1790,6 +1790,34 @@ function gameTime() {
   const h=Math.floor(demoGame.minutes/60)%24, m=demoGame.minutes%60;
   return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");
 }
+
+function getGameTimeOfDayClass() {
+  const minute=((Number(demoGame.minutes)||0)%1440+1440)%1440;
+  if(minute<300||minute>=1200)return "time-night";
+  if(minute<360||minute>=1020)return "time-dusk";
+  if(minute<600)return "time-morning";
+  return "time-day";
+}
+function getHubLandmarkClass(station) {
+  const place=[station?.name,station?.city,station?.prefecture].filter(Boolean).join(" ");
+  if(/富士|河口湖|富士宮/.test(place))return "landmark-fuji";
+  if(/京都|清水寺|東山/.test(place))return "landmark-kyoto";
+  if(/大阪城|大阪市|難波|梅田/.test(place))return "landmark-osaka";
+  if(/東京|千代田区|港区|新宿区|渋谷区/.test(place))return "landmark-tokyo";
+  if(/姫路/.test(place))return "landmark-himeji";
+  if(/名古屋|愛知県/.test(place))return "landmark-nagoya";
+  if(/広島|宮島|廿日市/.test(place))return "landmark-hiroshima";
+  if(/金沢|石川県/.test(place))return "landmark-kanazawa";
+  if(/奈良|斑鳩/.test(place))return "landmark-nara";
+  if(/札幌|北海道/.test(place))return "landmark-sapporo";
+  if(/長岡|新潟県/.test(place))return "landmark-niigata";
+  if(/松本|長野県/.test(place))return "landmark-matsumoto";
+  if(/横浜|神奈川県/.test(place))return "landmark-yokohama";
+  if(/神戸|兵庫県/.test(place))return "landmark-kobe";
+  if(/仙台|宮城県/.test(place))return "landmark-sendai";
+  if(/福岡|博多/.test(place))return "landmark-fukuoka";
+  return "landmark-regional";
+}
 function advanceGame(minutes,travel={}) {
   const elapsed=Math.max(0,Number(minutes)||0);
   const waitMinutes=Math.max(0,Number(travel.waitMinutes)||0);
@@ -2090,7 +2118,7 @@ function renderStationScreen(){
  const hasTransportToday=getStationTransportChoices().length>0;
  const trainsClosed=isTrainServiceClosedToday(getCurrentNode(),getTimetableServices());
  const hubWeatherArea=getWeatherAreaForNode(getCurrentNode()||s),hubWeather=getWeatherForRegion(hubWeatherArea.key,gameDateKey(),demoGame.minutes,getCurrentNode()||s),hubWeatherTheme="weather-"+hubWeather.condition;
-  showSubScreen('<div class="station-hero station-hero-fixed '+getHubSceneryClass(s)+' '+hubWeatherTheme+'"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><section class="station-name-weather" aria-label="現在の拠点"><span class="station-name-weather-prefecture">'+escapeGameText(s.prefecture)+'</span><div class="station-name-weather-main"><span class="station-name-weather-place"><strong>'+escapeGameText(s.name)+'</strong><small>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</small></span><button class="station-name-weather-forecast" id="open-national-weather-name" type="button" aria-label="天気マップを表示"><span>'+weatherConditionIcon(hubWeather.condition)+' '+weatherConditionLabel(hubWeather.condition,state.language==="en")+'</span><strong>'+hubWeather.temperature+'°C</strong><small>'+escapeGameText(hubWeatherArea.area)+'</small><em>'+(state.language==="en"?"▶ View weather":"▶ 天気マップを見る")+'</em></button></div><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></section></div></div>'+renderTransportDisruptionNotice(getCurrentNode(),true)+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+renderThemeStampNotice()+renderPlannedRoutePanel()+
+  showSubScreen('<div class="station-hero station-hero-fixed '+getHubSceneryClass(s)+' '+hubWeatherTheme+' '+getGameTimeOfDayClass()+' '+getHubLandmarkClass(s)+'"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><section class="station-name-weather" aria-label="現在の拠点"><span class="station-name-weather-prefecture">'+escapeGameText(s.prefecture)+'</span><div class="station-name-weather-main"><span class="station-name-weather-place"><strong>'+escapeGameText(s.name)+'</strong><small>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</small></span><button class="station-name-weather-forecast" id="open-national-weather-name" type="button" aria-label="天気マップを表示"><span>'+weatherConditionIcon(hubWeather.condition)+' '+weatherConditionLabel(hubWeather.condition,state.language==="en")+'</span><strong>'+hubWeather.temperature+'°C</strong><small>'+escapeGameText(hubWeatherArea.area)+'</small><em>'+(state.language==="en"?"▶ View weather":"▶ 天気マップを見る")+'</em></button></div><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></section></div></div>'+renderTransportDisruptionNotice(getCurrentNode(),true)+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+renderThemeStampNotice()+renderPlannedRoutePanel()+
  '<div class="station-primary-actions"><button class="game-main-button" id="open-boarding" '+(hasTransportToday?'':'disabled')+'>'+gameIcon("train",19)+' '+(hasTransportToday?'公共交通機関に乗る':trainsClosed?'本日の列車は終了しました':'本日の公共交通機関は終了しました')+'</button><button class="game-outline-button" id="open-timetable">時刻表</button>'+(state.mode==="flag"?"":'<button class="game-outline-button" id="open-transfer-guide">乗換案内</button>')+'</div>'+
  '<div class="game-action-grid"><button class="game-action-card" id="open-national-disruptions"><strong>全国の運行情報</strong><span>運休・遅延路線を確認</span></button><button class="game-action-card" id="open-passes"><strong>フリーパス</strong><span>乗り放題パスを購入・確認</span></button><button class="game-action-card" id="open-map">'+gameIcon("map",25)+'<strong>全国マップ</strong><span>路線と都市のつながり</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",25)+'<strong>街へ行く</strong><span>'+escapeGameText(s.city)+'を観光する</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",25)+'<strong>旅の記録</strong><span>これまでの旅を確認</span></button><button class="game-action-card" id="open-stamp-rally">'+gameIcon("gift",25)+'<strong>スタンプラリー</strong><span>全国47都道府県のスタンプを集めよう</span></button><button class="game-action-card" id="open-rest">'+gameIcon("heart",25)+'<strong>休憩する</strong><span>拠点で時間を過ごす</span></button><button class="game-action-card" id="open-souvenir-collection">'+gameIcon("gift",25)+'<strong>お土産図鑑</strong><span>集めたお土産を確認</span></button><button class="game-action-card taxi-action-card" id="call-taxi">'+gameIcon("taxi",25)+'<strong>タクシーを呼ぶ</strong><span>50km圏内の拠点へ</span></button></div>');
  $("#stamp-notice-close")?.addEventListener("click",()=>$("#stamp-notice-overlay")?.remove());
