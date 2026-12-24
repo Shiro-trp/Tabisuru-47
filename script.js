@@ -2324,6 +2324,7 @@ function getHubSceneryMarkup(station){
  const cls=getHubSceneryClass(station);
  const landmark=getHubLandmarkClass(station);
  const group=getHubBackgroundGroup(station);
+ const localScene=getHubLocalScene(station);
  const label=localScene?.label||(group==="fuji-view"?"富士山の見える風景":
   group==="airport"?"空港の風景":
   group==="port"?"港の風景":
