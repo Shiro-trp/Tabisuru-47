@@ -2580,3 +2580,116 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 .weather-map-local .weather-map-temperature{grid-column:2;grid-row:3}
 .weather-map-local small{grid-column:1/-1}
 @media(max-width:520px){.weather-map-grid{grid-template-columns:1fr!important;gap:8px!important}.weather-map-region{grid-template-columns:minmax(0,1fr) auto auto!important;padding:12px!important}.weather-map-region-title{font-size:14px!important}.weather-map-prefecture-grid,.weather-map-local-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.weather-map-prefecture,.weather-map-local{padding:9px!important}.weather-climate-tag{font-size:9px}}
+
+ 
+/* Town place cards: clearer responsive layout */
+.place-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 12px;
+}
+.place-card {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px 12px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid rgba(38, 59, 75, .16);
+  border-radius: 12px;
+  background: #fff;
+}
+.place-icon {
+  width: 42px;
+  height: 42px;
+  margin-top: 2px;
+}
+.place-info {
+  min-width: 0;
+}
+.place-info h3 {
+  margin: 4px 0 7px;
+  font-size: 16px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.place-info p {
+  margin: 5px 0;
+  font-size: 12px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.place-category {
+  display: inline-block;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.place-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.place-meta span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #f1f4f1;
+  color: #52646d;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.place-action {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 14px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.place-action:disabled {
+  background: #e8ece9;
+  color: #7b8781;
+  cursor: not-allowed;
+}
+@media (min-width: 900px) {
+  .sub-content:has(.town-hero) > .place-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .sub-content:has(.town-hero) .place-card {
+    min-height: 0;
+    grid-template-columns: 44px minmax(0, 1fr);
+    padding: 16px;
+  }
+}
+@media (min-width: 1280px) {
+  .sub-content:has(.town-hero) > .place-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .sub-content:has(.town-hero) > .place-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .sub-content:has(.town-hero) .place-card {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 8px 10px;
+    padding: 12px;
+  }
+  .sub-content:has(.town-hero) .place-icon {
+    width: 36px;
+    height: 36px;
+  }
+  .sub-content:has(.town-hero) .place-info h3 {
+    font-size: 15px;
+  }
+  .sub-content:has(.town-hero) .place-action {
+    min-height: 40px;
+  }
+}
