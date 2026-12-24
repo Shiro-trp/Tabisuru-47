@@ -3502,9 +3502,13 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",m
   });
   lines.setAttribute("viewBox","0 0 "+bounds.width+" "+bounds.height);lines.setAttribute("width",bounds.width);lines.setAttribute("height",bounds.height);
  };
- let updateTimer=null;
  const hideCallouts=()=>entries.forEach(e=>{e.card.style.display="none";e.line.style.display="none";e.dot.style.display="none";});
- const scheduleUpdate=()=>{hideCallouts();if(updateTimer!==null)clearTimeout(updateTimer);updateTimer=setTimeout(()=>{updateTimer=null;update();},420);};
+ let updateFrame=null;
+ // Reposition callouts on the next animation frame while zooming or panning.
+ // Do not hide every card during movement: update() decides visibility from
+ // each anchor's actual screen position, so off-screen hubs disappear and
+ // return immediately when they re-enter the map viewport.
+ const scheduleUpdate=()=>{if(updateFrame!==null)return;updateFrame=requestAnimationFrame(()=>{updateFrame=null;update();});};
  update();map.addEventListener("mapviewchange",scheduleUpdate);if("ResizeObserver"in window){const observer=new ResizeObserver(scheduleUpdate);observer.observe(wrapper);observer.observe(map);}
 }
 function weatherSummaryMarkup(weather,english=false){
