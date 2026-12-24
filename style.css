@@ -2769,3 +2769,5 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 .station-hero.landmark-saga .station-ridge::after,.station-hero.landmark-nagasaki .station-ridge::after,.station-hero.landmark-kumamoto .station-ridge::after,.station-hero.landmark-oita .station-ridge::after,.station-hero.landmark-miyazaki .station-ridge::after,.station-hero.landmark-kagoshima .station-ridge::after,.station-hero.landmark-naha .station-ridge::after{width:56%;height:66%;background:#a9b7a0;clip-path:polygon(0 100%,0 60%,13% 60%,13% 25%,28% 25%,28% 60%,43% 60%,43% 10%,58% 10%,58% 42%,75% 42%,75% 0,89% 0,89% 60%,100% 60%,100% 100%)}
 .station-hero.landmark-aomori .station-sun,.station-hero.landmark-morioka .station-sun,.station-hero.landmark-akita .station-sun{background:#f4e6bf}
 .station-hero.landmark-naha .station-scenery{background:linear-gradient(180deg,rgba(250,211,155,.12),rgba(26,77,89,.32))}
+
+.station-hero.landmark-fukui .station-ridge::after{width:50%;height:58%;background:#b8c6c2;clip-path:polygon(0 100%,0 60%,18% 60%,18% 28%,36% 28%,36% 55%,54% 55%,54% 8%,72% 8%,72% 42%,88% 42%,88% 62%,100% 62%,100% 100%)}
