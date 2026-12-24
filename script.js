@@ -2404,8 +2404,9 @@ function getHubCoverageSceneryClass(station,fallbackClass){
   ["medium","small-to-medium"].includes(scale)?"scenery-urban-medium":
   scale==="small"?"scenery-urban-small":"scenery-rural";
  const terrainFamily=entry.artFamily||"";
- const terrainClass=/mountain|valley/.test(terrainFamily)?"terrain-mountain":
-  /coast|harbor|island/.test(terrainFamily)?"terrain-coast":
+ const terrainClass=/island/.test(terrainFamily)?"terrain-island":
+  /mountain|valley/.test(terrainFamily)?"terrain-mountain":
+  /coast|harbor/.test(terrainFamily)?"terrain-coast":
   "terrain-plain";
  return urbanClass+" "+terrainClass+" coverage-"+String(entry.artFamily||"regional-town-or-landscape").replace(/[^a-z0-9-]/gi,"-");
 }
@@ -2441,7 +2442,8 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
  }
  const hubType=String(station?.type||""),isAirport=hubType==="airport"||hubType.includes("空港")||group==="airport",isPort=hubType==="port"||hubType.includes("港")||group==="port",isStation=hubType==="station";
  const terrain=(cls.match(/terrain-[a-z-]+/)||[])[0]||"terrain-rolling";
- const isCoast=terrain==="terrain-coast"||isPort||["amanohashidate","miyajima","coastal-town"].includes(group);
+ const isIsland=terrain==="terrain-island";
+ const isCoast=terrain==="terrain-coast"||isIsland||isPort||["amanohashidate","miyajima","coastal-town"].includes(group);
  const urbanLarge=cls.includes("scenery-urban-large"),urbanMedium=cls.includes("scenery-urban-medium"),urbanSmall=cls.includes("scenery-urban-small");
  const isUrban=(urbanLarge||urbanMedium||urbanSmall)&&!isAirport&&!isPort;
  const isNight=/night|深夜|夜/.test(time),isDawn=/morning|dawn|朝/.test(time),isDusk=/evening|dusk|夕/.test(time);
@@ -2511,6 +2513,8 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
   if(season==="冬"||isSnow)terrainMarkup+='<path d="M250 166 L290 130 L329 173 L305 162 L290 171 L276 159Z M475 132 L520 92 L560 140 L535 127 L520 137 L505 125Z M974 151 L1010 115 L1047 157 L1024 145 L1010 155 L995 143Z" fill="#edf1ef"/>';
  }else if(terrain==="terrain-plain"){
   terrainMarkup='<path d="M0 286 Q170 246 330 278 Q500 250 680 280 Q880 246 1040 275 Q1130 260 1200 278 L1200 365 L0 365Z" fill="'+far+'"/><path d="M0 326 Q230 298 450 327 Q690 300 900 328 Q1060 306 1200 324 L1200 382 L0 382Z" fill="'+mountain+'"/>';
+ }else if(isIsland){
+  terrainMarkup='<path d="M0 286 Q110 238 215 274 Q315 303 430 266 Q555 218 680 269 Q820 304 930 263 Q1070 221 1200 276 L1200 360 L0 360Z" fill="'+far+'"/><path d="M0 324 Q120 291 240 321 Q365 342 490 309 Q625 275 750 318 Q875 346 1000 310 Q1110 282 1200 319 L1200 360 L0 360Z" fill="'+mountain+'"/>';
  }else if(terrain==="terrain-coast"||isCoast){
   terrainMarkup='<path d="M0 288 Q160 260 330 288 Q510 316 690 284 Q880 255 1040 286 Q1120 270 1200 286 L1200 360 L0 360Z" fill="'+far+'"/><path d="M0 324 Q180 303 360 326 Q560 346 760 319 Q980 294 1200 321 L1200 360 L0 360Z" fill="'+mountain+'"/>';
  }else{
@@ -2533,6 +2537,8 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
   groundMarkup='<path d="M0 350 Q240 330 480 352 Q760 374 1200 344 L1200 420 L0 420Z" fill="'+field+'"/><path d="M0 370 L1200 395 M0 402 L1200 370 M220 350 L180 420 M560 352 L600 420 M920 352 L980 420" stroke="#d4d0b6" stroke-width="4" opacity=".58"/><path d="M0 388 Q300 366 600 390 T1200 382" fill="none" stroke="'+tree+'" stroke-width="3" opacity=".38"/>';
  }else if(terrain==="terrain-mountain"){
   groundMarkup='<path d="M0 350 Q250 320 470 353 Q760 380 1200 344 L1200 420 L0 420Z" fill="'+field+'"/><path d="M0 372 Q250 350 470 375 T950 370 T1200 360" fill="none" stroke="'+tree+'" stroke-width="5" opacity=".55"/>';
+ }else if(isIsland){
+  groundMarkup='<path d="M0 344 Q300 330 600 348 Q900 360 1200 340 L1200 420 L0 420Z" fill="#a9b39d"/><path d="M0 366 Q210 350 410 372 T820 365 T1200 370" fill="none" stroke="'+tree+'" stroke-width="6" opacity=".48"/>';
  }else if(isCoast){
   groundMarkup='<path d="M0 344 Q300 330 600 348 Q900 360 1200 340 L1200 420 L0 420Z" fill="'+(isPort?"#9ba9a8":"#b7b4a4")+'"/>';
  }else{
