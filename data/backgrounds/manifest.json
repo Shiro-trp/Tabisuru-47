@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "systemVersion": "2.1",
-  "description": "Coverage-first runtime integration: all 600 hubs use their indexed scene family, hub type and broad terrain classification. Unverified local landmarks are withheld until verified; image assets remain independently tracked.",
+  "systemVersion": "2.2",
+  "description": "All 600 hubs are assigned a typed procedural scene family at runtime; individually illustrated assets are tracked separately and remain unregistered until produced and reviewed.",
   "defaults": {
     "fit": "cover",
     "position": "50% 50%",
