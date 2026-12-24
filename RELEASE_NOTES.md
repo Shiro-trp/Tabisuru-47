@@ -461,3 +461,9 @@ https://shiro-trp.github.io/Tabisuru-47/
 - Prevented broad prefecture matches from assigning the same landmark to unrelated rural stations; prefectural landmark fallback is now limited to capital-city stations.
 - Added distinct CSS silhouettes for Hakodate, Niigata, Sendai, Sapporo, Kobe, Fukuoka, Yokohama, Kyoto, Nara, Kagoshima, Naha, and Nakatsugawa.
 - Existing save data and transport schedules are unchanged.
+
+
+## v1.3.21
+- Separated station scenery layers: distant landscape, platform, and railway tracks now have explicit stacking order and distinct vertical bands to prevent visual overlap.
+- Compressed the station hub hero into a shorter, wider card, especially on mobile, while retaining the station name, weather, and game time.
+- No save-data or timetable changes.
