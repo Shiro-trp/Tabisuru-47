@@ -2134,8 +2134,8 @@ function getHubTerrainClass(station){
 function getHubLandmarkClass(station){
  const place=[station?.name,station?.city,station?.prefecture].filter(Boolean).join(" ");
  const rules=[
-  ["landmark-tokyo-station",/東京駅|丸の内|八重洲/],
-  ["landmark-tokyo-tower",/東京タワー|神谷町|赤羽橋|芝公園|御成門/],
+  ["landmark-tokyo-station",/東京駅|丸の内|八重洲|千代田区/],
+  ["landmark-tokyo-tower",/東京タワー|神谷町|赤羽橋|芝公園|御成門|港区/],
   ["landmark-skytree",/東京スカイツリー|とうきょうスカイツリー|スカイツリー|押上|業平|墨田区/],
   ["landmark-kaminarimon",/雷門|浅草|浅草寺|台東区/],
   ["landmark-fuji",/富士山|富士市|富士駅|富士宮|河口湖|富士吉田|新富士/],
