@@ -2706,3 +2706,20 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
   -webkit-backdrop-filter:none!important;
   backdrop-filter:none!important;
 }
+
+
+/* v1.2.3: hidden map callouts must stay hidden despite chip display rules */
+.weather-city-chip[hidden]{display:none!important;visibility:hidden!important}
+
+/* Scenic hub title: remove dark panels and blur so the station illustration shows through. */
+.station-hero-fixed .station-overlay{background:transparent!important}
+.station-hero-fixed .station-name-weather{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  border-radius:0!important;
+  padding-left:0!important;
+  padding-right:0!important;
+}
