@@ -2094,15 +2094,17 @@ function renderHorseRacingScreen(){
 }
 
 function getHubSceneryClass(station){
- const place=[station?.name,station?.city,station?.prefecture,...(Array.isArray(station?.nearbyPlaces)?station.nearbyPlaces:[]),...(Array.isArray(station?.spots)?station.spots:[])].filter(Boolean).join(" ");
+ const name=String(station?.name||""),city=String(station?.city||""),prefecture=String(station?.prefecture||"");
+ const place=[name,city,prefecture,...(Array.isArray(station?.nearbyPlaces)?station.nearbyPlaces:[]),...(Array.isArray(station?.spots)?station.spots:[])].filter(Boolean).join(" ");
  const type=String(station?.type||"").toLowerCase();
- if(type==="空港"||type==="airport"||/空港/.test(place))return "scenery-airport";
- if(type==="港"||type==="port"||/フェリーターミナル|埠頭|ふ頭|漁港|マリーナ/.test(place))return "scenery-port";
- if(/港町|海辺の町|漁師町|海沿いの町|小樽|函館|釧路|室蘭|苫小牧|青森|八戸|酒田|新潟|横浜|横須賀|清水|焼津|鳥羽|尾鷲|舞鶴|境港|尾道|呉|下関|門司|博多港|長崎|佐世保|別府|鹿児島港|那覇港|石垣港|宮古島/.test(place))return "scenery-port-town";
+ if(type==="空港"||type==="airport"||/空港/.test(name))return "scenery-airport";
+ if(type==="港"||type==="port"||/フェリーターミナル|埠頭|ふ頭|漁港|マリーナ/.test(name))return "scenery-port";
+ if(/東京|新宿|渋谷|池袋|品川|上野|秋葉原|大宮|立川|八王子|横浜|川崎|新横浜|千葉|船橋|西船橋|浦和|新潟|長岡|燕三条|仙台|札幌|旭川|名古屋|金山|岐阜|京都|大阪|新大阪|天王寺|京橋|三ノ宮|神戸|岡山|広島|小倉|博多|福岡|熊本|鹿児島中央|那覇/.test(name+" "+city))return "scenery-urban";
+ if(/港町|海辺の町|漁師町|海沿いの町|小樽|函館|釧路|室蘭|苫小牧|青森|八戸|酒田|横須賀|清水|焼津|鳥羽|尾鷲|舞鶴|境港|尾道|呉|下関|門司|長崎|佐世保|別府|石垣港|宮古島/.test(place))return "scenery-port-town";
  if(/港|海岸|岬|海水浴場|湾/.test(place))return "scenery-rural-coast";
  if(/山間|山岳|山頂|山麓|高原|峠|渓谷|中津川|恵那|馬籠|温泉|白馬|妙高|魚沼|十日町|飯山|高山|飛騨|奥飛騨|箱根|日光|那須|軽井沢|富良野|美瑛|阿蘇|霧島|高千穂|由布|白川|湯沢|津南/.test(place))return "scenery-rural-mountain";
- if(/田園|水田|庄内|酒田|鶴岡|大潟|佐賀平野|越後平野|米どころ|長岡|三条|燕|新潟県|秋田県/.test(place))return "scenery-rural-rice";
- if(/(?:市|区)$/.test(String(station?.city||""))||/札幌市|青森市|盛岡市|仙台市|秋田市|山形市|福島市|水戸市|宇都宮市|前橋市|さいたま市|千葉市|東京都|横浜市|甲府市|長野市|新潟市|富山市|金沢市|福井市|岐阜市|静岡市|名古屋市|津市|大津市|京都市|大阪市|奈良市|和歌山市|神戸市|鳥取市|松江市|岡山市|広島市|山口市|徳島市|高松市|松山市|高知市|福岡市|佐賀市|長崎市|熊本市|大分市|宮崎市|鹿児島市|那覇市|東京駅|新宿駅|渋谷駅|横浜駅|仙台駅|札幌駅|名古屋駅|京都駅|大阪駅|博多駅/.test(place))return "scenery-urban";
+ if(/田園|水田|庄内|鶴岡|大潟|佐賀平野|越後平野|米どころ|田んぼ|稲作/.test(place))return "scenery-rural-rice";
+ if(/(?:市|区)$/.test(city)||/札幌市|青森市|盛岡市|仙台市|秋田市|山形市|福島市|水戸市|宇都宮市|前橋市|さいたま市|千葉市|東京都|横浜市|甲府市|長野市|新潟市|富山市|金沢市|福井市|岐阜市|静岡市|名古屋市|津市|大津市|京都市|大阪市|奈良市|和歌山市|神戸市|鳥取市|松江市|岡山市|広島市|山口市|徳島市|高松市|松山市|高知市|福岡市|佐賀市|長崎市|熊本市|大分市|宮崎市|鹿児島市|那覇市/.test(city+" "+name))return "scenery-urban";
  return "scenery-rural-village";
 }
 function getHubLandmarkClass(station) {
