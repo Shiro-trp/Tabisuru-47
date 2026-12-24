@@ -1462,7 +1462,7 @@ function openMode(mode) {
 const TITLE_BACKGROUND_IMAGES = [
   { season: "spring", path: "./assets/backgrounds/spring.jpg" },
   { season: "summer", path: "./assets/backgrounds/summer.jpg" },
-  { season: "autumn", path: "./assets/backgrounds/autumn.svg" },
+  { season: "autumn", path: "./assets/backgrounds/autumn.png" },
   { season: "winter", path: "./assets/backgrounds/winter.jpg" }
 ];
 const TITLE_BACKGROUND_QUEUE_KEY = "tabisuru-title-background-queue-v1";
