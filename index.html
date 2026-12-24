@@ -13,35 +13,31 @@
   <link rel="icon" type="image/png" sizes="432x432" href="./assets/icons/tabisuru-icon.png">
   <link rel="apple-touch-icon" href="./assets/icons/tabisuru-icon.png">
   <title>旅する47 | TABISURU 47</title>
-  <link rel="stylesheet" href="style.css?v=20261224-062">
-  <script src="script.js?v=20261224-062" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261224-063">
+  <script src="script.js?v=20261224-063" defer></script>
   <script src="score-attack.js?v=20261222-010" defer></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", async () => {
         try {
-          const registration = await navigator.serviceWorker.register("./sw.js", {
-            updateViaCache: "none"
-          });
-
-          // Some automated browsers expose the ServiceWorkerContainer API but
-          // intentionally stub registration. Treat that as unavailable instead
-          // of throwing while trying to call update() on an empty result.
-          if (!registration || typeof registration.update !== "function") return;
-
-          // Check for a newly published worker whenever the app is opened.
-          registration.update().catch(error => {
-            console.warn("Service Worker update check failed:", error);
-          });
-
-          // A newly activated worker takes control immediately; reload once
-          // so the page also uses the newly published app files.
+          // Listen before checking for an update so a fast activation is not missed.
           let refreshing = false;
           navigator.serviceWorker.addEventListener("controllerchange", () => {
             if (refreshing) return;
             refreshing = true;
             window.location.reload();
           });
+
+          const registration = await navigator.serviceWorker.register("./sw.js", {
+            updateViaCache: "none"
+          });
+          if (!registration || typeof registration.update !== "function") return;
+
+          // Explicitly wait for the update check on every app launch.
+          await registration.update();
+          if (registration.waiting) {
+            registration.waiting.postMessage({ type: "SKIP_WAITING" });
+          }
         } catch (error) {
           console.error("Service Worker registration failed:", error);
         }
