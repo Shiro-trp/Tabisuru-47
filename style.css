@@ -3594,3 +3594,24 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
  .station-hero.station-hero-fixed,.station-hero.station-hero-fixed .station-overlay{height:210px!important;min-height:210px!important}
  .station-hero.station-hero-fixed .station-overlay{padding:10px 13px!important}
 }
+
+/* v1.3.26: clear, lightweight loading transitions for travel screens */
+.travel-loading-overlay{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:rgba(17,31,37,.48);backdrop-filter:blur(3px);opacity:1;transition:opacity .18s ease}
+.travel-loading-overlay.is-leaving{opacity:0;pointer-events:none}
+.travel-loading-card{width:min(280px,86vw);padding:22px 20px 18px;border:1px solid rgba(255,255,255,.55);border-radius:16px;background:#fff;color:#263a40;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.2)}
+.travel-loading-card>strong{display:block;margin-top:12px;font-size:14px}
+.travel-loading-scene{position:relative;display:grid;place-items:center;height:62px;overflow:hidden;border-radius:10px;background:linear-gradient(180deg,#d8edf2 0 62%,#dce5d8 63% 100%)}
+.travel-loading-icon{position:relative;z-index:2;font-size:29px;animation:travel-loading-bob .8s ease-in-out infinite alternate}
+.travel-loading-track{position:absolute;right:-20%;bottom:13px;left:-20%;height:3px;background:repeating-linear-gradient(90deg,#71858a 0 18px,transparent 18px 25px);animation:travel-loading-move .7s linear infinite}
+.travel-loading-map .travel-loading-icon{animation:travel-loading-map-pulse 1s ease-in-out infinite alternate}
+.travel-loading-timetable .travel-loading-icon{animation:travel-loading-board .9s ease-in-out infinite}
+.travel-loading-transport .travel-loading-icon{animation:travel-loading-bob .65s ease-in-out infinite alternate}
+.travel-loading-dots{display:flex;justify-content:center;gap:5px;margin-top:10px}
+.travel-loading-dots i{width:5px;height:5px;border-radius:50%;background:#4b8191;animation:travel-loading-dot .8s ease-in-out infinite}
+.travel-loading-dots i:nth-child(2){animation-delay:.15s}.travel-loading-dots i:nth-child(3){animation-delay:.3s}
+@keyframes travel-loading-bob{to{transform:translateY(-5px)}}
+@keyframes travel-loading-map-pulse{to{transform:scale(1.14) rotate(5deg)}}
+@keyframes travel-loading-board{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes travel-loading-move{to{background-position:25px 0}}
+@keyframes travel-loading-dot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.travel-loading-overlay *{animation:none!important;transition:none!important}}
