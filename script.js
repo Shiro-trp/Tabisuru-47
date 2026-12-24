@@ -2567,6 +2567,64 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
  const sceneName=label+"・"+(isAirport?"空港":isPort?"港":isStation?"駅":"周辺の風景");
  return '<div class="hub-scene-image hub-scene-new season-'+season+' '+time+'" data-background-group="'+group+'" data-terrain="'+terrain+'" data-art-family="'+escapeGameText(artFamily)+'" data-hub-id="'+escapeGameText(String(station?.id||""))+'" role="img" aria-label="'+escapeGameText(sceneName)+'"><svg class="hub-landscape-svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hub-sky-'+seed+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+skyTop+'"/><stop offset="1" stop-color="'+skyBottom+'"/></linearGradient></defs><rect width="1200" height="420" fill="url(#hub-sky-'+seed+')"/>'+stars+sun+clouds+terrainMarkup+sea+buildings.join("")+houses.join("")+landmark+groundMarkup+treeShapes+airport+terminalDetails+stationForeground+portForeground+weatherOverlay+'</svg></div>';
 }
+ 
+// SVGの図形をCanvasへラスタライズし、微細な紙・空気感のテクスチャを重ねる。
+// 外部API・画像生成サービス・追加通信は使わず、拠点IDから決定的に描画する。
+function rasterizeHubSceneCanvas(scene){
+ if(!scene||scene.dataset.canvasReady==="1")return;
+ const svg=scene.querySelector("svg.hub-landscape-svg");
+ if(!svg)return;
+ scene.dataset.canvasReady="1";
+ const canvas=document.createElement("canvas");
+ canvas.className="hub-landscape-canvas";
+ canvas.width=1200;canvas.height=420;
+ canvas.setAttribute("aria-hidden","true");
+ scene.insertBefore(canvas,svg);
+ const ctx=canvas.getContext("2d",{alpha:false});
+ if(!ctx){scene.dataset.canvasReady="0";canvas.remove();return;}
+ const source=new XMLSerializer().serializeToString(svg);
+ const image=new Image();
+ image.onload=()=>{
+  ctx.drawImage(image,0,0,1200,420);
+  const id=String(scene.dataset.hubId||"hub");
+  let seed=0;for(let i=0;i<id.length;i++)seed=(seed*31+id.charCodeAt(i))>>>0;
+  const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+  // 低コントラストの大気レイヤーで、輪郭の硬さを抑える。
+  const atmosphere=ctx.createLinearGradient(0,0,0,420);
+  atmosphere.addColorStop(0,"rgba(255,248,232,.045)");
+  atmosphere.addColorStop(.58,"rgba(255,255,255,0)");
+  atmosphere.addColorStop(1,"rgba(34,48,48,.075)");
+  ctx.fillStyle=atmosphere;ctx.fillRect(0,0,1200,420);
+  // 拠点ごとに固定した控えめな粒状感。毎回同じ景色になる。
+  ctx.save();ctx.globalAlpha=.12;
+  for(let i=0;i<1150;i++){
+   const x=random()*1200,y=random()*420,a=.12+random()*.22;
+   ctx.fillStyle=random()>.5?"rgba(255,255,245,"+a+")":"rgba(35,48,45,"+a+")";
+   const size=random()>.92?2:1;
+   ctx.fillRect(x,y,size,size);
+  }
+  ctx.restore();
+  scene.classList.add("hub-scene-canvas-ready");
+ };
+ image.onerror=()=>{canvas.remove();scene.dataset.canvasReady="0";};
+ image.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(source);
+}
+function scanHubSceneCanvases(root){
+ if(!root)return;
+ if(root.matches?.(".hub-scene-new"))rasterizeHubSceneCanvas(root);
+ root.querySelectorAll?.(".hub-scene-new").forEach(rasterizeHubSceneCanvas);
+}
+function installHubSceneCanvasRenderer(){
+ if(!document.body||window.__tabisuruHubCanvasObserver)return;
+ window.__tabisuruHubCanvasObserver=new MutationObserver(records=>{
+  for(const record of records)for(const node of record.addedNodes)if(node.nodeType===1)scanHubSceneCanvases(node);
+ });
+ window.__tabisuruHubCanvasObserver.observe(document.body,{childList:true,subtree:true});
+ scanHubSceneCanvases(document);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",installHubSceneCanvasRenderer,{once:true});
+else installHubSceneCanvasRenderer();
+
 function renderStationScreen(){
  const s=demoGame.station;
  if(recordCurrentEnvironmentEvents(s)){saveCurrentTrip();if(!tripInProgress)return;}
