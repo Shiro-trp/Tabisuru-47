@@ -2178,10 +2178,10 @@ function getHubTerrainClass(station){
 function getHubLandmarkClass(station){
  const place=[station?.name,station?.city,station?.prefecture].filter(Boolean).join(" ");
  const rules=[
-  ["landmark-tokyo-station",/東京駅|丸の内|八重洲|千代田区/],
-  ["landmark-tokyo-tower",/東京タワー|神谷町|赤羽橋|芝公園|御成門|浜松町駅/],
-  ["landmark-skytree",/東京スカイツリー|とうきょうスカイツリー|スカイツリー|押上|業平|墨田区/],
-  ["landmark-kaminarimon",/雷門|浅草|浅草寺|台東区/],
+  ["landmark-tokyo-station",/東京駅|丸の内駅舎|丸の内口|八重洲口/],
+  ["landmark-tokyo-tower",/東京タワー|神谷町駅|赤羽橋駅|芝公園駅|御成門駅/],
+  ["landmark-skytree",/東京スカイツリー|とうきょうスカイツリー|スカイツリー駅|押上駅/],
+  ["landmark-kaminarimon",/雷門|浅草寺|浅草駅/],
   ["landmark-fuji",/富士山|富士市|富士駅|富士宮|河口湖|富士吉田|新富士/],
   ["landmark-sapporo",/札幌駅|札幌市/],
   ["landmark-aomori",/青森駅|新青森|青森市/],
@@ -2243,14 +2243,10 @@ function getHubBackgroundGroup(station){
  if(/天橋立/.test(place))return "amanohashidate";
  if(/宮島|厳島/.test(place))return "miyajima";
  if(/草津温泉|草津町/.test(place))return "kusatsu-onsen";
- if(/松本市|松本駅/.test(place))return "matsumoto";
- if(/函館市|函館駅/.test(place))return "hakodate";
- if(/横浜市|みなとみらい/.test(place))return "yokohama";
  if(/京都市|京都駅/.test(place))return "kyoto";
- if(/札幌市|札幌駅/.test(place))return "sapporo";
- if(/長岡市|長岡駅/.test(place))return "nagaoka";
- if(/新潟市|新潟駅/.test(place))return "niigata";
- if(/城下町|会津若松|松江|姫路|金沢/.test(place))return "castle-town";
+ // City names do not imply a specific landmark: use the local terrain class below.
+ // Hakodate, Yokohama, Matsumoto, Sapporo, Niigata and castle towns retain
+ // their own landmark silhouette classes, but share only broad scenery types.
  const scenery=getHubSceneryClass(station);
  if(scenery.includes("scenery-urban"))return "urban";
  if(scenery.includes("terrain-coast"))return "coastal-town";
@@ -2262,7 +2258,7 @@ function getHubSceneIndex(station){
  const group=getHubBackgroundGroup(station),cls=getHubSceneryClass(station);
  const northern=/北海道|青森県|岩手県|秋田県|山形県|福島県|新潟県|富山県|石川県|福井県|長野県/.test(String(station?.prefecture||""));
  const winter=northern&&currentGameSeason(currentGameDate())==="冬";
- const sharedScenes={"fuji-view":0,"tokyo-metropolitan":1,"urban":1,"airport":1,"castle-town":2,"matsumoto":2,"hakodate":11,"yokohama":4,"coastal-town":11,"port":11,"kyoto":5,"amanohashidate":11,"miyajima":6,"kusatsu-onsen":8,"sapporo":1,"niigata":9,"nagaoka":7,"rice-country":9,"mountain-village":winter?10:8,"rural":winter?10:8};
+ const sharedScenes={"fuji-view":0,"tokyo-metropolitan":1,"urban":1,"airport":1,"coastal-town":11,"port":11,"kyoto":5,"amanohashidate":11,"miyajima":6,"kusatsu-onsen":8,"rice-country":9,"mountain-village":winter?10:8,"rural":winter?10:8};
  if(Object.prototype.hasOwnProperty.call(sharedScenes,group))return sharedScenes[group];
  if(cls.includes("terrain-coast"))return 11;
  if(cls.includes("terrain-plain"))return 9;
