@@ -1473,34 +1473,46 @@ function setSeasonalBackground() {
   const scenery = $(".scenery");
   if (!image || !scenery || TITLE_BACKGROUND_IMAGES.length !== 4) return;
 
-  // 4季節からランダム選択。連続して同じ季節にならないようにする。
+  // 4季節からランダム選択。直前と同じ季節は連続させない。
   const choices = TITLE_BACKGROUND_IMAGES.filter(item => item.path !== lastTitleBackground);
   const selected = choices[Math.floor(Math.random() * choices.length)] || TITLE_BACKGROUND_IMAGES[0];
   const token = ++titleBackgroundLoadToken;
-  const apply = (item) => {
-    if (token !== titleBackgroundLoadToken) return;
-    lastTitleBackground = item.path;
-    image.onload = null;
-    image.onerror = null;
+  const attempted = new Set();
+
+  const tryImage = (item) => {
+    if (token !== titleBackgroundLoadToken || attempted.has(item.path)) return;
+    attempted.add(item.path);
+    image.onload = () => {
+      if (token !== titleBackgroundLoadToken) return;
+      lastTitleBackground = item.path;
+      image.style.opacity = "1";
+      image.dataset.season = item.season;
+      image.dataset.background = item.path;
+      scenery.dataset.season = item.season;
+      scenery.dataset.background = item.path;
+    };
+    image.onerror = () => {
+      const next = TITLE_BACKGROUND_IMAGES.find(candidate => !attempted.has(candidate.path));
+      if (next) {
+        tryImage(next);
+      } else {
+        image.style.opacity = "0";
+        image.removeAttribute("src");
+        scenery.dataset.season = "fallback";
+        scenery.dataset.background = "gradient-fallback";
+      }
+    };
     image.alt = "";
     image.decoding = "async";
     image.loading = "eager";
     image.style.display = "block";
     image.style.visibility = "visible";
-    image.dataset.season = item.season;
-    image.dataset.background = item.path;
-    scenery.dataset.season = item.season;
-    scenery.dataset.background = item.path;
-    // 背景画像はimg要素だけで描画し、CSS背景との二重表示・不一致を防ぐ。
+    image.style.opacity = "0";
     scenery.style.backgroundImage = "none";
-    image.onerror = () => {
-      if (token !== titleBackgroundLoadToken) return;
-      const fallback = TITLE_BACKGROUND_IMAGES.find(candidate => candidate.path !== item.path);
-      if (fallback) apply(fallback);
-    };
     image.src = item.path;
   };
-  apply(selected);
+
+  tryImage(selected);
 }
 // Title background is selected once after the DOM is ready, below.\n// Try title music on load; browsers may defer playback until the first user gesture.
 startTitleBgm();
