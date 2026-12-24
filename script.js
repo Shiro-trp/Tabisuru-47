@@ -2559,7 +2559,8 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
   const focusY=Math.max(0,Math.min(1,Number(focus.y)||.55))*100;
   const season=currentGameSeason(currentGameDate()),time=getGameTimeOfDayClass(),weather=weatherCondition||"sunny";
   const label=illustrationEntry.hubName||station?.name||"日本の旅先";
-  return '<div class="hub-scene-image hub-scene-illustrated season-'+season+' '+time+'" data-weather="'+escapeGameText(weather)+'" role="img" aria-label="'+escapeGameText(label)+'の風景" style="--hub-art:url('+illustrationAsset+');--hub-focus-x:'+focusX+'%;--hub-focus-y:'+focusY+'%"><div class="hub-illustration-art"></div><div class="hub-illustration-atmosphere" aria-hidden="true"></div><div class="hub-illustration-weather" aria-hidden="true"></div></div>';
+  const stationTrackOverlay=String(station?.type||"")==="station"?'<div class="hub-illustration-rail" aria-hidden="true"></div>':"";
+  return '<div class="hub-scene-image hub-scene-illustrated season-'+season+' '+time+'" data-weather="'+escapeGameText(weather)+'" role="img" aria-label="'+escapeGameText(label)+'の風景" style="--hub-art:url('+illustrationAsset+');--hub-focus-x:'+focusX+'%;--hub-focus-y:'+focusY+'%"><div class="hub-illustration-art"></div><div class="hub-illustration-atmosphere" aria-hidden="true"></div><div class="hub-illustration-weather" aria-hidden="true"></div>'+stationTrackOverlay+'</div>';
  }
  const hubType=String(station?.type||""),isAirport=hubType==="airport"||hubType.includes("空港")||group==="airport",isPort=hubType==="port"||hubType.includes("港")||group==="port",isStation=hubType==="station";
  const coverageEntry=getHubCoverageEntry(station);
