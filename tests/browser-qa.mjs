@@ -106,6 +106,33 @@ async function runSession(browser, config) {
   }
 
   try {
+    await step("時間帯別背景の光演出", async () => {
+      const result = await page.evaluate(() => {
+        const scene = document.createElement("div");
+        scene.className = "hub-scene-illustrated";
+        scene.dataset.artFamily = "major-city-urban-fabric";
+        const art = document.createElement("div");
+        art.className = "hub-illustration-art";
+        const atmosphere = document.createElement("div");
+        atmosphere.className = "hub-illustration-atmosphere";
+        scene.append(art, atmosphere);
+        document.body.append(scene);
+        const classes = ["time-dawn","time-morning","time-day","time-evening","time-dusk","time-night"];
+        const styles = classes.map(name => {
+          scene.className = "hub-scene-illustrated " + name;
+          return { name, atmosphere: getComputedStyle(atmosphere).backgroundImage, artFilter: getComputedStyle(art).filter };
+        });
+        scene.remove();
+        return styles;
+      });
+      if (result.length !== 6 || result.some(item => item.atmosphere === "none")) {
+        throw new Error("時間帯別の背景演出が不足しています: " + JSON.stringify(result));
+      }
+      if (new Set(result.map(item => item.atmosphere)).size < 5) {
+        throw new Error("時間帯ごとの光表現に十分な差がありません");
+      }
+    });
+
     await step("トップページとタイトル画面", async () => {
       const response = await page.goto(baseURL, { waitUntil: "domcontentloaded", timeout: 30000 });
       if (!response || !response.ok()) throw new Error("HTTP " + (response?.status() || "no response"));

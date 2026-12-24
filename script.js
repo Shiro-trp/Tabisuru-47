@@ -1888,10 +1888,13 @@ function gameTime() {
 
 function getGameTimeOfDayClass() {
   const minute=((Number(demoGame.minutes)||0)%1440+1440)%1440;
-  if(minute<300||minute>=1200)return "time-night";
-  if(minute<360||minute>=1020)return "time-dusk";
+  // 朝焼け・夕焼けの時間を分け、時間経過に合わせて段階的に変化させる。
+  if(minute<300||minute>=1260)return "time-night";
+  if(minute<420)return "time-dawn";
   if(minute<600)return "time-morning";
-  return "time-day";
+  if(minute<960)return "time-day";
+  if(minute<1140)return "time-evening";
+  return "time-dusk";
 }
 function advanceGame(minutes,travel={}) {
   const elapsed=Math.max(0,Number(minutes)||0);
