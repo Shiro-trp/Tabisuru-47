@@ -164,6 +164,7 @@ async function runSession(browser, config) {
           const missingScenes = [];
           const familyMismatches = [];
           const families = new Set();
+          const ruralVariants = new Set();
           for (const entry of entries) {
             const node = nodeById.get(entry.nodeId);
             if (!node) { missingNodes.push(entry.nodeId); continue; }
@@ -172,6 +173,7 @@ async function runSession(browser, config) {
             const scene = wrapper.querySelector(".hub-scene-new");
             if (!scene) { missingScenes.push(entry.nodeId); continue; }
             families.add(scene.dataset.artFamily || "");
+            if (scene.dataset.ruralVariant !== undefined && scene.dataset.ruralVariant !== "") ruralVariants.add(scene.dataset.ruralVariant);
             if (scene.dataset.hubId !== entry.nodeId || scene.dataset.artFamily !== entry.artFamily) {
               familyMismatches.push({ id: entry.nodeId, expected: entry.artFamily, actual: scene.dataset.artFamily || "" });
             }
@@ -194,6 +196,7 @@ async function runSession(browser, config) {
             missingScenes,
             familyMismatches,
             localLandmarkCount: localIds.length,
+            ruralVariantCount: ruralVariants.size,
             missingLandmarkMappings,
             missingLandmarkArtwork
           };
@@ -201,7 +204,7 @@ async function runSession(browser, config) {
         sessionReport.backgroundAudit = audit;
         if (audit.hubCount !== 600 || audit.missingNodes.length || audit.missingScenes.length ||
             audit.familyMismatches.length || audit.missingLandmarkMappings.length ||
-            audit.missingLandmarkArtwork.length) {
+            audit.missingLandmarkArtwork.length || audit.ruralVariantCount < 4) {
           throw new Error("全国背景監査に不一致があります: " + JSON.stringify(audit));
         }
       });
