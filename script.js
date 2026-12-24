@@ -973,7 +973,7 @@ function translateUiDom(root=document) {
     if(node.nodeValue!==translated){uiTranslatingNodes.add(node);node.nodeValue=translated;}
   });
   if(root.nodeType===Node.ELEMENT_NODE || root===document){
-    const elements=root===document?[...document.querySelectorAll("[placeholder],[aria-label],[title]")]:[root,...root.querySelectorAll?.("[placeholder],[aria-label],[title],meta[name=\"description\"],meta[name=\"apple-mobile-web-app-title\"]")||[]];
+    const elements=root===document?[...document.querySelectorAll("[placeholder],[aria-label],[title]")]:[root,...root.querySelectorAll?.("[placeholder],[aria-label],[title],meta[name=["landmark-tokyo-station",/東京駅|大手町|二重橋前|丸の内|八重洲/]description["landmark-tokyo-tower",/東京タワー|神谷町|赤羽橋|芝公園|御成門/]],meta[name=["landmark-skytree",/東京スカイツリー|とうきょうスカイツリー|スカイツリー|押上|業平/]apple-mobile-web-app-title["landmark-kaminarimon",/雷門|浅草|浅草寺/]]")||[]];
     elements.forEach(element=>["placeholder","aria-label","title","content"].forEach(attribute=>{
       const value=element.getAttribute(attribute);
       if(value===null)return;
@@ -2139,7 +2139,7 @@ function getHubTerrainClass(station){
   "hamamatsu-sta":"terrain-plain",
   "shimizu-port":"terrain-coast",
   "new-chitose-airport":"terrain-rolling",
-  "kushiro-airport":"terrain-coast",
+  "kushiro-airport":"terrain-rolling",
   "aomori-airport":"terrain-rolling",
   "sendai-airport":"terrain-coast",
   "narita-airport":"terrain-rolling",
@@ -2147,16 +2147,29 @@ function getHubTerrainClass(station){
   "chubu-airport":"terrain-coast",
   "kansai-airport":"terrain-coast",
   "hiroshima-airport":"terrain-rolling",
-  "fukuoka-airport":"terrain-coast",
+  "fukuoka-airport":"terrain-rolling",
   "kagoshima-airport":"terrain-rolling",
   "naha-airport":"terrain-coast",
-  "komatsu-airport":"terrain-rolling",
+  "komatsu-airport":"terrain-plain",
   "yonago-airport":"terrain-coast",
   "kochi-airport":"terrain-coast"
  };
  if(terrainByHubId[id])return terrainByHubId[id];
  if(type==="port"||type==="港")return "terrain-coast";
- // 駅は市全体ではなく、駅名・施設名から海辺であることが分かる場合だけ海岸景観にする。
+ // 登録済み港湾の座標との距離で、駅・観光拠点の沿岸性を判定する。
+ // 市町村名では判定せず、近接する港がある場合だけ海辺の景観にする。
+ const node=transportNodes.find(item=>item.id===id);
+ const lat=Number(station?.lat??node?.lat),lon=Number(station?.lon??node?.lon);
+ if(Number.isFinite(lat)&&Number.isFinite(lon)){
+  const nearbyPort=transportNodes.some(port=>{
+   if(port.type!=="port"||port.id===id||!Number.isFinite(port.lat)||!Number.isFinite(port.lon))return false;
+   const rad=Math.PI/180,dLat=(port.lat-lat)*rad,dLon=(port.lon-lon)*rad;
+   const a=Math.sin(dLat/2)**2+Math.cos(lat*rad)*Math.cos(port.lat*rad)*Math.sin(dLon/2)**2;
+   return 6371*2*Math.asin(Math.sqrt(a))<=1.8;
+  });
+  if(nearbyPort)return "terrain-coast";
+ }
+ // 港湾施設・海岸駅は名称でも補完する。
  if(/港駅|港町駅|フェリーターミナル|海岸駅|マリーナ|漁港|埠頭|波止場|海浜公園/.test(stationName))return "terrain-coast";
  if(/山間|山岳|山麓|山あい|岳|峠|高原|渓谷|白馬|妙高|魚沼|十日町|飯山|高山|飛騨|奥飛騨|箱根|日光|那須|軽井沢|富良野|美瑛|阿蘇|霧島|高千穂|由布|白川|津川|只見|会津|湯沢町|南魚沼|奥多摩|秩父|中津川|木曽|大町|安曇野/.test(place))return "terrain-mountain";
  if(/新潟|長岡|三条|燕|庄内|酒田|鶴岡|秋田|大潟|佐賀平野|越後平野|岡山|帯広|十勝|筑紫平野|関東平野|濃尾平野/.test(place))return "terrain-plain";
