@@ -1350,7 +1350,7 @@ function startNodeTypeLabel(type) {
 }
 
 async function startNewTrip() {
-  const [loadedNodes]=await Promise.all([transportNodesReady,transportServicesReady,placesDataReady,dishesDataReady,souvenirDataReady]);
+  const [loadedNodes]=await Promise.all([transportNodesReady,transportServicesReady]);
   const eligibleTypes=["station","port","airport","destination"];
   let selectedStart=null;
 
@@ -1540,8 +1540,13 @@ const transportServicesReady = fetch("data/transport-services.json?v=20261224-00
     return [];
   });
 Promise.all([transportNodesReady,transportServicesReady]).then(()=>{
- const report=validateTransportTimetableData();
- if(report.issues.length===0)console.info("全国ダイヤグラム検証完了:",report.serviceCount+"便系統 / "+report.stationCount+"拠点 / "+report.routeCount+"路線");
+ const validateWhenIdle=()=>{
+  const report=validateTransportTimetableData();
+  if(report.issues.length===0)console.info("全国ダイヤグラム検証完了:",report.serviceCount+"便系統 / "+report.stationCount+"拠点 / "+report.routeCount+"路線");
+ };
+ // 全便の整合性点検は初回表示・操作を止めないよう、アイドル時に実行する。
+ if(typeof window.requestIdleCallback==="function")window.requestIdleCallback(validateWhenIdle,{timeout:8000});
+ else window.setTimeout(validateWhenIdle,2500);
 });
 
 let placeDataByNodeId = {};
@@ -1701,7 +1706,7 @@ async function resumeSavedTrip() {
   if(!demoGame.startNodeId)demoGame.startNodeId=state.settings.startNode?.id||demoGame.station.id;
   if(!state.settings.startSeason) state.settings.startSeason="spring";
   tripInProgress = true;
-  await Promise.all([placesDataReady,dishesDataReady]);
+  await Promise.all([transportNodesReady,transportServicesReady]);
   renderStationScreen();
 }
 
@@ -2142,11 +2147,13 @@ function getHubLandmarkClass(station) {
 function renderStationScreen(){
  const s=demoGame.station;
  if(recordCurrentEnvironmentEvents(s)){saveCurrentTrip();if(!tripInProgress)return;}
- const hasTransportToday=getStationTransportChoices().length>0;
- const trainsClosed=isTrainServiceClosedToday(getCurrentNode(),getTimetableServices());
+ const currentNode=getCurrentNode();
+ // 拠点画面では全便の発車判定を行わず、停車サービスの有無だけを軽量に確認する。
+ // 正確な運行状況・発車時刻は「公共交通機関に乗る」を開いた時点で計算する。
+ const hasTransportToday=!!currentNode&&transportServices.some(service=>Array.isArray(service.stops)&&service.stops.includes(currentNode.id));
  const hubWeatherArea=getWeatherAreaForNode(getCurrentNode()||s),hubWeather=getWeatherForRegion(hubWeatherArea.key,gameDateKey(),demoGame.minutes,getCurrentNode()||s),hubWeatherTheme="weather-"+hubWeather.condition;
   showSubScreen('<div class="station-hero station-hero-fixed '+getHubSceneryClass(s)+' '+hubWeatherTheme+' '+getGameTimeOfDayClass()+' '+getHubLandmarkClass(s)+'"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><section class="station-name-weather" aria-label="現在の拠点"><span class="station-name-weather-prefecture">'+escapeGameText(s.prefecture)+'</span><div class="station-name-weather-main"><span class="station-name-weather-place"><strong>'+escapeGameText(s.name)+'</strong><small>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</small></span><button class="station-name-weather-forecast" id="open-national-weather-name" type="button" aria-label="天気マップを表示"><span>'+weatherConditionIcon(hubWeather.condition)+' '+weatherConditionLabel(hubWeather.condition,state.language==="en")+'</span><strong>'+hubWeather.temperature+'°C</strong><small>'+escapeGameText(hubWeatherArea.area)+'</small><em>'+(state.language==="en"?"▶ View weather":"▶ 天気マップを見る")+'</em></button></div><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></section></div></div>'+renderTransportDisruptionNotice(getCurrentNode(),true)+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+renderThemeStampNotice()+renderPlannedRoutePanel()+
- '<div class="station-primary-actions"><button class="game-main-button" id="open-boarding" '+(hasTransportToday?'':'disabled')+'>'+gameIcon("train",19)+' '+(hasTransportToday?'公共交通機関に乗る':trainsClosed?'本日の列車は終了しました':'本日の公共交通機関は終了しました')+'</button><button class="game-outline-button" id="open-timetable">時刻表</button>'+(state.mode==="flag"?"":'<button class="game-outline-button" id="open-transfer-guide">乗換案内</button>')+'</div>'+
+ '<div class="station-primary-actions"><button class="game-main-button" id="open-boarding" '+(hasTransportToday?'':'disabled')+'>'+gameIcon("train",19)+' '+'公共交通機関に乗る'+'</button><button class="game-outline-button" id="open-timetable">時刻表</button>'+(state.mode==="flag"?"":'<button class="game-outline-button" id="open-transfer-guide">乗換案内</button>')+'</div>'+
  '<div class="game-action-grid"><button class="game-action-card" id="open-national-disruptions"><strong>全国の運行情報</strong><span>運休・遅延路線を確認</span></button><button class="game-action-card" id="open-passes"><strong>フリーパス</strong><span>乗り放題パスを購入・確認</span></button><button class="game-action-card" id="open-map">'+gameIcon("map",25)+'<strong>全国マップ</strong><span>路線と都市のつながり</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",25)+'<strong>街へ行く</strong><span>'+escapeGameText(s.city)+'を観光する</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",25)+'<strong>旅の記録</strong><span>これまでの旅を確認</span></button><button class="game-action-card" id="open-stamp-rally">'+gameIcon("gift",25)+'<strong>スタンプラリー</strong><span>全国47都道府県のスタンプを集めよう</span></button><button class="game-action-card" id="open-rest">'+gameIcon("heart",25)+'<strong>休憩する</strong><span>拠点で時間を過ごす</span></button><button class="game-action-card" id="open-souvenir-collection">'+gameIcon("gift",25)+'<strong>お土産図鑑</strong><span>集めたお土産を確認</span></button><button class="game-action-card taxi-action-card" id="call-taxi">'+gameIcon("taxi",25)+'<strong>タクシーを呼ぶ</strong><span>50km圏内の拠点へ</span></button></div>');
  $("#stamp-notice-close")?.addEventListener("click",()=>$("#stamp-notice-overlay")?.remove());
  $("#open-boarding").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(()=>renderBoardingScreen()));
