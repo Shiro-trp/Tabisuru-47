@@ -2441,9 +2441,14 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
   return '<div class="hub-scene-image hub-scene-illustrated season-'+season+' '+time+'" data-weather="'+escapeGameText(weather)+'" role="img" aria-label="'+escapeGameText(label)+'の風景" style="--hub-art:url('+illustrationAsset+');--hub-focus-x:'+focusX+'%;--hub-focus-y:'+focusY+'%"><div class="hub-illustration-art"></div><div class="hub-illustration-atmosphere" aria-hidden="true"></div><div class="hub-illustration-weather" aria-hidden="true"></div></div>';
  }
  const hubType=String(station?.type||""),isAirport=hubType==="airport"||hubType.includes("空港")||group==="airport",isPort=hubType==="port"||hubType.includes("港")||group==="port",isStation=hubType==="station";
+ const coverageEntry=getHubCoverageEntry(station);
+ const artFamily=coverageEntry?.artFamily||"legacy-fallback";
  const terrain=(cls.match(/terrain-[a-z-]+/)||[])[0]||"terrain-rolling";
- const isIsland=terrain==="terrain-island";
- const isCoast=terrain==="terrain-coast"||isIsland||isPort||["amanohashidate","miyajima","coastal-town"].includes(group);
+ const isIsland=terrain==="terrain-island"||/island/.test(artFamily);
+ const isMountainScene=/mountain|valley/.test(artFamily);
+ const isCoastalTown=/coastal-town|coastal-tourism/.test(artFamily);
+ const isIslandScene=/island/.test(artFamily);
+ const isCoast=terrain==="terrain-coast"||isIsland||isPort||isCoastalTown||["amanohashidate","miyajima","coastal-town"].includes(group);
  const urbanLarge=cls.includes("scenery-urban-large"),urbanMedium=cls.includes("scenery-urban-medium"),urbanSmall=cls.includes("scenery-urban-small");
  const isUrban=(urbanLarge||urbanMedium||urbanSmall)&&!isAirport&&!isPort;
  const isNight=/night|深夜|夜/.test(time),isDawn=/morning|dawn|朝/.test(time),isDusk=/evening|dusk|夕/.test(time);
@@ -2508,12 +2513,12 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
  }
  // 地形ごとに遠景と地面の構造を変える。平野・山間・丘陵・海岸を同じ山並みにしない。
  let terrainMarkup="";
- if(terrain==="terrain-mountain"){
+ if(isMountainScene||terrain==="terrain-mountain"){
   terrainMarkup='<path d="M0 300 L95 230 L175 267 L290 130 L390 244 L520 92 L650 252 L760 150 L880 256 L1010 115 L1120 250 L1200 206 L1200 370 L0 370Z" fill="'+far+'"/><path d="M0 330 L150 270 L270 315 L410 206 L530 302 L670 194 L810 307 L960 222 L1080 294 L1200 240 L1200 380 L0 380Z" fill="'+mountain+'"/>';
   if(season==="冬"||isSnow)terrainMarkup+='<path d="M250 166 L290 130 L329 173 L305 162 L290 171 L276 159Z M475 132 L520 92 L560 140 L535 127 L520 137 L505 125Z M974 151 L1010 115 L1047 157 L1024 145 L1010 155 L995 143Z" fill="#edf1ef"/>';
  }else if(terrain==="terrain-plain"){
   terrainMarkup='<path d="M0 286 Q170 246 330 278 Q500 250 680 280 Q880 246 1040 275 Q1130 260 1200 278 L1200 365 L0 365Z" fill="'+far+'"/><path d="M0 326 Q230 298 450 327 Q690 300 900 328 Q1060 306 1200 324 L1200 382 L0 382Z" fill="'+mountain+'"/>';
- }else if(isIsland){
+ }else if(isIslandScene||isIsland){
   terrainMarkup='<path d="M0 286 Q110 238 215 274 Q315 303 430 266 Q555 218 680 269 Q820 304 930 263 Q1070 221 1200 276 L1200 360 L0 360Z" fill="'+far+'"/><path d="M0 324 Q120 291 240 321 Q365 342 490 309 Q625 275 750 318 Q875 346 1000 310 Q1110 282 1200 319 L1200 360 L0 360Z" fill="'+mountain+'"/>';
  }else if(terrain==="terrain-coast"||isCoast){
   terrainMarkup='<path d="M0 288 Q160 260 330 288 Q510 316 690 284 Q880 255 1040 286 Q1120 270 1200 286 L1200 360 L0 360Z" fill="'+far+'"/><path d="M0 324 Q180 303 360 326 Q560 346 760 319 Q980 294 1200 321 L1200 360 L0 360Z" fill="'+mountain+'"/>';
@@ -2533,7 +2538,7 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
  let groundMarkup="";
  if(isUrban){
   groundMarkup='<path d="M0 350 Q300 350 600 350 Q900 350 1200 350 L1200 420 L0 420Z" fill="'+(isNight?"#829093":"#b5bebd")+'"/><path d="M0 366 H1200 M0 405 H1200" stroke="#e0e3dc" stroke-width="4" opacity=".65"/><path d="M0 386 H1200" stroke="#8c9999" stroke-width="5" stroke-dasharray="28 18" opacity=".58"/>';
- }else if(terrain==="terrain-plain"){
+ }else if(terrain==="terrain-plain"&&!isCoastalTown){
   groundMarkup='<path d="M0 350 Q240 330 480 352 Q760 374 1200 344 L1200 420 L0 420Z" fill="'+field+'"/><path d="M0 370 L1200 395 M0 402 L1200 370 M220 350 L180 420 M560 352 L600 420 M920 352 L980 420" stroke="#d4d0b6" stroke-width="4" opacity=".58"/><path d="M0 388 Q300 366 600 390 T1200 382" fill="none" stroke="'+tree+'" stroke-width="3" opacity=".38"/>';
  }else if(terrain==="terrain-mountain"){
   groundMarkup='<path d="M0 350 Q250 320 470 353 Q760 380 1200 344 L1200 420 L0 420Z" fill="'+field+'"/><path d="M0 372 Q250 350 470 375 T950 370 T1200 360" fill="none" stroke="'+tree+'" stroke-width="5" opacity=".55"/>';
@@ -2557,8 +2562,6 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
   return "";
  })();
  const sceneName=label+"・"+(isAirport?"空港":isPort?"港":isStation?"駅":"周辺の風景");
- const coverageEntry=getHubCoverageEntry(station);
- const artFamily=coverageEntry?.artFamily||"legacy-fallback";
  return '<div class="hub-scene-image hub-scene-new season-'+season+' '+time+'" data-background-group="'+group+'" data-terrain="'+terrain+'" data-art-family="'+escapeGameText(artFamily)+'" data-hub-id="'+escapeGameText(String(station?.id||""))+'" role="img" aria-label="'+escapeGameText(sceneName)+'"><svg class="hub-landscape-svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hub-sky-'+seed+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+skyTop+'"/><stop offset="1" stop-color="'+skyBottom+'"/></linearGradient></defs><rect width="1200" height="420" fill="url(#hub-sky-'+seed+')"/>'+stars+sun+clouds+terrainMarkup+sea+buildings.join("")+houses.join("")+landmark+groundMarkup+treeShapes+airport+terminalDetails+stationForeground+portForeground+weatherOverlay+'</svg></div>';
 }
 function renderStationScreen(){
