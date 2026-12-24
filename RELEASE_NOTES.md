@@ -485,3 +485,10 @@ https://shiro-trp.github.io/Tabisuru-47/
 - Restored the taller, continuous metropolitan skyline composition used before v1.3.19.
 - Reduced the foreground ridge to a narrow strip and confined platform/rail graphics to the bottom edge, preventing the city buildings from visually merging with the track.
 - Other regional scenery, timetables, and saved travel data are unchanged.
+
+
+# v1.3.25 — restore the original two-scene backgrounds
+- Returned station backgrounds to the original urban / rural classification instead of the later multiple regional and landmark scene variants.
+- Restored the earlier open city skyline and countryside compositions.
+- Removed foreground rail/platform overlays and landmark silhouettes from the station hero; the scenery remains visible behind the station information.
+- Save data, timetables, and travel rules are unchanged.
