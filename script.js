@@ -2235,9 +2235,13 @@ function getHubLandmarkClass(station){
 }
 function getHubSceneIndex(station){
  const cls=getHubSceneryClass(station);
- const landmark=getHubLandmarkClass(station);
+ const landmark=getHubLandmarkClass({name:station?.name});
  const place=[station?.id,station?.name,station?.city,station?.prefecture].filter(Boolean).join(" ");
+ const type=String(station?.type||"");
  if(landmark==="landmark-fuji")return 0;
+ // 港・空港は市名由来のランドマークを引き継がず、施設の立地に合う景観を優先。
+ if(type==="port"||type==="港")return /宮島|厳島|久高|伊江|鳥居/.test(place)?6:4;
+ if(type==="airport")return /那覇|宮古|石垣|与那国|奄美/.test(place)?6:cls.includes("scenery-urban-large")?1:8;
  if(landmark==="landmark-tokyo-tower")return 3;
  if(["landmark-hyogo","landmark-kumamoto","landmark-osaka","landmark-kanazawa","landmark-matsumoto","landmark-okayama"].includes(landmark))return 2;
  if(["landmark-kyoto","landmark-nara","landmark-shimane","landmark-ehime"].includes(landmark))return 5;
