@@ -1,4 +1,4 @@
-const CACHE_NAME = "tabisuru47-shell-v392";
+const CACHE_NAME = "tabisuru47-shell-v393";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -24,6 +24,10 @@ self.addEventListener("install", event => {
       .then(cache => cache.addAll(APP_SHELL))
       .then(() => self.skipWaiting())
   );
+});
+
+self.addEventListener("message", event => {
+  if (event.data?.type === "SKIP_WAITING") self.skipWaiting();
 });
 
 self.addEventListener("activate", event => {
