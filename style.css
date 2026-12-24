@@ -3443,3 +3443,8 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 
 /* The title screen no longer loads the retired seasonal photo backgrounds. */
 .scenery{background:none!important;background-image:none!important;background-color:transparent!important}
+
+/* v1.3.46 — restore the title landscape and give transport hubs a visible sense of place. */
+.scenery{background:linear-gradient(180deg,#91bfd0,#e4d9bd 62%,#78927c)!important}
+.title-landscape{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.station-hero.station-hero-fixed .hub-landscape-svg{overflow:hidden}
