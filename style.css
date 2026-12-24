@@ -3672,3 +3672,20 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
  .station-hero.station-hero-fixed .station-overlay{height:auto!important;min-height:260px!important;padding:18px!important}
  .station-hero.station-hero-fixed .station-scenery:before{bottom:17%}
 }
+
+/* v1.3.29: SVG scenery is the single responsive source of station artwork */
+.station-hero.station-hero-fixed .station-scenery{position:absolute!important;inset:0!important;overflow:hidden!important;z-index:0!important;background:none!important}
+.station-hero.station-hero-fixed .station-scenery::before,
+.station-hero.station-hero-fixed .station-scenery::after{content:none!important;display:none!important}
+.station-hero.station-hero-fixed .station-scenery-svg{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important}
+.station-hero.station-hero-fixed .station-sun,
+.station-hero.station-hero-fixed .station-ridge,
+.station-hero.station-hero-fixed .station-platform,
+.station-hero.station-hero-fixed .station-track{display:none!important}
+.station-hero.station-hero-fixed .station-overlay{position:relative!important;z-index:2!important}
+.travel-loading-icon{display:grid!important;place-items:center!important}
+.travel-loading-icon svg{display:block;width:58px;height:58px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.travel-loading-scene{display:grid;place-items:center}
+@media(max-width:560px){
+ .station-hero.station-hero-fixed .station-scenery-svg{width:100%!important;height:100%!important}
+}
