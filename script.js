@@ -2134,7 +2134,11 @@ function getHubTerrainClass(station){
 function getHubLandmarkClass(station){
  const place=[station?.name,station?.city,station?.prefecture].filter(Boolean).join(" ");
  const rules=[
-  ["landmark-tokyo",/東京駅|東京タワー|千代田区|港区/],
+  ["landmark-tokyo-station",/東京駅|丸の内|八重洲/],
+  ["landmark-tokyo-tower",/東京タワー|神谷町|赤羽橋|芝公園|御成門/],
+  ["landmark-skytree",/東京スカイツリー|とうきょうスカイツリー|スカイツリー|押上|業平|墨田区/],
+  ["landmark-kaminarimon",/雷門|浅草|浅草寺|台東区/],
+  ["landmark-fuji",/富士山|富士市|富士駅|富士宮|河口湖|富士吉田|新富士/],
   ["landmark-yokohama",/横浜|みなとみらい/],
   ["landmark-niigata",/新潟駅|新潟市/],
   ["landmark-nagaoka",/長岡/],
@@ -2146,8 +2150,7 @@ function getHubLandmarkClass(station){
   ["landmark-sendai",/仙台/],
   ["landmark-hiroshima",/広島/],
   ["landmark-fukuoka",/福岡|博多/],
-  ["landmark-naha",/那覇/],
-  ["landmark-fuji",/富士|河口湖|富士吉田/]
+  ["landmark-naha",/那覇/]
  ];
  return (rules.find(([cls,re])=>re.test(place))||[])[0]||"";
 }
@@ -2165,10 +2168,11 @@ function getHubScenerySvg(station){
   "秋":["#a9bdc5","#e9c49b","#9b7955","#bd9865","#ded0ad"],
   "冬":["#9eafc2","#d6dce0","#89999b","#b8c1bd","#e9edf0"]
  };
- const colors=palettes[season]||palettes["春"];
- const sky=night?"#172b46":dusk?"#d58b78":dawn?"#e9b99b":colors[0];
- const ground=season==="冬"?"#cbd2d0":colors[3];
  const urban=cls.includes("scenery-urban");
+ const colors=urban?["#a9c4d2","#e3d6c7","#718b91","#91a9a0","#e5e4d5"]:(palettes[season]||palettes["春"]);
+ const sky=night?"#172b46":dusk?"#d58b78":dawn?"#e9b99b":colors[0];
+ const ground=urban?colors[3]:season==="冬"?"#cbd2d0":colors[3];
+ const landmark=getHubLandmarkClass(station);
  const large=cls.includes("scenery-urban-large");
  const medium=cls.includes("scenery-urban-medium");
  const coast=cls.includes("terrain-coast");
@@ -2199,6 +2203,7 @@ function getHubScenerySvg(station){
   }
   const base=coast?"#789a9a":colors[2];
   scenery+='<path d="M0 270 Q300 245 600 265 T1200 250V420H0Z" fill="'+base+'"/>';
+  if(landmark==="landmark-fuji")scenery+='<path d="M610 292 735 95 785 145 825 95 955 292Z" fill="#82999a"/><path d="M735 95 758 132 779 119 795 145 825 95 809 153 790 139 770 157 752 139Z" fill="#f0eee4"/>';
   skyline.forEach((b,i)=>{
    const y=292-b.h,w=b.w;
    const fill=tokyo?(i%3===0?"#526d7b":"#647f8a"):osaka?(i%3===0?"#637984":"#7a8c8c"):local?(i%2?"#8a938b":"#778b8a"):(i%2?"#718891":"#647e87");
@@ -2217,6 +2222,10 @@ function getHubScenerySvg(station){
    }
    if(tokyo&&b.h>170)scenery+='<path d="M'+(b.x+w*.5)+' '+y+'v-18" stroke="#536b78" stroke-width="3"/>';
   });
+  if(landmark==="landmark-tokyo-tower")scenery+='<g><path d="M965 292 1000 105 1035 292Z" fill="#e47750" stroke="#754d43" stroke-width="4"/><path d="M982 205h36M975 244h50M990 158h20M970 268h60" stroke="#f4d7ad" stroke-width="5"/><path d="M1000 105v-24" stroke="#754d43" stroke-width="4"/></g>';
+  if(landmark==="landmark-tokyo-station")scenery+='<g><rect x="865" y="222" width="255" height="70" fill="#a85f4e" stroke="#684d45" stroke-width="4"/><path d="M865 222Q992 155 1120 222Z" fill="#45535a"/><path d="M865 222Q992 184 1120 222" fill="none" stroke="#d7bda0" stroke-width="5"/><g fill="#e8d8bd"><circle cx="905" cy="244" r="10"/><circle cx="952" cy="244" r="10"/><circle cx="1032" cy="244" r="10"/><circle cx="1080" cy="244" r="10"/></g><path d="M895 292v-30h195v30" fill="#7c4d43"/></g>';
+  if(landmark==="landmark-skytree")scenery+='<g><path d="M1000 292 1024 92 1037 45 1050 92 1074 292Z" fill="#8daeb4" stroke="#526c76" stroke-width="5"/><path d="M1011 210h52M1017 165h40M1022 120h30M1027 88h20" stroke="#dce8e5" stroke-width="5"/><path d="M1037 45v-24" stroke="#526c76" stroke-width="4"/></g>';
+  if(landmark==="landmark-kaminarimon")scenery+='<g><path d="M895 292v-55q95-88 190 0v55Z" fill="#b64d3f" stroke="#633d36" stroke-width="5"/><path d="M885 236q105-105 210 0l-18 13q-87-82-174 0Z" fill="#343f43"/><ellipse cx="990" cy="260" rx="23" ry="31" fill="#e5b44f" stroke="#6b4536" stroke-width="4"/><path d="M990 231v58" stroke="#704b3b" stroke-width="3"/></g>';
   scenery+='<path d="M0 340 Q300 325 600 338 T1200 328V420H0Z" fill="'+(tokyo?"#52666b":osaka?"#5d706f":"#647d78")+'"/>';
   if(local||(!tokyo&&!osaka&&!metro)){
    scenery+='<path d="M0 310Q180 285 360 310T720 302T1200 310V365H0Z" fill="#8b9a8d" opacity=".8"/>';
@@ -2244,13 +2253,14 @@ function getHubScenerySvg(station){
   scenery+='<path d="M0 285 160 215 330 275 510 195 700 280 880 205 1050 270 1200 225V420H0Z" fill="'+colors[2]+'"/>';
   scenery+='<path d="M0 330Q250 290 500 330T950 315T1200 320V420H0Z" fill="'+ground+'"/>';
  }
- if(season==="春"&&(urban||plain||cls.includes("terrain-rolling"))){
+ if(!urban&&landmark==="landmark-fuji")scenery+='<path d="M555 330 765 72 830 145 900 72 1115 330Z" fill="#718d87"/><path d="M765 72 798 124 827 111 850 144 900 72 875 154 845 134 815 160 790 132Z" fill="#f2f0e7"/>';
+ if(!urban&&season==="春"&&(plain||cls.includes("terrain-rolling"))){
   for(let i=0;i<9;i++){const x=70+i*135+(seed%31),y=290+(i%3)*13;scenery+='<g fill="#e8b8c7" opacity=".9"><circle cx="'+x+'" cy="'+y+'" r="13"/><circle cx="'+(x+10)+'" cy="'+(y-8)+'" r="10"/></g><path d="M'+x+' '+(y+8)+'v35" stroke="#6c795d" stroke-width="5"/>';}
- }else if(season==="秋"&&(urban||plain||cls.includes("terrain-rolling"))){
+ }else if(!urban&&season==="秋"&&(plain||cls.includes("terrain-rolling"))){
   for(let i=0;i<8;i++){const x=90+i*150+(seed%27);scenery+='<path d="M'+x+' 330v-50" stroke="#6b7658" stroke-width="6"/><circle cx="'+x+'" cy="275" r="19" fill="'+(i%2?"#b97c4e":"#d1a15c")+'"/>';}
- }else if(season==="夏"&&(urban||plain||cls.includes("terrain-rolling"))){
+ }else if(!urban&&season==="夏"&&(plain||cls.includes("terrain-rolling"))){
   for(let i=0;i<7;i++){const x=80+i*175;scenery+='<path d="M'+x+' 330v-45" stroke="#536f50" stroke-width="6"/><circle cx="'+x+'" cy="278" r="24" fill="#4f8059"/>';}
- }else{
+ }else if(!urban){
   scenery+='<path d="M0 350Q250 325 500 350T1000 340T1200 345V420H0Z" fill="#d8dfdf" opacity=".55"/>';
  }
  const skyObjects=night
@@ -2269,7 +2279,7 @@ function renderStationScreen(){
  const hasTransportToday=!!currentNode&&getTimetableServicesForNode(currentNode.id).length>0;
  const weatherNode=currentNode||s;
  const hubWeatherArea=getWeatherAreaForNode(weatherNode),hubWeather=getWeatherForRegion(hubWeatherArea.key,gameDateKey(),demoGame.minutes,weatherNode),hubWeatherTheme="weather-"+hubWeather.condition;
-  showSubScreen('<div class="station-hero station-hero-fixed '+getHubSceneryClass(s)+' '+hubWeatherTheme+' '+getGameTimeOfDayClass()+' "><div class="station-scenery" aria-hidden="true">'+getHubScenerySvg(s)+'</div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><section class="station-name-weather" aria-label="現在の拠点"><span class="station-name-weather-prefecture">'+escapeGameText(s.prefecture)+'</span><div class="station-name-weather-main"><span class="station-name-weather-place"><strong>'+escapeGameText(s.name)+'</strong><small>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</small></span><button class="station-name-weather-forecast" id="open-national-weather-name" type="button" aria-label="天気マップを表示"><span>'+weatherConditionIcon(hubWeather.condition)+' '+weatherConditionLabel(hubWeather.condition,state.language==="en")+'</span><strong>'+hubWeather.temperature+'°C</strong><small>'+escapeGameText(hubWeatherArea.area)+'</small><em>'+(state.language==="en"?"▶ View weather":"▶ 天気マップを見る")+'</em></button></div><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></section></div></div>'+renderTransportDisruptionNotice(getCurrentNode(),true)+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+renderThemeStampNotice()+renderPlannedRoutePanel()+
+  showSubScreen('<div class="station-hero station-hero-fixed '+getHubSceneryClass(s)+' '+getHubLandmarkClass(s)+' '+hubWeatherTheme+' '+getGameTimeOfDayClass()+' "><div class="station-scenery" aria-hidden="true">'+getHubScenerySvg(s)+'</div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><section class="station-name-weather" aria-label="現在の拠点"><span class="station-name-weather-prefecture">'+escapeGameText(s.prefecture)+'</span><div class="station-name-weather-main"><span class="station-name-weather-place"><strong>'+escapeGameText(s.name)+'</strong><small>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</small></span><button class="station-name-weather-forecast" id="open-national-weather-name" type="button" aria-label="天気マップを表示"><span>'+weatherConditionIcon(hubWeather.condition)+' '+weatherConditionLabel(hubWeather.condition,state.language==="en")+'</span><strong>'+hubWeather.temperature+'°C</strong><small>'+escapeGameText(hubWeatherArea.area)+'</small><em>'+(state.language==="en"?"▶ View weather":"▶ 天気マップを見る")+'</em></button></div><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></section></div></div>'+renderTransportDisruptionNotice(getCurrentNode(),true)+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+renderThemeStampNotice()+renderPlannedRoutePanel()+
  '<div class="station-primary-actions"><button class="game-main-button" id="open-boarding" '+(hasTransportToday?'':'disabled')+'>'+gameIcon("train",19)+' '+'公共交通機関に乗る'+'</button><button class="game-outline-button" id="open-timetable">時刻表</button>'+(state.mode==="flag"?"":'<button class="game-outline-button" id="open-transfer-guide">乗換案内</button>')+'</div>'+
  '<div class="game-action-grid"><button class="game-action-card" id="open-national-disruptions"><strong>全国の運行情報</strong><span>運休・遅延路線を確認</span></button><button class="game-action-card" id="open-passes"><strong>フリーパス</strong><span>乗り放題パスを購入・確認</span></button><button class="game-action-card" id="open-map">'+gameIcon("map",25)+'<strong>全国マップ</strong><span>路線と都市のつながり</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",25)+'<strong>街へ行く</strong><span>'+escapeGameText(s.city)+'を観光する</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",25)+'<strong>旅の記録</strong><span>これまでの旅を確認</span></button><button class="game-action-card" id="open-stamp-rally">'+gameIcon("gift",25)+'<strong>スタンプラリー</strong><span>全国47都道府県のスタンプを集めよう</span></button><button class="game-action-card" id="open-rest">'+gameIcon("heart",25)+'<strong>休憩する</strong><span>拠点で時間を過ごす</span></button><button class="game-action-card" id="open-souvenir-collection">'+gameIcon("gift",25)+'<strong>お土産図鑑</strong><span>集めたお土産を確認</span></button><button class="game-action-card taxi-action-card" id="call-taxi">'+gameIcon("taxi",25)+'<strong>タクシーを呼ぶ</strong><span>50km圏内の拠点へ</span></button></div>');
  $("#stamp-notice-close")?.addEventListener("click",()=>$("#stamp-notice-overlay")?.remove());
