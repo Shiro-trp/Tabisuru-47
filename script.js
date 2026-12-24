@@ -4212,6 +4212,8 @@ function renderDetailedTimetable(){
  renderGameFrame("駅・交通拠点の発車案内",renderTransportDisruptionNotice(current)+'<div class="departure-board-title"><strong>'+escapeGameText(current.name)+' 発車案内</strong><span>'+gameDateLabel()+' '+gameTime()+'</span></div><p class="muted">鉄道・新幹線と、バス・船・航空は独立した番号で管理しています。</p>'+closedNotice+'<div class="departure-board">'+(boards||"発車案内を表示できる路線がありません。")+'</div>');
 }
 function renderTimetable() {
+ const current=getCurrentNode();
+ if(!current){renderStationScreen();return;}
  const groups=getAvailableRouteGroups(),journeys=[];
  const rows=groups.map(group=>{
   const sections=["out","back"].map(direction=>{
