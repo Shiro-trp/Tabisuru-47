@@ -150,6 +150,59 @@ async function runSession(browser, config) {
       }
     });
 
+    if (config.id === "mobile-a") {
+      await step("全国600拠点の背景割当とご当地ランドマーク", async () => {
+        const audit = await page.evaluate(async () => {
+          await Promise.all([loadHubCoverageIndex(), loadHubIllustrationManifest(), transportNodesReady]);
+          const entries = Array.from(hubCoverageIndex.values());
+          const nodeById = new Map(transportNodes.map(node => [node.id, node]));
+          const missingNodes = [];
+          const missingScenes = [];
+          const familyMismatches = [];
+          const families = new Set();
+          for (const entry of entries) {
+            const node = nodeById.get(entry.nodeId);
+            if (!node) { missingNodes.push(entry.nodeId); continue; }
+            const wrapper = document.createElement("div");
+            wrapper.innerHTML = getHubSceneryMarkup(node, "sunny");
+            const scene = wrapper.querySelector(".hub-scene-new");
+            if (!scene) { missingScenes.push(entry.nodeId); continue; }
+            families.add(scene.dataset.artFamily || "");
+            if (scene.dataset.hubId !== entry.nodeId || scene.dataset.artFamily !== entry.artFamily) {
+              familyMismatches.push({ id: entry.nodeId, expected: entry.artFamily, actual: scene.dataset.artFamily || "" });
+            }
+          }
+          const localIds = Object.keys(HUB_LOCAL_SCENES);
+          const missingLandmarkMappings = localIds.filter(id => !HUB_LOCAL_LANDMARK_TYPES[id]);
+          const missingLandmarkArtwork = localIds.filter(id => {
+            const node = nodeById.get(id);
+            if (!node) return true;
+            const wrapper = document.createElement("div");
+            wrapper.innerHTML = getHubSceneryMarkup(node, "sunny");
+            const scene = wrapper.querySelector(".hub-scene-new");
+            return !scene || !scene.dataset.landmarkType ||
+              !wrapper.querySelector("svg.hub-landscape-svg g[transform]");
+          });
+          return {
+            hubCount: entries.length,
+            uniqueArtFamilies: families.size,
+            missingNodes,
+            missingScenes,
+            familyMismatches,
+            localLandmarkCount: localIds.length,
+            missingLandmarkMappings,
+            missingLandmarkArtwork
+          };
+        });
+        sessionReport.backgroundAudit = audit;
+        if (audit.hubCount !== 600 || audit.missingNodes.length || audit.missingScenes.length ||
+            audit.familyMismatches.length || audit.missingLandmarkMappings.length ||
+            audit.missingLandmarkArtwork.length) {
+          throw new Error("全国背景監査に不一致があります: " + JSON.stringify(audit));
+        }
+      });
+    }
+
     await step("設定画面と言語切替", async () => {
       await page.locator("#settings-open").click();
       await page.locator("#settings-dialog").waitFor({ state: "visible" });
@@ -190,6 +243,7 @@ async function runSession(browser, config) {
           hubId: scene.dataset.hubId || "",
           artFamily: scene.dataset.artFamily || "",
           terrain: scene.dataset.terrain || "",
+          landmarkType: scene.dataset.landmarkType || "",
           canvasReady: scene.classList.contains("hub-scene-canvas-ready"),
           canvasWidth: canvas?.width || 0,
           canvasHeight: canvas?.height || 0,
@@ -199,6 +253,12 @@ async function runSession(browser, config) {
       });
       if (!background.canvasReady || background.artFamily === "legacy-fallback") {
         throw new Error("拠点固有の背景分類またはCanvas描画を確認できません: " + JSON.stringify(background));
+      }
+      if (config.startNodeId === "niigata-sta" && background.landmarkType !== "bridge-bandai") {
+        throw new Error("新潟駅の萬代橋シルエットが割り当てられていません: " + JSON.stringify(background));
+      }
+      if (config.startNodeId === "nagaoka-sta" && background.landmarkType !== "shinano-river-hills") {
+        throw new Error("長岡駅の信濃川・東山背景が割り当てられていません: " + JSON.stringify(background));
       }
       if (background.canvasWidth !== 1200 || background.canvasHeight !== 420 || !background.canvasVisible) {
         throw new Error("拠点背景Canvasが画面に表示されていません: " + JSON.stringify(background));
