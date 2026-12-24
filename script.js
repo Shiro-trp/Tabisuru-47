@@ -2233,29 +2233,38 @@ function getHubLandmarkClass(station){
  ];
  return (rules.find(([cls,re])=>re.test(place))||[])[0]||"";
 }
+function getHubBackgroundGroup(station){
+ const name=String(station?.name||""),city=String(station?.city||""),prefecture=String(station?.prefecture||""),id=String(station?.id||"");
+ const place=[name,city,prefecture,id].join(" "),type=String(station?.type||"");
+ if(/富士山|富士市|富士駅|富士宮|河口湖|富士吉田|新富士/.test(place))return "fuji-view";
+ if(prefecture==="東京都"&&!/大島|八丈島|三宅島|新島|神津島|父島|母島|小笠原/.test(place))return "tokyo-metropolitan";
+ if(type==="airport"||/空港/.test(name)||/-airport$/.test(id))return "airport";
+ if(type==="port"||type==="港"||/港駅|港町駅|フェリーターミナル|漁港|埠頭|波止場/.test(name))return "port";
+ if(/天橋立/.test(place))return "amanohashidate";
+ if(/宮島|厳島/.test(place))return "miyajima";
+ if(/草津温泉|草津町/.test(place))return "kusatsu-onsen";
+ if(/松本市|松本駅/.test(place))return "matsumoto";
+ if(/函館市|函館駅/.test(place))return "hakodate";
+ if(/横浜市|みなとみらい/.test(place))return "yokohama";
+ if(/京都市|京都駅/.test(place))return "kyoto";
+ if(/札幌市|札幌駅/.test(place))return "sapporo";
+ if(/長岡市|長岡駅/.test(place))return "nagaoka";
+ if(/新潟市|新潟駅/.test(place))return "niigata";
+ if(/城下町|会津若松|松江|姫路|金沢/.test(place))return "castle-town";
+ const scenery=getHubSceneryClass(station);
+ if(scenery.includes("scenery-urban"))return "urban";
+ if(scenery.includes("terrain-coast"))return "coastal-town";
+ if(scenery.includes("terrain-mountain"))return "mountain-village";
+ if(scenery.includes("terrain-plain"))return "rice-country";
+ return "rural";
+}
 function getHubSceneIndex(station){
- const cls=getHubSceneryClass(station);
- const landmark=getHubLandmarkClass({name:station?.name});
- const place=[station?.id,station?.name,station?.city,station?.prefecture].filter(Boolean).join(" ");
- const type=String(station?.type||"");
- const season=currentGameSeason(currentGameDate());
+ const group=getHubBackgroundGroup(station),cls=getHubSceneryClass(station);
  const northern=/北海道|青森県|岩手県|秋田県|山形県|福島県|新潟県|富山県|石川県|福井県|長野県/.test(String(station?.prefecture||""));
- if(landmark==="landmark-fuji")return 0;
- if(/宮島|厳島/.test(place))return 6;
- // 港・空港は市名由来のランドマークを引き継がず、施設の立地に合う景観を優先。
- if(type==="port"||type==="港")return /沖縄|宮古|石垣|与那国|久高|伊江|宮島|厳島|父島|隠岐|五島|対馬/.test(place)?6:11;
- if(type==="airport")return /那覇|宮古|石垣|与那国|奄美/.test(place)?6:/羽田|成田|中部|関西|伊丹|福岡|仙台/.test(place)?1:(season==="冬"&&northern?10:8);
- if(landmark==="landmark-tokyo-station"||landmark==="landmark-skytree")return 1;
- if(landmark==="landmark-tokyo-tower")return 3;
- if(landmark==="landmark-kaminarimon")return 5;
- if(["landmark-hyogo","landmark-kumamoto","landmark-osaka","landmark-kanazawa","landmark-matsumoto","landmark-okayama"].includes(landmark))return 2;
- if(["landmark-kyoto","landmark-nara","landmark-shimane","landmark-ehime"].includes(landmark))return 5;
- if(["landmark-yokohama","landmark-kobe","landmark-yamaguchi","landmark-kagawa","landmark-tokushima"].includes(landmark))return 4;
- if(landmark==="landmark-nagaoka")return 7;
- if(cls.includes("scenery-urban-large"))return 1;
- if(cls.includes("scenery-urban-medium")||cls.includes("scenery-urban-small"))return 7;
- if(cls.includes("terrain-coast"))return /北海道|青森県|秋田県|山形県|新潟県|富山県|石川県|福井県|鳥取県|島根県|長崎県|鹿児島県/.test(place)?11:4;
- if(cls.includes("terrain-mountain"))return season==="冬"&&northern?10:8;
+ const winter=northern&&currentGameSeason(currentGameDate())==="冬";
+ const sharedScenes={"fuji-view":0,"tokyo-metropolitan":1,"urban":1,"airport":1,"castle-town":2,"matsumoto":2,"hakodate":11,"yokohama":4,"coastal-town":11,"port":11,"kyoto":5,"amanohashidate":11,"miyajima":6,"kusatsu-onsen":8,"sapporo":1,"niigata":9,"nagaoka":7,"rice-country":9,"mountain-village":winter?10:8,"rural":winter?10:8};
+ if(Object.prototype.hasOwnProperty.call(sharedScenes,group))return sharedScenes[group];
+ if(cls.includes("terrain-coast"))return 11;
  if(cls.includes("terrain-plain"))return 9;
  return 8;
 }
