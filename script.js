@@ -2331,7 +2331,7 @@ function getHubSceneryMarkup(station){
   ["landmark-kyoto","landmark-nara","landmark-shimane","landmark-ehime"].includes(landmark)?"山と寺社の風景":
   cls.includes("scenery-urban")?"街並みの風景":
   cls.includes("terrain-coast")?"海辺の風景":
-  cls.includes("terrain-mountain")?"山あいの風景":"日本の旅先の風景";
+  cls.includes("terrain-mountain")?"山あいの風景":"日本の旅先の風景");
  return '<div class="hub-scene-image scene-'+scene+' background-group-'+group+' season-'+season+' '+time+'" data-background-group="'+group+'" role="img" aria-label="'+label+'"></div>';
 }
 
