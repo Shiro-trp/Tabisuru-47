@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "All 600 transport nodes have a runtime procedural scene-family background assignment. Individually illustrated image assets remain separately tracked and are not yet registered.",
+  "description": "600拠点すべてに拠点固有の手続き型背景定義を割当。個別イラスト画像は別途制作・登録する。",
   "source": "data/transport-nodes.json",
   "strategy": "coverage-first",
   "summary": {
@@ -65,7 +65,21 @@
       "island-harbor": 16
     },
     "runtimeProceduralAssignments": 600,
-    "registeredIllustrationAssets": 0
+    "registeredIllustrationAssets": 0,
+    "familyCounts": {
+      "major-city-urban-fabric": 44,
+      "regional-town-or-landscape": 10,
+      "regional-city-urban-fabric": 313,
+      "rural-station-landscape": 54,
+      "mountain-valley-settlement": 56,
+      "island-landscape": 9,
+      "airport-terminal-and-runway": 16,
+      "coastal-ferry-harbor": 50,
+      "coastal-tourism-area": 14,
+      "mountain-tourism-area": 8,
+      "island-ferry-harbor": 16,
+      "coastal-town": 10
+    }
   },
   "entries": [
     {
@@ -1817,7 +1831,7 @@
       "prefecture": "山形県",
       "region": "東北",
       "hubType": "station",
-      "terrain": "mountain-valley-or-basin",
+      "terrain": "inland-plain-or-basin",
       "urbanScale": "medium",
       "climate": {
         "snow": "heavy",
@@ -1826,9 +1840,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "mountain-valley-settlement",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-city-urban-fabric",
+      "firstPassVisualDirection": "中規模都市の連続した低〜中層市街地。拠点の実際の地形と周辺環境を反映する。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -1922,7 +1936,7 @@
       "prefecture": "福島県",
       "region": "東北",
       "hubType": "station",
-      "terrain": "mountain-valley-or-basin",
+      "terrain": "inland-plain-or-basin",
       "urbanScale": "medium",
       "climate": {
         "snow": "heavy",
@@ -1931,9 +1945,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "mountain-valley-settlement",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-city-urban-fabric",
+      "firstPassVisualDirection": "中規模都市の連続した低〜中層市街地。拠点の実際の地形と周辺環境を反映する。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -1952,9 +1966,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "mountain-valley-settlement",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-city-urban-fabric",
+      "firstPassVisualDirection": "中規模都市の連続した低〜中層市街地。拠点の実際の地形と周辺環境を反映する。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -2741,7 +2755,7 @@
       "prefecture": "和歌山県",
       "region": "近畿",
       "hubType": "station",
-      "terrain": "mountain-valley-or-basin",
+      "terrain": "coastal-plain",
       "urbanScale": "medium",
       "climate": {
         "snow": "light",
@@ -2750,9 +2764,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "mountain-valley-settlement",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-city-urban-fabric",
+      "firstPassVisualDirection": "中規模都市の連続した低〜中層市街地。拠点の実際の地形と周辺環境を反映する。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -2972,7 +2986,7 @@
       "prefecture": "広島県",
       "region": "中国",
       "hubType": "station",
-      "terrain": "mountain-valley-or-basin",
+      "terrain": "coastal-plain",
       "urbanScale": "medium",
       "climate": {
         "snow": "light",
@@ -2981,9 +2995,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "mountain-valley-settlement",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-city-urban-fabric",
+      "firstPassVisualDirection": "中規模都市の連続した低〜中層市街地。拠点の実際の地形と周辺環境を反映する。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -3014,7 +3028,7 @@
       "prefecture": "山口県",
       "region": "中国",
       "hubType": "station",
-      "terrain": "mountain-valley-or-basin",
+      "terrain": "inland-plain-or-basin",
       "urbanScale": "medium",
       "climate": {
         "snow": "light",
@@ -3023,9 +3037,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "mountain-valley-settlement",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-city-urban-fabric",
+      "firstPassVisualDirection": "中規模都市の連続した低〜中層市街地。拠点の実際の地形と周辺環境を反映する。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -3098,7 +3112,7 @@
       "prefecture": "愛媛県",
       "region": "四国",
       "hubType": "station",
-      "terrain": "mountain-valley-or-basin",
+      "terrain": "coastal-plain",
       "urbanScale": "medium",
       "climate": {
         "snow": "rare",
@@ -3107,9 +3121,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "mountain-valley-settlement",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-city-urban-fabric",
+      "firstPassVisualDirection": "中規模都市の連続した低〜中層市街地。拠点の実際の地形と周辺環境を反映する。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -4085,7 +4099,7 @@
       "prefecture": "富山県",
       "region": "北陸",
       "hubType": "station",
-      "terrain": "mountain-valley-or-basin",
+      "terrain": "coastal-plain",
       "urbanScale": "medium",
       "climate": {
         "snow": "heavy",
@@ -4094,9 +4108,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "mountain-valley-settlement",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-city-urban-fabric",
+      "firstPassVisualDirection": "中規模都市の連続した低〜中層市街地。拠点の実際の地形と周辺環境を反映する。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -4254,7 +4268,7 @@
       "region": "関東",
       "hubType": "station",
       "terrain": "inland-plain-or-basin",
-      "urbanScale": "small",
+      "urbanScale": "medium",
       "climate": {
         "snow": "rare",
         "vegetation": "temperate"
@@ -4262,9 +4276,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "rural-station-landscape",
-      "firstPassVisualDirection": "小規模な駅前集落、住宅・農地・森林のまとまり。建物は地面に接し、空白を不自然に残さない。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-city-urban-fabric",
+      "firstPassVisualDirection": "中規模都市の連続した低〜中層市街地。拠点の実際の地形と周辺環境を反映する。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -4275,7 +4289,7 @@
       "region": "関東",
       "hubType": "station",
       "terrain": "inland-plain-or-basin",
-      "urbanScale": "small",
+      "urbanScale": "medium",
       "climate": {
         "snow": "rare",
         "vegetation": "temperate"
@@ -4283,9 +4297,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "rural-station-landscape",
-      "firstPassVisualDirection": "小規模な駅前集落、住宅・農地・森林のまとまり。建物は地面に接し、空白を不自然に残さない。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-city-urban-fabric",
+      "firstPassVisualDirection": "中規模都市の連続した低〜中層市街地。拠点の実際の地形と周辺環境を反映する。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -4296,7 +4310,7 @@
       "region": "関東",
       "hubType": "station",
       "terrain": "inland-plain-or-basin",
-      "urbanScale": "small",
+      "urbanScale": "medium",
       "climate": {
         "snow": "rare",
         "vegetation": "temperate"
@@ -4304,9 +4318,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "rural-station-landscape",
-      "firstPassVisualDirection": "小規模な駅前集落、住宅・農地・森林のまとまり。建物は地面に接し、空白を不自然に残さない。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-city-urban-fabric",
+      "firstPassVisualDirection": "中規模都市の連続した低〜中層市街地。拠点の実際の地形と周辺環境を反映する。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -4337,7 +4351,7 @@
       "prefecture": "埼玉県",
       "region": "関東",
       "hubType": "station",
-      "terrain": "mountain-valley-or-basin",
+      "terrain": "inland-plain-or-basin",
       "urbanScale": "medium",
       "climate": {
         "snow": "rare",
@@ -4346,9 +4360,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "mountain-valley-settlement",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-city-urban-fabric",
+      "firstPassVisualDirection": "中規模都市の連続した低〜中層市街地。拠点の実際の地形と周辺環境を反映する。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -4442,7 +4456,7 @@
       "prefecture": "茨城県",
       "region": "関東",
       "hubType": "station",
-      "terrain": "mountain-valley-or-basin",
+      "terrain": "inland-plain-or-basin",
       "urbanScale": "medium",
       "climate": {
         "snow": "rare",
@@ -4451,9 +4465,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "mountain-valley-settlement",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-city-urban-fabric",
+      "firstPassVisualDirection": "中規模都市の連続した低〜中層市街地。拠点の実際の地形と周辺環境を反映する。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -4505,7 +4519,7 @@
       "prefecture": "栃木県",
       "region": "関東",
       "hubType": "station",
-      "terrain": "mountain-valley-or-basin",
+      "terrain": "inland-plain-or-basin",
       "urbanScale": "medium",
       "climate": {
         "snow": "rare",
@@ -4514,9 +4528,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "mountain-valley-settlement",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-city-urban-fabric",
+      "firstPassVisualDirection": "中規模都市の連続した低〜中層市街地。拠点の実際の地形と周辺環境を反映する。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -4694,8 +4708,8 @@
       "prefecture": "千葉県",
       "region": "関東",
       "hubType": "station",
-      "terrain": "mountain-valley-or-basin",
-      "urbanScale": "medium",
+      "terrain": "coastal-plain",
+      "urbanScale": "small-to-medium",
       "climate": {
         "snow": "rare",
         "vegetation": "temperate"
@@ -4703,9 +4717,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "mountain-valley-settlement",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "coastal-town",
+      "firstPassVisualDirection": "海岸線と港町・海沿いの住宅地を一体に描く。内陸の山並みを主役にしない。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -5156,7 +5170,7 @@
       "prefecture": "千葉県",
       "region": "関東",
       "hubType": "station",
-      "terrain": "mountain-valley-or-basin",
+      "terrain": "inland-plain-or-basin",
       "urbanScale": "medium",
       "climate": {
         "snow": "rare",
@@ -5165,9 +5179,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "mountain-valley-settlement",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-city-urban-fabric",
+      "firstPassVisualDirection": "中規模都市の連続した低〜中層市街地。拠点の実際の地形と周辺環境を反映する。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -5597,7 +5611,7 @@
       "prefecture": "富山県",
       "region": "北陸",
       "hubType": "station",
-      "terrain": "mountain-valley-or-basin",
+      "terrain": "inland-plain-or-basin",
       "urbanScale": "medium",
       "climate": {
         "snow": "heavy",
@@ -5606,9 +5620,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "mountain-valley-settlement",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-city-urban-fabric",
+      "firstPassVisualDirection": "中規模都市の連続した低〜中層市街地。拠点の実際の地形と周辺環境を反映する。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -5681,8 +5695,8 @@
       "prefecture": "石川県",
       "region": "北陸",
       "hubType": "station",
-      "terrain": "mountain-valley-or-basin",
-      "urbanScale": "medium",
+      "terrain": "coastal-plain",
+      "urbanScale": "small-to-medium",
       "climate": {
         "snow": "heavy",
         "vegetation": "temperate"
@@ -5690,9 +5704,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "mountain-valley-settlement",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "coastal-town",
+      "firstPassVisualDirection": "海岸線と港町・海沿いの住宅地を一体に描く。内陸の山並みを主役にしない。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -5702,7 +5716,7 @@
       "prefecture": "石川県",
       "region": "北陸",
       "hubType": "station",
-      "terrain": "mountain-valley-or-basin",
+      "terrain": "inland-plain-or-basin",
       "urbanScale": "medium",
       "climate": {
         "snow": "heavy",
@@ -5711,9 +5725,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "mountain-valley-settlement",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-city-urban-fabric",
+      "firstPassVisualDirection": "中規模都市の連続した低〜中層市街地。拠点の実際の地形と周辺環境を反映する。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -5723,7 +5737,7 @@
       "prefecture": "福井県",
       "region": "北陸",
       "hubType": "station",
-      "terrain": "mountain-valley-or-basin",
+      "terrain": "inland-plain-or-basin",
       "urbanScale": "medium",
       "climate": {
         "snow": "heavy",
@@ -5732,9 +5746,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "mountain-valley-settlement",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-city-urban-fabric",
+      "firstPassVisualDirection": "中規模都市の連続した低〜中層市街地。拠点の実際の地形と周辺環境を反映する。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -6101,8 +6115,8 @@
       "prefecture": "静岡県",
       "region": "東海",
       "hubType": "station",
-      "terrain": "inland-plain-or-basin",
-      "urbanScale": "large",
+      "terrain": "coastal-plain",
+      "urbanScale": "medium",
       "climate": {
         "snow": "light",
         "vegetation": "warm-temperate"
@@ -6110,9 +6124,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "major-city-urban-fabric",
-      "firstPassVisualDirection": "連続する都市街区と駅前商業地。遠景の高層群は地域の実際の規模に合わせ、固有ランドマークは確認済みの場合のみ配置。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-city-urban-fabric",
+      "firstPassVisualDirection": "中規模都市の連続した低〜中層市街地。拠点の実際の地形と周辺環境を反映する。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -6290,7 +6304,7 @@
       "prefecture": "静岡県",
       "region": "東海",
       "hubType": "station",
-      "terrain": "mountain-valley-or-basin",
+      "terrain": "inland-plain-or-basin",
       "urbanScale": "medium",
       "climate": {
         "snow": "light",
@@ -6299,9 +6313,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "mountain-valley-settlement",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-city-urban-fabric",
+      "firstPassVisualDirection": "中規模都市の連続した低〜中層市街地。拠点の実際の地形と周辺環境を反映する。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -6312,7 +6326,7 @@
       "region": "東海",
       "hubType": "station",
       "terrain": "mountain-valley-or-basin",
-      "urbanScale": "medium",
+      "urbanScale": "small-to-medium",
       "climate": {
         "snow": "light",
         "vegetation": "warm-temperate"
@@ -6320,9 +6334,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "mountain-valley-settlement",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-town-or-landscape",
+      "firstPassVisualDirection": "低層の町並みと周辺の地形・田園を組み合わせる。大都市の高層群は描かない。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -6362,9 +6376,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "rural-station-landscape",
-      "firstPassVisualDirection": "小規模な駅前集落、住宅・農地・森林のまとまり。建物は地面に接し、空白を不自然に残さない。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-town-or-landscape",
+      "firstPassVisualDirection": "低層の町並みと周辺の地形・田園を組み合わせる。大都市の高層群は描かない。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -6416,8 +6430,8 @@
       "prefecture": "山形県",
       "region": "東北",
       "hubType": "station",
-      "terrain": "mountain-valley-or-basin",
-      "urbanScale": "medium",
+      "terrain": "coastal-plain",
+      "urbanScale": "small-to-medium",
       "climate": {
         "snow": "heavy",
         "vegetation": "cool-temperate"
@@ -6425,9 +6439,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "mountain-valley-settlement",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "coastal-town",
+      "firstPassVisualDirection": "海岸線と港町・海沿いの住宅地を一体に描く。内陸の山並みを主役にしない。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -6437,8 +6451,8 @@
       "prefecture": "山形県",
       "region": "東北",
       "hubType": "station",
-      "terrain": "mountain-valley-or-basin",
-      "urbanScale": "medium",
+      "terrain": "inland-plain-or-basin",
+      "urbanScale": "small-to-medium",
       "climate": {
         "snow": "heavy",
         "vegetation": "cool-temperate"
@@ -6446,9 +6460,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "mountain-valley-settlement",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-town-or-landscape",
+      "firstPassVisualDirection": "低層の町並みと周辺の地形・田園を組み合わせる。大都市の高層群は描かない。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -6521,8 +6535,8 @@
       "prefecture": "神奈川県",
       "region": "関東",
       "hubType": "station",
-      "terrain": "inland-plain-or-basin",
-      "urbanScale": "large",
+      "terrain": "mountain-valley-or-basin",
+      "urbanScale": "small",
       "climate": {
         "snow": "rare",
         "vegetation": "temperate"
@@ -6530,9 +6544,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "major-city-urban-fabric",
-      "firstPassVisualDirection": "連続する都市街区と駅前商業地。遠景の高層群は地域の実際の規模に合わせ、固有ランドマークは確認済みの場合のみ配置。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "mountain-valley-settlement",
+      "firstPassVisualDirection": "谷筋・山並みと小規模な駅前集落。建物は地面に接し、山間の奥行きを出す。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -6543,7 +6557,7 @@
       "region": "北陸",
       "hubType": "station",
       "terrain": "mountain-valley-or-basin",
-      "urbanScale": "medium",
+      "urbanScale": "small",
       "climate": {
         "snow": "heavy",
         "vegetation": "temperate"
@@ -6551,9 +6565,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
+      "classificationConfidence": "manual-rule-correction-v2",
       "artFamily": "mountain-valley-settlement",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
+      "firstPassVisualDirection": "谷筋・山並みと小規模な駅前集落。建物は地面に接し、山間の奥行きを出す。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -7634,8 +7648,8 @@
       "prefecture": "福岡県",
       "region": "九州",
       "hubType": "station",
-      "terrain": "inland-plain-or-basin",
-      "urbanScale": "large",
+      "terrain": "coastal-harbor",
+      "urbanScale": "medium",
       "climate": {
         "snow": "rare",
         "vegetation": "warm-temperate"
@@ -7643,9 +7657,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "major-city-urban-fabric",
-      "firstPassVisualDirection": "連続する都市街区と駅前商業地。遠景の高層群は地域の実際の規模に合わせ、固有ランドマークは確認済みの場合のみ配置。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "coastal-town",
+      "firstPassVisualDirection": "海岸線と港町・海沿いの住宅地を一体に描く。内陸の山並みを主役にしない。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -10113,7 +10127,7 @@
       "region": "九州",
       "hubType": "station",
       "terrain": "inland-plain-or-basin",
-      "urbanScale": "large",
+      "urbanScale": "medium",
       "climate": {
         "snow": "rare",
         "vegetation": "warm-temperate"
@@ -10121,9 +10135,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "major-city-urban-fabric",
-      "firstPassVisualDirection": "連続する都市街区と駅前商業地。遠景の高層群は地域の実際の規模に合わせ、固有ランドマークは確認済みの場合のみ配置。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-city-urban-fabric",
+      "firstPassVisualDirection": "中規模都市の連続した低〜中層市街地。拠点の実際の地形と周辺環境を反映する。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -10134,7 +10148,7 @@
       "region": "九州",
       "hubType": "station",
       "terrain": "inland-plain-or-basin",
-      "urbanScale": "large",
+      "urbanScale": "medium",
       "climate": {
         "snow": "rare",
         "vegetation": "warm-temperate"
@@ -10142,9 +10156,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "major-city-urban-fabric",
-      "firstPassVisualDirection": "連続する都市街区と駅前商業地。遠景の高層群は地域の実際の規模に合わせ、固有ランドマークは確認済みの場合のみ配置。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-city-urban-fabric",
+      "firstPassVisualDirection": "中規模都市の連続した低〜中層市街地。拠点の実際の地形と周辺環境を反映する。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -10364,7 +10378,7 @@
       "prefecture": "石川県",
       "region": "北陸",
       "hubType": "station",
-      "terrain": "inland-plain-or-basin",
+      "terrain": "mountain-valley-or-basin",
       "urbanScale": "small",
       "climate": {
         "snow": "heavy",
@@ -10373,9 +10387,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "rural-station-landscape",
-      "firstPassVisualDirection": "小規模な駅前集落、住宅・農地・森林のまとまり。建物は地面に接し、空白を不自然に残さない。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "mountain-valley-settlement",
+      "firstPassVisualDirection": "谷筋・山並みと小規模な駅前集落。建物は地面に接し、山間の奥行きを出す。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -12234,7 +12248,7 @@
       "region": "関東",
       "hubType": "station",
       "terrain": "inland-plain-or-basin",
-      "urbanScale": "small",
+      "urbanScale": "medium",
       "climate": {
         "snow": "rare",
         "vegetation": "temperate"
@@ -12242,9 +12256,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "rural-station-landscape",
-      "firstPassVisualDirection": "小規模な駅前集落、住宅・農地・森林のまとまり。建物は地面に接し、空白を不自然に残さない。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-city-urban-fabric",
+      "firstPassVisualDirection": "中規模都市の連続した低〜中層市街地。拠点の実際の地形と周辺環境を反映する。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -12423,7 +12437,7 @@
       "region": "関東",
       "hubType": "station",
       "terrain": "inland-plain-or-basin",
-      "urbanScale": "large",
+      "urbanScale": "medium",
       "climate": {
         "snow": "rare",
         "vegetation": "temperate"
@@ -12431,9 +12445,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "major-city-urban-fabric",
-      "firstPassVisualDirection": "連続する都市街区と駅前商業地。遠景の高層群は地域の実際の規模に合わせ、固有ランドマークは確認済みの場合のみ配置。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-city-urban-fabric",
+      "firstPassVisualDirection": "中規模都市の連続した低〜中層市街地。拠点の実際の地形と周辺環境を反映する。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -12464,8 +12478,8 @@
       "prefecture": "長崎県",
       "region": "九州",
       "hubType": "station",
-      "terrain": "inland-plain-or-basin",
-      "urbanScale": "small",
+      "terrain": "coastal-plain",
+      "urbanScale": "medium",
       "climate": {
         "snow": "rare",
         "vegetation": "warm-temperate"
@@ -12473,9 +12487,9 @@
       "landmarkCandidates": [],
       "asset": null,
       "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "rural-station-landscape",
-      "firstPassVisualDirection": "小規模な駅前集落、住宅・農地・森林のまとまり。建物は地面に接し、空白を不自然に残さない。",
+      "classificationConfidence": "manual-rule-correction-v2",
+      "artFamily": "regional-city-urban-fabric",
+      "firstPassVisualDirection": "中規模都市の連続した低〜中層市街地。拠点の実際の地形と周辺環境を反映する。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
