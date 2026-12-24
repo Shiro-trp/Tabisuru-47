@@ -3899,9 +3899,7 @@ function getStationTransportChoices(){
  const choices=[
   {id:"rail",label:"在来線",description:"普通・快速など",icon:"train"},
   {id:"limited-express",label:"特急",description:"列車名・方面別に表示",icon:"train"},
-  {id:"shinkansen-fast",label:"新幹線・速達",description:"のぞみ・はやぶさ・かがやきなど",icon:"train"},
-  {id:"shinkansen-semi",label:"新幹線・準速達",description:"ひかり・やまびこ・はくたかなど",icon:"train"},
-  {id:"shinkansen-local",label:"新幹線・各駅停車",description:"こだま・なすの・たにがわなど",icon:"train"},
+  {id:"shinkansen",label:"新幹線",description:"次に列車の種別を選択",icon:"train"},
   {id:"bus",label:"バス",icon:"bus"},
   {id:"ferry",label:"船・フェリー",icon:"ship"},
   {id:"flight",label:"飛行機",icon:"plane"},
@@ -3918,6 +3916,25 @@ function renderBoardingScreen(selectedMode=null){
  if(!selectedMode||!choices.some(choice=>choice.id===selectedMode)){
   renderGameFrame("公共交通機関に乗る",'<p class="game-lead">利用する交通機関を選択してください。</p><div class="transport-mode-grid">'+buttons+'</div>');
   document.querySelectorAll("[data-transport-mode]").forEach(button=>button.addEventListener("click",()=>renderBoardingScreen(button.dataset.transportMode)));
+  return;
+ }
+ if(selectedMode==="shinkansen"){
+  const types=[
+   {id:"shinkansen-fast",label:"速達タイプ",description:"のぞみ・みずほ・はやぶさ・かがやき など",category:"fast"},
+   {id:"shinkansen-semi",label:"準速達タイプ",description:"ひかり・さくら・やまびこ・はくたか など",category:"semi"},
+   {id:"shinkansen-local",label:"各駅停車タイプ",description:"こだま・なすの・たにがわ など",category:"local"}
+  ];
+  const station=getCurrentNode(),services=getTimetableServicesForNode(station.id),all=getTimetableServices();
+  const availableTypes=types.filter(type=>services.some(service=>{
+   if(serviceMode(service)!=="shinkansen"||getShinkansenSpeedCategory(service)!==type.category)return false;
+   const from=service.stops.indexOf(station.id);if(from<0||from>=service.stops.length-1)return false;
+   const end=getTransportServiceDisplayEnd(station,all,service);
+   return !!getNextDeparture(service,from,demoGame.minutes,end)||getServiceDisruption(service)?.status==="suspended";
+  }));
+  const typeButtons=availableTypes.map(type=>'<button class="transport-mode-choice" data-transport-mode="'+type.id+'">'+gameIcon("train",24)+'<span class="transport-choice-copy"><strong>'+escapeGameText(type.label)+'</strong><small>'+escapeGameText(type.description)+'</small></span></button>').join("");
+  renderGameFrame("新幹線の種別を選択",'<p class="game-lead">乗車する新幹線の種別を選択してください。</p><div class="transport-mode-grid">'+(typeButtons||'<div class="game-panel"><p>現在利用できる列車はありません。</p></div>')+'</div><div class="boarding-return-row"><button class="game-outline-button" id="boarding-return-types">交通機関の選択に戻る</button></div>');
+  document.querySelectorAll("[data-transport-mode]").forEach(button=>button.addEventListener("click",()=>renderBoardingScreen(button.dataset.transportMode)));
+  document.getElementById("boarding-return-types")?.addEventListener("click",()=>renderBoardingScreen());
   return;
  }
  const current=getCurrentNode(),allServices=getTimetableServices();
