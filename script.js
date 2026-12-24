@@ -2236,10 +2236,10 @@ function getHubLandmarkClass(station){
 function getHubBackgroundGroup(station){
  const name=String(station?.name||""),city=String(station?.city||""),prefecture=String(station?.prefecture||""),id=String(station?.id||"");
  const place=[name,city,prefecture,id].join(" "),type=String(station?.type||"");
- if(/富士山|富士市|富士駅|富士宮|河口湖|富士吉田|新富士/.test(place))return "fuji-view";
- if(prefecture==="東京都"&&!/大島|八丈島|三宅島|新島|神津島|父島|母島|小笠原/.test(place))return "tokyo-metropolitan";
  if(type==="airport"||/空港/.test(name)||/-airport$/.test(id))return "airport";
  if(type==="port"||type==="港"||/港駅|港町駅|フェリーターミナル|漁港|埠頭|波止場/.test(name))return "port";
+ if(/富士山|富士市|富士駅|富士宮|河口湖|富士吉田|新富士/.test(place))return "fuji-view";
+ if(prefecture==="東京都"&&!/大島|八丈島|三宅島|新島|神津島|父島|母島|小笠原/.test(place))return "tokyo-metropolitan";
  if(/天橋立/.test(place))return "amanohashidate";
  if(/宮島|厳島/.test(place))return "miyajima";
  if(/草津温泉|草津町/.test(place))return "kusatsu-onsen";
@@ -2274,13 +2274,16 @@ function getHubSceneryMarkup(station){
  const time=getGameTimeOfDayClass();
  const cls=getHubSceneryClass(station);
  const landmark=getHubLandmarkClass(station);
- const label=landmark==="landmark-fuji"?"富士山の見える風景":
+ const group=getHubBackgroundGroup(station);
+ const label=group==="fuji-view"?"富士山の見える風景":
+  group==="airport"?"空港の風景":
+  group==="port"?"港の風景":
   ["landmark-hyogo","landmark-kumamoto","landmark-osaka","landmark-kanazawa","landmark-matsumoto","landmark-okayama"].includes(landmark)?"城郭のシルエット":
   ["landmark-kyoto","landmark-nara","landmark-shimane","landmark-ehime"].includes(landmark)?"山と寺社の風景":
   cls.includes("scenery-urban")?"街並みの風景":
   cls.includes("terrain-coast")?"海辺の風景":
   cls.includes("terrain-mountain")?"山あいの風景":"日本の旅先の風景";
- return '<div class="hub-scene-image scene-'+scene+' season-'+season+' '+time+'" role="img" aria-label="'+label+'"></div>';
+ return '<div class="hub-scene-image scene-'+scene+' background-group-'+group+' season-'+season+' '+time+'" data-background-group="'+group+'" role="img" aria-label="'+label+'"></div>';
 }
 
 function renderStationScreen(){
