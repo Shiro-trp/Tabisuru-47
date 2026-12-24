@@ -498,3 +498,10 @@ https://shiro-trp.github.io/Tabisuru-47/
 - Restore the station background to the simple urban / rural two-scene design by removing the experimental scenery override.
 - Add animated loading transitions for the national map, timetable, transport selection, and service disruption screen.
 - Preserve travel saves and timetable data.
+
+
+## v1.3.27
+- Increase station scenery height and restore layered depth so the landscape no longer looks flat.
+- Add several rural scenery variations: mountain, rice-field, coast, basin, forest, rolling hills, and open fields.
+- Connect local landmark scenery classes to station rendering, including Tokyo, Yokohama, Niigata, Nagaoka, Matsumoto, Kyoto, Osaka, Kanazawa, Sapporo, Sendai, Hiroshima, Fukuoka, Okinawa, and Mt. Fuji.
+- Keep saves, timetables, and travel progress unchanged.
