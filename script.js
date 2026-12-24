@@ -2800,7 +2800,10 @@ function serviceStartOffset(service) {
   const coupledGroup=String(service?.coupledGroup||"");
   const couplingStop=String(service?.coupledFromStop||"");
   if(coupledGroup&&couplingStop){
-    const peers=transportServices.filter(item=>item.id!==service.id&&String(item.coupledGroup||"")===coupledGroup&&serviceDirection(item)===serviceDirection(service)&&String(item.coupledFromStop||"")===couplingStop&&(item.stops||[]).includes(couplingStop));
+    const couplingEnd=String(service?.coupledToStop||"");
+    // Match only services sharing the exact coupled section. This covers split/merge
+    // branches such as NEX and Sunrise as well as Shinkansen coupling.
+    const peers=transportServices.filter(item=>item.id!==service.id&&String(item.coupledGroup||"")===coupledGroup&&serviceDirection(item)===serviceDirection(service)&&String(item.coupledFromStop||"")===couplingStop&&String(item.coupledToStop||"")===couplingEnd&&(item.stops||[]).includes(couplingStop));
     if(peers.length){
       const anchor=[service,...peers].sort((a,b)=>String(a.id).localeCompare(String(b.id),"ja"))[0];
       const anchorIndex=(anchor.stops||[]).indexOf(couplingStop),serviceIndex=(service.stops||[]).indexOf(couplingStop);
