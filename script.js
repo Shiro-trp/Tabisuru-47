@@ -3883,6 +3883,7 @@ function isBoardingChoiceMatch(service,choice){
  if(choice==="rail")return mode==="rail"&&!["limited-express","sleeper-express"].includes(kind);
  if(choice==="limited-express")return mode==="rail"&&["limited-express","sleeper-express"].includes(kind);
  if(choice==="shinkansen")return mode==="shinkansen";
+ if(choice.startsWith("shinkansen-service:"))return mode==="shinkansen"&&String(service.displayName||service.name||"")===decodeURIComponent(choice.slice("shinkansen-service:".length));
  if(choice==="shinkansen-fast")return mode==="shinkansen"&&getShinkansenSpeedCategory(service)==="fast";
  if(choice==="shinkansen-semi")return mode==="shinkansen"&&getShinkansenSpeedCategory(service)==="semi";
  if(choice==="shinkansen-local")return mode==="shinkansen"&&getShinkansenSpeedCategory(service)==="local";
@@ -3914,26 +3915,25 @@ function renderBoardingScreen(selectedMode=null){
   renderGameFrame("公共交通機関に乗る",'<div class="game-panel"><p>本日の公共交通機関はすべて終了しました。</p><p class="muted">翌日の始発便は表示されません。翌朝まで休むか、タクシーなどを利用してください。</p></div>',"駅に戻る",renderStationScreen);
   return;
  }
- if(!selectedMode||!choices.some(choice=>choice.id===selectedMode)){
+ if(!selectedMode||(!choices.some(choice=>choice.id===selectedMode)&&!selectedMode.startsWith("shinkansen-service:"))){
   renderGameFrame("公共交通機関に乗る",'<p class="game-lead">利用する交通機関を選択してください。</p><div class="transport-mode-grid">'+buttons+'</div>');
   document.querySelectorAll("[data-transport-mode]").forEach(button=>button.addEventListener("click",()=>renderBoardingScreen(button.dataset.transportMode)));
   return;
  }
  if(selectedMode==="shinkansen"){
-  const types=[
-   {id:"shinkansen-fast",label:"速達タイプ",description:"のぞみ・みずほ・はやぶさ・かがやき など",category:"fast"},
-   {id:"shinkansen-semi",label:"準速達タイプ",description:"ひかり・さくら・やまびこ・はくたか など",category:"semi"},
-   {id:"shinkansen-local",label:"各駅停車タイプ",description:"こだま・なすの・たにがわ など",category:"local"}
-  ];
   const station=getCurrentNode(),services=getTimetableServicesForNode(station.id),all=getTimetableServices();
-  const availableTypes=types.filter(type=>services.some(service=>{
-   if(serviceMode(service)!=="shinkansen"||getShinkansenSpeedCategory(service)!==type.category)return false;
+  const availableNames=[...new Set(services.filter(service=>{
+   if(serviceMode(service)!=="shinkansen")return false;
    const from=service.stops.indexOf(station.id);if(from<0||from>=service.stops.length-1)return false;
    const end=getTransportServiceDisplayEnd(station,all,service);
    return !!getNextDeparture(service,from,demoGame.minutes,end)||getServiceDisruption(service)?.status==="suspended";
-  }));
-  const typeButtons=availableTypes.map(type=>'<button class="transport-mode-choice" data-transport-mode="'+type.id+'">'+gameIcon("train",24)+'<span class="transport-choice-copy"><strong>'+escapeGameText(type.label)+'</strong><small>'+escapeGameText(type.description)+'</small></span></button>').join("");
-  renderGameFrame("新幹線の種別を選択",'<p class="game-lead">乗車する新幹線の種別を選択してください。</p><div class="transport-mode-grid">'+(typeButtons||'<div class="game-panel"><p>現在利用できる列車はありません。</p></div>')+'</div><div class="boarding-return-row"><button class="game-outline-button" id="boarding-return-types">交通機関の選択に戻る</button></div>');
+  }).map(service=>String(service.displayName||service.name||"新幹線")))].sort((a,b)=>a.localeCompare(b,"ja"));
+  if(availableNames.length===1){
+   renderBoardingScreen("shinkansen-service:"+encodeURIComponent(availableNames[0]));
+   return;
+  }
+  const typeButtons=availableNames.map(name=>'<button class="transport-mode-choice" data-transport-mode="shinkansen-service:'+encodeURIComponent(name)+'">'+gameIcon("train",24)+'<span class="transport-choice-copy"><strong>'+escapeGameText(name)+'</strong><small>この列車の発車便を表示</small></span></button>').join("");
+  renderGameFrame("新幹線の列車を選択",'<p class="game-lead">乗車する新幹線を選択してください。</p><div class="transport-mode-grid">'+(typeButtons||'<div class="game-panel"><p>現在利用できる列車はありません。</p></div>')+'</div><div class="boarding-return-row"><button class="game-outline-button" id="boarding-return-types">交通機関の選択に戻る</button></div>');
   document.querySelectorAll("[data-transport-mode]").forEach(button=>button.addEventListener("click",()=>renderBoardingScreen(button.dataset.transportMode)));
   document.getElementById("boarding-return-types")?.addEventListener("click",()=>renderBoardingScreen());
   return;
