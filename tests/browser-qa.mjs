@@ -140,13 +140,17 @@ async function runSession(browser, config) {
           }).catch(() => ({}));
           throw new Error("タイトル背景が表示されていません: " + JSON.stringify({ expectedSeason: season, ...details }));
         });
-        sessionReport.titleBackgrounds.push(await page.locator("#title-background-image").evaluate(image => ({
+        const titleBackground = await page.locator("#title-background-image").evaluate(image => ({
           season: image.dataset.season,
           src: image.currentSrc,
           naturalWidth: image.naturalWidth,
           naturalHeight: image.naturalHeight,
           opacity: getComputedStyle(image).opacity
-        })));
+        }));
+        if (season === "autumn" && !titleBackground.src.includes("/assets/backgrounds/autumn.png")) {
+          throw new Error("秋のタイトル背景にautumn.pngが使われていません: " + titleBackground.src);
+        }
+        sessionReport.titleBackgrounds.push(titleBackground);
       }
     });
 
