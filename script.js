@@ -2124,14 +2124,40 @@ function getHubSceneryClass(station){
  return "scenery-rural "+getHubTerrainClass(station);
 }
 function getHubTerrainClass(station){
- const city=String(station?.city||"").replace(/[都道府県]/g,"");
+ const id=String(station?.id||"");
+ const type=String(station?.type||"");
  const stationName=String(station?.name||"");
+ const city=String(station?.city||"").replace(/[都道府県]/g,"");
  const place=[stationName,city].filter(Boolean).join(" ");
- // 沿岸県・港区・「浜」「島」を含む地名だけでは海辺にしない。
- // 市町村名で沿岸性が明確な場所と、港湾施設・海岸駅を個別に判定する。
- const coastalCities=/小樽市|函館市|室蘭市|釧路市|根室市|網走市|稚内市|青森市|八戸市|むつ市|宮古市|釜石市|大船渡市|気仙沼市|石巻市|塩竈市|仙台市宮城野区|いわき市|日立市|銚子市|館山市|横須賀市|三浦市|藤沢市|鎌倉市|逗子市|熱海市|伊東市|下田市|沼津市|焼津市|御前崎市|浜松市中央区|新潟市中央区|村上市|糸魚川市|佐渡市|氷見市|七尾市|輪島市|敦賀市|小浜市|舞鶴市|宮津市|境港市|米子市|萩市|下関市|尾道市|呉市|今治市|高知市|室戸市|土佐清水市|串本町|白浜町|田辺市|和歌山市|神戸市垂水区|明石市|姫路市|鳥羽市|志摩市|伊勢市|長崎市|佐世保市|島原市|天草市|別府市|大分市|日南市|宮崎市|鹿児島市|枕崎市|指宿市|那覇市|石垣市|宮古島市/;
- const coastalStation=/港駅|港町駅|フェリーターミナル|海岸駅|マリーナ|漁港|埠頭|波止場|海浜公園/;
- if(coastalCities.test(city)||coastalStation.test(stationName))return "terrain-coast";
+ // 地名だけで沿岸判定しない。同じ市内でも駅・港・空港の実所在地は異なる。
+ // 位置を確認した主要拠点はIDで固定し、港は施設種別で沿岸扱いにする。
+ const terrainByHubId={
+  "nagaoka-sta":"terrain-plain",
+  "niigata-sta":"terrain-plain",
+  "niigata-port":"terrain-coast",
+  "niigata-airport":"terrain-coast",
+  "hamamatsu-sta":"terrain-plain",
+  "shimizu-port":"terrain-coast",
+  "new-chitose-airport":"terrain-rolling",
+  "kushiro-airport":"terrain-coast",
+  "aomori-airport":"terrain-rolling",
+  "sendai-airport":"terrain-coast",
+  "narita-airport":"terrain-rolling",
+  "haneda-airport":"terrain-coast",
+  "chubu-airport":"terrain-coast",
+  "kansai-airport":"terrain-coast",
+  "hiroshima-airport":"terrain-rolling",
+  "fukuoka-airport":"terrain-coast",
+  "kagoshima-airport":"terrain-rolling",
+  "naha-airport":"terrain-coast",
+  "komatsu-airport":"terrain-rolling",
+  "yonago-airport":"terrain-coast",
+  "kochi-airport":"terrain-coast"
+ };
+ if(terrainByHubId[id])return terrainByHubId[id];
+ if(type==="port"||type==="港")return "terrain-coast";
+ // 駅は市全体ではなく、駅名・施設名から海辺であることが分かる場合だけ海岸景観にする。
+ if(/港駅|港町駅|フェリーターミナル|海岸駅|マリーナ|漁港|埠頭|波止場|海浜公園/.test(stationName))return "terrain-coast";
  if(/山間|山岳|山麓|山あい|岳|峠|高原|渓谷|白馬|妙高|魚沼|十日町|飯山|高山|飛騨|奥飛騨|箱根|日光|那須|軽井沢|富良野|美瑛|阿蘇|霧島|高千穂|由布|白川|津川|只見|会津|湯沢町|南魚沼|奥多摩|秩父|中津川|木曽|大町|安曇野/.test(place))return "terrain-mountain";
  if(/新潟|長岡|三条|燕|庄内|酒田|鶴岡|秋田|大潟|佐賀平野|越後平野|岡山|帯広|十勝|筑紫平野|関東平野|濃尾平野/.test(place))return "terrain-plain";
  return "terrain-rolling";
