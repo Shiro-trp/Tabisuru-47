@@ -3756,3 +3756,61 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 .station-hero.station-hero-fixed .station-overlay{
  background:linear-gradient(180deg,transparent 0%,rgba(10,24,32,.05) 48%,rgba(10,24,32,.42) 100%)!important;
 }
+
+
+/* v1.3.33 — destination-card scenery treatment.
+   Reuse verified local artwork only; keep the atlas as a safe fallback. */
+.station-hero.station-hero-fixed .hub-scene-image{
+  background-color:#91a7a3;
+  background-repeat:no-repeat;
+  background-position:center;
+  will-change:filter;
+}
+.station-hero.station-hero-fixed .hub-scene-image.background-group-tokyo-metropolitan,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-urban,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-sapporo{
+  filter:saturate(.88) contrast(1.04) brightness(.98);
+}
+.station-hero.station-hero-fixed .hub-scene-image.background-group-rice-country,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-niigata{
+  background-image:url("./assets/backgrounds/hub-rice-fields.webp");
+  background-size:cover;background-position:center 58%;
+}
+.station-hero.station-hero-fixed .hub-scene-image.background-group-rural,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-mountain-village,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-kusatsu-onsen{
+  background-image:url("./assets/backgrounds/hub-rural-valley.webp");
+  background-size:cover;background-position:center 54%;
+}
+.station-hero.station-hero-fixed .hub-scene-image.background-group-hakodate,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-coastal-town,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-port,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-yokohama,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-amanohashidate,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-miyajima{
+  background-image:url("./assets/backgrounds/hub-coastal-lighthouse.webp");
+  background-size:cover;background-position:center 54%;
+}
+.station-hero.station-hero-fixed .hub-scene-image.background-group-matsumoto,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-castle-town,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-kyoto{
+  filter:saturate(.92) contrast(1.02);
+}
+/* Seasons alter the scene's atmosphere without hiding its underlying details. */
+.station-hero.station-hero-fixed .hub-scene-image.season-春{filter:saturate(1.08) brightness(1.035)}
+.station-hero.station-hero-fixed .hub-scene-image.season-夏{filter:saturate(1.13) contrast(1.025) brightness(1.025)}
+.station-hero.station-hero-fixed .hub-scene-image.season-秋{filter:saturate(1.12) sepia(.12) brightness(.98)}
+.station-hero.station-hero-fixed .hub-scene-image.season-冬{filter:saturate(.78) contrast(1.04) brightness(1.02)}
+/* Time-of-day overlays retain detail while giving morning, dusk and night distinct moods. */
+.station-hero.station-hero-fixed .hub-scene-image.time-morning::after{
+  background:linear-gradient(115deg,rgba(255,220,174,.24),rgba(255,241,216,.05) 62%,rgba(24,42,52,.12));
+}
+.station-hero.station-hero-fixed .hub-scene-image.time-day::after{
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(20,40,48,.13));
+}
+.station-hero.station-hero-fixed .hub-scene-image.time-dusk::after{
+  background:linear-gradient(115deg,rgba(239,137,103,.28),rgba(74,47,64,.16) 58%,rgba(19,31,45,.32));
+}
+.station-hero.station-hero-fixed .hub-scene-image.time-night::after{
+  background:linear-gradient(180deg,rgba(8,20,44,.48),rgba(13,27,47,.58));
+}
