@@ -18190,6 +18190,38 @@
       "direction": "out",
       "startOffsetMinutes": 52,
       "intervalMinutes": 60
+    },
+    {
+      "id": "hayate-hokkaido-down",
+      "routeId": "hokkaido-shinkansen-full",
+      "name": "盛岡駅発・新函館北斗駅行（はやて）",
+      "kind": "shinkansen",
+      "shinkansenType": "semi-fast",
+      "stops": [
+        "iwate-morioka-sta",
+        "shin-aomori-sta",
+        "shin-hakodate-hokuto-sta"
+      ],
+      "direction": "down",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 30,
+      "displayName": "はやて"
+    },
+    {
+      "id": "hayate-hokkaido-up",
+      "routeId": "hokkaido-shinkansen-full",
+      "name": "新函館北斗駅発・盛岡駅行（はやて）",
+      "kind": "shinkansen",
+      "shinkansenType": "semi-fast",
+      "stops": [
+        "shin-hakodate-hokuto-sta",
+        "shin-aomori-sta",
+        "iwate-morioka-sta"
+      ],
+      "direction": "up",
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 30,
+      "displayName": "はやて"
     }
   ],
   "routeSchedules": {
