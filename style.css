@@ -3921,7 +3921,6 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
   opacity:.62;
 }
 /* Rural plains: broad layered ridges and field strips rather than a city skyline. */
-.station-hero.station-hero-fixed.scenery-rural-rice .hub-scene-image::before,
 .station-hero.station-hero-fixed.terrain-plain .hub-scene-image::before{
   inset:30% 0 14%;
   background:linear-gradient(180deg,transparent 0 58%,rgba(91,119,78,.24) 58% 100%);
@@ -3929,7 +3928,6 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
   opacity:.72;
 }
 /* Mountain locations: recognizable overlapping mountain ridges. */
-.station-hero.station-hero-fixed.scenery-rural-mountain .hub-scene-image::before,
 .station-hero.station-hero-fixed.terrain-mountain .hub-scene-image::before{
   inset:12% 0 13%;
   background:linear-gradient(180deg,rgba(83,111,91,.18),rgba(44,76,62,.48));
@@ -3937,11 +3935,9 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
   opacity:.78;
 }
 /* Coastal settlements: a clean horizon, piers and low harbor-side buildings. */
-.station-hero.station-hero-fixed.scenery-rural-coast .hub-scene-image::before,
-.station-hero.station-hero-fixed.scenery-port .hub-scene-image::before,
-.station-hero.station-hero-fixed.scenery-port-town .hub-scene-image::before,
-.station-hero.station-hero-fixed.background-group-coastal-town .hub-scene-image::before,
-.station-hero.station-hero-fixed.background-group-port .hub-scene-image::before{
+.station-hero.station-hero-fixed.terrain-coast .hub-scene-image::before,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-coastal-town::before,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-port::before{
   inset:38% 0 14%;
   background:linear-gradient(180deg,transparent 0 60%,rgba(51,91,102,.30) 60% 100%);
   clip-path:polygon(0 55%,15% 55%,15% 38%,27% 38%,27% 55%,43% 55%,43% 28%,57% 28%,57% 55%,74% 55%,74% 42%,87% 42%,87% 55%,100% 55%,100% 100%,0 100%);
