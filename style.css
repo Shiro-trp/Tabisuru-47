@@ -3963,3 +3963,335 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
   opacity:.68;
 }
 /* Seasonal and time overlays stay on ::after; silhouettes remain stable and readable. */
+
+
+/* v1.3.39 — prefecture-specific silhouettes, attached to exact hub IDs only. */
+/* 札幌テレビ塔 — shown only at sapporo-sta */
+.station-hero.local-scene-hokkaido .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 70%,36% 70%,36% 42%,43% 42%,43% 0,57% 0,57% 42%,64% 42%,64% 70%,100% 70%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 青森ベイブリッジ — shown only at aomori-sta */
+.station-hero.local-scene-aomori .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 68%,8% 68%,8% 44%,12% 44%,12% 68%,35% 68%,45% 30%,50% 68%,55% 30%,65% 68%,88% 68%,88% 44%,92% 44%,92% 68%,100% 68%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 岩手山と城下町 — shown only at iwate-morioka-sta */
+.station-hero.local-scene-iwate .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 75%,15% 75%,34% 22%,49% 66%,63% 8%,81% 68%,100% 75%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 松島の島影 — shown only at matsushima-kaigan-sta */
+.station-hero.local-scene-miyagi .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 75%,12% 75%,20% 52%,28% 75%,39% 75%,49% 44%,58% 75%,70% 75%,80% 55%,88% 75%,100% 75%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 角館の武家屋敷 — shown only at kakunodate-sta */
+.station-hero.local-scene-akita .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 66%,12% 66%,18% 40%,25% 66%,32% 66%,40% 38%,48% 66%,56% 66%,64% 42%,72% 66%,82% 66%,90% 45%,96% 66%,100% 66%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 山寺の堂宇 — shown only at yamadera-sta */
+.station-hero.local-scene-yamagata .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 70%,18% 70%,18% 54%,30% 54%,30% 70%,38% 70%,38% 43%,50% 24%,62% 43%,62% 70%,70% 70%,70% 54%,82% 54%,82% 70%,100% 70%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 鶴ヶ城 — shown only at aizuwakamatsu-sta */
+.station-hero.local-scene-fukushima .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 76%,14% 76%,14% 57%,27% 57%,27% 76%,36% 76%,36% 42%,44% 42%,44% 24%,50% 0,56% 24%,56% 42%,64% 42%,64% 76%,73% 76%,73% 57%,86% 57%,86% 76%,100% 76%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 偕楽園の借景 — shown only at mito-sta */
+.station-hero.local-scene-ibaraki .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 76%,12% 76%,20% 52%,30% 76%,42% 61%,52% 76%,64% 42%,76% 76%,88% 58%,100% 76%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 日光東照宮 — shown only at nikko-area */
+.station-hero.local-scene-tochigi .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 73%,18% 73%,18% 54%,30% 54%,30% 73%,40% 73%,50% 28%,60% 73%,70% 73%,70% 54%,82% 54%,82% 73%,100% 73%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 草津温泉の湯畑 — shown only at kusatsu-area */
+.station-hero.local-scene-gunma .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 78%,16% 78%,16% 60%,25% 60%,25% 78%,40% 78%,40% 54%,48% 28%,54% 54%,62% 78%,75% 78%,75% 56%,84% 56%,84% 78%,100% 78%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 川越の時の鐘 — shown only at kawagoe-sta */
+.station-hero.local-scene-saitama .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 70%,36% 70%,36% 42%,43% 42%,43% 0,57% 0,57% 42%,64% 42%,64% 70%,100% 70%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 成田山新勝寺 — shown only at narita-sta */
+.station-hero.local-scene-chiba .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 70%,18% 70%,18% 54%,30% 54%,30% 70%,38% 70%,38% 43%,50% 24%,62% 43%,62% 70%,70% 70%,70% 54%,82% 54%,82% 70%,100% 70%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 東京駅丸の内駅舎 — shown only at tokyo-sta */
+.station-hero.local-scene-tokyo .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 70%,12% 70%,12% 52%,25% 52%,25% 70%,34% 70%,34% 40%,66% 40%,66% 70%,75% 70%,75% 52%,88% 52%,88% 70%,100% 70%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 鎌倉大仏と寺社の屋根 — shown only at kamakura-sta */
+.station-hero.local-scene-kanagawa .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 78%,22% 78%,22% 64%,32% 64%,32% 46%,42% 46%,42% 28%,50% 10%,58% 28%,58% 46%,68% 46%,68% 64%,78% 64%,78% 78%,100% 78%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 萬代橋と信濃川 — shown only at niigata-sta */
+.station-hero.local-scene-niigata .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 68%,8% 68%,8% 44%,12% 44%,12% 68%,35% 68%,45% 30%,50% 68%,55% 30%,65% 68%,88% 68%,88% 44%,92% 44%,92% 68%,100% 68%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 立山連峰 — shown only at tateyama-area */
+.station-hero.local-scene-toyama .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 75%,15% 75%,34% 22%,49% 66%,63% 8%,81% 68%,100% 75%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 金沢城の石川門 — shown only at kanazawa-sta */
+.station-hero.local-scene-ishikawa .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 76%,14% 76%,14% 57%,27% 57%,27% 76%,36% 76%,36% 42%,44% 42%,44% 24%,50% 0,56% 24%,56% 42%,64% 42%,64% 76%,73% 76%,73% 57%,86% 57%,86% 76%,100% 76%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 東尋坊の断崖 — shown only at echizen-area */
+.station-hero.local-scene-fukui .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 48%,16% 48%,16% 62%,30% 62%,30% 34%,46% 34%,46% 70%,60% 70%,60% 20%,76% 20%,76% 58%,90% 58%,90% 44%,100% 44%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 富士山 — shown only at fuji-area */
+.station-hero.local-scene-yamanashi .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 78%,18% 70%,34% 48%,50% 0,66% 48%,82% 70%,100% 78%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 松本城と北アルプス — shown only at matsumoto-sta */
+.station-hero.local-scene-nagano .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 76%,14% 76%,14% 57%,27% 57%,27% 76%,36% 76%,36% 42%,44% 42%,44% 24%,50% 0,56% 24%,56% 42%,64% 42%,64% 76%,73% 76%,73% 57%,86% 57%,86% 76%,100% 76%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 白川郷の合掌造り — shown only at shirakawa-area */
+.station-hero.local-scene-gifu .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 66%,12% 66%,18% 40%,25% 66%,32% 66%,40% 38%,48% 66%,56% 66%,64% 42%,72% 66%,82% 66%,90% 45%,96% 66%,100% 66%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 熱海の海岸と温泉街 — shown only at atami-sta */
+.station-hero.local-scene-shizuoka .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 76%,12% 76%,20% 60%,28% 76%,42% 76%,52% 52%,62% 76%,78% 76%,88% 60%,100% 76%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 名古屋城 — shown only at nagoya-sta */
+.station-hero.local-scene-aichi .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 76%,14% 76%,14% 57%,27% 57%,27% 76%,36% 76%,36% 42%,44% 42%,44% 24%,50% 0,56% 24%,56% 42%,64% 42%,64% 76%,73% 76%,73% 57%,86% 57%,86% 76%,100% 76%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 伊勢神宮の宇治橋 — shown only at ise-sta */
+.station-hero.local-scene-mie .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 73%,18% 73%,18% 54%,30% 54%,30% 73%,40% 73%,50% 28%,60% 73%,70% 73%,70% 54%,82% 54%,82% 73%,100% 73%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 彦根城 — shown only at rail-1160102 */
+.station-hero.local-scene-shiga .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 76%,14% 76%,14% 57%,27% 57%,27% 76%,36% 76%,36% 42%,44% 42%,44% 24%,50% 0,56% 24%,56% 42%,64% 42%,64% 76%,73% 76%,73% 57%,86% 57%,86% 76%,100% 76%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 天橋立 — shown only at amanohashidate-area */
+.station-hero.local-scene-kyoto .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 78%,12% 78%,18% 48%,24% 78%,32% 78%,40% 38%,46% 78%,54% 78%,62% 38%,68% 78%,76% 78%,84% 48%,90% 78%,100% 78%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 大阪城天守 — shown only at osaka-sta */
+.station-hero.local-scene-osaka .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 76%,14% 76%,14% 57%,27% 57%,27% 76%,36% 76%,36% 42%,44% 42%,44% 24%,50% 0,56% 24%,56% 42%,64% 42%,64% 76%,73% 76%,73% 57%,86% 57%,86% 76%,100% 76%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 姫路城 — shown only at himeji-sta */
+.station-hero.local-scene-hyogo .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 76%,14% 76%,14% 57%,27% 57%,27% 76%,36% 76%,36% 42%,44% 42%,44% 24%,50% 0,56% 24%,56% 42%,64% 42%,64% 76%,73% 76%,73% 57%,86% 57%,86% 76%,100% 76%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 東大寺大仏殿 — shown only at nara-sta */
+.station-hero.local-scene-nara .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 70%,18% 70%,18% 54%,30% 54%,30% 70%,38% 70%,38% 43%,50% 24%,62% 43%,62% 70%,70% 70%,70% 54%,82% 54%,82% 70%,100% 70%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 高野山の寺院群 — shown only at koyasan-area */
+.station-hero.local-scene-wakayama .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 70%,18% 70%,18% 54%,30% 54%,30% 70%,38% 70%,38% 43%,50% 24%,62% 43%,62% 70%,70% 70%,70% 54%,82% 54%,82% 70%,100% 70%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 鳥取砂丘 — shown only at tottori-sta */
+.station-hero.local-scene-tottori .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 78%,16% 65%,30% 72%,46% 50%,60% 62%,76% 42%,90% 58%,100% 54%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 出雲大社の大社造 — shown only at izumoshi-sta */
+.station-hero.local-scene-shimane .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 73%,18% 73%,18% 54%,30% 54%,30% 73%,40% 73%,50% 28%,60% 73%,70% 73%,70% 54%,82% 54%,82% 73%,100% 73%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 倉敷美観地区 — shown only at kurashiki-sta */
+.station-hero.local-scene-okayama .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 72%,12% 72%,12% 50%,25% 50%,25% 72%,38% 72%,38% 43%,50% 43%,50% 72%,62% 72%,62% 50%,75% 50%,75% 72%,88% 72%,88% 54%,100% 54%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 厳島神社の大鳥居 — shown only at miyajima-area */
+.station-hero.local-scene-hiroshima .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 76%,18% 76%,18% 34%,25% 34%,25% 76%,75% 76%,75% 34%,82% 34%,82% 76%,100% 76%,100% 100%,88% 100%,88% 22%,12% 22%,12% 100%)!important;
+ opacity:.88!important;
+}
+/* 関門橋 — shown only at shimonoseki-sta */
+.station-hero.local-scene-yamaguchi .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 68%,8% 68%,8% 44%,12% 44%,12% 68%,35% 68%,45% 30%,50% 68%,55% 30%,65% 68%,88% 68%,88% 44%,92% 44%,92% 68%,100% 68%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 鳴門海峡の渦潮 — shown only at naruto-sta */
+.station-hero.local-scene-tokushima .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 76%,12% 76%,20% 60%,28% 76%,42% 76%,52% 52%,62% 76%,78% 76%,88% 60%,100% 76%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 高松城の水堀 — shown only at takamatsu-sta */
+.station-hero.local-scene-kagawa .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 76%,14% 76%,14% 57%,27% 57%,27% 76%,36% 76%,36% 42%,44% 42%,44% 24%,50% 0,56% 24%,56% 42%,64% 42%,64% 76%,73% 76%,73% 57%,86% 57%,86% 76%,100% 76%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 松山城 — shown only at matsuyama-sta */
+.station-hero.local-scene-ehime .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 76%,14% 76%,14% 57%,27% 57%,27% 76%,36% 76%,36% 42%,44% 42%,44% 24%,50% 0,56% 24%,56% 42%,64% 42%,64% 76%,73% 76%,73% 57%,86% 57%,86% 76%,100% 76%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 高知城 — shown only at kochi-sta */
+.station-hero.local-scene-kochi .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 76%,14% 76%,14% 57%,27% 57%,27% 76%,36% 76%,36% 42%,44% 42%,44% 24%,50% 0,56% 24%,56% 42%,64% 42%,64% 76%,73% 76%,73% 57%,86% 57%,86% 76%,100% 76%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 門司港駅舎 — shown only at rail-1190202 */
+.station-hero.local-scene-fukuoka .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 70%,12% 70%,12% 52%,25% 52%,25% 70%,34% 70%,34% 40%,66% 40%,66% 70%,75% 70%,75% 52%,88% 52%,88% 70%,100% 70%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 吉野ヶ里の物見櫓 — shown only at rail-1190504 */
+.station-hero.local-scene-saga .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 70%,36% 70%,36% 42%,43% 42%,43% 0,57% 0,57% 42%,64% 42%,64% 70%,100% 70%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 長崎港と稲佐山 — shown only at nagasaki-sta */
+.station-hero.local-scene-nagasaki .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 78%,12% 78%,12% 54%,18% 54%,18% 78%,35% 78%,35% 45%,42% 45%,42% 78%,58% 78%,58% 60%,68% 60%,68% 78%,82% 78%,82% 38%,90% 38%,90% 78%,100% 78%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 熊本城 — shown only at kumamoto-sta */
+.station-hero.local-scene-kumamoto .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 76%,14% 76%,14% 57%,27% 57%,27% 76%,36% 76%,36% 42%,44% 42%,44% 24%,50% 0,56% 24%,56% 42%,64% 42%,64% 76%,73% 76%,73% 57%,86% 57%,86% 76%,100% 76%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 別府の湯けむり — shown only at beppu-sta */
+.station-hero.local-scene-oita .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 78%,16% 78%,16% 60%,25% 60%,25% 78%,40% 78%,40% 54%,48% 28%,54% 54%,62% 78%,75% 78%,75% 56%,84% 56%,84% 78%,100% 78%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 高千穂峡の柱状節理 — shown only at takachiho-area */
+.station-hero.local-scene-miyazaki .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 48%,16% 48%,16% 62%,30% 62%,30% 34%,46% 34%,46% 70%,60% 70%,60% 20%,76% 20%,76% 58%,90% 58%,90% 44%,100% 44%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 桜島 — shown only at sakurai-area */
+.station-hero.local-scene-kagoshima .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 80%,16% 80%,30% 60%,40% 32%,50% 18%,60% 32%,70% 60%,84% 80%,100% 80%,100% 100%)!important;
+ opacity:.88!important;
+}
+/* 首里城の城郭 — shown only at naha-kencho-sta */
+.station-hero.local-scene-okinawa .hub-scene-image::before{
+ inset:10% 0 14%!important;
+ background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
+ clip-path:polygon(0 100%,0 76%,14% 76%,14% 57%,27% 57%,27% 76%,36% 76%,36% 42%,44% 42%,44% 24%,50% 0,56% 24%,56% 42%,64% 42%,64% 76%,73% 76%,73% 57%,86% 57%,86% 76%,100% 76%,100% 100%)!important;
+ opacity:.88!important;
+}
