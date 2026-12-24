@@ -1,0 +1,4735 @@
+{
+  "version": 5,
+  "note": "料理の独立カタログ。料理IDで飲食店・地域の食文化体験と関連付ける。prefecturesとregionTagsは提供地域を示す。 一般的な料理名から地名の接頭辞を整理し、地域タグで提供地域を管理。 削除した重複食文化体験の参照IDを整理。 料理ジャンルの表記ゆれを統一。 同一料理名を統合し、複数ジャンルはcuisineTagsで保持。",
+  "dishes": [
+    {
+      "id": "dish-1hx82r0",
+      "name": "あいがけ神代カレー",
+      "cuisine": "カレー",
+      "cuisineTags": [
+        "カレー"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "秋田県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "秋田県"
+      ],
+      "sourceIds": [
+        "food-local-akita-port-fallback",
+        "food-local-kakunodate-sta-21",
+        "food-local-rail-1120241-fallback"
+      ]
+    },
+    {
+      "id": "dish-1ljdumf",
+      "name": "あんかけカツ丼",
+      "cuisine": "丼もの",
+      "cuisineTags": [
+        "丼もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "岐阜県"
+      ],
+      "regions": [
+        "東海"
+      ],
+      "regionTags": [
+        "岐阜県"
+      ],
+      "sourceIds": [
+        "food-local-nakatsugawa-sta-fallback",
+        "food-local-rail-1141115-75"
+      ]
+    },
+    {
+      "id": "dish-1f6n8ad",
+      "name": "あんかけスパゲティ",
+      "cuisine": "洋食",
+      "cuisineTags": [
+        "洋食"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "愛知県"
+      ],
+      "regions": [
+        "東海"
+      ],
+      "regionTags": [
+        "愛知県"
+      ],
+      "sourceIds": [
+        "food-local-nagoya-sta-85",
+        "food-local-chubu-airport-fallback",
+        "food-local-rail-1141110-fallback",
+        "food-local-rail-1150219-fallback"
+      ]
+    },
+    {
+      "id": "dish-1f9hdwc",
+      "name": "あんこう鍋",
+      "cuisine": "郷土料理",
+      "cuisineTags": [
+        "郷土料理"
+      ],
+      "description": "あんこうと野菜を煮込む茨城の冬の味覚。",
+      "prefectures": [
+        "茨城県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "茨城県"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-茨城"
+      ]
+    },
+    {
+      "id": "dish-nk2zwc",
+      "name": "あんこう料理",
+      "cuisine": "郷土料理",
+      "cuisineTags": [
+        "郷土料理"
+      ],
+      "description": "あんこう料理を地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "茨城県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "茨城県"
+      ],
+      "sourceIds": [
+        "foodexp-krok2m"
+      ]
+    },
+    {
+      "id": "dish-aysttx",
+      "name": "いきなり団子",
+      "cuisine": "スイーツ・軽食",
+      "cuisineTags": [
+        "スイーツ・軽食"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "熊本県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "熊本県"
+      ],
+      "sourceIds": [
+        "food-local-kumamoto-sta-145",
+        "food-local-rail-1190329-fallback",
+        "food-local-rail-1190333-fallback"
+      ]
+    },
+    {
+      "id": "dish-rf9o7l",
+      "name": "イタリアン",
+      "cuisine": "洋食",
+      "cuisineTags": [
+        "洋食"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "新潟県"
+      ],
+      "regions": [
+        "甲信越"
+      ],
+      "regionTags": [
+        "新潟県"
+      ],
+      "sourceIds": [
+        "food-local-niigata-sta-60",
+        "food-local-niitsu-sta-fallback",
+        "food-local-higashisanjo-sta-fallback",
+        "food-local-nagaoka-sta-63",
+        "food-local-kashiwazaki-sta-fallback",
+        "food-local-tokamachi-sta-fallback",
+        "food-local-myokokogen-sta-fallback",
+        "food-local-niigata-port-fallback",
+        "food-local-naoetsu-port-fallback",
+        "food-local-echigo-kawaguchi-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-7jorok",
+      "name": "エスカロップ",
+      "cuisine": "洋食",
+      "cuisineTags": [
+        "洋食"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "北海道"
+      ],
+      "regions": [
+        "北海道"
+      ],
+      "regionTags": [
+        "北海道"
+      ],
+      "sourceIds": [
+        "food-local-chitose-sta-fallback",
+        "food-local-nemuro-sta-5",
+        "food-local-mashu-sta-fallback",
+        "food-local-rishiri-area-fallback"
+      ]
+    },
+    {
+      "id": "dish-x9uiao",
+      "name": "えびめし",
+      "cuisine": "洋食",
+      "cuisineTags": [
+        "洋食"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "岡山県"
+      ],
+      "regions": [
+        "中国"
+      ],
+      "regionTags": [
+        "岡山県"
+      ],
+      "sourceIds": [
+        "food-local-okayama-sta-115",
+        "food-local-rail-1161011-fallback"
+      ]
+    },
+    {
+      "id": "dish-13qe5pm",
+      "name": "エミュー料理",
+      "cuisine": "郷土料理",
+      "cuisineTags": [
+        "郷土料理"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "佐賀県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "佐賀県"
+      ],
+      "sourceIds": [
+        "food-local-rail-1190313-138",
+        "food-local-rail-1190512-fallback",
+        "food-local-shin-tosu-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1t93r59",
+      "name": "おつけだんご",
+      "cuisine": "鍋・汁物",
+      "cuisineTags": [
+        "鍋・汁物"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "山梨県"
+      ],
+      "regions": [
+        "甲信越"
+      ],
+      "regionTags": [
+        "山梨県"
+      ],
+      "sourceIds": [
+        "food-local-fuji-area-fallback",
+        "food-local-otsuki-sta-54",
+        "food-local-rail-1131139-fallback"
+      ]
+    },
+    {
+      "id": "dish-qk2u1a",
+      "name": "オホーツク北見塩やきそば",
+      "cuisine": "焼きそば",
+      "cuisineTags": [
+        "焼きそば"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "北海道"
+      ],
+      "regions": [
+        "北海道"
+      ],
+      "regionTags": [
+        "北海道"
+      ],
+      "sourceIds": [
+        "food-local-oshimambe-sta-fallback",
+        "food-local-wakkanai-sta-fallback",
+        "food-local-kitami-sta-1",
+        "food-local-hakodate-port-fallback"
+      ]
+    },
+    {
+      "id": "dish-8jer6q",
+      "name": "おやき",
+      "cuisine": "郷土料理",
+      "cuisineTags": [
+        "郷土料理"
+      ],
+      "description": "野菜や小豆などの具を小麦粉生地で包んで焼いた信州の郷土食。",
+      "prefectures": [
+        "長野県"
+      ],
+      "regions": [
+        "甲信越"
+      ],
+      "regionTags": [
+        "長野県"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-長野"
+      ]
+    },
+    {
+      "id": "dish-10x4j3e",
+      "name": "お好み焼き",
+      "cuisine": "粉もの",
+      "cuisineTags": [
+        "粉もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "大阪府"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "大阪府"
+      ],
+      "sourceIds": [
+        "food-local-osaka-sta-96",
+        "food-local-osaka-port-fallback",
+        "food-local-namba-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1cq5i6a",
+      "name": "お好み焼き・たこ焼き",
+      "cuisine": "郷土料理",
+      "cuisineTags": [
+        "郷土料理"
+      ],
+      "description": "お好み焼き・たこ焼きを地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "大阪府"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "大阪府"
+      ],
+      "sourceIds": [
+        "foodexp-u2bofg"
+      ]
+    },
+    {
+      "id": "dish-a5oo1q",
+      "name": "かしみん焼き",
+      "cuisine": "粉もの",
+      "cuisineTags": [
+        "粉もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "大阪府"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "大阪府"
+      ],
+      "sourceIds": [
+        "food-local-shin-osaka-sta-fallback",
+        "food-local-rail-1162802-fallback",
+        "food-local-sakurajima-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1gtkpzb",
+      "name": "かつおのたたき",
+      "cuisine": "郷土料理",
+      "cuisineTags": [
+        "郷土料理"
+      ],
+      "description": "かつおのたたきを地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "高知県"
+      ],
+      "regions": [
+        "四国"
+      ],
+      "regionTags": [
+        "高知県"
+      ],
+      "sourceIds": [
+        "foodexp-1xiy6g0"
+      ]
+    },
+    {
+      "id": "dish-3dygap",
+      "name": "カツオのたたき丼",
+      "cuisine": "丼もの",
+      "cuisineTags": [
+        "丼もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "高知県"
+      ],
+      "regions": [
+        "四国"
+      ],
+      "regionTags": [
+        "高知県"
+      ],
+      "sourceIds": [
+        "food-local-kochi-sta-131",
+        "food-local-nakamura-sta-fallback",
+        "food-local-aki-sta-fallback",
+        "food-local-kochi-airport-fallback"
+      ]
+    },
+    {
+      "id": "dish-oodg5u",
+      "name": "かつめし",
+      "cuisine": "丼もの",
+      "cuisineTags": [
+        "丼もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "兵庫県"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "兵庫県"
+      ],
+      "sourceIds": [
+        "food-local-toyooka-sta-fallback",
+        "food-local-rail-100305-fallback",
+        "food-local-sannomiya-bus-terminal-fallback"
+      ]
+    },
+    {
+      "id": "dish-4tu024",
+      "name": "きりたんぽ鍋",
+      "cuisine": "鍋・汁物",
+      "cuisineTags": [
+        "鍋・汁物"
+      ],
+      "description": "きりたんぽ鍋を地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "秋田県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "秋田県"
+      ],
+      "sourceIds": [
+        "food-local-akita-sta-22",
+        "food-local-odate-sta-fallback",
+        "food-local-rail-1121450-fallback",
+        "foodexp-1lb2j4l"
+      ]
+    },
+    {
+      "id": "dish-179rgd4",
+      "name": "くれ肉じゃが",
+      "cuisine": "定食",
+      "cuisineTags": [
+        "定食"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "広島県"
+      ],
+      "regions": [
+        "中国"
+      ],
+      "regionTags": [
+        "広島県"
+      ],
+      "sourceIds": [
+        "food-local-hiroshima-airport-fallback",
+        "food-local-bingo-shobara-sta-fallback",
+        "food-local-kure-sta-119"
+      ]
+    },
+    {
+      "id": "dish-1qlgmw",
+      "name": "ゴーヤーチャンプルー",
+      "cuisine": "定食",
+      "cuisineTags": [
+        "定食"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "沖縄県"
+      ],
+      "regions": [
+        "沖縄"
+      ],
+      "regionTags": [
+        "沖縄県"
+      ],
+      "sourceIds": [
+        "food-local-naha-kencho-sta-157",
+        "food-local-ishigaki-area-fallback",
+        "food-local-ishigaki-port-fallback",
+        "food-local-tokashiki-port-fallback",
+        "food-local-kume-kanegusuku-port-fallback",
+        "food-local-taketomi-port-fallback",
+        "food-local-hateruma-port-fallback",
+        "food-local-iriomote-uehara-port-fallback",
+        "food-local-motobu-port-fallback",
+        "food-local-tarama-port-fallback"
+      ]
+    },
+    {
+      "id": "dish-1ngybjn",
+      "name": "ゴム焼きそば",
+      "cuisine": "焼きそば",
+      "cuisineTags": [
+        "焼きそば"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "京都府"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "京都府"
+      ],
+      "sourceIds": [
+        "food-local-amanohashidate-area-fallback",
+        "food-local-rail-1161514-93",
+        "food-local-rail-1160119-fallback",
+        "food-local-miyazu-sta-fallback",
+        "food-local-maizuru-port-fallback"
+      ]
+    },
+    {
+      "id": "dish-zeowgi",
+      "name": "さつま揚げ",
+      "cuisine": "揚げ物",
+      "cuisineTags": [
+        "揚げ物"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "鹿児島県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "鹿児島県"
+      ],
+      "sourceIds": [
+        "food-local-kagoshima-chuo-sta-154",
+        "food-local-kagoshima-port-fallback",
+        "food-local-rail-1190406-fallback",
+        "food-local-rail-101011-fallback"
+      ]
+    },
+    {
+      "id": "dish-qws9y8",
+      "name": "ザンギ",
+      "cuisine": "揚げ物",
+      "cuisineTags": [
+        "揚げ物"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "北海道"
+      ],
+      "regions": [
+        "北海道"
+      ],
+      "regionTags": [
+        "北海道"
+      ],
+      "sourceIds": [
+        "food-local-niseko-sta-fallback",
+        "food-local-kushiro-sta-2",
+        "food-local-engaru-sta-fallback",
+        "food-local-muroran-port-fallback"
+      ]
+    },
+    {
+      "id": "dish-4h1c2v",
+      "name": "サンマーメン",
+      "cuisine": "ラーメン",
+      "cuisineTags": [
+        "ラーメン"
+      ],
+      "description": "野菜のあんをのせた横浜発祥のご当地麺料理。",
+      "prefectures": [
+        "神奈川県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "神奈川県"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-神奈川"
+      ]
+    },
+    {
+      "id": "dish-1kximke",
+      "name": "しぐれ肉巻きおにぎり",
+      "cuisine": "軽食・ご飯もの",
+      "cuisineTags": [
+        "軽食・ご飯もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "三重県"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "三重県"
+      ],
+      "sourceIds": [
+        "food-local-rail-1150808-88",
+        "food-local-rail-1150812-fallback",
+        "food-local-rail-1151021-fallback",
+        "food-local-rail-1151025-fallback"
+      ]
+    },
+    {
+      "id": "dish-1sglrtg",
+      "name": "シシリアンライス",
+      "cuisine": "丼もの",
+      "cuisineTags": [
+        "丼もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "佐賀県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "佐賀県"
+      ],
+      "sourceIds": [
+        "food-local-saga-sta-136",
+        "food-local-rail-1191809-fallback",
+        "food-local-rail-1190516-fallback",
+        "food-local-takeo-onsen-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1yicc8v",
+      "name": "じゃがいも入りやきそば",
+      "cuisine": "焼きそば",
+      "cuisineTags": [
+        "焼きそば"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "栃木県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "栃木県"
+      ],
+      "sourceIds": [
+        "food-local-nikko-sta-fallback",
+        "food-local-tochigi-sta-32",
+        "food-local-kinugawa-onsen-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-bbbsde",
+      "name": "スープカレー",
+      "cuisine": "カレー",
+      "cuisineTags": [
+        "カレー"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "北海道"
+      ],
+      "regions": [
+        "北海道"
+      ],
+      "regionTags": [
+        "北海道"
+      ],
+      "sourceIds": [
+        "food-local-otaru-sta-fallback",
+        "food-local-sapporo-sta-3",
+        "food-local-abashiri-sta-fallback",
+        "food-local-tomakomai-port-fallback"
+      ]
+    },
+    {
+      "id": "dish-1enbv8",
+      "name": "スープ入り焼きそば",
+      "cuisine": "焼きそば",
+      "cuisineTags": [
+        "焼きそば"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "栃木県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "栃木県"
+      ],
+      "sourceIds": [
+        "food-local-sano-sta-fallback",
+        "food-local-nasushiobara-sta-35",
+        "food-local-ashio-area-fallback"
+      ]
+    },
+    {
+      "id": "dish-1othg0",
+      "name": "すその水ギョーザ",
+      "cuisine": "餃子",
+      "cuisineTags": [
+        "餃子"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "静岡県"
+      ],
+      "regions": [
+        "東海"
+      ],
+      "regionTags": [
+        "静岡県"
+      ],
+      "sourceIds": [
+        "food-local-shimizu-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1mv2efp",
+      "name": "ゼリーフライ",
+      "cuisine": "揚げ物",
+      "cuisineTags": [
+        "揚げ物"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "埼玉県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "埼玉県"
+      ],
+      "sourceIds": [
+        "food-local-omiya-sta-fallback",
+        "food-local-chichibu-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-12igdhx",
+      "name": "せんべい汁",
+      "cuisine": "郷土料理",
+      "cuisineTags": [
+        "郷土料理"
+      ],
+      "description": "南部せんべいを野菜や肉と一緒に煮込む青森の郷土料理。",
+      "prefectures": [
+        "青森県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "青森県"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-青森"
+      ]
+    },
+    {
+      "id": "dish-1wq26cc",
+      "name": "ソースカツ丼",
+      "cuisine": "郷土料理",
+      "cuisineTags": [
+        "郷土料理"
+      ],
+      "description": "薄めのカツを特製ソースにくぐらせてご飯にのせる福井名物。",
+      "prefectures": [
+        "福井県"
+      ],
+      "regions": [
+        "北陸"
+      ],
+      "regionTags": [
+        "福井県"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-福井"
+      ]
+    },
+    {
+      "id": "dish-y4cd9k",
+      "name": "そば",
+      "cuisine": "そば",
+      "cuisineTags": [
+        "そば"
+      ],
+      "description": "山形そばを地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "山形県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "山形県"
+      ],
+      "sourceIds": [
+        "foodexp-2us2j5"
+      ]
+    },
+    {
+      "id": "dish-y90xu1",
+      "name": "タコライス",
+      "cuisine": "丼もの",
+      "cuisineTags": [
+        "丼もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "沖縄県"
+      ],
+      "regions": [
+        "沖縄"
+      ],
+      "regionTags": [
+        "沖縄県"
+      ],
+      "sourceIds": [
+        "food-local-naha-airport-fallback",
+        "food-local-miyakojima-area-fallback",
+        "food-local-yonaguni-kubura-port-fallback",
+        "food-local-aka-port-fallback",
+        "food-local-tonaki-port-fallback",
+        "food-local-kohama-port-fallback",
+        "food-local-hatoma-port-fallback",
+        "food-local-azama-port-fallback",
+        "food-local-ie-port-fallback"
+      ]
+    },
+    {
+      "id": "dish-1oavcuc",
+      "name": "たこ焼き",
+      "cuisine": "粉もの",
+      "cuisineTags": [
+        "郷土料理",
+        "粉もの"
+      ],
+      "description": "だしの効いた生地でたこを包み、丸く焼き上げる大阪名物。",
+      "prefectures": [
+        "大阪府"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "大阪府"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-大阪",
+        "food-local-osaka-sta-95",
+        "food-local-kansai-airport-fallback",
+        "food-local-tennoji-sta-fallback",
+        "food-tsuruhashi-02",
+        "food-tsuruhashi-01"
+      ]
+    },
+    {
+      "id": "dish-1vxz2fs",
+      "name": "たっちょほねく丼",
+      "cuisine": "丼もの",
+      "cuisineTags": [
+        "丼もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "和歌山県"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "和歌山県"
+      ],
+      "sourceIds": [
+        "food-local-koyasan-area-fallback",
+        "food-local-rail-1163617-fallback",
+        "food-local-rail-1163929-fallback",
+        "food-local-rail-1163907-fallback",
+        "food-local-rail-3200742-fallback"
+      ]
+    },
+    {
+      "id": "dish-4rlhop",
+      "name": "たらし焼き",
+      "cuisine": "粉もの",
+      "cuisineTags": [
+        "粉もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "茨城県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "茨城県"
+      ],
+      "sourceIds": [
+        "food-local-tsukuba-sta-fallback",
+        "food-local-hitachi-sta-fallback",
+        "food-local-toride-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-wfuvnn",
+      "name": "たらふく丼",
+      "cuisine": "丼もの",
+      "cuisineTags": [
+        "丼もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "佐賀県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "佐賀県"
+      ],
+      "sourceIds": [
+        "food-local-rail-1190520-137",
+        "food-local-rail-1190504-fallback",
+        "food-local-tosu-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-8wf8y5",
+      "name": "たんたんたぬきの担々やきそば",
+      "cuisine": "焼きそば",
+      "cuisineTags": [
+        "焼きそば"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "神奈川県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "神奈川県"
+      ],
+      "sourceIds": [
+        "food-local-kawasaki-sta-fallback",
+        "food-local-zushi-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-85tuip",
+      "name": "チキン南蛮",
+      "cuisine": "揚げ物",
+      "cuisineTags": [
+        "郷土料理",
+        "揚げ物"
+      ],
+      "description": "揚げた鶏肉を甘酢にくぐらせ、タルタルソースなどで味わう宮崎名物。",
+      "prefectures": [
+        "宮崎県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "宮崎県"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-宮崎",
+        "food-local-miyazaki-sta-149",
+        "food-local-takachiho-area-fallback",
+        "food-local-rail-1190716-fallback"
+      ]
+    },
+    {
+      "id": "dish-1fcla3p",
+      "name": "ちゃんぽん焼き",
+      "cuisine": "焼きそば",
+      "cuisineTags": [
+        "焼きそば"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "兵庫県"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "兵庫県"
+      ],
+      "sourceIds": [
+        "food-local-himeji-sta-101",
+        "food-local-rail-1161608-fallback",
+        "food-local-rail-1161612-fallback"
+      ]
+    },
+    {
+      "id": "dish-5sd8fl",
+      "name": "つりきんめ料理",
+      "cuisine": "寿司・海鮮",
+      "cuisineTags": [
+        "寿司・海鮮"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "千葉県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "千葉県"
+      ],
+      "sourceIds": [
+        "food-local-narita-airport-fallback",
+        "food-local-awa-kamogawa-sta-fallback",
+        "food-local-abiko-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1crzezk",
+      "name": "デミカツ丼",
+      "cuisine": "丼もの",
+      "cuisineTags": [
+        "郷土料理",
+        "丼もの"
+      ],
+      "description": "ご飯にカツをのせ、デミグラスソースをかけた岡山の名物。",
+      "prefectures": [
+        "岡山県"
+      ],
+      "regions": [
+        "中国"
+      ],
+      "regionTags": [
+        "岡山県"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-岡山",
+        "food-local-okayama-sta-116",
+        "food-local-rail-1163425-fallback"
+      ]
+    },
+    {
+      "id": "dish-1luk72v",
+      "name": "とうふちくわ",
+      "cuisine": "軽食・ご飯もの",
+      "cuisineTags": [
+        "軽食・ご飯もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "鳥取県"
+      ],
+      "regions": [
+        "中国"
+      ],
+      "regionTags": [
+        "鳥取県"
+      ],
+      "sourceIds": [
+        "food-local-tottori-sta-111",
+        "food-local-kurayoshi-sta-fallback",
+        "food-local-yonago-airport-fallback"
+      ]
+    },
+    {
+      "id": "dish-1qp8bhb",
+      "name": "トマト丼",
+      "cuisine": "丼もの",
+      "cuisineTags": [
+        "丼もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "岐阜県"
+      ],
+      "regions": [
+        "東海"
+      ],
+      "regionTags": [
+        "岐阜県"
+      ],
+      "sourceIds": [
+        "food-local-mino-ota-sta-fallback",
+        "food-local-gero-sta-74"
+      ]
+    },
+    {
+      "id": "dish-wbgvnu",
+      "name": "とり天",
+      "cuisine": "揚げ物",
+      "cuisineTags": [
+        "郷土料理",
+        "揚げ物"
+      ],
+      "description": "鶏肉に衣をつけて揚げ、ぽん酢やからしで味わう大分名物。",
+      "prefectures": [
+        "大分県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "大分県"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-大分",
+        "food-local-beppu-sta-148",
+        "food-local-rail-1190626-fallback",
+        "food-local-rail-1192329-fallback",
+        "food-local-rail-1190629-fallback",
+        "foodexp-1afp009"
+      ]
+    },
+    {
+      "id": "dish-fq6qrf",
+      "name": "トルコライス",
+      "cuisine": "洋食",
+      "cuisineTags": [
+        "洋食"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "長崎県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "長崎県"
+      ],
+      "sourceIds": [
+        "food-local-nagasaki-sta-141",
+        "food-local-rail-1191810-fallback",
+        "food-local-rail-1191811-fallback"
+      ]
+    },
+    {
+      "id": "dish-1i86vr6",
+      "name": "どんどん焼き",
+      "cuisine": "粉もの",
+      "cuisineTags": [
+        "粉もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "山形県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "山形県"
+      ],
+      "sourceIds": [
+        "food-local-yamagata-sta-24",
+        "food-local-sakata-sta-fallback",
+        "food-local-zao-area-fallback",
+        "food-local-ginzan-area-fallback",
+        "food-local-rail-1121612-fallback",
+        "food-local-yamadera-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-147wyhz",
+      "name": "なみえ焼そば",
+      "cuisine": "焼きそば",
+      "cuisineTags": [
+        "焼きそば"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "福島県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "福島県"
+      ],
+      "sourceIds": [
+        "food-local-shin-shirakawa-sta-fallback",
+        "food-local-rail-9921621-fallback"
+      ]
+    },
+    {
+      "id": "dish-ynuhjb",
+      "name": "なめろう",
+      "cuisine": "郷土料理",
+      "cuisineTags": [
+        "郷土料理"
+      ],
+      "description": "魚と薬味、味噌をたたいて合わせる房総の郷土料理。",
+      "prefectures": [
+        "千葉県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "千葉県"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-千葉"
+      ]
+    },
+    {
+      "id": "dish-go0wwo",
+      "name": "にくてん",
+      "cuisine": "粉もの",
+      "cuisineTags": [
+        "粉もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "兵庫県"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "兵庫県"
+      ],
+      "sourceIds": [
+        "food-local-kobe-sta-99",
+        "food-local-rail-1160909-fallback",
+        "food-local-rail-1161521-fallback"
+      ]
+    },
+    {
+      "id": "dish-181asjf",
+      "name": "のっけ丼",
+      "cuisine": "丼もの",
+      "cuisineTags": [
+        "丼もの"
+      ],
+      "description": "青森のっけ丼を地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "青森県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "青森県"
+      ],
+      "sourceIds": [
+        "foodexp-nswcsf"
+      ]
+    },
+    {
+      "id": "dish-1sc037u",
+      "name": "ハントンライス",
+      "cuisine": "洋食",
+      "cuisineTags": [
+        "洋食"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "石川県"
+      ],
+      "regions": [
+        "北陸"
+      ],
+      "regionTags": [
+        "石川県"
+      ],
+      "sourceIds": [
+        "food-local-kanazawa-sta-68",
+        "food-local-komatsu-sta-fallback",
+        "food-local-komatsu-airport-fallback",
+        "food-local-tsubata-sta-fallback",
+        "food-local-nanao-sta-fallback",
+        "food-local-wakuraonsen-sta-fallback",
+        "food-local-kagaonsen-sta-fallback",
+        "food-local-kanazawa-port-fallback",
+        "food-local-rail-1141911-fallback",
+        "food-local-rail-9941807-fallback",
+        "food-local-kurikara-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1cdv00b",
+      "name": "ハンバーガー",
+      "cuisine": "バーガー",
+      "cuisineTags": [
+        "バーガー"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "北海道"
+      ],
+      "regions": [
+        "北海道"
+      ],
+      "regionTags": [
+        "北海道"
+      ],
+      "sourceIds": [
+        "food-local-hakodate-sta-6",
+        "food-local-new-chitose-airport-fallback",
+        "food-local-shiretoko-shari-sta-fallback",
+        "food-local-shiretoko-misaki-fallback"
+      ]
+    },
+    {
+      "id": "dish-fkprxs",
+      "name": "ひるぜん焼そば",
+      "cuisine": "焼きそば",
+      "cuisineTags": [
+        "焼きそば"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "岡山県"
+      ],
+      "regions": [
+        "中国"
+      ],
+      "regionTags": [
+        "岡山県"
+      ],
+      "sourceIds": [
+        "food-local-rail-1170307-fallback"
+      ]
+    },
+    {
+      "id": "dish-1u13wyv",
+      "name": "ふぐ料理",
+      "cuisine": "郷土料理",
+      "cuisineTags": [
+        "郷土料理"
+      ],
+      "description": "ふぐ料理を地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "山口県"
+      ],
+      "regions": [
+        "中国"
+      ],
+      "regionTags": [
+        "山口県"
+      ],
+      "sourceIds": [
+        "foodexp-k6nso1"
+      ]
+    },
+    {
+      "id": "dish-4fkz92",
+      "name": "へぎそば",
+      "cuisine": "そば",
+      "cuisineTags": [
+        "そば"
+      ],
+      "description": "布海苔をつなぎに使い、ひと口ずつ盛り付ける新潟のそば。",
+      "prefectures": [
+        "新潟県"
+      ],
+      "regions": [
+        "甲信越"
+      ],
+      "regionTags": [
+        "新潟県"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-新潟",
+        "food-local-yahiko-sta-fallback",
+        "food-local-joetsumyoko-sta-fallback",
+        "food-local-ogi-port-fallback"
+      ]
+    },
+    {
+      "id": "dish-1xxh73q",
+      "name": "ほうとう",
+      "cuisine": "麺類",
+      "cuisineTags": [
+        "郷土料理",
+        "麺類"
+      ],
+      "description": "幅広の麺と野菜を味噌仕立ての汁で煮込む山梨の郷土料理。",
+      "prefectures": [
+        "山梨県"
+      ],
+      "regions": [
+        "甲信越"
+      ],
+      "regionTags": [
+        "山梨県"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-山梨",
+        "food-local-kofu-sta-56",
+        "food-local-rail-1140220-fallback"
+      ]
+    },
+    {
+      "id": "dish-wq46b2",
+      "name": "ホッキ貝料理",
+      "cuisine": "寿司・海鮮",
+      "cuisineTags": [
+        "寿司・海鮮"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "北海道"
+      ],
+      "regions": [
+        "北海道"
+      ],
+      "regionTags": [
+        "北海道"
+      ],
+      "sourceIds": [
+        "food-local-noboribetsu-sta-fallback",
+        "food-local-tomakomai-sta-4",
+        "food-local-biei-sta-fallback",
+        "food-local-soya-misaki-fallback"
+      ]
+    },
+    {
+      "id": "dish-933kez",
+      "name": "ポテト入りやきそば",
+      "cuisine": "焼きそば",
+      "cuisineTags": [
+        "焼きそば"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "栃木県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "栃木県"
+      ],
+      "sourceIds": [
+        "food-local-nikko-area-fallback",
+        "food-local-ashikaga-sta-33",
+        "food-local-kuroiso-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-15kwidc",
+      "name": "ボルガライス",
+      "cuisine": "洋食",
+      "cuisineTags": [
+        "洋食"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "福井県"
+      ],
+      "regions": [
+        "北陸"
+      ],
+      "regionTags": [
+        "福井県"
+      ],
+      "sourceIds": [
+        "food-local-tsuruga-sta-fallback",
+        "food-local-awaraonsen-sta-fallback",
+        "food-local-echizen-takefu-sta-69",
+        "food-local-rail-1141511-fallback",
+        "food-local-rail-1142205-fallback",
+        "food-local-takefu-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1bqikch",
+      "name": "まいづる肉じゃが",
+      "cuisine": "定食",
+      "cuisineTags": [
+        "定食"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "京都府"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "京都府"
+      ],
+      "sourceIds": [
+        "food-local-kyoto-sta-fallback",
+        "food-local-rail-1160205-fallback",
+        "food-local-uji-sta-fallback",
+        "food-local-kameoka-sta-fallback",
+        "food-local-higashi-maizuru-sta-92",
+        "food-local-nishi-maizuru-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-fvf1y5",
+      "name": "まぐろ料理",
+      "cuisine": "寿司・海鮮",
+      "cuisineTags": [
+        "寿司・海鮮"
+      ],
+      "description": "大間産本マグロを使った寿司や丼などを味わう食文化体験。",
+      "prefectures": [
+        "青森県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "青森県"
+      ],
+      "sourceIds": [
+        "foodexp-ayfsbg"
+      ]
+    },
+    {
+      "id": "dish-oj2qd3",
+      "name": "ます寿司",
+      "cuisine": "寿司・海鮮",
+      "cuisineTags": [
+        "寿司・海鮮"
+      ],
+      "description": "鱒を酢飯にのせ、笹で包んで押した富山の郷土寿司。",
+      "prefectures": [
+        "富山県"
+      ],
+      "regions": [
+        "北陸"
+      ],
+      "regionTags": [
+        "富山県"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-富山"
+      ]
+    },
+    {
+      "id": "dish-7isbsb",
+      "name": "みしまコロッケ",
+      "cuisine": "揚げ物",
+      "cuisineTags": [
+        "揚げ物"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "静岡県"
+      ],
+      "regions": [
+        "東海"
+      ],
+      "regionTags": [
+        "静岡県"
+      ],
+      "sourceIds": [
+        "food-local-mishima-sta-83",
+        "food-local-rail-1150208-fallback"
+      ]
+    },
+    {
+      "id": "dish-1o66es2",
+      "name": "みそポテト",
+      "cuisine": "郷土料理",
+      "cuisineTags": [
+        "郷土料理"
+      ],
+      "description": "揚げたじゃがいもに甘めの味噌だれをかけた秩父の郷土料理。",
+      "prefectures": [
+        "埼玉県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "埼玉県"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-埼玉"
+      ]
+    },
+    {
+      "id": "dish-w78imu",
+      "name": "ヨコスカネイビーバーガー",
+      "cuisine": "バーガー",
+      "cuisineTags": [
+        "バーガー"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "神奈川県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "神奈川県"
+      ],
+      "sourceIds": [
+        "food-local-yokohama-port-fallback",
+        "food-local-yokosuka-sta-50",
+        "food-local-rail-1131113-fallback"
+      ]
+    },
+    {
+      "id": "dish-119kqb0",
+      "name": "ローメン",
+      "cuisine": "麺類",
+      "cuisineTags": [
+        "麺類"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "長野県"
+      ],
+      "regions": [
+        "甲信越"
+      ],
+      "regionTags": [
+        "長野県"
+      ],
+      "sourceIds": [
+        "food-local-karuizawa-sta-fallback",
+        "food-local-shiojiri-sta-fallback",
+        "food-local-togakushi-area-fallback",
+        "food-local-rail-1131150-fallback",
+        "food-local-hakuba-sta-fallback",
+        "food-local-tenryukyo-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-neqweh",
+      "name": "わんこそば",
+      "cuisine": "そば",
+      "cuisineTags": [
+        "そば"
+      ],
+      "description": "わんこそばを地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "岩手県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "岩手県"
+      ],
+      "sourceIds": [
+        "foodexp-10ulrtd"
+      ]
+    },
+    {
+      "id": "dish-8rvt4x",
+      "name": "伊勢うどん",
+      "cuisine": "うどん",
+      "cuisineTags": [
+        "うどん"
+      ],
+      "description": "伊勢うどんを地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "三重県"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "三重県"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-三重",
+        "foodexp-14yeaox"
+      ]
+    },
+    {
+      "id": "dish-27hbn0",
+      "name": "芋煮",
+      "cuisine": "郷土料理",
+      "cuisineTags": [
+        "郷土料理"
+      ],
+      "description": "里芋や肉、野菜を煮込む山形の秋の郷土料理。",
+      "prefectures": [
+        "山形県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "山形県"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-山形"
+      ]
+    },
+    {
+      "id": "dish-1ptdxdq",
+      "name": "宇都宮餃子",
+      "cuisine": "餃子",
+      "cuisineTags": [
+        "餃子"
+      ],
+      "description": "宇都宮餃子を地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "栃木県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "栃木県"
+      ],
+      "sourceIds": [
+        "food-local-utsunomiya-sta-34",
+        "food-local-oyama-sta-fallback",
+        "food-local-nasukarasuyama-sta-fallback",
+        "foodexp-1rn92gt"
+      ]
+    },
+    {
+      "id": "dish-oc729r",
+      "name": "越前おろしそば",
+      "cuisine": "そば",
+      "cuisineTags": [
+        "そば"
+      ],
+      "description": "越前おろしそばを地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "福井県"
+      ],
+      "regions": [
+        "北陸"
+      ],
+      "regionTags": [
+        "福井県"
+      ],
+      "sourceIds": [
+        "foodexp-1vai8pg"
+      ]
+    },
+    {
+      "id": "dish-hxtjhs",
+      "name": "遠州焼き",
+      "cuisine": "粉もの",
+      "cuisineTags": [
+        "粉もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "静岡県"
+      ],
+      "regions": [
+        "東海"
+      ],
+      "regionTags": [
+        "静岡県"
+      ],
+      "sourceIds": [
+        "food-local-hamamatsu-sta-80",
+        "food-local-toi-port-fallback"
+      ]
+    },
+    {
+      "id": "dish-6oow8",
+      "name": "奥美濃カレー",
+      "cuisine": "カレー",
+      "cuisineTags": [
+        "カレー"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "岐阜県"
+      ],
+      "regions": [
+        "東海"
+      ],
+      "regionTags": [
+        "岐阜県"
+      ],
+      "sourceIds": [
+        "food-local-shirakawa-area-fallback"
+      ]
+    },
+    {
+      "id": "dish-t5ixwg",
+      "name": "横手やきそば",
+      "cuisine": "焼きそば",
+      "cuisineTags": [
+        "焼きそば"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "秋田県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "秋田県"
+      ],
+      "sourceIds": [
+        "food-local-omagari-sta-fallback",
+        "food-local-yokote-sta-20",
+        "food-local-tazawako-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-ds4blt",
+      "name": "横浜家系ラーメン",
+      "cuisine": "ラーメン",
+      "cuisineTags": [
+        "ラーメン"
+      ],
+      "description": "横浜家系ラーメンを地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "神奈川県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "神奈川県"
+      ],
+      "sourceIds": [
+        "foodexp-10tt1gr"
+      ]
+    },
+    {
+      "id": "dish-dqzj9m",
+      "name": "沖縄そば",
+      "cuisine": "麺類",
+      "cuisineTags": [
+        "麺類"
+      ],
+      "description": "沖縄そばを地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "沖縄県"
+      ],
+      "regions": [
+        "沖縄"
+      ],
+      "regionTags": [
+        "沖縄県"
+      ],
+      "sourceIds": [
+        "food-local-naha-kencho-sta-156",
+        "food-local-naha-port-fallback",
+        "food-local-nago-area-fallback",
+        "food-local-naha-tomari-port-fallback",
+        "food-local-zamami-port-fallback",
+        "food-local-aguni-port-fallback",
+        "food-local-kuroshima-port-fallback",
+        "food-local-iriomote-ohara-port-fallback",
+        "food-local-kudaka-port-fallback",
+        "food-local-miyako-hirara-port-fallback",
+        "foodexp-ouoe8a"
+      ]
+    },
+    {
+      "id": "dish-jzdf32",
+      "name": "牡蠣カバ丼",
+      "cuisine": "丼もの",
+      "cuisineTags": [
+        "丼もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "静岡県"
+      ],
+      "regions": [
+        "東海"
+      ],
+      "regionTags": [
+        "静岡県"
+      ],
+      "sourceIds": [
+        "food-local-hamamatsu-sta-81",
+        "food-local-fuji-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-5lxemh",
+      "name": "会津ソースカツ丼",
+      "cuisine": "丼もの",
+      "cuisineTags": [
+        "丼もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "福島県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "福島県"
+      ],
+      "sourceIds": [
+        "food-local-koriyama-sta-fallback",
+        "food-local-aizuwakamatsu-sta-25",
+        "food-local-ouchijuku-area-fallback"
+      ]
+    },
+    {
+      "id": "dish-1o2zu1q",
+      "name": "海軍カレー",
+      "cuisine": "カレー",
+      "cuisineTags": [
+        "カレー"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "神奈川県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "神奈川県"
+      ],
+      "sourceIds": [
+        "food-local-odawara-sta-fallback",
+        "food-local-yokosuka-sta-49",
+        "food-local-fujisawa-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1koejtr",
+      "name": "海鮮料理",
+      "cuisine": "寿司・海鮮",
+      "cuisineTags": [
+        "寿司・海鮮"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "鳥取県"
+      ],
+      "regions": [
+        "中国"
+      ],
+      "regionTags": [
+        "鳥取県"
+      ],
+      "sourceIds": [
+        "food-local-rail-1161630-fallback",
+        "food-local-sakaiminato-sta-110",
+        "food-local-sakaiminato-port-fallback"
+      ]
+    },
+    {
+      "id": "dish-my93w",
+      "name": "海鮮丼",
+      "cuisine": "寿司・海鮮",
+      "cuisineTags": [
+        "寿司・海鮮"
+      ],
+      "description": "函館朝市の海鮮丼を地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "北海道"
+      ],
+      "regions": [
+        "北海道"
+      ],
+      "regionTags": [
+        "北海道"
+      ],
+      "sourceIds": [
+        "foodexp-135xjza"
+      ]
+    },
+    {
+      "id": "dish-1q22164",
+      "name": "柿の葉寿司",
+      "cuisine": "寿司・海鮮",
+      "cuisineTags": [
+        "寿司・海鮮"
+      ],
+      "description": "柿の葉寿司を地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "奈良県"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "奈良県"
+      ],
+      "sourceIds": [
+        "foodexp-jziyfd"
+      ]
+    },
+    {
+      "id": "dish-12npbb6",
+      "name": "各務原キムチ鍋",
+      "cuisine": "鍋・汁物",
+      "cuisineTags": [
+        "鍋・汁物"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "岐阜県"
+      ],
+      "regions": [
+        "東海"
+      ],
+      "regionTags": [
+        "岐阜県"
+      ],
+      "sourceIds": [
+        "food-local-gifu-sta-fallback",
+        "food-local-shin-hotaka-area-fallback"
+      ]
+    },
+    {
+      "id": "dish-in9644",
+      "name": "瓦そば",
+      "cuisine": "そば",
+      "cuisineTags": [
+        "そば"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "山口県"
+      ],
+      "regions": [
+        "中国"
+      ],
+      "regionTags": [
+        "山口県"
+      ],
+      "sourceIds": [
+        "food-local-shimonoseki-sta-123",
+        "food-local-shimonoseki-port-fallback",
+        "food-local-rail-1161215-fallback",
+        "food-local-yamaguchi-sta-fallback",
+        "food-local-hagi-sta-fallback",
+        "food-local-hofu-sta-fallback",
+        "food-specialty-v080-山口"
+      ]
+    },
+    {
+      "id": "dish-1kz5uqf",
+      "name": "喜多方ラーメン",
+      "cuisine": "ラーメン",
+      "cuisineTags": [
+        "ラーメン"
+      ],
+      "description": "喜多方ラーメンを地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "福島県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "福島県"
+      ],
+      "sourceIds": [
+        "food-local-soma-sta-fallback",
+        "food-local-inawashiro-sta-fallback",
+        "foodexp-dvgcw7"
+      ]
+    },
+    {
+      "id": "dish-17zv3tl",
+      "name": "久留米やきとり",
+      "cuisine": "肉料理",
+      "cuisineTags": [
+        "肉料理"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "福岡県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "福岡県"
+      ],
+      "sourceIds": [
+        "food-local-kurume-sta-134",
+        "food-local-rail-1190328-fallback",
+        "food-local-orio-sta-fallback",
+        "food-local-chikuzenmaebaru-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-13lfw14",
+      "name": "宮崎辛麺",
+      "cuisine": "ラーメン",
+      "cuisineTags": [
+        "ラーメン"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "宮崎県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "宮崎県"
+      ],
+      "sourceIds": [
+        "food-local-miyazaki-sta-151",
+        "food-local-rail-1190711-fallback"
+      ]
+    },
+    {
+      "id": "dish-tyyda7",
+      "name": "牛タン焼き",
+      "cuisine": "郷土料理",
+      "cuisineTags": [
+        "郷土料理"
+      ],
+      "description": "厚切りの牛タンを香ばしく焼き上げる仙台名物。",
+      "prefectures": [
+        "宮城県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "宮城県"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-宮城"
+      ]
+    },
+    {
+      "id": "dish-1srviwv",
+      "name": "牛たん焼き",
+      "cuisine": "肉料理",
+      "cuisineTags": [
+        "肉料理"
+      ],
+      "description": "牛たん焼きを地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "宮城県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "宮城県"
+      ],
+      "sourceIds": [
+        "food-local-sendai-sta-19",
+        "food-local-sendai-airport-fallback",
+        "food-local-onagawa-sta-fallback",
+        "food-local-tagajo-sta-fallback",
+        "food-local-yamoto-sta-fallback",
+        "food-local-shiogama-sta-fallback",
+        "foodexp-1fzcou6"
+      ]
+    },
+    {
+      "id": "dish-1fx4r1r",
+      "name": "牛骨ラーメン",
+      "cuisine": "ラーメン",
+      "cuisineTags": [
+        "ラーメン"
+      ],
+      "description": "牛骨だしの香ばしさと旨味が特徴の鳥取のご当地ラーメン。",
+      "prefectures": [
+        "鳥取県"
+      ],
+      "regions": [
+        "中国"
+      ],
+      "regionTags": [
+        "鳥取県"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-鳥取"
+      ]
+    },
+    {
+      "id": "dish-yf2q5t",
+      "name": "桐生ソースカツ丼",
+      "cuisine": "丼もの",
+      "cuisineTags": [
+        "丼もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "群馬県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "群馬県"
+      ],
+      "sourceIds": [
+        "food-local-takasaki-sta-fallback",
+        "food-local-kiryu-sta-37",
+        "food-local-tatebayashi-sta-fallback",
+        "food-local-minakami-sta-fallback",
+        "food-local-kusatsu-area-fallback",
+        "food-local-shimonita-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-8m973n",
+      "name": "巾着うどん",
+      "cuisine": "うどん",
+      "cuisineTags": [
+        "うどん"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "奈良県"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "奈良県"
+      ],
+      "sourceIds": [
+        "food-local-nara-sta-104",
+        "food-local-rail-1160707-fallback",
+        "food-local-rail-1163611-fallback"
+      ]
+    },
+    {
+      "id": "dish-118rlyu",
+      "name": "近江ちゃんぽん",
+      "cuisine": "麺類",
+      "cuisineTags": [
+        "麺類"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "滋賀県"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "滋賀県"
+      ],
+      "sourceIds": [
+        "food-local-otsu-sta-fallback",
+        "food-local-rail-1141510-fallback",
+        "food-local-rail-100215-fallback",
+        "food-local-rail-1151111-fallback",
+        "food-local-rail-1160102-91",
+        "food-local-rail-1160107-fallback"
+      ]
+    },
+    {
+      "id": "dish-149vsvl",
+      "name": "近江牛料理",
+      "cuisine": "郷土料理",
+      "cuisineTags": [
+        "郷土料理"
+      ],
+      "description": "滋賀が誇る近江牛をすき焼きやステーキなどで味わう。",
+      "prefectures": [
+        "滋賀県"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "滋賀県"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-滋賀"
+      ]
+    },
+    {
+      "id": "dish-19usenm",
+      "name": "金沢おでん",
+      "cuisine": "郷土料理",
+      "cuisineTags": [
+        "郷土料理"
+      ],
+      "description": "金沢おでんを地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "石川県"
+      ],
+      "regions": [
+        "北陸"
+      ],
+      "regionTags": [
+        "石川県"
+      ],
+      "sourceIds": [
+        "foodexp-1m2usc7"
+      ]
+    },
+    {
+      "id": "dish-1sfxeb",
+      "name": "金沢カレー",
+      "cuisine": "郷土料理",
+      "cuisineTags": [
+        "郷土料理"
+      ],
+      "description": "濃厚なルーと千切りキャベツなどが特徴の金沢のご当地カレー。",
+      "prefectures": [
+        "石川県"
+      ],
+      "regions": [
+        "北陸"
+      ],
+      "regionTags": [
+        "石川県"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-石川"
+      ]
+    },
+    {
+      "id": "dish-1io14ox",
+      "name": "駒ヶ根ソースかつ丼",
+      "cuisine": "丼もの",
+      "cuisineTags": [
+        "丼もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "長野県"
+      ],
+      "regions": [
+        "甲信越"
+      ],
+      "regionTags": [
+        "長野県"
+      ],
+      "sourceIds": [
+        "food-local-matsumoto-sta-fallback",
+        "food-local-iiyama-sta-fallback",
+        "food-local-yudanaka-sta-fallback",
+        "food-local-kamisuwa-sta-fallback",
+        "food-local-shinano-omachi-sta-fallback",
+        "food-local-okaya-sta-fallback",
+        "food-local-togari-nozawaonsen-sta-fallback",
+        "food-local-komagane-sta-57"
+      ]
+    },
+    {
+      "id": "dish-usjq9m",
+      "name": "串カツ",
+      "cuisine": "揚げ物",
+      "cuisineTags": [
+        "揚げ物"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "大阪府"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "大阪府"
+      ],
+      "sourceIds": [
+        "food-local-osaka-sta-97",
+        "food-local-rail-1162626-fallback",
+        "food-local-nishikujo-sta-fallback",
+        "food-shinimamiya-01"
+      ]
+    },
+    {
+      "id": "dish-9miq0y",
+      "name": "熊本ラーメン",
+      "cuisine": "ラーメン",
+      "cuisineTags": [
+        "ラーメン"
+      ],
+      "description": "熊本ラーメンを地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "熊本県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "熊本県"
+      ],
+      "sourceIds": [
+        "food-local-kumamoto-sta-144",
+        "food-local-rail-1190349-fallback",
+        "food-local-rail-1190344-fallback",
+        "foodexp-vo6744"
+      ]
+    },
+    {
+      "id": "dish-jsjkez",
+      "name": "鶏ちゃん",
+      "cuisine": "肉料理",
+      "cuisineTags": [
+        "郷土料理",
+        "肉料理"
+      ],
+      "description": "鶏肉を味噌や醤油だれに漬け、野菜と焼く岐阜の郷土料理。",
+      "prefectures": [
+        "岐阜県"
+      ],
+      "regions": [
+        "東海"
+      ],
+      "regionTags": [
+        "岐阜県"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-岐阜",
+        "food-local-takayama-sta-73",
+        "food-local-ogaki-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-pscc3n",
+      "name": "鶏飯",
+      "cuisine": "郷土料理",
+      "cuisineTags": [
+        "郷土料理"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "鹿児島県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "鹿児島県"
+      ],
+      "sourceIds": [
+        "amami-keihan-dining"
+      ]
+    },
+    {
+      "id": "dish-1jc0tge",
+      "name": "月島もんじゃ焼き",
+      "cuisine": "粉もの",
+      "cuisineTags": [
+        "粉もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "東京都"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "東京都"
+      ],
+      "sourceIds": [
+        "food-local-shinjuku-sta-fallback",
+        "food-local-hachioji-sta-fallback",
+        "food-local-asakusa-sta-fallback",
+        "food-local-ikebukuro-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-p93kh5",
+      "name": "呉冷麺",
+      "cuisine": "麺類",
+      "cuisineTags": [
+        "麺類"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "広島県"
+      ],
+      "regions": [
+        "中国"
+      ],
+      "regionTags": [
+        "広島県"
+      ],
+      "sourceIds": [
+        "food-local-fukuyama-sta-fallback",
+        "food-local-miyoshi-sta-fallback",
+        "food-local-kure-sta-118",
+        "food-local-kure-port-fallback"
+      ]
+    },
+    {
+      "id": "dish-l0v57d",
+      "name": "厚岸産生牡蠣",
+      "cuisine": "寿司・海鮮",
+      "cuisineTags": [
+        "寿司・海鮮"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "北海道"
+      ],
+      "regions": [
+        "北海道"
+      ],
+      "regionTags": [
+        "北海道"
+      ],
+      "sourceIds": [
+        "curated-akkeshi-oyster"
+      ]
+    },
+    {
+      "id": "dish-51ikw5",
+      "name": "厚木シロコロ・ホルモン",
+      "cuisine": "肉料理",
+      "cuisineTags": [
+        "肉料理"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "神奈川県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "神奈川県"
+      ],
+      "sourceIds": [
+        "food-local-yokohama-sta-fallback",
+        "food-local-kamakura-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-yc4rsp",
+      "name": "広島お好み焼き",
+      "cuisine": "郷土料理",
+      "cuisineTags": [
+        "郷土料理"
+      ],
+      "description": "広島お好み焼きを地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "広島県"
+      ],
+      "regions": [
+        "中国"
+      ],
+      "regionTags": [
+        "広島県"
+      ],
+      "sourceIds": [
+        "foodexp-1dnfr8i"
+      ]
+    },
+    {
+      "id": "dish-1ib88kj",
+      "name": "広島つけ麺",
+      "cuisine": "ラーメン",
+      "cuisineTags": [
+        "ラーメン"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "広島県"
+      ],
+      "regions": [
+        "中国"
+      ],
+      "regionTags": [
+        "広島県"
+      ],
+      "sourceIds": [
+        "food-local-hiroshima-sta-120",
+        "food-local-miyajima-area-fallback",
+        "food-local-onomichi-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1qjvb7e",
+      "name": "江戸前寿司",
+      "cuisine": "寿司・海鮮",
+      "cuisineTags": [
+        "寿司・海鮮"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "東京都"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "東京都"
+      ],
+      "sourceIds": [
+        "food-local-shibuya-sta-fallback",
+        "food-local-haneda-airport-fallback",
+        "food-local-akihabara-sta-fallback",
+        "food-local-hamamatsucho-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-khxpda",
+      "name": "甲府鳥もつ煮",
+      "cuisine": "肉料理",
+      "cuisineTags": [
+        "肉料理"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "山梨県"
+      ],
+      "regions": [
+        "甲信越"
+      ],
+      "regionTags": [
+        "山梨県"
+      ],
+      "sourceIds": [
+        "food-local-kofu-sta-55",
+        "food-local-kawaguchiko-sta-fallback",
+        "food-local-rail-1131129-fallback"
+      ]
+    },
+    {
+      "id": "dish-1en5oq9",
+      "name": "行田フライ",
+      "cuisine": "粉もの",
+      "cuisineTags": [
+        "粉もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "埼玉県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "埼玉県"
+      ],
+      "sourceIds": [
+        "food-local-kawagoe-sta-fallback",
+        "food-local-hanno-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-xe2jdq",
+      "name": "高岡コロッケ",
+      "cuisine": "揚げ物",
+      "cuisineTags": [
+        "揚げ物"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "富山県"
+      ],
+      "regions": [
+        "北陸"
+      ],
+      "regionTags": [
+        "富山県"
+      ],
+      "sourceIds": [
+        "food-local-takaoka-sta-66",
+        "food-local-kurobe-unazukionsen-sta-fallback",
+        "food-local-fushiki-toyama-port-fallback",
+        "food-local-rail-1141636-fallback",
+        "food-local-rail-9942520-fallback",
+        "food-local-tateyama-toyama-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1ejmzio",
+      "name": "黒石やきそば",
+      "cuisine": "焼きそば",
+      "cuisineTags": [
+        "焼きそば"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "青森県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "青森県"
+      ],
+      "sourceIds": [
+        "food-local-hirosaki-sta-fallback",
+        "food-local-hachinohe-port-fallback",
+        "food-local-kawabe-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1in6n7v",
+      "name": "黒豚とんかつ",
+      "cuisine": "揚げ物",
+      "cuisineTags": [
+        "郷土料理",
+        "揚げ物"
+      ],
+      "description": "鹿児島の黒豚を使い、旨味と食感を楽しむとんかつ。",
+      "prefectures": [
+        "鹿児島県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "鹿児島県"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-鹿児島",
+        "food-local-kagoshima-chuo-sta-153",
+        "food-local-kagoshima-airport-fallback",
+        "food-local-sakurai-area-fallback",
+        "food-local-rail-101010-fallback",
+        "food-local-naze-port-fallback"
+      ]
+    },
+    {
+      "id": "dish-1qsrp26",
+      "name": "黒豚料理",
+      "cuisine": "肉料理",
+      "cuisineTags": [
+        "肉料理"
+      ],
+      "description": "黒豚料理を地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "鹿児島県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "鹿児島県"
+      ],
+      "sourceIds": [
+        "foodexp-142zfun"
+      ]
+    },
+    {
+      "id": "dish-jmg8qz",
+      "name": "黒米カレー",
+      "cuisine": "カレー",
+      "cuisineTags": [
+        "カレー"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "奈良県"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "奈良県"
+      ],
+      "sourceIds": [
+        "food-local-nara-sta-106",
+        "food-local-rail-3100217-fallback"
+      ]
+    },
+    {
+      "id": "dish-1t3uc2w",
+      "name": "骨付鳥",
+      "cuisine": "肉料理",
+      "cuisineTags": [
+        "肉料理"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "香川県"
+      ],
+      "regions": [
+        "四国"
+      ],
+      "regionTags": [
+        "香川県"
+      ],
+      "sourceIds": [
+        "food-local-marugame-sta-126",
+        "food-local-takamatsu-port-fallback",
+        "food-local-rail-1180621-fallback",
+        "food-local-rail-1180609-fallback",
+        "food-local-tonosho-port-fallback"
+      ]
+    },
+    {
+      "id": "dish-n5h591",
+      "name": "佐賀牛料理",
+      "cuisine": "郷土料理",
+      "cuisineTags": [
+        "郷土料理"
+      ],
+      "description": "きめ細かな肉質が特徴の佐賀牛を使ったご当地料理。",
+      "prefectures": [
+        "佐賀県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "佐賀県"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-佐賀"
+      ]
+    },
+    {
+      "id": "dish-1me3mz2",
+      "name": "佐世保バーガー",
+      "cuisine": "バーガー",
+      "cuisineTags": [
+        "バーガー"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "長崎県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "長崎県"
+      ],
+      "sourceIds": [
+        "food-local-sasebo-sta-140",
+        "food-local-rail-101204-fallback",
+        "food-local-rail-1190531-fallback",
+        "food-local-hitakatsu-port-fallback"
+      ]
+    },
+    {
+      "id": "dish-1tc7ldr",
+      "name": "佐伯ごまだしうどん",
+      "cuisine": "うどん",
+      "cuisineTags": [
+        "うどん"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "大分県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "大分県"
+      ],
+      "sourceIds": [
+        "food-local-yufuin-area-fallback",
+        "food-local-rail-1190706-147",
+        "food-local-rail-1190657-fallback",
+        "food-local-rail-1190660-fallback"
+      ]
+    },
+    {
+      "id": "dish-3v5nwx",
+      "name": "札幌らーめん",
+      "cuisine": "ラーメン",
+      "cuisineTags": [
+        "ラーメン"
+      ],
+      "description": "札幌を代表する味噌味などの濃厚なスープが特徴のご当地ラーメン。",
+      "prefectures": [
+        "北海道"
+      ],
+      "regions": [
+        "北海道"
+      ],
+      "regionTags": [
+        "北海道"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-北海道"
+      ]
+    },
+    {
+      "id": "dish-5q0jeq",
+      "name": "札幌味噌ラーメン",
+      "cuisine": "ラーメン",
+      "cuisineTags": [
+        "ラーメン"
+      ],
+      "description": "札幌味噌ラーメンを地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "北海道"
+      ],
+      "regions": [
+        "北海道"
+      ],
+      "regionTags": [
+        "北海道"
+      ],
+      "sourceIds": [
+        "foodexp-1hnijnd"
+      ]
+    },
+    {
+      "id": "dish-1muk67k",
+      "name": "三崎まぐろ拉麺",
+      "cuisine": "ラーメン",
+      "cuisineTags": [
+        "ラーメン"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "神奈川県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "神奈川県"
+      ],
+      "sourceIds": [
+        "food-local-hakone-area-fallback",
+        "food-local-enoshima-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1cmpcnc",
+      "name": "讃岐うどん",
+      "cuisine": "うどん",
+      "cuisineTags": [
+        "うどん"
+      ],
+      "description": "讃岐うどんを地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "香川県"
+      ],
+      "regions": [
+        "四国"
+      ],
+      "regionTags": [
+        "香川県"
+      ],
+      "sourceIds": [
+        "food-local-takamatsu-sta-fallback",
+        "food-local-konpira-area-fallback",
+        "food-local-rail-1180214-fallback",
+        "food-local-tadotsu-sta-fallback",
+        "shodoshima-food-somen",
+        "shodoshima-food-olive",
+        "foodexp-y1kgjg"
+      ]
+    },
+    {
+      "id": "dish-aej0ch",
+      "name": "四日市とんてき",
+      "cuisine": "肉料理",
+      "cuisineTags": [
+        "肉料理"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "三重県"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "三重県"
+      ],
+      "sourceIds": [
+        "food-local-ise-sta-fallback",
+        "food-local-rail-1151211-fallback",
+        "food-local-rail-9953104-fallback"
+      ]
+    },
+    {
+      "id": "dish-oxq2n3",
+      "name": "糸魚川ブラック焼きそば",
+      "cuisine": "焼きそば",
+      "cuisineTags": [
+        "焼きそば"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "新潟県"
+      ],
+      "regions": [
+        "甲信越"
+      ],
+      "regionTags": [
+        "新潟県"
+      ],
+      "sourceIds": [
+        "food-local-tsubamesanjo-sta-fallback",
+        "food-local-naoetsu-sta-fallback",
+        "food-local-itoigawa-sta-64",
+        "food-local-ryotsu-port-fallback"
+      ]
+    },
+    {
+      "id": "dish-1aa24t3",
+      "name": "室蘭やきとり",
+      "cuisine": "肉料理",
+      "cuisineTags": [
+        "肉料理"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "北海道"
+      ],
+      "regions": [
+        "北海道"
+      ],
+      "regionTags": [
+        "北海道"
+      ],
+      "sourceIds": [
+        "food-local-muroran-sta-9",
+        "food-local-asahikawa-sta-fallback",
+        "food-local-wakkanai-port-fallback",
+        "food-local-minami-chitose-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-s783vm",
+      "name": "若鶏の半身揚げ",
+      "cuisine": "揚げ物",
+      "cuisineTags": [
+        "揚げ物"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "新潟県"
+      ],
+      "regions": [
+        "甲信越"
+      ],
+      "regionTags": [
+        "新潟県"
+      ],
+      "sourceIds": [
+        "food-local-niigata-sta-62",
+        "food-local-murakami-sta-fallback",
+        "food-local-echigoyuzawa-sta-fallback",
+        "food-local-niigata-airport-fallback",
+        "food-local-tsugawa-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-14dw954",
+      "name": "十和田バラ焼き",
+      "cuisine": "肉料理",
+      "cuisineTags": [
+        "肉料理"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "青森県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "青森県"
+      ],
+      "sourceIds": [
+        "food-local-aomori-port-fallback",
+        "food-local-towada-area-13",
+        "food-local-ominato-sta-fallback",
+        "food-local-misawa-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-oxtpsy",
+      "name": "出雲ぜんざい",
+      "cuisine": "スイーツ・軽食",
+      "cuisineTags": [
+        "スイーツ・軽食"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "島根県"
+      ],
+      "regions": [
+        "中国"
+      ],
+      "regionTags": [
+        "島根県"
+      ],
+      "sourceIds": [
+        "food-local-matsue-sta-fallback",
+        "food-local-izumoshi-sta-112",
+        "food-local-rail-1170108-fallback",
+        "food-local-shinji-sta-fallback",
+        "food-local-gotsu-sta-fallback",
+        "food-local-masuda-sta-fallback",
+        "food-local-rail-1170124-fallback",
+        "food-local-oki-saigo-port-fallback"
+      ]
+    },
+    {
+      "id": "dish-eo1i80",
+      "name": "出雲そば",
+      "cuisine": "そば",
+      "cuisineTags": [
+        "そば"
+      ],
+      "description": "そばの実を甘皮ごと挽くことで色と香りが豊かな出雲名物。",
+      "prefectures": [
+        "島根県"
+      ],
+      "regions": [
+        "中国"
+      ],
+      "regionTags": [
+        "島根県"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-島根",
+        "food-local-izumoshi-sta-113",
+        "food-local-rail-1170102-fallback",
+        "food-local-rail-1170121-fallback",
+        "food-local-kisuki-sta-fallback",
+        "food-local-hamada-sta-fallback",
+        "food-local-tsuwano-sta-fallback",
+        "food-local-iwami-ginzan-area-fallback"
+      ]
+    },
+    {
+      "id": "dish-19rq2le",
+      "name": "勝浦タンタンメン",
+      "cuisine": "ラーメン",
+      "cuisineTags": [
+        "ラーメン"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "千葉県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "千葉県"
+      ],
+      "sourceIds": [
+        "food-local-chiba-sta-fallback",
+        "food-local-katsuura-sta-42",
+        "food-local-kisarazu-sta-fallback",
+        "food-local-nagareyama-otakanomori-sta-fallback",
+        "food-local-kururi-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1im2uda",
+      "name": "小樽寿司",
+      "cuisine": "寿司・海鮮",
+      "cuisineTags": [
+        "寿司・海鮮"
+      ],
+      "description": "小樽寿司を地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "北海道"
+      ],
+      "regions": [
+        "北海道"
+      ],
+      "regionTags": [
+        "北海道"
+      ],
+      "sourceIds": [
+        "foodexp-qnulty"
+      ]
+    },
+    {
+      "id": "dish-1go3u63",
+      "name": "小浜ちゃんぽん",
+      "cuisine": "麺類",
+      "cuisineTags": [
+        "麺類"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "長崎県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "長崎県"
+      ],
+      "sourceIds": [
+        "food-local-rail-1190534-fallback",
+        "food-local-nagasaki-port-fallback"
+      ]
+    },
+    {
+      "id": "dish-14sjzcr",
+      "name": "焼うどん",
+      "cuisine": "うどん",
+      "cuisineTags": [
+        "うどん"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "福岡県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "福岡県"
+      ],
+      "sourceIds": [
+        "food-local-kokura-sta-132",
+        "food-local-fukuoka-airport-fallback",
+        "food-local-tenjin-sta-fallback",
+        "food-local-iizuka-sta-fallback",
+        "food-local-meinohama-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-8efwkb",
+      "name": "焼きカレー",
+      "cuisine": "カレー",
+      "cuisineTags": [
+        "カレー"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "福岡県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "福岡県"
+      ],
+      "sourceIds": [
+        "food-local-kokura-sta-133",
+        "food-local-hakata-port-fallback",
+        "food-local-kurosaki-sta-fallback",
+        "food-local-yukuhashi-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-qez57p",
+      "name": "焼き鳥",
+      "cuisine": "肉料理",
+      "cuisineTags": [
+        "肉料理"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "福島県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "福島県"
+      ],
+      "sourceIds": [
+        "food-local-fukushima-sta-26",
+        "food-local-iwaki-sta-fallback",
+        "food-local-rail-1122728-fallback"
+      ]
+    },
+    {
+      "id": "dish-1wgq7in",
+      "name": "焼豚玉子飯",
+      "cuisine": "丼もの",
+      "cuisineTags": [
+        "丼もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "愛媛県"
+      ],
+      "regions": [
+        "四国"
+      ],
+      "regionTags": [
+        "愛媛県"
+      ],
+      "sourceIds": [
+        "food-local-rail-1180624-fallback",
+        "food-local-imabari-sta-128",
+        "food-local-rail-1180631-fallback",
+        "food-local-yawatahama-port-fallback"
+      ]
+    },
+    {
+      "id": "dish-d2zr03",
+      "name": "醤油だれカツ丼",
+      "cuisine": "丼もの",
+      "cuisineTags": [
+        "丼もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "新潟県"
+      ],
+      "regions": [
+        "甲信越"
+      ],
+      "regionTags": [
+        "新潟県"
+      ],
+      "sourceIds": [
+        "food-local-niigata-sta-61",
+        "food-local-shibata-sta-fallback",
+        "food-local-koide-sta-fallback",
+        "food-local-sado-area-fallback",
+        "food-local-rail-1122624-fallback"
+      ]
+    },
+    {
+      "id": "dish-9f0yzr",
+      "name": "信州おやき",
+      "cuisine": "郷土料理",
+      "cuisineTags": [
+        "郷土料理"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "長野県"
+      ],
+      "regions": [
+        "甲信越"
+      ],
+      "regionTags": [
+        "長野県"
+      ],
+      "sourceIds": [
+        "food-local-nagano-sta-59",
+        "food-local-ueda-sta-fallback",
+        "food-local-kamikochi-area-fallback",
+        "food-local-rail-1141131-fallback",
+        "food-local-hotaka-sta-fallback",
+        "food-local-minami-otari-sta-fallback",
+        "food-local-iida-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1dig8gj",
+      "name": "信州そば",
+      "cuisine": "そば",
+      "cuisineTags": [
+        "そば"
+      ],
+      "description": "信州そばを地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "長野県"
+      ],
+      "regions": [
+        "甲信越"
+      ],
+      "regionTags": [
+        "長野県"
+      ],
+      "sourceIds": [
+        "foodexp-sld7oq"
+      ]
+    },
+    {
+      "id": "dish-xt4hhv",
+      "name": "深川めし",
+      "cuisine": "丼もの",
+      "cuisineTags": [
+        "郷土料理",
+        "丼もの"
+      ],
+      "description": "あさりの旨味を生かした江戸の漁師町由来のご飯料理。",
+      "prefectures": [
+        "東京都"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "東京都"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-東京都",
+        "food-local-tokyo-sta-fallback",
+        "food-local-shinagawa-sta-fallback",
+        "food-local-ueno-sta-fallback",
+        "food-local-kitasenju-sta-fallback",
+        "ogasawara-food-1",
+        "food-local-takeshiba-port-fallback"
+      ]
+    },
+    {
+      "id": "dish-c4cetv",
+      "name": "水沢うどん",
+      "cuisine": "うどん",
+      "cuisineTags": [
+        "うどん"
+      ],
+      "description": "つるりとしたのどごしとコシが特徴の群馬の名物うどん。",
+      "prefectures": [
+        "群馬県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "群馬県"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-群馬"
+      ]
+    },
+    {
+      "id": "dish-18rmi2x",
+      "name": "盛岡じゃじゃ麺",
+      "cuisine": "麺類",
+      "cuisineTags": [
+        "麺類"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "岩手県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "岩手県"
+      ],
+      "sourceIds": [
+        "food-local-iwate-morioka-sta-14",
+        "food-local-ichinoseki-sta-fallback",
+        "food-local-kamaishi-sta-fallback",
+        "food-local-rail-1123171-fallback"
+      ]
+    },
+    {
+      "id": "dish-15g01t4",
+      "name": "盛岡冷麺",
+      "cuisine": "麺類",
+      "cuisineTags": [
+        "麺類"
+      ],
+      "description": "盛岡冷麺を地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "岩手県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "岩手県"
+      ],
+      "sourceIds": [
+        "food-local-iwate-morioka-sta-15",
+        "food-local-hanamaki-sta-fallback",
+        "food-local-kuji-sta-fallback",
+        "food-local-iwate-numakunai-sta-fallback",
+        "foodexp-1pcybk0"
+      ]
+    },
+    {
+      "id": "dish-1tfqwq7",
+      "name": "青森生姜味噌おでん",
+      "cuisine": "鍋・汁物",
+      "cuisineTags": [
+        "鍋・汁物"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "青森県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "青森県"
+      ],
+      "sourceIds": [
+        "food-local-aomori-sta-10",
+        "food-local-shin-aomori-sta-fallback",
+        "food-local-oma-port-fallback",
+        "food-local-goshogawara-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1yoiz5t",
+      "name": "静岡おでん",
+      "cuisine": "鍋・汁物",
+      "cuisineTags": [
+        "鍋・汁物"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "静岡県"
+      ],
+      "regions": [
+        "東海"
+      ],
+      "regionTags": [
+        "静岡県"
+      ],
+      "sourceIds": [
+        "food-local-shizuoka-sta-76",
+        "food-local-atami-sta-fallback",
+        "food-local-rail-1150104-fallback"
+      ]
+    },
+    {
+      "id": "dish-1eupry5",
+      "name": "石巻焼きそば",
+      "cuisine": "焼きそば",
+      "cuisineTags": [
+        "焼きそば"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "宮城県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "宮城県"
+      ],
+      "sourceIds": [
+        "food-local-ishinomaki-sta-17",
+        "food-local-furukawa-sta-fallback",
+        "food-local-shiroishi-sta-fallback",
+        "food-local-rail-1123135-fallback",
+        "food-local-hon-shiogama-sta-fallback",
+        "food-local-ayashi-sta-fallback",
+        "food-local-natori-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1vo653s",
+      "name": "雪くま",
+      "cuisine": "スイーツ・軽食",
+      "cuisineTags": [
+        "スイーツ・軽食"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "埼玉県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "埼玉県"
+      ],
+      "sourceIds": [
+        "food-local-kumagaya-sta-40",
+        "food-local-kasukabe-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1otlu07",
+      "name": "川越いも菓子",
+      "cuisine": "郷土料理",
+      "cuisineTags": [
+        "郷土料理"
+      ],
+      "description": "川越いも菓子を地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "埼玉県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "埼玉県"
+      ],
+      "sourceIds": [
+        "foodexp-1jh7cip"
+      ]
+    },
+    {
+      "id": "dish-80rpry",
+      "name": "足柄まさカリー",
+      "cuisine": "カレー",
+      "cuisineTags": [
+        "カレー"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "神奈川県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "神奈川県"
+      ],
+      "sourceIds": [
+        "food-local-ofuna-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1qcg5vl",
+      "name": "太田焼きそば",
+      "cuisine": "焼きそば",
+      "cuisineTags": [
+        "焼きそば"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "群馬県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "群馬県"
+      ],
+      "sourceIds": [
+        "food-local-maebashi-sta-fallback",
+        "food-local-isesaki-sta-fallback",
+        "food-local-shibukawa-sta-fallback",
+        "food-local-naganohara-kusatsuguchi-sta-fallback",
+        "food-local-joshu-tomioka-sta-fallback",
+        "food-local-yokokawa-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-vr3g7h",
+      "name": "太平燕",
+      "cuisine": "麺類",
+      "cuisineTags": [
+        "麺類"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "熊本県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "熊本県"
+      ],
+      "sourceIds": [
+        "food-local-kumamoto-sta-143",
+        "food-local-aso-sta-fallback",
+        "food-local-rail-1192322-fallback"
+      ]
+    },
+    {
+      "id": "dish-1iahz6o",
+      "name": "対州そば",
+      "cuisine": "そば",
+      "cuisineTags": [
+        "そば"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "長崎県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "長崎県"
+      ],
+      "sourceIds": [
+        "tsushima-food-2"
+      ]
+    },
+    {
+      "id": "dish-108uzfl",
+      "name": "袋井宿たまごふわふわ",
+      "cuisine": "郷土料理",
+      "cuisineTags": [
+        "郷土料理"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "静岡県"
+      ],
+      "regions": [
+        "東海"
+      ],
+      "regionTags": [
+        "静岡県"
+      ],
+      "sourceIds": [
+        "food-local-shuzenji-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-tcx6q",
+      "name": "鯛めし",
+      "cuisine": "丼もの",
+      "cuisineTags": [
+        "丼もの"
+      ],
+      "description": "鯛めしを地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "愛媛県"
+      ],
+      "regions": [
+        "四国"
+      ],
+      "regionTags": [
+        "愛媛県"
+      ],
+      "sourceIds": [
+        "food-local-matsuyama-sta-129",
+        "food-local-rail-1180633-fallback",
+        "food-local-matsuyama-kanko-port-fallback",
+        "foodexp-u7lq03"
+      ]
+    },
+    {
+      "id": "dish-t57ek1",
+      "name": "大村あま辛まっ黒!カレー",
+      "cuisine": "カレー",
+      "cuisineTags": [
+        "カレー"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "長崎県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "長崎県"
+      ],
+      "sourceIds": [
+        "food-local-rail-1190523-fallback",
+        "food-local-rail-1190537-fallback",
+        "food-local-goto-fukue-port-fallback"
+      ]
+    },
+    {
+      "id": "dish-v9v1bf",
+      "name": "大和肉鶏照焼丼",
+      "cuisine": "丼もの",
+      "cuisineTags": [
+        "丼もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "奈良県"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "奈良県"
+      ],
+      "sourceIds": [
+        "food-local-nara-sta-105",
+        "food-local-rail-1163710-fallback",
+        "food-local-rail-1163613-fallback"
+      ]
+    },
+    {
+      "id": "dish-1nu27th",
+      "name": "長崎ちゃんぽん",
+      "cuisine": "郷土料理",
+      "cuisineTags": [
+        "郷土料理"
+      ],
+      "description": "長崎ちゃんぽんを地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "長崎県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "長崎県"
+      ],
+      "sourceIds": [
+        "foodexp-13jhllt"
+      ]
+    },
+    {
+      "id": "dish-s0e80f",
+      "name": "長門やきとり",
+      "cuisine": "肉料理",
+      "cuisineTags": [
+        "肉料理"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "山口県"
+      ],
+      "regions": [
+        "中国"
+      ],
+      "regionTags": [
+        "山口県"
+      ],
+      "sourceIds": [
+        "food-local-shin-yamaguchi-sta-fallback",
+        "food-local-rail-1161128-fallback",
+        "food-local-rail-100316-fallback",
+        "food-local-nagatoshi-sta-122",
+        "food-local-rail-1161208-fallback",
+        "food-local-tokuyama-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-lvao4b",
+      "name": "鳥取カレー",
+      "cuisine": "カレー",
+      "cuisineTags": [
+        "カレー"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "鳥取県"
+      ],
+      "regions": [
+        "中国"
+      ],
+      "regionTags": [
+        "鳥取県"
+      ],
+      "sourceIds": [
+        "food-local-tottori-sta-109",
+        "food-local-yonago-sta-fallback",
+        "food-local-chizu-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1qjvea7",
+      "name": "津ぎょうざ",
+      "cuisine": "餃子",
+      "cuisineTags": [
+        "餃子"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "三重県"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "三重県"
+      ],
+      "sourceIds": [
+        "food-local-tsu-sta-90",
+        "food-local-rail-1151008-fallback",
+        "food-local-rail-1150907-fallback"
+      ]
+    },
+    {
+      "id": "dish-95d3mg",
+      "name": "津山ホルモンうどん",
+      "cuisine": "うどん",
+      "cuisineTags": [
+        "うどん"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "岡山県"
+      ],
+      "regions": [
+        "中国"
+      ],
+      "regionTags": [
+        "岡山県"
+      ],
+      "sourceIds": [
+        "food-local-kurashiki-sta-fallback",
+        "food-local-tsuyama-sta-114",
+        "food-local-bitchu-takahashi-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-mypygn",
+      "name": "鉄板焼鳥",
+      "cuisine": "肉料理",
+      "cuisineTags": [
+        "肉料理"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "愛媛県"
+      ],
+      "regions": [
+        "四国"
+      ],
+      "regionTags": [
+        "愛媛県"
+      ],
+      "sourceIds": [
+        "food-local-uwajima-sta-fallback",
+        "food-local-imabari-sta-127",
+        "food-local-iyo-ozu-sta-fallback",
+        "food-local-yawatahama-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-2my5ma",
+      "name": "天理スタミナラーメン",
+      "cuisine": "ラーメン",
+      "cuisineTags": [
+        "ラーメン"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "奈良県"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "奈良県"
+      ],
+      "sourceIds": [
+        "food-local-rail-1160708-fallback",
+        "food-local-rail-1163705-103",
+        "food-local-rail-3100201-fallback"
+      ]
+    },
+    {
+      "id": "dish-vsm42s",
+      "name": "島野菜定食",
+      "cuisine": "定食",
+      "cuisineTags": [
+        "定食"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "鹿児島県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "鹿児島県"
+      ],
+      "sourceIds": [
+        "amami-naze-cafe"
+      ]
+    },
+    {
+      "id": "dish-al7fms",
+      "name": "東松山やきとり",
+      "cuisine": "肉料理",
+      "cuisineTags": [
+        "肉料理"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "埼玉県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "埼玉県"
+      ],
+      "sourceIds": [
+        "food-local-nagatoro-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1qvzseg",
+      "name": "湯豆腐",
+      "cuisine": "郷土料理",
+      "cuisineTags": [
+        "郷土料理"
+      ],
+      "description": "京料理・湯豆腐を地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "京都府"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "京都府"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-京都"
+      ]
+    },
+    {
+      "id": "dish-5w1ddd",
+      "name": "徳島ラーメン",
+      "cuisine": "ラーメン",
+      "cuisineTags": [
+        "ラーメン"
+      ],
+      "description": "甘辛い豚バラ肉や生卵をのせるスタイルで知られる徳島名物。",
+      "prefectures": [
+        "徳島県"
+      ],
+      "regions": [
+        "四国"
+      ],
+      "regionTags": [
+        "徳島県"
+      ],
+      "sourceIds": [
+        "food-local-tokushima-sta-124",
+        "food-local-rail-1180116-fallback",
+        "food-local-rail-1180110-fallback",
+        "food-local-rail-1180225-fallback",
+        "food-local-rail-1180111-fallback",
+        "food-local-rail-1180222-fallback",
+        "food-local-naruto-sta-fallback",
+        "food-local-anan-sta-fallback",
+        "food-specialty-v080-徳島"
+      ]
+    },
+    {
+      "id": "dish-f48kpv",
+      "name": "豚丼",
+      "cuisine": "丼もの",
+      "cuisineTags": [
+        "丼もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "北海道"
+      ],
+      "regions": [
+        "北海道"
+      ],
+      "regionTags": [
+        "北海道"
+      ],
+      "sourceIds": [
+        "food-local-shin-hakodate-hokuto-sta-fallback",
+        "food-local-obihiro-sta-0",
+        "food-local-nayoro-sta-fallback",
+        "food-local-otaru-port-fallback",
+        "food-local-tomakomai-east-port-fallback"
+      ]
+    },
+    {
+      "id": "dish-1tcubhc",
+      "name": "鍋焼きラーメン",
+      "cuisine": "ラーメン",
+      "cuisineTags": [
+        "ラーメン"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "高知県"
+      ],
+      "regions": [
+        "四国"
+      ],
+      "regionTags": [
+        "高知県"
+      ],
+      "sourceIds": [
+        "food-local-rail-1180156-fallback",
+        "food-local-rail-1180153-130",
+        "food-local-tosayamada-sta-fallback",
+        "food-local-gomen-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-t5q726",
+      "name": "日田やきそば",
+      "cuisine": "焼きそば",
+      "cuisineTags": [
+        "焼きそば"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "大分県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "大分県"
+      ],
+      "sourceIds": [
+        "food-local-oita-sta-fallback",
+        "food-local-rail-1192323-fallback",
+        "food-local-rail-1190632-fallback",
+        "food-local-hita-sta-146",
+        "food-local-beppu-port-fallback"
+      ]
+    },
+    {
+      "id": "dish-1vfb9ot",
+      "name": "納豆料理",
+      "cuisine": "郷土料理",
+      "cuisineTags": [
+        "郷土料理"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "茨城県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "茨城県"
+      ],
+      "sourceIds": [
+        "food-local-mito-sta-31",
+        "food-local-tsuchiura-sta-fallback",
+        "food-local-tomobe-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1gsfsmw",
+      "name": "博多ラーメン",
+      "cuisine": "ラーメン",
+      "cuisineTags": [
+        "ラーメン"
+      ],
+      "description": "博多ラーメンを地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "福岡県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "福岡県"
+      ],
+      "sourceIds": [
+        "food-local-hakata-sta-135",
+        "food-local-rail-1190202-fallback",
+        "food-local-nogata-sta-fallback",
+        "food-local-nishitetsu-kurume-sta-fallback",
+        "foodexp-1gp3i47"
+      ]
+    },
+    {
+      "id": "dish-7necw1",
+      "name": "白くま",
+      "cuisine": "スイーツ・軽食",
+      "cuisineTags": [
+        "スイーツ・軽食"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "鹿児島県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "鹿児島県"
+      ],
+      "sourceIds": [
+        "food-local-kagoshima-chuo-sta-152",
+        "food-local-ibusuki-sta-fallback",
+        "food-local-yakushima-area-fallback",
+        "food-local-kirishima-jingu-sta-fallback",
+        "food-local-nishinoomote-port-fallback"
+      ]
+    },
+    {
+      "id": "dish-1pbyre8",
+      "name": "八戸せんべい汁",
+      "cuisine": "鍋・汁物",
+      "cuisineTags": [
+        "鍋・汁物"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "青森県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "青森県"
+      ],
+      "sourceIds": [
+        "food-local-hachinohe-sta-12",
+        "food-local-noheji-sta-fallback",
+        "food-local-aomori-airport-fallback",
+        "food-local-metoki-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1lgex7d",
+      "name": "八千代カレー",
+      "cuisine": "カレー",
+      "cuisineTags": [
+        "カレー"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "千葉県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "千葉県"
+      ],
+      "sourceIds": [
+        "food-local-narita-sta-fallback",
+        "food-local-tateyama-sta-fallback",
+        "food-local-kashiwa-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1mru03v",
+      "name": "美唄焼き鳥",
+      "cuisine": "肉料理",
+      "cuisineTags": [
+        "肉料理"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "北海道"
+      ],
+      "regions": [
+        "北海道"
+      ],
+      "regionTags": [
+        "北海道"
+      ],
+      "sourceIds": [
+        "food-local-yubari-sta-fallback",
+        "food-local-mukawa-sta-fallback",
+        "food-local-erimo-misaki-fallback"
+      ]
+    },
+    {
+      "id": "dish-1c02rw1",
+      "name": "姫路おでん",
+      "cuisine": "鍋・汁物",
+      "cuisineTags": [
+        "鍋・汁物"
+      ],
+      "description": "姫路おでんを地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "兵庫県"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "兵庫県"
+      ],
+      "sourceIds": [
+        "food-local-himeji-sta-100",
+        "food-local-rail-1160303-fallback",
+        "food-local-rail-1161519-fallback",
+        "foodexp-1g5we84"
+      ]
+    },
+    {
+      "id": "dish-b15eek",
+      "name": "浜松餃子",
+      "cuisine": "餃子",
+      "cuisineTags": [
+        "餃子"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "静岡県"
+      ],
+      "regions": [
+        "東海"
+      ],
+      "regionTags": [
+        "静岡県"
+      ],
+      "sourceIds": [
+        "food-local-hamamatsu-sta-79",
+        "food-local-shimizu-port-fallback"
+      ]
+    },
+    {
+      "id": "dish-p412fh",
+      "name": "富山ブラック",
+      "cuisine": "ラーメン",
+      "cuisineTags": [
+        "ラーメン"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "富山県"
+      ],
+      "regions": [
+        "北陸"
+      ],
+      "regionTags": [
+        "富山県"
+      ],
+      "sourceIds": [
+        "food-local-toyama-sta-67",
+        "food-local-tateyama-area-fallback",
+        "food-local-unazuki-onsen-area-fallback",
+        "food-local-rail-9942514-fallback",
+        "food-local-rail-9942516-fallback"
+      ]
+    },
+    {
+      "id": "dish-102xyx4",
+      "name": "富山湾鮨",
+      "cuisine": "郷土料理",
+      "cuisineTags": [
+        "郷土料理"
+      ],
+      "description": "富山湾鮨を地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "富山県"
+      ],
+      "regions": [
+        "北陸"
+      ],
+      "regionTags": [
+        "富山県"
+      ],
+      "sourceIds": [
+        "foodexp-168hzq4"
+      ]
+    },
+    {
+      "id": "dish-1qctw94",
+      "name": "富士宮やきそば",
+      "cuisine": "焼きそば",
+      "cuisineTags": [
+        "郷土料理",
+        "焼きそば"
+      ],
+      "description": "独特のコシのある麺と肉かすなどを使う富士宮の名物。",
+      "prefectures": [
+        "静岡県"
+      ],
+      "regions": [
+        "東海"
+      ],
+      "regionTags": [
+        "静岡県"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-静岡",
+        "food-local-kakegawa-sta-fallback",
+        "food-local-fujinomiya-sta-77"
+      ]
+    },
+    {
+      "id": "dish-1c7wjqt",
+      "name": "富良野オムカレー",
+      "cuisine": "カレー",
+      "cuisineTags": [
+        "カレー"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "北海道"
+      ],
+      "regions": [
+        "北海道"
+      ],
+      "regionTags": [
+        "北海道"
+      ],
+      "sourceIds": [
+        "food-local-shintoku-sta-fallback",
+        "food-local-furano-sta-8",
+        "food-local-kushiro-airport-fallback",
+        "food-local-shin-sapporo-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-9v18j9",
+      "name": "府中焼き",
+      "cuisine": "粉もの",
+      "cuisineTags": [
+        "粉もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "広島県"
+      ],
+      "regions": [
+        "中国"
+      ],
+      "regionTags": [
+        "広島県"
+      ],
+      "sourceIds": [
+        "food-local-rail-1161119-fallback",
+        "food-local-mihara-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-vgmhmg",
+      "name": "福井ソースカツ丼",
+      "cuisine": "丼もの",
+      "cuisineTags": [
+        "丼もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "福井県"
+      ],
+      "regions": [
+        "北陸"
+      ],
+      "regionTags": [
+        "福井県"
+      ],
+      "sourceIds": [
+        "food-local-fukui-sta-70",
+        "food-local-echizen-area-fallback",
+        "food-local-tsuruga-port-fallback",
+        "food-local-rail-1142210-fallback",
+        "food-local-rail-9941923-fallback",
+        "food-local-sabae-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1pzzxdg",
+      "name": "豊川稲荷寿司",
+      "cuisine": "寿司・海鮮",
+      "cuisineTags": [
+        "寿司・海鮮"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "愛知県"
+      ],
+      "regions": [
+        "東海"
+      ],
+      "regionTags": [
+        "愛知県"
+      ],
+      "sourceIds": [
+        "food-local-toyohashi-sta-fallback",
+        "food-local-rail-1150221-fallback",
+        "food-local-rail-1141107-fallback"
+      ]
+    },
+    {
+      "id": "dish-17kjr68",
+      "name": "北上コロッケ",
+      "cuisine": "揚げ物",
+      "cuisineTags": [
+        "揚げ物"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "岩手県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "岩手県"
+      ],
+      "sourceIds": [
+        "food-local-miyako-sta-fallback",
+        "food-local-kitakami-sta-16",
+        "food-local-rail-1120914-fallback",
+        "food-local-ninohe-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1ezm311",
+      "name": "味噌カツ",
+      "cuisine": "肉料理",
+      "cuisineTags": [
+        "郷土料理",
+        "肉料理"
+      ],
+      "description": "揚げたカツにコクのある味噌だれをかける名古屋名物。",
+      "prefectures": [
+        "愛知県"
+      ],
+      "regions": [
+        "東海"
+      ],
+      "regionTags": [
+        "愛知県"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-愛知",
+        "food-local-nagoya-sta-86",
+        "food-local-nagoya-port-fallback",
+        "food-local-rail-1150226-fallback",
+        "food-local-rail-1150224-fallback"
+      ]
+    },
+    {
+      "id": "dish-m5hkq9",
+      "name": "味噌煮込みうどん",
+      "cuisine": "うどん",
+      "cuisineTags": [
+        "うどん"
+      ],
+      "description": "味噌煮込みうどんを地域の飲食店で味わう食文化体験。",
+      "prefectures": [
+        "愛知県"
+      ],
+      "regions": [
+        "東海"
+      ],
+      "regionTags": [
+        "愛知県"
+      ],
+      "sourceIds": [
+        "foodexp-1fttik5"
+      ]
+    },
+    {
+      "id": "dish-1jumwzj",
+      "name": "名張牛汁",
+      "cuisine": "鍋・汁物",
+      "cuisineTags": [
+        "鍋・汁物"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "三重県"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "三重県"
+      ],
+      "sourceIds": [
+        "food-local-rail-1150818-fallback",
+        "food-local-rail-1151034-fallback"
+      ]
+    },
+    {
+      "id": "dish-1ylt7v2",
+      "name": "明石焼",
+      "cuisine": "郷土料理",
+      "cuisineTags": [
+        "郷土料理"
+      ],
+      "description": "ふんわり焼いた生地をだしにつけて味わう明石の名物。",
+      "prefectures": [
+        "兵庫県"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "兵庫県"
+      ],
+      "sourceIds": [
+        "food-specialty-v080-兵庫"
+      ]
+    },
+    {
+      "id": "dish-1of9pbt",
+      "name": "明石焼き",
+      "cuisine": "粉もの",
+      "cuisineTags": [
+        "粉もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "兵庫県"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "兵庫県"
+      ],
+      "sourceIds": [
+        "food-local-rail-1161603-fallback",
+        "food-local-rail-1163312-fallback",
+        "awaji-food-beef",
+        "awaji-food-onion"
+      ]
+    },
+    {
+      "id": "dish-ymw6tk",
+      "name": "油麸丼",
+      "cuisine": "丼もの",
+      "cuisineTags": [
+        "丼もの"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "宮城県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "宮城県"
+      ],
+      "sourceIds": [
+        "food-local-sendai-port-fallback",
+        "food-local-naruko-onsen-sta-fallback",
+        "food-local-matsushima-kaigan-sta-fallback",
+        "food-local-takagimachi-sta-fallback",
+        "food-local-sakunami-sta-fallback"
+      ]
+    },
+    {
+      "id": "dish-1nty957",
+      "name": "龍ケ崎コロッケ",
+      "cuisine": "揚げ物",
+      "cuisineTags": [
+        "揚げ物"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "茨城県"
+      ],
+      "regions": [
+        "関東"
+      ],
+      "regionTags": [
+        "茨城県"
+      ],
+      "sourceIds": [
+        "food-local-moriya-sta-fallback",
+        "food-local-shimodate-sta-fallback",
+        "food-local-rail-1122929-fallback"
+      ]
+    },
+    {
+      "id": "dish-19f6ljm",
+      "name": "冷やしラーメン",
+      "cuisine": "ラーメン",
+      "cuisineTags": [
+        "ラーメン"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "山形県"
+      ],
+      "regions": [
+        "東北"
+      ],
+      "regionTags": [
+        "山形県"
+      ],
+      "sourceIds": [
+        "food-local-yamagata-sta-23",
+        "food-local-shinjo-sta-fallback",
+        "food-local-tsuruoka-sta-fallback",
+        "food-local-yonezawa-sta-fallback",
+        "food-local-rail-1121425-fallback",
+        "food-local-rail-1122118-fallback"
+      ]
+    },
+    {
+      "id": "dish-14rni8l",
+      "name": "冷や汁",
+      "cuisine": "鍋・汁物",
+      "cuisineTags": [
+        "鍋・汁物"
+      ],
+      "description": "地域で親しまれている料理。",
+      "prefectures": [
+        "宮崎県"
+      ],
+      "regions": [
+        "九州"
+      ],
+      "regionTags": [
+        "宮崎県"
+      ],
+      "sourceIds": [
+        "food-local-miyazaki-sta-150",
+        "food-local-rail-1190723-fallback",
+        "food-local-rail-1190739-fallback"
+      ]
+    },
+    {
+      "id": "dish-1ur9vrl",
+      "name": "和歌山ラーメン",
+      "cuisine": "ラーメン",
+      "cuisineTags": [
+        "ラーメン"
+      ],
+      "description": "豚骨醤油などのスープで知られる和歌山のご当地ラーメン。",
+      "prefectures": [
+        "和歌山県"
+      ],
+      "regions": [
+        "近畿"
+      ],
+      "regionTags": [
+        "和歌山県"
+      ],
+      "sourceIds": [
+        "food-local-wakayama-sta-108",
+        "food-local-kumano-area-fallback",
+        "food-local-rail-1163938-fallback",
+        "food-local-rail-1163926-fallback",
+        "food-local-rail-1151041-fallback",
+        "food-specialty-v080-和歌山"
+      ]
+    }
+  ]
+}

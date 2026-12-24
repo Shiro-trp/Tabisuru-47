@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 800" role="img" aria-label="regional base landscape" width="2400" height="800">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#bfd8dc"/><stop offset="1" stop-color="#ece8d6"/></linearGradient>
+  <linearGradient id="haze" x2="0" y2="1"><stop stop-color="#ffffff" stop-opacity=".24"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+ </defs>
+ <rect width="2400" height="800" fill="url(#sky)"/>
+ <path d="M0 370 C250 330 430 360 650 340 S1080 355 1300 330 S1740 360 1960 335 S2220 345 2400 325 V800 H0Z" fill="#9bb9ad" opacity=".7"/>
+ <path d="M0 470 V395 L150 395 V330 L270 330 V405 L390 405 V285 L520 285 V405 L650 405 V350 L770 350 V420 L900 420 V300 L1040 300 V420 L1170 420 V340 L1290 340 V425 L1430 425 V300 L1560 300 V420 L1690 420 V350 L1820 350 V430 L1960 430 V315 L2080 315 V425 L2220 425 V365 L2400 365 V640 H0Z" fill="#718f7d"/><path d="M0 510 V450 H110 V420 H220 V475 H340 V440 H460 V490 H590 V430 H720 V485 H850 V445 H980 V490 H1110 V430 H1240 V490 H1370 V445 H1500 V490 H1630 V430 H1760 V485 H1890 V445 H2020 V490 H2150 V435 H2280 V490 H2400 V470 V680 H0Z" fill="#536f60"/><path d="M0 625 C480 600 780 640 1200 620 S1930 640 2400 610 V800 H0Z" fill="#405b4e"/><rect width="2400" height="800" fill="url(#haze)"/><path d="M0 790 Q600 770 1200 790 T2400 785" fill="none" stroke="#d9d1b6" stroke-width="12" opacity=".18"/></svg>

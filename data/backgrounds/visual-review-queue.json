@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "generatedFrom": [
+    "data/transport-nodes.json",
+    "data/backgrounds/coverage.json"
+  ],
+  "checkedAt": "2026-12-24",
+  "scope": "all-600-hubs",
+  "automatedPreflight": {
+    "sourceNodes": 600,
+    "coverageEntries": 600,
+    "knownArtFamilies": [
+      "major-city-urban-fabric",
+      "regional-town-or-landscape",
+      "regional-city-urban-fabric",
+      "rural-station-landscape",
+      "mountain-valley-settlement",
+      "island-landscape",
+      "airport-terminal-and-runway",
+      "coastal-ferry-harbor",
+      "coastal-tourism-area",
+      "mountain-tourism-area",
+      "island-ferry-harbor",
+      "coastal-town"
+    ],
+    "familyCounts": {
+      "major-city-urban-fabric": 44,
+      "regional-town-or-landscape": 10,
+      "regional-city-urban-fabric": 313,
+      "rural-station-landscape": 54,
+      "mountain-valley-settlement": 56,
+      "island-landscape": 9,
+      "airport-terminal-and-runway": 16,
+      "coastal-ferry-harbor": 50,
+      "coastal-tourism-area": 14,
+      "mountain-tourism-area": 8,
+      "island-ferry-harbor": 16,
+      "coastal-town": 10
+    },
+    "structuralIssueCount": 0,
+    "manualRuleCorrections": 35,
+    "duplicateIds": 0,
+    "missingIds": 0
+  },
+  "manualVisualInspection": {
+    "status": "pending",
+    "note": "実機ブラウザの全拠点スクリーンショット確認は未実施。"
+  },
+  "assetStatus": {
+    "registeredProceduralBackgrounds": 600,
+    "registeredIllustrations": 0,
+    "expectedIllustrations": 600,
+    "proceduralFallbackAvailable": true
+  },
+  "nextReview": "地域別・拠点種別別のスクリーンショットを取得し、誤った都市規模・地形・海岸線・島しょ表現を修正する。"
+}

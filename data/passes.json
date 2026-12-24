@@ -1,0 +1,480 @@
+{
+  "version": 3,
+  "jrPasses": [
+    {
+      "company": "JR東日本",
+      "prices": {
+        "1": 12500,
+        "3": 20000,
+        "5": 25000
+      },
+      "purchaseNodeIds": [
+        "tokyo-sta",
+        "niigata-sta",
+        "nagaoka-sta",
+        "sendai-sta",
+        "aomori-sta",
+        "shin-aomori-sta",
+        "akita-sta",
+        "yamagata-sta",
+        "fukushima-sta",
+        "koriyama-sta",
+        "nagano-sta",
+        "iwate-morioka-sta",
+        "hachinohe-sta",
+        "aizuwakamatsu-sta",
+        "kamakura-sta",
+        "kawasaki-sta",
+        "ofuna-sta"
+      ]
+    },
+    {
+      "company": "JR西日本",
+      "prices": {
+        "1": 10000,
+        "3": 16000,
+        "5": 20000
+      },
+      "purchaseNodeIds": [
+        "osaka-sta",
+        "kyoto-sta",
+        "kanazawa-sta",
+        "toyama-sta",
+        "fukui-sta",
+        "tsuruga-sta",
+        "hiroshima-sta",
+        "okayama-sta",
+        "tennoji-sta",
+        "kure-sta",
+        "shimonoseki-sta",
+        "matsue-sta",
+        "tottori-sta"
+      ]
+    },
+    {
+      "company": "JR九州",
+      "prices": {
+        "1": 8750,
+        "3": 14000,
+        "5": 17500
+      },
+      "purchaseNodeIds": [
+        "hakata-sta",
+        "kokura-sta",
+        "nagasaki-sta",
+        "saga-sta",
+        "kumamoto-sta",
+        "oita-sta",
+        "miyazaki-sta",
+        "kagoshima-chuo-sta",
+        "kurume-sta",
+        "tosu-sta",
+        "takeo-onsen-sta"
+      ]
+    },
+    {
+      "company": "JR東海",
+      "prices": {
+        "1": 7500,
+        "3": 12000,
+        "5": 15000
+      },
+      "purchaseNodeIds": [
+        "nagoya-sta",
+        "shizuoka-sta",
+        "hamamatsu-sta",
+        "mishima-sta",
+        "atami-sta",
+        "ogaki-sta",
+        "gero-sta",
+        "nakatsugawa-sta",
+        "iida-sta",
+        "fuji-sta"
+      ]
+    },
+    {
+      "company": "JR北海道",
+      "prices": {
+        "1": 7500,
+        "3": 12000,
+        "5": 15000
+      },
+      "purchaseNodeIds": [
+        "sapporo-sta",
+        "asahikawa-sta",
+        "hakodate-sta",
+        "kushiro-sta",
+        "obihiro-sta",
+        "wakkanai-sta",
+        "abashiri-sta",
+        "tomakomai-sta",
+        "otaru-sta",
+        "kitami-sta"
+      ]
+    },
+    {
+      "company": "JR四国",
+      "prices": {
+        "1": 5000,
+        "3": 8000,
+        "5": 10000
+      },
+      "purchaseNodeIds": [
+        "takamatsu-sta",
+        "tokushima-sta",
+        "naruto-sta",
+        "matsuyama-sta",
+        "imabari-sta",
+        "kochi-sta",
+        "tadotsu-sta",
+        "yawatahama-sta",
+        "anan-sta"
+      ]
+    }
+  ],
+  "prefecturePasses": [
+    {
+      "prefecture": "北海道",
+      "price": 9500,
+      "purchaseNodeId": "sapporo-sta",
+      "nodeCount": 41,
+      "routeCount": 37
+    },
+    {
+      "prefecture": "青森県",
+      "price": 3500,
+      "purchaseNodeId": "aomori-sta",
+      "nodeCount": 15,
+      "routeCount": 15
+    },
+    {
+      "prefecture": "岩手県",
+      "price": 3000,
+      "purchaseNodeId": "iwate-morioka-sta",
+      "nodeCount": 11,
+      "routeCount": 13
+    },
+    {
+      "prefecture": "宮城県",
+      "price": 3500,
+      "purchaseNodeId": "sendai-sta",
+      "nodeCount": 18,
+      "routeCount": 11
+    },
+    {
+      "prefecture": "秋田県",
+      "price": 2500,
+      "purchaseNodeId": "akita-sta",
+      "nodeCount": 9,
+      "routeCount": 11
+    },
+    {
+      "prefecture": "山形県",
+      "price": 3000,
+      "purchaseNodeId": "yamagata-sta",
+      "nodeCount": 11,
+      "routeCount": 13
+    },
+    {
+      "prefecture": "福島県",
+      "price": 2500,
+      "purchaseNodeId": "fukushima-sta",
+      "nodeCount": 10,
+      "routeCount": 10
+    },
+    {
+      "prefecture": "茨城県",
+      "price": 2500,
+      "purchaseNodeId": "mito-sta",
+      "nodeCount": 9,
+      "routeCount": 8
+    },
+    {
+      "prefecture": "栃木県",
+      "price": 3000,
+      "purchaseNodeId": "utsunomiya-sta",
+      "nodeCount": 12,
+      "routeCount": 11
+    },
+    {
+      "prefecture": "群馬県",
+      "price": 3000,
+      "purchaseNodeId": "maebashi-sta",
+      "nodeCount": 12,
+      "routeCount": 11
+    },
+    {
+      "prefecture": "埼玉県",
+      "price": 2500,
+      "purchaseNodeId": "omiya-sta",
+      "nodeCount": 7,
+      "routeCount": 12
+    },
+    {
+      "prefecture": "千葉県",
+      "price": 2500,
+      "purchaseNodeId": "chiba-sta",
+      "nodeCount": 11,
+      "routeCount": 12
+    },
+    {
+      "prefecture": "東京都",
+      "price": 4000,
+      "purchaseNodeId": "tokyo-sta",
+      "nodeCount": 14,
+      "routeCount": 30
+    },
+    {
+      "prefecture": "神奈川県",
+      "price": 2500,
+      "purchaseNodeId": "yokohama-sta",
+      "nodeCount": 11,
+      "routeCount": 10
+    },
+    {
+      "prefecture": "新潟県",
+      "price": 4500,
+      "purchaseNodeId": "niigata-sta",
+      "nodeCount": 25,
+      "routeCount": 24
+    },
+    {
+      "prefecture": "富山県",
+      "price": 2500,
+      "purchaseNodeId": "toyama-sta",
+      "nodeCount": 11,
+      "routeCount": 12
+    },
+    {
+      "prefecture": "石川県",
+      "price": 2500,
+      "purchaseNodeId": "kanazawa-sta",
+      "nodeCount": 11,
+      "routeCount": 8
+    },
+    {
+      "prefecture": "福井県",
+      "price": 3000,
+      "purchaseNodeId": "fukui-sta",
+      "nodeCount": 12,
+      "routeCount": 11
+    },
+    {
+      "prefecture": "山梨県",
+      "price": 2000,
+      "purchaseNodeId": "kofu-sta",
+      "nodeCount": 7,
+      "routeCount": 5
+    },
+    {
+      "prefecture": "長野県",
+      "price": 4000,
+      "purchaseNodeId": "nagano-sta",
+      "nodeCount": 21,
+      "routeCount": 15
+    },
+    {
+      "prefecture": "岐阜県",
+      "price": 2500,
+      "purchaseNodeId": "gifu-sta",
+      "nodeCount": 9,
+      "routeCount": 8
+    },
+    {
+      "prefecture": "静岡県",
+      "price": 3000,
+      "purchaseNodeId": "shizuoka-sta",
+      "nodeCount": 13,
+      "routeCount": 9
+    },
+    {
+      "prefecture": "愛知県",
+      "price": 2500,
+      "purchaseNodeId": "nagoya-sta",
+      "nodeCount": 10,
+      "routeCount": 11
+    },
+    {
+      "prefecture": "三重県",
+      "price": 3000,
+      "purchaseNodeId": "tsu-sta",
+      "nodeCount": 12,
+      "routeCount": 14
+    },
+    {
+      "prefecture": "滋賀県",
+      "price": 2000,
+      "purchaseNodeId": "otsu-sta",
+      "nodeCount": 6,
+      "routeCount": 6
+    },
+    {
+      "prefecture": "京都府",
+      "price": 3000,
+      "purchaseNodeId": "kyoto-sta",
+      "nodeCount": 11,
+      "routeCount": 18
+    },
+    {
+      "prefecture": "大阪府",
+      "price": 3000,
+      "purchaseNodeId": "osaka-sta",
+      "nodeCount": 12,
+      "routeCount": 15
+    },
+    {
+      "prefecture": "兵庫県",
+      "price": 3000,
+      "purchaseNodeId": "kobe-sta",
+      "nodeCount": 14,
+      "routeCount": 16
+    },
+    {
+      "prefecture": "奈良県",
+      "price": 2500,
+      "purchaseNodeId": "nara-sta",
+      "nodeCount": 9,
+      "routeCount": 13
+    },
+    {
+      "prefecture": "和歌山県",
+      "price": 2500,
+      "purchaseNodeId": "wakayama-sta",
+      "nodeCount": 10,
+      "routeCount": 9
+    },
+    {
+      "prefecture": "鳥取県",
+      "price": 2000,
+      "purchaseNodeId": "tottori-sta",
+      "nodeCount": 8,
+      "routeCount": 7
+    },
+    {
+      "prefecture": "島根県",
+      "price": 3000,
+      "purchaseNodeId": "matsue-sta",
+      "nodeCount": 14,
+      "routeCount": 7
+    },
+    {
+      "prefecture": "岡山県",
+      "price": 2000,
+      "purchaseNodeId": "okayama-sta",
+      "nodeCount": 7,
+      "routeCount": 8
+    },
+    {
+      "prefecture": "広島県",
+      "price": 2500,
+      "purchaseNodeId": "hiroshima-sta",
+      "nodeCount": 11,
+      "routeCount": 9
+    },
+    {
+      "prefecture": "山口県",
+      "price": 2500,
+      "purchaseNodeId": "shin-yamaguchi-sta",
+      "nodeCount": 12,
+      "routeCount": 8
+    },
+    {
+      "prefecture": "徳島県",
+      "price": 2000,
+      "purchaseNodeId": "tokushima-sta",
+      "nodeCount": 8,
+      "routeCount": 7
+    },
+    {
+      "prefecture": "香川県",
+      "price": 2500,
+      "purchaseNodeId": "takamatsu-sta",
+      "nodeCount": 10,
+      "routeCount": 9
+    },
+    {
+      "prefecture": "愛媛県",
+      "price": 2500,
+      "purchaseNodeId": "matsuyama-sta",
+      "nodeCount": 10,
+      "routeCount": 6
+    },
+    {
+      "prefecture": "高知県",
+      "price": 2000,
+      "purchaseNodeId": "kochi-sta",
+      "nodeCount": 8,
+      "routeCount": 6
+    },
+    {
+      "prefecture": "福岡県",
+      "price": 3500,
+      "purchaseNodeId": "hakata-sta",
+      "nodeCount": 16,
+      "routeCount": 20
+    },
+    {
+      "prefecture": "佐賀県",
+      "price": 2500,
+      "purchaseNodeId": "saga-sta",
+      "nodeCount": 10,
+      "routeCount": 8
+    },
+    {
+      "prefecture": "長崎県",
+      "price": 2500,
+      "purchaseNodeId": "nagasaki-sta",
+      "nodeCount": 13,
+      "routeCount": 8
+    },
+    {
+      "prefecture": "熊本県",
+      "price": 2000,
+      "purchaseNodeId": "kumamoto-sta",
+      "nodeCount": 7,
+      "routeCount": 5
+    },
+    {
+      "prefecture": "大分県",
+      "price": 2500,
+      "purchaseNodeId": "oita-sta",
+      "nodeCount": 13,
+      "routeCount": 7
+    },
+    {
+      "prefecture": "宮崎県",
+      "price": 2000,
+      "purchaseNodeId": "miyazaki-sta",
+      "nodeCount": 6,
+      "routeCount": 5
+    },
+    {
+      "prefecture": "鹿児島県",
+      "price": 3000,
+      "purchaseNodeId": "kagoshima-chuo-sta",
+      "nodeCount": 13,
+      "routeCount": 12
+    },
+    {
+      "prefecture": "沖縄県",
+      "price": 7000,
+      "purchaseNodeId": "naha-kencho-sta",
+      "nodeCount": 28,
+      "routeCount": 24
+    }
+  ],
+  "priceFormula": {
+    "base": 1000,
+    "nodeWeight": 100,
+    "routeWeight": 50,
+    "rounding": 500,
+    "multipliers": {
+      "北海道": 1.4,
+      "沖縄県": 1.35
+    }
+  },
+  "rules": {
+    "jr": "普通・快速列車のみ。特急・新幹線・寝台特急は対象外。会社エリア外の区間は通常運賃。",
+    "prefecture": "指定日の都道府県内で飛行機・タクシー以外の公共交通機関が無料。"
+  }
+}
