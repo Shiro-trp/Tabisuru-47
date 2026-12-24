@@ -467,3 +467,9 @@ https://shiro-trp.github.io/Tabisuru-47/
 - Separated station scenery layers: distant landscape, platform, and railway tracks now have explicit stacking order and distinct vertical bands to prevent visual overlap.
 - Compressed the station hub hero into a shorter, wider card, especially on mobile, while retaining the station name, weather, and game time.
 - No save-data or timetable changes.
+
+
+## v1.3.22 — publication and app update refresh
+- Bumped CSS/JavaScript asset URLs to a fresh cache key so clients request the current release assets.
+- Service worker update check now completes before startup continues, registers the controller-change listener before checking, and explicitly activates a waiting worker.
+- Incremented the shell cache to v393; existing save data remains untouched.
