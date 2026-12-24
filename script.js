@@ -2105,7 +2105,7 @@ function getHubSceneryClass(station){
 }
 function getHubLandmarkClass(station) {
  const name=String(station?.name||""),city=String(station?.city||""),prefecture=String(station?.prefecture||"");
- const place=[name,city,prefecture].join(" ");
+ const place=[name,city,prefecture,...(Array.isArray(station?.nearbyPlaces)?station.nearbyPlaces:[]),...(Array.isArray(station?.spots)?station.spots:[])].filter(Boolean).join(" ");
  if(/名古屋駅|名古屋市|名古屋城/.test(place))return "landmark-nagoya";
  if(/松本駅|松本市|松本城/.test(place))return "landmark-matsumoto";
  if(/中津川駅|中津川市|馬籠|恵那/.test(place))return "landmark-nakatsugawa";
