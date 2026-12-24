@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "systemVersion": "2.0",
-  "description": "Illustration-first hub backgrounds. Unassigned entries intentionally fall back to the legacy renderer.",
+  "description": "Coverage-first rollout: assign a broad, place-aware background direction to every hub before detailed refinement. Unassigned entries fall back to the legacy renderer.",
   "defaults": {
     "fit": "cover",
     "position": "50% 50%",
@@ -20,7 +20,7 @@
         "left": "0-42%",
         "vertical": "lower-half"
       },
-      "style": "restrained-hand-painted-game-background"
+      "style": "consistent-restrained-illustrated-game-background"
     }
   },
   "prototypes": [
@@ -53,7 +53,7 @@
         "snow": "moderate",
         "vegetation": "temperate"
       },
-      "status": "art-direction-ready",
+      "status": "coverage-reference",
       "composition": {
         "viewpoint": "riverside-side-view",
         "landmarkPlacement": "center-right",
@@ -181,5 +181,28 @@
       },
       "status": "template"
     }
-  ]
+  ],
+  "rollout": {
+    "strategy": "coverage-first",
+    "target": "all-hubs",
+    "stages": [
+      {
+        "id": "coverage",
+        "name": "全拠点の広く浅い初期対応",
+        "goal": "全拠点に地形・都市規模・拠点種別・地域性を反映した背景方針を割り当てる。"
+      },
+      {
+        "id": "audit",
+        "name": "全体比較と精査",
+        "goal": "地域間の重複、ランドマーク誤用、都市密度、地形・気候の不整合を横断確認する。"
+      },
+      {
+        "id": "detail",
+        "name": "重点拠点の描き込み",
+        "goal": "ゲーム上の重要度と地域性に応じて個別の描写密度を高める。"
+      }
+    ],
+    "priorityRule": "Coverage first; do not finish one hub while the rest remain unassigned.",
+    "assetRule": "Use broad, consistent regional scene families as an interim baseline; never reuse a unique landmark outside its actual locality."
+  }
 }
