@@ -3353,7 +3353,7 @@ function getWeatherForRegion(region,dateKey=gameDateKey(),minute=demoGame.minute
  if(climate==="日本海側"&&(month<=2||month===12))offset-=1;
  if(climate==="太平洋側"&&(month<=2||month===12))offset+=1;
  if(climate==="中央高地")offset-=1;
- if(climate==="南西諸島")offset+=2;
+ if(climate==="南西諸島")offset=month===12||month<=2?14:month>=6&&month<=8?1:month>=3&&month<=5?6:4;
  if(area==="道東"||area==="道北")offset--;if(["佐渡","伊豆諸島","奄美","八重山","小笠原"].includes(area))offset++;
  let localOffset=0;
  if(node&&Number.isFinite(Number(node.lat))){
