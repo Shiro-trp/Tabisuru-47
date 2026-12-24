@@ -2919,9 +2919,10 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 .hub-scene-illustrated .hub-illustration-landmark-layer{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;transform:scale(1.015)}
 .hub-scene-illustrated .hub-illustration-landmark-layer.landmark-far{z-index:1}
 .hub-scene-illustrated .hub-illustration-landmark-layer.landmark-near{z-index:2}
-.hub-scene-illustrated .hub-illustration-atmosphere{z-index:3}
-.hub-scene-illustrated .hub-illustration-weather{z-index:4}
-.hub-scene-illustrated .hub-illustration-rail{z-index:5}
+.hub-scene-illustrated .hub-illustration-port-ground{position:absolute;inset:0;z-index:3;width:100%;height:100%;overflow:visible;pointer-events:none;transform:scale(1.015)}
+.hub-scene-illustrated .hub-illustration-atmosphere{z-index:4}
+.hub-scene-illustrated .hub-illustration-weather{z-index:5}
+.hub-scene-illustrated .hub-illustration-rail{z-index:6}
 
 
 /* 時刻に連動する拠点背景の光。季節・天候レイヤーの上に重ねて自然に切り替える。 */
