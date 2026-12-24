@@ -2581,7 +2581,7 @@ function rasterizeHubSceneCanvas(scene){
  canvas.setAttribute("aria-hidden","true");
  scene.insertBefore(canvas,svg);
  const ctx=canvas.getContext("2d",{alpha:false});
- if(!ctx){scene.dataset.canvasReady="0";canvas.remove();return;}
+ if(!ctx){scene.dataset.canvasReady="0";canvas.remove();scene.classList.add("hub-scene-canvas-fallback");return;}
  const source=new XMLSerializer().serializeToString(svg);
  const image=new Image();
  image.onload=()=>{
@@ -2606,7 +2606,7 @@ function rasterizeHubSceneCanvas(scene){
   ctx.restore();
   scene.classList.add("hub-scene-canvas-ready");
  };
- image.onerror=()=>{canvas.remove();scene.dataset.canvasReady="0";};
+ image.onerror=()=>{canvas.remove();scene.dataset.canvasReady="0";scene.classList.add("hub-scene-canvas-fallback");};
  image.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(source);
 }
 function scanHubSceneCanvases(root){
