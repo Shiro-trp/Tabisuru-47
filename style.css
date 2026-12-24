@@ -2835,12 +2835,74 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 .hub-scene-illustrated.night .hub-illustration-art{filter:brightness(.48) saturate(.72) hue-rotate(8deg)}
 .hub-scene-illustrated.night .hub-illustration-atmosphere{background:linear-gradient(180deg,rgba(12,26,48,.38),rgba(12,26,48,.22) 55%,rgba(8,18,34,.48))}
 .hub-scene-illustrated[data-weather="cloudy"] .hub-illustration-atmosphere{background:linear-gradient(180deg,rgba(105,122,132,.28),rgba(105,122,132,.08))}
-.hub-scene-illustrated[data-weather="rain"] .hub-illustration-art,.hub-scene-illustrated[data-weather="heavyRain"] .hub-illustration-art{filter:saturate(.78) brightness(.82)}
-.hub-scene-illustrated[data-weather="rain"] .hub-illustration-weather,.hub-scene-illustrated[data-weather="heavyRain"] .hub-illustration-weather{position:absolute;inset:0;background:repeating-linear-gradient(108deg,transparent 0 21px,rgba(225,238,244,.28) 22px,transparent 23px 39px);opacity:.5}
-.hub-scene-illustrated[data-weather="heavyRain"] .hub-illustration-weather{opacity:.78}
-.hub-scene-illustrated[data-weather="snow"] .hub-illustration-weather,.hub-scene-illustrated[data-weather="heavySnow"] .hub-illustration-weather{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.85) 1px,transparent 2px);background-size:31px 37px;opacity:.55}
-.hub-scene-illustrated[data-weather="heavySnow"] .hub-illustration-weather{background-size:23px 29px;opacity:.8}
-.hub-scene-illustrated[data-weather="strongWind"] .hub-illustration-weather{position:absolute;inset:0;background:repeating-linear-gradient(170deg,transparent 0 44px,rgba(245,247,239,.2) 45px,transparent 47px 75px)}
+/* 雨・雪は密度の違う複数レイヤーを重ね、均一なタイル模様を避ける。 */
+.hub-scene-illustrated[data-weather="rain"] .hub-illustration-art,
+.hub-scene-illustrated[data-weather="heavyRain"] .hub-illustration-art{filter:saturate(.78) brightness(.82)}
+.hub-scene-illustrated[data-weather="rain"] .hub-illustration-weather,
+.hub-scene-illustrated[data-weather="heavyRain"] .hub-illustration-weather{
+  position:absolute;inset:-8% -5%;overflow:hidden;pointer-events:none;
+  background-image:
+    linear-gradient(104deg,transparent 0 47%,rgba(224,239,245,.58) 48% 49%,transparent 51%),
+    linear-gradient(108deg,transparent 0 46%,rgba(213,232,241,.34) 47% 48%,transparent 50%),
+    linear-gradient(101deg,transparent 0 48%,rgba(235,244,247,.42) 49%,transparent 51%),
+    linear-gradient(112deg,transparent 0 47%,rgba(204,225,236,.28) 48% 49%,transparent 51%);
+  background-size:83px 137px,127px 181px,191px 113px,239px 211px;
+  background-position:13px 29px,71px -43px,-37px 61px,109px 17px;
+  background-repeat:repeat;
+  opacity:.42;
+  mask-image:radial-gradient(ellipse at 18% 24%,#000 0 20%,transparent 43%),radial-gradient(ellipse at 76% 68%,#000 0 28%,transparent 53%),linear-gradient(#000,#000);
+  mask-composite:intersect;
+  animation:rain-drift 1.7s linear infinite;
+}
+.hub-scene-illustrated[data-weather="rain"] .hub-illustration-weather::after,
+.hub-scene-illustrated[data-weather="heavyRain"] .hub-illustration-weather::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 16% 38%,rgba(218,235,242,.20),transparent 28%),
+    radial-gradient(ellipse at 78% 20%,rgba(218,235,242,.13),transparent 24%),
+    radial-gradient(ellipse at 57% 84%,rgba(218,235,242,.16),transparent 31%);
+  animation:rain-gust 4.8s ease-in-out infinite alternate;
+}
+.hub-scene-illustrated[data-weather="heavyRain"] .hub-illustration-weather{opacity:.72;animation-duration:1.05s}
+.hub-scene-illustrated[data-weather="heavyRain"] .hub-illustration-weather::after{opacity:1;animation-duration:3.2s}
+
+.hub-scene-illustrated[data-weather="snow"] .hub-illustration-weather,
+.hub-scene-illustrated[data-weather="heavySnow"] .hub-illustration-weather{
+  position:absolute;inset:-10% -4%;overflow:hidden;pointer-events:none;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.92) 0 1.4px,transparent 2.2px),
+    radial-gradient(circle,rgba(248,252,255,.82) 0 2px,transparent 3px),
+    radial-gradient(circle,rgba(255,255,255,.68) 0 1px,transparent 1.8px),
+    radial-gradient(circle,rgba(240,248,255,.74) 0 2.7px,transparent 3.7px),
+    radial-gradient(circle,rgba(255,255,255,.55) 0 1.2px,transparent 2px);
+  background-size:113px 149px,197px 223px,73px 97px,281px 257px,157px 191px;
+  background-position:7px 19px,63px -31px,-24px 58px,121px 87px,39px -76px;
+  background-repeat:repeat;
+  opacity:.58;
+  animation:snow-drift 10s linear infinite;
+}
+.hub-scene-illustrated[data-weather="snow"] .hub-illustration-weather::after,
+.hub-scene-illustrated[data-weather="heavySnow"] .hub-illustration-weather::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 22% 26%,rgba(255,255,255,.22),transparent 34%),
+    radial-gradient(ellipse at 82% 73%,rgba(255,255,255,.17),transparent 39%);
+  animation:snow-gust 6.5s ease-in-out infinite alternate;
+}
+.hub-scene-illustrated[data-weather="heavySnow"] .hub-illustration-weather{opacity:.86;animation-duration:6.5s}
+.hub-scene-illustrated[data-weather="heavySnow"] .hub-illustration-weather::after{animation-duration:4.2s}
+.hub-scene-illustrated[data-weather="strongWind"] .hub-illustration-weather{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(170deg,transparent 0 47%,rgba(245,247,239,.18) 48%,transparent 50%);
+  background-size:177px 91px;opacity:.42;
+  animation:wind-gust 2.4s ease-in-out infinite alternate;
+}
+@keyframes rain-drift{from{transform:translate3d(-1.5%, -2%,0)}to{transform:translate3d(2.5%, 5%,0)}}
+@keyframes rain-gust{from{transform:translateX(-2%);opacity:.55}to{transform:translateX(2%);opacity:1}}
+@keyframes snow-drift{from{transform:translate3d(-1.5%,-3%,0)}to{transform:translate3d(3%,7%,0)}}
+@keyframes snow-gust{from{transform:translateX(-2%) translateY(-1%)}to{transform:translateX(2%) translateY(2%)}}
+@keyframes wind-gust{from{transform:translateX(-2%);opacity:.24}to{transform:translateX(2%);opacity:.56}}
+
 
 /* Station-only railway foreground for registered illustrated scenes. */
 .hub-scene-illustrated .hub-illustration-rail{position:absolute;z-index:2;left:0;right:0;bottom:0;height:25%;pointer-events:none;background:linear-gradient(180deg,rgba(66,83,87,0) 0%,rgba(79,94,96,.18) 18%,rgba(65,78,82,.72) 100%),repeating-linear-gradient(90deg,transparent 0 26px,rgba(65,78,82,.9) 27px 33px,transparent 34px 64px);background-size:100% 100%,100% 30%;background-position:0 0,0 100%;background-repeat:no-repeat;overflow:hidden}
@@ -2854,6 +2916,72 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
    scene plane while preserving the original SVG background crop. */
 .hub-scene-illustrated .hub-illustration-art{z-index:0}
 .hub-scene-illustrated .hub-illustration-overlay{position:absolute;inset:0;z-index:1;width:100%;height:100%;overflow:visible;pointer-events:none;transform:scale(1.015)}
-.hub-scene-illustrated .hub-illustration-atmosphere{z-index:2}
-.hub-scene-illustrated .hub-illustration-weather{z-index:3}
-.hub-scene-illustrated .hub-illustration-rail{z-index:4}
+.hub-scene-illustrated .hub-illustration-landmark-layer{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;transform:scale(1.015)}
+.hub-scene-illustrated .hub-illustration-landmark-layer.landmark-far{z-index:1}
+.hub-scene-illustrated .hub-illustration-landmark-layer.landmark-near{z-index:2}
+.hub-scene-illustrated .hub-illustration-atmosphere{z-index:3}
+.hub-scene-illustrated .hub-illustration-weather{z-index:4}
+.hub-scene-illustrated .hub-illustration-rail{z-index:5}
+
+
+/* 時刻に連動する拠点背景の光。季節・天候レイヤーの上に重ねて自然に切り替える。 */
+.hub-scene-illustrated .hub-illustration-art,
+.hub-scene-illustrated .hub-illustration-atmosphere{
+  transition:filter 1.4s ease,background 1.4s ease,opacity 1.4s ease;
+}
+.hub-scene-illustrated.time-dawn .hub-illustration-atmosphere{
+  background:linear-gradient(180deg,rgba(244,166,125,.38),rgba(255,211,174,.18) 48%,rgba(89,92,112,.12) 100%);
+}
+.hub-scene-illustrated.time-morning .hub-illustration-atmosphere{
+  background:linear-gradient(180deg,rgba(255,211,153,.20),rgba(255,239,210,.07) 48%,rgba(34,57,63,.04) 100%);
+}
+.hub-scene-illustrated.time-day .hub-illustration-atmosphere{
+  background:linear-gradient(180deg,rgba(167,213,238,.035),rgba(255,255,255,0) 58%,rgba(28,50,48,.055));
+}
+.hub-scene-illustrated.time-evening .hub-illustration-atmosphere{
+  background:linear-gradient(180deg,rgba(240,151,111,.30),rgba(246,184,135,.18) 52%,rgba(76,65,82,.18) 100%);
+}
+.hub-scene-illustrated.time-dusk .hub-illustration-atmosphere{
+  background:linear-gradient(180deg,rgba(78,83,124,.34),rgba(190,116,112,.22) 58%,rgba(26,37,61,.30) 100%);
+}
+.hub-scene-illustrated.time-night .hub-illustration-art{
+  filter:brightness(.46) saturate(.72) hue-rotate(8deg);
+}
+.hub-scene-illustrated.time-night .hub-illustration-atmosphere{
+  background:linear-gradient(180deg,rgba(10,22,48,.48),rgba(14,28,54,.30) 54%,rgba(5,14,31,.58) 100%);
+}
+.hub-scene-illustrated.time-night[data-weather="rain"] .hub-illustration-art,
+.hub-scene-illustrated.time-night[data-weather="heavyRain"] .hub-illustration-art{
+  filter:brightness(.34) saturate(.58) hue-rotate(8deg);
+}
+/* 都市部だけに控えめな窓明かりを加える。田園・山間・自然景観には適用しない。 */
+.hub-scene-illustrated.time-night[data-art-family*="major-city"] .hub-illustration-art::after,
+.hub-scene-illustrated.time-night[data-art-family*="regional-city"] .hub-illustration-art::after{
+  content:"";
+  position:absolute;
+  inset:18% 0 12%;
+  pointer-events:none;
+  background-image:
+    radial-gradient(circle,rgba(255,211,137,.82) 0 1.2px,transparent 2px),
+    radial-gradient(circle,rgba(255,226,169,.68) 0 1px,transparent 1.8px);
+  background-size:67px 53px,91px 71px;
+  background-position:12px 9px,38px 26px;
+  opacity:.24;
+  mix-blend-mode:screen;
+  mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 78%,transparent 100%);
+}
+.hub-scene-illustrated.time-night[data-art-family*="port"] .hub-illustration-art::after,
+.hub-scene-illustrated.time-night[data-art-family*="airport"] .hub-illustration-art::after{
+  content:"";
+  position:absolute;
+  inset:45% 0 10%;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 50% 85%,rgba(255,205,126,.20),transparent 58%);
+  opacity:.8;
+}
+@media(prefers-reduced-motion:reduce){
+  .hub-scene-illustrated .hub-illustration-art,
+  .hub-scene-illustrated .hub-illustration-atmosphere{transition:none}
+  .hub-scene-illustrated .hub-illustration-weather,
+  .hub-scene-illustrated .hub-illustration-weather::after{animation:none!important}
+}

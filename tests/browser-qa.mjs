@@ -106,6 +106,59 @@ async function runSession(browser, config) {
   }
 
   try {
+    await step("雨・雪の不均一な降り方", async () => {
+      const result = await page.evaluate(() => {
+        const scene = document.createElement("div");
+        const weather = document.createElement("div");
+        weather.className = "hub-illustration-weather";
+        scene.append(weather);
+        document.body.append(scene);
+        const cases = ["rain","heavyRain","snow","heavySnow"];
+        const styles = cases.map(kind => {
+          scene.className = "hub-scene-illustrated";
+          scene.dataset.weather = kind;
+          const style = getComputedStyle(weather);
+          return {kind, images: style.backgroundImage, size: style.backgroundSize, animation: style.animationName, duration: style.animationDuration, opacity: style.opacity};
+        });
+        scene.remove();
+        return styles;
+      });
+      if (result.some(item => item.images === "none" || item.animation === "none")) {
+        throw new Error("雨雪の複数レイヤーまたは動きが不足しています: " + JSON.stringify(result));
+      }
+      if (result[0].duration === result[1].duration || result[2].duration === result[3].duration ||
+          Number(result[0].opacity) >= Number(result[1].opacity) || Number(result[2].opacity) >= Number(result[3].opacity)) {
+        throw new Error("通常と強い雨雪の密度・速度に差がありません");
+      }
+    });
+
+    await step("時間帯別背景の光演出", async () => {
+      const result = await page.evaluate(() => {
+        const scene = document.createElement("div");
+        scene.className = "hub-scene-illustrated";
+        scene.dataset.artFamily = "major-city-urban-fabric";
+        const art = document.createElement("div");
+        art.className = "hub-illustration-art";
+        const atmosphere = document.createElement("div");
+        atmosphere.className = "hub-illustration-atmosphere";
+        scene.append(art, atmosphere);
+        document.body.append(scene);
+        const classes = ["time-dawn","time-morning","time-day","time-evening","time-dusk","time-night"];
+        const styles = classes.map(name => {
+          scene.className = "hub-scene-illustrated " + name;
+          return { name, atmosphere: getComputedStyle(atmosphere).backgroundImage, artFilter: getComputedStyle(art).filter };
+        });
+        scene.remove();
+        return styles;
+      });
+      if (result.length !== 6 || result.some(item => item.atmosphere === "none")) {
+        throw new Error("時間帯別の背景演出が不足しています: " + JSON.stringify(result));
+      }
+      if (new Set(result.map(item => item.atmosphere)).size < 5) {
+        throw new Error("時間帯ごとの光表現に十分な差がありません");
+      }
+    });
+
     await step("トップページとタイトル画面", async () => {
       const response = await page.goto(baseURL, { waitUntil: "domcontentloaded", timeout: 30000 });
       if (!response || !response.ok()) throw new Error("HTTP " + (response?.status() || "no response"));
@@ -193,8 +246,12 @@ async function runSession(browser, config) {
             const wrapper = document.createElement("div");
             wrapper.innerHTML = getHubSceneryMarkup(node, "sunny");
             const scene = wrapper.querySelector(".hub-scene-illustrated, .hub-scene-new");
-            return !scene || !scene.dataset.landmarkType ||
-              !wrapper.querySelector("svg.hub-illustration-overlay [data-landmark-overlay], svg.hub-landscape-svg g[transform]");
+            const hasLandmarkLayer=!!wrapper.querySelector("svg.hub-illustration-landmark-layer [data-landmark-overlay], svg.hub-landscape-svg g[transform]");
+            const depths=Array.from(wrapper.querySelectorAll("svg.hub-illustration-landmark-layer")).map(layer=>layer.dataset.landmarkLayer);
+            const needsBoth=scene?.dataset.landmarkDepth==="mixed";
+            return !scene || !scene.dataset.landmarkType || !hasLandmarkLayer ||
+              (needsBoth && (!depths.includes("far") || !depths.includes("near"))) ||
+              (!needsBoth && !depths.includes(scene.dataset.landmarkDepth));
           });
           return {
             hubCount: entries.length,
