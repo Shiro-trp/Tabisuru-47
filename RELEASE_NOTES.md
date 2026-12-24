@@ -1,3 +1,7 @@
+# v1.3.28
+- Restore station background card proportions to 300px desktop / 260px mobile minimum height.
+- Restore layered mountain silhouettes and foreground platform/track; remove the flattened fixed-height composition.
+
 # v1.3.18 — 2026-12-24
 
 - 五能線の上下両方向の運行サービスに川部駅を追加。路線定義には存在するのに列車の停車駅から抜けていたため、川部駅で五能線の列車が表示されない問題を修正。
