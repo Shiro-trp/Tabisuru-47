@@ -2401,8 +2401,8 @@ function getHubCoverageSceneryClass(station,fallbackClass){
  if(!entry)return fallbackClass;
  const scale=entry.urbanScale;
  const urbanClass=scale==="large"?"scenery-urban-large":
-  ["medium","small-to-medium"].includes(scale)?"scenery-urban-medium":
-  scale==="small"?"scenery-urban-small":"scenery-rural";
+  scale==="medium"?"scenery-urban-medium":
+  ["small","small-to-medium"].includes(scale)?"scenery-urban-small":"scenery-rural";
  const terrainFamily=entry.artFamily||"";
  const terrainClass=/island/.test(terrainFamily)?"terrain-island":
   /mountain|valley/.test(terrainFamily)?"terrain-mountain":
@@ -2557,7 +2557,9 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
   return "";
  })();
  const sceneName=label+"・"+(isAirport?"空港":isPort?"港":isStation?"駅":"周辺の風景");
- return '<div class="hub-scene-image hub-scene-new season-'+season+' '+time+'" data-background-group="'+group+'" data-terrain="'+terrain+'" data-hub-id="'+escapeGameText(String(station?.id||""))+'" role="img" aria-label="'+escapeGameText(sceneName)+'"><svg class="hub-landscape-svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hub-sky-'+seed+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+skyTop+'"/><stop offset="1" stop-color="'+skyBottom+'"/></linearGradient></defs><rect width="1200" height="420" fill="url(#hub-sky-'+seed+')"/>'+stars+sun+clouds+terrainMarkup+sea+buildings.join("")+houses.join("")+landmark+groundMarkup+treeShapes+airport+terminalDetails+stationForeground+portForeground+weatherOverlay+'</svg></div>';
+ const coverageEntry=getHubCoverageEntry(station);
+ const artFamily=coverageEntry?.artFamily||"legacy-fallback";
+ return '<div class="hub-scene-image hub-scene-new season-'+season+' '+time+'" data-background-group="'+group+'" data-terrain="'+terrain+'" data-art-family="'+escapeGameText(artFamily)+'" data-hub-id="'+escapeGameText(String(station?.id||""))+'" role="img" aria-label="'+escapeGameText(sceneName)+'"><svg class="hub-landscape-svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hub-sky-'+seed+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+skyTop+'"/><stop offset="1" stop-color="'+skyBottom+'"/></linearGradient></defs><rect width="1200" height="420" fill="url(#hub-sky-'+seed+')"/>'+stars+sun+clouds+terrainMarkup+sea+buildings.join("")+houses.join("")+landmark+groundMarkup+treeShapes+airport+terminalDetails+stationForeground+portForeground+weatherOverlay+'</svg></div>';
 }
 function renderStationScreen(){
  const s=demoGame.station;
