@@ -2568,14 +2568,32 @@ function loadHubIllustrationManifest(){
 }
 loadHubIllustrationManifest();
 
+function getHubPortGroundOverlayMarkup(){
+ const buildings=[
+  {x:42,w:112,h:72,roof:18,shade:0},
+  {x:190,w:136,h:88,roof:22,shade:1},
+  {x:365,w:104,h:64,roof:16,shade:0},
+  {x:510,w:142,h:82,roof:20,shade:1},
+  {x:690,w:92,h:58,roof:14,shade:0}
+ ].map((building,index)=>{
+  const baseY=318,topY=baseY-building.h,roofY=topY-building.roof;
+  const wall=building.shade?"#596f70":"#71888a";
+  return '<g data-port-building="'+index+'" data-base-y="'+baseY+'"><ellipse cx="'+(building.x+building.w/2)+'" cy="'+(baseY+3)+'" rx="'+(building.w*.62)+'" ry="4" fill="#263a3a" opacity=".2"/><path d="M'+building.x+' '+baseY+' V'+topY+' H'+(building.x+building.w)+' V'+baseY+'Z" fill="'+wall+'" stroke="#435b5e" stroke-width="2.5"/><path d="M'+(building.x-9)+' '+topY+' L'+(building.x+building.w/2)+' '+roofY+' L'+(building.x+building.w+9)+' '+topY+'Z" fill="#596f70" stroke="#435b5e" stroke-width="2.5"/><path d="M'+(building.x+14)+' '+(topY+18)+' h14 v13 h-14z M'+(building.x+42)+' '+(topY+18)+' h14 v13 h-14z M'+(building.x+building.w-31)+' '+(topY+18)+' h14 v13 h-14z" fill="#c5d4cf" opacity=".72"/><path d="M'+(building.x+building.w/2-9)+' '+(baseY-30)+' h18 v30 h-18z" fill="#65777b"/><path d="M'+(building.x-2)+' '+baseY+' H'+(building.x+building.w+2)+'" stroke="#d2d4c7" stroke-width="3"/></g>';
+ }).join("");
+ return '<svg class="hub-illustration-port-ground" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true"><g data-port-ground-contact="true"><path d="M0 236 Q170 220 340 244 T700 240 T980 246 T1200 238 L1200 324 Q980 332 760 326 T360 330 T0 326Z" fill="#b5b9a9" stroke="#7f928d" stroke-width="2"/><path d="M0 326 Q210 319 410 326 T820 326 T1200 322" fill="none" stroke="#d5d2c2" stroke-width="5"/>'+buildings+'</g></svg>';
+}
+
 function getHubSceneryMarkup(station,weatherCondition="sunny"){
  const season=currentGameSeason(currentGameDate()),time=getGameTimeOfDayClass();
  const group=getHubBackgroundGroup(station),cls=getHubCoverageSceneryClass(station,getHubSceneryClass(station)),localScene=getHubLocalScene(station);
  const hubId=String(station?.id||"");
+ const hubType=String(station?.type||"");
+ const isPort=hubType==="port"||hubType.includes("港")||group==="port";
  const hubIllustrationEntry=hubIllustrationManifest?.hubBackgrounds?.find(item=>item.nodeId===hubId);
  const prototypeIllustrationEntry=hubIllustrationManifest?.prototypes?.find(item=>item.hubName===String(station?.name||""));
  const illustrationEntry=typeof hubIllustrationEntry?.asset==="string"?hubIllustrationEntry:(prototypeIllustrationEntry||hubIllustrationEntry);
  const illustrationAsset=typeof illustrationEntry?.asset==="string"&&/^[\w./-]+$/.test(illustrationEntry.asset)?illustrationEntry.asset:"";
+ const portGroundOverlay=isPort?getHubPortGroundOverlayMarkup():"";
  if(illustrationAsset){
   const focus=illustrationEntry.focus||{x:.5,y:.55};
   const focusX=Math.max(0,Math.min(1,Number(focus.x)||.5))*100;
@@ -2621,9 +2639,9 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
    :"";
   const landmarkLayerOverlays=landmarkLayerMarkup(landmarkFarMarkup,"far")+landmarkLayerMarkup(landmarkNearMarkup,"near");
   const stationTrackOverlay=String(station?.type||"")==="station"?'<div class="hub-illustration-rail" aria-hidden="true"></div>':"";
-  return '<div class="hub-scene-image hub-scene-illustrated season-'+season+' '+time+'" data-weather="'+escapeGameText(weather)+'" data-hub-id="'+escapeGameText(hubId)+'" data-art-family="'+escapeGameText(illustrationFamily)+'" data-rural-variant="'+(ruralVariant>=0?String(ruralVariant):"")+'" data-landmark-type="'+escapeGameText(localLandmarkType)+'" data-landmark-depth="'+escapeGameText(landmarkDepth)+'" data-background-asset="'+escapeGameText(illustrationAsset)+'" role="img" aria-label="'+escapeGameText(label)+'の風景" style="--hub-art:url('+illustrationAsset+');--hub-focus-x:'+focusX+'%;--hub-focus-y:'+focusY+'%"><div class="hub-illustration-art"></div>'+illustrationOverlay+landmarkLayerOverlays+'<div class="hub-illustration-atmosphere" aria-hidden="true"></div><div class="hub-illustration-weather" aria-hidden="true"></div>'+stationTrackOverlay+'</div>';
+  return '<div class="hub-scene-image hub-scene-illustrated season-'+season+' '+time+'" data-weather="'+escapeGameText(weather)+'" data-hub-id="'+escapeGameText(hubId)+'" data-art-family="'+escapeGameText(illustrationFamily)+'" data-rural-variant="'+(ruralVariant>=0?String(ruralVariant):"")+'" data-landmark-type="'+escapeGameText(localLandmarkType)+'" data-landmark-depth="'+escapeGameText(landmarkDepth)+'" data-background-asset="'+escapeGameText(illustrationAsset)+'" role="img" aria-label="'+escapeGameText(label)+'の風景" style="--hub-art:url('+illustrationAsset+');--hub-focus-x:'+focusX+'%;--hub-focus-y:'+focusY+'%"><div class="hub-illustration-art"></div>'+illustrationOverlay+landmarkLayerOverlays+portGroundOverlay+'<div class="hub-illustration-atmosphere" aria-hidden="true"></div><div class="hub-illustration-weather" aria-hidden="true"></div>'+stationTrackOverlay+'</div>';
  }
- const hubType=String(station?.type||""),isAirport=hubType==="airport"||hubType.includes("空港")||group==="airport",isPort=hubType==="port"||hubType.includes("港")||group==="port",isStation=hubType==="station";
+ const isAirport=hubType==="airport"||hubType.includes("空港")||group==="airport",isStation=hubType==="station";
  const coverageEntry=getHubCoverageEntry(station);
  const artFamily=coverageEntry?.artFamily||"legacy-fallback";
  const terrain=(cls.match(/terrain-[a-z-]+/)||[])[0]||"terrain-rolling";
