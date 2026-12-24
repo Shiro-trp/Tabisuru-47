@@ -2692,6 +2692,18 @@ function serviceIntervalMinutes(service,fromIndex=0) {
   const type=serviceMode(service);
   const applyRadial=value=>type==="rail"?Math.max(value,getTokyoRadialIntervalMinutes(service,fromIndex)):value;
   if(type==="shinkansen") {const section=shinkansenSectionSchedule(service,fromIndex),configured=Number(section?.intervalsByType?.[service.shinkansenType]);if(Number.isFinite(configured)&&configured>0)return configured;}
+  // Rural local railways use a deliberately sparse 2–4 hour base frequency.
+  // Keep dense metropolitan local services unchanged.
+  const routeInfo=transportRoutes.find(route=>route.id===(service.routeId||service.id));
+  const routeStopIds=routeInfo?.stops?.length?routeInfo.stops:(service.stops||[]);
+  const urbanRoute=routeStopIds.some(id=>{
+    const node=getTransportNodeById(id)||transportNodes.find(item=>item.id===id);
+    return /東京都|千代田区|中央区|港区|新宿区|渋谷区|豊島区|台東区|墨田区|江東区|品川区|目黒区|大田区|世田谷区|中野区|杉並区|北区|荒川区|板橋区|練馬区|足立区|葛飾区|江戸川区|横浜市|川崎市|さいたま市|千葉市|大阪市|京都市|神戸市|名古屋市|福岡市/.test(String(node?.city||""))||(["東京都","大阪府"].includes(node?.prefecture)&&(node?.lines||[]).length>=2);
+  });
+  if(type==="rail"&&routeInfo?.speedClass==="local"&&!urbanRoute){
+    const configured=Number(service.intervalMinutes);
+    return Math.max(120,Math.min(240,Number.isFinite(configured)&&configured>0?configured:180));
+  }
   if(Number.isFinite(Number(service.intervalMinutes))&&Number(service.intervalMinutes)>0){
     const configured=Number(service.intervalMinutes);
     return applyRadial(configured);
@@ -2929,6 +2941,54 @@ function getTransportServiceRunsForDay(service,dayStart) {
  transportTimetableDayCache.set(cacheKey,runs);
  return runs;
 }
+const localRouteDepartureSlotCache = new Map();
+function isRuralLocalRailService(service){
+ if(serviceMode(service)!=="rail")return false;
+ const route=transportRoutes.find(item=>item.id===(service.routeId||service.id));
+ if(route?.speedClass!=="local")return false;
+ const stops=route.stops?.length?route.stops:(service.stops||[]);
+ return !stops.some(id=>{
+  const node=getTransportNodeById(id);
+  return /東京都|千代田区|中央区|港区|新宿区|渋谷区|豊島区|台東区|墨田区|江東区|品川区|目黒区|大田区|世田谷区|中野区|杉並区|北区|荒川区|板橋区|練馬区|足立区|葛飾区|江戸川区|横浜市|川崎市|さいたま市|千葉市|大阪市|京都市|神戸市|名古屋市|福岡市/.test(String(node?.city||""))||(["東京都","大阪府"].includes(node?.prefecture)&&(node?.lines||[]).length>=2);
+ });
+}
+function isLocalRouteDepartureAllowed(service,fromIndex,scheduledDeparture,actualDeparture){
+ const routeId=service.routeId||service.id,direction=serviceDirection(service),stopId=service.stops?.[fromIndex];
+ if(!stopId)return true;
+ const dayStart=Math.floor(scheduledDeparture/1440)*1440;
+ const dayOffset=Math.floor(dayStart/1440)-Math.floor(demoGame.minutes/1440);
+ const dateKey=addDateDays(gameDateKey(),dayOffset),seed=ensureDisruptionSeed();
+ const key=[dateKey,seed,routeId,direction,stopId,dayStart].join("|");
+ let accepted=localRouteDepartureSlotCache.get(key);
+ if(!accepted){
+  const peers=transportServices.filter(item=>isRuralLocalRailService(item)&&(item.routeId||item.id)===routeId&&serviceDirection(item)===direction&&(item.stops||[]).includes(stopId));
+  const intervals=peers.map(item=>serviceIntervalMinutes(item,Math.max(0,item.stops.indexOf(stopId)))).filter(value=>Number.isFinite(value)&&value>0);
+  const minimumGap=Math.max(120,Math.min(240,intervals.length?Math.min(...intervals):180));
+  const candidates=[];
+  peers.forEach(peer=>{
+   const index=peer.stops.indexOf(stopId);
+   if(index<0||index>=peer.stops.length-1)return;
+   const disruption=getServiceDisruption(peer,dateKey);
+   getTransportServiceRunsForDay(peer,dayStart).forEach(run=>{
+    const stop=run.stops[index];
+    if(!stop||getMaxServiceStopIndex(peer,index,stop.departure)<=index)return;
+    const delay=getRunDelayMinutes(disruption,index,peer,run.id,dateKey);
+    candidates.push({serviceId:peer.id,scheduled:stop.departure,actual:stop.departure+delay});
+   });
+  });
+  candidates.sort((a,b)=>a.actual-b.actual||String(a.serviceId).localeCompare(String(b.serviceId),"ja"));
+  accepted=new Set();
+  let lastAccepted=-Infinity;
+  candidates.forEach(candidate=>{
+   if(candidate.actual-lastAccepted<minimumGap)return;
+   accepted.add(candidate.serviceId+"@"+candidate.scheduled);
+   lastAccepted=candidate.actual;
+  });
+  localRouteDepartureSlotCache.set(key,accepted);
+  if(localRouteDepartureSlotCache.size>3000)localRouteDepartureSlotCache.delete(localRouteDepartureSlotCache.keys().next().value);
+ }
+ return accepted.has(service.id+"@"+scheduledDeparture)&&Number.isFinite(actualDeparture);
+}
 const transportTimetableEventDayCache = new Map();
 function getNextDeparture(service,fromIndex,nowMinutes,dayEnd=null) {
  const dayStart=Math.floor(nowMinutes/1440)*1440;
@@ -2945,8 +3005,9 @@ function getNextDeparture(service,fromIndex,nowMinutes,dayEnd=null) {
    const delayMinutes=getRunDelayMinutes(disruption,fromIndex,service,run.id,dateKey);
    const departure=stop.departure+delayMinutes;
    if(departure<nowMinutes||(dayEnd!==null&&departure>=dayEnd))continue;
-   if(isRouteDepartureSlotTakenByLongerService(service,fromIndex,stop.departure))continue;
+   if(!isRuralLocalRailService(service)&&isRouteDepartureSlotTakenByLongerService(service,fromIndex,stop.departure))continue;
    if(getMaxServiceStopIndex(service,fromIndex,stop.departure)<=fromIndex)continue;
+   if(isRuralLocalRailService(service)&&!isLocalRouteDepartureAllowed(service,fromIndex,stop.departure,departure))continue;
    return {departure,scheduledDeparture:stop.departure,delayMinutes,disruption,waitMinutes:departure-nowMinutes,interval:serviceIntervalMinutes(service,fromIndex),operatingDays:Array.isArray(service.operatingDays)?service.operatingDays:[0,1,2,3,4,5,6],runId:run.id};
   }
  }
@@ -3549,7 +3610,7 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
  let result=null;
  if(mode==="shinkansen"){
   const technical=stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|technical")%100;
-  if(technical<4)result={status:"delayed",delayMinutes:10+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|delay")%4)*10,region,weather:weather.condition,cause:technical===0?"停電":"車両点検",routeId:routeKey};
+  if(technical<4)result={status:"delayed",delayMinutes:10+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|delay")%4)*10,region,weather:weather.condition,cause:technical===0?"設備点検":"車両点検",routeId:routeKey};
  }else if(mode==="ferry"||mode==="flight"){
   // Marine and aviation disruption is determined only by weather along this service's own route.
   if(warnedRegions.length){
@@ -3574,7 +3635,7 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
  }else{
   const roll=stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|incident")%100;
   if(roll<2.2){
-   const cause=["停電","車両故障"][stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|cause")%2];
+   const cause=["車両故障","信号設備点検"][stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|cause")%2];
    result={status:"suspended",delayMinutes:0,region,weather:weather.condition,cause,routeId:routeKey,temporary:true,recoveryAt:540+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|recovery")%600)};
   }else if(roll<6.5){
    const cause=["車両点検","人身事故","信号確認"][stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|cause")%3];
@@ -3758,7 +3819,7 @@ function renderNationalTransportDisruptions(){
  const english=state.language==="en",items=getNationalTransportDisruptions();
  const rows=items.map(item=>{
   const status=getDisruptionStatusLabel(item,english,item.service);
-  const causes={"大雨":"Heavy rain","大雪":"Heavy snow","強風":"Strong wind","停電":"Power outage","人身事故":"Passenger incident","車両点検":"Vehicle inspection","信号確認":"Signal check","設備点検":"Equipment inspection"};
+  const causes={"大雨":"Heavy rain","大雪":"Heavy snow","強風":"Strong wind","人身事故":"Passenger incident","車両点検":"Vehicle inspection","信号確認":"Signal check","設備点検":"Equipment inspection"};
   const cause=english?(causes[item.cause]||item.cause):item.cause;
   return '<article class="national-disruption-row '+(item.status==="suspended"?"is-suspended":"is-delayed")+'"><div class="national-disruption-main"><strong>'+escapeGameText(item.routeName)+'</strong><b>'+status+'</b></div><div class="national-disruption-section"><span>'+(english?"Affected section":"影響区間")+'</span><strong>'+escapeGameText(item.sectionFrom||"")+' ～ '+escapeGameText(item.sectionTo||"")+'</strong></div><div class="national-disruption-meta"><span>'+(english?"Cause: ":"原因：")+escapeGameText(cause)+'</span><small>'+escapeGameText(String(item.region||"").replace("::","・"))+' · '+weatherConditionLabel(item.weather,english)+'</small></div></article>';
  }).join("");
