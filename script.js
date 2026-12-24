@@ -2330,83 +2330,128 @@ function getHubLandmarkArtwork(type,fill,accent){
 function getHubSceneryMarkup(station,weatherCondition="sunny"){
  const season=currentGameSeason(currentGameDate()),time=getGameTimeOfDayClass();
  const group=getHubBackgroundGroup(station),cls=getHubSceneryClass(station),localScene=getHubLocalScene(station);
+ const hubType=String(station?.type||""),isAirport=hubType==="airport"||hubType.includes("空港")||group==="airport",isPort=hubType==="port"||hubType.includes("港")||group==="port",isStation=hubType==="station";
+ const terrain=(cls.match(/terrain-[a-z-]+/)||[])[0]||"terrain-rolling";
+ const isCoast=terrain==="terrain-coast"||isPort||["amanohashidate","miyajima","coastal-town"].includes(group);
+ const urbanLarge=cls.includes("scenery-urban-large"),urbanMedium=cls.includes("scenery-urban-medium"),urbanSmall=cls.includes("scenery-urban-small");
+ const isUrban=(urbanLarge||urbanMedium||urbanSmall)&&!isAirport&&!isPort;
  const isNight=/night|深夜|夜/.test(time),isDawn=/morning|dawn|朝/.test(time),isDusk=/evening|dusk|夕/.test(time);
- const weather=weatherCondition||"sunny";
- const isCloudy=weather==="cloudy",isRain=weather==="rain"||weather==="heavyRain",isHeavyRain=weather==="heavyRain",isSnow=weather==="snow"||weather==="heavySnow",isHeavySnow=weather==="heavySnow",isWind=weather==="strongWind";
- const isCoast=group==="port"||group==="coastal-town"||group==="amanohashidate"||cls.includes("terrain-coast");
- const hubType=String(station?.type||""),isUrban=cls.includes("scenery-urban"),isAirport=group==="airport"||hubType==="airport"||hubType.includes("空港"),isPort=group==="port"||hubType==="port"||hubType.includes("港"),isStation=hubType==="station";
- // 彩度を抑えた版画調の配色。季節差は空・遠景・植生に限定し、建物はシルエットとして統一する。
+ const weather=weatherCondition||"sunny",isCloudy=weather==="cloudy",isRain=weather==="rain"||weather==="heavyRain",isHeavyRain=weather==="heavyRain",isSnow=weather==="snow"||weather==="heavySnow",isHeavySnow=weather==="heavySnow",isWind=weather==="strongWind";
+ // 背景ルールは「拠点種別 → 市街地規模 → 地形 → 季節/天候/時間」の順に一度だけ適用する。
  const palettes={
-  "春":{sky:"#aebfca",horizon:"#d5c8bd",far:"#89999a",mountain:"#596c70",ground:"#858b89",tree:"#465a50",water:"#718b91",field:"#89947c"},
-  "夏":{sky:"#91b2c2",horizon:"#c5d0ce",far:"#758d8b",mountain:"#465e5b",ground:"#777f7e",tree:"#3d5148",water:"#5f818b",field:"#78866c"},
-  "秋":{sky:"#b4b5ad",horizon:"#d3b8a5",far:"#988879",mountain:"#6e6258",ground:"#8b8278",tree:"#625044",water:"#71858a",field:"#9b876b"},
-  "冬":{sky:"#b8c5ce",horizon:"#dce1e2",far:"#9aa8ad",mountain:"#687b84",ground:"#c2c9ca",tree:"#56666a",water:"#8199a2",field:"#aab5b5"}
+  "春":{sky:"#b9d2df",horizon:"#e1d9cb",far:"#a0b2b0",mountain:"#748b88",ground:"#aab3ad",tree:"#71836e",water:"#86aab5",field:"#a8b394"},
+  "夏":{sky:"#a6c9dc",horizon:"#e0e1d2",far:"#91aaa2",mountain:"#657f77",ground:"#a5afa6",tree:"#607d68",water:"#78a5b3",field:"#9eaf83"},
+  "秋":{sky:"#c3c9c4",horizon:"#ead5bd",far:"#b3a28d",mountain:"#897b6c",ground:"#b6aa98",tree:"#88745e",water:"#8da7a9",field:"#b7a17d"},
+  "冬":{sky:"#c5d4df",horizon:"#e8eceb",far:"#b2c0c4",mountain:"#899ba2",ground:"#cbd2d2",tree:"#829397",water:"#9db6c0",field:"#c2c9bd"}
  };
  const p=palettes[season]||palettes["春"];
- let skyTop=p.sky,skyBottom=p.horizon,far=p.far,mountain=p.mountain,ground=p.ground,tree=p.tree,water=p.water,field=p.field,light="#e6e1d5";
- if(isCloudy){skyTop="#8798a1";skyBottom="#b5bfc1";far="#849394";mountain="#596b6d";}
- if(isRain){skyTop="#536875";skyBottom="#829197";far="#6f8184";mountain="#4c6264";ground="#687576";water="#526f79";light="#c7d0d2";}
- if(isHeavyRain){skyTop="#3d5260";skyBottom="#697b83";far="#596e73";mountain="#40575b";ground="#59696b";water="#435f6c";}
- if(isSnow){skyTop="#9aafbc";skyBottom="#d0d9dc";far="#aab8bf";mountain="#81939b";ground="#d4dcde";tree="#66777b";water="#8ca5ad";light="#f0f3f2";}
- if(isHeavySnow){skyTop="#7c929f";skyBottom="#b9c7ce";far="#899ca5";mountain="#687e88";ground="#dce3e4";tree="#607277";water="#7f9aa4";light="#e8eff1";}
- if(isWind){skyTop="#8ba4af";skyBottom="#bdc9c9";far="#829493";mountain="#5e7471";light="#e6e2d7";}
- if(isDawn){skyTop="#7e8da5";skyBottom=season==="冬"?"#d7b9ad":"#d9b6a2";}
- if(isDusk){skyTop="#596d88";skyBottom=season==="秋"?"#c28e78":"#c29a8e";far="#766f73";}
- if(isNight){skyTop="#172b42";skyBottom="#354655";far="#435a61";mountain="#2f454e";ground=isUrban?"#303b42":season==="冬"?"#66757d":"#344b46";tree="#263d3a";water="#345866";light="#d4dce2";}
+ let skyTop=p.sky,skyBottom=p.horizon,far=p.far,mountain=p.mountain,ground=p.ground,tree=p.tree,water=p.water,field=p.field;
+ if(isCloudy){skyTop="#a8b9c2";skyBottom="#d2d8d6";far="#a0afb0";mountain="#819395";}
+ if(isRain){skyTop="#8fa8b7";skyBottom="#c1ced0";far="#8e9fa3";mountain="#71858a";ground="#9ba9aa";water="#7897a2";}
+ if(isHeavyRain){skyTop="#7e98a8";skyBottom="#b0c0c4";far="#82979d";mountain="#687f85";ground="#8f9fa2";water="#6f8d99";}
+ if(isSnow){skyTop="#b5cbd8";skyBottom="#e6ecee";far="#c0cdd0";mountain="#9aabb0";ground="#d9dfe0";tree="#8c9c9c";water="#a7c0c9";field="#d0d6ca";}
+ if(isHeavySnow){skyTop="#a6bfce";skyBottom="#dce5e8";far="#adbec4";mountain="#899da5";ground="#e0e5e6";tree="#87999d";water="#9db7c1";field="#d5dcd5";}
+ if(isWind){skyTop="#a2bdca";skyBottom="#d8dfd9";far="#9eaeaa";mountain="#7d918b";}
+ if(isDawn){skyTop="#a6b9cf";skyBottom=season==="冬"?"#ead1c5":"#efd0b3";}
+ if(isDusk){skyTop="#8298b0";skyBottom=season==="秋"?"#e1b69a":"#e5c0a8";far="#9b938c";}
+ if(isNight){skyTop="#405970";skyBottom="#718493";far="#71848a";mountain="#586f77";ground=isUrban?"#69777b":season==="冬"?"#a5b0b4":"#697e73";tree="#526b63";water="#5e7f8b";field="#788b79";}
  const seed=String(station?.id||station?.name||"hub").split("").reduce((n,ch)=>n+ch.charCodeAt(0),0);
+ const mod=(n,m)=>((n%m)+m)%m;
+ const silhouette=isNight?"#394950":"#586b70",silhouetteBack=isNight?"#50636a":"#84969a",outline=isNight?"#33464e":"#65777b",windowColor=isNight?"#f0dfb0":"#b8c8c8";
  const buildings=[],houses=[];
- const silhouette=isNight?"#202c34":"#39464b",silhouetteBack=isNight?"#2b3941":"#536166",windowColor=isNight?"#c7b58b":"#78868a";
+ // 都市規模に応じて密度・高さ・屋上形状を変え、拠点IDごとに街並みの輪郭も変える。
  if(isUrban){
-  for(let x=-20,i=0;x<1240;x+=42,i++){
-   const h=55+((seed+i*19)%95)+(cls.includes("urban-large")?35:0),bw=30+((seed+i*7)%18),y=326-h;
-   const roof=i%4===0?"Q "+(x+bw/2)+" "+(y-15)+" "+(x+bw)+" "+y:"L "+(x+bw)+" "+(y+7);
-   buildings.push('<path d="M'+x+' 326 L'+x+' '+(y+8)+' '+roof+' L'+(x+bw)+' 326Z" fill="'+(i%3===0?silhouetteBack:silhouette)+'" stroke="#26343a" stroke-width="1.5" stroke-linejoin="round"/>');
-   buildings.push('<path d="M'+(x+7)+' '+(y+25)+' h5 v8 h-5z M'+(x+19)+' '+(y+25)+' h5 v8 h-5z M'+(x+7)+' '+(y+43)+' h5 v8 h-5z" fill="'+windowColor+'" opacity="'+(isNight?".85":".32")+'"/>');
+  const count=urbanLarge?31:urbanMedium?25:19;
+  const step=1200/count;
+  for(let i=0;i<count;i++){
+   const x=Math.round(i*step-10+mod(seed+i*23,Math.max(8,Math.round(step*.25))));
+   const bw=Math.round(step*(.56+mod(seed+i*11,28)/100));
+   const base=urbanLarge?128:urbanMedium?105:78;
+   const variation=urbanLarge?145:urbanMedium?104:76;
+   const h=base+mod(seed*3+i*37,variation);
+   const y=337-h;
+   const roof=mod(seed+i,5)===0
+    ?" L"+(x+bw*.2)+" "+(y+7)+" L"+(x+bw*.2)+" "+(y-12)+" L"+(x+bw*.8)+" "+(y-12)+" L"+(x+bw*.8)+" "+(y+7)
+    :mod(seed+i,4)===0?" Q"+(x+bw*.5)+" "+(y-17)+" "+(x+bw)+" "+y:" L"+(x+bw)+" "+(y+5);
+   const fill=mod(seed+i*3,4)===0?silhouetteBack:silhouette;
+   buildings.push('<path d="M'+x+' 337 L'+x+' '+(y+8)+roof+' L'+(x+bw)+' 337Z" fill="'+fill+'" stroke="'+outline+'" stroke-width="2" stroke-linejoin="round"/>');
+   if(bw>30)buildings.push('<path d="M'+(x+8)+' '+(y+25)+' h6 v9 h-6z M'+(x+21)+' '+(y+25)+' h6 v9 h-6z M'+(x+8)+' '+(y+45)+' h6 v9 h-6z" fill="'+windowColor+'" opacity="'+(isNight?".8":".42")+'"/>');
   }
+  // 都市ごとの遠景シルエット：大都市は高層群、中規模は駅前ビル、小都市は低層の街並み。
+  const skylineH=urbanLarge?150:urbanMedium?100:62;
+  const cx=220+mod(seed*7,720);
+  buildings.push('<path d="M0 337 Q120 318 220 337 L'+(cx-100)+' 337 L'+(cx-72)+' '+(337-skylineH*.72)+' L'+(cx-35)+' '+(337-skylineH*.72)+' L'+(cx-25)+' '+(337-skylineH)+' L'+(cx+12)+' '+(337-skylineH)+' L'+(cx+25)+' '+(337-skylineH*.72)+' L'+(cx+65)+' '+(337-skylineH*.72)+' L'+(cx+88)+' 337 L1200 337Z" fill="'+silhouetteBack+'" opacity=".58"/>');
  }else if(!isAirport&&!isPort){
-  for(let i=0;i<6;i++){
-   const x=55+i*190+((seed+i*13)%38),y=300+(i%2)*13;
-   houses.push('<path d="M'+x+' '+y+' L'+x+' '+(y-34)+' L'+(x+32)+' '+(y-48)+' L'+(x+65)+' '+(y-34)+' L'+(x+65)+' '+(y+42)+' L'+x+' '+(y+42)+'Z" fill="'+silhouetteBack+'" stroke="#29373c" stroke-width="2"/><path d="M'+(x-7)+' '+(y-31)+' L'+(x+32)+' '+(y-57)+' L'+(x+72)+' '+(y-31)+' L'+(x+65)+' '+(y-26)+' L'+(x+32)+' '+(y-47)+' L'+x+' '+(y-26)+'Z" fill="'+silhouette+'"/>');
+  const houseCount=3+mod(seed,4);
+  for(let i=0;i<houseCount;i++){
+   const x=40+mod(seed*5+i*193,1100),y=306+mod(seed+i*17,24),w=48+mod(seed+i*13,34),h=34+mod(seed+i*19,25);
+   const roofType=mod(seed+i,3);
+   let roof="";
+   if(roofType===0)roof='M'+(x-8)+' '+(y-h)+' L'+(x+w/2)+' '+(y-h-23)+' L'+(x+w+8)+' '+(y-h)+'Z';
+   else if(roofType===1)roof='M'+(x-7)+' '+(y-h+2)+' L'+(x+10)+' '+(y-h-15)+' L'+(x+w+6)+' '+(y-h-15)+' L'+(x+w+9)+' '+(y-h+2)+'Z';
+   else roof='M'+(x-8)+' '+(y-h)+' Q'+(x+w/2)+' '+(y-h-27)+' '+(x+w+8)+' '+(y-h)+'Z';
+   houses.push('<path d="M'+x+' '+y+' L'+x+' '+(y-h)+' L'+(x+w)+' '+(y-h)+' L'+(x+w)+' '+(y+30)+' L'+x+' '+(y+30)+'Z" fill="'+silhouetteBack+'" stroke="'+outline+'" stroke-width="2"/><path d="'+roof+'" fill="'+silhouette+'" stroke="'+outline+'" stroke-width="2"/>');
   }
  }
- const landmarkTypeByPref={"北海道":"tower","青森県":"bridge","岩手県":"mountain","宮城県":"islands","秋田県":"oldtown","山形県":"temple","福島県":"castle","茨城県":"oldtown","栃木県":"shrine","群馬県":"steam","埼玉県":"tower","千葉県":"temple","東京都":"station","神奈川県":"buddha","新潟県":"bridge","富山県":"mountain","石川県":"castle","福井県":"cliffs","山梨県":"mountain","長野県":"castle","岐阜県":"gassho","静岡県":"coast","愛知県":"castle","三重県":"bridge","滋賀県":"castle","京都府":"sandbar","大阪府":"castle","兵庫県":"castle","奈良県":"temple","和歌山県":"temple","鳥取県":"dunes","島根県":"shrine","岡山県":"oldtown","広島県":"torii","山口県":"bridge","徳島県":"whirlpool","香川県":"castle","愛媛県":"castle","高知県":"castle","福岡県":"station","佐賀県":"tower","長崎県":"port","熊本県":"castle","大分県":"steam","宮崎県":"gorge","鹿児島県":"volcano","沖縄県":"castle"};
- const pref=String(station?.prefecture||""),landmarkType=localScene?landmarkTypeByPref[pref]:"";
- // 旧来の建物群より手前に描画し、固有ランドマークが埋もれないようにする。
- const landmark=localScene?'<g transform="translate(835 145) scale(1.22 1.22)" fill="'+silhouette+'" stroke="'+silhouette+'" opacity=".98">'+getHubLandmarkArtwork(landmarkType,silhouette,"#aab5b4")+'</g>':"";
- const label=localScene?.label||(isCoast?"海辺の街並み":isAirport?"空港と周辺の風景":isUrban?"街並み":cls.includes("terrain-mountain")?"山あいの風景":"日本の旅先の風景");
- const stars=isNight?Array.from({length:34},(_,i)=>{const x=(seed*13+i*97)%1180,y=22+(seed*7+i*41)%145;return '<circle cx="'+x+'" cy="'+y+'" r="'+(i%5===0?2.1:1.2)+'" fill="#e1e8ed" opacity="'+(i%3===0?.7:.42)+'"/>';}).join(""):"";
- const sun=isNight?'<path d="M1040 64 Q1080 18 1123 61 Q1093 49 1076 84 Q1060 91 1040 64Z" fill="#d8dfe0"/>':'<circle cx="1030" cy="82" r="34" fill="'+light+'" opacity=".82"/>';
- const hideSun=isCloudy||isRain||isSnow||isHeavySnow||isHeavyRain;
- const sunLayer=hideSun?"":sun;
- const cloudOpacity=isNight?".16":(isCloudy?".66":(isRain?".82":(isWind?".42":".3")));
- const cloudFill=(isRain||isHeavyRain||isCloudy||isSnow||isHeavySnow)?"#71818b":"#e2e7e6";
- const cloud='<g fill="'+cloudFill+'" opacity="'+cloudOpacity+'"><path d="M70 118 Q76 88 111 91 Q128 52 170 70 Q198 47 226 83 Q267 76 274 118Z"/><path d="M480 94 Q490 62 524 69 Q544 28 586 51 Q614 39 637 76 Q676 67 686 105Z"/><path d="M850 126 Q861 91 899 96 Q923 55 963 78 Q997 58 1023 94 Q1063 90 1073 126Z"/></g>';
- const mountains='<path d="M0 286 Q92 194 184 235 Q267 139 355 225 Q438 166 525 237 Q624 151 717 236 Q807 176 893 234 Q1003 151 1085 225 Q1146 197 1200 244 L1200 355 L0 355Z" fill="'+far+'"/><path d="M0 318 Q115 239 214 279 Q319 203 420 278 Q526 211 625 283 Q724 219 829 282 Q932 214 1032 277 Q1110 242 1200 286 L1200 365 L0 365Z" fill="'+mountain+'"/>';
- const snow=season==="冬"?'<path d="M132 241 Q183 174 214 279 Q185 256 168 267Z M482 258 Q525 211 562 268 Q528 250 510 270Z M890 253 Q938 204 976 260 Q945 241 927 264Z" fill="#e5eaeb" opacity=".82"/>':"";
- const sea=isCoast?'<path d="M0 292 Q170 273 320 294 Q500 310 680 288 Q890 271 1200 298 L1200 420 L0 420Z" fill="'+water+'"/><path d="M0 327 Q180 310 355 329 T710 326 T1200 324 M0 365 Q190 348 380 367 T760 362 T1200 360" fill="none" stroke="#c4d0d0" stroke-width="3" opacity=".34"/>':"";
- const fields= isUrban
-  ? '<path d="M0 346 Q300 328 600 348 Q900 365 1200 342 L1200 420 L0 420Z" fill="'+(isNight?"#303b42":isRain?"#626f73":"#858b8b")+'"/><path d="M0 357 H1200 M0 405 H1200" stroke="#b5b9b6" stroke-width="3" opacity=".28"/>'
-  : !isCoast?'<path d="M0 350 Q250 320 480 353 Q760 382 1200 340 L1200 420 L0 420Z" fill="'+field+'"/><path d="M0 382 Q280 350 560 384 T1200 376 M0 401 Q300 372 600 402 T1200 394" fill="none" stroke="'+tree+'" stroke-width="4" opacity=".28"/>':'<path d="M0 346 Q300 328 600 348 Q900 365 1200 342 L1200 420 L0 420Z" fill="'+(isPort?"#687a7d":"#7c8988")+'"/>';
+ // 地形ごとに遠景と地面の構造を変える。平野・山間・丘陵・海岸を同じ山並みにしない。
+ let terrainMarkup="";
+ if(terrain==="terrain-mountain"){
+  terrainMarkup='<path d="M0 300 L95 230 L175 267 L290 130 L390 244 L520 92 L650 252 L760 150 L880 256 L1010 115 L1120 250 L1200 206 L1200 370 L0 370Z" fill="'+far+'"/><path d="M0 330 L150 270 L270 315 L410 206 L530 302 L670 194 L810 307 L960 222 L1080 294 L1200 240 L1200 380 L0 380Z" fill="'+mountain+'"/>';
+  if(season==="冬"||isSnow)terrainMarkup+='<path d="M250 166 L290 130 L329 173 L305 162 L290 171 L276 159Z M475 132 L520 92 L560 140 L535 127 L520 137 L505 125Z M974 151 L1010 115 L1047 157 L1024 145 L1010 155 L995 143Z" fill="#edf1ef"/>';
+ }else if(terrain==="terrain-plain"){
+  terrainMarkup='<path d="M0 286 Q170 246 330 278 Q500 250 680 280 Q880 246 1040 275 Q1130 260 1200 278 L1200 365 L0 365Z" fill="'+far+'"/><path d="M0 326 Q230 298 450 327 Q690 300 900 328 Q1060 306 1200 324 L1200 382 L0 382Z" fill="'+mountain+'"/>';
+ }else if(terrain==="terrain-coast"||isCoast){
+  terrainMarkup='<path d="M0 288 Q160 260 330 288 Q510 316 690 284 Q880 255 1040 286 Q1120 270 1200 286 L1200 360 L0 360Z" fill="'+far+'"/><path d="M0 324 Q180 303 360 326 Q560 346 760 319 Q980 294 1200 321 L1200 360 L0 360Z" fill="'+mountain+'"/>';
+ }else{
+  terrainMarkup='<path d="M0 296 Q115 225 250 282 Q390 214 530 278 Q665 226 805 284 Q940 214 1080 274 Q1140 252 1200 278 L1200 370 L0 370Z" fill="'+far+'"/><path d="M0 334 Q170 292 330 330 Q510 292 680 333 Q880 286 1040 330 Q1120 309 1200 329 L1200 380 L0 380Z" fill="'+mountain+'"/>';
+ }
+ const landmarkClass=getHubLandmarkClass(station);
+ const landmarkShapeByClass={
+  "landmark-tokyo-station":"station","landmark-tokyo-tower":"tower","landmark-skytree":"tower","landmark-kaminarimon":"temple","landmark-fuji":"mountain",
+  "landmark-sapporo":"tower","landmark-aomori":"bridge","landmark-iwate":"mountain","landmark-sendai":"tower","landmark-akita":"oldtown","landmark-yamagata":"temple","landmark-fukushima":"castle",
+  "landmark-ibaraki":"oldtown","landmark-tochigi":"shrine","landmark-gunma":"steam","landmark-saitama":"tower","landmark-chiba":"tower","landmark-yokohama":"port",
+  "landmark-niigata":"bridge","landmark-nagaoka":"bridge","landmark-toyama":"mountain","landmark-kanazawa":"castle","landmark-fukui":"cliffs","landmark-matsumoto":"castle","landmark-gifu":"gassho",
+  "landmark-shizuoka":"coast","landmark-aichi":"castle","landmark-mie":"bridge","landmark-shiga":"castle","landmark-kyoto":"pagoda","landmark-osaka":"castle","landmark-kobe":"port","landmark-hyogo":"castle",
+  "landmark-nara":"temple","landmark-wakayama":"temple","landmark-tottori":"dunes","landmark-shimane":"shrine","landmark-okayama":"oldtown","landmark-hiroshima":"torii","landmark-yamaguchi":"bridge",
+  "landmark-tokushima":"whirlpool","landmark-kagawa":"castle","landmark-ehime":"castle","landmark-kochi":"castle","landmark-fukuoka":"tower","landmark-saga":"tower","landmark-nagasaki":"port",
+  "landmark-kumamoto":"castle","landmark-oita":"steam","landmark-miyazaki":"gorge","landmark-kagoshima":"volcano","landmark-naha":"castle"
+ };
+ const fallbackShape={"北海道":"tower","青森県":"bridge","岩手県":"mountain","宮城県":"islands","秋田県":"oldtown","山形県":"temple","福島県":"castle","茨城県":"oldtown","栃木県":"shrine","群馬県":"steam","埼玉県":"tower","千葉県":"temple","東京都":"station","神奈川県":"buddha","新潟県":"bridge","富山県":"mountain","石川県":"castle","福井県":"cliffs","山梨県":"mountain","長野県":"castle","岐阜県":"gassho","静岡県":"coast","愛知県":"castle","三重県":"bridge","滋賀県":"castle","京都府":"sandbar","大阪府":"castle","兵庫県":"castle","奈良県":"temple","和歌山県":"temple","鳥取県":"dunes","島根県":"shrine","岡山県":"oldtown","広島県":"torii","山口県":"bridge","徳島県":"whirlpool","香川県":"castle","愛媛県":"castle","高知県":"castle","福岡県":"station","佐賀県":"tower","長崎県":"port","熊本県":"castle","大分県":"steam","宮崎県":"gorge","鹿児島県":"volcano","沖縄県":"castle"};
+ const landmarkType=landmarkShapeByClass[landmarkClass]||(localScene?fallbackShape[String(station?.prefecture||"")]:"");
+ const landmark=landmarkType?'<g transform="translate('+(760+mod(seed,150))+' 142) scale(1.12 1.12)" opacity=".96">'+getHubLandmarkArtwork(landmarkType,silhouette,"#b9c9c8")+'</g>':"";
+ const label=localScene?.label||station?.name||"日本の旅先";
+ const stars=isNight?Array.from({length:28},(_,i)=>{const x=mod(seed*13+i*97,1180),y=18+mod(seed*7+i*41,145);return '<circle cx="'+x+'" cy="'+y+'" r="'+(i%5===0?2:1.2)+'" fill="#f0f3ed" opacity=".72"/>';}).join(""):"";
+ const sun=isNight?'<path d="M1040 64 Q1080 18 1123 61 Q1093 49 1076 84 Q1060 91 1040 64Z" fill="#e4e8e4"/>':'<circle cx="1030" cy="82" r="34" fill="#fff0c8" opacity=".92"/>';
+ const cloudFill=(isRain||isCloudy||isSnow)?"#b5c2c5":"#f2f4ed";
+ const cloudOpacity=isNight?".22":(isCloudy?".72":(isRain?".68":".42"));
+ const clouds='<g fill="'+cloudFill+'" opacity="'+cloudOpacity+'"><path d="M70 118 Q76 88 111 91 Q128 52 170 70 Q198 47 226 83 Q267 76 274 118Z"/><path d="M480 94 Q490 62 524 69 Q544 28 586 51 Q614 39 637 76 Q676 67 686 105Z"/><path d="M850 126 Q861 91 899 96 Q923 55 963 78 Q997 58 1023 94 Q1063 90 1073 126Z"/></g>';
+ const sea=isCoast?'<path d="M0 292 Q180 276 360 297 Q560 316 760 291 Q980 272 1200 294 L1200 420 L0 420Z" fill="'+water+'"/><path d="M0 335 Q180 320 360 338 T760 335 T1200 330 M0 374 Q190 360 380 378 T760 372 T1200 370" fill="none" stroke="#d6e2df" stroke-width="3" opacity=".48"/>':"";
+ let groundMarkup="";
+ if(isUrban){
+  groundMarkup='<path d="M0 342 Q300 333 600 343 Q900 351 1200 338 L1200 420 L0 420Z" fill="'+(isNight?"#829093":"#b5bebd")+'"/><path d="M0 366 H1200 M0 405 H1200" stroke="#e0e3dc" stroke-width="4" opacity=".65"/><path d="M0 386 H1200" stroke="#8c9999" stroke-width="5" stroke-dasharray="28 18" opacity=".58"/>';
+ }else if(terrain==="terrain-plain"){
+  groundMarkup='<path d="M0 350 Q240 330 480 352 Q760 374 1200 344 L1200 420 L0 420Z" fill="'+field+'"/><path d="M0 370 L1200 395 M0 402 L1200 370 M220 350 L180 420 M560 352 L600 420 M920 352 L980 420" stroke="#d4d0b6" stroke-width="4" opacity=".58"/><path d="M0 388 Q300 366 600 390 T1200 382" fill="none" stroke="'+tree+'" stroke-width="3" opacity=".38"/>';
+ }else if(terrain==="terrain-mountain"){
+  groundMarkup='<path d="M0 350 Q250 320 470 353 Q760 380 1200 344 L1200 420 L0 420Z" fill="'+field+'"/><path d="M0 372 Q250 350 470 375 T950 370 T1200 360" fill="none" stroke="'+tree+'" stroke-width="5" opacity=".55"/>';
+ }else if(isCoast){
+  groundMarkup='<path d="M0 344 Q300 330 600 348 Q900 360 1200 340 L1200 420 L0 420Z" fill="'+(isPort?"#9ba9a8":"#b7b4a4")+'"/>';
+ }else{
+  groundMarkup='<path d="M0 350 Q250 328 500 352 Q780 377 1200 345 L1200 420 L0 420Z" fill="'+field+'"/><path d="M0 382 Q280 354 560 384 T1200 376" fill="none" stroke="'+tree+'" stroke-width="5" opacity=".42"/>';
+ }
+ const treeShapes='<g fill="'+tree+'"><path d="M0 354 Q18 306 38 354 Q54 316 75 354 Q94 300 116 354 L116 420 L0 420Z"/><path d="M1080 354 Q1100 312 1120 354 Q1140 304 1160 354 Q1180 322 1200 354 L1200 420 L1080 420Z"/></g>';
+ const airport=isAirport?'<g><path d="M30 346 L440 346 L575 420 L0 420Z" fill="#879397"/><path d="M110 355 L365 355 L475 420 L58 420Z" fill="#aeb9ba"/><path d="M220 357 L242 357 L337 420 L310 420Z" fill="#f1eee0"/><path d="M80 316 Q145 281 255 316 L255 349 L80 349Z" fill="'+silhouetteBack+'" stroke="'+outline+'" stroke-width="3"/><path d="M98 316 Q165 288 236 316" fill="none" stroke="#d4e0dc" stroke-width="8"/><g transform="translate(720 168)" fill="#eef1ed" stroke="#596c72" stroke-width="2.5" stroke-linejoin="round"><path d="M0 28 L56 20 L83 0 L96 0 L87 19 L132 15 L150 22 L88 29 L80 50 L69 51 L72 30 L28 35 L15 45 L8 44 L12 32Z"/></g></g>':"";
+ const stationForeground=isStation?'<g><path d="M0 352 L1200 352 L1200 420 L0 420Z" fill="#a9b2b0"/><path d="M0 365 H1200" stroke="#e5e3d8" stroke-width="6"/><path d="M0 382 H1200 M0 414 H1200" stroke="#59686d" stroke-width="9"/><path d="M0 382 H1200 M0 414 H1200" stroke="#d5dedb" stroke-width="3"/>'+Array.from({length:34},(_,n)=>'<path d="M'+(n*38)+' 375 l-4 14 M'+(n*38)+' 407 l-4 15" stroke="#778589" stroke-width="7"/>').join("")+'<path d="M0 352 H1200" stroke="#f0d99a" stroke-width="4"/><g transform="translate(450 304)"><path d="M0 31 Q8 5 28 5 H245 Q265 5 274 31 L274 65 H0Z" fill="'+silhouette+'" stroke="'+outline+'" stroke-width="3"/><path d="M20 16 H245 Q255 16 260 31 H12Z" fill="#d2dfdc"/><path d="M32 18 h35 v13 h-35z M76 18 h35 v13 h-35z M120 18 h35 v13 h-35z M164 18 h35 v13 h-35z M208 18 h30 v13 h-30z" fill="#71858b"/><path d="M0 52 H274" stroke="#e4e7df" stroke-width="4"/><circle cx="42" cy="66" r="8" fill="#45565c"/><circle cx="232" cy="66" r="8" fill="#45565c"/></g></g>':"";
+ const portForeground=isPort?'<g><path d="M0 350 Q210 333 410 350 T820 350 T1200 345 L1200 420 L0 420Z" fill="'+water+'"/><path d="M110 330 H760 V354 H110Z" fill="#899493"/><path d="M160 330 V392 M330 330 V392 M500 330 V392 M670 330 V392" stroke="#647276" stroke-width="9"/><g transform="translate(820 296)"><path d="M0 36 H150 L128 76 H28Z" fill="'+silhouette+'" stroke="'+outline+'" stroke-width="3"/><path d="M45 36 V5 H105 V36Z" fill="'+silhouetteBack+'"/><path d="M57 12 h12 v12 h-12z M78 12 h12 v12 h-12z" fill="#d1dfdc"/><path d="M20 80 Q78 92 140 80" fill="none" stroke="#e0e9e4" stroke-width="3"/><path d="M75 5 V-20 M75 -20 L104 -8 L75 -8Z" fill="#eef1e9"/></g></g>':"";
+ const terminalDetails=isAirport?'<path d="M75 315 H255" stroke="#d9e2df" stroke-width="3" opacity=".85"/><path d="M120 325 h14 v10 h-14z M150 325 h14 v10 h-14z M180 325 h14 v10 h-14z" fill="#c8d8d8"/>':"";
  const weatherOverlay=(()=>{
-  const count=isHeavyRain?105:isRain?58:isHeavySnow?78:isSnow?42:isWind?8:0;
-  if(isRain)return '<g stroke="#d7e1e5" stroke-width="'+(isHeavyRain?2.4:1.7)+'" stroke-linecap="round" opacity="'+(isHeavyRain?".58":".4")+'">'+Array.from({length:count},(_,i)=>{const x=(seed*17+i*83)%1210,y=(seed*11+i*47)%420;return '<path d="M'+x+' '+y+' l-13 '+(isHeavyRain?35:25)+'"/>';}).join("")+'</g>';
-  if(isSnow)return '<g fill="#f0f4f5" opacity="'+(isHeavySnow?".86":".72")+'">'+Array.from({length:count},(_,i)=>{const x=(seed*19+i*71)%1200,y=(seed*13+i*53)%420,r=isHeavySnow?2.4:1.8;return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'"/>';}).join("")+'</g>';
-  if(isWind)return '<g fill="none" stroke="#e4e9e5" stroke-width="3" stroke-linecap="round" opacity=".34"><path d="M-20 160 Q180 125 360 158 T740 150 T1220 140 M-30 205 Q150 177 340 204 T720 198 T1230 184 M-10 250 Q180 224 380 249 T760 238 T1210 229"/></g>';
-  if(isCloudy)return '<rect width="1200" height="420" fill="#71828a" opacity=".12"/>';
+  if(isRain){const count=isHeavyRain?92:48;return '<g stroke="#e2ebec" stroke-width="'+(isHeavyRain?2.3:1.6)+'" stroke-linecap="round" opacity="'+(isHeavyRain?".58":".42")+'">'+Array.from({length:count},(_,i)=>{const x=mod(seed*17+i*83,1210),y=mod(seed*11+i*47,420);return '<path d="M'+x+' '+y+' l-12 '+(isHeavyRain?31:23)+'"/>';}).join("")+'</g>';}
+  if(isSnow){const count=isHeavySnow?70:38;return '<g fill="#fff" opacity=".8">'+Array.from({length:count},(_,i)=>'<circle cx="'+mod(seed*19+i*71,1200)+'" cy="'+mod(seed*13+i*53,420)+'" r="'+(isHeavySnow?2.5:1.8)+'"/>').join("")+'</g>';}
+  if(isWind)return '<g fill="none" stroke="#f2f3ed" stroke-width="3" stroke-linecap="round" opacity=".42"><path d="M-20 160 Q180 125 360 158 T740 150 T1220 140 M-30 205 Q150 177 340 204 T720 198 T1230 184"/></g>';
+  if(isCloudy)return '<rect width="1200" height="420" fill="#aab9bf" opacity=".1"/>';
   return "";
  })();
- const trees='<g fill="'+tree+'"><path d="M0 350 Q18 314 36 350 Q51 310 68 350 Q89 298 109 350 L109 420 L0 420Z"/><path d="M1090 355 Q1110 313 1128 355 Q1147 301 1167 355 Q1180 329 1200 355 L1200 420 L1090 420Z"/></g>';
- const airport=isAirport
-  ? '<g><path d="M40 335 L420 335 L570 420 L0 420Z" fill="#4d5b61" opacity=".98"/><path d="M110 345 L360 345 L470 420 L40 420Z" fill="#778287"/><path d="M230 350 L255 350 L350 420 L320 420Z" fill="#d7dcda"/><path d="M75 315 Q145 276 255 315 L255 348 L75 348Z" fill="'+silhouetteBack+'" stroke="#29383e" stroke-width="3"/><path d="M95 314 Q165 284 235 314" fill="none" stroke="#a9b7b9" stroke-width="9"/><path d="M600 290 Q670 267 735 290 L735 300 L600 300Z" fill="'+silhouette+'"/><g transform="translate(735 178)" fill="#e1e5e4" stroke="#46565e" stroke-width="2" stroke-linejoin="round"><path d="M0 28 L56 20 L83 0 L96 0 L87 19 L132 15 L150 22 L88 29 L80 50 L69 51 L72 30 L28 35 L15 45 L8 44 L12 32Z"/></g></g>'
-  : "";
- const stationForeground=isStation
-  ? '<g><path d="M0 350 L1200 350 L1200 420 L0 420Z" fill="#858a88" opacity=".94"/><path d="M0 365 L1200 365 M0 408 L1200 408" stroke="#d0cebf" stroke-width="5"/><path d="M0 379 L1200 379 M0 418 L1200 418" stroke="#39454a" stroke-width="8"/><path d="M0 379 L1200 379 M0 418 L1200 418" stroke="#c0c7c7" stroke-width="3"/>'+Array.from({length:34},(_,n)=>'<path d="M'+(n*38)+' 372 l-4 17 M'+(n*38)+' 411 l-4 16" stroke="#535d61" stroke-width="7"/>').join("")+'<path d="M0 350 L1200 350 L1200 362 L0 362Z" fill="#c6c7c0"/><path d="M0 350 L1200 350" stroke="#d9c77d" stroke-width="4"/><g transform="translate(455 306)"><path d="M0 31 Q8 5 28 5 H245 Q265 5 274 31 L274 65 H0Z" fill="'+silhouette+'" stroke="#202d33" stroke-width="3"/><path d="M20 16 H245 Q255 16 260 31 H12Z" fill="#9caeb2"/><path d="M32 18 h35 v13 h-35z M76 18 h35 v13 h-35z M120 18 h35 v13 h-35z M164 18 h35 v13 h-35z M208 18 h30 v13 h-30z" fill="#53666e"/><path d="M0 52 H274" stroke="#d7d8d1" stroke-width="4"/><circle cx="42" cy="66" r="8" fill="#202a30"/><circle cx="232" cy="66" r="8" fill="#202a30"/></g></g>'
-  : "";
- const portForeground=isPort
-  ? '<g><path d="M0 350 Q210 333 410 350 T820 350 T1200 345 L1200 420 L0 420Z" fill="'+water+'"/><path d="M110 330 L760 330 L760 354 L110 354Z" fill="#6f7471"/><path d="M160 330 L160 392 M330 330 L330 392 M500 330 L500 392 M670 330 L670 392" stroke="#4b5354" stroke-width="9"/><g transform="translate(820 300)"><path d="M0 36 L150 36 L128 76 L28 76Z" fill="'+silhouette+'" stroke="#202d33" stroke-width="3"/><path d="M45 36 V5 H105 V36Z" fill="'+silhouetteBack+'"/><path d="M57 12 h12 v12 h-12z M78 12 h12 v12 h-12z" fill="#9caaac"/><path d="M20 80 Q78 92 140 80" fill="none" stroke="#d4dddc" stroke-width="3"/><path d="M75 5 V-20 M75 -20 L104 -8 L75 -8Z" fill="#d5dcda"/></g></g>'
-  : "";
- const terminalDetails=isAirport?'<path d="M75 315 L255 315" stroke="#c6d1d2" stroke-width="3" opacity=".7"/><path d="M120 325 h14 v10 h-14z M150 325 h14 v10 h-14z M180 325 h14 v10 h-14z" fill="#82979d"/>':"";
- return '<div class="hub-scene-image hub-scene-new season-'+season+' '+time+'" data-background-group="'+group+'" role="img" aria-label="'+escapeGameText(label)+'"><svg class="hub-landscape-svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hub-sky-'+seed+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+skyTop+'"/><stop offset="1" stop-color="'+skyBottom+'"/></linearGradient></defs><rect width="1200" height="420" fill="url(#hub-sky-'+seed+')"/>'+stars+sunLayer+cloud+mountains+snow+sea+buildings.join("")+houses.join("")+landmark+fields+trees+airport+terminalDetails+stationForeground+portForeground+weatherOverlay+'</svg></div>';
+ const sceneName=label+"・"+(isAirport?"空港":isPort?"港":isStation?"駅":"周辺の風景");
+ return '<div class="hub-scene-image hub-scene-new season-'+season+' '+time+'" data-background-group="'+group+'" data-terrain="'+terrain+'" data-hub-id="'+escapeGameText(String(station?.id||""))+'" role="img" aria-label="'+escapeGameText(sceneName)+'"><svg class="hub-landscape-svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hub-sky-'+seed+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+skyTop+'"/><stop offset="1" stop-color="'+skyBottom+'"/></linearGradient></defs><rect width="1200" height="420" fill="url(#hub-sky-'+seed+')"/>'+stars+sun+clouds+terrainMarkup+sea+buildings.join("")+houses.join("")+landmark+groundMarkup+treeShapes+airport+terminalDetails+stationForeground+portForeground+weatherOverlay+'</svg></div>';
 }
 function renderStationScreen(){
  const s=demoGame.station;
