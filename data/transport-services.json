@@ -16227,8 +16227,7 @@
         "shin-tosu-sta",
         "rail-1190504",
         "saga-sta",
-        "rail-1190512",
-        "takeo-onsen-sta"
+        "rail-1190512"
       ],
       "direction": "down",
       "intervalMinutes": 60,
@@ -16242,7 +16241,6 @@
       "name": "武雄温泉駅発・鳥栖駅行（長崎本線普通）",
       "kind": "local",
       "stops": [
-        "takeo-onsen-sta",
         "rail-1190512",
         "saga-sta",
         "rail-1190504",
