@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "generatedFrom": "data/transport-nodes.json",
+  "strategy": "coverage-first",
+  "checkedAt": "2026-12-24",
+  "sourceNodeCount": 600,
+  "coverageEntryCount": 600,
+  "integrity": {
+    "missingCoverageCount": 0,
+    "missingCoverageNodeIds": [],
+    "orphanCoverageCount": 0,
+    "orphanCoverageNodeIds": [],
+    "duplicateSourceIds": [],
+    "duplicateCoverageIds": [],
+    "metadataMismatchCount": 0,
+    "metadataMismatches": []
+  },
+  "readiness": {
+    "assignedDirections": 600,
+    "unassignedDirections": [],
+    "assetlessCount": 600,
+    "heuristicClassificationCount": 600,
+    "note": "Asset未登録は背景画像未制作を意味する。地形・気候・都市規模の分類は現地確認済みではなく、制作前レビューが必要。"
+  },
+  "review": {
+    "byArtFamily": {
+      "regional-city-urban-fabric": 273,
+      "mountain-valley-settlement": 75,
+      "rural-station-landscape": 52,
+      "coastal-ferry-harbor": 48,
+      "major-city-urban-fabric": 30,
+      "coastal-town": 27,
+      "island-town-and-coast": 24,
+      "mountain-tourism-area": 19,
+      "island-ferry-harbor": 18,
+      "airport-terminal-and-runway": 16,
+      "island-landscape": 11,
+      "regional-town-or-landscape": 6,
+      "coastal-tourism-area": 1
+    },
+    "byHubType": {
+      "airport": 16,
+      "destination": 37,
+      "port": 66,
+      "station": 481
+    },
+    "byRegion": {
+      "中国": 52,
+      "九州": 83,
+      "北海道": 41,
+      "北陸": 34,
+      "四国": 36,
+      "東北": 79,
+      "東海": 34,
+      "沖縄": 28,
+      "甲信越": 56,
+      "近畿": 74,
+      "関東": 83
+    },
+    "groups": {
+      "station / major-city-urban-fabric / inland-plain-or-basin": {
+        "count": 30,
+        "sampleNodeIds": [
+          "niigata-sta",
+          "niitsu-sta",
+          "sapporo-sta",
+          "sendai-sta",
+          "omiya-sta",
+          "chiba-sta",
+          "shizuoka-sta",
+          "nagoya-sta",
+          "kyoto-sta",
+          "osaka-sta",
+          "shin-osaka-sta",
+          "kobe-sta"
+        ]
+      },
+      "station / regional-city-urban-fabric / inland-plain-or-basin": {
+        "count": 273,
+        "sampleNodeIds": [
+          "shibata-sta",
+          "murakami-sta",
+          "higashisanjo-sta",
+          "tsubamesanjo-sta",
+          "nagaoka-sta",
+          "koide-sta",
+          "tokamachi-sta",
+          "naoetsu-sta",
+          "itoigawa-sta",
+          "hakodate-sta",
+          "shin-hakodate-hokuto-sta",
+          "otaru-sta"
+        ]
+      },
+      "station / rural-station-landscape / inland-plain-or-basin": {
+        "count": 52,
+        "sampleNodeIds": [
+          "yahiko-sta",
+          "oshimambe-sta",
+          "niseko-sta",
+          "shintoku-sta",
+          "akkeshi-sta",
+          "engaru-sta",
+          "biei-sta",
+          "mashu-sta",
+          "shiretoko-shari-sta",
+          "mukawa-sta",
+          "noheji-sta",
+          "tokyo-sta"
+        ]
+      },
+      "station / coastal-town / coastal-plain": {
+        "count": 27,
+        "sampleNodeIds": [
+          "kashiwazaki-sta",
+          "shinagawa-sta",
+          "yokohama-sta",
+          "hamamatsu-sta",
+          "tsuchiura-sta",
+          "katsuura-sta",
+          "rail-1122929",
+          "rail-9942514",
+          "rail-1141510",
+          "rail-1161215",
+          "rail-1190202",
+          "rail-1191809"
+        ]
+      },
+      "station / mountain-valley-settlement / mountain-valley-or-basin": {
+        "count": 75,
+        "sampleNodeIds": [
+          "echigoyuzawa-sta",
+          "joetsumyoko-sta",
+          "myokokogen-sta",
+          "yamagata-sta",
+          "koriyama-sta",
+          "aizuwakamatsu-sta",
+          "shibuya-sta",
+          "takayama-sta",
+          "wakayama-sta",
+          "okayama-sta",
+          "fukuyama-sta",
+          "shin-yamaguchi-sta"
+        ]
+      },
+      "destination / island-landscape / island-landscape": {
+        "count": 11,
+        "sampleNodeIds": [
+          "sado-area",
+          "miyajima-area",
+          "yakushima-area",
+          "sakurai-area",
+          "ishigaki-area",
+          "miyakojima-area",
+          "echizen-area",
+          "nago-area",
+          "shodoshima-area",
+          "awaji-area",
+          "amami-area"
+        ]
+      },
+      "airport / airport-terminal-and-runway / airport-coastal-or-inland": {
+        "count": 16,
+        "sampleNodeIds": [
+          "niigata-airport",
+          "new-chitose-airport",
+          "kushiro-airport",
+          "aomori-airport",
+          "sendai-airport",
+          "narita-airport",
+          "haneda-airport",
+          "chubu-airport",
+          "kansai-airport",
+          "hiroshima-airport",
+          "fukuoka-airport",
+          "kagoshima-airport"
+        ]
+      },
+      "port / coastal-ferry-harbor / coastal-harbor": {
+        "count": 48,
+        "sampleNodeIds": [
+          "niigata-port",
+          "naoetsu-port",
+          "wakkanai-port",
+          "otaru-port",
+          "hakodate-port",
+          "muroran-port",
+          "tomakomai-port",
+          "aomori-port",
+          "oma-port",
+          "hachinohe-port",
+          "sendai-port",
+          "akita-port"
+        ]
+      },
+      "port / island-ferry-harbor / island-harbor": {
+        "count": 18,
+        "sampleNodeIds": [
+          "ryotsu-port",
+          "ogi-port",
+          "kagoshima-port",
+          "goto-fukue-port",
+          "oki-saigo-port",
+          "ishigaki-port",
+          "yonaguni-kubura-port",
+          "kume-kanegusuku-port",
+          "kuroshima-port",
+          "iriomote-ohara-port",
+          "iriomote-uehara-port",
+          "kudaka-port"
+        ]
+      },
+      "destination / mountain-tourism-area / mountain-tourism-area": {
+        "count": 19,
+        "sampleNodeIds": [
+          "soya-misaki",
+          "rishiri-area",
+          "shiretoko-misaki",
+          "towada-area",
+          "zao-area",
+          "nikko-area",
+          "hakone-area",
+          "fuji-area",
+          "koyasan-area",
+          "konpira-area",
+          "yufuin-area",
+          "kusatsu-area"
+        ]
+      },
+      "destination / coastal-tourism-area / coastal-tourism-area": {
+        "count": 1,
+        "sampleNodeIds": [
+          "erimo-misaki"
+        ]
+      },
+      "station / island-town-and-coast / island-coastal": {
+        "count": 24,
+        "sampleNodeIds": [
+          "miyako-sta",
+          "fukushima-sta",
+          "hiroshima-sta",
+          "tokushima-sta",
+          "uwajima-sta",
+          "kagoshima-chuo-sta",
+          "ikebukuro-sta",
+          "mishima-sta",
+          "rail-1141131",
+          "rail-1161119",
+          "rail-1190512",
+          "rail-1190516"
+        ]
+      },
+      "destination / regional-town-or-landscape / regional-town-or-landscape": {
+        "count": 6,
+        "sampleNodeIds": [
+          "shirakawa-area",
+          "amanohashidate-area",
+          "kumano-area",
+          "takachiho-area",
+          "ouchijuku-area",
+          "kamikochi-area"
+        ]
+      }
+    }
+  },
+  "nextActions": [
+    "全件のID・拠点種別・名称・地域の一致を維持する",
+    "座標・市区町村・拠点周辺情報を使って地形と都市規模を再確認する",
+    "各地域で駅・港・空港・観光拠点の初期背景を幅広く制作する",
+    "固有ランドマークは所在地を確認できた地点だけに割り当てる"
+  ]
+}
