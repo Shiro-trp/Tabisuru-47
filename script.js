@@ -2094,97 +2094,10 @@ function renderHorseRacingScreen(){
 }
 
 function getHubSceneryClass(station){
- const name=String(station?.name||""),city=String(station?.city||""),prefecture=String(station?.prefecture||"");
- const place=[name,city,prefecture,...(Array.isArray(station?.nearbyPlaces)?station.nearbyPlaces:[]),...(Array.isArray(station?.spots)?station.spots:[])].filter(Boolean).join(" ");
- const type=String(station?.type||"").toLowerCase();
- if(type==="空港"||type==="airport"||/空港/.test(name))return "scenery-airport";
- if(type==="港"||type==="port"||/フェリーターミナル|埠頭|ふ頭|漁港|マリーナ/.test(name))return "scenery-port";
- if(/東京|新宿|渋谷|池袋|品川|上野|秋葉原|大宮|立川|八王子|横浜|川崎|新横浜|千葉|船橋|西船橋|浦和|新潟|長岡|燕三条|仙台|札幌|旭川|名古屋|金山|岐阜|京都|大阪|新大阪|天王寺|京橋|三ノ宮|神戸|岡山|広島|小倉|博多|福岡|熊本|鹿児島中央|那覇/.test(name+" "+city))return "scenery-urban";
- if(/港町|海辺の町|漁師町|海沿いの町|小樽|函館|釧路|室蘭|苫小牧|青森|八戸|酒田|横須賀|清水|焼津|鳥羽|尾鷲|舞鶴|境港|尾道|呉|下関|門司|長崎|佐世保|別府|石垣港|宮古島/.test(place))return "scenery-port-town";
- if(/港|海岸|岬|海水浴場|湾/.test(place))return "scenery-rural-coast";
- if(/山間|山岳|山頂|山麓|高原|峠|渓谷|中津川|恵那|馬籠|温泉|白馬|妙高|魚沼|十日町|飯山|高山|飛騨|奥飛騨|箱根|日光|那須|軽井沢|富良野|美瑛|阿蘇|霧島|高千穂|由布|白川|湯沢|津南/.test(place))return "scenery-rural-mountain";
- if(/田園|水田|庄内|鶴岡|大潟|佐賀平野|越後平野|米どころ|田んぼ|稲作/.test(place))return "scenery-rural-rice";
- if(/(?:市|区)$/.test(city)||/札幌市|青森市|盛岡市|仙台市|秋田市|山形市|福島市|水戸市|宇都宮市|前橋市|さいたま市|千葉市|東京都|横浜市|甲府市|長野市|新潟市|富山市|金沢市|福井市|岐阜市|静岡市|名古屋市|津市|大津市|京都市|大阪市|奈良市|和歌山市|神戸市|鳥取市|松江市|岡山市|広島市|山口市|徳島市|高松市|松山市|高知市|福岡市|佐賀市|長崎市|熊本市|大分市|宮崎市|鹿児島市|那覇市/.test(city+" "+name))return "scenery-urban";
- return "scenery-rural-village";
-}
-function getHubLandmarkClass(station) {
- const name=String(station?.name||""),city=String(station?.city||""),prefecture=String(station?.prefecture||"");
- const nearby=[...(Array.isArray(station?.nearbyPlaces)?station.nearbyPlaces:[]),...(Array.isArray(station?.spots)?station.spots:[])].filter(Boolean).join(" ");
- const local=[name,city,nearby].join(" ");
- // First match station/city/actual nearby attractions. Avoid assigning an entire
- // prefecture's landmark to every rural station in that prefecture.
- const localRules=[
-  [/名古屋駅|名古屋市|名古屋城/,"nagoya"],
-  [/松本駅|松本市|松本城/,"matsumoto"],
-  [/中津川駅|中津川市|馬籠宿|恵那峡/,"nakatsugawa"],
-  [/東京駅|丸の内|大手町|日本橋|新宿駅|新宿区|渋谷駅|渋谷区|池袋駅|千代田区|東京タワー|スカイツリー/,"tokyo"],
-  [/横浜駅|みなとみらい|横浜中華街|赤レンガ倉庫/,"yokohama"],
-  [/新潟駅|万代|古町|朱鷺メッセ|新潟市/,"niigata"],
-  [/長岡駅|長岡市|長岡花火|悠久山/,"niigata"],
-  [/仙台駅|仙台市|青葉城|定禅寺通|瑞鳳殿/,"sendai"],
-  [/札幌駅|札幌市|大通公園|時計台|すすきの/,"sapporo"],
-  [/函館駅|函館市|五稜郭|函館山/,"hakodate"],
-  [/青森駅|青森市|ねぶた|三内丸山/,"aomori"],
-  [/盛岡駅|盛岡市|岩手山|小岩井/,"morioka"],
-  [/秋田駅|秋田市|千秋公園|竿燈/,"akita"],
-  [/山形駅|山形市|霞城公園|蔵王/,"yamagata"],
-  [/福島駅|福島市|花見山|会津若松|鶴ヶ城|大内宿/,"fukushima"],
-  [/水戸駅|水戸市|偕楽園/,"mito"],
-  [/宇都宮駅|宇都宮市|大谷資料館/,"utsunomiya"],
-  [/前橋駅|高崎駅|前橋市|高崎市|榛名山/,"maebashi"],
-  [/大宮駅|さいたま新都心|さいたま市|鉄道博物館/,"saitama"],
-  [/千葉駅|千葉市|幕張新都心|海浜幕張|成田空港/,"chiba"],
-  [/甲府駅|甲府市|昇仙峡/,"kofu"],
-  [/長野駅|長野市|善光寺|戸隠/,"nagano"],
-  [/富山駅|富山市|立山連峰|環水公園/,"toyama"],
-  [/金沢駅|金沢市|兼六園|ひがし茶屋街|金沢城/,"kanazawa"],
-  [/福井駅|福井市|恐竜博物館/,"fukui"],
-  [/岐阜駅|岐阜市|岐阜城|金華山/,"gifu"],
-  [/静岡駅|静岡市|駿府城|三保松原|浜松駅|浜松市|浜名湖/,"shizuoka"],
-  [/津駅|津市|伊勢神宮|おかげ横丁|鳥羽/,"mie"],
-  [/大津駅|大津市|琵琶湖|彦根城/,"otsu"],
-  [/京都駅|京都市|清水寺|東山|伏見稲荷|嵐山|金閣寺/,"kyoto"],
-  [/大阪駅|梅田|難波|心斎橋|天王寺|大阪城|新大阪駅/,"osaka"],
-  [/奈良駅|奈良市|東大寺|春日大社|法隆寺/,"nara"],
-  [/和歌山駅|和歌山市|高野山|白浜/,"wakayama"],
-  [/鳥取駅|鳥取市|鳥取砂丘/,"tottori"],
-  [/松江駅|松江市|松江城|出雲大社/,"matsue"],
-  [/岡山駅|岡山市|後楽園|倉敷美観地区/,"okayama"],
-  [/広島駅|広島市|平和記念公園|宮島|厳島神社/,"hiroshima"],
-  [/新山口駅|山口駅|下関駅|山口市|錦帯橋|角島/,"yamaguchi"],
-  [/徳島駅|徳島市|鳴門|大塚国際美術館/,"tokushima"],
-  [/高松駅|高松市|栗林公園|瀬戸大橋/,"takamatsu"],
-  [/松山駅|松山市|道後温泉|松山城/,"matsuyama"],
-  [/高知駅|高知市|桂浜|高知城/,"kochi"],
-  [/博多駅|福岡市|天神|中洲|小倉駅|北九州市/,"fukuoka"],
-  [/佐賀駅|佐賀市|吉野ヶ里/,"saga"],
-  [/長崎駅|長崎市|稲佐山|グラバー園|ハウステンボス/,"nagasaki"],
-  [/熊本駅|熊本市|熊本城|阿蘇/,"kumamoto"],
-  [/大分駅|大分市|別府|由布院/,"oita"],
-  [/宮崎駅|宮崎市|青島|日南海岸/,"miyazaki"],
-  [/鹿児島中央駅|鹿児島市|桜島|仙巌園/,"kagoshima"],
-  [/那覇空港|那覇市|国際通り|首里城|石垣島|宮古島/,"naha"],
-  [/姫路駅|姫路市|姫路城/,"himeji"],
-  [/神戸駅|三ノ宮駅|神戸市|北野異人館|六甲山/,"kobe"],
-  [/富士駅|新富士駅|富士宮駅|富士山|河口湖/,"fuji"]
- ];
- for(const [pattern,key] of localRules)if(pattern.test(local))return "landmark-"+key;
- // If no named local attraction is known, use a restrained prefectural identity
- // only at the prefectural capital; other stations retain their natural scenery.
- const capitalRules=[
-  [/北海道/,"sapporo"],[/青森県/,"aomori"],[/岩手県/,"morioka"],[/秋田県/,"akita"],[/山形県/,"yamagata"],[/福島県/,"fukushima"],
-  [/茨城県/,"mito"],[/栃木県/,"utsunomiya"],[/群馬県/,"maebashi"],[/埼玉県/,"saitama"],[/千葉県/,"chiba"],
-  [/東京都/,"tokyo"],[/神奈川県/,"yokohama"],[/山梨県/,"kofu"],[/長野県/,"nagano"],[/新潟県/,"niigata"],
-  [/富山県/,"toyama"],[/石川県/,"kanazawa"],[/福井県/,"fukui"],[/岐阜県/,"gifu"],[/静岡県/,"shizuoka"],
-  [/愛知県/,"nagoya"],[/三重県/,"mie"],[/滋賀県/,"otsu"],[/京都府/,"kyoto"],[/大阪府/,"osaka"],[/兵庫県/,"kobe"],
-  [/奈良県/,"nara"],[/和歌山県/,"wakayama"],[/鳥取県/,"tottori"],[/島根県/,"matsue"],[/岡山県/,"okayama"],
-  [/広島県/,"hiroshima"],[/山口県/,"yamaguchi"],[/徳島県/,"tokushima"],[/香川県/,"takamatsu"],[/愛媛県/,"matsuyama"],
-  [/高知県/,"kochi"],[/福岡県/,"fukuoka"],[/佐賀県/,"saga"],[/長崎県/,"nagasaki"],[/熊本県/,"kumamoto"],
-  [/大分県/,"oita"],[/宮崎県/,"miyazaki"],[/鹿児島県/,"kagoshima"],[/沖縄県/,"naha"]
- ];
- const isCapital=/(?:札幌|青森|盛岡|秋田|山形|福島|水戸|宇都宮|前橋|さいたま|千葉|東京|横浜|甲府|長野|新潟|富山|金沢|福井|岐阜|静岡|名古屋|津|大津|京都|大阪|神戸|奈良|和歌山|鳥取|松江|岡山|広島|山口|徳島|高松|松山|高知|福岡|佐賀|長崎|熊本|大分|宮崎|鹿児島|那覇)/.test(name+" "+city);
- if(isCapital)for(const [pattern,key] of capitalRules)if(pattern.test(prefecture))return "landmark-"+key;
- return "landmark-regional";
+ const place=[station?.name,station?.city,station?.prefecture].filter(Boolean).join(" ");
+ const city=String(station?.city||"");
+ const urban=/(?:市|区)$/.test(city)||/札幌市|青森市|盛岡市|仙台市|秋田市|山形市|福島市|水戸市|宇都宮市|前橋市|高崎市|さいたま市|千葉市|東京都|横浜市|甲府市|長野市|新潟市|富山市|金沢市|福井市|岐阜市|静岡市|名古屋市|津市|大津市|京都市|大阪市|奈良市|和歌山市|神戸市|鳥取市|松江市|岡山市|広島市|山口市|徳島市|高松市|松山市|高知市|福岡市|佐賀市|長崎市|熊本市|大分市|宮崎市|鹿児島市|那覇市|東京駅|新宿駅|渋谷駅|横浜駅|仙台駅|札幌駅|名古屋駅|京都駅|大阪駅|博多駅/.test(place);
+ return urban?"scenery-urban":"scenery-rural";
 }
 function renderStationScreen(){
  const s=demoGame.station;
@@ -2195,7 +2108,7 @@ function renderStationScreen(){
  const hasTransportToday=!!currentNode&&getTimetableServicesForNode(currentNode.id).length>0;
  const weatherNode=currentNode||s;
  const hubWeatherArea=getWeatherAreaForNode(weatherNode),hubWeather=getWeatherForRegion(hubWeatherArea.key,gameDateKey(),demoGame.minutes,weatherNode),hubWeatherTheme="weather-"+hubWeather.condition;
-  showSubScreen('<div class="station-hero station-hero-fixed '+getHubSceneryClass(s)+' '+hubWeatherTheme+' '+getGameTimeOfDayClass()+' '+getHubLandmarkClass(s)+'"><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><section class="station-name-weather" aria-label="現在の拠点"><span class="station-name-weather-prefecture">'+escapeGameText(s.prefecture)+'</span><div class="station-name-weather-main"><span class="station-name-weather-place"><strong>'+escapeGameText(s.name)+'</strong><small>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</small></span><button class="station-name-weather-forecast" id="open-national-weather-name" type="button" aria-label="天気マップを表示"><span>'+weatherConditionIcon(hubWeather.condition)+' '+weatherConditionLabel(hubWeather.condition,state.language==="en")+'</span><strong>'+hubWeather.temperature+'°C</strong><small>'+escapeGameText(hubWeatherArea.area)+'</small><em>'+(state.language==="en"?"▶ View weather":"▶ 天気マップを見る")+'</em></button></div><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></section></div></div>'+renderTransportDisruptionNotice(getCurrentNode(),true)+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+renderThemeStampNotice()+renderPlannedRoutePanel()+
+  showSubScreen('<div class="station-hero station-hero-fixed '+getHubSceneryClass(s)+' '+hubWeatherTheme+' '+getGameTimeOfDayClass()+' "><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><section class="station-name-weather" aria-label="現在の拠点"><span class="station-name-weather-prefecture">'+escapeGameText(s.prefecture)+'</span><div class="station-name-weather-main"><span class="station-name-weather-place"><strong>'+escapeGameText(s.name)+'</strong><small>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</small></span><button class="station-name-weather-forecast" id="open-national-weather-name" type="button" aria-label="天気マップを表示"><span>'+weatherConditionIcon(hubWeather.condition)+' '+weatherConditionLabel(hubWeather.condition,state.language==="en")+'</span><strong>'+hubWeather.temperature+'°C</strong><small>'+escapeGameText(hubWeatherArea.area)+'</small><em>'+(state.language==="en"?"▶ View weather":"▶ 天気マップを見る")+'</em></button></div><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></section></div></div>'+renderTransportDisruptionNotice(getCurrentNode(),true)+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+renderThemeStampNotice()+renderPlannedRoutePanel()+
  '<div class="station-primary-actions"><button class="game-main-button" id="open-boarding" '+(hasTransportToday?'':'disabled')+'>'+gameIcon("train",19)+' '+'公共交通機関に乗る'+'</button><button class="game-outline-button" id="open-timetable">時刻表</button>'+(state.mode==="flag"?"":'<button class="game-outline-button" id="open-transfer-guide">乗換案内</button>')+'</div>'+
  '<div class="game-action-grid"><button class="game-action-card" id="open-national-disruptions"><strong>全国の運行情報</strong><span>運休・遅延路線を確認</span></button><button class="game-action-card" id="open-passes"><strong>フリーパス</strong><span>乗り放題パスを購入・確認</span></button><button class="game-action-card" id="open-map">'+gameIcon("map",25)+'<strong>全国マップ</strong><span>路線と都市のつながり</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",25)+'<strong>街へ行く</strong><span>'+escapeGameText(s.city)+'を観光する</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",25)+'<strong>旅の記録</strong><span>これまでの旅を確認</span></button><button class="game-action-card" id="open-stamp-rally">'+gameIcon("gift",25)+'<strong>スタンプラリー</strong><span>全国47都道府県のスタンプを集めよう</span></button><button class="game-action-card" id="open-rest">'+gameIcon("heart",25)+'<strong>休憩する</strong><span>拠点で時間を過ごす</span></button><button class="game-action-card" id="open-souvenir-collection">'+gameIcon("gift",25)+'<strong>お土産図鑑</strong><span>集めたお土産を確認</span></button><button class="game-action-card taxi-action-card" id="call-taxi">'+gameIcon("taxi",25)+'<strong>タクシーを呼ぶ</strong><span>50km圏内の拠点へ</span></button></div>');
  $("#stamp-notice-close")?.addEventListener("click",()=>$("#stamp-notice-overlay")?.remove());
