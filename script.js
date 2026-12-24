@@ -1459,18 +1459,10 @@ function openMode(mode) {
 }
 
 function setSeasonalBackground() {
-  const images=["assets/backgrounds/spring.jpg","assets/backgrounds/summer.jpg","assets/backgrounds/autumn.jpg","assets/backgrounds/winter.jpg"];
   const scenery=$(".scenery");
-  const previous=localStorage.getItem("tabisuru-last-background");
-  let selected=images[Math.floor(Math.random()*images.length)];
-  if(images.length>1 && selected===previous) {
-    const alternatives=images.filter(image=>image!==previous);
-    selected=alternatives[Math.floor(Math.random()*alternatives.length)];
-  }
-  scenery.style.backgroundImage=`url("${selected}")`;
-  scenery.style.backgroundPosition="center";
-  scenery.style.backgroundSize="cover";
-  localStorage.setItem("tabisuru-last-background",selected);
+  if(!scenery)return;
+  scenery.style.backgroundImage="none";
+  scenery.style.backgroundColor="transparent";
 }
 
 // Try title music on load; browsers may defer playback until the first user gesture.
