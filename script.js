@@ -3628,7 +3628,7 @@ async function renderNationalWeather(level="national",selectedRegion="",selected
   body+='<p class="national-weather-note">'+(english?"Select a region to view prefectural capitals, then select a prefecture to view local areas.":"地方ブロックを押すと各都道府県の県庁所在地、都道府県を押すと県内の地域別天気を表示します。")+'</p>';
  }else if(level==="region"&&regionName){
   body+='<div class="prefecture-map-wrap weather-prefecture-map-wrap"><div class="prefecture-map prefecture-map--national" id="weather-japan-map"></div></div>';
-  if(selectedRegion==="関東甲信")body+=renderWeatherIslandCard(english);
+  if(selectedRegion==="関東甲信")body+=renderWeatherIslandCard(english,forecastDateKey);
   pageTitle=(english?WEATHER_EN_REGION[selectedRegion]:selectedRegion)+" · "+(english?"Weather":"天気");
   backAction=()=>renderNationalWeather("national");backLabel=english?"All Japan":"全国";
   body+='<div class="weather-map-prefecture-grid">';
@@ -3643,7 +3643,7 @@ async function renderNationalWeather(level="national",selectedRegion="",selected
   const capital=WEATHER_PREFECTURE_CAPITALS[selectedPrefecture],hubs=getWeatherHubsForPrefecture(selectedPrefecture);
   pageTitle=(english?(WEATHER_EN_PREFECTURE[selectedPrefecture]||selectedPrefecture):selectedPrefecture)+" · "+(english?"Local Weather":"地域別の天気");
   backAction=()=>renderNationalWeather("region",selectedRegion);backLabel=english?"Back to Region":"地方一覧";
-  body+='<div class="weather-map-capital"><span>'+(english?"Mainland Tokyo":"本州側・都心部")+'</span><strong>'+escapeGameText(english?"Tokyo (Honshu)": "東京（本州・23区）") +'</strong></div><div class="weather-map-local-grid">';
+  body+='<div class="weather-map-capital"><span>'+(selectedPrefecture==="東京都"?(english?"Mainland Tokyo":"本州側・都心部"):(english?"Prefectural capital":"県庁所在地"))+'</span><strong>'+escapeGameText(selectedPrefecture==="東京都"?(english?"Tokyo (Honshu)":"東京（本州・23区）"):capital)+'</strong></div><div class="weather-map-local-grid">';
   hubs.forEach(hub=>{const weather=getWeatherForRegion(hub.area.key,forecastDateKey,demoGame.minutes,hub.node),climateLabel=english?weather.climate.replace("日本海側","Sea of Japan").replace("太平洋側","Pacific").replace("中央高地","Central Highlands").replace("瀬戸内","Setouchi").replace("北海道","Hokkaido").replace("南西諸島","Southwestern Islands"):weather.climateLabel;body+='<article class="weather-map-local weather-'+weather.condition+'"><span>'+escapeGameText(hub.name)+'</span><small class="weather-map-local-cities">'+escapeGameText(hub.area.area)+'</small><span class="weather-climate-tag">'+escapeGameText(climateLabel)+'</span>'+weatherSummaryMarkup(weather,english)+'</article>';});
   body+='</div>';
   if(selectedPrefecture==="東京都")body+=renderWeatherIslandCard(english,forecastDateKey);
