@@ -165,18 +165,25 @@ async function runSession(browser, config) {
           const familyMismatches = [];
           const families = new Set();
           const ruralVariants = new Set();
+          const sceneAssets = new Set();
           for (const entry of entries) {
             const node = nodeById.get(entry.nodeId);
             if (!node) { missingNodes.push(entry.nodeId); continue; }
             const wrapper = document.createElement("div");
             wrapper.innerHTML = getHubSceneryMarkup(node, "sunny");
-            const scene = wrapper.querySelector(".hub-scene-new");
+            const scene = wrapper.querySelector(".hub-scene-illustrated, .hub-scene-new");
             if (!scene) { missingScenes.push(entry.nodeId); continue; }
             families.add(scene.dataset.artFamily || "");
             if (scene.dataset.ruralVariant !== undefined && scene.dataset.ruralVariant !== "") ruralVariants.add(scene.dataset.ruralVariant);
+            if (scene.dataset.backgroundAsset) sceneAssets.add(scene.dataset.backgroundAsset);
             if (scene.dataset.hubId !== entry.nodeId || scene.dataset.artFamily !== entry.artFamily) {
               familyMismatches.push({ id: entry.nodeId, expected: entry.artFamily, actual: scene.dataset.artFamily || "" });
             }
+          }
+          const missingAssets = [];
+          for (const asset of sceneAssets) {
+            const response = await fetch(asset);
+            if (!response.ok) missingAssets.push({ asset, status: response.status });
           }
           const localIds = Object.keys(HUB_LOCAL_SCENES);
           const missingLandmarkMappings = localIds.filter(id => !HUB_LOCAL_LANDMARK_TYPES[id]);
@@ -185,9 +192,9 @@ async function runSession(browser, config) {
             if (!node) return true;
             const wrapper = document.createElement("div");
             wrapper.innerHTML = getHubSceneryMarkup(node, "sunny");
-            const scene = wrapper.querySelector(".hub-scene-new");
+            const scene = wrapper.querySelector(".hub-scene-illustrated, .hub-scene-new");
             return !scene || !scene.dataset.landmarkType ||
-              !wrapper.querySelector("svg.hub-landscape-svg g[transform]");
+              !wrapper.querySelector("svg.hub-illustration-overlay [data-landmark-overlay], svg.hub-landscape-svg g[transform]");
           });
           return {
             hubCount: entries.length,
@@ -198,13 +205,14 @@ async function runSession(browser, config) {
             localLandmarkCount: localIds.length,
             ruralVariantCount: ruralVariants.size,
             missingLandmarkMappings,
-            missingLandmarkArtwork
+            missingLandmarkArtwork,
+            missingAssets
           };
         });
         sessionReport.backgroundAudit = audit;
         if (audit.hubCount !== 600 || audit.missingNodes.length || audit.missingScenes.length ||
             audit.familyMismatches.length || audit.missingLandmarkMappings.length ||
-            audit.missingLandmarkArtwork.length || audit.ruralVariantCount < 4) {
+            audit.missingLandmarkArtwork.length || audit.missingAssets.length || audit.ruralVariantCount < 4) {
           throw new Error("全国背景監査に不一致があります: " + JSON.stringify(audit));
         }
       });
@@ -239,26 +247,36 @@ async function runSession(browser, config) {
       await page.locator("#begin-trip").click();
       await page.locator(".station-hero").waitFor({ state: "visible", timeout: 30000 });
       await page.waitForFunction(() => {
-        const scene = document.querySelector(".station-hero .hub-scene-new");
-        return !!scene && !!scene.dataset.artFamily &&
-          scene.dataset.artFamily !== "legacy-fallback" &&
-          scene.classList.contains("hub-scene-canvas-ready");
+        const scene = document.querySelector(".station-hero .hub-scene-image");
+        if (!scene || !scene.dataset.artFamily || scene.dataset.artFamily === "legacy-fallback") return false;
+        if (scene.classList.contains("hub-scene-illustrated")) {
+          const art = scene.querySelector(".hub-illustration-art");
+          return !!art && getComputedStyle(art).backgroundImage !== "none" && !!scene.dataset.backgroundAsset;
+        }
+        return scene.classList.contains("hub-scene-canvas-ready");
       }, null, { timeout: 20000 });
-      const background = await page.locator(".station-hero .hub-scene-new").evaluate(scene => {
+      const background = await page.locator(".station-hero .hub-scene-image").evaluate(scene => {
         const canvas = scene.querySelector("canvas.hub-landscape-canvas");
+        const art = scene.querySelector(".hub-illustration-art");
+        const illustrated = scene.classList.contains("hub-scene-illustrated");
         return {
           hubId: scene.dataset.hubId || "",
           artFamily: scene.dataset.artFamily || "",
           terrain: scene.dataset.terrain || "",
           landmarkType: scene.dataset.landmarkType || "",
           canvasReady: scene.classList.contains("hub-scene-canvas-ready"),
+          illustrated,
+          backgroundAsset: scene.dataset.backgroundAsset || "",
+          backgroundImage: art ? getComputedStyle(art).backgroundImage : "",
+          rendered: illustrated ? !!art && getComputedStyle(art).backgroundImage !== "none" : scene.classList.contains("hub-scene-canvas-ready"),
+          overlayCount: scene.querySelectorAll("[data-landmark-overlay]").length,
           canvasWidth: canvas?.width || 0,
           canvasHeight: canvas?.height || 0,
           canvasVisible: !!canvas && getComputedStyle(canvas).display !== "none" &&
             canvas.getBoundingClientRect().width > 0 && canvas.getBoundingClientRect().height > 0
         };
       });
-      if (!background.canvasReady || background.artFamily === "legacy-fallback") {
+      if (!background.rendered || background.artFamily === "legacy-fallback") {
         throw new Error("拠点固有の背景分類またはCanvas描画を確認できません: " + JSON.stringify(background));
       }
       if (config.startNodeId === "niigata-sta" && background.landmarkType !== "bridge-bandai") {
@@ -267,7 +285,7 @@ async function runSession(browser, config) {
       if (config.startNodeId === "nagaoka-sta" && background.landmarkType !== "shinano-river-hills") {
         throw new Error("長岡駅の信濃川・東山背景が割り当てられていません: " + JSON.stringify(background));
       }
-      if (background.canvasWidth !== 1200 || background.canvasHeight !== 420 || !background.canvasVisible) {
+      if (!background.illustrated && (background.canvasWidth !== 1200 || background.canvasHeight !== 420 || !background.canvasVisible)) {
         throw new Error("拠点背景Canvasが画面に表示されていません: " + JSON.stringify(background));
       }
       sessionReport.hubBackground = background;
