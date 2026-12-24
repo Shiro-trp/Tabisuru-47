@@ -2363,9 +2363,19 @@ function getHubScenerySvg(station){
   if(landmark==="landmark-nagaoka")scenery+='<g fill="none" stroke="#e7c18a" stroke-width="4"><circle cx="1010" cy="135" r="34"/><circle cx="1080" cy="180" r="22"/></g>';
   if(landmark==="landmark-matsumoto")scenery+='<path d="M930 300v-65h24v-22h38v22h24v65z" fill="#eee9d8" stroke="#293f48" stroke-width="5"/>';
  }else if(mountain){
-  scenery+='<path d="M0 305 135 175 245 265 390 78 555 255 710 125 880 275 1030 150 1200 285V420H0Z" fill="'+(season==="冬"?"#9caeb2":"#829d8d")+'"/>';
-  scenery+='<path d="M0 345 190 230 345 330 545 190 720 340 900 230 1080 330 1200 280V420H0Z" fill="'+(season==="冬"?"#d6dddd":"#617f70")+'"/>';
-  scenery+='<path d="M390 78 350 125 390 110 430 142 710 125 675 166 710 151 744 180" fill="#e7ece8" opacity="'+(season==="冬"?"1":".65")+'"/>';
+  // 山並みを遠景・中景・近景に分け、稜線を曲線でつないで奥行きを表現。
+  const winter=season==="冬";
+  const farColor=winter?"#aebdc2":season==="秋"?"#a2a99a":"#9aafa4";
+  const midColor=winter?"#899da1":season==="秋"?"#8d927b":"#789486";
+  const nearColor=winter?"#71878a":season==="秋"?"#78836b":"#557b68";
+  scenery+='<path d="M0 252 C92 220 135 170 218 185 C292 198 325 132 408 145 C492 157 520 202 605 188 C698 172 730 122 817 143 C902 163 940 202 1018 184 C1092 167 1140 190 1200 164 L1200 420 L0 420Z" fill="'+farColor+'"/>';
+  scenery+='<path d="M0 286 C112 254 160 210 250 222 C338 234 365 174 452 183 C540 192 570 245 655 231 C742 217 790 171 870 190 C960 212 1000 250 1080 228 C1132 214 1170 222 1200 210 L1200 420 L0 420Z" fill="'+midColor+'"/>';
+  if(winter)scenery+='<path d="M180 190 C260 165 320 139 408 145 C448 150 476 169 502 184 C467 174 445 168 420 167 C350 165 298 195 250 203Z M700 153 C746 132 780 128 817 143 C854 151 882 170 906 187 C868 172 835 160 804 158 C760 155 735 165 700 178Z" fill="#e9eeee" opacity=".9"/>';
+  scenery+='<path d="M0 322 C125 290 210 274 310 291 C415 310 490 278 590 286 C690 294 760 264 860 277 C980 293 1070 267 1200 281 L1200 420 L0 420Z" fill="'+nearColor+'"/>';
+  // 樹林は画面の両端に寄せ、谷と山並みを見渡せる構図にする。
+  scenery+='<g fill="'+(winter?"#617b78":"#365f50")+'" opacity=".88"><path d="M0 337l24 -48 24 48 18 -37 19 37 22 -55 24 55 20 -39 20 39v38H0Z"/><path d="M1000 316l22 -48 22 48 20 -37 20 37 24 -58 24 58 20 -40 20 40 22 -52 24 52 18 -34 18 34v48h-254Z"/></g>';
+  scenery+='<path d="M390 420 C470 365 530 346 600 344 C690 342 760 376 830 420Z" fill="'+(winter?"#cbd5d2":"#9eae91")+'" opacity=".72"/>';
+  scenery+='<path d="M0 370 Q220 340 420 365 T820 360 T1200 350V420H0Z" fill="'+(winter?"#d9e0de":"#6f8c70")+'" opacity=".78"/>';
  }else if(coast){
   scenery+='<path d="M0 265Q180 225 350 255T700 245T1000 250T1200 225V420H0Z" fill="#79947e"/>';
   scenery+='<path d="M0 292Q240 270 470 292T900 280T1200 278V420H0Z" fill="#438da0"/>';
