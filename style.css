@@ -2979,4 +2979,6 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 @media(prefers-reduced-motion:reduce){
   .hub-scene-illustrated .hub-illustration-art,
   .hub-scene-illustrated .hub-illustration-atmosphere{transition:none}
+  .hub-scene-illustrated .hub-illustration-weather,
+  .hub-scene-illustrated .hub-illustration-weather::after{animation:none!important}
 }
