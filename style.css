@@ -3397,3 +3397,30 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 .station-hero.station-hero-fixed.scenery-rural-rice .station-ridge{left:0!important;right:0!important;bottom:0!important;height:49%!important;opacity:1!important;background:repeating-linear-gradient(174deg,transparent 0 17%,rgba(240,231,174,.9) 17.4% 18.2%,transparent 18.6% 34%),repeating-linear-gradient(90deg,rgba(111,151,86,.9) 0 2px,transparent 2px 24px),linear-gradient(180deg,#a9c77d 0%,#d1d99a 34%,#83a85f 35%,#6d9256 100%)!important;clip-path:polygon(0 15%,100% 0,100% 100%,0 100%)!important}
 .station-hero.station-hero-fixed.scenery-rural-rice .station-ridge::after{left:0!important;right:0!important;bottom:62%!important;width:100%!important;height:3px!important;transform:none!important;background:#e7dfb1!important;opacity:.9!important;clip-path:none!important}
 .station-hero.station-hero-fixed.scenery-urban.landmark-tokyo .station-ridge,.station-hero.station-hero-fixed.scenery-urban.landmark-niigata .station-ridge,.station-hero.station-hero-fixed.scenery-urban.landmark-sapporo .station-ridge,.station-hero.station-hero-fixed.scenery-urban.landmark-osaka .station-ridge{height:22%!important;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)!important}
+
+
+/* v1.3.19: make metropolitan skylines read clearly at phone size */
+.station-hero.station-hero-fixed.scenery-urban .station-scenery::before{
+  left:-3%!important;right:-3%!important;bottom:16%!important;height:72%!important;
+  opacity:1!important;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 5.8%,rgba(239,224,177,.82) 5.8% 6.2%,transparent 6.2% 11.6%),
+    linear-gradient(180deg,#627f8c 0%,#3c5b68 100%)!important;
+  clip-path:polygon(0 100%,0 52%,5% 52%,5% 30%,11% 30%,11% 56%,16% 56%,16% 17%,23% 17%,23% 51%,28% 51%,28% 35%,34% 35%,34% 0,43% 0,43% 48%,49% 48%,49% 20%,56% 20%,56% 54%,62% 54%,62% 9%,71% 9%,71% 49%,77% 49%,77% 26%,84% 26%,84% 55%,90% 55%,90% 14%,96% 14%,96% 47%,100% 47%,100% 100%)!important;
+}
+.station-hero.station-hero-fixed.scenery-urban .station-ridge{
+  left:-2%!important;right:-2%!important;bottom:0!important;height:43%!important;
+  opacity:1!important;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 8%,rgba(242,224,173,.9) 8% 8.7%,transparent 8.7% 16%),
+    linear-gradient(180deg,#506d79 0%,#263f4b 100%)!important;
+  clip-path:polygon(0 100%,0 48%,7% 48%,7% 17%,16% 17%,16% 54%,23% 54%,23% 0,34% 0,34% 55%,43% 55%,43% 23%,52% 23%,52% 58%,61% 58%,61% 8%,72% 8%,72% 51%,81% 51%,81% 27%,90% 27%,90% 56%,100% 56%,100% 100%)!important;
+}
+.station-hero.station-hero-fixed.scenery-urban .station-overlay{
+  background:linear-gradient(180deg,rgba(20,43,48,.04) 0%,rgba(20,43,48,.12) 48%,rgba(20,43,48,.52) 100%)!important;
+}
+.station-hero.station-hero-fixed.scenery-urban .station-scenery{background:linear-gradient(180deg,rgba(245,248,239,.01),rgba(20,43,48,.04))!important}
+@media(max-width:560px){
+ .station-hero.station-hero-fixed.scenery-urban .station-scenery::before{bottom:14%!important;height:76%!important}
+ .station-hero.station-hero-fixed.scenery-urban .station-ridge{height:46%!important}
+}
