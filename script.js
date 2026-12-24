@@ -2327,10 +2327,12 @@ function getHubLandmarkArtwork(type,fill,accent){
  };
  return '<g fill="'+fill+'" stroke="'+fill+'" stroke-linejoin="round" stroke-linecap="round">'+(shapes[type]||shapes.oldtown)+'</g>';
 }
-function getHubSceneryMarkup(station){
+function getHubSceneryMarkup(station,weatherCondition="sunny"){
  const season=currentGameSeason(currentGameDate()),time=getGameTimeOfDayClass();
  const group=getHubBackgroundGroup(station),cls=getHubSceneryClass(station),localScene=getHubLocalScene(station);
  const isNight=/night|深夜|夜/.test(time),isDawn=/morning|dawn|朝/.test(time),isDusk=/evening|dusk|夕/.test(time);
+ const weather=weatherCondition||"sunny";
+ const isCloudy=weather==="cloudy",isRain=weather==="rain"||weather==="heavyRain",isHeavyRain=weather==="heavyRain",isSnow=weather==="snow"||weather==="heavySnow",isHeavySnow=weather==="heavySnow",isWind=weather==="strongWind";
  const isCoast=group==="port"||group==="coastal-town"||group==="amanohashidate"||cls.includes("terrain-coast");
  const isUrban=cls.includes("scenery-urban"),isAirport=group==="airport"||String(station?.type||"").includes("空港");
  const palettes={
@@ -2341,6 +2343,12 @@ function getHubSceneryMarkup(station){
  };
  const p=palettes[season]||palettes["春"];
  let skyTop=p.sky,skyBottom=p.horizon,far=p.far,mountain=p.mountain,ground=p.ground,tree=p.tree,water=p.water,light="#fff0c5";
+ if(isCloudy){skyTop="#899eaa";skyBottom="#b5c0c0";far="#879c9c";mountain="#6e8580";}
+ if(isRain){skyTop="#526879";skyBottom="#82939a";far="#71858a";mountain="#536d6b";ground="#71847a";water="#527b87";light="#d4dce0";}
+ if(isHeavyRain){skyTop="#394e60";skyBottom="#687d88";far="#5c7479";mountain="#455e5d";ground="#65766e";water="#426b7a";}
+ if(isSnow){skyTop="#9aafbf";skyBottom="#d0d9df";far="#aabac3";mountain="#879ba7";ground="#d4dfe2";tree="#60777a";water="#91b4c1";light="#f5f7f5";}
+ if(isHeavySnow){skyTop="#788e9e";skyBottom="#b4c4ce";far="#899fa9";mountain="#6e8794";ground="#dce5e7";tree="#60777a";water="#829eaa";light="#eef4f5";}
+ if(isWind){skyTop="#8ba9b8";skyBottom="#c0d0d0";far="#829b95";mountain="#607e72";light="#f5e8c8";}
  if(isDawn){skyTop="#8796b8";skyBottom=season==="冬"?"#f1b99d":"#f6b58e";}
  if(isDusk){skyTop="#5e7197";skyBottom=season==="秋"?"#e69a76":"#e9a18d";far="#786e7b";}
  if(isNight){skyTop="#172b48";skyBottom="#34445e";far=season==="冬"?"#536b79":"#405e62";mountain=season==="冬"?"#394f61":"#304d4d";ground=season==="冬"?"#657983":"#294b42";tree="#203c38";water="#315d70";light="#d8e7f4";}
@@ -2365,14 +2373,26 @@ function getHubSceneryMarkup(station){
  const label=localScene?.label||(isCoast?"海辺の街並み":isAirport?"空港と周辺の風景":isUrban?"街並み":cls.includes("terrain-mountain")?"山あいの風景":"日本の旅先の風景");
  const stars=isNight?Array.from({length:34},(_,i)=>{const x=(seed*13+i*97)%1180,y=22+(seed*7+i*41)%145;return '<circle cx="'+x+'" cy="'+y+'" r="'+(i%5===0?2.1:1.2)+'" fill="#e9f2ff" opacity="'+(i%3===0?.8:.52)+'"/>';}).join(""):"";
  const sun=isNight?'<path d="M1040 64 Q1080 18 1123 61 Q1093 49 1076 84 Q1060 91 1040 64Z" fill="#e6e9e2"/>':'<circle cx="1030" cy="82" r="34" fill="'+light+'" opacity=".9"/>';
- const cloud='<g fill="#fff" opacity="'+(isNight?".12":".3")+'"><path d="M120 105 Q126 80 153 84 Q166 53 202 66 Q226 49 247 78 Q276 76 279 105Z"/><path d="M650 74 Q664 52 688 59 Q705 31 735 48 Q757 41 771 68 Q796 65 805 88Z"/></g>';
+ const hideSun=isCloudy||isRain||isSnow||isHeavySnow||isHeavyRain;
+ const sunLayer=hideSun?"":sun;
+ const cloudOpacity=isNight?".16":(isCloudy?".66":(isRain?".82":(isWind?".42":".3")));
+ const cloudFill=(isRain||isHeavyRain||isCloudy||isSnow||isHeavySnow)?"#71818b":"#fff";
+ const cloud='<g fill="'+cloudFill+'" opacity="'+cloudOpacity+'"><path d="M70 118 Q76 88 111 91 Q128 52 170 70 Q198 47 226 83 Q267 76 274 118Z"/><path d="M480 94 Q490 62 524 69 Q544 28 586 51 Q614 39 637 76 Q676 67 686 105Z"/><path d="M850 126 Q861 91 899 96 Q923 55 963 78 Q997 58 1023 94 Q1063 90 1073 126Z"/></g>';
  const mountains='<path d="M0 286 Q92 194 184 235 Q267 139 355 225 Q438 166 525 237 Q624 151 717 236 Q807 176 893 234 Q1003 151 1085 225 Q1146 197 1200 244 L1200 355 L0 355Z" fill="'+far+'"/><path d="M0 318 Q115 239 214 279 Q319 203 420 278 Q526 211 625 283 Q724 219 829 282 Q932 214 1032 277 Q1110 242 1200 286 L1200 365 L0 365Z" fill="'+mountain+'"/>';
  const snow=season==="冬"?'<path d="M132 241 Q183 174 214 279 Q185 256 168 267Z M482 258 Q525 211 562 268 Q528 250 510 270Z M890 253 Q938 204 976 260 Q945 241 927 264Z" fill="#e8eef0" opacity=".88"/>':"";
  const sea=isCoast?'<path d="M0 292 Q170 273 320 294 Q500 310 680 288 Q890 271 1200 298 L1200 420 L0 420Z" fill="'+water+'"/><path d="M0 327 Q180 310 355 329 T710 326 T1200 324 M0 365 Q190 348 380 367 T760 362 T1200 360" fill="none" stroke="#d8e5df" stroke-width="3" opacity=".32"/>':"";
  const fields=!isUrban&&!isCoast?'<path d="M0 350 Q250 320 480 353 Q760 382 1200 340 L1200 420 L0 420Z" fill="'+ground+'"/><path d="M0 382 Q280 350 560 384 T1200 376 M0 401 Q300 372 600 402 T1200 394" fill="none" stroke="'+tree+'" stroke-width="4" opacity=".35"/>':'<path d="M0 346 Q300 328 600 348 Q900 365 1200 342 L1200 420 L0 420Z" fill="'+ground+'"/>';
+ const weatherOverlay=(()=>{
+  const count=isHeavyRain?105:isRain?58:isHeavySnow?78:isSnow?42:isWind?8:0;
+  if(isRain)return '<g stroke="#d7e5ec" stroke-width="'+(isHeavyRain?2.4:1.7)+'" stroke-linecap="round" opacity="'+(isHeavyRain?".58":".4")+'">'+Array.from({length:count},(_,i)=>{const x=(seed*17+i*83)%1210,y=(seed*11+i*47)%420;return '<path d="M'+x+' '+y+' l-13 '+(isHeavyRain?35:25)+'"/>';}).join("")+'</g>';
+  if(isSnow)return '<g fill="#f7fbff" opacity="'+(isHeavySnow?".86":".72")+'">'+Array.from({length:count},(_,i)=>{const x=(seed*19+i*71)%1200,y=(seed*13+i*53)%420,r=isHeavySnow?2.4:1.8;return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'"/>';}).join("")+'</g>';
+  if(isWind)return '<g fill="none" stroke="#f2f5e9" stroke-width="3" stroke-linecap="round" opacity=".38"><path d="M-20 160 Q180 125 360 158 T740 150 T1220 140 M-30 205 Q150 177 340 204 T720 198 T1230 184 M-10 250 Q180 224 380 249 T760 238 T1210 229"/></g>';
+  if(isCloudy)return '<rect width="1200" height="420" fill="#71828a" opacity=".12"/>';
+  return "";
+ })();
  const trees='<g fill="'+tree+'"><path d="M0 350 Q18 314 36 350 Q51 310 68 350 Q89 298 109 350 L109 420 L0 420Z"/><path d="M1090 355 Q1110 313 1128 355 Q1147 301 1167 355 Q1180 329 1200 355 L1200 420 L1090 420Z"/></g>';
  const airport=isAirport?'<path d="M60 320 Q160 274 270 320 L270 347 L60 347Z" fill="'+tree+'"/><path d="M90 316 Q170 268 250 316" fill="none" stroke="'+light+'" stroke-width="5"/>':"";
- return '<div class="hub-scene-image hub-scene-new season-'+season+' '+time+'" data-background-group="'+group+'" role="img" aria-label="'+escapeGameText(label)+'"><svg class="hub-landscape-svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hub-sky-'+seed+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+skyTop+'"/><stop offset="1" stop-color="'+skyBottom+'"/></linearGradient></defs><rect width="1200" height="420" fill="url(#hub-sky-'+seed+')"/>'+stars+sun+cloud+mountains+snow+sea+landmark+buildings.join("")+houses.join("")+airport+fields+trees+'</svg></div>';
+ return '<div class="hub-scene-image hub-scene-new season-'+season+' '+time+'" data-background-group="'+group+'" role="img" aria-label="'+escapeGameText(label)+'"><svg class="hub-landscape-svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hub-sky-'+seed+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+skyTop+'"/><stop offset="1" stop-color="'+skyBottom+'"/></linearGradient></defs><rect width="1200" height="420" fill="url(#hub-sky-'+seed+')"/>'+stars+sunLayer+cloud+mountains+snow+sea+landmark+buildings.join("")+houses.join("")+airport+fields+trees+weatherOverlay+'</svg></div>';
 }
 function renderStationScreen(){
  const s=demoGame.station;
@@ -2383,7 +2403,7 @@ function renderStationScreen(){
  const hasTransportToday=!!currentNode&&getTimetableServicesForNode(currentNode.id).length>0;
  const weatherNode=currentNode||s;
  const hubWeatherArea=getWeatherAreaForNode(weatherNode),hubWeather=getWeatherForRegion(hubWeatherArea.key,gameDateKey(),demoGame.minutes,weatherNode),hubWeatherTheme="weather-"+hubWeather.condition;
-  showSubScreen('<div class="station-hero station-hero-fixed '+getHubSceneryClass(s)+' '+getHubLandmarkClass(s)+' '+getHubLocalSceneClass(s)+' '+hubWeatherTheme+' '+getGameTimeOfDayClass()+' "><div class="station-scenery" aria-hidden="true">'+getHubSceneryMarkup(s)+'</div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><section class="station-name-weather" aria-label="現在の拠点"><span class="station-name-weather-prefecture">'+escapeGameText(s.prefecture)+'</span><div class="station-name-weather-main"><span class="station-name-weather-place"><strong>'+escapeGameText(s.name)+'</strong><small>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</small></span><button class="station-name-weather-forecast" id="open-national-weather-name" type="button" aria-label="天気マップを表示"><span>'+weatherConditionIcon(hubWeather.condition)+' '+weatherConditionLabel(hubWeather.condition,state.language==="en")+'</span><strong>'+hubWeather.temperature+'°C</strong><small>'+escapeGameText(hubWeatherArea.area)+'</small><em>'+(state.language==="en"?"▶ View weather":"▶ 天気マップを見る")+'</em></button></div><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></section></div></div>'+renderTransportDisruptionNotice(getCurrentNode(),true)+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+renderThemeStampNotice()+renderPlannedRoutePanel()+
+  showSubScreen('<div class="station-hero station-hero-fixed '+getHubSceneryClass(s)+' '+getHubLandmarkClass(s)+' '+getHubLocalSceneClass(s)+' '+hubWeatherTheme+' '+getGameTimeOfDayClass()+' "><div class="station-scenery" aria-hidden="true">'+getHubSceneryMarkup(s,hubWeather.condition)+'</div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><section class="station-name-weather" aria-label="現在の拠点"><span class="station-name-weather-prefecture">'+escapeGameText(s.prefecture)+'</span><div class="station-name-weather-main"><span class="station-name-weather-place"><strong>'+escapeGameText(s.name)+'</strong><small>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</small></span><button class="station-name-weather-forecast" id="open-national-weather-name" type="button" aria-label="天気マップを表示"><span>'+weatherConditionIcon(hubWeather.condition)+' '+weatherConditionLabel(hubWeather.condition,state.language==="en")+'</span><strong>'+hubWeather.temperature+'°C</strong><small>'+escapeGameText(hubWeatherArea.area)+'</small><em>'+(state.language==="en"?"▶ View weather":"▶ 天気マップを見る")+'</em></button></div><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></section></div></div>'+renderTransportDisruptionNotice(getCurrentNode(),true)+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+renderThemeStampNotice()+renderPlannedRoutePanel()+
  '<div class="station-primary-actions"><button class="game-main-button" id="open-boarding" '+(hasTransportToday?'':'disabled')+'>'+gameIcon("train",19)+' '+'公共交通機関に乗る'+'</button><button class="game-outline-button" id="open-timetable">時刻表</button>'+(state.mode==="flag"?"":'<button class="game-outline-button" id="open-transfer-guide">乗換案内</button>')+'</div>'+
  '<div class="game-action-grid"><button class="game-action-card" id="open-national-disruptions"><strong>全国の運行情報</strong><span>運休・遅延路線を確認</span></button><button class="game-action-card" id="open-passes"><strong>フリーパス</strong><span>乗り放題パスを購入・確認</span></button><button class="game-action-card" id="open-map">'+gameIcon("map",25)+'<strong>全国マップ</strong><span>路線と都市のつながり</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",25)+'<strong>街へ行く</strong><span>'+escapeGameText(s.city)+'を観光する</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",25)+'<strong>旅の記録</strong><span>これまでの旅を確認</span></button><button class="game-action-card" id="open-stamp-rally">'+gameIcon("gift",25)+'<strong>スタンプラリー</strong><span>全国47都道府県のスタンプを集めよう</span></button><button class="game-action-card" id="open-rest">'+gameIcon("heart",25)+'<strong>休憩する</strong><span>拠点で時間を過ごす</span></button><button class="game-action-card" id="open-souvenir-collection">'+gameIcon("gift",25)+'<strong>お土産図鑑</strong><span>集めたお土産を確認</span></button><button class="game-action-card taxi-action-card" id="call-taxi">'+gameIcon("taxi",25)+'<strong>タクシーを呼ぶ</strong><span>50km圏内の拠点へ</span></button></div>');
  $("#stamp-notice-close")?.addEventListener("click",()=>$("#stamp-notice-overlay")?.remove());
