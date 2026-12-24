@@ -2224,7 +2224,7 @@ function getHubLandmarkSvg(landmark){
   "landmark-kumamoto":'<g><path d="M900 292v-72h35v-28h100v28h35v72Z" fill="#eee8d7" stroke="#3d505a" stroke-width="4"/><path d="M920 220l65 -43 65 43M940 192l45 -30 45 30" fill="none" stroke="#3d505a" stroke-width="6"/><path d="M965 250h40v42h-40Z" fill="#3d505a"/></g>',
   "landmark-oita":'<g><path d="M870 292q40 -60 80 0q40 -80 80 0q40 -60 80 0" fill="none" stroke="#b9c5c0" stroke-width="13"/><path d="M870 292q40 -60 80 0q40 -80 80 0q40 -60 80 0" fill="none" stroke="#fff" stroke-width="5"/><path d="M910 220q-18 -25 0 -48M1000 210q-18 -25 0 -48M1080 220q-18 -25 0 -48" stroke="#e7e5d9" stroke-width="8" fill="none"/></g>',
   "landmark-miyazaki":'<g><path d="M870 292q45 -85 90 0q45 -115 90 0q45 -85 90 0Z" fill="#7c9c85"/><path d="M950 292v-42h100v42" fill="#b3a17d"/><path d="M1000 250v-35" stroke="#f1e7c9" stroke-width="7"/></g>',
-  "landmark-kagoshima":'<g><path d="M880 292 945 210 980 238 1025 135 1090 230 1130 292Z" fill="#667c78"/><path d="M1025 135q-15 -30 10 -45q30 20 5 48" fill="#a9b2ac"/><path d="M990 292q40 -20 80 0" stroke="#6b9ba0" stroke-width="9" fill="none"/>',
+  "landmark-kagoshima":'<g><path d="M880 292 945 210 980 238 1025 135 1090 230 1130 292Z" fill="#667c78"/><path d="M1025 135q-15 -30 10 -45q30 20 5 48" fill="#a9b2ac"/><path d="M990 292q40 -20 80 0" stroke="#6b9ba0" stroke-width="9" fill="none"/></g>',
   "landmark-yokohama":'<g><rect x="910" y="175" width="58" height="117" fill="#8ba8ad"/><rect x="982" y="130" width="72" height="162" fill="#728e98"/><rect x="1068" y="195" width="48" height="97" fill="#9eb5b4"/><path d="M1000 130v-28h36v28" fill="#728e98"/><path d="M900 292h230" stroke="#6b9aa2" stroke-width="8"/></g>',
   "landmark-niigata":'<g><path d="M900 292v-65h190v65Z" fill="#9b5c48" stroke="#584b43" stroke-width="4"/><path d="M890 227q105 -65 210 0" fill="none" stroke="#4b6269" stroke-width="9"/><path d="M930 248h130M930 270h130" stroke="#e8dfcc" stroke-width="5"/></g>',
   "landmark-sendai":'<g><path d="M900 292v-65h180v65Z" fill="#8a9b8e"/><path d="M900 227l90 -65 90 65" fill="#526b60"/><path d="M945 227v-36h90v36" fill="#d9d8c6"/><path d="M990 162v-25" stroke="#b8a06a" stroke-width="7"/></g>',
@@ -2235,8 +2235,6 @@ function getHubLandmarkSvg(landmark){
   "landmark-naha":'<g><path d="M900 292v-62h180v62Z" fill="#b64c3f" stroke="#64433c" stroke-width="4"/><path d="M890 230q100 -75 200 0l-15 12q-85 -56 -170 0Z" fill="#35464a"/><path d="M940 255h100v37H940Z" fill="#e9d6ad"/></g>'
  };
  return landmarkArt[landmark]||"";
-}
-
 }
 function getHubScenerySvg(station){
  const place=[station?.id,station?.name,station?.city,station?.prefecture].filter(Boolean).join("|");
