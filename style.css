@@ -3551,3 +3551,46 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
   .station-hero.station-hero-fixed.scenery-urban .station-scenery::before{bottom:14%!important;height:78%!important}
   .station-hero.station-hero-fixed.scenery-urban .station-ridge{bottom:8%!important;height:10%!important}
 }
+
+
+/* v1.3.25 — return to the original two-scene background system.
+   Only urban and rural scenes remain; foreground track/platform and landmark
+   silhouettes are disabled so the landscape stays open and readable. */
+.station-hero.station-hero-fixed{
+  height:224px!important;min-height:224px!important;aspect-ratio:16/7!important;
+  overflow:hidden!important;
+}
+.station-hero.station-hero-fixed .station-scenery{position:absolute;inset:0;overflow:hidden;z-index:0}
+.station-hero.station-hero-fixed .station-scenery::before{left:0;right:0;opacity:.96;z-index:0}
+.station-hero.station-hero-fixed .station-platform,
+.station-hero.station-hero-fixed .station-track{display:none!important}
+.station-hero.station-hero-fixed .station-ridge{z-index:1!important;bottom:12%!important;height:30%!important;opacity:.94!important}
+.station-hero.station-hero-fixed .station-overlay{
+  position:relative;z-index:4!important;height:224px!important;min-height:224px!important;
+  padding:12px 16px!important;
+  background:linear-gradient(90deg,rgba(20,43,48,.62) 0%,rgba(20,43,48,.26) 58%,rgba(20,43,48,0) 100%)!important;
+}
+.station-hero.station-hero-fixed.scenery-urban{
+  background:linear-gradient(180deg,#a8c6d4 0%,#e4e1d3 58%,#85979a 59%,#63777a 100%)!important;
+}
+.station-hero.station-hero-fixed.scenery-urban .station-scenery::before{
+  height:27%!important;bottom:19%!important;opacity:1!important;
+  background:linear-gradient(180deg,#8a9b9b,#657b7d)!important;
+  clip-path:polygon(0 65%,10% 65%,10% 30%,18% 30%,18% 60%,29% 60%,29% 12%,39% 12%,39% 57%,51% 57%,51% 0,63% 0,63% 55%,74% 55%,74% 24%,85% 24%,85% 65%,100% 65%,100% 100%,0 100%)!important;
+}
+.station-hero.station-hero-fixed.scenery-rural{
+  background:linear-gradient(180deg,#b3d0d5 0%,#e4e5d5 55%,#a6b99a 56%,#748c6d 100%)!important;
+}
+.station-hero.station-hero-fixed.scenery-rural .station-scenery::before{
+  height:56%!important;bottom:17%!important;opacity:1!important;
+  background:linear-gradient(140deg,#8b9f91,#526f67)!important;
+  clip-path:polygon(0 100%,0 60%,17% 20%,31% 65%,48% 0,67% 64%,82% 18%,100% 72%,100% 100%)!important;
+}
+.station-hero.station-hero-fixed.scenery-rural .station-ridge{
+  background:linear-gradient(180deg,#718a70,#526e5c)!important;
+  clip-path:polygon(0 35%,100% 0,100% 100%,0 100%)!important;
+}
+@media(max-width:560px){
+ .station-hero.station-hero-fixed,.station-hero.station-hero-fixed .station-overlay{height:210px!important;min-height:210px!important}
+ .station-hero.station-hero-fixed .station-overlay{padding:10px 13px!important}
+}
