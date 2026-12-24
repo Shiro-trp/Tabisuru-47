@@ -2376,6 +2376,41 @@ function getHubLandmarkArtwork(type,fill,accent){
  };
  return '<g fill="'+fill+'" stroke="'+fill+'" stroke-linejoin="round" stroke-linecap="round">'+(shapes[type]||shapes.oldtown)+'</g>';
 }
+// Nationwide coverage metadata: the same renderer now uses each hub's assigned scene family.
+let hubCoverageIndex=null;
+let hubCoverageIndexPromise=null;
+function loadHubCoverageIndex(){
+ if(hubCoverageIndex)return Promise.resolve(hubCoverageIndex);
+ if(!hubCoverageIndexPromise){
+  hubCoverageIndexPromise=fetch("data/backgrounds/coverage.json",{cache:"no-cache"})
+   .then(r=>{if(!r.ok)throw new Error("background coverage unavailable");return r.json();})
+   .then(data=>{
+    hubCoverageIndex=new Map((Array.isArray(data.entries)?data.entries:[]).map(entry=>[entry.nodeId,entry]));
+    return hubCoverageIndex;
+   })
+   .catch(()=>null);
+ }
+ return hubCoverageIndexPromise;
+}
+function getHubCoverageEntry(station){
+ const id=String(station?.id||"");
+ return id&&hubCoverageIndex instanceof Map?hubCoverageIndex.get(id)||null:null;
+}
+function getHubCoverageSceneryClass(station,fallbackClass){
+ const entry=getHubCoverageEntry(station);
+ if(!entry)return fallbackClass;
+ const scale=entry.urbanScale;
+ const urbanClass=scale==="large"?"scenery-urban-large":
+  ["medium","small-to-medium"].includes(scale)?"scenery-urban-medium":
+  scale==="small"?"scenery-urban-small":"scenery-rural";
+ const terrainFamily=entry.artFamily||"";
+ const terrainClass=/mountain|valley/.test(terrainFamily)?"terrain-mountain":
+  /coast|harbor|island/.test(terrainFamily)?"terrain-coast":
+  "terrain-plain";
+ return urbanClass+" "+terrainClass+" coverage-"+String(entry.artFamily||"regional-town-or-landscape").replace(/[^a-z0-9-]/gi,"-");
+}
+loadHubCoverageIndex();
+
 // Illustration-first background manifest; keep the legacy renderer as a safe fallback.
 let hubIllustrationManifest=null;
 let hubIllustrationManifestPromise=null;
@@ -2393,7 +2428,7 @@ loadHubIllustrationManifest();
 
 function getHubSceneryMarkup(station,weatherCondition="sunny"){
  const season=currentGameSeason(currentGameDate()),time=getGameTimeOfDayClass();
- const group=getHubBackgroundGroup(station),cls=getHubSceneryClass(station),localScene=getHubLocalScene(station);
+ const group=getHubBackgroundGroup(station),cls=getHubCoverageSceneryClass(station,getHubSceneryClass(station)),localScene=getHubLocalScene(station);
  const illustrationEntry=hubIllustrationManifest?.prototypes?.find(item=>item.hubName===String(station?.name||""));
  const illustrationAsset=typeof illustrationEntry?.asset==="string"&&/^[\w./-]+$/.test(illustrationEntry.asset)?illustrationEntry.asset:"";
  if(illustrationAsset){
@@ -2493,7 +2528,7 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
   "landmark-kumamoto":"castle","landmark-oita":"steam","landmark-miyazaki":"gorge","landmark-kagoshima":"volcano","landmark-naha":"castle"
  };
  const fallbackShape={"北海道":"tower","青森県":"bridge","岩手県":"mountain","宮城県":"islands","秋田県":"oldtown","山形県":"temple","福島県":"castle","茨城県":"oldtown","栃木県":"shrine","群馬県":"steam","埼玉県":"tower","千葉県":"temple","東京都":"station","神奈川県":"buddha","新潟県":"bridge","富山県":"mountain","石川県":"castle","福井県":"cliffs","山梨県":"mountain","長野県":"castle","岐阜県":"gassho","静岡県":"coast","愛知県":"castle","三重県":"bridge","滋賀県":"castle","京都府":"sandbar","大阪府":"castle","兵庫県":"castle","奈良県":"temple","和歌山県":"temple","鳥取県":"dunes","島根県":"shrine","岡山県":"oldtown","広島県":"torii","山口県":"bridge","徳島県":"whirlpool","香川県":"castle","愛媛県":"castle","高知県":"castle","福岡県":"station","佐賀県":"tower","長崎県":"port","熊本県":"castle","大分県":"steam","宮崎県":"gorge","鹿児島県":"volcano","沖縄県":"castle"};
- const landmarkType=landmarkShapeByClass[landmarkClass]||(localScene?fallbackShape[String(station?.prefecture||"")]:"");
+ // First-pass nationwide scenes intentionally omit unverified city/prefecture landmarks.\n const landmarkType="";
  const landmark=landmarkType?'<g transform="translate('+(760+mod(seed,150))+' 142) scale(1.12 1.12)" opacity=".96">'+getHubLandmarkArtwork(landmarkType,silhouette,"#b9c9c8")+'</g>':"";
  const label=localScene?.label||station?.name||"日本の旅先";
  const stars=isNight?Array.from({length:28},(_,i)=>{const x=mod(seed*13+i*97,1180),y=18+mod(seed*7+i*41,145);return '<circle cx="'+x+'" cy="'+y+'" r="'+(i%5===0?2:1.2)+'" fill="#f0f3ed" opacity=".72"/>';}).join(""):"";
