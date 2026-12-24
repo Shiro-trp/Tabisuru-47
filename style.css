@@ -2772,9 +2772,11 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 }
 .station-hero.station-hero-fixed .hub-scene-image::before,
 .station-hero.station-hero-fixed .hub-scene-image::after{display:none!important;content:none!important}
-.station-hero.station-hero-fixed .hub-landscape-svg{
- display:block!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;
- object-fit:cover!important;overflow:hidden!important;
+.station-hero.station-hero-fixed .hub-landscape-svg{display:none!important}
+.station-hero.station-hero-fixed .hub-landscape-canvas{
+ position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;
+ min-width:100%!important;min-height:100%!important;object-fit:cover!important;overflow:hidden!important;
+ image-rendering:auto!important;pointer-events:none!important;
 }
 .station-hero.station-hero-fixed .station-overlay{
  position:relative!important;z-index:3!important;box-sizing:border-box!important;display:flex!important;
