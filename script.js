@@ -1460,22 +1460,50 @@ function openMode(mode) {
 }
 
 const TITLE_BACKGROUND_IMAGES = [
-  { season: "spring", path: "assets/backgrounds/spring.jpg" },
-  { season: "summer", path: "assets/backgrounds/summer.jpg" },
-  { season: "autumn", path: "assets/backgrounds/autumn.svg" },
-  { season: "winter", path: "assets/backgrounds/winter.jpg" }
+  { season: "spring", path: "./assets/backgrounds/spring.jpg" },
+  { season: "summer", path: "./assets/backgrounds/summer.jpg" },
+  { season: "autumn", path: "./assets/backgrounds/autumn.svg" },
+  { season: "winter", path: "./assets/backgrounds/winter.jpg" }
 ];
+const TITLE_BACKGROUND_QUEUE_KEY = "tabisuru-title-background-queue-v1";
 let lastTitleBackground = "";
 let titleBackgroundLoadToken = 0;
+
+function getNextTitleBackground() {
+  let queue = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem(TITLE_BACKGROUND_QUEUE_KEY) || "[]");
+    if (Array.isArray(saved)) {
+      queue = saved.filter(season => TITLE_BACKGROUND_IMAGES.some(item => item.season === season));
+    }
+  } catch (error) {
+    console.info("Title background rotation will be initialized:", error);
+  }
+
+  // 4季節を毎回シャッフルし、一巡するまで重複抽選しない。
+  if (!queue.length) {
+    queue = TITLE_BACKGROUND_IMAGES.map(item => item.season);
+    for (let i = queue.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [queue[i], queue[j]] = [queue[j], queue[i]];
+    }
+  }
+
+  const season = queue.shift();
+  try {
+    localStorage.setItem(TITLE_BACKGROUND_QUEUE_KEY, JSON.stringify(queue));
+  } catch (error) {
+    console.info("Title background rotation could not be saved:", error);
+  }
+  return TITLE_BACKGROUND_IMAGES.find(item => item.season === season) || TITLE_BACKGROUND_IMAGES[0];
+}
 
 function setSeasonalBackground() {
   const image = $("#title-background-image");
   const scenery = $(".scenery");
   if (!image || !scenery || TITLE_BACKGROUND_IMAGES.length !== 4) return;
 
-  // 4季節からランダム選択。直前と同じ季節は連続させない。
-  const choices = TITLE_BACKGROUND_IMAGES.filter(item => item.path !== lastTitleBackground);
-  const selected = choices[Math.floor(Math.random() * choices.length)] || TITLE_BACKGROUND_IMAGES[0];
+  const selected = getNextTitleBackground();
   const token = ++titleBackgroundLoadToken;
   const attempted = new Set();
 
@@ -1500,6 +1528,7 @@ function setSeasonalBackground() {
         image.removeAttribute("src");
         scenery.dataset.season = "fallback";
         scenery.dataset.background = "gradient-fallback";
+        console.warn("All title background images failed to load.");
       }
     };
     image.alt = "";
