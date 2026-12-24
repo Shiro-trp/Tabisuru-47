@@ -1120,6 +1120,7 @@ function setSleepTransition(active){
 }
 function goHome() {
   if(sleepTransitionActive)return;
+  setSeasonalBackground();
   stopGameEffects();
   if (tripInProgress) saveCurrentTrip();
   tripInProgress = false;
@@ -1458,13 +1459,24 @@ function openMode(mode) {
   renderCommonSettings();
 }
 
+const TITLE_BACKGROUND_IMAGES = [
+  "assets/backgrounds/spring.jpg",
+  "assets/backgrounds/summer.jpg",
+  "assets/backgrounds/winter.jpg"
+];
+let lastTitleBackground = "";
 function setSeasonalBackground() {
-  const scenery=$(".scenery");
-  if(!scenery)return;
-  scenery.style.backgroundImage="none";
-  scenery.style.backgroundColor="transparent";
+  const image=$("#title-background-image");
+  if(!image)return;
+  const choices=TITLE_BACKGROUND_IMAGES.filter(path=>path!==lastTitleBackground);
+  const next=choices[Math.floor(Math.random()*choices.length)]||TITLE_BACKGROUND_IMAGES[0];
+  lastTitleBackground=next;
+  image.src=next;
+  image.dataset.background=next;
 }
 
+// Choose a fresh local title image on each return to the title screen.
+setSeasonalBackground();
 // Try title music on load; browsers may defer playback until the first user gesture.
 startTitleBgm();
 titleScreen.addEventListener("click",event=>{
@@ -2364,27 +2376,29 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
   const count=urbanLarge?31:urbanMedium?25:19;
   const step=1200/count;
   for(let i=0;i<count;i++){
-   const x=Math.round(i*step-10+mod(seed+i*23,Math.max(8,Math.round(step*.25))));
-   const bw=Math.round(step*(.56+mod(seed+i*11,28)/100));
+   // 建物幅を配置間隔以上にし、隣接・重複させて連続した街区を作る。
+   const x=Math.round(i*step-4+mod(seed+i*23,5));
+   const bw=Math.round(step*(1.02+mod(seed+i*11,16)/100));
    const base=urbanLarge?128:urbanMedium?105:78;
    const variation=urbanLarge?145:urbanMedium?104:76;
    const h=base+mod(seed*3+i*37,variation);
-   const y=337-h;
+   const y=350-h;
    const roof=mod(seed+i,5)===0
     ?" L"+(x+bw*.2)+" "+(y+7)+" L"+(x+bw*.2)+" "+(y-12)+" L"+(x+bw*.8)+" "+(y-12)+" L"+(x+bw*.8)+" "+(y+7)
     :mod(seed+i,4)===0?" Q"+(x+bw*.5)+" "+(y-17)+" "+(x+bw)+" "+y:" L"+(x+bw)+" "+(y+5);
    const fill=mod(seed+i*3,4)===0?silhouetteBack:silhouette;
-   buildings.push('<path d="M'+x+' 337 L'+x+' '+(y+8)+roof+' L'+(x+bw)+' 337Z" fill="'+fill+'" stroke="'+outline+'" stroke-width="2" stroke-linejoin="round"/>');
+   buildings.push('<path d="M'+x+' 350 L'+x+' '+(y+8)+roof+' L'+(x+bw)+' 350Z" fill="'+fill+'" stroke="'+outline+'" stroke-width="2" stroke-linejoin="round"/>');
    if(bw>30)buildings.push('<path d="M'+(x+8)+' '+(y+25)+' h6 v9 h-6z M'+(x+21)+' '+(y+25)+' h6 v9 h-6z M'+(x+8)+' '+(y+45)+' h6 v9 h-6z" fill="'+windowColor+'" opacity="'+(isNight?".8":".42")+'"/>');
   }
   // 都市ごとの遠景シルエット：大都市は高層群、中規模は駅前ビル、小都市は低層の街並み。
   const skylineH=urbanLarge?150:urbanMedium?100:62;
   const cx=220+mod(seed*7,720);
-  buildings.push('<path d="M0 337 Q120 318 220 337 L'+(cx-100)+' 337 L'+(cx-72)+' '+(337-skylineH*.72)+' L'+(cx-35)+' '+(337-skylineH*.72)+' L'+(cx-25)+' '+(337-skylineH)+' L'+(cx+12)+' '+(337-skylineH)+' L'+(cx+25)+' '+(337-skylineH*.72)+' L'+(cx+65)+' '+(337-skylineH*.72)+' L'+(cx+88)+' 337 L1200 337Z" fill="'+silhouetteBack+'" opacity=".58"/>');
+  buildings.push('<path d="M0 350 Q120 331 220 350 L'+(cx-100)+' 350 L'+(cx-72)+' '+(350-skylineH*.72)+' L'+(cx-35)+' '+(350-skylineH*.72)+' L'+(cx-25)+' '+(350-skylineH)+' L'+(cx+12)+' '+(350-skylineH)+' L'+(cx+25)+' '+(350-skylineH*.72)+' L'+(cx+65)+' '+(350-skylineH*.72)+' L'+(cx+88)+' 350 L1200 350Z" fill="'+silhouetteBack+'" opacity=".58"/>');
  }else if(!isAirport&&!isPort){
-  const houseCount=3+mod(seed,4);
+  const houseCount=8+mod(seed,4);
   for(let i=0;i<houseCount;i++){
-   const x=40+mod(seed*5+i*193,1100),y=306+mod(seed+i*17,24),w=48+mod(seed+i*13,34),h=34+mod(seed+i*19,25);
+   // 集落は緩やかなまとまりを持たせ、すべて同じ接地線にそろえる。
+   const x=28+Math.round(i*(1135/houseCount))+mod(seed+i*19,18),y=320,w=64+mod(seed+i*13,30),h=34+mod(seed+i*19,25);
    const roofType=mod(seed+i,3);
    let roof="";
    if(roofType===0)roof='M'+(x-8)+' '+(y-h)+' L'+(x+w/2)+' '+(y-h-23)+' L'+(x+w+8)+' '+(y-h)+'Z';
@@ -2428,7 +2442,7 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
  const sea=isCoast?'<path d="M0 292 Q180 276 360 297 Q560 316 760 291 Q980 272 1200 294 L1200 420 L0 420Z" fill="'+water+'"/><path d="M0 335 Q180 320 360 338 T760 335 T1200 330 M0 374 Q190 360 380 378 T760 372 T1200 370" fill="none" stroke="#d6e2df" stroke-width="3" opacity=".48"/>':"";
  let groundMarkup="";
  if(isUrban){
-  groundMarkup='<path d="M0 342 Q300 333 600 343 Q900 351 1200 338 L1200 420 L0 420Z" fill="'+(isNight?"#829093":"#b5bebd")+'"/><path d="M0 366 H1200 M0 405 H1200" stroke="#e0e3dc" stroke-width="4" opacity=".65"/><path d="M0 386 H1200" stroke="#8c9999" stroke-width="5" stroke-dasharray="28 18" opacity=".58"/>';
+  groundMarkup='<path d="M0 350 Q300 350 600 350 Q900 350 1200 350 L1200 420 L0 420Z" fill="'+(isNight?"#829093":"#b5bebd")+'"/><path d="M0 366 H1200 M0 405 H1200" stroke="#e0e3dc" stroke-width="4" opacity=".65"/><path d="M0 386 H1200" stroke="#8c9999" stroke-width="5" stroke-dasharray="28 18" opacity=".58"/>';
  }else if(terrain==="terrain-plain"){
   groundMarkup='<path d="M0 350 Q240 330 480 352 Q760 374 1200 344 L1200 420 L0 420Z" fill="'+field+'"/><path d="M0 370 L1200 395 M0 402 L1200 370 M220 350 L180 420 M560 352 L600 420 M920 352 L980 420" stroke="#d4d0b6" stroke-width="4" opacity=".58"/><path d="M0 388 Q300 366 600 390 T1200 382" fill="none" stroke="'+tree+'" stroke-width="3" opacity=".38"/>';
  }else if(terrain==="terrain-mountain"){

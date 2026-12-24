@@ -13,8 +13,8 @@
   <link rel="icon" type="image/png" sizes="432x432" href="./assets/icons/tabisuru-icon.png">
   <link rel="apple-touch-icon" href="./assets/icons/tabisuru-icon.png">
   <title>旅する47 | TABISURU 47</title>
-  <link rel="stylesheet" href="style.css?v=20261224-102">
-  <script src="script.js?v=20261224-102" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261224-103">
+  <script src="script.js?v=20261224-103" defer></script>
   <script src="score-attack.js?v=20261222-010" defer></script>
   <script>
     if ("serviceWorker" in navigator) {
@@ -49,19 +49,7 @@
   <main id="app" class="app-shell">
     <section class="title-screen" id="title-screen" aria-label="タイトル画面">
       <div class="scenery" aria-hidden="true">
-        <svg class="title-landscape" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-          <defs><linearGradient id="title-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#91bfd0"/><stop offset=".62" stop-color="#e4d9bd"/><stop offset="1" stop-color="#d1c8ae"/></linearGradient></defs>
-          <rect width="1440" height="900" fill="url(#title-sky)"/>
-          <circle cx="1110" cy="180" r="64" fill="#f7e6b9" opacity=".9"/>
-          <path d="M0 570 L190 340 340 510 520 270 730 560 930 355 1110 520 1290 330 1440 515V900H0Z" fill="#819b92"/>
-          <path d="M0 650 Q180 560 360 640 T720 625 T1080 630 T1440 600V900H0Z" fill="#78927c"/>
-          <path d="M0 700 Q220 640 450 700 T900 680 T1440 670V900H0Z" fill="#9eae89"/>
-          <g fill="#d7c9ae" stroke="#8c8979" stroke-width="5"><path d="M160 630V510h90v120z M150 510l55-52 55 52z M280 660V550h100v110z M270 550l60-48 60 48z M1050 650V500h110v150z M1040 500l65-55 65 55z"/></g>
-          <g fill="#56705e"><path d="M0 710l45-110 45 110z M80 725l50-135 50 135z M1260 710l55-130 55 130z M1350 735l45-115 45 115z"/></g>
-          <path d="M0 790 Q360 750 720 790 T1440 770V900H0Z" fill="#647d70"/>
-          <g stroke="#4d5555" stroke-width="10" fill="none"><path d="M0 835H1440 M0 875H1440"/></g>
-          <g stroke="#c8c4b7" stroke-width="7"><path d="M30 825v60 M110 825v60 M190 825v60 M270 825v60 M350 825v60 M430 825v60 M510 825v60 M590 825v60 M670 825v60 M750 825v60 M830 825v60 M910 825v60 M990 825v60 M1070 825v60 M1150 825v60 M1230 825v60 M1310 825v60 M1390 825v60"/></g>
-        </svg>
+        <img class="title-landscape" id="title-background-image" src="assets/backgrounds/spring.jpg" alt="" fetchpriority="high">
       </div>
       <button class="icon-button settings-button" id="settings-open" type="button" aria-label="設定">
         <svg class="settings-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 2.8h4l.6 2.3a7.7 7.7 0 0 1 1.8.8l2.2-.9 2 3.5-1.7 1.7a7.7 7.7 0 0 1 0 2l1.7 1.7-2 3.5-2.2-.9a7.7 7.7 0 0 1-1.8.8l-.6 2.3h-4l-.6-2.3a7.7 7.7 0 0 1-1.8-.8l-2.2.9-2-3.5 1.7-1.7a7.7 7.7 0 0 1 0-2L3.4 8.5l2-3.5 2.2.9a7.7 7.7 0 0 1 1.8-.8z"/><circle cx="12" cy="11.2" r="3"/></svg>
@@ -124,7 +112,7 @@
           <h3 data-i18n="appInfo">アプリ情報</h3>
           <div class="app-version-row">
             <span data-i18n="version">バージョン</span>
-            <strong id="app-version">v1.3.49</strong>
+            <strong id="app-version">v1.3.50</strong>
           </div>
           <p class="setting-note"><span data-i18n="lastUpdated">最終更新</span>：2026.12.24</p>
         </section>

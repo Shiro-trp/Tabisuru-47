@@ -2748,7 +2748,7 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 
 
 
-/* HUB BACKGROUND SYSTEM v1.3.49
+/* HUB BACKGROUND SYSTEM v1.3.50
    Single source of truth: SVG markup supplies scenery; CSS only controls layout.
    Visual hierarchy: bright atmosphere -> terrain -> local silhouette -> transport foreground.
 */
