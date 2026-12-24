@@ -1,4 +1,4 @@
-# v1.3.28
+# v1.3.29\n- Replace station scenery CSS shapes with deterministic, per-hub responsive SVG illustrations so the scene changes with each destination and scales consistently across devices.\n- Replace travel loading emoji with inline SVG icons for map, timetable, and transport.\n\n# v1.3.28
 - Restore station background card proportions to 300px desktop / 260px mobile minimum height.
 - Restore layered mountain silhouettes and foreground platform/track; remove the flattened fixed-height composition.
 
