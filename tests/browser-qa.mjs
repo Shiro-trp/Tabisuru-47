@@ -106,6 +106,32 @@ async function runSession(browser, config) {
   }
 
   try {
+    await step("雨・雪の不均一な降り方", async () => {
+      const result = await page.evaluate(() => {
+        const scene = document.createElement("div");
+        const weather = document.createElement("div");
+        weather.className = "hub-illustration-weather";
+        scene.append(weather);
+        document.body.append(scene);
+        const cases = ["rain","heavyRain","snow","heavySnow"];
+        const styles = cases.map(kind => {
+          scene.className = "hub-scene-illustrated";
+          scene.dataset.weather = kind;
+          const style = getComputedStyle(weather);
+          return {kind, images: style.backgroundImage, size: style.backgroundSize, animation: style.animationName, duration: style.animationDuration, opacity: style.opacity};
+        });
+        scene.remove();
+        return styles;
+      });
+      if (result.some(item => item.images === "none" || item.animation === "none")) {
+        throw new Error("雨雪の複数レイヤーまたは動きが不足しています: " + JSON.stringify(result));
+      }
+      if (result[0].duration === result[1].duration || result[2].duration === result[3].duration ||
+          Number(result[0].opacity) >= Number(result[1].opacity) || Number(result[2].opacity) >= Number(result[3].opacity)) {
+        throw new Error("通常と強い雨雪の密度・速度に差がありません");
+      }
+    });
+
     await step("時間帯別背景の光演出", async () => {
       const result = await page.evaluate(() => {
         const scene = document.createElement("div");
