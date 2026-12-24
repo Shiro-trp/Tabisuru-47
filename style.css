@@ -3814,3 +3814,45 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 .station-hero.station-hero-fixed .hub-scene-image.time-night::after{
   background:linear-gradient(180deg,rgba(8,20,44,.48),rgba(13,27,47,.58));
 }
+
+
+/* v1.3.34 — finish shared scenery-group coverage with verified assets. */
+.station-hero.station-hero-fixed .hub-scene-image.background-group-port,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-hakodate,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-coastal-town,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-yokohama,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-amanohashidate,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-miyajima{
+ background-image:url("./assets/backgrounds/hub-coastal-lighthouse.webp");
+ background-size:cover;background-position:center 54%;
+}
+.station-hero.station-hero-fixed .hub-scene-image.background-group-rice-country,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-niigata,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-nagaoka{
+ background-image:url("./assets/backgrounds/hub-rice-fields.webp");
+ background-size:cover;background-position:center 58%;
+}
+.station-hero.station-hero-fixed .hub-scene-image.background-group-rural,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-mountain-village,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-kusatsu-onsen{
+ background-image:url("./assets/backgrounds/hub-rural-valley.webp");
+ background-size:cover;background-position:center 54%;
+}
+.station-hero.station-hero-fixed .hub-scene-image.background-group-airport{
+ background-position:center 46%;
+ filter:saturate(.82) contrast(1.06);
+}
+.station-hero.station-hero-fixed .hub-scene-image.background-group-tokyo-metropolitan,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-urban,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-sapporo,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-yokohama{
+ background-position:center 52%;
+}
+.station-hero.station-hero-fixed .hub-scene-image.background-group-fuji-view{
+ background-position:center 56%;
+}
+.station-hero.station-hero-fixed .hub-scene-image.background-group-kyoto,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-castle-town,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-matsumoto{
+ background-position:center 56%;
+}
