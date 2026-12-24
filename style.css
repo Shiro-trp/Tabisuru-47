@@ -2857,3 +2857,64 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 .hub-scene-illustrated .hub-illustration-atmosphere{z-index:2}
 .hub-scene-illustrated .hub-illustration-weather{z-index:3}
 .hub-scene-illustrated .hub-illustration-rail{z-index:4}
+
+
+/* 時刻に連動する拠点背景の光。季節・天候レイヤーの上に重ねて自然に切り替える。 */
+.hub-scene-illustrated .hub-illustration-art,
+.hub-scene-illustrated .hub-illustration-atmosphere{
+  transition:filter 1.4s ease,background 1.4s ease,opacity 1.4s ease;
+}
+.hub-scene-illustrated.time-dawn .hub-illustration-atmosphere{
+  background:linear-gradient(180deg,rgba(244,166,125,.38),rgba(255,211,174,.18) 48%,rgba(89,92,112,.12) 100%);
+}
+.hub-scene-illustrated.time-morning .hub-illustration-atmosphere{
+  background:linear-gradient(180deg,rgba(255,211,153,.20),rgba(255,239,210,.07) 48%,rgba(34,57,63,.04) 100%);
+}
+.hub-scene-illustrated.time-day .hub-illustration-atmosphere{
+  background:linear-gradient(180deg,rgba(167,213,238,.035),rgba(255,255,255,0) 58%,rgba(28,50,48,.055));
+}
+.hub-scene-illustrated.time-evening .hub-illustration-atmosphere{
+  background:linear-gradient(180deg,rgba(240,151,111,.30),rgba(246,184,135,.18) 52%,rgba(76,65,82,.18) 100%);
+}
+.hub-scene-illustrated.time-dusk .hub-illustration-atmosphere{
+  background:linear-gradient(180deg,rgba(78,83,124,.34),rgba(190,116,112,.22) 58%,rgba(26,37,61,.30) 100%);
+}
+.hub-scene-illustrated.time-night .hub-illustration-art{
+  filter:brightness(.46) saturate(.72) hue-rotate(8deg);
+}
+.hub-scene-illustrated.time-night .hub-illustration-atmosphere{
+  background:linear-gradient(180deg,rgba(10,22,48,.48),rgba(14,28,54,.30) 54%,rgba(5,14,31,.58) 100%);
+}
+.hub-scene-illustrated.time-night[data-weather="rain"] .hub-illustration-art,
+.hub-scene-illustrated.time-night[data-weather="heavyRain"] .hub-illustration-art{
+  filter:brightness(.34) saturate(.58) hue-rotate(8deg);
+}
+/* 都市部だけに控えめな窓明かりを加える。田園・山間・自然景観には適用しない。 */
+.hub-scene-illustrated.time-night[data-art-family*="major-city"] .hub-illustration-art::after,
+.hub-scene-illustrated.time-night[data-art-family*="regional-city"] .hub-illustration-art::after{
+  content:"";
+  position:absolute;
+  inset:18% 0 12%;
+  pointer-events:none;
+  background-image:
+    radial-gradient(circle,rgba(255,211,137,.82) 0 1.2px,transparent 2px),
+    radial-gradient(circle,rgba(255,226,169,.68) 0 1px,transparent 1.8px);
+  background-size:67px 53px,91px 71px;
+  background-position:12px 9px,38px 26px;
+  opacity:.24;
+  mix-blend-mode:screen;
+  mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 78%,transparent 100%);
+}
+.hub-scene-illustrated.time-night[data-art-family*="port"] .hub-illustration-art::after,
+.hub-scene-illustrated.time-night[data-art-family*="airport"] .hub-illustration-art::after{
+  content:"";
+  position:absolute;
+  inset:45% 0 10%;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 50% 85%,rgba(255,205,126,.20),transparent 58%);
+  opacity:.8;
+}
+@media(prefers-reduced-motion:reduce){
+  .hub-scene-illustrated .hub-illustration-art,
+  .hub-scene-illustrated .hub-illustration-atmosphere{transition:none}
+}
