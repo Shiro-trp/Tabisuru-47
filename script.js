@@ -2316,8 +2316,8 @@ function getHubScenerySvg(station){
   if(coast)scenery+='<path d="M0 302Q240 288 470 305T900 294T1200 300V420H0Z" fill="#5596a5"/>';
   if(tokyo)scenery+='<path d="M1015 292 1030 225 1040 125 1050 225 1065 292Z" fill="#d9d5c3" stroke="#8d7765" stroke-width="4"/>';
   if(osaka)scenery+='<g><path d="M1005 292v-42h18v-22h44v22h18v42Z" fill="#e8e2d1" stroke="#59656a" stroke-width="3"/><path d="M1018 250l27 -18 27 18M1025 228l20 -17 20 17" fill="none" stroke="#59656a" stroke-width="4"/></g>';
-  if(cls.includes("landmark-nagaoka"))scenery+='<g fill="none" stroke="#e7c18a" stroke-width="4"><circle cx="1010" cy="135" r="34"/><circle cx="1080" cy="180" r="22"/></g>';
-  if(cls.includes("landmark-matsumoto"))scenery+='<path d="M930 300v-65h24v-22h38v22h24v65z" fill="#eee9d8" stroke="#293f48" stroke-width="5"/>';
+  if(landmark==="landmark-nagaoka")scenery+='<g fill="none" stroke="#e7c18a" stroke-width="4"><circle cx="1010" cy="135" r="34"/><circle cx="1080" cy="180" r="22"/></g>';
+  if(landmark==="landmark-matsumoto")scenery+='<path d="M930 300v-65h24v-22h38v22h24v65z" fill="#eee9d8" stroke="#293f48" stroke-width="5"/>';
  }else if(mountain){
   scenery+='<path d="M0 305 135 175 245 265 390 78 555 255 710 125 880 275 1030 150 1200 285V420H0Z" fill="'+(season==="冬"?"#9caeb2":"#829d8d")+'"/>';
   scenery+='<path d="M0 345 190 230 345 330 545 190 720 340 900 230 1080 330 1200 280V420H0Z" fill="'+(season==="冬"?"#d6dddd":"#617f70")+'"/>';
