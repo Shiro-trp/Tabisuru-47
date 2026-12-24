@@ -2587,7 +2587,7 @@ function distanceKm(a,b) {
 }
 function serviceMode(service) {
   if(service.mode)return service.mode;
-  const route=transportRoutes.find(item=>item.id===service.routeId);
+  const route=getTransportRouteById(service.routeId);
   return route?.type||"rail";
 }
 function getTransferBufferMinutes(node,incomingService,outgoingService) {
@@ -4080,7 +4080,7 @@ function getAvailableRouteGroups() {
   let cursor=demoGame.minutes;
   for(let count=0;count<2;count++){
    let next=getNextDeparture(service,fromIndex,cursor,serviceDayEnd);if(!next)break;
-   for(let attempt=0;attempt<20;attempt++){
+   for(let attempt=0;attempt<6;attempt++){
     const conflict=occupied.find(item=>Math.abs(item.departure-next.departure)<3);
     if(!conflict)break;
     cursor=conflict.departure+3;
@@ -4133,12 +4133,13 @@ function isBoardingChoiceMatch(service,choice){
 }
 function getStationTransportChoices(){
  const n=getCurrentNode();if(!n)return [];
- const services=getTimetableServicesForNode(n.id),now=demoGame.minutes,all=getTimetableServices();
+ // The category screen only needs to know whether a route serves this station.
+ // Do not calculate disruptions or scan future departures for every service here.
+ const services=getTimetableServicesForNode(n.id);
  const available=choice=>services.some(service=>{
   if(!isBoardingChoiceMatch(service,choice))return false;
-  const from=service.stops.indexOf(n.id);if(from<0||from>=service.stops.length-1)return false;
-  const end=getTransportServiceDisplayEnd(n,all,service);
-  return !!getNextDeparture(service,from,now,end)||getServiceDisruption(service)?.status==="suspended";
+  const stops=service.stops||[],from=stops.indexOf(n.id);
+  return from>=0&&from<stops.length-1;
  });
  const choices=[
   {id:"rail",label:"在来線",description:"普通・快速など",icon:"train"},
@@ -4163,12 +4164,10 @@ function renderBoardingScreen(selectedMode=null,availableChoices=null){
   return;
  }
  if(selectedMode==="shinkansen"){
-  const station=getCurrentNode(),services=getTimetableServicesForNode(station.id),all=getTimetableServices();
+  const station=getCurrentNode(),services=getTimetableServicesForNode(station.id);
   const availableNames=[...new Set(services.filter(service=>{
    if(serviceMode(service)!=="shinkansen")return false;
-   const from=service.stops.indexOf(station.id);if(from<0||from>=service.stops.length-1)return false;
-   const end=getTransportServiceDisplayEnd(station,all,service);
-   return !!getNextDeparture(service,from,demoGame.minutes,end)||getServiceDisruption(service)?.status==="suspended";
+   const from=service.stops.indexOf(station.id);return from>=0&&from<service.stops.length-1;
   }).map(service=>String(service.displayName||service.name||"新幹線")))].sort((a,b)=>a.localeCompare(b,"ja"));
   if(availableNames.length===1){
    renderBoardingScreen("shinkansen-service:"+encodeURIComponent(availableNames[0]),choices);
@@ -4180,20 +4179,20 @@ function renderBoardingScreen(selectedMode=null,availableChoices=null){
   document.getElementById("boarding-return-types")?.addEventListener("click",()=>renderBoardingScreen());
   return;
  }
- const current=getCurrentNode(),allServices=getTimetableServices();
+ const current=getCurrentNode(),stationServices=getTimetableServicesForNode(current.id);
  const groups=new Map(),journeys=[],boardingOccupancy=new Map();
- getTimetableServicesForNode(current.id).filter(service=>isBoardingChoiceMatch(service,selectedMode)).sort((a,b)=>serviceIntervalMinutes(a,Math.max(0,a.stops.indexOf(current.id)))-serviceIntervalMinutes(b,Math.max(0,b.stops.indexOf(current.id)))).forEach(service=>{
+ stationServices.filter(service=>isBoardingChoiceMatch(service,selectedMode)).sort((a,b)=>serviceIntervalMinutes(a,Math.max(0,a.stops.indexOf(current.id)))-serviceIntervalMinutes(b,Math.max(0,b.stops.indexOf(current.id)))).forEach(service=>{
   const fromIndex=service.stops.indexOf(current.id);
   if(fromIndex<0||fromIndex>=service.stops.length-1)return;
   const route=transportRoutes.find(item=>item.id===service.routeId);
   const trainType=selectedMode==="limited-express"?(service.displayName||service.name):"";
   const groupKey=String(service.routeId||service.id)+":"+serviceDirection(service)+":"+trainType;
-  const disruption=getServiceDisruption(service),serviceDayEnd=getTransportServiceDisplayEnd(current,allServices,service);
+  const disruption=getServiceDisruption(service),serviceDayEnd=getTransportServiceDisplayEnd(current,stationServices,service);
   if(!groups.has(groupKey))groups.set(groupKey,{key:groupKey,name:route?.name||service.name,direction:serviceDirection(service),trainType,disruption,items:[]});
   let cursor=demoGame.minutes;
   const occupancyKey=String(service.routeId||service.id)+":"+serviceDirection(service);
   if(!boardingOccupancy.has(occupancyKey))boardingOccupancy.set(occupancyKey,[]);
-  for(let count=0;count<3;count++){
+  for(let count=0;count<2;count++){
    let next=getNextDeparture(service,fromIndex,cursor,serviceDayEnd);
    if(!next)break;
    for(let attempt=0;attempt<20;attempt++){
