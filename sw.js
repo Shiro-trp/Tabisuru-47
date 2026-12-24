@@ -1,11 +1,11 @@
-const CACHE_NAME = "tabisuru47-shell-v435";
+const CACHE_NAME = "tabisuru47-shell-v436";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./style.css",
   "./script.js",
   "./data/passes.json",
-  "./data/transport-nodes.json",
+  "./data/transport-nodes.json",\n  "./data/backgrounds/coverage.json",\n  "./data/backgrounds/manifest.json",
   "./data/transport-services.json",
   "./score-attack.js",
   "./manifest.json",
