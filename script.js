@@ -3632,7 +3632,8 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
    result={status:"suspended",delayMinutes:0,region,weather:weather.condition,cause:weather.warningLabel,routeId:routeKey,affectedSegmentKeys};
   }
   else result={status:"delayed",delayMinutes:10+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|delay")%5)*10,region,weather:weather.condition,cause:weather.warningLabel,routeId:routeKey};
- }else{
+ }else if(mode==="rail"){
+  // Conventional rail incidents: railway-only causes belong exclusively to rail services.
   const roll=stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|incident")%100;
   if(roll<2.2){
    const cause=["車両故障","信号設備点検"][stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|cause")%2];
@@ -3640,6 +3641,22 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
   }else if(roll<6.5){
    const cause=["車両点検","人身事故","信号確認"][stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|cause")%3];
    result={status:"delayed",delayMinutes:10+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|delay")%4)*10,region,weather:weather.condition,cause,routeId:routeKey};
+  }
+ }else if(mode==="bus"){
+  // Bus services are affected by road traffic and road conditions, never railway incidents.
+  const roll=stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|bus-incident")%100;
+  if(roll<1.2){
+   const cause=["交通事故による道路規制","道路の通行止め"][stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|bus-cause")%2];
+   result={status:"suspended",delayMinutes:0,region,weather:weather.condition,cause,routeId:routeKey,temporary:true,recoveryAt:540+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|bus-recovery")%600)};
+  }else if(roll<9){
+   const cause=["道路渋滞","交通事故","車両故障","道路工事"][stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|bus-cause")%4];
+   result={status:"delayed",delayMinutes:10+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|bus-delay")%5)*10,region,weather:weather.condition,cause,routeId:routeKey};
+  }
+ }else{
+  // Safe generic fallback for any future non-rail transport mode.
+  const roll=stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|other-incident")%100;
+  if(roll<2){
+   result={status:"delayed",delayMinutes:10+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|other-delay")%4)*10,region,weather:weather.condition,cause:"運行設備の点検",routeId:routeKey};
   }
  }
  if(mode==="rail"&&stops.length>1&&result&&!Array.isArray(result.affectedSegmentKeys)){
