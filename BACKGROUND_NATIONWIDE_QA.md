@@ -1,38 +1,25 @@
-# 全国600拠点 背景割当・品質確認記録
+# 全国600拠点 背景登録・品質確認
 
 更新日: 2026-12-24
 
-## 実装済み
-- 交通拠点データ600件と背景カバレッジ600件をIDで照合。
-- 600件すべてに実行時の背景ファミリーを割当。
-- 都市規模、地形、駅・港・空港の種別に応じた既存シーン描画を適用。
-- 描画DOMに拠点ID・背景ファミリー・地形を記録し、検査しやすくした。
-- 背景ファミリーを直接参照し、山間・島しょ・海岸の景観分岐を補強。
-- キャッシュバージョン更新。
+## 登録状況
+- 交通拠点600件に対し、ID単位の手続き型背景定義600件を登録。
+- 地域・拠点種別・地形・都市規模・背景ファミリーを各拠点に保持。
+- 個別制作の背景イラスト画像は0件。手続き型背景登録と画像登録は区別する。
 
-## 自動品質チェック
-- 交通拠点: 600
-- 背景割当: 600
-- 未割当・不明ファミリー・拠点種別の重大不整合・座標欠落: 0
-- 背景ファミリー別件数:
-  - major-city-urban-fabric: 50
-  - regional-town-or-landscape: 7
-  - regional-city-urban-fabric: 288
-  - rural-station-landscape: 61
-  - mountain-valley-settlement: 75
-  - island-landscape: 9
-  - airport-terminal-and-runway: 16
-  - coastal-ferry-harbor: 50
-  - coastal-tourism-area: 14
-  - mountain-tourism-area: 8
-  - island-ferry-harbor: 16
-  - coastal-town: 6
+## 今回の分類修正
+都市規模の誤判定、都市部駅への田園背景、平野都市への山間背景などを中心に35件の拠点分類を補正。
+- 背景ファミリー: {"major-city-urban-fabric":44,"regional-town-or-landscape":10,"regional-city-urban-fabric":313,"rural-station-landscape":54,"mountain-valley-settlement":56,"island-landscape":9,"airport-terminal-and-runway":16,"coastal-ferry-harbor":50,"coastal-tourism-area":14,"mountain-tourism-area":8,"island-ferry-harbor":16,"coastal-town":10}
 
-## 未完了・正直な制約
-- 個別の背景イラスト画像は600件中0件登録。現在は拠点ごとにID・分類を使い分ける手続き型SVG背景が表示される。
-- 全600拠点の実機スクリーンショットを並べた目視品質確認は未実施。
-- 地形・都市規模の分類は自動プリフライトを通過したが、現地画像との照合を全件行ったものではない。
-- 未確認ランドマークは誤用を避けるため描画していない。
+## 自動チェック
+- ノード数: 600
+- 背景定義: 600
+- 重複ID・未割当ID・不明ファミリー: 0
+- JavaScript構文チェック: 合格
 
-## 次の品質確認
-地域×拠点種別で表示画像を採取し、都市密度・海岸線・山並み・島しょ・交通施設の見え方を比較する。誤分類を修正後、主要拠点から個別イラスト制作・登録へ移行する。
+## 未完了
+- 個別イラスト画像600件の制作・登録。
+- 実ブラウザでの全600拠点のスクリーンショット取得・目視比較。
+- ランドマークの現地資料との照合。
+
+これらを完了するまでは、完成版のバージョン番号を更新しない。
