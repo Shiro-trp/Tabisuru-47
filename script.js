@@ -2403,7 +2403,7 @@ function getHubCoverageSceneryClass(station,fallbackClass){
  const urbanClass=scale==="large"?"scenery-urban-large":
   scale==="medium"?"scenery-urban-medium":
   ["small","small-to-medium"].includes(scale)?"scenery-urban-small":"scenery-rural";
- const terrainFamily=entry.artFamily||"";
+ const terrainFamily=String(entry.artFamily||"")+" "+String(entry.terrain||"");
  const terrainClass=/island/.test(terrainFamily)?"terrain-island":
   /mountain|valley/.test(terrainFamily)?"terrain-mountain":
   /coast|harbor/.test(terrainFamily)?"terrain-coast":
@@ -2448,8 +2448,8 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
  const artFamily=coverageEntry?.artFamily||"legacy-fallback";
  const terrain=(cls.match(/terrain-[a-z-]+/)||[])[0]||"terrain-rolling";
  const isIsland=terrain==="terrain-island"||/island/.test(artFamily);
- const isMountainScene=/mountain|valley/.test(artFamily);
- const isCoastalTown=/coastal-town|coastal-tourism/.test(artFamily);
+ const isMountainScene=/mountain|valley/.test(artFamily+" "+String(coverageEntry?.terrain||""));
+ const isCoastalTown=/coastal-town|coastal-tourism/.test(artFamily+" "+String(coverageEntry?.terrain||""));
  const isIslandScene=/island/.test(artFamily);
  const isCoast=terrain==="terrain-coast"||isIsland||isPort||isCoastalTown||["amanohashidate","miyajima","coastal-town"].includes(group);
  const urbanLarge=cls.includes("scenery-urban-large"),urbanMedium=cls.includes("scenery-urban-medium"),urbanSmall=cls.includes("scenery-urban-small");
