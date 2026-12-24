@@ -219,6 +219,7 @@ async function runSession(browser, config) {
           const families = new Set();
           const ruralVariants = new Set();
           const sceneAssets = new Set();
+          const portGroundAudit = { portCount: 0, missingQuays: [], missingBuildings: [], floatingBuildingBases: [] };
           for (const entry of entries) {
             const node = nodeById.get(entry.nodeId);
             if (!node) { missingNodes.push(entry.nodeId); continue; }
@@ -226,6 +227,16 @@ async function runSession(browser, config) {
             wrapper.innerHTML = getHubSceneryMarkup(node, "sunny");
             const scene = wrapper.querySelector(".hub-scene-illustrated, .hub-scene-new");
             if (!scene) { missingScenes.push(entry.nodeId); continue; }
+            if (entry.hubType === "port") {
+              portGroundAudit.portCount++;
+              const quay = wrapper.querySelector("[data-port-ground-contact]");
+              if (!quay) portGroundAudit.missingQuays.push(entry.nodeId);
+              const portBuildings = Array.from(wrapper.querySelectorAll("[data-port-building]"));
+              if (portBuildings.length < 5) portGroundAudit.missingBuildings.push({ id: entry.nodeId, count: portBuildings.length });
+              if (portBuildings.some(building => Number(building.dataset.baseY) !== 318)) {
+                portGroundAudit.floatingBuildingBases.push(entry.nodeId);
+              }
+            }
             families.add(scene.dataset.artFamily || "");
             if (scene.dataset.ruralVariant !== undefined && scene.dataset.ruralVariant !== "") ruralVariants.add(scene.dataset.ruralVariant);
             if (scene.dataset.backgroundAsset) sceneAssets.add(scene.dataset.backgroundAsset);
@@ -263,13 +274,16 @@ async function runSession(browser, config) {
             ruralVariantCount: ruralVariants.size,
             missingLandmarkMappings,
             missingLandmarkArtwork,
-            missingAssets
+            missingAssets,
+            portGroundAudit
           };
         });
         sessionReport.backgroundAudit = audit;
         if (audit.hubCount !== 600 || audit.missingNodes.length || audit.missingScenes.length ||
             audit.familyMismatches.length || audit.missingLandmarkMappings.length ||
-            audit.missingLandmarkArtwork.length || audit.missingAssets.length || audit.ruralVariantCount < 4) {
+            audit.missingLandmarkArtwork.length || audit.missingAssets.length || audit.ruralVariantCount < 4 ||
+            audit.portGroundAudit.portCount !== 66 || audit.portGroundAudit.missingQuays.length ||
+            audit.portGroundAudit.missingBuildings.length || audit.portGroundAudit.floatingBuildingBases.length) {
           throw new Error("全国背景監査に不一致があります: " + JSON.stringify(audit));
         }
       });
