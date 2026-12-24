@@ -2157,7 +2157,7 @@ function renderStationScreen(){
  $("#open-passes").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady,passCatalogReady]).then(renderPassShop));
  $("#open-timetable").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderDetailedTimetable));
  $("#open-transfer-guide")?.addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderTransferGuide));
- $("#open-map").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderTransportMapHome));$("#open-national-weather-hero")?.addEventListener("click",renderNationalWeather);$("#open-national-weather-name")?.addEventListener("click",()=>renderNationalWeather());
+ $("#open-map").addEventListener("click",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderTransportMapHome));$("#open-national-weather-hero")?.addEventListener("click",()=>{weatherForecastOffset=0;renderNationalWeather();});$("#open-national-weather-name")?.addEventListener("click",()=>{weatherForecastOffset=0;renderNationalWeather();});
  $("#go-town").addEventListener("click",renderTownScreen);$("#open-mission").addEventListener("click",renderMissionPanel);
  $("#call-taxi").addEventListener("click",renderTaxiScreen);$("#open-rest").addEventListener("click",()=>renderRestScreen("station"));
  $("#open-souvenir-collection").addEventListener("click",()=>renderSouvenirEncyclopedia(renderStationScreen));
@@ -3523,19 +3523,19 @@ function renderWeatherIslandCard(english=false){
  const areas=["伊豆諸島","小笠原"];
  return '<section class="weather-islands-panel"><strong>'+(english?"Tokyo Islands":"東京都・島嶼部")+'</strong><div class="weather-islands-grid">'+areas.map(area=>{const weather=getWeatherForRegion("東京都::"+area);return '<article class="weather-island-card"><span>'+area+'</span>'+weatherSummaryMarkup(weather,english)+'</article>';}).join("")+'</div></section>';
 }
-function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",mode="prefecture"){
+function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",mode="prefecture",forecastDateKey=addDateDays(gameDateKey(),weatherForecastOffset)){
  if(!map||!wrapper)return;
  wrapper.querySelector(".weather-prefecture-cards")?.remove();
  const layer=document.createElement("div");layer.className="weather-prefecture-cards";wrapper.appendChild(layer);
  const lines=document.createElementNS("http://www.w3.org/2000/svg","svg");lines.setAttribute("class","weather-callout-lines");lines.setAttribute("aria-hidden","true");layer.appendChild(lines);
  const entries=[],findNode=(pref,city)=>transportNodes.find(n=>n.prefecture===pref&&Number.isFinite(Number(n.lon))&&Number.isFinite(Number(n.lat))&&(String(n.city||"").includes(city)||String(n.name||"").includes(city)));
  if(mode==="national"){
-  WEATHER_REGION_PREFECTURES.forEach(region=>{const [city,label]=region.cities[0]||[],pref=region.prefectures.find(p=>findNode(p,city))||region.prefectures[0],node=findNode(pref,city)||transportNodes.find(n=>n.prefecture===pref&&Number.isFinite(Number(n.lon))&&Number.isFinite(Number(n.lat))),point=node&&transportMapPoint(map,node,true);if(!point)return;const area=getWeatherAreaForNode(node);entries.push({label:region.name,city:label||city||pref,weather:getWeatherForRegion(area.key,addDateDays(gameDateKey(),weatherForecastOffset),demoGame.minutes,node),point,region:region.name});});
+  WEATHER_REGION_PREFECTURES.forEach(region=>{const [city,label]=region.cities[0]||[],pref=region.prefectures.find(p=>findNode(p,city))||region.prefectures[0],node=findNode(pref,city)||transportNodes.find(n=>n.prefecture===pref&&Number.isFinite(Number(n.lon))&&Number.isFinite(Number(n.lat))),point=node&&transportMapPoint(map,node,true);if(!point)return;const area=getWeatherAreaForNode(node);entries.push({label:region.name,city:label||city||pref,weather:getWeatherForRegion(area.key,forecastDateKey,demoGame.minutes,node),point,region:region.name});});
  }else if(mode==="prefecture"){
   const pref=(prefectures||[])[0];if(!pref)return;
-  getWeatherHubsForPrefecture(pref).forEach(hub=>{const point=transportMapPoint(map,hub.node,true);if(!point)return;entries.push({label:hub.name,city:hub.name,weather:getWeatherForRegion(hub.area.key,addDateDays(gameDateKey(),weatherForecastOffset),demoGame.minutes,hub.node),point});});
+  getWeatherHubsForPrefecture(pref).forEach(hub=>{const point=transportMapPoint(map,hub.node,true);if(!point)return;entries.push({label:hub.name,city:hub.name,weather:getWeatherForRegion(hub.area.key,forecastDateKey,demoGame.minutes,hub.node),point});});
  }else{
-  (prefectures||[...new Set(transportNodes.map(n=>n.prefecture))]).forEach(pref=>{const capital=WEATHER_PREFECTURE_CAPITALS[pref]||pref,node=findNode(pref,capital)||transportNodes.find(n=>n.prefecture===pref&&Number.isFinite(Number(n.lon))&&Number.isFinite(Number(n.lat))),point=node&&transportMapPoint(map,node,true);if(!point)return;const area=pref==="東京都"?{key:"東京都::23区"}:getWeatherAreaForNode(node);entries.push({label:pref.replace(/[都道府県]$/,""),city:capital.replace(/市|区$/,""),weather:getWeatherForRegion(area.key,addDateDays(gameDateKey(),weatherForecastOffset)),point,pref});});
+  (prefectures||[...new Set(transportNodes.map(n=>n.prefecture))]).forEach(pref=>{const capital=WEATHER_PREFECTURE_CAPITALS[pref]||pref,node=findNode(pref,capital)||transportNodes.find(n=>n.prefecture===pref&&Number.isFinite(Number(n.lon))&&Number.isFinite(Number(n.lat))),point=node&&transportMapPoint(map,node,true);if(!point)return;const area=pref==="東京都"?{key:"東京都::23区"}:getWeatherAreaForNode(node);entries.push({label:pref.replace(/[都道府県]$/,""),city:capital.replace(/市|区$/,""),weather:getWeatherForRegion(area.key,forecastDateKey),point,pref});});
  }
  entries.forEach(entry=>{
   const card=document.createElement(mode==="prefecture"?"div":"button");if(mode!=="prefecture"){card.type="button";card.addEventListener("click",e=>{e.stopPropagation();if(entry.region)renderNationalWeather("region",entry.region);else renderNationalWeather("prefecture",selectedRegion,entry.pref);});}
@@ -3650,11 +3650,11 @@ async function renderNationalWeather(level="national",selectedRegion="",selected
  subContent.querySelectorAll("[data-weather-region]").forEach(button=>button.addEventListener("click",()=>renderNationalWeather("region",button.dataset.weatherRegion)));
  subContent.querySelectorAll("[data-weather-prefecture]").forEach(button=>button.addEventListener("click",()=>renderNationalWeather("prefecture",selectedRegion,button.dataset.weatherPrefecture)));
  if(level==="national"){
-  loadPrefectureSvg("weather-japan-map",null,pref=>{const region=WEATHER_REGION_PREFECTURES.find(item=>item.prefectures.includes(pref));if(region)renderNationalWeather("region",region.name);},{zoom:true,zoomOptions:{bounded:true,minScale:.38,maxScale:9,panMargin:.06},onMapReady:map=>placeWeatherPrefectureCards(map,subContent.querySelector(".weather-national-map-wrap"),null,"","national")});
+  loadPrefectureSvg("weather-japan-map",null,pref=>{const region=WEATHER_REGION_PREFECTURES.find(item=>item.prefectures.includes(pref));if(region)renderNationalWeather("region",region.name);},{zoom:true,zoomOptions:{bounded:true,minScale:.38,maxScale:9,panMargin:.06},onMapReady:map=>placeWeatherPrefectureCards(map,subContent.querySelector(".weather-national-map-wrap"),null,"","national",forecastDateKey)});
  }else if(level==="region"&&regionName){
-  loadPrefectureSvg("weather-japan-map",null,pref=>{if(regionName.prefectures.includes(pref))renderNationalWeather("prefecture",selectedRegion,pref);},{zoom:false,prefectures:regionName.prefectures,onMapReady:map=>placeWeatherPrefectureCards(map,subContent.querySelector(".weather-prefecture-map-wrap"),regionName.prefectures,selectedRegion,"region")});
+  loadPrefectureSvg("weather-japan-map",null,pref=>{if(regionName.prefectures.includes(pref))renderNationalWeather("prefecture",selectedRegion,pref);},{zoom:false,prefectures:regionName.prefectures,onMapReady:map=>placeWeatherPrefectureCards(map,subContent.querySelector(".weather-prefecture-map-wrap"),regionName.prefectures,selectedRegion,"region",forecastDateKey)});
  }else if(level==="prefecture"&&selectedPrefecture){
-  loadPrefectureSvg("weather-prefecture-map",selectedPrefecture,null,{zoom:false,onMapReady:map=>placeWeatherPrefectureCards(map,subContent.querySelector(".weather-prefecture-map-wrap--detail"),[selectedPrefecture],selectedRegion,"prefecture")});
+  loadPrefectureSvg("weather-prefecture-map",selectedPrefecture,null,{zoom:false,onMapReady:map=>placeWeatherPrefectureCards(map,subContent.querySelector(".weather-prefecture-map-wrap--detail"),[selectedPrefecture],selectedRegion,"prefecture",forecastDateKey)});
  }
 }
 let transportRouteLookupCache=null,transportNodeLookupCache=null;
