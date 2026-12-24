@@ -3910,7 +3910,7 @@ function getStationTransportChoices(){
 }
 function renderBoardingScreen(selectedMode=null){
  const choices=getStationTransportChoices(),buttons=choices.map(choice=>'<button class="transport-mode-choice '+(selectedMode===choice.id?'is-selected':'')+'" data-transport-mode="'+choice.id+'">'+gameIcon(choice.icon,24)+'<span class="transport-choice-copy"><strong>'+escapeGameText(choice.label)+'</strong><small>'+escapeGameText(choice.description||"")+'</small></span></button>').join("");
- if(!modes.length){
+ if(!choices.length){
   renderGameFrame("公共交通機関に乗る",'<div class="game-panel"><p>本日の公共交通機関はすべて終了しました。</p><p class="muted">翌日の始発便は表示されません。翌朝まで休むか、タクシーなどを利用してください。</p></div>',"駅に戻る",renderStationScreen);
   return;
  }
@@ -3987,7 +3987,7 @@ function renderBoardingScreen(selectedMode=null){
   const loopDirection=first.service.loopDirection;
   const loopDirectionLabel=state.language==="en"?(loopDirection==="外回り"?"Outer loop":"Inner loop"):loopDirection;
   const loopTarget=transportNodes.find(node=>node.id===first.service.stops[from+1]);
-  const directionLabel=group.name+" "+(group.direction==="back"?"上り":"下り");
+  const directionLabel=group.name+" "+(first.service.loopDirection|| (group.direction==="back"?"上り":"下り"));
   const trainName=first.service.displayName||serviceKindLabel(first.service.kind,first.service);
   const waitLabel=state.language==="en"?"Wait for this train · "+first.waitMinutes+" min":"この列車まで待つ（約"+first.waitMinutes+"分）";
   const waitButton=first.waitMinutes>0
