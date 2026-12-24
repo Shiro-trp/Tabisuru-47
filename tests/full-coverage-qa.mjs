@@ -143,6 +143,11 @@ async function locateButton(page, descriptor) {
 }
 
 async function startMode(page, mode) {
+  const startProfile = {
+    free: { season: "winter", preferredIds: ["nagaoka-sta", "niigata-sta"], type: "station" },
+    flag: { season: "summer", preferredIds: ["niigata-port", "ryotsu-port", "tomakomai-port"], type: "port" },
+    score: { season: "autumn", preferredIds: ["new-chitose-airport", "kushiro-airport"], type: "airport" }
+  }[mode];
   await page.goto(BASE_URL, { waitUntil: "domcontentloaded", timeout: 30000 });
   await waitForApp(page);
   await page.locator('[data-mode="' + mode + '"]').click();
@@ -169,15 +174,22 @@ async function startMode(page, mode) {
     if (options.length) await money.selectOption(mode === "free" ? options[0] : options[options.length - 1]);
   }
   if (await difficulty.count()) await difficulty.selectOption("easy");
-  await season.selectOption("spring");
+  await season.selectOption(startProfile.season);
+  setupReport.push({ control: "start-season-selected", value: startProfile.season });
   await page.locator("#common-next").click();
   await page.locator("#start-location-random").waitFor({ state: "visible", timeout: 15000 });
-  await page.evaluate(async () => {
-    const nodes = await transportNodesReady;
-    const preferred = nodes.find(node => node.id === "nagaoka-sta") || nodes.find(node => node.id === "tokyo-sta") || nodes.find(node => ["station", "port", "airport", "destination"].includes(node.type));
+  const startNode = await page.evaluate(async profile => {
+    const [nodes] = await Promise.all([transportNodesReady, transportServicesReady]);
+    const hasService = node => getTimetableServicesForNode(node.id).length > 0;
+    const preferred = nodes.find(node => profile.preferredIds.includes(node.id) && hasService(node)) ||
+      nodes.find(node => node.type === profile.type && hasService(node)) ||
+      nodes.find(node => node.type === profile.type) ||
+      nodes.find(node => ["station", "port", "airport", "destination"].includes(node.type));
     if (!preferred) throw new Error("テスト用の開始地点が見つかりません");
     chooseStartNode(preferred);
-  });
+    return { id: preferred.id, name: preferred.name, type: preferred.type };
+  }, startProfile);
+  setupReport.push({ control: "start-location-selected", value: startNode.id, name: startNode.name, type: startNode.type });
   await page.locator("#mode-next").waitFor({ state: "visible", timeout: 15000 });
   if (mode === "flag") {
     const type = page.locator("#flag-type");
@@ -210,7 +222,7 @@ async function startMode(page, mode) {
       .filter(key => key !== null)
       .map(key => [key, localStorage.getItem(key)])
   ));
-  return { storage: baseline, setupReport };
+  return { storage: baseline, setupReport, startNode, season: startProfile.season };
 }
 
 async function restoreBaseline(page, baseline) {
@@ -619,6 +631,8 @@ async function exploreMode(browser, mode) {
   page.setDefaultTimeout(6000);
   const modeReport = {
     mode,
+    startNode: null,
+    startSeason: null,
     startedAt: new Date().toISOString(),
     controls: [],
     screens: [],
@@ -642,6 +656,8 @@ async function exploreMode(browser, mode) {
     const started = await startMode(page, mode);
     const baseline = started.storage;
     modeReport.setupControls = started.setupReport;
+    modeReport.startNode = started.startNode;
+    modeReport.startSeason = started.season;
     await page.locator("#back-home").click();
     await page.locator("#game-menu-dialog").waitFor({ state: "visible", timeout: 5000 });
     if (mode === "free" && await page.locator("#free-trip-end").isVisible().catch(() => false)) {
