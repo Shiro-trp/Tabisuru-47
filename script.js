@@ -2094,13 +2094,13 @@ function renderHorseRacingScreen(){
 }
 
 function getHubSceneryClass(station){
- const place=[station?.name,station?.city,station?.prefecture].filter(Boolean).join(" ");
+ const place=[station?.name,station?.city,station?.prefecture,...(Array.isArray(station?.nearbyPlaces)?station.nearbyPlaces:[]),...(Array.isArray(station?.spots)?station.spots:[])].filter(Boolean).join(" ");
  const type=String(station?.type||"").toLowerCase();
  if(type==="空港"||type==="airport"||/空港/.test(place))return "scenery-airport";
  if(type==="港"||type==="port"||/港|漁港|海岸|岬|フェリーターミナル|マリーナ/.test(place))return "scenery-rural-coast";
  if(/山間|山岳|山頂|山麓|高原|峠|渓谷|中津川|恵那|馬籠|温泉|白馬|妙高|魚沼|十日町|飯山|高山|飛騨|奥飛騨|箱根|日光|那須|軽井沢|富良野|美瑛|阿蘇|霧島|高千穂|由布|白川|湯沢|津南/.test(place))return "scenery-rural-mountain";
  if(/田園|水田|庄内|酒田|鶴岡|大潟|佐賀平野|越後平野|米どころ|長岡|三条|燕|新潟県|秋田県/.test(place))return "scenery-rural-rice";
- if(/札幌市|青森市|盛岡市|仙台市|秋田市|山形市|福島市|水戸市|宇都宮市|前橋市|さいたま市|千葉市|東京都|横浜市|甲府市|長野市|新潟市|富山市|金沢市|福井市|岐阜市|静岡市|名古屋市|津市|大津市|京都市|大阪市|奈良市|和歌山市|神戸市|鳥取市|松江市|岡山市|広島市|山口市|徳島市|高松市|松山市|高知市|福岡市|佐賀市|長崎市|熊本市|大分市|宮崎市|鹿児島市|那覇市|東京駅|新宿駅|渋谷駅|横浜駅|仙台駅|札幌駅|名古屋駅|京都駅|大阪駅|博多駅/.test(place))return "scenery-urban";
+ if(/(?:市|区)$/.test(String(station?.city||""))||/札幌市|青森市|盛岡市|仙台市|秋田市|山形市|福島市|水戸市|宇都宮市|前橋市|さいたま市|千葉市|東京都|横浜市|甲府市|長野市|新潟市|富山市|金沢市|福井市|岐阜市|静岡市|名古屋市|津市|大津市|京都市|大阪市|奈良市|和歌山市|神戸市|鳥取市|松江市|岡山市|広島市|山口市|徳島市|高松市|松山市|高知市|福岡市|佐賀市|長崎市|熊本市|大分市|宮崎市|鹿児島市|那覇市|東京駅|新宿駅|渋谷駅|横浜駅|仙台駅|札幌駅|名古屋駅|京都駅|大阪駅|博多駅/.test(place))return "scenery-urban";
  return "scenery-rural";
 }
 function getHubLandmarkClass(station) {
@@ -4147,15 +4147,15 @@ function getStationTransportChoices(){
  ];
  return choices.filter(choice=>available(choice.id));
 }
-function renderBoardingScreen(selectedMode=null){
- const choices=getStationTransportChoices(),buttons=choices.map(choice=>'<button class="transport-mode-choice '+(selectedMode===choice.id?'is-selected':'')+'" data-transport-mode="'+choice.id+'">'+gameIcon(choice.icon,24)+'<span class="transport-choice-copy"><strong>'+escapeGameText(choice.label)+'</strong><small>'+escapeGameText(choice.description||"")+'</small></span></button>').join("");
+function renderBoardingScreen(selectedMode=null,availableChoices=null){
+ const choices=availableChoices||getStationTransportChoices(),buttons=choices.map(choice=>'<button class="transport-mode-choice '+(selectedMode===choice.id?'is-selected':'')+'" data-transport-mode="'+choice.id+'">'+gameIcon(choice.icon,24)+'<span class="transport-choice-copy"><strong>'+escapeGameText(choice.label)+'</strong><small>'+escapeGameText(choice.description||"")+'</small></span></button>').join("");
  if(!choices.length){
   renderGameFrame("公共交通機関に乗る",'<div class="game-panel"><p>本日の公共交通機関はすべて終了しました。</p><p class="muted">翌日の始発便は表示されません。翌朝まで休むか、タクシーなどを利用してください。</p></div>',"駅に戻る",renderStationScreen);
   return;
  }
  if(!selectedMode||(!choices.some(choice=>choice.id===selectedMode)&&!selectedMode.startsWith("shinkansen-service:"))){
   renderGameFrame("公共交通機関に乗る",'<p class="game-lead">利用する交通機関を選択してください。</p><div class="transport-mode-grid">'+buttons+'</div>');
-  document.querySelectorAll("[data-transport-mode]").forEach(button=>button.addEventListener("click",()=>renderBoardingScreen(button.dataset.transportMode)));
+  document.querySelectorAll("[data-transport-mode]").forEach(button=>button.addEventListener("click",()=>renderBoardingScreen(button.dataset.transportMode,choices)));
   return;
  }
  if(selectedMode==="shinkansen"){
@@ -4167,18 +4167,18 @@ function renderBoardingScreen(selectedMode=null){
    return !!getNextDeparture(service,from,demoGame.minutes,end)||getServiceDisruption(service)?.status==="suspended";
   }).map(service=>String(service.displayName||service.name||"新幹線")))].sort((a,b)=>a.localeCompare(b,"ja"));
   if(availableNames.length===1){
-   renderBoardingScreen("shinkansen-service:"+encodeURIComponent(availableNames[0]));
+   renderBoardingScreen("shinkansen-service:"+encodeURIComponent(availableNames[0]),choices);
    return;
   }
   const typeButtons=availableNames.map(name=>'<button class="transport-mode-choice" data-transport-mode="shinkansen-service:'+encodeURIComponent(name)+'">'+gameIcon("train",24)+'<span class="transport-choice-copy"><strong>'+escapeGameText(name)+'</strong><small>この列車の発車便を表示</small></span></button>').join("");
   renderGameFrame("新幹線の列車を選択",'<p class="game-lead">乗車する新幹線を選択してください。</p><div class="transport-mode-grid">'+(typeButtons||'<div class="game-panel"><p>現在利用できる列車はありません。</p></div>')+'</div><div class="boarding-return-row"><button class="game-outline-button" id="boarding-return-types">交通機関の選択に戻る</button></div>');
-  document.querySelectorAll("[data-transport-mode]").forEach(button=>button.addEventListener("click",()=>renderBoardingScreen(button.dataset.transportMode)));
+  document.querySelectorAll("[data-transport-mode]").forEach(button=>button.addEventListener("click",()=>renderBoardingScreen(button.dataset.transportMode,choices)));
   document.getElementById("boarding-return-types")?.addEventListener("click",()=>renderBoardingScreen());
   return;
  }
  const current=getCurrentNode(),allServices=getTimetableServices();
  const groups=new Map(),journeys=[],boardingOccupancy=new Map();
- allServices.filter(service=>isBoardingChoiceMatch(service,selectedMode)&&service.stops?.includes(current.id)).sort((a,b)=>serviceIntervalMinutes(a,Math.max(0,a.stops.indexOf(current.id)))-serviceIntervalMinutes(b,Math.max(0,b.stops.indexOf(current.id)))).forEach(service=>{
+ getTimetableServicesForNode(current.id).filter(service=>isBoardingChoiceMatch(service,selectedMode)).sort((a,b)=>serviceIntervalMinutes(a,Math.max(0,a.stops.indexOf(current.id)))-serviceIntervalMinutes(b,Math.max(0,b.stops.indexOf(current.id)))).forEach(service=>{
   const fromIndex=service.stops.indexOf(current.id);
   if(fromIndex<0||fromIndex>=service.stops.length-1)return;
   const route=transportRoutes.find(item=>item.id===service.routeId);
@@ -4228,7 +4228,7 @@ function renderBoardingScreen(selectedMode=null){
  const groupCards=orderedGroups.map(group=>{
   const statusLabel=group.disruption?.status==="suspended"?(group.items.length?(state.language==="en"?"Short-turn service · ":"区間運転・")+getDisruptionStatusLabel(group.disruption,state.language==="en",group.items[0]?.service):getDisruptionStatusLabel(group.disruption,state.language==="en",group.items[0]?.service)):group.disruption?.status==="delayed"?getDisruptionStatusLabel(group.disruption,state.language==="en",group.items[0]?.service):"";
   if(group.disruption?.status==="suspended"&&!group.items.length){
-   const direction=(group.name||"")+" "+(group.direction==="back"?"上り":"下り");
+   const direction=(group.name||"")+" "+(/山手線/.test(group.name||"")?(group.direction==="back"?"内回り":"外回り"):(group.direction==="back"?"上り":"下り"));
    return '<section class="line-departure-group is-disrupted"><header><strong>'+direction+'</strong><span>'+escapeGameText(group.name)+'</span><b class="line-departure-delay">'+escapeGameText(getDisruptionStatusLabel(group.disruption,state.language==="en",group.items[0]?.service))+'</b></header></section>';
   }
   const first=group.items[0],journeyIndex=journeys.push(first)-1;
@@ -4269,7 +4269,7 @@ function renderBoardingScreen(selectedMode=null){
  const body='<p class="game-lead">'+escapeGameText(current?.name||demoGame.station.name)+' 発 · '+escapeGameText(selectedChoice?.label||serviceModeLabel(selectedMode))+'</p><div class="boarding-guidance">各方面の次発・次々発の行き先も確認できます。街で観光や買い物をしてから戻ることも、発車時刻まで時間を進めることもできます。</div>'+(groupCards?'<div class="line-departure-groups">'+groupCards+'</div>':'<div class="game-panel"><p>'+emptyMessage+'</p></div>')+'<div class="boarding-return-row"><button class="game-outline-button" id="boarding-return-station">駅・街へ戻る</button></div>';
  renderGameFrame("公共交通機関に乗る",body,"交通機関を選び直す",()=>renderBoardingScreen());
  $("#boarding-return-station")?.addEventListener("click",renderStationScreen);
- document.querySelectorAll("[data-transport-mode]").forEach(button=>button.addEventListener("click",()=>renderBoardingScreen(button.dataset.transportMode)));
+ document.querySelectorAll("[data-transport-mode]").forEach(button=>button.addEventListener("click",()=>renderBoardingScreen(button.dataset.transportMode,choices)));
  document.querySelectorAll("[data-boarding-journey]").forEach(button=>button.addEventListener("click",()=>{
   const index=Number(button.dataset.boardingJourney),journey=journeys[index],select=document.getElementById("boarding-destination-"+index),to=Number(select?.value),node=transportNodes.find(item=>item.id===journey?.service.stops[to]);
   if(!journey||!node||to>journey.maxIndex)return;
