@@ -13124,7 +13124,7 @@
         "akita-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 60,
+      "intervalMinutes": 15,
       "startOffsetMinutes": 0,
       "coupledGroup": "hayabusa-komachi",
       "coupledLabel": "はやぶさ＋こまち",
@@ -13150,7 +13150,7 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60,
+      "intervalMinutes": 15,
       "startOffsetMinutes": 0,
       "coupledGroup": "hayabusa-komachi",
       "coupledLabel": "はやぶさ＋こまち",
@@ -13174,7 +13174,7 @@
         "shinjo-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 60,
+      "intervalMinutes": 15,
       "startOffsetMinutes": 10,
       "coupledGroup": "yamabiko-tsubasa",
       "coupledLabel": "やまびこ＋つばさ",
@@ -13198,7 +13198,7 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60,
+      "intervalMinutes": 15,
       "startOffsetMinutes": 10,
       "coupledGroup": "yamabiko-tsubasa",
       "coupledLabel": "やまびこ＋つばさ",
