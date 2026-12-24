@@ -2127,7 +2127,7 @@ function getHubTerrainClass(station){
  const city=String(station?.city||"");
  const place=[station?.name,city,station?.prefecture].filter(Boolean).join(" ");
  if(/港|フェリー|海岸|岬|浜|島|熱海|伊東|下田|小田原|鎌倉|逗子|三浦|横須賀|館山|銚子|鴨川|勝浦|鴨川|氷見|七尾|輪島|敦賀|舞鶴|境港|萩|下関|尾道|呉|今治|高知|室戸|串本|白浜|長崎|佐世保|天草|日南|宮古島|石垣|那覇|小樽|函館|釧路|網走|稚内/.test(place))return "terrain-coast";
- if(/山|岳|峠|高原|渓谷|白馬|妙高|魚沼|十日町|飯山|高山|飛騨|奥飛騨|箱根|日光|那須|軽井沢|富良野|美瑛|阿蘇|霧島|高千穂|由布|白川|津川|只見|会津|湯沢町|南魚沼|妙高|奥多摩|秩父|中津川|木曽|大町|安曇野/.test(place))return "terrain-mountain";
+ if(/山間|山岳|山麓|山あい|岳|峠|高原|渓谷|白馬|妙高|魚沼|十日町|飯山|高山|飛騨|奥飛騨|箱根|日光|那須|軽井沢|富良野|美瑛|阿蘇|霧島|高千穂|由布|白川|津川|只見|会津|湯沢町|南魚沼|奥多摩|秩父|中津川|木曽|大町|安曇野/.test(place))return "terrain-mountain";
  if(/新潟|長岡|三条|燕|庄内|酒田|鶴岡|秋田|大潟|佐賀平野|越後平野|岡山|帯広|十勝|筑紫平野|関東平野|濃尾平野/.test(place))return "terrain-plain";
  return "terrain-rolling";
 }
@@ -2209,11 +2209,11 @@ function getHubScenerySvg(station){
   scenery+='<path d="M0 285 160 215 330 275 510 195 700 280 880 205 1050 270 1200 225V420H0Z" fill="'+colors[2]+'"/>';
   scenery+='<path d="M0 330Q250 290 500 330T950 315T1200 320V420H0Z" fill="'+ground+'"/>';
  }
- if(season==="春"){
+ if(season==="春"&&(urban||plain||cls.includes("terrain-rolling"))){
   for(let i=0;i<9;i++){const x=70+i*135+(seed%31),y=290+(i%3)*13;scenery+='<g fill="#e8b8c7" opacity=".9"><circle cx="'+x+'" cy="'+y+'" r="13"/><circle cx="'+(x+10)+'" cy="'+(y-8)+'" r="10"/></g><path d="M'+x+' '+(y+8)+'v35" stroke="#6c795d" stroke-width="5"/>';}
- }else if(season==="秋"){
+ }else if(season==="秋"&&(urban||plain||cls.includes("terrain-rolling"))){
   for(let i=0;i<8;i++){const x=90+i*150+(seed%27);scenery+='<path d="M'+x+' 330v-50" stroke="#6b7658" stroke-width="6"/><circle cx="'+x+'" cy="275" r="19" fill="'+(i%2?"#b97c4e":"#d1a15c")+'"/>';}
- }else if(season==="夏"){
+ }else if(season==="夏"&&(urban||plain||cls.includes("terrain-rolling"))){
   for(let i=0;i<7;i++){const x=80+i*175;scenery+='<path d="M'+x+' 330v-45" stroke="#536f50" stroke-width="6"/><circle cx="'+x+'" cy="278" r="24" fill="#4f8059"/>';}
  }else{
   scenery+='<path d="M0 350Q250 325 500 350T1000 340T1200 345V420H0Z" fill="#d8dfdf" opacity=".55"/>';
