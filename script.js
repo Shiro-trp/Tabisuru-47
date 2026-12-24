@@ -2195,7 +2195,7 @@ const HUB_LOCAL_SCENES={
  "kusatsu-area":{className:"local-scene-gunma",label:"草津温泉の湯畑"},
  "kawagoe-sta":{className:"local-scene-saitama",label:"川越の時の鐘"},
  "narita-sta":{className:"local-scene-chiba",label:"成田山新勝寺"},
- "tokyo-sta":{className:"local-scene-tokyo",label:"東京駅丸の内駅舎"},
+ "tokyo-sta":{className:"local-scene-tokyo",label:"東京駅丸の内駅舎と遠景の東京タワー"},
  "kamakura-sta":{className:"local-scene-kanagawa",label:"鎌倉大仏と寺社の屋根"},
  "niigata-sta":{className:"local-scene-niigata",label:"萬代橋と信濃川"},
  "nagaoka-sta":{className:"local-scene-nagaoka",label:"信濃川と東山方面の山並み"},
@@ -2251,7 +2251,7 @@ const HUB_LOCAL_LANDMARK_TYPES={
  "kusatsu-area":"kusatsu-yubatake",
  "kawagoe-sta":"kawagoe-bell",
  "narita-sta":"naritasan-temple",
- "tokyo-sta":"tokyo-station",
+ "tokyo-sta":"tokyo-station-tower",
  "kamakura-sta":"buddha",
  "niigata-sta":"bridge-bandai",
  "nagaoka-sta":"shinano-river-hills",
@@ -2506,7 +2506,8 @@ function getHubLandmarkArtwork(type,fill,accent){
   "yokohama-landmark-tower":'<path d="M70 176 L82 42 L98 42 L110 176Z"/><path d="M76 42 L84 24 H96 L104 42Z M83 24 L88 8 H92 L97 24Z" fill="'+accent+'"/><path d="M78 62 H102 M76 88 H104 M74 116 H106 M72 145 H108" stroke="'+accent+'" stroke-width="5"/><path d="M22 176 V110 H56 V176 M124 176 V96 H158 V176" fill="'+fill+'" opacity=".72"/>',
   "matsue-castle":'<path d="M28 176 V112 H152 V176Z"/><path d="M40 112 Q90 82 140 112 L132 122 H48Z M52 88 Q90 58 128 88 L120 98 H60Z M65 64 Q90 42 115 64 L107 74 H73Z" fill="'+accent+'"/><path d="M80 42 L90 20 L100 42Z" fill="'+fill+'"/>',
   "hiroshima-dome":'<path d="M22 176 V110 H158 V176Z"/><path d="M40 110 V75 H140 V110 M55 75 V52 H125 V75" fill="none" stroke="'+fill+'" stroke-width="7"/><path d="M76 52 Q90 26 104 52 L100 75 H80Z" fill="'+accent+'"/><path d="M12 176 H168" stroke="'+accent+'" stroke-width="5"/>',
-  "takamatsu-castle":'<path d="M24 176 V112 H156 V176Z"/><path d="M38 112 Q90 82 142 112 L132 122 H48Z M54 88 Q90 60 126 88 L118 98 H62Z M70 64 Q90 46 110 64 L102 74 H78Z" fill="'+accent+'"/><path d="M0 154 Q90 144 180 154" fill="none" stroke="'+accent+'" stroke-width="6"/>',
+  "takamatsu-castle":'<path d="M24 176 V112 H156 V176Z"/><path d="M38 112 Q90 82 142 112 L132 122 H48Z M54 88 Q90 60 126 88 L118 98 H62Z M70 64 Q90 46 110 64 L102 74 H78Z" fill="'+accent+'"/><path d="M0 154 Q90 144 180 154" fill="none" stroke="'+accent+'" stroke-width="6"/>',,
+  "tokyo-station-tower":'<g><path d="M0 176 V112 H92 V176Z"/><path d="M-6 112 Q46 88 98 112 L92 122 H0Z" fill="'+accent+'"/><path d="M12 132 H28 V160 H12Z M38 132 H54 V160 H38Z M64 132 H80 V160 H64Z" fill="'+accent+'" opacity=".65"/><path d="M126 176 L136 45 L151 45 L162 176Z"/><path d="M132 45 L140 27 H147 L156 45Z M140 27 L143 8 H145 L150 27Z" fill="'+accent+'"/><path d="M134 70 H158 M132 98 H160 M130 128 H162" stroke="'+accent+'" stroke-width="5"/></g>',
  };
  const baseType=String(type||"").split("-")[0];
  const artwork=shapes[type]||shapes[baseType]||shapes.oldtown;
