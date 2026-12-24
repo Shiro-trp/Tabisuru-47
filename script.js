@@ -2108,14 +2108,12 @@ function renderHorseRacingScreen(){
 
 function getHubSceneryClass(station){
  const place=[station?.name,station?.city,station?.prefecture].filter(Boolean).join(" ");
- if(station.type==="空港"||station.type==="airport")return "scenery-airport";
- if(station.type==="港"||station.type==="port"||/港|漁港|海岸|岬|フェリーターミナル/.test(place))return "scenery-rural-coast";
- const urban=(station.lines||[]).length>=3||/札幌市|青森市|盛岡市|仙台市|秋田市|山形市|福島市|水戸市|宇都宮市|前橋市|さいたま市|千葉市|東京都|横浜市|甲府市|長野市|新潟市|富山市|金沢市|福井市|岐阜市|静岡市|名古屋市|津市|大津市|京都市|大阪市|奈良市|和歌山市|神戸市|鳥取市|松江市|岡山市|広島市|山口市|徳島市|高松市|松山市|高知市|福岡市|佐賀市|長崎市|熊本市|大分市|宮崎市|鹿児島市|那覇市/.test(place);
- if(urban)return "scenery-urban";
- const mountain=/山間|山岳|山頂|山麓|高原|峠|渓谷|温泉|白馬|妙高|魚沼|十日町|飯山|高山|飛騨|奥飛騨|箱根|日光|那須|軽井沢|富良野|美瑛|阿蘇|霧島|高千穂|由布|白川/.test(place);
- if(mountain)return "scenery-rural-mountain";
- const rice=/新潟|長岡|三条|燕|庄内|酒田|鶴岡|秋田|大潟|佐賀平野|越後平野|米どころ/.test(place);
- if(rice)return "scenery-rural-rice";
+ const type=String(station?.type||"").toLowerCase();
+ if(type==="空港"||type==="airport"||/空港/.test(place))return "scenery-airport";
+ if(type==="港"||type==="port"||/港|漁港|海岸|岬|フェリーターミナル|マリーナ/.test(place))return "scenery-rural-coast";
+ if(/山間|山岳|山頂|山麓|高原|峠|渓谷|温泉|白馬|妙高|魚沼|十日町|飯山|高山|飛騨|奥飛騨|箱根|日光|那須|軽井沢|富良野|美瑛|阿蘇|霧島|高千穂|由布|白川|湯沢|津南/.test(place))return "scenery-rural-mountain";
+ if(/田園|水田|庄内|酒田|鶴岡|大潟|佐賀平野|越後平野|米どころ|長岡|三条|燕|新潟県|秋田県/.test(place))return "scenery-rural-rice";
+ if(/札幌市|青森市|盛岡市|仙台市|秋田市|山形市|福島市|水戸市|宇都宮市|前橋市|さいたま市|千葉市|東京都|横浜市|甲府市|長野市|新潟市|富山市|金沢市|福井市|岐阜市|静岡市|名古屋市|津市|大津市|京都市|大阪市|奈良市|和歌山市|神戸市|鳥取市|松江市|岡山市|広島市|山口市|徳島市|高松市|松山市|高知市|福岡市|佐賀市|長崎市|熊本市|大分市|宮崎市|鹿児島市|那覇市|東京駅|新宿駅|渋谷駅|横浜駅|仙台駅|札幌駅|名古屋駅|京都駅|大阪駅|博多駅/.test(place))return "scenery-urban";
  return "scenery-rural";
 }
 function getHubLandmarkClass(station) {
@@ -4049,6 +4047,7 @@ function recordCurrentEnvironmentEvents(node){
  return changed;
 }
 let timetableServicesCache=null;
+let stationTransportChoicesCache=null;
 let timetableServicesByStopCache=null;
 function getTimetableServices() {
   if(!timetableServicesCache)timetableServicesCache=transportServices.flatMap(splitLongLocalService);
@@ -4137,13 +4136,9 @@ function isBoardingChoiceMatch(service,choice){
 }
 function getStationTransportChoices(){
  const n=getCurrentNode();if(!n)return [];
- const services=getTimetableServicesForNode(n.id),now=demoGame.minutes,all=getTimetableServices();
- const available=choice=>services.some(service=>{
-  if(!isBoardingChoiceMatch(service,choice))return false;
-  const from=service.stops.indexOf(n.id);if(from<0||from>=service.stops.length-1)return false;
-  const end=getTransportServiceDisplayEnd(n,all,service);
-  return !!getNextDeparture(service,from,now,end)||getServiceDisruption(service)?.status==="suspended";
- });
+ const services=getTimetableServicesForNode(n.id),now=demoGame.minutes,all=getTimetableServices(),dateKey=gameDateKey(),seed=demoGame.disruptionSeed;
+ const cached=stationTransportChoicesCache;
+ if(cached&&cached.nodeId===n.id&&cached.now===now&&cached.dateKey===dateKey&&cached.seed===seed&&cached.services===services)return cached.value.slice();
  const choices=[
   {id:"rail",label:"在来線",description:"普通・快速など",icon:"train"},
   {id:"limited-express",label:"特急",description:"列車名・方面別に表示",icon:"train"},
@@ -4153,7 +4148,15 @@ function getStationTransportChoices(){
   {id:"flight",label:"飛行機",icon:"plane"},
   {id:"walk",label:"徒歩連絡",icon:"footprints"}
  ];
- return choices.filter(choice=>available(choice.id));
+ const available=choice=>services.some(service=>{
+  if(!isBoardingChoiceMatch(service,choice.id))return false;
+  const from=service.stops.indexOf(n.id);if(from<0||from>=service.stops.length-1)return false;
+  const end=getTransportServiceDisplayEnd(n,all,service);
+  return !!getNextDeparture(service,from,now,end)||getServiceDisruption(service)?.status==="suspended";
+ });
+ const value=choices.filter(choice=>available(choice.id));
+ stationTransportChoicesCache={nodeId:n.id,now,dateKey,seed,services,value};
+ return value.slice();
 }
 function renderBoardingScreen(selectedMode=null){
  const choices=getStationTransportChoices(),buttons=choices.map(choice=>'<button class="transport-mode-choice '+(selectedMode===choice.id?'is-selected':'')+'" data-transport-mode="'+choice.id+'">'+gameIcon(choice.icon,24)+'<span class="transport-choice-copy"><strong>'+escapeGameText(choice.label)+'</strong><small>'+escapeGameText(choice.description||"")+'</small></span></button>').join("");
