@@ -2247,9 +2247,9 @@ function getHubSceneIndex(station){
  if(cls.includes("scenery-urban-large"))return 1;
  if(cls.includes("scenery-urban-medium")||cls.includes("scenery-urban-small"))return 7;
  if(cls.includes("terrain-coast"))return /宮島|厳島|瀬戸内/.test(place)?6:4;
- if(cls.includes("terrain-mountain"))return 5;
- if(cls.includes("terrain-plain"))return 4;
- return 5;
+ if(cls.includes("terrain-mountain"))return 8;
+ if(cls.includes("terrain-plain"))return 8;
+ return 8;
 }
 function getHubSceneryMarkup(station){
  const scene=getHubSceneIndex(station);
