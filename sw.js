@@ -17,7 +17,8 @@ const APP_SHELL = [
   "./assets/icons/sinkansen.png",
   "./assets/icons/train.png",
   "./assets/backgrounds/spring.jpg",
-  "./assets/backgrounds/summer.jpg",\n  "./assets/backgrounds/autumn.svg",
+  "./assets/backgrounds/summer.jpg",
+  "./assets/backgrounds/autumn.svg",
   "./assets/backgrounds/winter.jpg",
 ];
 
