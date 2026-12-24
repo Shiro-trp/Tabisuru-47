@@ -111,25 +111,42 @@ async function runSession(browser, config) {
       if (!response || !response.ok()) throw new Error("HTTP " + (response?.status() || "no response"));
       await page.locator("#title-screen").waitFor({ state: "visible", timeout: 15000 });
       if (await page.locator(".game-title").count() !== 1) throw new Error("タイトル要素が見つかりません");
-      await page.waitForFunction(() => {
-        const image = document.querySelector("#title-background-image");
-        return !!image && image.complete && image.naturalWidth > 0 && !!image.dataset.season;
-      }, null, { timeout: 10000 }).catch(() => {
-        const image = document.querySelector("#title-background-image");
-        throw new Error("タイトル背景画像が読み込まれていません: " + JSON.stringify({
-          src: image?.getAttribute("src"),
-          complete: image?.complete,
-          naturalWidth: image?.naturalWidth,
-          season: image?.dataset?.season,
-          background: image?.dataset?.background
-        }));
-      });
-      sessionReport.titleBackground = await page.locator("#title-background-image").evaluate(image => ({
-        season: image.dataset.season,
-        src: image.currentSrc,
-        naturalWidth: image.naturalWidth,
-        naturalHeight: image.naturalHeight
-      }));
+      sessionReport.titleBackgrounds = [];
+      for (const season of ["spring", "summer", "autumn", "winter"]) {
+        await page.evaluate(expectedSeason => {
+          localStorage.setItem("tabisuru-title-background-queue-v1", JSON.stringify([expectedSeason]));
+          if (typeof window.setSeasonalBackground !== "function") throw new Error("季節背景の切替関数が見つかりません");
+          window.setSeasonalBackground();
+        }, season);
+        await page.waitForFunction(expectedSeason => {
+          const image = document.querySelector("#title-background-image");
+          const rect = image?.getBoundingClientRect();
+          return !!image && image.complete && image.naturalWidth > 0 &&
+            image.dataset.season === expectedSeason &&
+            Number.parseFloat(getComputedStyle(image).opacity) >= 0.95 &&
+            !!rect && rect.width > 0 && rect.height > 0;
+        }, season, { timeout: 12000 }).catch(() => {
+          const image = document.querySelector("#title-background-image");
+          const rect = image?.getBoundingClientRect();
+          throw new Error("タイトル背景が表示されていません: " + JSON.stringify({
+            expectedSeason: season,
+            src: image?.getAttribute("src"),
+            complete: image?.complete,
+            naturalWidth: image?.naturalWidth,
+            actualSeason: image?.dataset?.season,
+            opacity: image ? getComputedStyle(image).opacity : null,
+            width: rect?.width,
+            height: rect?.height
+          }));
+        });
+        sessionReport.titleBackgrounds.push(await page.locator("#title-background-image").evaluate(image => ({
+          season: image.dataset.season,
+          src: image.currentSrc,
+          naturalWidth: image.naturalWidth,
+          naturalHeight: image.naturalHeight,
+          opacity: getComputedStyle(image).opacity
+        })));
+      }
     });
 
     await step("設定画面と言語切替", async () => {
@@ -162,24 +179,28 @@ async function runSession(browser, config) {
       await page.locator(".station-hero").waitFor({ state: "visible", timeout: 30000 });
       await page.waitForFunction(() => {
         const scene = document.querySelector(".station-hero .hub-scene-new");
-        if (!scene) return false;
-        return scene.classList.contains("hub-scene-canvas-ready") ||
-          scene.classList.contains("hub-scene-canvas-fallback");
-      }, null, { timeout: 15000 });
+        return !!scene && !!scene.dataset.artFamily &&
+          scene.dataset.artFamily !== "legacy-fallback" &&
+          scene.classList.contains("hub-scene-canvas-ready");
+      }, null, { timeout: 20000 });
       const background = await page.locator(".station-hero .hub-scene-new").evaluate(scene => {
         const canvas = scene.querySelector("canvas.hub-landscape-canvas");
         return {
           hubId: scene.dataset.hubId || "",
           artFamily: scene.dataset.artFamily || "",
+          terrain: scene.dataset.terrain || "",
           canvasReady: scene.classList.contains("hub-scene-canvas-ready"),
-          canvasFallback: scene.classList.contains("hub-scene-canvas-fallback"),
           canvasWidth: canvas?.width || 0,
-          canvasHeight: canvas?.height || 0
+          canvasHeight: canvas?.height || 0,
+          canvasVisible: !!canvas && getComputedStyle(canvas).display !== "none" &&
+            canvas.getBoundingClientRect().width > 0 && canvas.getBoundingClientRect().height > 0
         };
       });
-      if (!background.canvasReady && !background.canvasFallback) throw new Error("拠点背景の描画状態を確認できません");
-      if (background.canvasReady && (background.canvasWidth !== 1200 || background.canvasHeight !== 420)) {
-        throw new Error("拠点背景Canvasのサイズが不正です: " + JSON.stringify(background));
+      if (!background.canvasReady || background.artFamily === "legacy-fallback") {
+        throw new Error("拠点固有の背景分類またはCanvas描画を確認できません: " + JSON.stringify(background));
+      }
+      if (background.canvasWidth !== 1200 || background.canvasHeight !== 420 || !background.canvasVisible) {
+        throw new Error("拠点背景Canvasが画面に表示されていません: " + JSON.stringify(background));
       }
       sessionReport.hubBackground = background;
       await page.screenshot({ path: path.join(outputDir, config.id + "-hub-background.png") });
@@ -331,9 +352,9 @@ async function runSession(browser, config) {
 const browser = await chromium.launch({ headless: true });
 try {
   const sessions = [
-    { id: "mobile-a", viewport: { width: 390, height: 844 } },
-    { id: "mobile-b", viewport: { width: 430, height: 932 } },
-    { id: "desktop", viewport: { width: 1365, height: 900 } },
+    { id: "mobile-a", viewport: { width: 390, height: 844 }, startNodeId: "nagaoka-sta" },
+    { id: "mobile-b", viewport: { width: 430, height: 932 }, startNodeId: "niigata-sta" },
+    { id: "desktop", viewport: { width: 1365, height: 900 }, startNodeId: "tokyo-sta" },
     { id: "airport-flight", viewport: { width: 390, height: 844 }, startNodeId: "new-chitose-airport", requiredMode: "flight" },
   ];
   for (const config of sessions) {
