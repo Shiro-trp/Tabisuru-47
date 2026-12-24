@@ -1509,7 +1509,7 @@ let transportServicesData = {};
 let lastTransportEvents = []; // 直近の時間進行で発生した全国の発着イベント
 let passCatalog = {version:1,jrPasses:[],prefecturePasses:[]};
 const passCatalogReady = fetch("data/passes.json?v=20261220-2").then(r=>{if(!r.ok)throw new Error("フリーパスデータを読み込めませんでした");return r.json();}).then(data=>{passCatalog=data;return data;}).catch(error=>{console.warn("フリーパス:",error.message);return passCatalog;});
-const transportNodesReady = fetch("data/transport-nodes.json?v=20261223-003")
+const transportNodesReady = fetch("data/transport-nodes.json?v=20261224-001")
   .then(response => {
     if (!response.ok) throw new Error("交通データを読み込めませんでした");
     return response.json();
@@ -1524,7 +1524,7 @@ const transportNodesReady = fetch("data/transport-nodes.json?v=20261223-003")
     console.warn("交通データ:", error.message);
     return [];
   });
-const transportServicesReady = fetch("data/transport-services.json?v=20261223-006")
+const transportServicesReady = fetch("data/transport-services.json?v=20261224-001")
   .then(response => {
     if (!response.ok) throw new Error("運行サービスデータを読み込めませんでした");
     return response.json();
@@ -1547,7 +1547,7 @@ Promise.all([transportNodesReady,transportServicesReady]).then(()=>{
 let placeDataByNodeId = {};
 let dishCatalogById = {};
 const dishesDataReady = fetch("data/dishes.json?v=20261222-005").then(response=>{if(!response.ok)throw new Error("料理データを読み込めませんでした");return response.json();}).then(data=>{dishCatalogById=Object.fromEntries((data.dishes||[]).map(dish=>[dish.id,dish]));return dishCatalogById;}).catch(error=>{console.warn("料理データ:",error.message);return {};});
-const placesDataReady = fetch("data/places.json?v=20261222-011")
+const placesDataReady = fetch("data/places.json?v=20261224-001")
   .then(response => {
     if (!response.ok) throw new Error("施設データを読み込めませんでした");
     return response.json();
@@ -2375,8 +2375,8 @@ function renderRestScreen(origin="station") {
     {name:"ひと休み",place:placeLabel,time:30,recovery:8,cost:0,hours:freeHours,description:"短時間の休憩。体力を少し回復します。"},
     {name:"ゆっくり休む",place:placeLabel,time:60,recovery:16,cost:0,hours:freeHours,description:"1時間かけて体力を回復します。"},
     {name:"しっかり休む",place:placeLabel,time:120,recovery:28,cost:0,hours:freeHours,description:"長めに休み、体力を回復します。"},
-    {name:"休憩ラウンジ",place:"有料休憩スペース",time:30,recovery:24,cost:500,hours:loungeHours,description:"設備の整った場所で効率よく体力を回復します。"},
-    {name:"ラウンジでゆっくり",place:"有料休憩スペース",time:60,recovery:42,cost:800,hours:loungeHours,description:"落ち着いた空間で、より多くの体力を回復します。"}
+    {name:"休憩ラウンジ",place:"有料休憩スペース",time:30,recovery:24,cost:1200,hours:loungeHours,description:"設備の整った場所で効率よく体力を回復します。"},
+    {name:"ラウンジでゆっくり",place:"有料休憩スペース",time:60,recovery:42,cost:2000,hours:loungeHours,description:"落ち着いた空間で、より多くの体力を回復します。"}
   ];
   const cards=options.map((option,index)=>{
     const canPay=demoGame.money>=option.cost;
@@ -3508,6 +3508,27 @@ function getRailDisruptionSharingIndex(){
 }
 const transportRunDelayCache=new Map();
 const transportMaximumDelayCache=new Map();
+function getRailManagementAreaKey(node){
+ if(!node)return "不明";
+ const prefecture=String(node.prefecture||"");
+ if(prefecture==="北海道")return "JR北海道";
+ if(["青森県","岩手県","宮城県","秋田県","山形県","福島県","茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県","新潟県","山梨県","長野県"].includes(prefecture))return "JR東日本";
+ if(["静岡県","愛知県","岐阜県","三重県"].includes(prefecture))return "JR東海";
+ if(["富山県","石川県","福井県","滋賀県","京都府","大阪府","兵庫県","奈良県","和歌山県","鳥取県","島根県","岡山県","広島県","山口県"].includes(prefecture))return "JR西日本";
+ if(["徳島県","香川県","愛媛県","高知県"].includes(prefecture))return "JR四国";
+ if(["福岡県","佐賀県","長崎県","熊本県","大分県","宮崎県","鹿児島県"].includes(prefecture))return "JR九州";
+ return prefecture;
+}
+function getServiceManagementSections(stops){
+ const sections=[];
+ (stops||[]).forEach(id=>{
+  const node=getTransportNodeById(id),area=getRailManagementAreaKey(node);
+  let section=sections[sections.length-1];
+  if(!section||section.area!==area){section={area,stops:[]};sections.push(section);}
+  section.stops.push(id);
+ });
+ return sections;
+}
 function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
  if(!service)return null;
  const disruptionSeed=ensureDisruptionSeed();
@@ -3515,7 +3536,11 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
  if(transportDisruptionCache.has(cacheKey))return resolveTransportDisruptionState(transportDisruptionCache.get(cacheKey),dateKey);
  const routeInfo=getTransportRouteById(service.routeId);
  const stops=Array.isArray(routeInfo?.stops)&&routeInfo.stops.length>1?routeInfo.stops:(Array.isArray(service.stops)&&service.stops.length?service.stops:[]);
- const regions=[...new Set(stops.map(id=>{const node=getTransportNodeById(id);return node?getWeatherAreaForNode(node).key:null;}).filter(Boolean))];
+ const managementSections=getServiceManagementSections(stops);
+ const managementSection=managementSections.length?managementSections[stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|management-area")%managementSections.length]:null;
+ const sectionStops=managementSection?.stops?.length>1?managementSection.stops:stops;
+ const sectionSegments=new Set(sectionStops.slice(1).map((id,index)=>[sectionStops[index],id].sort().join("|")));
+ const regions=[...new Set(sectionStops.map(id=>{const node=getTransportNodeById(id);return node?getWeatherAreaForNode(node).key:null;}).filter(Boolean))];
  const warnedRegions=regions.filter(key=>getWeatherForRegion(key,dateKey,0).warning);
  const weather=warnedRegions.length?getWeatherForRegion(warnedRegions[0],dateKey,0):getWeatherForRegion(regions[0]||"全国",dateKey,0);
  const region=weather.region||warnedRegions[0]||regions[0]||"全国";
@@ -3538,10 +3563,10 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
  }else if(weatherAffected){
   const roll=stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|impact-type")%100;
   if(isLocal||roll<35){
-   const affectedSegmentKeys=stops.slice(1).flatMap((id,index)=>{
-    const left=getTransportNodeById(stops[index]),right=getTransportNodeById(id);
+   const affectedSegmentKeys=sectionStops.slice(1).flatMap((id,index)=>{
+    const left=getTransportNodeById(sectionStops[index]),right=getTransportNodeById(id);
     const leftArea=left?getWeatherAreaForNode(left).key:"",rightArea=right?getWeatherAreaForNode(right).key:"";
-    return warnedRegions.includes(leftArea)||warnedRegions.includes(rightArea)?[[stops[index],id].sort().join("|")]:[];
+    return warnedRegions.includes(leftArea)||warnedRegions.includes(rightArea)?[[sectionStops[index],id].sort().join("|")]:[];
    });
    result={status:"suspended",delayMinutes:0,region,weather:weather.condition,cause:weather.warningLabel,routeId:routeKey,affectedSegmentKeys};
   }
@@ -3559,12 +3584,16 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
  if(mode==="rail"&&stops.length>1&&result&&!Array.isArray(result.affectedSegmentKeys)){
   let candidates=[];
   for(let i=0;i<stops.length-1;i++){
+   const segment=[stops[i],stops[i+1]].sort().join("|");
+   if(!sectionSegments.has(segment))continue;
    const left=getTransportNodeById(stops[i]),right=getTransportNodeById(stops[i+1]);
    if(warnedRegions.includes(left?getWeatherAreaForNode(left).key:"")||warnedRegions.includes(right?getWeatherAreaForNode(right).key:""))candidates.push(i);
   }
-  if(!candidates.length)candidates=stops.slice(1).map((_,index)=>index);
-  const chosen=candidates[stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|incident-segment")%candidates.length];
-  result={...result,affectedSegmentKeys:[[stops[chosen],stops[chosen+1]].sort().join("|")]};
+  if(!candidates.length)candidates=stops.slice(1).map((_,index)=>index).filter(index=>sectionSegments.has([stops[index],stops[index+1]].sort().join("|")));
+  if(candidates.length){
+   const chosen=candidates[stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|incident-segment")%candidates.length];
+   result={...result,affectedSegmentKeys:[[stops[chosen],stops[chosen+1]].sort().join("|")]};
+  }
  }
  // Share weather-related suspension/delay across services that traverse the
  // same physical rail section, even when their timetable route IDs differ.
@@ -3600,17 +3629,12 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
   }
   if(shared)result=shared;
  }
- const mini=mode==="shinkansen"&&(/こまち|つばさ/.test(service.displayName||service.name)||/akita-shinkansen|yamagata-shinkansen/.test(routeKey));
- const miniConnectedToAffectedRail=mini&&[...daily.selected].some(affectedRouteId=>{
-  const affectedRoute=getTransportRouteById(affectedRouteId);
-  return affectedRoute?.stops?.some(id=>stops.includes(id));
- });
- if(mini&&!result&&miniConnectedToAffectedRail){
-  result={status:"delayed",delayMinutes:10+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|cascade-delay")%4)*10,region,weather:weather.condition,cause:"在来線遅延の波及",routeId:routeKey};
- }
- if(mode==="shinkansen"&&!result&&/東北|はやぶさ|やまびこ/.test(routeKey+" "+(service.displayName||service.name))){
-  const miniService=transportServices.find(item=>item.kind==="shinkansen"&&(/こまち|つばさ/.test(item.displayName||item.name))&&item.stops?.some(id=>stops.includes(id)));
-  if(miniService){const miniDelay=getServiceDisruption(miniService,dateKey,new Set([...visited,routeKey]));if(miniDelay?.status==="delayed")result={...miniDelay,routeId:routeKey,cause:"ミニ新幹線の遅延波及"};}
+ if(mode==="shinkansen"&&result&&!Array.isArray(result.affectedSegmentKeys)){
+  const candidates=sectionStops.slice(1).map((id,index)=>[sectionStops[index],id].sort().join("|"));
+  if(candidates.length){
+   const selected=candidates[stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|shinkansen-section")%candidates.length];
+   result={...result,affectedSegmentKeys:[selected],managementArea:managementSection?.area||""};
+  }
  }
  
  transportDisruptionCache.set(cacheKey,result);
@@ -4802,6 +4826,7 @@ function getLodgingOptionsForNode(node) {
   const isCapital=!!PREFECTURAL_CAPITALS[prefecture]&&city.includes(PREFECTURAL_CAPITALS[prefecture]);
   const isTourismHub=node.type==="destination"||(node.spots||[]).length>0||(node.nearbyPlaces||[]).length>0||(node.walkAreas||[]).length>0;
   const isPremium=PREMIUM_INN_KEYWORDS.test(city+" "+node.name);
+  const isOnsen=/温泉|別府|由布院|湯布院|登別|定山渓|洞爺|乳頭|銀山|下呂|白骨|奥飛騨|道後|指宿|霧島|草津|有馬|城崎/.test(city+" "+node.name);
   const base={
     id:"lodging:"+node.id+":base",
     category:"宿泊施設",
@@ -4815,15 +4840,18 @@ function getLodgingOptionsForNode(node) {
   };
   const options=[];
   if(isCapital){
-    options.push({...base,name:(city||node.name)+"のシティホテル",lodgingType:"シティホテル",cost:9000,description:"県庁所在地の中心部にあるシティホテル。就寝・起床時刻を設定できます。"});
-    options.push({...base,id:"lodging:"+node.id+":business",name:(city||node.name)+"のビジネスホテル",lodgingType:"ビジネスホテル",cost:6500,description:"出張や短期滞在にも便利なビジネスホテル。"});
+    options.push({...base,name:(city||node.name)+"のシティホテル",lodgingType:"シティホテル",cost:11000,description:"県庁所在地の中心部にあるシティホテル。就寝・起床時刻を設定できます。"});
+    options.push({...base,id:"lodging:"+node.id+":business",name:(city||node.name)+"のビジネスホテル",lodgingType:"ビジネスホテル",cost:7500,description:"出張や短期滞在にも便利なビジネスホテル。"});
   }else if(isTourismHub){
-    options.push({...base,name:(city||node.name)+"の旅館",lodgingType:"旅館",cost:9000,description:"地域の観光を楽しむ旅行者向けの旅館。就寝・起床時刻を設定できます。"});
+    options.push({...base,name:(city||node.name)+"の旅館",lodgingType:"旅館",cost:14000,description:"地域の観光を楽しむ旅行者向けの旅館。就寝・起床時刻を設定できます。"});
   }else{
-    options.push({...base,name:(city||node.name)+"のビジネスホテル",lodgingType:"ビジネスホテル",cost:6800,description:"駅や交通拠点から利用しやすい標準的なビジネスホテル。就寝・起床時刻を設定できます。"});
+    options.push({...base,name:(city||node.name)+"のビジネスホテル",lodgingType:"ビジネスホテル",cost:7500,description:"駅や交通拠点から利用しやすい標準的なビジネスホテル。就寝・起床時刻を設定できます。"});
+  }
+  if(isOnsen){
+    options.push({...base,id:"lodging:"+node.id+":onsen",name:(city||node.name)+"の温泉宿",lodgingType:"温泉地",cost:18000,description:"温泉でゆっくり過ごし、旅の疲れを癒やせる宿泊施設。"});
   }
   if(isPremium){
-    options.push({...base,id:"lodging:"+node.id+":premium",name:(city||node.name)+"の高級旅館",lodgingType:"高級旅館",cost:10000,description:"温泉地や有名観光地で特別な滞在を楽しめる高級旅館。"});
+    options.push({...base,id:"lodging:"+node.id+":premium",name:(city||node.name)+"の高級旅館",lodgingType:"高級旅館",cost:22000,description:"温泉地や有名観光地で特別な滞在を楽しめる高級旅館。"});
   }
   return options;
 }
@@ -4869,11 +4897,11 @@ function isWeekendOrHoliday(date=currentGameDate()) {
 }
 function getLodgingRecovery(place){
  const type=String(place.lodgingType||"");
- const price=Math.max(Number(place.weekdayCost)||0,Number(place.weekendCost)||0,Number(place.cost)||0);
- if(/リゾート|ペンション|高級|プレミアム/.test(type)||price>=14000)return {stamina:150,fullness:10,staminaMax:200,fullnessMax:20,label:"上質な宿"};
- if((/旅館|温泉/.test(type)&&!/ビジネスホテル/.test(type))||price>=10000)return {stamina:115,fullness:8,staminaMax:100,fullnessMax:10,label:"旅館・温泉宿"};
- if(/シティホテル/.test(type)||price>=9000)return {stamina:95,fullness:6,staminaMax:100,fullnessMax:10,label:"シティホテル"};
- return {stamina:80,fullness:4,staminaMax:100,fullnessMax:10,label:"標準宿泊施設"};
+ if(/高級旅館|リゾート|プレミアム/.test(type))return {staminaPerHour:15,fullness:10,staminaMax:200,fullnessMax:20,label:"高級旅館"};
+ if(/温泉/.test(type)||place.isOnsen)return {staminaPerHour:12,fullness:8,staminaMax:200,fullnessMax:20,label:"温泉地"};
+ if(/旅館|民宿|ペンション/.test(type))return {staminaPerHour:12,fullness:8,staminaMax:100,fullnessMax:10,label:"旅館"};
+ if(/シティホテル/.test(type))return {staminaPerHour:10,fullness:6,staminaMax:100,fullnessMax:10,label:"シティホテル"};
+ return {staminaPerHour:7,fullness:4,staminaMax:100,fullnessMax:10,label:"ビジネスホテル"};
 }
 function getLodgingRates(place) {
   const weekdayCost=Math.max(0,Number(place.weekdayCost??place.cost)||0);
@@ -5106,7 +5134,7 @@ function renderLodgingScreen(place) {
   const wakeSelect='<label class="sleep-wake-label" for="sleep-wake-time">起床時刻を選択（最低4時間睡眠）</label><select id="sleep-wake-time" class="game-select">'+wakeOptions.map(minute=>'<option value="'+minute+'" '+(minute===defaultWake?'selected':'')+'>'+formatSleepTime(minute%1440)+'（'+Math.floor((minute-demoGame.minutes)/60)+'時間睡眠）</option>').join("")+'</select>';
   showSubScreen('<div class="game-topbar"><div class="game-topbar-title"><span class="game-eyebrow">'+(place.isOnsen?"温泉宿泊施設":"宿泊施設")+'</span><h1>'+escapeGameText(place.name)+'</h1></div><div class="game-topbar-actions"><button class="game-back-button" id="place-back" type="button">'+gameIcon("back",17)+' 街に戻る</button><div class="game-clock">'+gameIcon("clock",17)+' '+gameTime()+'</div></div></div><div class="game-panel sleep-panel"><p>'+escapeGameText(place.description)+'</p>'+
     (place.isOnsen?'<div class="route-meta"><span>日帰り入浴 ¥'+bathCost.toLocaleString("ja-JP")+'</span><span>宿泊 ¥'+currentCost.toLocaleString("ja-JP")+'</span></div><button class="game-outline-button" id="onsen-bath" '+(demoGame.money>=bathCost?'':'disabled')+'>日帰り入浴する（60分・体力+20）</button>':'')+
-    '<p>平日料金：¥'+rates.weekdayCost.toLocaleString("ja-JP")+' ／ 休日料金：¥'+rates.weekendCost.toLocaleString("ja-JP")+'</p><p>今夜の宿泊料金：<strong>¥'+currentCost.toLocaleString("ja-JP")+'</strong>（'+(rates.isWeekend?"休日料金":"平日料金")+'）</p><p>チェックイン受付：16:00〜翌2:00 ／ チェックアウト：10:00まで</p><div class="lodging-recovery-preview"><strong>'+escapeGameText(recovery.label)+'</strong><span>体力 +'+recovery.stamina+' ／ 満腹度 +'+recovery.fullness+'</span>'+(recovery.staminaMax>100?'<small>上限拡張：体力200・満腹度20</small>':'')+'</div>'+wakeSelect+'<div class="sleep-summary" id="sleep-summary">'+summary+'</div><p class="muted">起床時刻は1時間単位で選択できます。4時間以上眠り、10:00までにチェックアウトします。</p>'+(canStay?'<button class="game-main-button" id="confirm-sleep">宿泊して選択した時刻に起床</button>':!canCheckIn?'<p class="muted">チェックインは16:00から翌2:00までです。</p>':!canPay?'<p class="muted">所持金が足りません。</p>':'<p class="muted">選択できる起床時刻がありません。</p>')+'</div>');
+    '<p>平日料金：¥'+rates.weekdayCost.toLocaleString("ja-JP")+' ／ 休日料金：¥'+rates.weekendCost.toLocaleString("ja-JP")+'</p><p>今夜の宿泊料金：<strong>¥'+currentCost.toLocaleString("ja-JP")+'</strong>（'+(rates.isWeekend?"休日料金":"平日料金")+'）</p><p>チェックイン受付：16:00〜翌2:00 ／ チェックアウト：10:00まで</p><div class="lodging-recovery-preview" id="sleep-recovery-preview"><strong>'+escapeGameText(recovery.label)+'</strong><span>体力 +'+recovery.staminaPerHour+'/時間 ／ 満腹度 +'+recovery.fullness+'</span>'+(recovery.staminaMax>100?'<small>上限拡張：体力200・満腹度20</small>':'')+'</div>'+wakeSelect+'<div class="sleep-summary" id="sleep-summary">'+summary+'</div><p class="muted">起床時刻は1時間単位で選択できます。4時間以上眠り、10:00までにチェックアウトします。</p>'+(canStay?'<button class="game-main-button" id="confirm-sleep">宿泊して選択した時刻に起床</button>':!canCheckIn?'<p class="muted">チェックインは16:00から翌2:00までです。</p>':!canPay?'<p class="muted">所持金が足りません。</p>':'<p class="muted">選択できる起床時刻がありません。</p>')+'</div>');
   $("#place-back").addEventListener("click",renderTownScreen);
   const wakeSelectElement=$("#sleep-wake-time");
   const summaryElement=$("#sleep-summary");
@@ -5114,6 +5142,11 @@ function renderLodgingScreen(place) {
     const wakeAbsolute=Number(wakeSelectElement.value);
     const hours=Math.floor((wakeAbsolute-demoGame.minutes)/60);
     summaryElement.textContent="起床予定："+formatSleepTime(wakeAbsolute%1440)+" ／ 睡眠 "+hours+"時間";
+    const preview=$("#sleep-recovery-preview");
+    if(preview){
+      const expected=Math.min(recovery.staminaPerHour*hours,Math.max(0,recovery.staminaMax-demoGame.stamina));
+      preview.innerHTML="<strong>"+escapeGameText(recovery.label)+"</strong><span>体力 +"+expected+"（"+recovery.staminaPerHour+"/時間） ／ 満腹度 +"+recovery.fullness+"</span>"+(recovery.staminaMax>100?"<small>回復上限：体力200・満腹度20</small>":"");
+    }
   });
   const bath=$("#onsen-bath");
   if(bath)bath.addEventListener("click",()=>{
@@ -5141,7 +5174,7 @@ function renderLodgingScreen(place) {
     demoGame.fullnessMax=Math.max(getFullnessMax(),recovery.fullnessMax);
     advanceGame(stayMinutes,{sleepMinutes:stayMinutes});
     if(demoGame.gameOver){setSleepTransition(false);return;}
-    const before=demoGame.stamina;demoGame.stamina=Math.min(getStaminaMax(),demoGame.stamina+recovery.stamina);
+    const before=demoGame.stamina;const sleepHours=Math.floor(stayMinutes/60);demoGame.stamina=Math.min(recovery.staminaMax,getStaminaMax(),demoGame.stamina+recovery.staminaPerHour*sleepHours);
     const staminaRecovered=demoGame.stamina-before;
     const fullnessBefore=demoGame.fullness;demoGame.fullness=Math.min(getFullnessMax(),demoGame.fullness+recovery.fullness);
     const fullnessRecovered=demoGame.fullness-fullnessBefore;
