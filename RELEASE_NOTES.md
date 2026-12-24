@@ -446,3 +446,11 @@ https://shiro-trp.github.io/Tabisuru-47/
 ## v1.1.9（2026.12.24）
 - 拠点画面の描画負荷を軽減。交通サービスを拠点別に索引化し、利用可能な交通機関と運行情報の同一時刻内の重複計算をキャッシュ。
 - ダイヤ・運休・遅延・セーブデータの仕様は変更せず、表示処理のみを最適化。
+
+
+## v1.3.19
+- Simplified transport-category availability checks: station-local service index only; no per-service disruption or future-departure calculation before the user chooses a category.
+- Shinkansen service-name selection now lists station-serving services first; actual departures remain checked in the selected service screen.
+- Boarding lists inspect station-local services, use the route lookup cache, and reduce redundant departure/conflict retries.
+- Strengthened urban skyline layers with taller, denser distant and foreground buildings, visible window bands, and a lighter overlay so city scenes read clearly on mobile.
+- Save format and existing travel records are unchanged.
