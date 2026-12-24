@@ -3856,3 +3856,42 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 .station-hero.station-hero-fixed .hub-scene-image.background-group-matsumoto{
  background-position:center 56%;
 }
+
+
+/* v1.3.35 — restrained silhouette scenery; no reused destination landmarks. */
+.station-hero.station-hero-fixed .hub-scene-image{
+ background-image:none!important;
+ background-color:#9eafa7;
+ background-size:cover;
+ filter:none!important;
+}
+.station-hero.station-hero-fixed .hub-scene-image::before{
+ content:"";
+ position:absolute;inset:25% 0 15%;
+ background:
+  linear-gradient(180deg,transparent 0 42%,rgba(48,72,67,.10) 42% 100%),
+  linear-gradient(90deg,transparent 0 4%,rgba(43,67,65,.62) 4% 10%,transparent 10% 13%,rgba(43,67,65,.72) 13% 20%,transparent 20% 23%,rgba(43,67,65,.58) 23% 31%,transparent 31% 35%,rgba(43,67,65,.68) 35% 43%,transparent 43% 47%,rgba(43,67,65,.56) 47% 55%,transparent 55% 59%,rgba(43,67,65,.7) 59% 68%,transparent 68% 72%,rgba(43,67,65,.58) 72% 80%,transparent 80% 84%,rgba(43,67,65,.68) 84% 92%,transparent 92%);
+ clip-path:polygon(0 42%,5% 42%,5% 18%,12% 18%,12% 48%,18% 48%,18% 5%,26% 5%,26% 38%,32% 38%,32% 25%,39% 25%,39% 51%,46% 51%,46% 12%,54% 12%,54% 43%,61% 43%,61% 0,69% 0,69% 47%,76% 47%,76% 19%,84% 19%,84% 49%,91% 49%,91% 28%,97% 28%,97% 44%,100% 44%,100% 100%,0 100%);
+ opacity:.72;
+}
+.station-hero.station-hero-fixed .hub-scene-image::after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(180deg,rgba(215,232,224,.08),rgba(31,51,46,.22));
+}
+.station-hero.station-hero-fixed .hub-scene-image.background-group-rice-country::before,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-mountain-village::before,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-rural::before{
+ background:linear-gradient(180deg,transparent 0 40%,rgba(67,91,68,.2) 40% 100%);
+ clip-path:polygon(0 65%,14% 30%,27% 59%,43% 12%,57% 54%,73% 22%,88% 56%,100% 35%,100% 100%,0 100%);
+}
+.station-hero.station-hero-fixed .hub-scene-image.background-group-coastal-town::before,
+.station-hero.station-hero-fixed .hub-scene-image.background-group-port::before{
+ clip-path:polygon(0 57%,18% 57%,18% 42%,30% 42%,30% 57%,48% 57%,48% 32%,62% 32%,62% 57%,78% 57%,78% 45%,90% 45%,90% 57%,100% 57%,100% 100%,0 100%);
+}
+.station-hero.station-hero-fixed .hub-scene-image.season-春::after{background:linear-gradient(180deg,rgba(250,218,230,.18),rgba(44,73,60,.18))}
+.station-hero.station-hero-fixed .hub-scene-image.season-夏::after{background:linear-gradient(180deg,rgba(255,246,197,.10),rgba(27,68,43,.25))}
+.station-hero.station-hero-fixed .hub-scene-image.season-秋::after{background:linear-gradient(180deg,rgba(242,174,111,.20),rgba(79,52,35,.22))}
+.station-hero.station-hero-fixed .hub-scene-image.season-冬::after{background:linear-gradient(180deg,rgba(219,235,249,.30),rgba(59,76,91,.25))}
+.station-hero.station-hero-fixed .hub-scene-image.time-morning::after{background:linear-gradient(115deg,rgba(255,218,168,.28),rgba(255,242,220,.08) 65%)}
+.station-hero.station-hero-fixed .hub-scene-image.time-dusk::after{background:linear-gradient(115deg,rgba(224,120,94,.28),rgba(59,42,60,.24))}
+.station-hero.station-hero-fixed .hub-scene-image.time-night::after{background:linear-gradient(180deg,rgba(7,20,43,.58),rgba(13,28,49,.68))}
