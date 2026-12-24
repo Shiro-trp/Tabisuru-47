@@ -2195,7 +2195,7 @@ const HUB_LOCAL_SCENES={
  "kusatsu-area":{className:"local-scene-gunma",label:"草津温泉の湯畑"},
  "kawagoe-sta":{className:"local-scene-saitama",label:"川越の時の鐘"},
  "narita-sta":{className:"local-scene-chiba",label:"成田山新勝寺"},
- "tokyo-sta":{className:"local-scene-tokyo",label:"東京駅丸の内駅舎"},
+ "tokyo-sta":{className:"local-scene-tokyo",label:"東京駅丸の内駅舎と遠景の東京タワー"},
  "kamakura-sta":{className:"local-scene-kanagawa",label:"鎌倉大仏と寺社の屋根"},
  "niigata-sta":{className:"local-scene-niigata",label:"萬代橋と信濃川"},
  "nagaoka-sta":{className:"local-scene-nagaoka",label:"信濃川と東山方面の山並み"},
@@ -2230,7 +2230,13 @@ const HUB_LOCAL_SCENES={
  "beppu-sta":{className:"local-scene-oita",label:"別府の湯けむり"},
  "takachiho-area":{className:"local-scene-miyazaki",label:"高千穂峡の柱状節理"},
  "sakurai-area":{className:"local-scene-kagoshima",label:"桜島"},
- "naha-kencho-sta":{className:"local-scene-okinawa",label:"首里城の城郭"}
+ "naha-kencho-sta":{className:"local-scene-okinawa",label:"首里城の城郭"},
+ "hakodate-sta":{className:"local-scene-hakodate",label:"函館山から望む港町"},
+ "otaru-sta":{className:"local-scene-otaru",label:"小樽運河の倉庫群"},
+ "yokohama-sta":{className:"local-scene-yokohama",label:"横浜ランドマークタワー"},
+ "matsue-sta":{className:"local-scene-matsue",label:"松江城"},
+ "hiroshima-sta":{className:"local-scene-hiroshima-city",label:"原爆ドーム"},
+ "takamatsu-sta":{className:"local-scene-takamatsu",label:"高松城と玉藻公園"}
 };
 const HUB_LOCAL_LANDMARK_TYPES={
  "sapporo-sta":"sapporo-tv-tower",
@@ -2245,7 +2251,7 @@ const HUB_LOCAL_LANDMARK_TYPES={
  "kusatsu-area":"kusatsu-yubatake",
  "kawagoe-sta":"kawagoe-bell",
  "narita-sta":"naritasan-temple",
- "tokyo-sta":"tokyo-station",
+ "tokyo-sta":"tokyo-station-tower",
  "kamakura-sta":"buddha",
  "niigata-sta":"bridge-bandai",
  "nagaoka-sta":"shinano-river-hills",
@@ -2280,7 +2286,13 @@ const HUB_LOCAL_LANDMARK_TYPES={
  "beppu-sta":"beppu-steam",
  "takachiho-area":"gorge",
  "sakurai-area":"volcano",
- "naha-kencho-sta":"castle-shuri"
+ "naha-kencho-sta":"castle-shuri",
+ "hakodate-sta":"hakodate-mountain-view",
+ "otaru-sta":"otaru-canal",
+ "yokohama-sta":"yokohama-landmark-tower",
+ "matsue-sta":"matsue-castle",
+ "hiroshima-sta":"hiroshima-dome",
+ "takamatsu-sta":"takamatsu-castle"
 };
 function getHubLocalLandmarkType(station){return HUB_LOCAL_LANDMARK_TYPES[String(station?.id||"")]||"";}
 function getHubLocalScene(station){return HUB_LOCAL_SCENES[String(station?.id||"")]||null;}
@@ -2488,7 +2500,14 @@ function getHubLandmarkArtwork(type,fill,accent){
   "castle-kumamoto":'<path d="M12 176 L28 132 L48 110 L132 110 L152 132 L168 176Z"/><path d="M38 110 Q90 76 142 110 L132 120 H48Z M52 83 Q90 53 128 83 L118 94 H62Z M66 57 Q90 36 114 57 L106 68 H74Z" fill="'+accent+'"/><path d="M78 140 H102 V176 H78Z"/>',
   "castle-shuri":'<path d="M8 176 V112 H172 V176Z"/><path d="M0 112 Q90 75 180 112 L168 124 H12Z M18 88 Q90 50 162 88 L150 100 H30Z" fill="'+accent+'"/><path d="M36 124 H144 V140 H36Z M54 140 V176 M126 140 V176" fill="none" stroke="'+fill+'" stroke-width="5"/>',
   "takamatsu-moat":'<path d="M0 142 Q90 130 180 142 V176 H0Z"/><path d="M16 92 H164 V142 H16Z M4 92 Q90 60 176 92 L164 104 H16Z" fill="'+accent+'"/><path d="M0 156 Q90 148 180 156" fill="none" stroke="'+accent+'" stroke-width="5"/>',
-  "mojiko-station":'<path d="M8 176 V82 H172 V176Z"/><path d="M0 82 Q90 52 180 82 L168 94 H12Z" fill="'+accent+'"/><path d="M22 104 H52 V150 H22Z M62 104 H90 V150 H62Z M100 104 H128 V150 H100Z M138 104 H158 V150 H138Z" fill="'+accent+'" opacity=".7"/><path d="M0 160 H180" stroke="'+accent+'" stroke-width="5"/>'
+  "mojiko-station":'<path d="M8 176 V82 H172 V176Z"/><path d="M0 82 Q90 52 180 82 L168 94 H12Z" fill="'+accent+'"/><path d="M22 104 H52 V150 H22Z M62 104 H90 V150 H62Z M100 104 H128 V150 H100Z M138 104 H158 V150 H138Z" fill="'+accent+'" opacity=".7"/><path d="M0 160 H180" stroke="'+accent+'" stroke-width="5"/>',
+  "hakodate-mountain-view":'<path d="M0 176 Q34 118 66 124 Q91 75 120 119 Q150 101 180 176Z"/><path d="M0 151 Q42 134 76 150 Q118 127 180 148" fill="none" stroke="'+accent+'" stroke-width="6"/>',
+  "otaru-canal":'<path d="M0 74 H180 V176 H0Z"/><path d="M0 92 H180 M0 112 H180" stroke="'+accent+'" stroke-width="5"/><path d="M12 74 V38 H65 V74 M76 74 V25 H130 V74 M140 74 V44 H170 V74" fill="none" stroke="'+fill+'" stroke-width="7"/><path d="M0 142 Q90 132 180 142" fill="none" stroke="'+accent+'" stroke-width="8"/>',
+  "yokohama-landmark-tower":'<path d="M70 176 L82 42 L98 42 L110 176Z"/><path d="M76 42 L84 24 H96 L104 42Z M83 24 L88 8 H92 L97 24Z" fill="'+accent+'"/><path d="M78 62 H102 M76 88 H104 M74 116 H106 M72 145 H108" stroke="'+accent+'" stroke-width="5"/><path d="M22 176 V110 H56 V176 M124 176 V96 H158 V176" fill="'+fill+'" opacity=".72"/>',
+  "matsue-castle":'<path d="M28 176 V112 H152 V176Z"/><path d="M40 112 Q90 82 140 112 L132 122 H48Z M52 88 Q90 58 128 88 L120 98 H60Z M65 64 Q90 42 115 64 L107 74 H73Z" fill="'+accent+'"/><path d="M80 42 L90 20 L100 42Z" fill="'+fill+'"/>',
+  "hiroshima-dome":'<path d="M22 176 V110 H158 V176Z"/><path d="M40 110 V75 H140 V110 M55 75 V52 H125 V75" fill="none" stroke="'+fill+'" stroke-width="7"/><path d="M76 52 Q90 26 104 52 L100 75 H80Z" fill="'+accent+'"/><path d="M12 176 H168" stroke="'+accent+'" stroke-width="5"/>',
+  "takamatsu-castle":'<path d="M24 176 V112 H156 V176Z"/><path d="M38 112 Q90 82 142 112 L132 122 H48Z M54 88 Q90 60 126 88 L118 98 H62Z M70 64 Q90 46 110 64 L102 74 H78Z" fill="'+accent+'"/><path d="M0 154 Q90 144 180 154" fill="none" stroke="'+accent+'" stroke-width="6"/>',
+  "tokyo-station-tower":'<g><path d="M0 176 V112 H92 V176Z"/><path d="M-6 112 Q46 88 98 112 L92 122 H0Z" fill="'+accent+'"/><path d="M12 132 H28 V160 H12Z M38 132 H54 V160 H38Z M64 132 H80 V160 H64Z" fill="'+accent+'" opacity=".65"/><path d="M126 176 L136 45 L151 45 L162 176Z"/><path d="M132 45 L140 27 H147 L156 45Z M140 27 L143 8 H145 L150 27Z" fill="'+accent+'"/><path d="M134 70 H158 M132 98 H160 M130 128 H162" stroke="'+accent+'" stroke-width="5"/></g>',
  };
  const baseType=String(type||"").split("-")[0];
  const artwork=shapes[type]||shapes[baseType]||shapes.oldtown;
@@ -2686,12 +2705,16 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
  // 拠点の背景ファミリーに応じて、樹林・田畑・街路・海岸の中景を追加。
  // 同じ形の反復を避け、拠点ID由来の配置で景色の個体差を保つ。
  const isRuralScene=/rural-station|mountain-valley|regional-town/.test(artFamily)||(!isUrban&&!isAirport&&!isPort&&!isCoast);
+ const ruralVariant=isRuralScene?mod(seed,4):-1;
  const vegetation=Array.from({length:isRuralScene?9:(isCoast||isIsland?6:4)},(_,i)=>{
   const x=mod(seed*5+i*137,1160),baseY=342+mod(seed+i*17,23),r=15+mod(seed+i*29,17);
   const crown=isIsland&&i%3===0?"#718b78":tree;
   return '<g opacity="'+(.42+mod(seed+i*7,25)/100)+'"><path d="M'+x+' '+baseY+' l-2 45" stroke="#65766b" stroke-width="5"/><path d="M'+(x-r)+' '+(baseY-8)+' Q'+(x-r*.9)+' '+(baseY-r*1.8)+' '+x+' '+(baseY-r*1.15)+' Q'+(x+r*1.1)+' '+(baseY-r*1.9)+' '+(x+r)+' '+(baseY-5)+' Q'+(x+r*.8)+' '+(baseY+8)+' '+x+' '+(baseY+5)+' Q'+(x-r*.9)+' '+(baseY+9)+' '+(x-r)+' '+(baseY-8)+'Z" fill="'+crown+'"/></g>';
  }).join("");
- const ruralDetails=isRuralScene?'<g fill="none" stroke="'+(season==="冬"?"#d9dfd9":"#d8cfad")+'" stroke-width="2.5" opacity=".5"><path d="M0 374 Q180 350 360 378 T720 376 T1200 366 M0 394 Q220 370 440 397 T880 393 T1200 384"/><path d="M175 350 L150 420 M405 350 L430 420 M760 350 L735 420 M1010 350 L1045 420"/></g><path d="M0 346 Q120 332 245 349 T500 350 T760 347 T1020 346 T1200 344" fill="none" stroke="'+tree+'" stroke-width="7" opacity=".32"/>':"";
+ const ruralVariantMarkup=!isRuralScene?"":ruralVariant===0?'<path d="M0 366 Q260 350 520 369 T1040 366 T1200 360 M0 390 Q260 374 520 393 T1040 390 T1200 384" fill="none" stroke="'+water+'" stroke-width="5" opacity=".72"/>'
+ :ruralVariant===1?'<g fill="'+tree+'" opacity=".8"><circle cx="170" cy="324" r="24"/><circle cx="330" cy="318" r="27"/><circle cx="500" cy="326" r="22"/><circle cx="680" cy="316" r="28"/><circle cx="860" cy="326" r="22"/><circle cx="1030" cy="318" r="26"/></g>'
+ :ruralVariant===2?'<path d="M760 345 V295 L820 250 L880 295 V345Z" fill="'+silhouetteBack+'" stroke="'+outline+'" stroke-width="3"/>'
+ :'<path d="M0 344 Q180 326 320 354 Q470 382 600 354 Q760 322 900 352 Q1040 380 1200 346 L1200 378 Q1040 410 900 378 Q760 348 600 380 Q470 408 320 380 Q180 352 0 378Z" fill="'+water+'" opacity=".86"/>'; const ruralDetails=isRuralScene?'<g fill="none" stroke="'+(season==="冬"?"#d9dfd9":"#d8cfad")+'" stroke-width="2.5" opacity=".5"><path d="M0 374 Q180 350 360 378 T720 376 T1200 366 M0 394 Q220 370 440 397 T880 393 T1200 384"/><path d="M175 350 L150 420 M405 350 L430 420 M760 350 L735 420 M1010 350 L1045 420"/></g><path d="M0 346 Q120 332 245 349 T500 350 T760 347 T1020 346 T1200 344" fill="none" stroke="'+tree+'" stroke-width="7" opacity=".32"/>':"";
  const urbanDetails=isUrban?'<g opacity=".3" fill="none" stroke="#dce3df" stroke-width="2"><path d="M0 358 H1200 M0 400 H1200"/><path d="M80 350 V420 M260 350 V420 M445 350 V420 M630 350 V420 M815 350 V420 M1000 350 V420"/></g>':"";
  const coastDetails=isCoast?'<g fill="none" stroke="#e0e9e5" stroke-width="2.5" opacity=".48"><path d="M0 310 Q150 298 300 314 T600 313 T900 308 T1200 312"/><path d="M0 328 Q170 316 340 331 T680 329 T1020 325 T1200 328"/><path d="M40 350 Q180 341 300 352 M760 347 Q900 338 1040 350"/></g>':"";
 
@@ -2707,7 +2730,7 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
   return "";
  })();
  const sceneName=label+"・"+(isAirport?"空港":isPort?"港":isStation?"駅":"周辺の風景");
- return '<div class="hub-scene-image hub-scene-new season-'+season+' '+time+'" data-background-group="'+group+'" data-terrain="'+terrain+'" data-art-family="'+escapeGameText(artFamily)+'" data-hub-id="'+escapeGameText(String(station?.id||""))+'" data-landmark-type="'+escapeGameText(landmarkType)+'" role="img" aria-label="'+escapeGameText(sceneName)+'"><svg class="hub-landscape-svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hub-sky-'+seed+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+skyTop+'"/><stop offset="1" stop-color="'+skyBottom+'"/></linearGradient></defs><rect width="1200" height="420" fill="url(#hub-sky-'+seed+')"/>'+stars+sun+clouds+terrainMarkup+landmarkBackdrop+sea+buildings.join("")+houses.join("")+landmark+groundMarkup+treeShapes+vegetation+ruralDetails+urbanDetails+coastDetails+airport+terminalDetails+stationForeground+portForeground+weatherOverlay+'</svg></div>';
+ return '<div class="hub-scene-image hub-scene-new season-'+season+' '+time+'" data-background-group="'+group+'" data-terrain="'+terrain+'" data-art-family="'+escapeGameText(artFamily)+'" data-rural-variant="'+(ruralVariant>=0?String(ruralVariant):"")+'" data-hub-id="'+escapeGameText(String(station?.id||""))+'" data-landmark-type="'+escapeGameText(landmarkType)+'" role="img" aria-label="'+escapeGameText(sceneName)+'"><svg class="hub-landscape-svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hub-sky-'+seed+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+skyTop+'"/><stop offset="1" stop-color="'+skyBottom+'"/></linearGradient></defs><rect width="1200" height="420" fill="url(#hub-sky-'+seed+')"/>'+stars+sun+clouds+terrainMarkup+landmarkBackdrop+sea+buildings.join("")+houses.join("")+landmark+groundMarkup+treeShapes+vegetation+ruralVariantMarkup+ruralDetails+urbanDetails+coastDetails+airport+terminalDetails+stationForeground+portForeground+weatherOverlay+'</svg></div>';
 }
  
 // SVGの図形をCanvasへラスタライズし、微細な紙・空気感のテクスチャを重ねる。
