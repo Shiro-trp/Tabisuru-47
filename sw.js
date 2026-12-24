@@ -16,10 +16,6 @@ const APP_SHELL = [
   "./assets/icons/bus.png",
   "./assets/icons/sinkansen.png",
   "./assets/icons/train.png",
-  "./assets/backgrounds/hub-scenes-atlas.webp",
-  "./assets/backgrounds/hub-rural-valley.webp",
-  "./assets/backgrounds/hub-rice-fields.webp",
-  "./assets/backgrounds/hub-snowy-mountains.webp",
   "./assets/backgrounds/hub-coastal-lighthouse.webp"
 ];
 
