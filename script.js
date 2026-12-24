@@ -2111,6 +2111,59 @@ function renderHorseRacingScreen(){
  $("#next-horse-race")?.addEventListener("click",()=>{createHorseRace();saveCurrentTrip();renderHorseRacingScreen();});
 }
 
+// Exact transport-node IDs keep each local landmark at its real game location.
+const HUB_LOCAL_SCENES={
+ "sapporo-sta":{className:"local-scene-hokkaido",label:"札幌テレビ塔"},
+ "aomori-sta":{className:"local-scene-aomori",label:"青森ベイブリッジ"},
+ "iwate-morioka-sta":{className:"local-scene-iwate",label:"岩手山と城下町"},
+ "matsushima-kaigan-sta":{className:"local-scene-miyagi",label:"松島の島影"},
+ "kakunodate-sta":{className:"local-scene-akita",label:"角館の武家屋敷"},
+ "yamadera-sta":{className:"local-scene-yamagata",label:"山寺の堂宇"},
+ "aizuwakamatsu-sta":{className:"local-scene-fukushima",label:"鶴ヶ城"},
+ "mito-sta":{className:"local-scene-ibaraki",label:"偕楽園の借景"},
+ "nikko-area":{className:"local-scene-tochigi",label:"日光東照宮"},
+ "kusatsu-area":{className:"local-scene-gunma",label:"草津温泉の湯畑"},
+ "kawagoe-sta":{className:"local-scene-saitama",label:"川越の時の鐘"},
+ "narita-sta":{className:"local-scene-chiba",label:"成田山新勝寺"},
+ "tokyo-sta":{className:"local-scene-tokyo",label:"東京駅丸の内駅舎"},
+ "kamakura-sta":{className:"local-scene-kanagawa",label:"鎌倉大仏と寺社の屋根"},
+ "niigata-sta":{className:"local-scene-niigata",label:"萬代橋と信濃川"},
+ "tateyama-area":{className:"local-scene-toyama",label:"立山連峰"},
+ "kanazawa-sta":{className:"local-scene-ishikawa",label:"金沢城の石川門"},
+ "echizen-area":{className:"local-scene-fukui",label:"東尋坊の断崖"},
+ "fuji-area":{className:"local-scene-yamanashi",label:"富士山"},
+ "matsumoto-sta":{className:"local-scene-nagano",label:"松本城と北アルプス"},
+ "shirakawa-area":{className:"local-scene-gifu",label:"白川郷の合掌造り"},
+ "atami-sta":{className:"local-scene-shizuoka",label:"熱海の海岸と温泉街"},
+ "nagoya-sta":{className:"local-scene-aichi",label:"名古屋城"},
+ "ise-sta":{className:"local-scene-mie",label:"伊勢神宮の宇治橋"},
+ "rail-1160102":{className:"local-scene-shiga",label:"彦根城"},
+ "amanohashidate-area":{className:"local-scene-kyoto",label:"天橋立"},
+ "osaka-sta":{className:"local-scene-osaka",label:"大阪城天守"},
+ "himeji-sta":{className:"local-scene-hyogo",label:"姫路城"},
+ "nara-sta":{className:"local-scene-nara",label:"東大寺大仏殿"},
+ "koyasan-area":{className:"local-scene-wakayama",label:"高野山の寺院群"},
+ "tottori-sta":{className:"local-scene-tottori",label:"鳥取砂丘"},
+ "izumoshi-sta":{className:"local-scene-shimane",label:"出雲大社の大社造"},
+ "kurashiki-sta":{className:"local-scene-okayama",label:"倉敷美観地区"},
+ "miyajima-area":{className:"local-scene-hiroshima",label:"厳島神社の大鳥居"},
+ "shimonoseki-sta":{className:"local-scene-yamaguchi",label:"関門橋"},
+ "naruto-sta":{className:"local-scene-tokushima",label:"鳴門海峡の渦潮"},
+ "takamatsu-sta":{className:"local-scene-kagawa",label:"高松城の水堀"},
+ "matsuyama-sta":{className:"local-scene-ehime",label:"松山城"},
+ "kochi-sta":{className:"local-scene-kochi",label:"高知城"},
+ "rail-1190202":{className:"local-scene-fukuoka",label:"門司港駅舎"},
+ "rail-1190504":{className:"local-scene-saga",label:"吉野ヶ里の物見櫓"},
+ "nagasaki-sta":{className:"local-scene-nagasaki",label:"長崎港と稲佐山"},
+ "kumamoto-sta":{className:"local-scene-kumamoto",label:"熊本城"},
+ "beppu-sta":{className:"local-scene-oita",label:"別府の湯けむり"},
+ "takachiho-area":{className:"local-scene-miyazaki",label:"高千穂峡の柱状節理"},
+ "sakurai-area":{className:"local-scene-kagoshima",label:"桜島"},
+ "naha-kencho-sta":{className:"local-scene-okinawa",label:"首里城の城郭"}
+};
+function getHubLocalScene(station){return HUB_LOCAL_SCENES[String(station?.id||"")]||null;}
+function getHubLocalSceneClass(station){return getHubLocalScene(station)?.className||"";}
+
 function getHubSceneryClass(station){
  const city=String(station?.city||"");
  const place=[station?.name,city,station?.prefecture].filter(Boolean).join(" ");
@@ -2271,7 +2324,7 @@ function getHubSceneryMarkup(station){
  const cls=getHubSceneryClass(station);
  const landmark=getHubLandmarkClass(station);
  const group=getHubBackgroundGroup(station);
- const label=group==="fuji-view"?"富士山の見える風景":
+ const label=localScene?.label||(group==="fuji-view"?"富士山の見える風景":
   group==="airport"?"空港の風景":
   group==="port"?"港の風景":
   ["landmark-hyogo","landmark-kumamoto","landmark-osaka","landmark-kanazawa","landmark-matsumoto","landmark-okayama"].includes(landmark)?"城郭のシルエット":
@@ -2291,7 +2344,7 @@ function renderStationScreen(){
  const hasTransportToday=!!currentNode&&getTimetableServicesForNode(currentNode.id).length>0;
  const weatherNode=currentNode||s;
  const hubWeatherArea=getWeatherAreaForNode(weatherNode),hubWeather=getWeatherForRegion(hubWeatherArea.key,gameDateKey(),demoGame.minutes,weatherNode),hubWeatherTheme="weather-"+hubWeather.condition;
-  showSubScreen('<div class="station-hero station-hero-fixed '+getHubSceneryClass(s)+' '+getHubLandmarkClass(s)+' '+hubWeatherTheme+' '+getGameTimeOfDayClass()+' "><div class="station-scenery" aria-hidden="true">'+getHubSceneryMarkup(s)+'</div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><section class="station-name-weather" aria-label="現在の拠点"><span class="station-name-weather-prefecture">'+escapeGameText(s.prefecture)+'</span><div class="station-name-weather-main"><span class="station-name-weather-place"><strong>'+escapeGameText(s.name)+'</strong><small>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</small></span><button class="station-name-weather-forecast" id="open-national-weather-name" type="button" aria-label="天気マップを表示"><span>'+weatherConditionIcon(hubWeather.condition)+' '+weatherConditionLabel(hubWeather.condition,state.language==="en")+'</span><strong>'+hubWeather.temperature+'°C</strong><small>'+escapeGameText(hubWeatherArea.area)+'</small><em>'+(state.language==="en"?"▶ View weather":"▶ 天気マップを見る")+'</em></button></div><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></section></div></div>'+renderTransportDisruptionNotice(getCurrentNode(),true)+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+renderThemeStampNotice()+renderPlannedRoutePanel()+
+  showSubScreen('<div class="station-hero station-hero-fixed '+getHubSceneryClass(s)+' '+getHubLandmarkClass(s)+' '+getHubLocalSceneClass(s)+' '+hubWeatherTheme+' '+getGameTimeOfDayClass()+' "><div class="station-scenery" aria-hidden="true">'+getHubSceneryMarkup(s)+'</div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><section class="station-name-weather" aria-label="現在の拠点"><span class="station-name-weather-prefecture">'+escapeGameText(s.prefecture)+'</span><div class="station-name-weather-main"><span class="station-name-weather-place"><strong>'+escapeGameText(s.name)+'</strong><small>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</small></span><button class="station-name-weather-forecast" id="open-national-weather-name" type="button" aria-label="天気マップを表示"><span>'+weatherConditionIcon(hubWeather.condition)+' '+weatherConditionLabel(hubWeather.condition,state.language==="en")+'</span><strong>'+hubWeather.temperature+'°C</strong><small>'+escapeGameText(hubWeatherArea.area)+'</small><em>'+(state.language==="en"?"▶ View weather":"▶ 天気マップを見る")+'</em></button></div><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></section></div></div>'+renderTransportDisruptionNotice(getCurrentNode(),true)+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+renderThemeStampNotice()+renderPlannedRoutePanel()+
  '<div class="station-primary-actions"><button class="game-main-button" id="open-boarding" '+(hasTransportToday?'':'disabled')+'>'+gameIcon("train",19)+' '+'公共交通機関に乗る'+'</button><button class="game-outline-button" id="open-timetable">時刻表</button>'+(state.mode==="flag"?"":'<button class="game-outline-button" id="open-transfer-guide">乗換案内</button>')+'</div>'+
  '<div class="game-action-grid"><button class="game-action-card" id="open-national-disruptions"><strong>全国の運行情報</strong><span>運休・遅延路線を確認</span></button><button class="game-action-card" id="open-passes"><strong>フリーパス</strong><span>乗り放題パスを購入・確認</span></button><button class="game-action-card" id="open-map">'+gameIcon("map",25)+'<strong>全国マップ</strong><span>路線と都市のつながり</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",25)+'<strong>街へ行く</strong><span>'+escapeGameText(s.city)+'を観光する</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",25)+'<strong>旅の記録</strong><span>これまでの旅を確認</span></button><button class="game-action-card" id="open-stamp-rally">'+gameIcon("gift",25)+'<strong>スタンプラリー</strong><span>全国47都道府県のスタンプを集めよう</span></button><button class="game-action-card" id="open-rest">'+gameIcon("heart",25)+'<strong>休憩する</strong><span>拠点で時間を過ごす</span></button><button class="game-action-card" id="open-souvenir-collection">'+gameIcon("gift",25)+'<strong>お土産図鑑</strong><span>集めたお土産を確認</span></button><button class="game-action-card taxi-action-card" id="call-taxi">'+gameIcon("taxi",25)+'<strong>タクシーを呼ぶ</strong><span>50km圏内の拠点へ</span></button></div>');
  $("#stamp-notice-close")?.addEventListener("click",()=>$("#stamp-notice-overlay")?.remove());
