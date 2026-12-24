@@ -2230,7 +2230,13 @@ const HUB_LOCAL_SCENES={
  "beppu-sta":{className:"local-scene-oita",label:"別府の湯けむり"},
  "takachiho-area":{className:"local-scene-miyazaki",label:"高千穂峡の柱状節理"},
  "sakurai-area":{className:"local-scene-kagoshima",label:"桜島"},
- "naha-kencho-sta":{className:"local-scene-okinawa",label:"首里城の城郭"}
+ "naha-kencho-sta":{className:"local-scene-okinawa",label:"首里城の城郭"},
+ "hakodate-sta":{className:"local-scene-hakodate",label:"函館山から望む港町"},
+ "otaru-sta":{className:"local-scene-otaru",label:"小樽運河の倉庫群"},
+ "yokohama-sta":{className:"local-scene-yokohama",label:"横浜ランドマークタワー"},
+ "matsue-sta":{className:"local-scene-matsue",label:"松江城"},
+ "hiroshima-sta":{className:"local-scene-hiroshima-city",label:"原爆ドーム"},
+ "takamatsu-sta":{className:"local-scene-takamatsu",label:"高松城と玉藻公園"}
 };
 const HUB_LOCAL_LANDMARK_TYPES={
  "sapporo-sta":"sapporo-tv-tower",
@@ -2280,7 +2286,13 @@ const HUB_LOCAL_LANDMARK_TYPES={
  "beppu-sta":"beppu-steam",
  "takachiho-area":"gorge",
  "sakurai-area":"volcano",
- "naha-kencho-sta":"castle-shuri"
+ "naha-kencho-sta":"castle-shuri",
+ "hakodate-sta":"hakodate-mountain-view",
+ "otaru-sta":"otaru-canal",
+ "yokohama-sta":"yokohama-landmark-tower",
+ "matsue-sta":"matsue-castle",
+ "hiroshima-sta":"hiroshima-dome",
+ "takamatsu-sta":"takamatsu-castle"
 };
 function getHubLocalLandmarkType(station){return HUB_LOCAL_LANDMARK_TYPES[String(station?.id||"")]||"";}
 function getHubLocalScene(station){return HUB_LOCAL_SCENES[String(station?.id||"")]||null;}
@@ -2488,7 +2500,13 @@ function getHubLandmarkArtwork(type,fill,accent){
   "castle-kumamoto":'<path d="M12 176 L28 132 L48 110 L132 110 L152 132 L168 176Z"/><path d="M38 110 Q90 76 142 110 L132 120 H48Z M52 83 Q90 53 128 83 L118 94 H62Z M66 57 Q90 36 114 57 L106 68 H74Z" fill="'+accent+'"/><path d="M78 140 H102 V176 H78Z"/>',
   "castle-shuri":'<path d="M8 176 V112 H172 V176Z"/><path d="M0 112 Q90 75 180 112 L168 124 H12Z M18 88 Q90 50 162 88 L150 100 H30Z" fill="'+accent+'"/><path d="M36 124 H144 V140 H36Z M54 140 V176 M126 140 V176" fill="none" stroke="'+fill+'" stroke-width="5"/>',
   "takamatsu-moat":'<path d="M0 142 Q90 130 180 142 V176 H0Z"/><path d="M16 92 H164 V142 H16Z M4 92 Q90 60 176 92 L164 104 H16Z" fill="'+accent+'"/><path d="M0 156 Q90 148 180 156" fill="none" stroke="'+accent+'" stroke-width="5"/>',
-  "mojiko-station":'<path d="M8 176 V82 H172 V176Z"/><path d="M0 82 Q90 52 180 82 L168 94 H12Z" fill="'+accent+'"/><path d="M22 104 H52 V150 H22Z M62 104 H90 V150 H62Z M100 104 H128 V150 H100Z M138 104 H158 V150 H138Z" fill="'+accent+'" opacity=".7"/><path d="M0 160 H180" stroke="'+accent+'" stroke-width="5"/>'
+  "mojiko-station":'<path d="M8 176 V82 H172 V176Z"/><path d="M0 82 Q90 52 180 82 L168 94 H12Z" fill="'+accent+'"/><path d="M22 104 H52 V150 H22Z M62 104 H90 V150 H62Z M100 104 H128 V150 H100Z M138 104 H158 V150 H138Z" fill="'+accent+'" opacity=".7"/><path d="M0 160 H180" stroke="'+accent+'" stroke-width="5"/>',
+  "hakodate-mountain-view":'<path d="M0 176 Q34 118 66 124 Q91 75 120 119 Q150 101 180 176Z"/><path d="M0 151 Q42 134 76 150 Q118 127 180 148" fill="none" stroke="'+accent+'" stroke-width="6"/>',
+  "otaru-canal":'<path d="M0 74 H180 V176 H0Z"/><path d="M0 92 H180 M0 112 H180" stroke="'+accent+'" stroke-width="5"/><path d="M12 74 V38 H65 V74 M76 74 V25 H130 V74 M140 74 V44 H170 V74" fill="none" stroke="'+fill+'" stroke-width="7"/><path d="M0 142 Q90 132 180 142" fill="none" stroke="'+accent+'" stroke-width="8"/>',
+  "yokohama-landmark-tower":'<path d="M70 176 L82 42 L98 42 L110 176Z"/><path d="M76 42 L84 24 H96 L104 42Z M83 24 L88 8 H92 L97 24Z" fill="'+accent+'"/><path d="M78 62 H102 M76 88 H104 M74 116 H106 M72 145 H108" stroke="'+accent+'" stroke-width="5"/><path d="M22 176 V110 H56 V176 M124 176 V96 H158 V176" fill="'+fill+'" opacity=".72"/>',
+  "matsue-castle":'<path d="M28 176 V112 H152 V176Z"/><path d="M40 112 Q90 82 140 112 L132 122 H48Z M52 88 Q90 58 128 88 L120 98 H60Z M65 64 Q90 42 115 64 L107 74 H73Z" fill="'+accent+'"/><path d="M80 42 L90 20 L100 42Z" fill="'+fill+'"/>',
+  "hiroshima-dome":'<path d="M22 176 V110 H158 V176Z"/><path d="M40 110 V75 H140 V110 M55 75 V52 H125 V75" fill="none" stroke="'+fill+'" stroke-width="7"/><path d="M76 52 Q90 26 104 52 L100 75 H80Z" fill="'+accent+'"/><path d="M12 176 H168" stroke="'+accent+'" stroke-width="5"/>',
+  "takamatsu-castle":'<path d="M24 176 V112 H156 V176Z"/><path d="M38 112 Q90 82 142 112 L132 122 H48Z M54 88 Q90 60 126 88 L118 98 H62Z M70 64 Q90 46 110 64 L102 74 H78Z" fill="'+accent+'"/><path d="M0 154 Q90 144 180 154" fill="none" stroke="'+accent+'" stroke-width="6"/>',
  };
  const baseType=String(type||"").split("-")[0];
  const artwork=shapes[type]||shapes[baseType]||shapes.oldtown;
