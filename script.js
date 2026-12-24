@@ -2139,20 +2139,96 @@ function getHubLandmarkClass(station){
   ["landmark-skytree",/東京スカイツリー|とうきょうスカイツリー|スカイツリー|押上|業平|墨田区/],
   ["landmark-kaminarimon",/雷門|浅草|浅草寺|台東区/],
   ["landmark-fuji",/富士山|富士市|富士駅|富士宮|河口湖|富士吉田|新富士/],
-  ["landmark-yokohama",/横浜|みなとみらい/],
+  ["landmark-sapporo",/札幌駅|札幌市/],
+  ["landmark-aomori",/青森駅|新青森|青森市/],
+  ["landmark-iwate",/盛岡駅|盛岡市/],
+  ["landmark-sendai",/仙台駅|仙台市/],
+  ["landmark-akita",/秋田駅|秋田市/],
+  ["landmark-yamagata",/山形駅|山形市/],
+  ["landmark-fukushima",/会津若松駅|会津若松市/],
+  ["landmark-ibaraki",/水戸駅|水戸市/],
+  ["landmark-tochigi",/日光駅|日光市/],
+  ["landmark-gunma",/高崎駅|高崎市/],
+  ["landmark-saitama",/大宮駅|さいたま市/],
+  ["landmark-chiba",/千葉駅|千葉市/],
+  ["landmark-yokohama",/横浜駅|横浜市|みなとみらい/],
   ["landmark-niigata",/新潟駅|新潟市/],
-  ["landmark-nagaoka",/長岡/],
-  ["landmark-matsumoto",/松本/],
-  ["landmark-kyoto",/京都|宇治/],
-  ["landmark-osaka",/大阪|梅田|難波/],
-  ["landmark-kanazawa",/金沢/],
-  ["landmark-sapporo",/札幌/],
-  ["landmark-sendai",/仙台/],
-  ["landmark-hiroshima",/広島/],
-  ["landmark-fukuoka",/福岡|博多/],
-  ["landmark-naha",/那覇/]
+  ["landmark-nagaoka",/長岡駅|長岡市/],
+  ["landmark-toyama",/富山駅|富山市/],
+  ["landmark-kanazawa",/金沢駅|金沢市/],
+  ["landmark-fukui",/福井駅|福井市/],
+  ["landmark-matsumoto",/松本駅|松本市/],
+  ["landmark-gifu",/岐阜駅|岐阜市/],
+  ["landmark-shizuoka",/静岡駅|静岡市/],
+  ["landmark-aichi",/名古屋駅|名古屋市/],
+  ["landmark-mie",/伊勢市駅|伊勢市/],
+  ["landmark-shiga",/彦根駅|彦根市/],
+  ["landmark-kyoto",/京都駅|京都市|宇治/],
+  ["landmark-osaka",/大阪駅|新大阪駅|大阪市|梅田|難波/],
+  ["landmark-hyogo",/姫路駅|姫路市|神戸市中央区|三宮駅/],
+  ["landmark-nara",/奈良駅|奈良市/],
+  ["landmark-wakayama",/和歌山駅|和歌山市/],
+  ["landmark-tottori",/鳥取駅|鳥取市/],
+  ["landmark-shimane",/松江駅|松江市|出雲市駅/],
+  ["landmark-okayama",/岡山駅|岡山市/],
+  ["landmark-hiroshima",/広島駅|広島市/],
+  ["landmark-yamaguchi",/岩国駅|岩国市/],
+  ["landmark-tokushima",/徳島駅|徳島市/],
+  ["landmark-kagawa",/高松駅|高松市/],
+  ["landmark-ehime",/松山駅|松山市/],
+  ["landmark-kochi",/高知駅|高知市/],
+  ["landmark-fukuoka",/博多駅|福岡市|博多/],
+  ["landmark-saga",/佐賀駅|佐賀市/],
+  ["landmark-nagasaki",/長崎駅|長崎市/],
+  ["landmark-kumamoto",/熊本駅|熊本市/],
+  ["landmark-oita",/別府駅|別府市/],
+  ["landmark-miyazaki",/宮崎駅|宮崎市/],
+  ["landmark-kagoshima",/鹿児島中央駅|鹿児島市/],
+  ["landmark-naha",/県庁前駅|那覇空港|那覇市|那覇/]
  ];
  return (rules.find(([cls,re])=>re.test(place))||[])[0]||"";
+}
+function getHubLandmarkSvg(landmark){
+ const landmarkArt={
+  "landmark-sapporo":'<g><rect x="900" y="222" width="210" height="70" fill="#eee5d0" stroke="#52636b" stroke-width="5"/><path d="M900 222h210l-28 -22H928Z" fill="#52636b"/><rect x="980" y="246" width="48" height="46" fill="#8c5445"/><circle cx="1004" cy="242" r="8" fill="#bd9b55"/></g>',
+  "landmark-aomori":'<g><path d="M900 292v-78l50 -34 50 34v78Z" fill="#b84d42" stroke="#653f39" stroke-width="4"/><path d="M920 226h60M930 246h40M940 266h20" stroke="#f4d7a2" stroke-width="7"/><path d="M950 180v-28" stroke="#65443b" stroke-width="5"/></g>',
+  "landmark-iwate":'<g><path d="M900 292v-55h35v-30h100v30h35v55Z" fill="#e8e4d7" stroke="#53636a" stroke-width="4"/><path d="M930 207l55 -36 55 36M946 177l39 -28 39 28" fill="none" stroke="#53636a" stroke-width="6"/></g>',
+  "landmark-akita":'<g><path d="M930 292v-78q55 -70 110 0v78Z" fill="#8c5441" stroke="#4e4840" stroke-width="4"/><path d="M920 218q65 -95 130 0l-15 10q-50 -62 -100 0Z" fill="#343d42"/><circle cx="985" cy="253" r="19" fill="#d8b46a"/></g>',
+  "landmark-yamagata":'<g><path d="M900 292 950 225 1000 252 1045 205 1120 292Z" fill="#78958a"/><path d="M945 247q42 -60 84 0" fill="none" stroke="#e6e9df" stroke-width="12"/><path d="M1038 292v-55h42v55" fill="#9a7860"/></g>',
+  "landmark-fukushima":'<g><path d="M900 292v-72h35v-28h100v28h35v72Z" fill="#eee8d8" stroke="#354b55" stroke-width="4"/><path d="M920 220l65 -38 65 38M940 190l45 -30 45 30" fill="none" stroke="#354b55" stroke-width="6"/><path d="M960 250h50v42h-50Z" fill="#384b54"/></g>',
+  "landmark-ibaraki":'<g><path d="M900 292v-42h45v-30h45v30h45v42Z" fill="#b9b5a5" stroke="#5c6868" stroke-width="4"/><path d="M915 250q80 -45 160 0" fill="none" stroke="#789a9b" stroke-width="7"/><circle cx="995" cy="202" r="17" fill="#e6d7a9"/></g>',
+  "landmark-tochigi":'<g><path d="M910 292v-70h35v-28h90v28h35v70Z" fill="#b64d3f" stroke="#62443b" stroke-width="4"/><path d="M930 222l60 -38 60 38M945 194l45 -28 45 28" fill="none" stroke="#d8bd83" stroke-width="7"/><path d="M970 252h40v40h-40Z" fill="#e6d9bd"/></g>',
+  "landmark-gunma":'<g><path d="M900 292q35 -100 70 0q35 -125 70 0Z" fill="#789486"/><path d="M965 292v-60h38v60" fill="#a66f4d"/><circle cx="984" cy="217" r="22" fill="#b64d3f"/></g>',
+  "landmark-saitama":'<g><path d="M900 292v-40h35v-48h90v48h35v40Z" fill="#8e9b9a" stroke="#52646b" stroke-width="4"/><path d="M950 252v-78h58v78" fill="#d4d9d2"/><path d="M963 190h32M963 210h32M963 230h32" stroke="#6e8187" stroke-width="5"/></g>',
+  "landmark-chiba":'<g><path d="M970 292v-112h58v112Z" fill="#8ab0b8" stroke="#4f6870" stroke-width="4"/><path d="M970 215h58M970 250h58M999 180v112" stroke="#d8e6e4" stroke-width="5"/><path d="M999 180l28 -24v24Z" fill="#a6c2c4"/></g>',
+  "landmark-toyama":'<g><path d="M880 292 940 190 980 245 1030 145 1120 292Z" fill="#718e91"/><path d="M1030 145 1015 180 1035 172 1050 193 1068 170 1080 194" fill="#f0f0e7"/><path d="M900 292h220" stroke="#506c71" stroke-width="6"/></g>',
+  "landmark-fukui":'<g><path d="M900 292v-55h42v-28h100v28h42v55Z" fill="#8e9d9c"/><path d="M925 235l67 -48 67 48" fill="none" stroke="#536a72" stroke-width="7"/><path d="M965 205l27 -42 27 42" fill="#e1e4dd"/><circle cx="992" cy="152" r="12" fill="#9aafad"/></g>',
+  "landmark-gifu":'<g><path d="M895 292 965 215 1030 235 1105 292Z" fill="#718a79"/><path d="M970 292v-58h55v58Z" fill="#e5e0ce" stroke="#59686a" stroke-width="4"/><path d="M962 234l36 -30 36 30M972 214l26 -23 26 23" fill="none" stroke="#4e5d62" stroke-width="5"/></g>',
+  "landmark-shizuoka":'<g><path d="M900 292 970 180 1005 220 1040 180 1120 292Z" fill="#7c9b8d"/><path d="M970 180 988 207 1006 197 1020 220 1040 180 1026 225 1005 212 985 228Z" fill="#f1eee3"/></g>',
+  "landmark-aichi":'<g><path d="M910 292v-68h30v-30h110v30h30v68Z" fill="#e5dfca" stroke="#52626b" stroke-width="4"/><path d="M930 224l65 -43 65 43M952 193l43 -29 43 29" fill="none" stroke="#52626b" stroke-width="6"/><path d="M975 255h40v37h-40Z" fill="#8b9c9a"/></g>',
+  "landmark-mie":'<g><path d="M930 292v-75h130v75Z" fill="#b64d3f"/><path d="M920 217h150M995 217v-85M965 132h60M975 132l-18 -16M1015 132l18 -16" stroke="#e8e0c8" stroke-width="7" fill="none"/></g>',
+  "landmark-shiga":'<g><path d="M900 292v-66h35v-26h100v26h35v66Z" fill="#eee7d7" stroke="#4f626a" stroke-width="4"/><path d="M920 226l65 -38 65 38M940 198l45 -28 45 28" fill="none" stroke="#52646a" stroke-width="6"/><path d="M880 292q110 -22 240 0" fill="none" stroke="#5795a3" stroke-width="8"/></g>',
+  "landmark-hyogo":'<g><path d="M900 292v-72h35v-26h100v26h35v72Z" fill="#eee8d8" stroke="#4e5e67" stroke-width="4"/><path d="M920 220l65 -42 65 42M940 192l45 -29 45 29" fill="none" stroke="#4e5e67" stroke-width="6"/><path d="M965 247h40v45h-40Z" fill="#9b5144"/></g>',
+  "landmark-nara":'<g><path d="M890 292v-72h210v72Z" fill="#a98b65"/><path d="M880 220q115 -88 230 0l-20 12q-95 -68 -190 0Z" fill="#39494b"/><path d="M980 292v-62h35v62" fill="#e4d7bb"/><circle cx="998" cy="250" r="12" fill="#bd9b68"/></g>',
+  "landmark-wakayama":'<g><path d="M900 292v-58h35v-28h100v28h35v58Z" fill="#f0e9d8" stroke="#4f6066" stroke-width="4"/><path d="M920 234l65 -40 65 40M940 205l45 -28 45 28" fill="none" stroke="#52636a" stroke-width="6"/><path d="M880 292q70 -60 140 0q60 -40 120 0" fill="none" stroke="#5793a0" stroke-width="7"/></g>',
+  "landmark-tottori":'<g><path d="M850 292q90 -115 180 0Z" fill="#c9ae78"/><path d="M950 292q90 -90 180 0Z" fill="#b99d6e"/><path d="M1000 292v-42q30 -25 60 0v42" fill="#7e927f"/></g>',
+  "landmark-shimane":'<g><path d="M900 292v-80h170v80Z" fill="#8d5542"/><path d="M890 212q95 -82 190 0l-18 12q-77 -62 -154 0Z" fill="#343f42"/><path d="M925 235h120M925 255h120" stroke="#e5d7bd" stroke-width="6"/></g>',
+  "landmark-okayama":'<g><path d="M900 292v-64h35v-28h100v28h35v64Z" fill="#252f36" stroke="#e6dfca" stroke-width="4"/><path d="M920 228l65 -42 65 42M940 199l45 -29 45 29" fill="none" stroke="#e6dfca" stroke-width="6"/><path d="M975 252h40v40h-40Z" fill="#e6dfca"/></g>',
+  "landmark-yamaguchi":'<g><path d="M870 292q60 -80 120 0q60 -80 120 0" fill="none" stroke="#b58b57" stroke-width="14"/><path d="M870 292q60 -80 120 0q60 -80 120 0" fill="none" stroke="#eee2c9" stroke-width="5"/><path d="M870 292v-35M990 292v-35M1110 292v-35" stroke="#6a6d5d" stroke-width="5"/></g>',
+  "landmark-tokushima":'<g><path d="M870 270q65 -55 130 0t130 0" fill="none" stroke="#5a9baa" stroke-width="12"/><path d="M870 292q65 -55 130 0t130 0" fill="none" stroke="#e2eee6" stroke-width="7"/><path d="M930 292v-70h110v70" fill="#a9784d"/></g>',
+  "landmark-kagawa":'<g><path d="M850 240h300" stroke="#64777a" stroke-width="12"/><path d="M870 240v52M930 240v52M990 240v52M1050 240v52M1110 240v52" stroke="#64777a" stroke-width="7"/><path d="M870 240q30 -110 60 0t60 0t60 0t60 0" fill="none" stroke="#d6ded7" stroke-width="8"/><path d="M850 292h300" stroke="#5495a5" stroke-width="10"/></g>',
+  "landmark-ehime":'<g><path d="M910 292v-70h35v-25h100v25h35v70Z" fill="#eee7d8" stroke="#50616a" stroke-width="4"/><path d="M930 222l65 -42 65 42M950 194l45 -29 45 29" fill="none" stroke="#52636a" stroke-width="6"/></g>',
+  "landmark-kochi":'<g><path d="M920 292v-65h35v-25h80v25h35v65Z" fill="#eee8d7" stroke="#52616a" stroke-width="4"/><path d="M940 227l55 -40 55 40M960 200l35 -27 35 27" fill="none" stroke="#52636a" stroke-width="6"/></g>',
+  "landmark-saga":'<g><path d="M900 292v-68h35v-28h100v28h35v68Z" fill="#d8d1bd" stroke="#56656a" stroke-width="4"/><path d="M920 224l65 -42 65 42M940 196l45 -29 45 29" fill="none" stroke="#56656a" stroke-width="6"/><path d="M960 250h50v42h-50Z" fill="#8e9b92"/></g>',
+  "landmark-nagasaki":'<g><path d="M920 292v-85h150v85Z" fill="#e9e3d2" stroke="#56666b" stroke-width="4"/><path d="M980 207v-45h30v45M995 162v-20" stroke="#56666b" stroke-width="6"/><path d="M940 230h110M940 252h110" stroke="#a6b9b4" stroke-width="5"/></g>',
+  "landmark-kumamoto":'<g><path d="M900 292v-72h35v-28h100v28h35v72Z" fill="#eee8d7" stroke="#3d505a" stroke-width="4"/><path d="M920 220l65 -43 65 43M940 192l45 -30 45 30" fill="none" stroke="#3d505a" stroke-width="6"/><path d="M965 250h40v42h-40Z" fill="#3d505a"/></g>',
+  "landmark-oita":'<g><path d="M870 292q40 -60 80 0q40 -80 80 0q40 -60 80 0" fill="none" stroke="#b9c5c0" stroke-width="13"/><path d="M870 292q40 -60 80 0q40 -80 80 0q40 -60 80 0" fill="none" stroke="#fff" stroke-width="5"/><path d="M910 220q-18 -25 0 -48M1000 210q-18 -25 0 -48M1080 220q-18 -25 0 -48" stroke="#e7e5d9" stroke-width="8" fill="none"/></g>',
+  "landmark-miyazaki":'<g><path d="M870 292q45 -85 90 0q45 -115 90 0q45 -85 90 0Z" fill="#7c9c85"/><path d="M950 292v-42h100v42" fill="#b3a17d"/><path d="M1000 250v-35" stroke="#f1e7c9" stroke-width="7"/></g>',
+  "landmark-kagoshima":'<g><path d="M880 292 945 210 980 238 1025 135 1090 230 1130 292Z" fill="#667c78"/><path d="M1025 135q-15 -30 10 -45q30 20 5 48" fill="#a9b2ac"/><path d="M990 292q40 -20 80 0" stroke="#6b9ba0" stroke-width="9" fill="none"/></g>'
+ };
+ return landmarkArt[landmark]||"";
+}
+
 }
 function getHubScenerySvg(station){
  const place=[station?.id,station?.name,station?.city,station?.prefecture].filter(Boolean).join("|");
@@ -2254,6 +2330,7 @@ function getHubScenerySvg(station){
   scenery+='<path d="M0 330Q250 290 500 330T950 315T1200 320V420H0Z" fill="'+ground+'"/>';
  }
  if(!urban&&landmark==="landmark-fuji")scenery+='<path d="M555 330 765 72 830 145 900 72 1115 330Z" fill="#718d87"/><path d="M765 72 798 124 827 111 850 144 900 72 875 154 845 134 815 160 790 132Z" fill="#f2f0e7"/>';
+ scenery+=getHubLandmarkSvg(landmark);
  if(!urban&&season==="春"&&(plain||cls.includes("terrain-rolling"))){
   for(let i=0;i<9;i++){const x=70+i*135+(seed%31),y=290+(i%3)*13;scenery+='<g fill="#e8b8c7" opacity=".9"><circle cx="'+x+'" cy="'+y+'" r="13"/><circle cx="'+(x+10)+'" cy="'+(y-8)+'" r="10"/></g><path d="M'+x+' '+(y+8)+'v35" stroke="#6c795d" stroke-width="5"/>';}
  }else if(!urban&&season==="秋"&&(plain||cls.includes("terrain-rolling"))){
