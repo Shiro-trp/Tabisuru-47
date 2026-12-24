@@ -2107,10 +2107,38 @@ function renderHorseRacingScreen(){
 }
 
 function getHubSceneryClass(station){
- if(station.type==="空港")return "scenery-airport";
- if(station.type==="港")return "scenery-port";
- const urban=(station.lines||[]).length>=3||/東京|大阪|名古屋|横浜|札幌|仙台|福岡|京都|神戸|広島|新潟/.test(station.city||"");
+ const place=[station?.name,station?.city,station?.prefecture].filter(Boolean).join(" ");
+ if(station.type==="空港"||station.type==="airport")return "scenery-airport";
+ if(station.type==="港"||station.type==="port"||/港|漁港|海岸|岬|フェリーターミナル/.test(place))return "scenery-rural-coast";
+ const mountain=/山|高原|峠|渓谷|温泉|白馬|妙高|魚沼|十日町|飯山|高山|飛騨|奥飛騨|箱根|日光|那須|軽井沢|富良野|美瑛|阿蘇|霧島|高千穂|由布|白川/.test(place);
+ if(mountain)return "scenery-rural-mountain";
+ const rice=/新潟|長岡|三条|燕|庄内|酒田|鶴岡|秋田|大潟|佐賀平野|越後平野|米どころ/.test(place);
+ if(rice)return "scenery-rural-rice";
+ const urban=(station.lines||[]).length>=3||/札幌市|青森市|盛岡市|仙台市|秋田市|山形市|福島市|水戸市|宇都宮市|前橋市|さいたま市|千葉市|東京都|横浜市|甲府市|長野市|新潟市|富山市|金沢市|福井市|岐阜市|静岡市|名古屋市|津市|大津市|京都市|大阪市|奈良市|和歌山市|神戸市|鳥取市|松江市|岡山市|広島市|山口市|徳島市|高松市|松山市|高知市|福岡市|佐賀市|長崎市|熊本市|大分市|宮崎市|鹿児島市|那覇市/.test(place);
  return urban?"scenery-urban":"scenery-rural";
+}
+function getHubLandmarkClass(station) {
+ const place=[station?.name,station?.city,station?.prefecture].filter(Boolean).join(" ");
+ const rules=[
+  [/富士|河口湖|富士宮/,"fuji"],[/京都|清水寺|東山/,"kyoto"],[/大阪城|大阪市|難波|梅田/,"osaka"],
+  [/東京|千代田区|港区|新宿区|渋谷区/,"tokyo"],[/姫路/,"himeji"],[/名古屋|愛知県/,"nagoya"],
+  [/広島|宮島|廿日市/,"hiroshima"],[/金沢|石川県/,"kanazawa"],[/奈良|斑鳩/,"nara"],
+  [/札幌|北海道/,"sapporo"],[/長岡|新潟県/,"niigata"],[/松本|長野県/,"matsumoto"],
+  [/横浜|神奈川県/,"yokohama"],[/神戸|兵庫県/,"kobe"],[/仙台|宮城県/,"sendai"],[/福岡|博多/,"fukuoka"],
+  [/青森|ねぶた/,"aomori"],[/盛岡|岩手県/,"morioka"],[/秋田|なまはげ/,"akita"],[/山形|蔵王/,"yamagata"],
+  [/福島|会津若松|磐梯/,"fukushima"],[/水戸|茨城県/,"mito"],[/宇都宮|栃木県/,"utsunomiya"],
+  [/前橋|高崎|群馬県/,"maebashi"],[/さいたま|埼玉県/,"saitama"],[/千葉|成田|房総/,"chiba"],
+  [/甲府|山梨県/,"kofu"],[/富山|富山県/,"toyama"],[/福井|恐竜/,"fukui"],[/岐阜|白川郷/,"gifu"],
+  [/静岡|浜松|駿河/,"shizuoka"],[/津市|伊勢|三重県/,"mie"],[/大津|滋賀県/,"otsu"],
+  [/和歌山|高野山/,"wakayama"],[/鳥取|砂丘/,"tottori"],[/松江|出雲|島根県/,"matsue"],
+  [/岡山|倉敷|後楽園/,"okayama"],[/下関|山口|錦帯橋/,"yamaguchi"],[/徳島|鳴門/,"tokushima"],
+  [/高松|香川県|栗林/,"takamatsu"],[/松山|道後/,"matsuyama"],[/高知|桂浜/,"kochi"],
+  [/佐賀|吉野ヶ里/,"saga"],[/長崎|佐世保|ハウステンボス/,"nagasaki"],[/熊本|阿蘇/,"kumamoto"],
+  [/大分|別府|由布/,"oita"],[/宮崎|日南/,"miyazaki"],[/鹿児島|桜島|指宿/,"kagoshima"],
+  [/那覇|沖縄|石垣|宮古島/,"naha"]
+ ];
+ for(const [pattern,key] of rules)if(pattern.test(place))return "landmark-"+key;
+ return "landmark-regional";
 }
 function renderStationScreen(){
  const s=demoGame.station;
