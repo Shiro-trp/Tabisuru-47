@@ -492,3 +492,9 @@ https://shiro-trp.github.io/Tabisuru-47/
 - Restored the earlier open city skyline and countryside compositions.
 - Removed foreground rail/platform overlays and landmark silhouettes from the station hero; the scenery remains visible behind the station information.
 - Save data, timetables, and travel rules are unchanged.
+
+
+## v1.3.26
+- Restore the station background to the simple urban / rural two-scene design by removing the experimental scenery override.
+- Add animated loading transitions for the national map, timetable, transport selection, and service disruption screen.
+- Preserve travel saves and timetable data.
