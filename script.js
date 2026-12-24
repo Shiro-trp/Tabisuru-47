@@ -2700,7 +2700,7 @@ function serviceIntervalMinutes(service,fromIndex=0) {
     const node=getTransportNodeById(id)||transportNodes.find(item=>item.id===id);
     return /東京都|千代田区|中央区|港区|新宿区|渋谷区|豊島区|台東区|墨田区|江東区|品川区|目黒区|大田区|世田谷区|中野区|杉並区|北区|荒川区|板橋区|練馬区|足立区|葛飾区|江戸川区|横浜市|川崎市|さいたま市|千葉市|大阪市|京都市|神戸市|名古屋市|福岡市/.test(String(node?.city||""))||(["東京都","大阪府"].includes(node?.prefecture)&&(node?.lines||[]).length>=2);
   });
-  if(type==="rail"&&routeInfo?.speedClass==="local"&&!urbanRoute){
+  if(type==="rail"&&service.kind==="local"&&routeInfo?.speedClass==="local"&&!urbanRoute){
     const configured=Number(service.intervalMinutes);
     return Math.max(120,Math.min(240,Number.isFinite(configured)&&configured>0?configured:180));
   }
@@ -2943,7 +2943,7 @@ function getTransportServiceRunsForDay(service,dayStart) {
 }
 const localRouteDepartureSlotCache = new Map();
 function isRuralLocalRailService(service){
- if(serviceMode(service)!=="rail")return false;
+ if(serviceMode(service)!=="rail"||service.kind!=="local")return false;
  const route=transportRoutes.find(item=>item.id===(service.routeId||service.id));
  if(route?.speedClass!=="local")return false;
  const stops=route.stops?.length?route.stops:(service.stops||[]);
