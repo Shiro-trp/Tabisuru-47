@@ -2577,15 +2577,28 @@ function serviceSpeedMultiplier(service) {
   return (route?.speedClass==="local"?0.8:1)*routeFactor;
 }
 function travelEstimate(service,fromIndex,toIndex) {
-  let km=0;
+  let km=0,sharedKm=0;
+  const coupledGroup=String(service?.coupledGroup||"");
+  const sharedFrom=(service.stops||[]).indexOf(String(service?.coupledFromStop||""));
+  const sharedTo=(service.stops||[]).indexOf(String(service?.coupledToStop||""));
+  const sharedMin=Math.min(sharedFrom,sharedTo),sharedMax=Math.max(sharedFrom,sharedTo);
   for(let i=fromIndex;i<toIndex;i++){
     const a=transportNodes.find(node=>node.id===service.stops[i]);
     const b=transportNodes.find(node=>node.id===service.stops[i+1]);
     const routeFactor=serviceMode(service)==="flight"?1:1.12;
-    km+=distanceKm(a,b)*routeFactor;
+    const legKm=distanceKm(a,b)*routeFactor;
+    km+=legKm;
+    if(coupledGroup&&sharedFrom>=0&&sharedTo>=0&&i>=sharedMin&&i<sharedMax)sharedKm+=legKm;
   }
   const type=serviceMode(service);
   const multiplier=serviceSpeedMultiplier(service);
+  let sharedMultiplier=multiplier;
+  if(coupledGroup&&sharedKm>0){
+    const peers=transportServices.filter(item=>String(item.coupledGroup||"")===coupledGroup&&serviceDirection(item)===serviceDirection(service)&&String(item.coupledFromStop||"")===String(service.coupledFromStop||"")&&String(item.coupledToStop||"")===String(service.coupledToStop||""));
+    const anchor=[service,...peers].sort((a,b)=>String(a.id).localeCompare(String(b.id),"ja"))[0];
+    sharedMultiplier=serviceSpeedMultiplier(anchor);
+  }
+  const distanceMinutes=(km-sharedKm)/multiplier+sharedKm/sharedMultiplier;
   const terminalMinutes=type==="flight"?25:type==="ferry"?30:0;
   const legMinutes=Array.isArray(service.travelMinutesByLeg)?service.travelMinutesByLeg.slice(fromIndex,toIndex).reduce((sum,value)=>sum+(Number(value)||0),0):null;
   const stopoverMinutes=Array.isArray(service.stopoverMinutes)?service.stopoverMinutes.slice(fromIndex+1,toIndex).reduce((sum,value)=>sum+(Number(value)||0),0):0;
@@ -2593,7 +2606,7 @@ function travelEstimate(service,fromIndex,toIndex) {
   const speedBaseline=type==="shinkansen"?3.6:type==="rail"?1:multiplier;
   const minutes=Number.isFinite(explicitMinutes)&&explicitMinutes>0
     ?Math.max(1,Math.round(explicitMinutes*speedBaseline/multiplier))
-    :Math.max(type==="flight"?45:10,Math.round(km/multiplier+(toIndex-fromIndex)*3+terminalMinutes));
+    :Math.max(type==="flight"?45:10,Math.round(distanceMinutes+(toIndex-fromIndex)*3+terminalMinutes));
   const round10=value=>Math.round(value/10)*10;
   const round100=value=>Math.round(value/100)*100;
   const route=transportRoutes.find(item=>item.id===service.routeId);
