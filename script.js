@@ -3472,8 +3472,29 @@ function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",m
    const insideMap=insideView&&e.clientX>=rect.left+margin&&e.clientY>=rect.top+margin&&e.clientX<=rect.right-margin&&e.clientY<=rect.bottom-margin;
    const insideWrapper=e.ax>=margin&&e.ay>=margin&&e.ax<=bounds.width-margin&&e.ay<=bounds.height-margin;
    if(!insideMap||!insideWrapper){e.card.style.display="none";e.line.style.display="none";e.dot.style.display="none";return;}
-   e.line.style.display="";e.dot.style.display="";let chosen=null,best=Infinity;
-   candidates.forEach(([dx,dy])=>{const x=e.ax+dx,y=e.ay+dy;if(x<w/2+7||x>bounds.width-w/2-7||y<h/2+7||y>bounds.height-h/2-7)return;const box={left:x-w/2,right:x+w/2,top:y-h/2,bottom:y+h/2},overlap=placed.some(o=>box.left<o.right+14&&box.right>o.left-14&&box.top<o.bottom+14&&box.bottom>o.top-14),score=Math.hypot(dx,dy)+(Math.abs(dx)<20?8:0)+(Math.abs(dy)<20?8:0);if(!overlap&&score<best){chosen={x,y,box};best=score;}});
+   e.line.style.display="";e.dot.style.display="";
+   let chosen=null,best=Infinity;
+   const scorePosition=(x,y)=>{
+    if(x<w/2+5||x>bounds.width-w/2-5||y<h/2+5||y>bounds.height-h/2-5)return;
+    const box={left:x-w/2,right:x+w/2,top:y-h/2,bottom:y+h/2};
+    let overlapArea=0;
+    placed.forEach(o=>{
+     const ox=Math.max(0,Math.min(box.right,o.right+8)-Math.max(box.left,o.left-8));
+     const oy=Math.max(0,Math.min(box.bottom,o.bottom+8)-Math.max(box.top,o.top-8));
+     overlapArea+=ox*oy;
+    });
+    const distance=Math.hypot(x-e.ax,y-e.ay),score=distance+overlapArea*3;
+    if(score<best){chosen={x,y,box};best=score;}
+   };
+   candidates.forEach(([dx,dy])=>scorePosition(e.ax+dx,e.ay+dy));
+   // If radial placement is crowded, search the full overlay and use the
+   // least-overlapping position instead of hiding a major-city card.
+   if(!chosen||best>Math.hypot(bounds.width,bounds.height)*0.72){
+    const stepX=Math.max(48,Math.floor(w/2+12)),stepY=Math.max(42,Math.floor(h/2+10));
+    for(let y=h/2+6;y<=bounds.height-h/2-6;y+=stepY){
+     for(let x=w/2+6;x<=bounds.width-w/2-6;x+=stepX)scorePosition(x,y);
+    }
+   }
    if(!chosen){e.card.style.display="none";e.line.style.display="none";e.dot.style.display="none";return;}
    e.card.style.display="flex";e.card.style.left=chosen.x+"px";e.card.style.top=chosen.y+"px";placed.push(chosen.box);
    const endX=Math.max(chosen.box.left,Math.min(chosen.box.right,e.ax)),endY=Math.max(chosen.box.top,Math.min(chosen.box.bottom,e.ay));
