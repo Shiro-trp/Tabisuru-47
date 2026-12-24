@@ -3519,9 +3519,9 @@ function getWeatherAreaForPrefecture(prefecture,city){
  return node?getWeatherAreaForNode(node):{prefecture,area:"全域",key:prefecture+"::全域",label:prefecture+"・全域"};
 }
 
-function renderWeatherIslandCard(english=false){
+function renderWeatherIslandCard(english=false,forecastDateKey=gameDateKey()){
  const areas=["伊豆諸島","小笠原"];
- return '<section class="weather-islands-panel"><strong>'+(english?"Tokyo Islands":"東京都・島嶼部")+'</strong><div class="weather-islands-grid">'+areas.map(area=>{const weather=getWeatherForRegion("東京都::"+area);return '<article class="weather-island-card"><span>'+area+'</span>'+weatherSummaryMarkup(weather,english)+'</article>';}).join("")+'</div></section>';
+ return '<section class="weather-islands-panel"><strong>'+(english?"Tokyo Islands":"東京都・島嶼部")+'</strong><div class="weather-islands-grid">'+areas.map(area=>{const weather=getWeatherForRegion("東京都::"+area,forecastDateKey);return '<article class="weather-island-card"><span>'+area+'</span>'+weatherSummaryMarkup(weather,english)+'</article>';}).join("")+'</div></section>';
 }
 function placeWeatherPrefectureCards(map,wrapper,prefectures,selectedRegion="",mode="prefecture",forecastDateKey=addDateDays(gameDateKey(),weatherForecastOffset)){
  if(!map||!wrapper)return;
@@ -3612,7 +3612,7 @@ async function renderNationalWeather(level="national",selectedRegion="",selected
  let pageTitle=english?"National Weather":"全国の天気",backAction=renderStationScreen,backLabel=english?"Back to Hub":"拠点に戻る";
  if(level==="national"){
   body+='<div class="prefecture-map-wrap weather-prefecture-map-wrap weather-national-map-wrap"><div class="prefecture-map prefecture-map--national" id="weather-japan-map"></div><div class="weather-map-zoom-controls" aria-label="地図の拡大縮小"><button type="button" data-map-zoom="in" aria-label="拡大">＋</button><button type="button" data-map-zoom="out" aria-label="縮小">－</button><button type="button" data-map-zoom="reset" aria-label="全体表示">全体</button></div></div>';
-  body+=renderWeatherIslandCard(english);
+  body+=renderWeatherIslandCard(english,forecastDateKey);
   body+='<div class="weather-map-grid">';
   WEATHER_REGION_PREFECTURES.forEach(region=>{
    const samples=region.cities.map(([city,label])=>{const pref=region.prefectures.find(p=>transportNodes.some(n=>n.prefecture===p&&(String(n.city||"").includes(city)||String(n.name||"").includes(city))))||region.prefectures[0];const area=getWeatherAreaForPrefecture(pref,city);return {city:label,weather:getWeatherForRegion(area.key,forecastDateKey,demoGame.minutes,transportNodes.find(n=>n.prefecture===pref&&(String(n.city||"").includes(city)||String(n.name||"").includes(city))))};});
