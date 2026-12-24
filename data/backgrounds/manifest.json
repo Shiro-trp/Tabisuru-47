@@ -6,7 +6,22 @@
     "fit": "cover",
     "position": "50% 50%",
     "seasonalEffects": true,
-    "weatherEffects": true
+    "weatherEffects": true,
+    "canvas": {
+      "aspectRatio": "3:1",
+      "recommendedPixels": "2400x800",
+      "fit": "cover",
+      "mobileSafeArea": {
+        "left": "0-38%",
+        "right": "62-100%",
+        "primaryLandmark": "center-right"
+      },
+      "uiSafeArea": {
+        "left": "0-42%",
+        "vertical": "lower-half"
+      },
+      "style": "restrained-hand-painted-game-background"
+    }
   },
   "prototypes": [
     {
@@ -38,7 +53,23 @@
         "snow": "moderate",
         "vegetation": "temperate"
       },
-      "status": "planned"
+      "status": "art-direction-ready",
+      "composition": {
+        "viewpoint": "riverside-side-view",
+        "landmarkPlacement": "center-right",
+        "uiSafeArea": "lower-left",
+        "bridgeAccuracy": "Bandai Bridge must be a six-main-span reinforced-concrete filled spandrel arch bridge with granite cladding; do not replace with a generic stone viaduct",
+        "river": "Shinano River foreground and midground",
+        "skyline": "Niigata central low-to-mid-rise urban fabric; no invented signature tower",
+        "prohibit": [
+          "Tokyo Tower",
+          "Tokyo Skytree",
+          "generic broadcast tower",
+          "unverified mountain skyline",
+          "text or signage"
+        ],
+        "detail": "large deliberate shapes; selective architectural detail; restrained palette; no uniform window patterns or glossy AI-like texture"
+      }
     },
     {
       "id": "nagaoka",
