@@ -2110,12 +2110,13 @@ function getHubSceneryClass(station){
  const place=[station?.name,station?.city,station?.prefecture].filter(Boolean).join(" ");
  if(station.type==="空港"||station.type==="airport")return "scenery-airport";
  if(station.type==="港"||station.type==="port"||/港|漁港|海岸|岬|フェリーターミナル/.test(place))return "scenery-rural-coast";
- const mountain=/山|高原|峠|渓谷|温泉|白馬|妙高|魚沼|十日町|飯山|高山|飛騨|奥飛騨|箱根|日光|那須|軽井沢|富良野|美瑛|阿蘇|霧島|高千穂|由布|白川/.test(place);
+ const urban=(station.lines||[]).length>=3||/札幌市|青森市|盛岡市|仙台市|秋田市|山形市|福島市|水戸市|宇都宮市|前橋市|さいたま市|千葉市|東京都|横浜市|甲府市|長野市|新潟市|富山市|金沢市|福井市|岐阜市|静岡市|名古屋市|津市|大津市|京都市|大阪市|奈良市|和歌山市|神戸市|鳥取市|松江市|岡山市|広島市|山口市|徳島市|高松市|松山市|高知市|福岡市|佐賀市|長崎市|熊本市|大分市|宮崎市|鹿児島市|那覇市/.test(place);
+ if(urban)return "scenery-urban";
+ const mountain=/山間|山岳|山頂|山麓|高原|峠|渓谷|温泉|白馬|妙高|魚沼|十日町|飯山|高山|飛騨|奥飛騨|箱根|日光|那須|軽井沢|富良野|美瑛|阿蘇|霧島|高千穂|由布|白川/.test(place);
  if(mountain)return "scenery-rural-mountain";
  const rice=/新潟|長岡|三条|燕|庄内|酒田|鶴岡|秋田|大潟|佐賀平野|越後平野|米どころ/.test(place);
  if(rice)return "scenery-rural-rice";
- const urban=(station.lines||[]).length>=3||/札幌市|青森市|盛岡市|仙台市|秋田市|山形市|福島市|水戸市|宇都宮市|前橋市|さいたま市|千葉市|東京都|横浜市|甲府市|長野市|新潟市|富山市|金沢市|福井市|岐阜市|静岡市|名古屋市|津市|大津市|京都市|大阪市|奈良市|和歌山市|神戸市|鳥取市|松江市|岡山市|広島市|山口市|徳島市|高松市|松山市|高知市|福岡市|佐賀市|長崎市|熊本市|大分市|宮崎市|鹿児島市|那覇市/.test(place);
- return urban?"scenery-urban":"scenery-rural";
+ return "scenery-rural";
 }
 function getHubLandmarkClass(station) {
  const place=[station?.name,station?.city,station?.prefecture].filter(Boolean).join(" ");
