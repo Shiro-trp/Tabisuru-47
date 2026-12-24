@@ -2818,3 +2818,23 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
  .station-hero.station-hero-fixed .station-name-weather-forecast>strong{font-size:20px}
  .station-hero.station-hero-fixed .station-time{font-size:11px!important;margin-top:4px!important}
 }
+
+
+/* Illustration-first hub backgrounds: artwork and live atmosphere are separate layers. */
+.hub-scene-illustrated{position:absolute;inset:0;overflow:hidden;background:#9eafb3}
+.hub-scene-illustrated .hub-illustration-art{position:absolute;inset:0;background-image:var(--hub-art);background-size:cover;background-position:var(--hub-focus-x,50%) var(--hub-focus-y,55%);transform:scale(1.015)}
+.hub-scene-illustrated .hub-illustration-atmosphere{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(16,34,45,.03),rgba(16,34,45,0) 42%,rgba(10,24,32,.12));mix-blend-mode:multiply}
+.hub-scene-illustrated.season-冬 .hub-illustration-atmosphere{background:linear-gradient(180deg,rgba(205,224,235,.18),rgba(205,224,235,.04) 60%,rgba(220,230,235,.16))}
+.hub-scene-illustrated.season-秋 .hub-illustration-atmosphere{background:linear-gradient(180deg,rgba(239,190,133,.13),rgba(190,132,83,.08))}
+.hub-scene-illustrated.season-夏 .hub-illustration-atmosphere{background:linear-gradient(180deg,rgba(255,232,167,.08),rgba(45,93,73,.06))}
+.hub-scene-illustrated.morning .hub-illustration-atmosphere,.hub-scene-illustrated.dawn .hub-illustration-atmosphere{background:linear-gradient(180deg,rgba(247,190,143,.20),rgba(255,226,187,.04) 60%,rgba(10,24,32,.12))}
+.hub-scene-illustrated.evening .hub-illustration-atmosphere,.hub-scene-illustrated.dusk .hub-illustration-atmosphere{background:linear-gradient(180deg,rgba(87,76,115,.24),rgba(225,145,105,.18) 70%,rgba(22,31,48,.22))}
+.hub-scene-illustrated.night .hub-illustration-art{filter:brightness(.48) saturate(.72) hue-rotate(8deg)}
+.hub-scene-illustrated.night .hub-illustration-atmosphere{background:linear-gradient(180deg,rgba(12,26,48,.38),rgba(12,26,48,.22) 55%,rgba(8,18,34,.48))}
+.hub-scene-illustrated[data-weather="cloudy"] .hub-illustration-atmosphere{background:linear-gradient(180deg,rgba(105,122,132,.28),rgba(105,122,132,.08))}
+.hub-scene-illustrated[data-weather="rain"] .hub-illustration-art,.hub-scene-illustrated[data-weather="heavyRain"] .hub-illustration-art{filter:saturate(.78) brightness(.82)}
+.hub-scene-illustrated[data-weather="rain"] .hub-illustration-weather,.hub-scene-illustrated[data-weather="heavyRain"] .hub-illustration-weather{position:absolute;inset:0;background:repeating-linear-gradient(108deg,transparent 0 21px,rgba(225,238,244,.28) 22px,transparent 23px 39px);opacity:.5}
+.hub-scene-illustrated[data-weather="heavyRain"] .hub-illustration-weather{opacity:.78}
+.hub-scene-illustrated[data-weather="snow"] .hub-illustration-weather,.hub-scene-illustrated[data-weather="heavySnow"] .hub-illustration-weather{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.85) 1px,transparent 2px);background-size:31px 37px;opacity:.55}
+.hub-scene-illustrated[data-weather="heavySnow"] .hub-illustration-weather{background-size:23px 29px;opacity:.8}
+.hub-scene-illustrated[data-weather="strongWind"] .hub-illustration-weather{position:absolute;inset:0;background:repeating-linear-gradient(170deg,transparent 0 44px,rgba(245,247,239,.2) 45px,transparent 47px 75px)}
