@@ -3882,6 +3882,7 @@ function isBoardingChoiceMatch(service,choice){
  const mode=serviceMode(service),kind=service.kind;
  if(choice==="rail")return mode==="rail"&&!["limited-express","sleeper-express"].includes(kind);
  if(choice==="limited-express")return mode==="rail"&&["limited-express","sleeper-express"].includes(kind);
+ if(choice==="shinkansen")return mode==="shinkansen";
  if(choice==="shinkansen-fast")return mode==="shinkansen"&&getShinkansenSpeedCategory(service)==="fast";
  if(choice==="shinkansen-semi")return mode==="shinkansen"&&getShinkansenSpeedCategory(service)==="semi";
  if(choice==="shinkansen-local")return mode==="shinkansen"&&getShinkansenSpeedCategory(service)==="local";
