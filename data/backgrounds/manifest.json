@@ -7452,5 +7452,17 @@
       "renderMode": "procedural",
       "status": "registered-procedural"
     }
-  ]
+  ],
+  "generationPolicy": {
+    "mode": "free-only",
+    "externalPaidGeneration": false,
+    "externalPaidStorage": false,
+    "description": "Use only repository-hosted code and existing free project resources. Do not call metered image-generation or paid storage APIs without explicit user approval."
+  },
+  "renderingStrategy": {
+    "mode": "procedural-runtime",
+    "assignedHubCount": 600,
+    "individualImageAssets": 0,
+    "description": "Each hub receives a deterministic scene based on its own node ID, art family, terrain, urban scale, season, time and weather. Individual raster illustrations are not yet registered."
+  }
 }
