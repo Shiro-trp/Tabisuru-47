@@ -2784,6 +2784,19 @@ function servicePatternPeers(service) {
   return transportServices.filter(item=>(item.routeId||item.id)===(service.routeId||service.id)&&serviceDirection(item)===serviceDirection(service)&&serviceMode(item)===serviceMode(service)&&(item.stops||[])[0]===(service.stops||[])[0]&&!(item.startOffsetMinutes!==undefined&&item.startOffsetMinutes!==null&&item.startOffsetMinutes!==""));
 }
 function serviceStartOffset(service) {
+  const coupledGroup=String(service?.coupledGroup||"");
+  const couplingStop=String(service?.coupledFromStop||"");
+  if(coupledGroup&&couplingStop){
+    const peers=transportServices.filter(item=>item.id!==service.id&&String(item.coupledGroup||"")===coupledGroup&&serviceDirection(item)===serviceDirection(service)&&String(item.coupledFromStop||"")===couplingStop&&(item.stops||[]).includes(couplingStop));
+    if(peers.length){
+      const anchor=[service,...peers].sort((a,b)=>String(a.id).localeCompare(String(b.id),"ja"))[0];
+      const anchorIndex=(anchor.stops||[]).indexOf(couplingStop),serviceIndex=(service.stops||[]).indexOf(couplingStop);
+      if(anchorIndex>=0&&serviceIndex>=0){
+        const anchorOffset=Number(anchor.startOffsetMinutes)||0;
+        return anchorOffset+travelEstimate(anchor,0,anchorIndex).minutes-travelEstimate(service,0,serviceIndex).minutes;
+      }
+    }
+  }
   if(service.startOffsetMinutes!==undefined&&service.startOffsetMinutes!==null&&service.startOffsetMinutes!=="")return Number(service.startOffsetMinutes)||0;
   const peers=servicePatternPeers(service).slice().sort((a,b)=>String(a.id).localeCompare(String(b.id),"ja")),interval=serviceIntervalMinutes(service,0),base=routeBaseIntervalMinutes(service);
   if(interval>base)return Math.max(0,interval-base);
