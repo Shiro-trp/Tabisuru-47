@@ -2311,11 +2311,26 @@ function getHubSceneIndex(station){
  const group=getHubBackgroundGroup(station),cls=getHubSceneryClass(station);
  const northern=/北海道|青森県|岩手県|秋田県|山形県|福島県|新潟県|富山県|石川県|福井県|長野県/.test(String(station?.prefecture||""));
  const winter=northern&&currentGameSeason(currentGameDate())==="冬";
- const sharedScenes={"fuji-view":0,"tokyo-metropolitan":1,"urban":1,"airport":1,"coastal-town":11,"port":11,"kyoto":5,"amanohashidate":11,"miyajima":6,"kusatsu-onsen":8,"rice-country":9,"mountain-village":winter?10:8,"rural":winter?10:8};
+ // 8枚の地域別イラストと4枚の専用風景を、拠点の性格に合わせて使い分ける。
+ const sharedScenes={
+  "fuji-view":0,
+  "tokyo-metropolitan":1,
+  "urban":cls.includes("scenery-urban-large")?1:cls.includes("scenery-urban-medium")?2:3,
+  "airport":4,
+  "kyoto":5,
+  "miyajima":6,
+  "kusatsu-onsen":7,
+  "amanohashidate":11,
+  "coastal-town":11,
+  "port":11,
+  "rice-country":9,
+  "mountain-village":winter?10:8,
+  "rural":winter?10:8
+ };
  if(Object.prototype.hasOwnProperty.call(sharedScenes,group))return sharedScenes[group];
  if(cls.includes("terrain-coast"))return 11;
  if(cls.includes("terrain-plain"))return 9;
- return 8;
+ return winter?10:8;
 }
 function getHubSceneryMarkup(station){
  const scene=getHubSceneIndex(station);
