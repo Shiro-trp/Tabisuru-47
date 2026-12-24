@@ -2431,7 +2431,9 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
  const season=currentGameSeason(currentGameDate()),time=getGameTimeOfDayClass();
  const group=getHubBackgroundGroup(station),cls=getHubCoverageSceneryClass(station,getHubSceneryClass(station)),localScene=getHubLocalScene(station);
  const hubId=String(station?.id||"");
- const illustrationEntry=hubIllustrationManifest?.hubBackgrounds?.find(item=>item.nodeId===hubId)||hubIllustrationManifest?.prototypes?.find(item=>item.hubName===String(station?.name||""));
+ const hubIllustrationEntry=hubIllustrationManifest?.hubBackgrounds?.find(item=>item.nodeId===hubId);
+ const prototypeIllustrationEntry=hubIllustrationManifest?.prototypes?.find(item=>item.hubName===String(station?.name||""));
+ const illustrationEntry=typeof hubIllustrationEntry?.asset==="string"?hubIllustrationEntry:(prototypeIllustrationEntry||hubIllustrationEntry);
  const illustrationAsset=typeof illustrationEntry?.asset==="string"&&/^[\w./-]+$/.test(illustrationEntry.asset)?illustrationEntry.asset:"";
  if(illustrationAsset){
   const focus=illustrationEntry.focus||{x:.5,y:.55};
