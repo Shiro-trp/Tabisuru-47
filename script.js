@@ -1804,23 +1804,28 @@ function getGameTimeOfDayClass() {
   return "time-day";
 }
 function getHubLandmarkClass(station) {
-  const place=[station?.name,station?.city,station?.prefecture].filter(Boolean).join(" ");
-  if(/富士|河口湖|富士宮/.test(place))return "landmark-fuji";
-  if(/京都|清水寺|東山/.test(place))return "landmark-kyoto";
-  if(/大阪城|大阪市|難波|梅田/.test(place))return "landmark-osaka";
-  if(/東京|千代田区|港区|新宿区|渋谷区/.test(place))return "landmark-tokyo";
-  if(/姫路/.test(place))return "landmark-himeji";
-  if(/名古屋|愛知県/.test(place))return "landmark-nagoya";
-  if(/広島|宮島|廿日市/.test(place))return "landmark-hiroshima";
-  if(/金沢|石川県/.test(place))return "landmark-kanazawa";
-  if(/奈良|斑鳩/.test(place))return "landmark-nara";
-  if(/札幌|北海道/.test(place))return "landmark-sapporo";
-  if(/長岡|新潟県/.test(place))return "landmark-niigata";
-  if(/松本|長野県/.test(place))return "landmark-matsumoto";
-  if(/横浜|神奈川県/.test(place))return "landmark-yokohama";
-  if(/神戸|兵庫県/.test(place))return "landmark-kobe";
-  if(/仙台|宮城県/.test(place))return "landmark-sendai";
-  if(/福岡|博多/.test(place))return "landmark-fukuoka";
+  const name=String(station?.name||""),city=String(station?.city||""),prefecture=String(station?.prefecture||"");
+  const place=[name,city,prefecture].join(" ");
+  if(/名古屋駅|名古屋市|名古屋城/.test(place))return "landmark-nagoya";
+  if(/松本駅|松本市|松本城/.test(place))return "landmark-matsumoto";
+  if(/中津川駅|中津川市|馬籠|恵那/.test(place))return "landmark-nakatsugawa";
+  const rules=[
+    [/富士|河口湖|富士宮/,"fuji"],[/京都|清水寺|東山/,"kyoto"],[/大阪城|大阪市|難波|梅田/,"osaka"],
+    [/東京|千代田区|港区|新宿区|渋谷区/,"tokyo"],[/姫路/,"himeji"],[/広島|宮島|廿日市/,"hiroshima"],
+    [/金沢|石川県/,"kanazawa"],[/奈良|斑鳩/,"nara"],[/札幌|北海道/,"sapporo"],[/長岡|新潟県/,"niigata"],
+    [/横浜|神奈川県/,"yokohama"],[/神戸|兵庫県/,"kobe"],[/仙台|宮城県/,"sendai"],[/福岡|博多/,"fukuoka"],
+    [/青森|ねぶた/,"aomori"],[/盛岡|岩手県/,"morioka"],[/秋田|なまはげ/,"akita"],[/山形|蔵王/,"yamagata"],
+    [/福島|会津若松|磐梯/,"fukushima"],[/水戸|茨城県/,"mito"],[/宇都宮|栃木県/,"utsunomiya"],
+    [/前橋|高崎|群馬県/,"maebashi"],[/さいたま|埼玉県/,"saitama"],[/千葉|成田|房総/,"chiba"],
+    [/甲府|山梨県/,"kofu"],[/富山|富山県/,"toyama"],[/福井|恐竜/,"fukui"],[/岐阜|白川郷/,"gifu"],
+    [/静岡|浜松|駿河/,"shizuoka"],[/津市|伊勢|三重県/,"mie"],[/大津|滋賀県/,"otsu"],
+    [/和歌山|高野山/,"wakayama"],[/鳥取|砂丘/,"tottori"],[/松江|出雲|島根県/,"matsue"],
+    [/岡山|倉敷|後楽園/,"okayama"],[/下関|山口|錦帯橋/,"yamaguchi"],[/徳島|鳴門/,"tokushima"],
+    [/高松|香川県|栗林/,"takamatsu"],[/松山|道後/,"matsuyama"],[/高知|桂浜/,"kochi"],
+    [/佐賀|吉野ヶ里/,"saga"],[/長崎|佐世保|ハウステンボス/,"nagasaki"],[/熊本|阿蘇/,"kumamoto"],
+    [/大分|別府|由布/,"oita"],[/宮崎|日南/,"miyazaki"],[/鹿児島|桜島|指宿/,"kagoshima"],[/那覇|沖縄|石垣|宮古島/,"naha"]
+  ];
+  for(const [pattern,key] of rules)if(pattern.test(place))return "landmark-"+key;
   return "landmark-regional";
 }
 function advanceGame(minutes,travel={}) {
@@ -2116,7 +2121,7 @@ function getHubSceneryClass(station){
  const type=String(station?.type||"").toLowerCase();
  if(type==="空港"||type==="airport"||/空港/.test(place))return "scenery-airport";
  if(type==="港"||type==="port"||/港|漁港|海岸|岬|フェリーターミナル|マリーナ/.test(place))return "scenery-rural-coast";
- if(/山間|山岳|山頂|山麓|高原|峠|渓谷|温泉|白馬|妙高|魚沼|十日町|飯山|高山|飛騨|奥飛騨|箱根|日光|那須|軽井沢|富良野|美瑛|阿蘇|霧島|高千穂|由布|白川|湯沢|津南/.test(place))return "scenery-rural-mountain";
+ if(/山間|山岳|山頂|山麓|高原|峠|渓谷|中津川|恵那|馬籠|温泉|白馬|妙高|魚沼|十日町|飯山|高山|飛騨|奥飛騨|箱根|日光|那須|軽井沢|富良野|美瑛|阿蘇|霧島|高千穂|由布|白川|湯沢|津南/.test(place))return "scenery-rural-mountain";
  if(/田園|水田|庄内|酒田|鶴岡|大潟|佐賀平野|越後平野|米どころ|長岡|三条|燕|新潟県|秋田県/.test(place))return "scenery-rural-rice";
  if(/札幌市|青森市|盛岡市|仙台市|秋田市|山形市|福島市|水戸市|宇都宮市|前橋市|さいたま市|千葉市|東京都|横浜市|甲府市|長野市|新潟市|富山市|金沢市|福井市|岐阜市|静岡市|名古屋市|津市|大津市|京都市|大阪市|奈良市|和歌山市|神戸市|鳥取市|松江市|岡山市|広島市|山口市|徳島市|高松市|松山市|高知市|福岡市|佐賀市|長崎市|熊本市|大分市|宮崎市|鹿児島市|那覇市|東京駅|新宿駅|渋谷駅|横浜駅|仙台駅|札幌駅|名古屋駅|京都駅|大阪駅|博多駅/.test(place))return "scenery-urban";
  return "scenery-rural";
