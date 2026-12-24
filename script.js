@@ -1462,22 +1462,30 @@ function openMode(mode) {
 const TITLE_BACKGROUND_IMAGES = [
   "assets/backgrounds/spring.jpg",
   "assets/backgrounds/summer.jpg",
+  "assets/backgrounds/autumn.svg",
   "assets/backgrounds/winter.jpg"
 ];
 let lastTitleBackground = "";
 function setSeasonalBackground() {
-  const image=$("#title-background-image");
-  if(!image)return;
-  const choices=TITLE_BACKGROUND_IMAGES.filter(path=>path!==lastTitleBackground);
-  const next=choices[Math.floor(Math.random()*choices.length)]||TITLE_BACKGROUND_IMAGES[0];
-  lastTitleBackground=next;
-  image.src=next;
-  image.dataset.background=next;
-}
+  const image = $("#title-background-image");
+  const scenery = $(".scenery");
+  if (!image || !scenery || !TITLE_BACKGROUND_IMAGES.length) return;
 
-// Choose a fresh local title image on each return to the title screen.
-setSeasonalBackground();
-// Try title music on load; browsers may defer playback until the first user gesture.
+  // 直前と同じ季節を避けつつ、4季節からランダムに選ぶ。
+  const choices = TITLE_BACKGROUND_IMAGES.filter(path => path !== lastTitleBackground);
+  const next = choices[Math.floor(Math.random() * choices.length)] || TITLE_BACKGROUND_IMAGES[0];
+  lastTitleBackground = next;
+
+  // 画像要素と背景レイヤーの両方へ設定し、初回描画順の影響を避ける。
+  image.src = next;
+  image.alt = "";
+  image.style.display = "block";
+  image.style.visibility = "visible";
+  image.dataset.background = next;
+  scenery.style.backgroundImage = 'url("' + next + '")';
+  scenery.dataset.background = next;
+}
+// Title background is selected once after the DOM is ready, below.\n// Try title music on load; browsers may defer playback until the first user gesture.
 startTitleBgm();
 titleScreen.addEventListener("click",event=>{
   if(event.target.closest("[data-mode], #resume-button")) return;
