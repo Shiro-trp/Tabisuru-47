@@ -268,5 +268,22 @@
     "座標・市区町村・拠点周辺情報を使って地形と都市規模を再確認する",
     "各地域で駅・港・空港・観光拠点の初期背景を幅広く制作する",
     "固有ランドマークは所在地を確認できた地点だけに割り当てる"
-  ]
+  ],
+  "runtimeIntegration": {
+    "status": "implemented",
+    "checkedAt": "2026-12-24",
+    "renderer": "script.js:getHubSceneryMarkup",
+    "coverageIndex": "data/backgrounds/coverage.json",
+    "assignedHubCount": 600,
+    "assignedHubCountUsesCoverageMetadata": true,
+    "hubTypes": [
+      "station",
+      "port",
+      "airport",
+      "destination"
+    ],
+    "unverifiedCityOrPrefectureLandmarkSilhouettes": "disabled",
+    "imageAssetCount": 0,
+    "note": "All hubs now consume the broad first-pass scene family, scale and terrain metadata in the legacy-safe renderer. This is a functional coverage implementation, not completion of 600 individually illustrated image assets."
+  }
 }
