@@ -1114,7 +1114,7 @@ function setSleepTransition(active){
   overlay.className="sleep-transition-overlay";
   overlay.setAttribute("role","status");
   overlay.setAttribute("aria-live","polite");
-  overlay.innerHTML='<div class="sleep-transition-card"><span class="sleep-transition-moon">☾</span><strong>おやすみなさい…</strong><span>朝までゆっくり休んでいます</span></div>';
+  overlay.innerHTML='<div class="sleep-transition-card"><span class="sleep-transition-moon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M31.5 7.5A17 17 0 1 0 40.5 33 15 15 0 0 1 31.5 7.5Z"/></svg></span><strong>おやすみなさい…</strong><span>朝までゆっくり休んでいます</span></div>';
   subContent.appendChild(overlay);
  }
 }
