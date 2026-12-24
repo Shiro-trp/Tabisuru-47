@@ -454,3 +454,10 @@ https://shiro-trp.github.io/Tabisuru-47/
 - Boarding lists inspect station-local services, use the route lookup cache, and reduce redundant departure/conflict retries.
 - Strengthened urban skyline layers with taller, denser distant and foreground buildings, visible window bands, and a lighter overlay so city scenes read clearly on mobile.
 - Save format and existing travel records are unchanged.
+
+
+## v1.3.20
+- Expanded station-specific local landmark matching across Japan, prioritizing station, city, and nearby attraction names over prefecture-wide matches.
+- Prevented broad prefecture matches from assigning the same landmark to unrelated rural stations; prefectural landmark fallback is now limited to capital-city stations.
+- Added distinct CSS silhouettes for Hakodate, Niigata, Sendai, Sapporo, Kobe, Fukuoka, Yokohama, Kyoto, Nara, Kagoshima, Naha, and Nakatsugawa.
+- Existing save data and transport schedules are unchanged.
