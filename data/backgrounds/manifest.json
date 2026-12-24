@@ -204,5 +204,44 @@
     ],
     "priorityRule": "Coverage first; do not finish one hub while the rest remain unassigned.",
     "assetRule": "Use broad, consistent regional scene families as an interim baseline; never reuse a unique landmark outside its actual locality."
+  },
+  "coverageIndex": "data/backgrounds/coverage.json",
+  "coverageSummary": {
+    "total": 600,
+    "byType": {
+      "station": 481,
+      "destination": 37,
+      "airport": 16,
+      "port": 66
+    },
+    "byRegion": {
+      "甲信越": 56,
+      "北海道": 41,
+      "東北": 79,
+      "関東": 83,
+      "東海": 34,
+      "近畿": 74,
+      "中国": 52,
+      "四国": 36,
+      "九州": 83,
+      "沖縄": 28,
+      "北陸": 34
+    },
+    "byTerrain": {
+      "inland-plain-or-basin": 355,
+      "coastal-plain": 27,
+      "mountain-valley-or-basin": 75,
+      "island-landscape": 11,
+      "airport-coastal-or-inland": 16,
+      "coastal-harbor": 48,
+      "island-harbor": 18,
+      "mountain-tourism-area": 19,
+      "coastal-tourism-area": 1,
+      "island-coastal": 24,
+      "regional-town-or-landscape": 6
+    },
+    "byStatus": {
+      "initial-classification": 600
+    }
   }
 }
