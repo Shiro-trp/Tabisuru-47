@@ -20,7 +20,11 @@
     "unassignedDirections": [],
     "assetlessCount": 600,
     "heuristicClassificationCount": 600,
-    "note": "Asset未登録は背景画像未制作を意味する。地形・気候・都市規模の分類は現地確認済みではなく、制作前レビューが必要。"
+    "note": "Asset未登録は背景画像未制作を意味する。地形・気候・都市規模の分類は現地確認済みではなく、制作前レビューが必要。",
+    "proceduralFallbackAssigned": 600,
+    "registeredIllustrations": 0,
+    "allHubsHaveRuntimeSceneFamily": true,
+    "manualVisualInspection": "pending"
   },
   "review": {
     "byArtFamily": {
@@ -369,5 +373,44 @@
       "Classification is rule-reviewed but not manually verified against on-site imagery for all 600 hubs.",
       "A structural audit cannot replace visual inspection on real mobile and desktop browsers."
     ]
+  },
+  "nationwidePreflight": {
+    "sourceNodes": 600,
+    "coverageEntries": 600,
+    "knownArtFamilies": [
+      "major-city-urban-fabric",
+      "regional-city-urban-fabric",
+      "regional-town-or-landscape",
+      "rural-station-landscape",
+      "mountain-valley-settlement",
+      "island-landscape",
+      "airport-terminal-and-runway",
+      "coastal-ferry-harbor",
+      "coastal-tourism-area",
+      "mountain-tourism-area",
+      "island-ferry-harbor",
+      "coastal-town",
+      "island-town-and-coast"
+    ],
+    "familyCounts": {
+      "major-city-urban-fabric": 50,
+      "regional-town-or-landscape": 7,
+      "regional-city-urban-fabric": 288,
+      "rural-station-landscape": 61,
+      "mountain-valley-settlement": 75,
+      "island-landscape": 9,
+      "airport-terminal-and-runway": 16,
+      "coastal-ferry-harbor": 50,
+      "coastal-tourism-area": 14,
+      "mountain-tourism-area": 8,
+      "island-ferry-harbor": 16,
+      "coastal-town": 6
+    },
+    "structuralIssueCount": 0,
+    "structuralIssues": []
+  },
+  "visualInspection": {
+    "status": "pending",
+    "note": "実機ブラウザで600拠点すべてを表示・撮影して確認する工程は未実施。自動プリフライトを目視確認済みと扱わない。"
   }
 }
