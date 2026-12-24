@@ -4321,7 +4321,7 @@ function renderBoardingScreen(selectedMode=null,availableChoices=null){
   }).join("");
   return '<section class="line-departure-group"><header><strong>'+escapeGameText(directionLabel)+'</strong><span>'+escapeGameText(group.trainType||"方面別")+'</span>'+(statusLabel?'<b class="line-departure-delay">'+escapeGameText(statusLabel)+'</b>':"")+'</header>'+main+(later?'<div class="line-departure-following">'+later+'</div>':"")+'</section>';
  }).join("");
- const emptyMessage=(selectedMode==="rail"||selectedMode==="limited-express"||selectedMode.startsWith("shinkansen-"))&&isTrainServiceClosedToday(current,allServices)?"本日の列車は終了しました":"現在の時刻以降に利用できる便がありません。";
+ const emptyMessage=(selectedMode==="rail"||selectedMode==="limited-express"||selectedMode.startsWith("shinkansen-"))&&isTrainServiceClosedToday(current,stationServices)?"本日の列車は終了しました":"現在の時刻以降に利用できる便がありません。";
  const selectedChoice=choices.find(choice=>choice.id===selectedMode);
  const body='<p class="game-lead">'+escapeGameText(current?.name||demoGame.station.name)+' 発 · '+escapeGameText(selectedChoice?.label||serviceModeLabel(selectedMode))+'</p><div class="boarding-guidance">各方面の次発・次々発の行き先も確認できます。街で観光や買い物をしてから戻ることも、発車時刻まで時間を進めることもできます。</div>'+(groupCards?'<div class="line-departure-groups">'+groupCards+'</div>':'<div class="game-panel"><p>'+emptyMessage+'</p></div>')+'<div class="boarding-return-row"><button class="game-outline-button" id="boarding-return-station">駅・街へ戻る</button></div>';
  renderGameFrame("公共交通機関に乗る",body,"交通機関を選び直す",()=>renderBoardingScreen());
