@@ -643,6 +643,7 @@
       "name": "五所川原駅発・東能代駅行（普通）",
       "kind": "local",
       "stops": [
+        "kawabe-sta",
         "goshogawara-sta",
         "kizukuri-sta",
         "ajigasawa-sta",
@@ -664,7 +665,8 @@
         "fukaura-sta",
         "ajigasawa-sta",
         "kizukuri-sta",
-        "goshogawara-sta"
+        "goshogawara-sta",
+        "kawabe-sta"
       ],
       "direction": "back",
       "intervalMinutes": 180
