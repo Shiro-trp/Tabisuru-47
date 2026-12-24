@@ -5174,7 +5174,7 @@ function renderLodgingScreen(place) {
     demoGame.fullnessMax=Math.max(getFullnessMax(),recovery.fullnessMax);
     advanceGame(stayMinutes,{sleepMinutes:stayMinutes});
     if(demoGame.gameOver){setSleepTransition(false);return;}
-    const before=demoGame.stamina;const sleepHours=Math.floor(stayMinutes/60);demoGame.stamina=Math.min(getStaminaMax(),demoGame.stamina+recovery.staminaPerHour*sleepHours);
+    const before=demoGame.stamina;const sleepHours=Math.floor(stayMinutes/60);demoGame.stamina=Math.min(recovery.staminaMax,getStaminaMax(),demoGame.stamina+recovery.staminaPerHour*sleepHours);
     const staminaRecovered=demoGame.stamina-before;
     const fullnessBefore=demoGame.fullness;demoGame.fullness=Math.min(getFullnessMax(),demoGame.fullness+recovery.fullness);
     const fullnessRecovered=demoGame.fullness-fullnessBefore;
