@@ -11,8 +11,8 @@
     "coverageEntries": 600,
     "knownArtFamilies": [
       "major-city-urban-fabric",
-      "regional-city-urban-fabric",
       "regional-town-or-landscape",
+      "regional-city-urban-fabric",
       "rural-station-landscape",
       "mountain-valley-settlement",
       "island-landscape",
@@ -21,31 +21,33 @@
       "coastal-tourism-area",
       "mountain-tourism-area",
       "island-ferry-harbor",
-      "coastal-town",
-      "island-town-and-coast"
+      "coastal-town"
     ],
     "familyCounts": {
-      "major-city-urban-fabric": 50,
-      "regional-town-or-landscape": 7,
-      "regional-city-urban-fabric": 288,
-      "rural-station-landscape": 61,
-      "mountain-valley-settlement": 75,
+      "major-city-urban-fabric": 44,
+      "regional-town-or-landscape": 10,
+      "regional-city-urban-fabric": 313,
+      "rural-station-landscape": 54,
+      "mountain-valley-settlement": 56,
       "island-landscape": 9,
       "airport-terminal-and-runway": 16,
       "coastal-ferry-harbor": 50,
       "coastal-tourism-area": 14,
       "mountain-tourism-area": 8,
       "island-ferry-harbor": 16,
-      "coastal-town": 6
+      "coastal-town": 10
     },
     "structuralIssueCount": 0,
-    "structuralIssues": []
+    "manualRuleCorrections": 35,
+    "duplicateIds": 0,
+    "missingIds": 0
   },
   "manualVisualInspection": {
     "status": "pending",
-    "note": "実機ブラウザで600拠点すべてを表示・撮影して確認する工程は未実施。自動プリフライトを目視確認済みと扱わない。"
+    "note": "実機ブラウザの全拠点スクリーンショット確認は未実施。"
   },
   "assetStatus": {
+    "registeredProceduralBackgrounds": 600,
     "registeredIllustrations": 0,
     "expectedIllustrations": 600,
     "proceduralFallbackAvailable": true
