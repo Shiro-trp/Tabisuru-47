@@ -2540,3 +2540,21 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 
 /* v1.2.0: compact transport selection and clearer platform numbering */
 .transport-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.transport-mode-choice{min-height:68px;padding:11px 12px;border-radius:10px;gap:10px}.transport-choice-copy{display:grid;gap:3px;min-width:0}.transport-choice-copy strong{font-size:14px;line-height:1.35}.transport-choice-copy small{font-size:10px;line-height:1.35;color:var(--muted);font-weight:500}.platform-board>header>strong{line-height:1.4}.departure-board-row{grid-template-columns:54px 70px minmax(0,1fr)}@media(max-width:390px){.transport-mode-grid{grid-template-columns:1fr}.transport-mode-choice{min-height:58px}}
+
+
+/* Weather map date selector and separated hub weather action */
+.weather-map-date{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:12px}
+.weather-map-day-tabs{display:inline-grid;grid-template-columns:repeat(2,minmax(76px,1fr));gap:4px;padding:4px;border:1px solid #cbd8d8;border-radius:12px;background:#f2f6f5}
+.weather-map-day-tabs button{min-height:38px;padding:7px 16px;border:0;border-radius:8px;background:transparent;color:#40545d;font:inherit;font-size:13px;font-weight:750;cursor:pointer}
+.weather-map-day-tabs button.is-active{background:#263b4b;color:#fff;box-shadow:0 2px 5px rgba(25,45,55,.18)}
+.weather-map-day-tabs button:focus-visible,.station-name-weather-forecast:focus-visible{outline:2px solid #4d9bc2;outline-offset:3px}
+.weather-map-date>span{margin-left:auto;text-align:right}
+.station-name-weather{display:block;width:100%;max-width:none;margin:12px 0 10px;padding:13px 16px;border:1px solid rgba(255,255,255,.3);border-radius:14px;background:rgba(12,30,42,.28);color:inherit;text-align:left;backdrop-filter:blur(7px)}
+.station-name-weather-main{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:7px}
+.station-name-weather-forecast{display:flex;flex:0 0 auto;min-width:116px;flex-direction:column;align-items:flex-end;gap:3px;padding:4px 0 4px 10px;border:0;background:transparent;color:inherit;font:inherit;text-align:right;cursor:pointer}
+.station-name-weather-forecast>span{font-size:13px;font-weight:650}
+.station-name-weather-forecast>strong{font:700 25px/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
+.station-name-weather-forecast>small{font-size:10px;opacity:.8}
+.station-name-weather-forecast>em{margin-top:4px;font-size:11px;font-style:normal;font-weight:750;color:#e4f3ff}
+.station-time{display:flex;align-items:center;gap:7px;margin-top:9px;font-size:14px;font-weight:650;line-height:1.4}
+@media(max-width:420px){.weather-map-date{align-items:flex-start}.weather-map-day-tabs{flex:0 0 auto}.weather-map-day-tabs button{min-width:68px;padding:7px 11px}.weather-map-date>span{align-self:center;font-size:10px}.station-name-weather{padding:10px 11px}.station-name-weather-main{gap:8px}.station-name-weather-forecast{min-width:0}.station-name-weather-forecast>span{font-size:11px}.station-name-weather-forecast>strong{font-size:22px}.station-time{font-size:12px}}
