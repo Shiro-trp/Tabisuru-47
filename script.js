@@ -2111,7 +2111,38 @@ function getHubSceneryClass(station){
  const place=[station?.name,station?.city,station?.prefecture].filter(Boolean).join(" ");
  const city=String(station?.city||"");
  const urban=/(?:市|区)$/.test(city)||/札幌市|青森市|盛岡市|仙台市|秋田市|山形市|福島市|水戸市|宇都宮市|前橋市|高崎市|さいたま市|千葉市|東京都|横浜市|甲府市|長野市|新潟市|富山市|金沢市|福井市|岐阜市|静岡市|名古屋市|津市|大津市|京都市|大阪市|奈良市|和歌山市|神戸市|鳥取市|松江市|岡山市|広島市|山口市|徳島市|高松市|松山市|高知市|福岡市|佐賀市|長崎市|熊本市|大分市|宮崎市|鹿児島市|那覇市|東京駅|新宿駅|渋谷駅|横浜駅|仙台駅|札幌駅|名古屋駅|京都駅|大阪駅|博多駅/.test(place);
- return urban?"scenery-urban":"scenery-rural";
+ if(urban)return "scenery-urban "+getHubLandmarkClass(station);
+ const ruralPatterns=[
+  ["scenery-rural-mountain",/山|岳|峠|高原|渓谷|白馬|妙高|魚沼|十日町|飯山|高山|飛騨|奥飛騨|箱根|日光|那須|軽井沢|富良野|美瑛|阿蘇|霧島|高千穂|由布|白川|津川|只見|会津/],
+  ["scenery-rural-rice",/新潟|長岡|三条|燕|庄内|酒田|鶴岡|秋田|大潟|佐賀平野|越後平野|米|田園/],
+  ["scenery-rural-coast",/港|漁港|海岸|岬|浜|島|フェリー|海/],
+  ["scenery-rural-basin",/盆地|甲府|松本|上田|伊那|飯田|郡山|福島|山形/],
+  ["scenery-rural-forest",/森|林|高原|奥|渓|温泉|秘境/]
+ ];
+ const match=ruralPatterns.find(([cls,re])=>re.test(place));
+ if(match)return match[0];
+ const seed=String(station?.id||station?.name||city).split("").reduce((n,ch)=>(n*31+ch.charCodeAt(0))>>>0,7);
+ return ["scenery-rural-hill","scenery-rural-field","scenery-rural-forest"] [seed%3];
+}
+function getHubLandmarkClass(station){
+ const place=[station?.name,station?.city,station?.prefecture].filter(Boolean).join(" ");
+ const rules=[
+  ["landmark-tokyo",/東京駅|東京タワー|東京都千代田区|東京都港区|東京/],
+  ["landmark-yokohama",/横浜|みなとみらい/],
+  ["landmark-niigata",/新潟市|新潟駅/],
+  ["landmark-nagaoka",/長岡|悠久山|長岡駅/],
+  ["landmark-matsumoto",/松本|松本城/],
+  ["landmark-kyoto",/京都|宇治/],
+  ["landmark-osaka",/大阪|梅田|難波/],
+  ["landmark-kanazawa",/金沢/],
+  ["landmark-sapporo",/札幌/],
+  ["landmark-sendai",/仙台/],
+  ["landmark-hiroshima",/広島/],
+  ["landmark-fukuoka",/福岡|博多/],
+  ["landmark-naha",/那覇|沖縄/],
+  ["landmark-fuji",/富士|河口湖|富士吉田/]
+ ];
+ return (rules.find(([cls,re])=>re.test(place))||[])[0]||"";
 }
 function renderStationScreen(){
  const s=demoGame.station;
