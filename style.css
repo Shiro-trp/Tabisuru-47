@@ -117,9 +117,6 @@ button { color: inherit; }
 .station-hero{position:relative;isolation:isolate;overflow:hidden;min-height:300px;margin-bottom:14px;background:linear-gradient(180deg,#b7d0d2 0%,#e5d7b8 55%,#7c9388 56%,#607b70 100%);color:#fff}
 .station-scenery{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,rgba(24,46,56,.05),rgba(19,37,44,.56))}
 .station-sun{position:absolute;width:74px;height:74px;right:16%;top:14%;border-radius:50%;background:#f4dfb6;box-shadow:0 0 55px rgba(255,238,196,.55)}
-.station-ridge{position:absolute;left:-5%;right:-5%;bottom:24%;height:58%;background:#718c82;clip-path:polygon(0 68%,15% 18%,28% 62%,43% 5%,58% 58%,73% 20%,88% 66%,100% 36%,100% 100%,0 100%)}
-.station-platform{position:absolute;left:0;right:0;bottom:13%;height:18%;background:linear-gradient(170deg,#a9a69a,#777e79);clip-path:polygon(0 20%,100% 0,100% 100%,0 100%)}
-.station-track{position:absolute;left:0;right:0;bottom:0;height:14%;background:repeating-linear-gradient(90deg,#4d5554 0 4px,transparent 4px 34px),linear-gradient(#343b3b,#202929)}
 .station-overlay{position:relative;z-index:1;display:flex;min-height:300px;flex-direction:column;justify-content:flex-end;padding:24px;background:linear-gradient(90deg,rgba(17,35,43,.66),transparent 90%)}
 .station-overlay h1{margin:6px 0 2px;font-size:clamp(30px,6vw,48px);font-weight:500;text-shadow:0 2px 12px #24363b}
 .station-overlay p{margin:0;color:#f4f1e8}
@@ -1535,19 +1532,6 @@ body:has(#title-screen:not([hidden])) {
 .flag-hub-panel .flag-target-item strong{display:block;overflow:hidden;font-size:10px;line-height:1.25;text-overflow:ellipsis;white-space:nowrap}
 .flag-hub-panel .flag-target-item small{margin-top:1px;font-size:9px;line-height:1.2}
 .flag-hub-panel .flag-target-item em{grid-column:2;font-size:8px;line-height:1.1}
-.station-hero-fixed.scenery-rural{background:linear-gradient(180deg,#b8d4d5 0%,#e9d9b2 54%,#8ca27b 55%,#526f58 100%)}
-.station-hero-fixed.scenery-rural .station-ridge{background:#6d8b70;clip-path:polygon(0 70%,17% 25%,33% 63%,50% 15%,69% 65%,84% 29%,100% 60%,100% 100%,0 100%)}
-.station-hero-fixed.scenery-rural .station-platform,.station-hero-fixed.scenery-rural .station-track{opacity:.45}
-.station-hero-fixed.scenery-urban{background:linear-gradient(180deg,#9bb9c9 0%,#d9c7ad 58%,#687a83 59%,#354a55 100%)}
-.station-hero-fixed.scenery-urban .station-ridge{background:linear-gradient(90deg,#526a78,#788b91);clip-path:polygon(0 55%,8% 55%,8% 28%,15% 28%,15% 45%,22% 45%,22% 12%,31% 12%,31% 58%,39% 58%,39% 34%,48% 34%,48% 3%,58% 3%,58% 53%,68% 53%,68% 24%,78% 24%,78% 48%,88% 48%,88% 17%,96% 17%,96% 60%,100% 60%,100% 100%,0 100%)}
-.station-hero-fixed.scenery-port{background:linear-gradient(180deg,#9cc8d5 0%,#d9e0d4 48%,#4d9ba9 49%,#286b80 100%)}
-.station-hero-fixed.scenery-port .station-ridge{background:#657e7b;clip-path:polygon(0 67%,18% 47%,33% 61%,49% 35%,67% 59%,82% 40%,100% 62%,100% 100%,0 100%)}
-.station-hero-fixed.scenery-port .station-platform{bottom:0;height:24%;background:repeating-linear-gradient(90deg,rgba(240,240,225,.8) 0 3px,transparent 3px 28px),linear-gradient(#718b8c,#344f58)}
-.station-hero-fixed.scenery-port .station-track{display:none}
-.station-hero-fixed.scenery-airport{background:linear-gradient(180deg,#a9d1e2 0%,#e5e5d5 55%,#778c99 56%,#425967 100%)}
-.station-hero-fixed.scenery-airport .station-ridge{background:linear-gradient(90deg,#748c9b,#9aabb0);clip-path:polygon(0 72%,16% 66%,16% 50%,22% 50%,22% 65%,42% 65%,42% 35%,46% 35%,46% 65%,70% 65%,70% 48%,77% 48%,77% 66%,100% 66%,100% 100%,0 100%)}
-.station-hero-fixed.scenery-airport .station-platform{bottom:0;height:22%;background:linear-gradient(170deg,#aeb9bd,#697e88)}
-.station-hero-fixed.scenery-airport .station-track{display:none}
 .pass-shop-intro{padding:10px 12px}.pass-shop-intro p{margin:3px 0}
 @media(max-width:480px){.flag-hub-panel .flag-target-list{grid-template-columns:repeat(2,minmax(0,1fr))}.station-hero-fixed{height:145px;min-height:145px}.station-hero-fixed .station-overlay{min-height:145px}}
 
@@ -2734,43 +2718,8 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 .station-hero.time-day .station-sun{top:10%;right:16%;background:#fff0bd;box-shadow:0 0 48px rgba(255,238,196,.55)}
 .station-hero.time-dusk .station-sun{top:38%;right:18%;background:#ffad79;box-shadow:0 0 64px rgba(255,126,86,.65)}
 .station-hero.time-night .station-sun{top:13%;right:17%;width:42px;height:42px;background:#e5edf5;box-shadow:0 0 34px rgba(205,224,255,.38)}
-.station-hero.time-night .station-ridge{filter:brightness(.62)}
-/* Landmark-inspired silhouettes are CSS artwork, so they remain crisp and lightweight. */
-.station-ridge{position:relative}
-.station-ridge::after{content:"";position:absolute;z-index:1;left:50%;bottom:0;width:34%;height:88%;transform:translateX(-50%);background:#425e5a;opacity:.92}
-.station-hero.landmark-fuji .station-ridge::after{width:58%;height:92%;background:#536f72;clip-path:polygon(0 100%,42% 15%,53% 32%,62% 18%,100% 100%)}
-.station-hero.landmark-kyoto .station-ridge::after,.station-hero.landmark-nara .station-ridge::after{width:25%;height:82%;background:#554d43;clip-path:polygon(42% 0,58% 0,62% 15%,82% 23%,72% 31%,92% 38%,78% 46%,100% 53%,100% 60%,0 60%,0 53%,22% 46%,8% 38%,28% 31%,18% 23%,38% 15%,42% 0)}
-.station-hero.landmark-osaka .station-ridge::after,.station-hero.landmark-himeji .station-ridge::after,.station-hero.landmark-nagoya .station-ridge::after{width:40%;height:65%;background:#e2dfd0;clip-path:polygon(0 100%,0 68%,16% 68%,16% 52%,30% 52%,30% 36%,42% 36%,42% 18%,50% 0,58% 18%,58% 36%,70% 36%,70% 52%,84% 52%,84% 68%,100% 68%,100% 100%)}
-.station-hero.landmark-tokyo .station-ridge::after{width:17%;height:96%;background:#d66d4d;clip-path:polygon(45% 0,55% 0,60% 20%,70% 38%,84% 58%,100% 100%,0 100%,16% 58%,30% 38%,40% 20%)}
-.station-hero.landmark-hiroshima .station-ridge::after{width:52%;height:54%;background:#9a5144;clip-path:polygon(0 30%,50% 0,100% 30%,92% 39%,8% 39%,8% 48%,92% 48%,92% 100%,84% 100%,84% 55%,16% 55%,16% 100%,8% 100%,8% 39%)}
-.station-hero.landmark-kanazawa .station-ridge::after{width:42%;height:60%;background:#e5dfc9;clip-path:polygon(0 100%,0 48%,18% 48%,18% 26%,34% 26%,34% 12%,50% 0,66% 12%,66% 26%,82% 26%,82% 48%,100% 48%,100% 100%)}
-.station-hero.landmark-sapporo .station-ridge::after,.station-hero.landmark-matsumoto .station-ridge::after{width:43%;height:55%;background:#d9d2bc;clip-path:polygon(0 100%,0 30%,18% 30%,18% 15%,82% 15%,82% 30%,100% 30%,100% 100%)}
-.station-hero.landmark-niigata .station-ridge::after,.station-hero.landmark-sendai .station-ridge::after,.station-hero.landmark-yokohama .station-ridge::after,.station-hero.landmark-kobe .station-ridge::after,.station-hero.landmark-fukuoka .station-ridge::after{width:48%;height:72%;background:#536b70;clip-path:polygon(0 100%,0 50%,12% 50%,12% 28%,25% 28%,25% 64%,38% 64%,38% 10%,54% 10%,54% 45%,68% 45%,68% 22%,82% 22%,82% 56%,100% 56%,100% 100%)}
-.station-hero.landmark-regional .station-ridge::after{width:35%;height:52%;background:#617c70;clip-path:polygon(0 100%,0 62%,20% 62%,20% 35%,42% 35%,42% 54%,62% 54%,62% 18%,82% 18%,82% 100%)}
-
-
-/* v1.2.9: richer regional scenery for landmark cities and rural hubs */
-.station-hero.scenery-rural-mountain .station-ridge{height:76%;bottom:19%;background:linear-gradient(135deg,#647f72,#91a18a);clip-path:polygon(0 100%,0 58%,13% 20%,25% 55%,42% 0,59% 57%,75% 15%,100% 67%,100% 100%)}
-.station-hero.scenery-rural-mountain .station-platform{opacity:.55}
 .station-hero.scenery-rural-coast{background:linear-gradient(180deg,#a9cbd4 0%,#d8e4dc 48%,#76a7ad 49%,#4f858d 100%)}
-.station-hero.scenery-rural-coast .station-ridge{bottom:17%;height:34%;background:#6b8c79;clip-path:polygon(0 65%,16% 35%,30% 62%,49% 20%,66% 55%,83% 28%,100% 60%,100% 100%,0 100%)}
-.station-hero.scenery-rural-coast .station-platform{background:linear-gradient(170deg,#b9c1b8,#7c8985)}
 .station-hero.scenery-rural-rice{background:linear-gradient(180deg,#b9d8df 0%,#e7e6c9 52%,#91ad75 53%,#78965f 100%)}
-.station-hero.scenery-rural-rice .station-ridge{bottom:18%;height:30%;background:repeating-linear-gradient(90deg,#77976b 0 18%,#91aa72 18% 21%);clip-path:polygon(0 30%,100% 0,100% 100%,0 100%)}
-.station-hero.scenery-rural-rice .station-platform{background:linear-gradient(170deg,#b8b28b,#8b9369)}
-.station-hero.scenery-urban .station-ridge{height:62%;bottom:20%;background:#526d70;clip-path:polygon(0 100%,0 55%,8% 55%,8% 25%,18% 25%,18% 68%,29% 68%,29% 12%,42% 12%,42% 48%,53% 48%,53% 0,66% 0,66% 60%,78% 60%,78% 30%,90% 30%,90% 68%,100% 68%,100% 100%)}
-.station-hero.scenery-rural .station-ridge{background:#718c75}
-.station-hero.landmark-aomori .station-ridge::after,.station-hero.landmark-morioka .station-ridge::after,.station-hero.landmark-akita .station-ridge::after,.station-hero.landmark-yamagata .station-ridge::after,.station-hero.landmark-fukushima .station-ridge::after{width:48%;height:64%;background:#b8c1ad;clip-path:polygon(0 100%,0 40%,18% 40%,18% 20%,38% 20%,38% 48%,52% 48%,52% 0,70% 0,70% 38%,86% 38%,86% 58%,100% 58%,100% 100%)}
-.station-hero.landmark-mito .station-ridge::after,.station-hero.landmark-utsunomiya .station-ridge::after,.station-hero.landmark-maebashi .station-ridge::after,.station-hero.landmark-saitama .station-ridge::after,.station-hero.landmark-chiba .station-ridge::after{width:54%;height:58%;background:#aab9ad;clip-path:polygon(0 100%,0 55%,15% 55%,15% 25%,29% 25%,29% 55%,43% 55%,43% 12%,58% 12%,58% 48%,72% 48%,72% 30%,86% 30%,86% 60%,100% 60%,100% 100%)}
-.station-hero.landmark-kofu .station-ridge::after,.station-hero.landmark-nagano .station-ridge::after,.station-hero.landmark-toyama .station-ridge::after,.station-hero.landmark-gifu .station-ridge::after{width:60%;height:88%;background:#6f8979;clip-path:polygon(0 100%,0 65%,22% 10%,39% 58%,55% 0,78% 66%,100% 22%,100% 100%)}
-.station-hero.landmark-shizuoka .station-ridge::after,.station-hero.landmark-mie .station-ridge::after,.station-hero.landmark-otsu .station-ridge::after,.station-hero.landmark-wakayama .station-ridge::after{width:58%;height:70%;background:#698b83;clip-path:polygon(0 100%,0 60%,20% 30%,40% 60%,62% 0,82% 50%,100% 30%,100% 100%)}
-.station-hero.landmark-tottori .station-ridge::after,.station-hero.landmark-matsue .station-ridge::after,.station-hero.landmark-okayama .station-ridge::after,.station-hero.landmark-yamaguchi .station-ridge::after{width:50%;height:58%;background:#b5b49a;clip-path:polygon(0 100%,0 65%,20% 45%,40% 52%,60% 30%,80% 55%,100% 45%,100% 100%)}
-.station-hero.landmark-tokushima .station-ridge::after,.station-hero.landmark-takamatsu .station-ridge::after,.station-hero.landmark-matsuyama .station-ridge::after,.station-hero.landmark-kochi .station-ridge::after{width:48%;height:68%;background:#b7b6a0;clip-path:polygon(0 100%,0 45%,20% 45%,20% 20%,40% 20%,40% 45%,60% 45%,60% 0,80% 0,80% 50%,100% 50%,100% 100%)}
-.station-hero.landmark-saga .station-ridge::after,.station-hero.landmark-nagasaki .station-ridge::after,.station-hero.landmark-kumamoto .station-ridge::after,.station-hero.landmark-oita .station-ridge::after,.station-hero.landmark-miyazaki .station-ridge::after,.station-hero.landmark-kagoshima .station-ridge::after,.station-hero.landmark-naha .station-ridge::after{width:56%;height:66%;background:#a9b7a0;clip-path:polygon(0 100%,0 60%,13% 60%,13% 25%,28% 25%,28% 60%,43% 60%,43% 10%,58% 10%,58% 42%,75% 42%,75% 0,89% 0,89% 60%,100% 60%,100% 100%)}
-.station-hero.landmark-aomori .station-sun,.station-hero.landmark-morioka .station-sun,.station-hero.landmark-akita .station-sun{background:#f4e6bf}
-.station-hero.landmark-naha .station-scenery{background:linear-gradient(180deg,rgba(250,211,155,.12),rgba(26,77,89,.32))}
-
-.station-hero.landmark-fukui .station-ridge::after{width:50%;height:58%;background:#b8c6c2;clip-path:polygon(0 100%,0 60%,18% 60%,18% 28%,36% 28%,36% 55%,54% 55%,54% 8%,72% 8%,72% 42%,88% 42%,88% 62%,100% 62%,100% 100%)}
 
 
 /* v1.3.0 — calm, travel-focused station scenery */
@@ -2798,21 +2747,6 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
   width:44px;height:44px;right:17%;top:16%;
   opacity:.88;box-shadow:0 0 30px rgba(255,235,190,.28);
 }
-.station-hero.station-hero-fixed .station-ridge {
-  left:-3%;right:-3%;bottom:12%;height:30%;
-  background:linear-gradient(180deg,#718a70,#526e5c);
-  clip-path:polygon(0 35%,100% 0,100% 100%,0 100%);
-  opacity:.94;
-}
-.station-hero.station-hero-fixed .station-ridge::after {
-  left:50%;bottom:0;right:auto;
-  width:min(42%,280px);height:56%;
-  transform:translateX(-50%);
-  opacity:.94;
-  filter:none;
-}
-.station-hero.station-hero-fixed .station-platform,
-.station-hero.station-hero-fixed .station-track { display:none!important; }
 .station-hero.station-hero-fixed .station-overlay {
   background:linear-gradient(90deg,rgba(20,43,48,.62) 0%,rgba(20,43,48,.26) 58%,rgba(20,43,48,0) 100%)!important;
   text-shadow:0 1px 8px rgba(13,31,36,.42);
@@ -2826,47 +2760,6 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
   color:#29434a;
   box-shadow:0 3px 14px rgba(20,43,48,.12);
   text-shadow:none;
-}
-.station-hero.station-hero-fixed.scenery-urban {
-  background:linear-gradient(180deg,#a8c6d4 0%,#e4e1d3 58%,#85979a 59%,#63777a 100%);
-}
-.station-hero.station-hero-fixed.scenery-urban .station-scenery::before {
-  height:27%;bottom:19%;
-  background:linear-gradient(180deg,#8a9b9b,#657b7d);
-  clip-path:polygon(0 65%,10% 65%,10% 30%,18% 30%,18% 60%,29% 60%,29% 12%,39% 12%,39% 57%,51% 57%,51% 0,63% 0,63% 55%,74% 55%,74% 24%,85% 24%,85% 65%,100% 65%,100% 100%,0 100%);
-}
-.station-hero.station-hero-fixed.scenery-rural-mountain {
-  background:linear-gradient(180deg,#a9c8d4 0%,#dfe5d9 56%,#a7b99b 57%,#637f6d 100%);
-}
-.station-hero.station-hero-fixed.scenery-rural-mountain .station-scenery::before {
-  height:56%;bottom:17%;
-  background:linear-gradient(140deg,#8b9f91,#526f67);
-  clip-path:polygon(0 100%,0 60%,17% 20%,31% 65%,48% 0,67% 64%,82% 18%,100% 72%,100% 100%);
-}
-.station-hero.station-hero-fixed.scenery-rural-coast {
-  background:linear-gradient(180deg,#a9ced9 0%,#e0e7dc 48%,#7fb2b7 49%,#4e8993 100%);
-}
-.station-hero.station-hero-fixed.scenery-rural-coast .station-scenery::before {
-  bottom:35%;height:23%;
-  background:#7b9386;
-  clip-path:polygon(0 80%,16% 47%,31% 70%,46% 30%,63% 65%,81% 40%,100% 73%,100% 100%,0 100%);
-}
-.station-hero.station-hero-fixed.scenery-rural-coast .station-ridge {
-  bottom:12%;height:22%;
-  background:linear-gradient(180deg,#4e929b,#347582);
-  clip-path:polygon(0 22%,100% 0,100% 100%,0 100%);
-}
-.station-hero.station-hero-fixed.scenery-rural-rice {
-  background:linear-gradient(180deg,#b6d4dc 0%,#e8e8d2 53%,#a9bf83 54%,#78965f 100%);
-}
-.station-hero.station-hero-fixed.scenery-rural-rice .station-scenery::before {
-  bottom:18%;height:22%;
-  background:repeating-linear-gradient(90deg,#93ad76 0 18%,#a9bd83 18% 20%);
-  clip-path:polygon(0 25%,100% 0,100% 100%,0 100%);
-}
-.station-hero.station-hero-fixed.scenery-rural-rice .station-ridge { display:none; }
-.station-hero.station-hero-fixed.scenery-rural {
-  background:linear-gradient(180deg,#b3d0d5 0%,#e4e5d5 55%,#a6b99a 56%,#748c6d 100%);
 }
 .station-hero.station-hero-fixed.time-morning .station-scenery {
   background:linear-gradient(180deg,rgba(255,210,164,.2),rgba(255,238,212,0) 58%,rgba(48,62,54,.12));
@@ -2898,21 +2791,8 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 }
 @media(max-width:480px) {
   .station-hero.station-hero-fixed .station-sun { width:34px;height:34px; }
-  .station-hero.station-hero-fixed .station-ridge::after { width:44%;height:50%; }
 }
-
-
-/* v1.3.1 — remove overlapping scenery layers and improve station text contrast */
-.station-hero.station-hero-fixed .station-ridge::after { display:none!important; content:none!important; }
-.station-hero.station-hero-fixed .station-platform,
-.station-hero.station-hero-fixed .station-track { display:none!important; }
 .station-hero.station-hero-fixed .station-scenery::before { opacity:.68; }
-.station-hero.station-hero-fixed .station-ridge {
-  left:-2%;right:-2%;bottom:12%;height:31%;
-  background:linear-gradient(180deg,#82988a,#5f7868);
-  clip-path:polygon(0 55%,18% 20%,34% 58%,51% 8%,68% 57%,84% 27%,100% 58%,100% 100%,0 100%);
-  filter:none!important;
-}
 .station-hero.station-hero-fixed .station-sun {
   width:34px!important;height:34px!important;
   right:15%;top:15%;
@@ -2936,26 +2816,6 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 .station-hero.station-hero-fixed .station-name-weather-forecast {
   color:#233b43!important;background:rgba(250,249,239,.94)!important;
   text-shadow:none!important;
-}
-.station-hero.station-hero-fixed.scenery-urban .station-ridge {
-  height:27%;bottom:12%;
-  background:linear-gradient(180deg,#788b8d,#536b70);
-  clip-path:polygon(0 68%,9% 68%,9% 36%,19% 36%,19% 67%,31% 67%,31% 16%,43% 16%,43% 67%,56% 67%,56% 0,69% 0,69% 66%,82% 66%,82% 30%,92% 30%,92% 68%,100% 68%,100% 100%,0 100%);
-}
-.station-hero.station-hero-fixed.scenery-rural-mountain .station-ridge {
-  height:52%;bottom:12%;
-  background:linear-gradient(145deg,#91a99a,#526f67);
-  clip-path:polygon(0 100%,0 62%,17% 22%,31% 67%,49% 0,68% 66%,83% 24%,100% 70%,100% 100%);
-}
-.station-hero.station-hero-fixed.scenery-rural-coast .station-ridge {
-  height:22%;bottom:12%;
-  background:linear-gradient(180deg,#6b9a94,#4e858d);
-  clip-path:polygon(0 50%,18% 27%,34% 53%,52% 18%,70% 51%,86% 30%,100% 50%,100% 100%,0 100%);
-}
-.station-hero.station-hero-fixed.scenery-rural-rice .station-ridge {
-  height:17%;bottom:12%;
-  background:repeating-linear-gradient(90deg,#89a96e 0 17%,#a5bc7d 17% 19%);
-  clip-path:polygon(0 25%,100% 0,100% 100%,0 100%);
 }
 .station-hero.station-hero-fixed.time-night .station-overlay {
   background:linear-gradient(180deg,rgba(10,25,43,.42),rgba(10,25,43,.72))!important;
@@ -2981,16 +2841,6 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
   display:block;width:38px;height:38px;right:13%;top:16%;
   opacity:.78;box-shadow:0 0 24px rgba(255,235,190,.2);
 }
-.station-hero.station-hero-fixed .station-ridge{
-  position:absolute;left:-2%;right:-2%;bottom:12%;height:27%;
-  background:linear-gradient(180deg,#82977e,#637b68);
-  clip-path:polygon(0 48%,18% 30%,34% 48%,52% 20%,70% 44%,86% 27%,100% 42%,100% 100%,0 100%);
-  opacity:.94;filter:none!important;
-}
-.station-hero.station-hero-fixed .station-ridge::before,
-.station-hero.station-hero-fixed .station-ridge::after{display:none!important;content:none!important}
-.station-hero.station-hero-fixed .station-platform,
-.station-hero.station-hero-fixed .station-track{display:none!important}
 .station-hero.station-hero-fixed .station-overlay{
   position:relative;z-index:2;box-sizing:border-box;
   display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;
@@ -3028,34 +2878,6 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 .station-hero.station-hero-fixed .station-name-weather-forecast small{font-size:10px;color:rgba(255,255,255,.9)}
 .station-hero.station-hero-fixed .station-name-weather-forecast em{font-size:10px;font-style:normal;color:#fff}
 .station-hero.station-hero-fixed .station-time{margin-top:11px;font-size:13px;font-weight:600}
-.station-hero.station-hero-fixed.scenery-urban{
-  background:linear-gradient(180deg,#a9c8d8 0%,#e4e2d5 66%,#8b9a9b 67%,#657b80 100%)!important;
-}
-.station-hero.station-hero-fixed.scenery-urban .station-ridge{
-  height:24%;background:linear-gradient(180deg,#7e9294,#647a7e);
-  clip-path:polygon(0 54%,8% 54%,8% 32%,17% 32%,17% 60%,27% 60%,27% 20%,38% 20%,38% 55%,50% 55%,50% 5%,62% 5%,62% 58%,74% 58%,74% 27%,85% 27%,85% 56%,100% 56%,100% 100%,0 100%);
-}
-.station-hero.station-hero-fixed.scenery-rural-mountain{
-  background:linear-gradient(180deg,#a9c8d7 0%,#e2e8df 66%,#9aaa91 67%,#70866f 100%)!important;
-}
-.station-hero.station-hero-fixed.scenery-rural-mountain .station-ridge{
-  height:43%;bottom:12%;background:linear-gradient(145deg,#91a895,#5e7969);
-  clip-path:polygon(0 100%,0 63%,17% 23%,31% 66%,49% 0,68% 65%,83% 25%,100% 70%,100% 100%);
-}
-.station-hero.station-hero-fixed.scenery-rural-coast{
-  background:linear-gradient(180deg,#acd0dc 0%,#e3e9dc 53%,#83b7b9 54%,#4f8990 100%)!important;
-}
-.station-hero.station-hero-fixed.scenery-rural-coast .station-ridge{
-  height:22%;bottom:12%;background:linear-gradient(180deg,#789a88,#4c8790);
-  clip-path:polygon(0 44%,18% 28%,34% 45%,52% 25%,70% 43%,86% 29%,100% 42%,100% 100%,0 100%);
-}
-.station-hero.station-hero-fixed.scenery-rural-rice{
-  background:linear-gradient(180deg,#b9d6df 0%,#e8ead8 66%,#afc78a 67%,#829c68 100%)!important;
-}
-.station-hero.station-hero-fixed.scenery-rural-rice .station-ridge{
-  height:16%;bottom:12%;background:repeating-linear-gradient(90deg,#9db77a 0 19%,#b5c98d 19% 21%);
-  clip-path:polygon(0 22%,100% 0,100% 100%,0 100%);
-}
 .station-hero.station-hero-fixed.time-dusk{
   background:linear-gradient(180deg,#dba38e 0%,#edd0b2 66%,#a28c7a 67%,#716e65 100%)!important;
 }
@@ -3098,16 +2920,6 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
   display:block;width:48px;height:48px;right:16%;top:15%;
   opacity:.9;box-shadow:0 0 34px rgba(255,238,190,.28);
 }
-.station-hero.station-hero-fixed .station-ridge{
-  position:absolute;left:-3%;right:-3%;bottom:0;height:27%;
-  opacity:.92;filter:none!important;
-  background:linear-gradient(180deg,#78917d,#637d6d);
-  clip-path:polygon(0 42%,14% 30%,29% 43%,44% 25%,58% 39%,74% 22%,88% 38%,100% 27%,100% 100%,0 100%);
-}
-.station-hero.station-hero-fixed .station-ridge::before,
-.station-hero.station-hero-fixed .station-ridge::after{display:none!important;content:none!important}
-.station-hero.station-hero-fixed .station-platform,
-.station-hero.station-hero-fixed .station-track{display:none!important}
 .station-hero.station-hero-fixed .station-overlay{
   position:relative;z-index:2;box-sizing:border-box;
   display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;
@@ -3144,55 +2956,6 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 .station-hero.station-hero-fixed .station-name-weather-forecast em{font-size:10px;color:#fff}
 .station-hero.station-hero-fixed .station-name-weather-forecast em{font-style:normal}
 .station-hero.station-hero-fixed .station-time{margin-top:11px;font-size:13px;font-weight:600}
-
-/* City skyline: low, distant roofline rather than opaque rectangular blocks. */
-.station-hero.station-hero-fixed.scenery-urban{
-  background:linear-gradient(180deg,#a8c9d8 0%,#d9e2dc 58%,#c1c9b8 100%)!important;
-}
-.station-hero.station-hero-fixed.scenery-urban .station-scenery::before{
-  bottom:12%;height:29%;opacity:.58;background:linear-gradient(180deg,#a2b3b2,#819697);
-  clip-path:polygon(0 75%,7% 75%,7% 58%,13% 58%,13% 70%,21% 70%,21% 42%,27% 42%,27% 68%,35% 68%,35% 25%,43% 25%,43% 70%,52% 70%,52% 48%,59% 48%,59% 68%,68% 68%,68% 35%,76% 35%,76% 68%,85% 68%,85% 53%,92% 53%,92% 72%,100% 72%,100% 100%,0 100%);
-}
-.station-hero.station-hero-fixed.scenery-urban .station-ridge{
-  height:15%;background:linear-gradient(180deg,#829797,#718987);
-  clip-path:polygon(0 40%,18% 30%,35% 43%,52% 25%,70% 38%,86% 28%,100% 40%,100% 100%,0 100%);
-}
-/* Rural landscape families */
-.station-hero.station-hero-fixed.scenery-rural-mountain{
-  background:linear-gradient(180deg,#a9cbd9 0%,#dce7df 58%,#bdc9b2 100%)!important;
-}
-.station-hero.station-hero-fixed.scenery-rural-mountain .station-scenery::before{
-  bottom:7%;height:55%;opacity:.78;background:linear-gradient(145deg,#a1b6a5,#748d7d);
-  clip-path:polygon(0 100%,0 62%,15% 34%,27% 59%,43% 7%,57% 55%,72% 17%,87% 61%,100% 36%,100% 100%);
-}
-.station-hero.station-hero-fixed.scenery-rural-mountain .station-ridge{
-  height:30%;background:linear-gradient(180deg,#819b7d,#607b68);
-}
-.station-hero.station-hero-fixed.scenery-rural-coast{
-  background:linear-gradient(180deg,#a9d0dc 0%,#e0e8df 54%,#9bc4c2 100%)!important;
-}
-.station-hero.station-hero-fixed.scenery-rural-coast .station-scenery::before{
-  bottom:24%;height:20%;opacity:.55;background:#879f91;
-  clip-path:polygon(0 75%,18% 42%,35% 67%,53% 25%,72% 63%,88% 38%,100% 65%,100% 100%,0 100%);
-}
-.station-hero.station-hero-fixed.scenery-rural-coast .station-ridge{
-  height:20%;background:linear-gradient(180deg,#68a5aa,#478a96);
-  clip-path:polygon(0 18%,20% 12%,40% 19%,60% 9%,80% 16%,100% 10%,100% 100%,0 100%);
-}
-.station-hero.station-hero-fixed.scenery-rural-rice{
-  background:linear-gradient(180deg,#b5d5df 0%,#e8eadb 62%,#c5d49b 100%)!important;
-}
-.station-hero.station-hero-fixed.scenery-rural-rice .station-scenery::before{
-  bottom:15%;height:20%;opacity:.48;background:repeating-linear-gradient(90deg,#9fb77c 0 18%,#b4c88e 18% 20%);
-  clip-path:polygon(0 30%,100% 0,100% 100%,0 100%);
-}
-.station-hero.station-hero-fixed.scenery-rural-rice .station-ridge{
-  height:13%;background:linear-gradient(180deg,#a6bd7c,#879f68);
-  clip-path:polygon(0 18%,100% 0,100% 100%,0 100%);
-}
-.station-hero.station-hero-fixed.scenery-rural{
-  background:linear-gradient(180deg,#b3d0d8 0%,#e5e8dc 61%,#b5c6a5 100%)!important;
-}
 /* Time and weather tint the whole scene gently; no opaque lower-half overlay. */
 .station-hero.station-hero-fixed.time-morning{background-image:linear-gradient(180deg,rgba(255,211,169,.22),rgba(255,239,213,.04) 70%),linear-gradient(180deg,#a9cbd8 0%,#dce6df 58%,#b8c6aa 100%)!important}
 .station-hero.station-hero-fixed.time-dusk{background-image:linear-gradient(180deg,#dba18b 0%,#eed0b0 58%,#b4a38a 100%)!important}
@@ -3230,51 +2993,6 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
   content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(255,219,170,.12),transparent 62%);
 }
-.station-hero.station-hero-fixed.scenery-urban{
-  background:linear-gradient(180deg,#9fc6d8 0%,#d7e3df 56%,#aab9ad 100%)!important;
-}
-.station-hero.station-hero-fixed.scenery-urban .station-scenery::before{
-  bottom:0;height:39%;opacity:.92;
-  background:linear-gradient(180deg,#81979a,#526c70);
-  clip-path:polygon(0 100%,0 62%,7% 62%,7% 36%,14% 36%,14% 73%,22% 73%,22% 23%,31% 23%,31% 67%,39% 67%,39% 8%,49% 8%,49% 62%,58% 62%,58% 28%,67% 28%,67% 72%,76% 72%,76% 18%,85% 18%,85% 65%,93% 65%,93% 42%,100% 42%,100% 100%);
-}
-.station-hero.station-hero-fixed.scenery-rural-mountain{
-  background:linear-gradient(180deg,#a9cddd 0%,#e0e9e2 54%,#aebfae 100%)!important;
-}
-.station-hero.station-hero-fixed.scenery-rural-mountain .station-scenery::before{
-  bottom:0;height:66%;opacity:.94;
-  background:linear-gradient(145deg,#9eb4a2 0%,#718c79 58%,#506f60 100%);
-  clip-path:polygon(0 100%,0 55%,14% 24%,25% 52%,41% 4%,56% 54%,72% 12%,86% 58%,100% 25%,100% 100%);
-}
-.station-hero.station-hero-fixed.scenery-rural-coast{
-  background:linear-gradient(180deg,#a9d0df 0%,#e4ece5 53%,#77b1bd 54%,#438a9a 100%)!important;
-}
-.station-hero.station-hero-fixed.scenery-rural-coast .station-scenery::before{
-  bottom:0;height:37%;opacity:.95;
-  background:linear-gradient(180deg,#799c87,#526f66);
-  clip-path:polygon(0 45%,13% 22%,27% 48%,42% 12%,55% 45%,69% 27%,82% 50%,100% 31%,100% 100%,0 100%);
-}
-.station-hero.station-hero-fixed.scenery-rural-coast .station-ridge{
-  bottom:0;height:13%;opacity:.85;background:linear-gradient(180deg,#a4c9c2,#5c9da7);
-}
-.station-hero.station-hero-fixed.scenery-rural-rice{
-  background:linear-gradient(180deg,#b5d6e1 0%,#e9ead8 57%,#b8ce8d 58%,#829d63 100%)!important;
-}
-.station-hero.station-hero-fixed.scenery-rural-rice .station-scenery::before{
-  bottom:0;height:27%;opacity:.92;
-  background:repeating-linear-gradient(165deg,#8fa96f 0 12px,#b5c98c 12px 18px);
-  clip-path:polygon(0 34%,100% 0,100% 100%,0 100%);
-}
-.station-hero.station-hero-fixed.scenery-rural{
-  background:linear-gradient(180deg,#b3d1dc 0%,#e5e9dd 58%,#b1c4a3 100%)!important;
-}
-.station-hero.station-hero-fixed.scenery-airport{
-  background:linear-gradient(180deg,#a9cfe0 0%,#e3e9e3 59%,#aab8b9 60%,#758b91 100%)!important;
-}
-.station-hero.station-hero-fixed.scenery-airport .station-scenery::before{
-  bottom:0;height:28%;opacity:.9;background:linear-gradient(180deg,#aebfc0,#71868a);
-  clip-path:polygon(0 62%,18% 62%,18% 48%,34% 48%,34% 64%,52% 64%,52% 25%,57% 25%,57% 64%,78% 64%,78% 48%,100% 48%,100% 100%,0 100%);
-}
 /* Time-of-day is a tint layer, not a replacement background: keep every region distinct. */
 .station-hero.station-hero-fixed.time-morning .station-scenery::after{
   background:linear-gradient(115deg,rgba(255,194,137,.3),transparent 66%);
@@ -3298,178 +3016,19 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 .station-hero.station-hero-fixed{height:224px!important;min-height:224px!important;aspect-ratio:16/7;overflow:hidden!important}
 .station-hero.station-hero-fixed .station-overlay{height:224px!important;min-height:224px!important;padding:12px 16px 12px!important;background:linear-gradient(90deg,rgba(12,30,38,.24),transparent 76%)!important}
 .station-hero.station-hero-fixed .station-scenery::before{bottom:0;height:67%;opacity:.96}
-.station-hero.station-hero-fixed.scenery-urban .station-scenery::before{bottom:0;height:66%;opacity:1;background:linear-gradient(180deg,#71898e 0%,#405c63 100%);clip-path:polygon(0 100%,0 60%,5% 60%,5% 34%,11% 34%,11% 67%,17% 67%,17% 21%,24% 21%,24% 62%,30% 62%,30% 9%,38% 9%,38% 64%,45% 64%,45% 28%,52% 28%,52% 65%,60% 65%,60% 13%,68% 13%,68% 61%,75% 61%,75% 31%,82% 31%,82% 66%,90% 66%,90% 43%,96% 43%,96% 68%,100% 68%,100% 100%)}
-.station-hero.station-hero-fixed.scenery-rural-mountain .station-scenery::before{height:82%;bottom:0;opacity:1;background:linear-gradient(145deg,#b2c3ad 0%,#78947e 52%,#496c5b 100%);clip-path:polygon(0 100%,0 63%,12% 30%,23% 56%,39% 5%,52% 51%,67% 13%,82% 58%,94% 28%,100% 42%,100% 100%)}
-.station-hero.station-hero-fixed.scenery-rural-rice .station-scenery::before{height:40%;bottom:0;opacity:1;background:repeating-linear-gradient(166deg,#8ea86d 0 13px,#b5c98c 13px 19px);clip-path:polygon(0 30%,100% 0,100% 100%,0 100%)}
-.station-hero.station-hero-fixed .station-ridge{z-index:1;bottom:0;height:34%;opacity:1}
-.station-hero.station-hero-fixed .station-ridge::before,.station-hero.station-hero-fixed .station-ridge::after{content:"";display:block!important;position:absolute;pointer-events:none}
-.station-hero.station-hero-fixed .station-ridge::before{left:0;right:0;bottom:0;height:100%;background:linear-gradient(180deg,rgba(28,57,61,.06),rgba(24,48,50,.32))}
-.station-hero.station-hero-fixed .station-ridge::after{right:13%;bottom:35%;width:16%;height:38%;background:rgba(235,229,205,.20);clip-path:polygon(50% 0,100% 100%,0 100%)}
-/* ご当地シルエット：背景の山・街並みとは別レイヤーで名所を大きく描く。 */
-.station-hero.landmark-fuji .station-ridge{height:78%;bottom:0;background:linear-gradient(180deg,#e6e5d8 0 7%,#819b91 8% 100%);clip-path:polygon(0 100%,0 86%,18% 70%,34% 43%,43% 23%,50% 4%,57% 23%,66% 43%,82% 70%,100% 86%,100% 100%)}
-.station-hero.landmark-fuji .station-ridge::after{right:auto;left:46%;bottom:72%;width:8%;height:13%;background:#f4f0df;clip-path:polygon(50% 0,100% 100%,0 100%)}
-.station-hero.landmark-kyoto .station-ridge{height:54%;bottom:0;background:linear-gradient(180deg,#725e4d,#493e36);clip-path:polygon(0 100%,0 70%,14% 70%,14% 54%,20% 54%,20% 39%,26% 39%,26% 55%,32% 55%,32% 100%,55% 100%,55% 43%,61% 43%,61% 25%,67% 25%,67% 43%,73% 43%,73% 100%,100% 100%)}
-.station-hero.landmark-osaka .station-ridge,.station-hero.landmark-himeji .station-ridge,.station-hero.landmark-nagoya .station-ridge{height:55%;bottom:0;background:linear-gradient(180deg,#e8e1ca,#8d927f);clip-path:polygon(0 100%,0 76%,18% 76%,18% 61%,28% 61%,28% 45%,37% 45%,37% 29%,45% 29%,50% 9%,55% 29%,63% 29%,63% 45%,72% 45%,72% 61%,82% 61%,82% 76%,100% 76%,100% 100%)}
-.station-hero.landmark-tokyo .station-ridge,.station-hero.landmark-yokohama .station-ridge,.station-hero.landmark-kobe .station-ridge,.station-hero.landmark-fukuoka .station-ridge{height:66%;bottom:0;background:linear-gradient(180deg,#647d83,#344e59);clip-path:polygon(0 100%,0 61%,8% 61%,8% 42%,14% 42%,14% 61%,23% 61%,23% 25%,30% 25%,30% 61%,38% 61%,38% 4%,43% 61%,52% 61%,52% 33%,60% 33%,60% 61%,69% 61%,69% 17%,77% 17%,77% 61%,86% 61%,86% 39%,94% 39%,94% 61%,100% 61%,100% 100%)}
-.station-hero.landmark-hiroshima .station-ridge{height:49%;bottom:0;background:linear-gradient(180deg,#a34f3e,#744b3e);clip-path:polygon(0 100%,0 69%,18% 69%,18% 39%,25% 39%,25% 69%,42% 69%,42% 39%,49% 39%,49% 69%,67% 69%,67% 39%,74% 39%,74% 69%,100% 69%,100% 100%)}
-.station-hero.landmark-kanazawa .station-ridge,.station-hero.landmark-nara .station-ridge,.station-hero.landmark-matsumoto .station-ridge{height:57%;bottom:0;background:linear-gradient(180deg,#e8e3d1,#777f70);clip-path:polygon(0 100%,0 70%,12% 70%,12% 55%,22% 55%,22% 37%,32% 37%,32% 55%,42% 55%,42% 70%,58% 70%,58% 55%,68% 55%,68% 37%,78% 37%,78% 55%,88% 55%,88% 70%,100% 70%,100% 100%)}
-.station-hero.landmark-sapporo .station-ridge{height:45%;bottom:0;background:linear-gradient(180deg,#9b9a83,#5c6e68);clip-path:polygon(0 100%,0 40%,15% 40%,15% 18%,30% 18%,30% 40%,43% 40%,43% 18%,57% 18%,57% 40%,72% 40%,72% 18%,85% 18%,85% 40%,100% 40%,100% 100%)}
-.station-hero.landmark-niigata .station-ridge{height:34%;bottom:0;background:repeating-linear-gradient(165deg,#8ca76c 0 12px,#b4c88b 12px 19px);clip-path:polygon(0 20%,100% 0,100% 100%,0 100%)}
-.station-hero.landmark-sendai .station-ridge{height:53%;bottom:0;background:linear-gradient(180deg,#73917b,#405f4d);clip-path:polygon(0 100%,0 72%,12% 52%,22% 72%,34% 38%,46% 72%,59% 32%,72% 72%,84% 48%,100% 70%,100% 100%)}
-.station-hero.landmark-regional .station-ridge{height:43%;bottom:0;background:linear-gradient(180deg,#81998a,#5b776b)}
 @media(max-width:560px){.station-hero.station-hero-fixed,.station-hero.station-hero-fixed .station-overlay{height:210px!important;min-height:210px!important}.station-hero.station-hero-fixed .station-overlay{padding:10px 13px!important}.station-hero.station-hero-fixed .station-name-weather-place strong{font-size:clamp(21px,5.6vw,27px)}}
-
-
-/* v1.3.9 — recognizable station-specific landmarks */
-.station-hero.landmark-nagoya .station-ridge{left:-2%;right:-2%;bottom:0;height:82%!important;background:linear-gradient(180deg,#526f7b 0%,#354f5d 100%)!important;clip-path:polygon(0 100%,0 62%,5% 62%,5% 35%,12% 35%,12% 62%,18% 62%,18% 17%,27% 17%,27% 62%,34% 62%,34% 4%,45% 4%,45% 62%,52% 62%,52% 25%,60% 25%,60% 62%,68% 62%,68% 0,80% 0,80% 62%,87% 62%,87% 32%,94% 32%,94% 62%,100% 62%,100% 100%)!important}
-.station-hero.landmark-nagoya .station-ridge::after{left:51%;bottom:0;width:13%;height:98%;transform:translateX(-50%);background:linear-gradient(90deg,#78909a,#d4dfe0 28%,#8ea5ad 52%,#e1e8e5 78%,#627c88);clip-path:polygon(12% 100%,12% 25%,25% 25%,25% 12%,39% 12%,39% 0,61% 0,61% 12%,75% 12%,75% 25%,88% 25%,88% 100%);box-shadow:none}
-.station-hero.landmark-nagoya .station-scenery::before{content:"";position:absolute;z-index:1;left:0;right:0;bottom:12%;height:58%;background:linear-gradient(180deg,#a6b7b6,#647e87);clip-path:polygon(0 100%,0 72%,8% 72%,8% 44%,15% 44%,15% 72%,24% 72%,24% 28%,32% 28%,32% 72%,40% 72%,40% 9%,49% 9%,49% 72%,59% 72%,59% 39%,67% 39%,67% 72%,77% 72%,77% 18%,86% 18%,86% 72%,94% 72%,94% 48%,100% 48%,100% 100%)}
-.station-hero.landmark-matsumoto .station-ridge{left:-3%;right:-3%;bottom:0;height:83%!important;background:linear-gradient(145deg,#78917c,#405f50)!important;clip-path:polygon(0 100%,0 55%,13% 20%,25% 54%,40% 4%,55% 54%,72% 14%,87% 53%,100% 30%,100% 100%)!important}
-.station-hero.landmark-matsumoto .station-ridge::after{left:50%;bottom:10%;width:31%;height:75%;transform:translateX(-50%);background:linear-gradient(90deg,#f2eee0 0 17%,#343d3c 17% 25%,#eee9d8 25% 48%,#3d4541 48% 56%,#f0ead8 56% 83%,#353d3a 83%);clip-path:polygon(0 100%,0 60%,9% 60%,9% 48%,18% 48%,18% 36%,29% 36%,29% 23%,39% 23%,39% 12%,50% 0,61% 12%,61% 23%,71% 23%,71% 36%,82% 36%,82% 48%,91% 48%,91% 60%,100% 60%,100% 100%);box-shadow:0 -3px 0 rgba(42,48,43,.9)}
-.station-hero.landmark-nakatsugawa .station-scenery::before{content:"";position:absolute;z-index:0;left:-4%;right:-4%;bottom:9%;height:85%;background:linear-gradient(145deg,#a5b9a5 0%,#718d78 48%,#496b59 100%);clip-path:polygon(0 100%,0 49%,10% 20%,20% 51%,34% 0,47% 48%,60% 11%,73% 55%,86% 18%,100% 46%,100% 100%)}
-.station-hero.landmark-nakatsugawa .station-ridge{left:-4%;right:-4%;bottom:0;height:72%!important;background:linear-gradient(145deg,#718c70,#3d614e)!important;clip-path:polygon(0 100%,0 57%,14% 20%,27% 53%,43% 5%,57% 48%,72% 11%,87% 54%,100% 25%,100% 100%)!important}
-.station-hero.landmark-nakatsugawa .station-platform{opacity:.24}
-.station-hero.landmark-nakatsugawa .station-track{opacity:.12}
 
 /* v1.3.12 — landmark silhouettes and stronger mountain scale */
 .station-hero.station-hero-fixed.landmark-nagoya .station-scenery::before{left:-2%;right:-2%;bottom:10%;height:64%;opacity:1;background:linear-gradient(180deg,#9eafb0 0%,#718990 100%);clip-path:polygon(0 100%,0 69%,7% 69%,7% 48%,15% 48%,15% 69%,23% 69%,23% 34%,31% 34%,31% 69%,38% 69%,38% 14%,46% 14%,46% 69%,54% 69%,54% 31%,62% 31%,62% 69%,70% 69%,70% 4%,80% 4%,80% 69%,89% 69%,89% 43%,96% 43%,96% 69%,100% 69%,100% 100%)}
-.station-hero.station-hero-fixed.landmark-nagoya .station-ridge{left:-2%;right:-2%;bottom:0;height:62%!important;opacity:1;background:linear-gradient(180deg,#526c78 0%,#314c5a 100%)!important;clip-path:polygon(0 100%,0 76%,11% 76%,11% 61%,21% 61%,21% 75%,31% 75%,31% 41%,40% 41%,40% 75%,49% 75%,49% 100%,54% 100%,54% 75%,63% 75%,63% 48%,72% 48%,72% 75%,82% 75%,82% 59%,91% 59%,91% 76%,100% 76%,100% 100%)!important}
-.station-hero.station-hero-fixed.landmark-nagoya .station-ridge::after{left:50%;right:auto;bottom:15%;width:24%;height:82%;transform:translateX(-50%);background:linear-gradient(90deg,#78919b 0 8%,#d4dfe0 8% 17%,#6b8792 17% 25%,#e4e9e4 25% 42%,#829ba2 42% 50%,#d9e2df 50% 67%,#6f8993 67% 75%,#d6e0df 75% 92%,#536f7c 92% 100%);clip-path:polygon(0 100%,0 22%,12% 22%,12% 0,43% 0,43% 22%,49% 22%,49% 100%,55% 100%,55% 22%,61% 22%,61% 0,92% 0,92% 22%,100% 22%,100% 100%)}
 .station-hero.station-hero-fixed.landmark-matsumoto .station-scenery::before{left:-4%;right:-4%;bottom:5%;height:84%;opacity:1;background:linear-gradient(145deg,#a7bba9 0%,#748f7b 52%,#4c6c59 100%);clip-path:polygon(0 100%,0 61%,13% 31%,24% 58%,39% 8%,53% 55%,69% 13%,84% 58%,100% 28%,100% 100%)}
-.station-hero.station-hero-fixed.landmark-matsumoto .station-ridge{left:-3%;right:-3%;bottom:0;height:54%!important;opacity:1;background:linear-gradient(180deg,#536c61,#304a43)!important;clip-path:polygon(0 100%,0 80%,15% 80%,15% 68%,28% 68%,28% 100%,72% 100%,72% 68%,85% 68%,85% 80%,100% 80%,100% 100%)!important}
-.station-hero.station-hero-fixed.landmark-matsumoto .station-ridge::after{left:50%;right:auto;bottom:18%;width:39%;height:76%;transform:translateX(-50%);background:repeating-linear-gradient(180deg,#27383a 0 5px,#eee9d9 5px 13px);clip-path:polygon(0 100%,0 78%,8% 78%,8% 67%,17% 67%,17% 56%,26% 56%,26% 44%,35% 44%,35% 31%,43% 31%,43% 17%,50% 0,57% 17%,57% 31%,65% 31%,65% 44%,74% 44%,74% 56%,83% 56%,83% 67%,92% 67%,92% 78%,100% 78%,100% 100%);filter:drop-shadow(0 2px 3px rgba(20,35,31,.4))}
 .station-hero.station-hero-fixed.landmark-nakatsugawa .station-scenery::before{left:-5%;right:-5%;bottom:0;height:96%;opacity:1;background:linear-gradient(145deg,#b5c8b6 0%,#819b84 38%,#587b65 100%);clip-path:polygon(0 100%,0 55%,10% 20%,20% 53%,34% 0,47% 47%,60% 9%,73% 53%,86% 15%,100% 43%,100% 100%)}
-.station-hero.station-hero-fixed.landmark-nakatsugawa .station-ridge{left:-5%;right:-5%;bottom:0;height:66%!important;opacity:1;background:linear-gradient(145deg,#789477 0%,#4e7159 65%,#385b49 100%)!important;clip-path:polygon(0 100%,0 58%,13% 26%,26% 59%,42% 7%,57% 53%,72% 13%,87% 56%,100% 23%,100% 100%)!important}
-.station-hero.station-hero-fixed.scenery-rural-mountain:not(.landmark-nakatsugawa):not(.landmark-matsumoto) .station-scenery::before{bottom:0;height:80%;opacity:.98;background:linear-gradient(145deg,#b4c7b2 0%,#7e9981 50%,#55745f 100%);clip-path:polygon(0 100%,0 61%,13% 28%,25% 57%,41% 4%,56% 53%,72% 12%,87% 59%,100% 26%,100% 100%)}
 @media(max-width:560px){.station-hero.station-hero-fixed,.station-hero.station-hero-fixed .station-overlay{height:224px!important;min-height:224px!important}}
-
-/* v1.3.13 — nationwide scenery coverage */
-.station-hero.station-hero-fixed.scenery-urban .station-scenery::before{height:76%;bottom:0;opacity:1;background:linear-gradient(180deg,#81999d,#526d73 55%,#344f59);clip-path:polygon(0 100%,0 68%,5% 68%,5% 43%,11% 43%,11% 70%,17% 70%,17% 30%,24% 30%,24% 67%,31% 67%,31% 14%,39% 14%,39% 68%,46% 68%,46% 34%,53% 34%,53% 70%,61% 70%,61% 8%,69% 8%,69% 66%,77% 66%,77% 26%,84% 26%,84% 69%,92% 69%,92% 42%,97% 42%,97% 69%,100% 69%,100% 100%)}
-.station-hero.station-hero-fixed.scenery-rural-mountain .station-scenery::before{height:91%;bottom:0;opacity:1;background:linear-gradient(145deg,#c0d0bd,#91aa91 30%,#5f8069 72%,#3d604d);clip-path:polygon(0 100%,0 58%,9% 25%,19% 56%,33% 0,46% 50%,59% 11%,72% 54%,85% 16%,100% 48%,100% 100%)}
-.station-hero.station-hero-fixed.scenery-rural-mountain .station-ridge{height:61%!important;bottom:0;opacity:1;background:linear-gradient(145deg,#789477,#4b6d56)!important;clip-path:polygon(0 100%,0 56%,14% 22%,27% 58%,43% 5%,57% 53%,72% 14%,87% 56%,100% 24%,100% 100%)!important}
-.station-hero.station-hero-fixed.scenery-rural-coast .station-scenery::before{height:58%;bottom:0;opacity:1;background:linear-gradient(180deg,#8fae9c,#587a70 55%,#3e6a70);clip-path:polygon(0 45%,10% 20%,22% 50%,36% 14%,48% 48%,62% 24%,75% 52%,88% 29%,100% 46%,100% 100%,0 100%)}
-.station-hero.station-hero-fixed.scenery-rural-rice .station-scenery::before{height:46%;bottom:0;opacity:1;background:repeating-linear-gradient(166deg,#a5bd7b 0 10px,#7e9e68 10px 17px);clip-path:polygon(0 28%,100% 0,100% 100%,0 100%)}
-.station-hero.landmark-aomori .station-ridge,.station-hero.landmark-morioka .station-ridge,.station-hero.landmark-akita .station-ridge,.station-hero.landmark-yamagata .station-ridge,.station-hero.landmark-fukushima .station-ridge,.station-hero.landmark-maebashi .station-ridge,.station-hero.landmark-kofu .station-ridge,.station-hero.landmark-nagano .station-ridge,.station-hero.landmark-toyama .station-ridge,.station-hero.landmark-gifu .station-ridge{height:73%!important;bottom:0;background:linear-gradient(145deg,#9fb49d,#4f725b)!important;clip-path:polygon(0 100%,0 67%,12% 35%,24% 60%,40% 4%,54% 55%,68% 13%,82% 60%,94% 27%,100% 43%,100% 100%)!important}
-.station-hero.landmark-chiba .station-ridge,.station-hero.landmark-shizuoka .station-ridge,.station-hero.landmark-mie .station-ridge,.station-hero.landmark-wakayama .station-ridge,.station-hero.landmark-tottori .station-ridge,.station-hero.landmark-miyazaki .station-ridge,.station-hero.landmark-kagoshima .station-ridge,.station-hero.landmark-naha .station-ridge{height:47%!important;bottom:0;background:linear-gradient(180deg,#78a9a5,#347987)!important;clip-path:polygon(0 50%,12% 36%,25% 52%,39% 24%,52% 48%,66% 33%,80% 52%,92% 37%,100% 48%,100% 100%,0 100%)!important}
-.station-hero.landmark-saitama .station-ridge,.station-hero.landmark-mito .station-ridge,.station-hero.landmark-utsunomiya .station-ridge,.station-hero.landmark-otsu .station-ridge,.station-hero.landmark-saga .station-ridge,.station-hero.landmark-okayama .station-ridge,.station-hero.landmark-takamatsu .station-ridge{height:61%!important;bottom:0;background:linear-gradient(180deg,#9cae9c,#5d7967)!important;clip-path:polygon(0 100%,0 72%,12% 72%,12% 51%,23% 51%,23% 72%,35% 72%,35% 39%,47% 39%,47% 72%,60% 72%,60% 47%,72% 47%,72% 72%,86% 72%,86% 57%,100% 57%,100% 100%)!important}
-.station-hero.landmark-hiroshima .station-ridge,.station-hero.landmark-matsue .station-ridge,.station-hero.landmark-yamaguchi .station-ridge,.station-hero.landmark-tokushima .station-ridge,.station-hero.landmark-matsuyama .station-ridge,.station-hero.landmark-kochi .station-ridge,.station-hero.landmark-nagasaki .station-ridge,.station-hero.landmark-kumamoto .station-ridge,.station-hero.landmark-oita .station-ridge{height:62%!important;bottom:0;background:linear-gradient(180deg,#a68c72,#5d6859)!important;clip-path:polygon(0 100%,0 65%,10% 65%,10% 48%,19% 48%,19% 65%,31% 65%,31% 31%,41% 31%,41% 65%,55% 65%,55% 42%,66% 42%,66% 65%,78% 65%,78% 50%,90% 50%,90% 65%,100% 65%,100% 100%)!important}
-.station-hero.landmark-regional .station-scenery::before{height:75%;bottom:0;opacity:.96;background:linear-gradient(145deg,#afc3b2,#78947d 58%,#526f5e);clip-path:polygon(0 100%,0 64%,14% 32%,27% 60%,42% 10%,57% 57%,73% 16%,88% 61%,100% 35%,100% 100%)}
-.station-hero.landmark-regional .station-ridge{height:43%!important;bottom:0;opacity:1;background:linear-gradient(180deg,#829b87,#526f61)!important}
 .station-hero.station-hero-fixed .station-scenery{overflow:hidden}
 @media(max-width:560px){.station-hero.station-hero-fixed,.station-hero.station-hero-fixed .station-overlay{height:224px!important;min-height:224px!important}}
-
-/* v1.3.15 — distinct, large-scale scene compositions */
-.station-hero.station-hero-fixed.scenery-airport{background:linear-gradient(180deg,#91bfd2 0%,#d8e3df 48%,#a9b9b8 49%,#71858a 100%)!important}
-.station-hero.station-hero-fixed.scenery-airport .station-scenery::before{left:0;right:0;bottom:18%;height:58%;opacity:1;background:linear-gradient(90deg,#647d83 0 8%,#d7e0dc 8% 28%,#758c91 28% 34%,#e6e9df 34% 69%,#71898f 69% 75%,#cbd9d8 75% 100%);clip-path:polygon(0 42%,8% 42%,8% 28%,18% 28%,18% 12%,26% 12%,26% 0,33% 0,33% 20%,43% 20%,43% 8%,57% 8%,57% 20%,69% 20%,69% 2%,78% 2%,78% 28%,88% 28%,88% 42%,100% 42%,100% 100%,0 100%)}
-.station-hero.station-hero-fixed.scenery-airport .station-ridge{left:0;right:0;bottom:0;height:25%!important;opacity:1;background:repeating-linear-gradient(90deg,transparent 0 12%,rgba(235,239,226,.8) 12% 12.5%,transparent 12.5% 24%),linear-gradient(180deg,#66787b,#34474d)!important;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)!important}
-.station-hero.station-hero-fixed.scenery-airport .station-ridge::after{left:72%;right:auto;bottom:95%;width:5%;height:150%;background:linear-gradient(90deg,#536c73 0 35%,#d7e0da 35% 65%,#536c73 65%);clip-path:polygon(42% 0,58% 0,58% 58%,100% 70%,100% 77%,58% 68%,58% 100%,42% 100%,42% 68%,0 77%,0 70%,42% 58%)}
-.station-hero.station-hero-fixed.scenery-port .station-scenery::before,.station-hero.station-hero-fixed.scenery-rural-coast .station-scenery::before{left:0;right:0;bottom:22%;height:52%;opacity:1;background:linear-gradient(180deg,#829f9b 0%,#557b7b 64%,#386c78 65%,#285866 100%);clip-path:polygon(0 46%,12% 42%,20% 16%,32% 40%,44% 24%,56% 48%,69% 17%,81% 43%,92% 30%,100% 42%,100% 100%,0 100%)}
-.station-hero.station-hero-fixed.scenery-port .station-ridge{left:0;right:0;bottom:0;height:34%!important;opacity:1;background:linear-gradient(180deg,#687d78,#394f4c)!important;clip-path:polygon(0 28%,17% 28%,17% 12%,36% 12%,36% 30%,54% 30%,54% 0,73% 0,73% 25%,100% 25%,100% 100%,0 100%)!important}
-.station-hero.station-hero-fixed.scenery-port .station-ridge::after{left:57%;right:auto;bottom:38%;width:30%;height:80%;background:linear-gradient(90deg,#394f55 0 10%,#9ba9a1 10% 14%,#394f55 14% 36%,#9ba9a1 36% 40%,#394f55 40% 100%);clip-path:polygon(0 58%,13% 58%,13% 0,17% 0,17% 58%,33% 58%,33% 12%,37% 12%,37% 58%,48% 58%,48% 35%,100% 35%,88% 100%,9% 100%)}
-.station-hero.station-hero-fixed.scenery-port-town{background:linear-gradient(180deg,#a7c9d1 0%,#e1e3d5 55%,#83a9a2 56%,#3e7275 100%)!important}
-.station-hero.station-hero-fixed.scenery-port-town .station-scenery::before{bottom:17%;height:55%;opacity:1;background:linear-gradient(180deg,#a6b3a1,#6f897c);clip-path:polygon(0 100%,0 48%,8% 48%,8% 27%,15% 27%,15% 48%,22% 48%,22% 15%,31% 15%,31% 48%,38% 48%,38% 33%,48% 33%,48% 48%,56% 48%,56% 8%,65% 8%,65% 48%,73% 48%,73% 24%,82% 24%,82% 48%,91% 48%,91% 35%,100% 35%,100% 100%)}
-.station-hero.station-hero-fixed.scenery-port-town .station-ridge{bottom:0;height:30%!important;background:linear-gradient(180deg,#4d8586,#285c66)!important}
-.station-hero.station-hero-fixed.scenery-port-town .station-ridge::after{left:67%;right:auto;bottom:44%;width:23%;height:80%;background:#d5d2bd;clip-path:polygon(0 55%,15% 55%,15% 0,22% 0,22% 55%,40% 55%,40% 20%,47% 20%,47% 55%,100% 55%,85% 100%,12% 100%)}
-.station-hero.station-hero-fixed.scenery-rural-mountain .station-scenery::before{left:-3%;right:-3%;height:100%;bottom:0;background:linear-gradient(145deg,#c7d3bd 0%,#829e83 38%,#456b55 100%);clip-path:polygon(0 100%,0 42%,11% 15%,22% 50%,35% 0,49% 46%,62% 8%,75% 48%,88% 13%,100% 40%,100% 100%)}
-.station-hero.station-hero-fixed.scenery-rural-mountain .station-ridge{height:69%!important;background:linear-gradient(145deg,#779477,#385d48)!important;clip-path:polygon(0 100%,0 55%,12% 25%,25% 56%,40% 4%,55% 53%,70% 10%,85% 54%,100% 18%,100% 100%)!important}
-.station-hero.station-hero-fixed.scenery-rural-village{background:linear-gradient(180deg,#b6d1d9 0%,#e2e8d9 52%,#a9bd93 53%,#72895e 100%)!important}
-.station-hero.station-hero-fixed.scenery-rural-village .station-scenery::before{bottom:16%;height:43%;opacity:1;background:linear-gradient(180deg,#b3c4b0,#809b7c);clip-path:polygon(0 100%,0 70%,12% 70%,12% 40%,18% 40%,18% 70%,27% 70%,27% 25%,34% 25%,34% 70%,44% 70%,44% 48%,52% 48%,52% 70%,64% 70%,64% 18%,72% 18%,72% 70%,84% 70%,84% 36%,91% 36%,91% 70%,100% 70%,100% 100%)}
-.station-hero.station-hero-fixed.scenery-rural-village .station-ridge{height:25%!important;bottom:0;background:repeating-linear-gradient(165deg,#9db777 0 9px,#7f9e68 9px 17px)!important}
-.station-hero.station-hero-fixed.scenery-rural-rice .station-scenery::before{height:52%!important;bottom:0;background:repeating-linear-gradient(170deg,#b8ca83 0 10px,#8eaa65 10px 18px,#c8d39a 18px 23px)!important;clip-path:polygon(0 18%,100% 0,100% 100%,0 100%)!important}
-.station-hero.station-hero-fixed.scenery-rural-rice .station-ridge{height:26%!important;bottom:0;background:linear-gradient(180deg,#829b63,#526e4d)!important}
-.station-hero.station-hero-fixed.scenery-urban .station-scenery::before{height:90%!important;bottom:0;background:linear-gradient(180deg,#82999d,#435e68 72%,#2e4651)!important;clip-path:polygon(0 100%,0 50%,5% 50%,5% 22%,12% 22%,12% 55%,18% 55%,18% 9%,26% 9%,26% 53%,32% 53%,32% 0,41% 0,41% 52%,48% 52%,48% 19%,56% 19%,56% 55%,63% 55%,63% 5%,73% 5%,73% 53%,80% 53%,80% 27%,88% 27%,88% 54%,95% 54%,95% 16%,100% 16%,100% 100%)}
-.station-hero.station-hero-fixed.scenery-urban .station-ridge{height:31%!important;bottom:0;background:linear-gradient(180deg,#536c73,#263f4b)!important}
-.station-hero.station-hero-fixed.landmark-nagoya .station-ridge{left:0;right:0;height:70%!important;bottom:0;background:linear-gradient(180deg,#536d77,#314d58)!important;clip-path:polygon(0 100%,0 78%,22% 78%,22% 61%,32% 61%,32% 45%,40% 45%,40% 32%,45% 32%,50% 8%,55% 32%,60% 32%,60% 45%,68% 45%,68% 61%,78% 61%,78% 78%,100% 78%,100% 100%)!important}
-.station-hero.station-hero-fixed.landmark-nagoya .station-ridge::after{left:37%;right:auto;bottom:24%;width:26%;height:68%;background:linear-gradient(180deg,#303e42 0 15%,#d9d7c7 15% 100%);clip-path:polygon(0 25%,25% 25%,25% 0,75% 0,75% 25%,100% 25%,86% 42%,82% 42%,82% 100%,18% 100%,18% 42%,14% 42%)}
-.station-hero.station-hero-fixed.landmark-matsumoto .station-ridge{height:62%!important;bottom:0;background:linear-gradient(180deg,#26383d 0 18%,#e6e3d4 18% 100%)!important;clip-path:polygon(0 100%,0 78%,18% 78%,18% 64%,30% 64%,30% 49%,41% 49%,41% 33%,50% 4%,59% 33%,59% 49%,70% 49%,70% 64%,82% 64%,82% 78%,100% 78%,100% 100%)!important}
-.station-hero.station-hero-fixed.landmark-matsumoto .station-ridge::after{left:31%;right:auto;bottom:13%;width:38%;height:72%;background:repeating-linear-gradient(180deg,#28383d 0 6px,#f0eee2 6px 14px);clip-path:polygon(0 100%,0 71%,10% 71%,10% 57%,21% 57%,21% 42%,34% 42%,34% 25%,50% 0,66% 25%,66% 42%,79% 42%,79% 57%,90% 57%,90% 71%,100% 71%,100% 100%)}
 .station-hero.station-hero-fixed.landmark-nakatsugawa .station-scenery::before{height:100%!important;bottom:0}
 .station-hero.station-hero-fixed.landmark-regional .station-scenery::before{height:83%!important;bottom:0;opacity:1}
 @media(max-width:560px){.station-hero.station-hero-fixed,.station-hero.station-hero-fixed .station-overlay{height:238px!important;min-height:238px!important}.station-hero.station-hero-fixed .station-overlay{padding:12px 14px!important}}
-
-/* v1.3.17: strong urban skylines and recognizable rice paddies */
-.station-hero.station-hero-fixed.scenery-urban{background:linear-gradient(180deg,#8fb9cc 0%,#d8dfd7 53%,#718b91 54%,#354f5b 100%)!important}
-.station-hero.station-hero-fixed.scenery-urban .station-scenery::before{left:-2%!important;right:-2%!important;bottom:12%!important;height:76%!important;opacity:1!important;background:repeating-linear-gradient(90deg,transparent 0 3.8%,rgba(235,224,183,.72) 3.8% 4.15%,transparent 4.15% 7.6%),linear-gradient(180deg,#718d98 0%,#425f6d 100%)!important;clip-path:polygon(0 100%,0 44%,5% 44%,5% 26%,10% 26%,10% 51%,15% 51%,15% 12%,22% 12%,22% 48%,27% 48%,27% 32%,32% 32%,32% 0,41% 0,41% 45%,47% 45%,47% 18%,53% 18%,53% 49%,59% 49%,59% 8%,68% 8%,68% 44%,74% 44%,74% 25%,81% 25%,81% 50%,87% 50%,87% 15%,94% 15%,94% 42%,100% 42%,100% 100%)!important}
-.station-hero.station-hero-fixed.scenery-urban .station-ridge{left:0!important;right:0!important;bottom:0!important;height:22%!important;opacity:1!important;background:linear-gradient(180deg,#536d78,#293f4b)!important;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)!important}
-.station-hero.station-hero-fixed.scenery-urban .station-ridge::after{display:none!important}
-.station-hero.station-hero-fixed.scenery-rural-rice{background:linear-gradient(180deg,#a9cbd7 0%,#dce5d5 47%,#a8bd83 48%,#708c59 100%)!important}
-.station-hero.station-hero-fixed.scenery-rural-rice .station-scenery::before{left:-2%!important;right:-2%!important;bottom:37%!important;height:31%!important;opacity:1!important;background:linear-gradient(180deg,#8da895,#607e6c)!important;clip-path:polygon(0 100%,0 62%,10% 36%,19% 68%,31% 18%,43% 60%,55% 28%,68% 66%,81% 14%,91% 56%,100% 34%,100% 100%)!important}
-.station-hero.station-hero-fixed.scenery-rural-rice .station-ridge{left:0!important;right:0!important;bottom:0!important;height:49%!important;opacity:1!important;background:repeating-linear-gradient(174deg,transparent 0 17%,rgba(240,231,174,.9) 17.4% 18.2%,transparent 18.6% 34%),repeating-linear-gradient(90deg,rgba(111,151,86,.9) 0 2px,transparent 2px 24px),linear-gradient(180deg,#a9c77d 0%,#d1d99a 34%,#83a85f 35%,#6d9256 100%)!important;clip-path:polygon(0 15%,100% 0,100% 100%,0 100%)!important}
-.station-hero.station-hero-fixed.scenery-rural-rice .station-ridge::after{left:0!important;right:0!important;bottom:62%!important;width:100%!important;height:3px!important;transform:none!important;background:#e7dfb1!important;opacity:.9!important;clip-path:none!important}
-.station-hero.station-hero-fixed.scenery-urban.landmark-tokyo .station-ridge,.station-hero.station-hero-fixed.scenery-urban.landmark-niigata .station-ridge,.station-hero.station-hero-fixed.scenery-urban.landmark-sapporo .station-ridge,.station-hero.station-hero-fixed.scenery-urban.landmark-osaka .station-ridge{height:22%!important;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)!important}
-
-
-/* v1.3.19: make metropolitan skylines read clearly at phone size */
-.station-hero.station-hero-fixed.scenery-urban .station-scenery::before{
-  left:-3%!important;right:-3%!important;bottom:16%!important;height:72%!important;
-  opacity:1!important;
-  background:
-    repeating-linear-gradient(90deg,transparent 0 5.8%,rgba(239,224,177,.82) 5.8% 6.2%,transparent 6.2% 11.6%),
-    linear-gradient(180deg,#627f8c 0%,#3c5b68 100%)!important;
-  clip-path:polygon(0 100%,0 52%,5% 52%,5% 30%,11% 30%,11% 56%,16% 56%,16% 17%,23% 17%,23% 51%,28% 51%,28% 35%,34% 35%,34% 0,43% 0,43% 48%,49% 48%,49% 20%,56% 20%,56% 54%,62% 54%,62% 9%,71% 9%,71% 49%,77% 49%,77% 26%,84% 26%,84% 55%,90% 55%,90% 14%,96% 14%,96% 47%,100% 47%,100% 100%)!important;
-}
-.station-hero.station-hero-fixed.scenery-urban .station-ridge{
-  left:-2%!important;right:-2%!important;bottom:0!important;height:43%!important;
-  opacity:1!important;
-  background:
-    repeating-linear-gradient(90deg,transparent 0 8%,rgba(242,224,173,.9) 8% 8.7%,transparent 8.7% 16%),
-    linear-gradient(180deg,#506d79 0%,#263f4b 100%)!important;
-  clip-path:polygon(0 100%,0 48%,7% 48%,7% 17%,16% 17%,16% 54%,23% 54%,23% 0,34% 0,34% 55%,43% 55%,43% 23%,52% 23%,52% 58%,61% 58%,61% 8%,72% 8%,72% 51%,81% 51%,81% 27%,90% 27%,90% 56%,100% 56%,100% 100%)!important;
-}
-.station-hero.station-hero-fixed.scenery-urban .station-overlay{
-  background:linear-gradient(180deg,rgba(20,43,48,.04) 0%,rgba(20,43,48,.12) 48%,rgba(20,43,48,.52) 100%)!important;
-}
-.station-hero.station-hero-fixed.scenery-urban .station-scenery{background:linear-gradient(180deg,rgba(245,248,239,.01),rgba(20,43,48,.04))!important}
 @media(max-width:560px){
- .station-hero.station-hero-fixed.scenery-urban .station-scenery::before{bottom:14%!important;height:76%!important}
- .station-hero.station-hero-fixed.scenery-urban .station-ridge{height:46%!important}
-}
-
-
-/* v1.3.20 — local landmark silhouettes: distinguish major destinations */
-.station-hero.landmark-hakodate .station-ridge::after{
- width:62%;height:72%;background:#607d87;
- clip-path:polygon(0 100%,0 65%,13% 53%,25% 28%,38% 49%,50% 18%,64% 46%,77% 31%,100% 62%,100% 100%);
-}
-.station-hero.landmark-nagano .station-ridge::after,
-.station-hero.landmark-toyama .station-ridge::after{
- width:68%;height:90%;background:linear-gradient(145deg,#d9e0d4 0 24%,#7d9888 25% 100%);
- clip-path:polygon(0 100%,0 63%,17% 28%,29% 52%,47% 0,63% 48%,78% 15%,100% 62%,100% 100%);
-}
-.station-hero.landmark-niigata .station-ridge::after{
- width:70%;height:48%;background:#668477;
- clip-path:polygon(0 100%,0 58%,16% 52%,31% 59%,47% 46%,63% 54%,79% 43%,100% 57%,100% 100%);
-}
-.station-hero.landmark-sendai .station-ridge::after,
-.station-hero.landmark-sapporo .station-ridge::after{
- width:66%;height:66%;background:#708b83;
- clip-path:polygon(0 100%,0 48%,15% 48%,15% 17%,29% 17%,29% 53%,43% 53%,43% 0,58% 0,58% 46%,73% 46%,73% 22%,87% 22%,87% 55%,100% 55%,100% 100%);
-}
-.station-hero.landmark-kobe .station-ridge::after{
- width:66%;height:78%;background:linear-gradient(160deg,#78928b,#526e72);
- clip-path:polygon(0 100%,0 63%,13% 50%,26% 25%,40% 53%,54% 7%,68% 46%,82% 22%,100% 58%,100% 100%);
-}
-.station-hero.landmark-fukuoka .station-ridge::after,
-.station-hero.landmark-yokohama .station-ridge::after{
- width:70%;height:80%;background:#506f7b;
- clip-path:polygon(0 100%,0 48%,9% 48%,9% 18%,18% 18%,18% 53%,29% 53%,29% 0,41% 0,41% 52%,52% 52%,52% 25%,63% 25%,63% 48%,75% 48%,75% 10%,88% 10%,88% 55%,100% 55%,100% 100%);
-}
-.station-hero.landmark-kyoto .station-ridge::after,
-.station-hero.landmark-nara .station-ridge::after{
- width:54%;height:68%;background:#8c6650;
- clip-path:polygon(0 100%,0 62%,16% 62%,16% 39%,29% 39%,29% 23%,40% 23%,40% 8%,50% 8%,50% 23%,62% 23%,62% 39%,78% 39%,78% 62%,100% 62%,100% 100%);
-}
-.station-hero.landmark-kagoshima .station-ridge::after{
- width:64%;height:82%;background:#65766c;
- clip-path:polygon(0 100%,0 73%,18% 63%,34% 35%,49% 8%,63% 34%,78% 61%,100% 73%,100% 100%);
-}
-.station-hero.landmark-naha .station-ridge::after{
- width:64%;height:54%;background:#7c9a8b;
- clip-path:polygon(0 100%,0 48%,18% 48%,18% 23%,34% 23%,34% 48%,51% 48%,51% 10%,67% 10%,67% 48%,83% 48%,83% 28%,100% 28%,100% 100%);
-}
-.station-hero.landmark-nakatsugawa .station-ridge::after{
- width:76%;height:94%;background:linear-gradient(145deg,#9daf9a,#526f60);
- clip-path:polygon(0 100%,0 53%,16% 16%,30% 59%,48% 0,66% 61%,82% 19%,100% 57%,100% 100%);
 }
 
 
@@ -3484,20 +3043,6 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 .station-hero.station-hero-fixed .station-sun{z-index:0}
 .station-hero.station-hero-fixed .station-scenery::before,
 .station-hero.station-hero-fixed .station-scenery::after{z-index:0}
-.station-hero.station-hero-fixed .station-ridge{
-  z-index:1!important;bottom:19%!important;height:52%!important;
-}
-.station-hero.station-hero-fixed .station-platform{
-  z-index:2!important;bottom:8%!important;height:12%!important;
-  opacity:1!important;
-}
-.station-hero.station-hero-fixed .station-track{
-  z-index:3!important;bottom:0!important;height:8%!important;
-  opacity:1!important;border-top:2px solid rgba(218,215,195,.72);
-  background:
-    repeating-linear-gradient(90deg,rgba(185,178,157,.8) 0 3px,transparent 3px 30px),
-    linear-gradient(180deg,#485252 0%,#202a2d 100%)!important;
-}
 .station-hero.station-hero-fixed .station-overlay{
   position:relative;z-index:4!important;
   height:174px!important;min-height:174px!important;
@@ -3517,39 +3062,8 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
  .station-hero.station-hero-fixed .station-name-weather-forecast>strong{font-size:21px!important}
  .station-hero.station-hero-fixed .station-name-weather-forecast em{font-size:9px!important}
  .station-hero.station-hero-fixed .station-time{font-size:11px!important;margin-top:4px!important}
- .station-hero.station-hero-fixed .station-ridge{bottom:19%!important;height:50%!important}
-}
-
-
-/* v1.3.24 — restore the earlier open urban skyline composition.
-   Keep the skyline tall and continuous; confine platform/rail graphics to a
-   narrow foreground strip so they cannot merge with the buildings. */
-.station-hero.station-hero-fixed.scenery-urban{
-  background:linear-gradient(180deg,#8fb9cc 0%,#d8dfd7 53%,#718b91 54%,#354f5b 100%)!important;
-}
-.station-hero.station-hero-fixed.scenery-urban .station-scenery::before{
-  left:-2%!important;right:-2%!important;bottom:14%!important;height:78%!important;
-  opacity:1!important;
-  background:
-    repeating-linear-gradient(90deg,transparent 0 3.8%,rgba(235,224,183,.72) 3.8% 4.15%,transparent 4.15% 7.6%),
-    linear-gradient(180deg,#718d98 0%,#425f6d 100%)!important;
-  clip-path:polygon(0 100%,0 44%,5% 44%,5% 26%,10% 26%,10% 51%,15% 51%,15% 12%,22% 12%,22% 48%,27% 48%,27% 32%,32% 32%,32% 0,41% 0,41% 45%,47% 45%,47% 18%,53% 18%,53% 49%,59% 49%,59% 8%,68% 8%,68% 44%,74% 44%,74% 25%,81% 25%,81% 50%,87% 50%,87% 15%,94% 15%,94% 42%,100% 42%,100% 100%)!important;
-}
-.station-hero.station-hero-fixed.scenery-urban .station-ridge{
-  left:0!important;right:0!important;bottom:8%!important;height:10%!important;
-  z-index:1!important;opacity:1!important;
-  background:linear-gradient(180deg,#536d78,#293f4b)!important;
-  clip-path:polygon(0 0,100% 0,100% 100%,0 100%)!important;
-}
-.station-hero.station-hero-fixed.scenery-urban .station-ridge::after{display:none!important}
-.station-hero.station-hero-fixed.scenery-urban .station-platform{bottom:8%!important;height:8%!important;z-index:2!important}
-.station-hero.station-hero-fixed.scenery-urban .station-track{bottom:0!important;height:8%!important;z-index:3!important}
-.station-hero.station-hero-fixed.scenery-urban .station-overlay{
-  background:linear-gradient(90deg,rgba(15,35,42,.2),rgba(15,35,42,0) 72%)!important;
 }
 @media(max-width:560px){
-  .station-hero.station-hero-fixed.scenery-urban .station-scenery::before{bottom:14%!important;height:78%!important}
-  .station-hero.station-hero-fixed.scenery-urban .station-ridge{bottom:8%!important;height:10%!important}
 }
 
 
@@ -3562,33 +3076,10 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 }
 .station-hero.station-hero-fixed .station-scenery{position:absolute;inset:0;overflow:hidden;z-index:0}
 .station-hero.station-hero-fixed .station-scenery::before{left:0;right:0;opacity:.96;z-index:0}
-.station-hero.station-hero-fixed .station-platform,
-.station-hero.station-hero-fixed .station-track{display:none!important}
-.station-hero.station-hero-fixed .station-ridge{z-index:1!important;bottom:12%!important;height:30%!important;opacity:.94!important}
 .station-hero.station-hero-fixed .station-overlay{
   position:relative;z-index:4!important;height:224px!important;min-height:224px!important;
   padding:12px 16px!important;
   background:linear-gradient(90deg,rgba(20,43,48,.62) 0%,rgba(20,43,48,.26) 58%,rgba(20,43,48,0) 100%)!important;
-}
-.station-hero.station-hero-fixed.scenery-urban{
-  background:linear-gradient(180deg,#a8c6d4 0%,#e4e1d3 58%,#85979a 59%,#63777a 100%)!important;
-}
-.station-hero.station-hero-fixed.scenery-urban .station-scenery::before{
-  height:27%!important;bottom:19%!important;opacity:1!important;
-  background:linear-gradient(180deg,#8a9b9b,#657b7d)!important;
-  clip-path:polygon(0 65%,10% 65%,10% 30%,18% 30%,18% 60%,29% 60%,29% 12%,39% 12%,39% 57%,51% 57%,51% 0,63% 0,63% 55%,74% 55%,74% 24%,85% 24%,85% 65%,100% 65%,100% 100%,0 100%)!important;
-}
-.station-hero.station-hero-fixed.scenery-rural{
-  background:linear-gradient(180deg,#b3d0d5 0%,#e4e5d5 55%,#a6b99a 56%,#748c6d 100%)!important;
-}
-.station-hero.station-hero-fixed.scenery-rural .station-scenery::before{
-  height:56%!important;bottom:17%!important;opacity:1!important;
-  background:linear-gradient(140deg,#8b9f91,#526f67)!important;
-  clip-path:polygon(0 100%,0 60%,17% 20%,31% 65%,48% 0,67% 64%,82% 18%,100% 72%,100% 100%)!important;
-}
-.station-hero.station-hero-fixed.scenery-rural .station-ridge{
-  background:linear-gradient(180deg,#718a70,#526e5c)!important;
-  clip-path:polygon(0 35%,100% 0,100% 100%,0 100%)!important;
 }
 @media(max-width:560px){
  .station-hero.station-hero-fixed,.station-hero.station-hero-fixed .station-overlay{height:210px!important;min-height:210px!important}
@@ -3636,37 +3127,9 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
   clip-path:polygon(0 70%,12% 35%,25% 66%,39% 8%,54% 59%,68% 21%,83% 64%,100% 34%,100% 100%,0 100%);
   opacity:.96;
 }
-.station-hero.station-hero-fixed .station-ridge{
-  left:-5%;right:-5%;bottom:22%;height:42%;
-  background:linear-gradient(180deg,#718c79 0%,#486b5c 100%);
-  clip-path:polygon(0 70%,14% 18%,28% 62%,43% 0,58% 58%,73% 20%,88% 66%,100% 36%,100% 100%,0 100%);
-  opacity:1;
-}
-.station-hero.station-hero-fixed .station-platform{
-  display:block!important;left:0;right:0;bottom:11%;height:13%;
-  background:linear-gradient(170deg,#b9b5a8 0%,#777f79 100%);
-  clip-path:polygon(0 18%,100% 0,100% 100%,0 100%);
-}
-.station-hero.station-hero-fixed .station-track{
-  display:block!important;left:0;right:0;bottom:0;height:12%;
-  background:repeating-linear-gradient(90deg,#68706c 0 4px,transparent 4px 34px),linear-gradient(#454d4b,#252e2d);
-}
 .station-hero.station-hero-fixed .station-overlay{
   background:linear-gradient(90deg,rgba(17,35,43,.58),rgba(17,35,43,.12) 76%,transparent)!important;
 }
-.station-hero.station-hero-fixed.scenery-urban .station-scenery:before{
-  left:-2%;right:-2%;bottom:12%;height:78%;
-  background:repeating-linear-gradient(90deg,transparent 0 3.8%,rgba(235,224,183,.72) 3.8% 4.15%,transparent 4.15% 7.6%),linear-gradient(180deg,#718d98 0%,#425f6d 100%);
-  clip-path:polygon(0 100%,0 44%,5% 44%,5% 26%,10% 26%,10% 51%,15% 51%,15% 12%,22% 12%,22% 48%,27% 48%,27% 32%,32% 32%,32% 0,41% 0,41% 45%,47% 45%,47% 18%,53% 18%,53% 49%,59% 49%,59% 8%,68% 8%,68% 44%,74% 44%,74% 25%,81% 25%,81% 50%,87% 50%,87% 15%,94% 15%,94% 42%,100% 42%,100% 100%);
-}
-.station-hero.station-hero-fixed.scenery-rural-mountain .station-scenery:before{height:72%;bottom:15%;background:linear-gradient(145deg,#a9b8a1,#657e70);clip-path:polygon(0 100%,0 58%,13% 22%,26% 62%,43% 0,59% 58%,76% 15%,100% 68%,100% 100%)}
-.station-hero.station-hero-fixed.scenery-rural-rice .station-scenery:before{height:28%;bottom:18%;background:repeating-linear-gradient(90deg,#789969 0 15%,#a7bb80 15% 17%);clip-path:polygon(0 30%,100% 0,100% 100%,0 100%)}
-.station-hero.station-hero-fixed.scenery-rural-coast{background:linear-gradient(180deg,#a8d0df 0%,#e3e7d8 48%,#72aeb5 49%,#397b89 100%)}
-.station-hero.station-hero-fixed.scenery-rural-coast .station-scenery:before{height:34%;bottom:18%;background:linear-gradient(180deg,#799a83,#496d65);clip-path:polygon(0 70%,14% 35%,28% 65%,45% 20%,63% 61%,81% 30%,100% 65%,100% 100%,0 100%)}
-.station-hero.station-hero-fixed.scenery-rural-basin .station-scenery:before{height:55%;bottom:15%;background:linear-gradient(140deg,#9cad98,#637e70);clip-path:polygon(0 100%,0 64%,15% 15%,29% 64%,45% 28%,61% 66%,79% 12%,100% 72%,100% 100%)}
-.station-hero.station-hero-fixed.scenery-rural-forest .station-scenery:before{height:48%;bottom:15%;background:repeating-linear-gradient(90deg,#607e65 0 7%,#78916d 7% 13%,#526f5d 13% 18%);clip-path:polygon(0 100%,0 42%,8% 42%,12% 0,17% 42%,26% 42%,31% 8%,37% 42%,48% 42%,54% 0,60% 42%,70% 42%,76% 9%,82% 42%,100% 42%,100% 100%)}
-.station-hero.station-hero-fixed.scenery-rural-hill .station-scenery:before{height:44%;bottom:17%;background:linear-gradient(180deg,#a0b28a,#6d8b68);clip-path:polygon(0 70%,17% 28%,34% 62%,51% 18%,69% 64%,85% 34%,100% 65%,100% 100%,0 100%)}
-.station-hero.station-hero-fixed.scenery-rural-field .station-scenery:before{height:28%;bottom:17%;background:repeating-linear-gradient(0deg,#86a66e 0 8px,#9bb77a 8px 13px);clip-path:polygon(0 15%,100% 0,100% 100%,0 100%)}
 @media(max-width:560px){
  .station-hero.station-hero-fixed{height:auto!important;min-height:260px!important}
  .station-hero.station-hero-fixed .station-overlay{height:auto!important;min-height:260px!important;padding:18px!important}
@@ -3678,10 +3141,6 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 .station-hero.station-hero-fixed .station-scenery::before,
 .station-hero.station-hero-fixed .station-scenery::after{content:none!important;display:none!important}
 .station-hero.station-hero-fixed .station-scenery-svg{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important}
-.station-hero.station-hero-fixed .station-sun,
-.station-hero.station-hero-fixed .station-ridge,
-.station-hero.station-hero-fixed .station-platform,
-.station-hero.station-hero-fixed .station-track{display:none!important}
 .station-hero.station-hero-fixed .station-overlay{position:relative!important;z-index:2!important}
 .travel-loading-icon{display:grid!important;place-items:center!important}
 .travel-loading-icon svg{display:block;width:58px;height:58px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -3707,10 +3166,6 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
  background-size:400% 200%;background-repeat:no-repeat;
  filter:saturate(.94) contrast(.97);
  transform:scale(1.015);
-}
-.station-hero.station-hero-fixed .hub-scene-image::after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(31,51,46,.16));
 }
 .station-hero.station-hero-fixed .hub-scene-image.scene-0{background-position:0% 0%}
 .station-hero.station-hero-fixed .hub-scene-image.scene-1{background-position:33.3333% 0%}
@@ -3865,19 +3320,6 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
  background-size:cover;
  filter:none!important;
 }
-.station-hero.station-hero-fixed .hub-scene-image::before{
- content:"";
- position:absolute;inset:25% 0 15%;
- background:
-  linear-gradient(180deg,transparent 0 42%,rgba(48,72,67,.10) 42% 100%),
-  linear-gradient(90deg,transparent 0 4%,rgba(43,67,65,.62) 4% 10%,transparent 10% 13%,rgba(43,67,65,.72) 13% 20%,transparent 20% 23%,rgba(43,67,65,.58) 23% 31%,transparent 31% 35%,rgba(43,67,65,.68) 35% 43%,transparent 43% 47%,rgba(43,67,65,.56) 47% 55%,transparent 55% 59%,rgba(43,67,65,.7) 59% 68%,transparent 68% 72%,rgba(43,67,65,.58) 72% 80%,transparent 80% 84%,rgba(43,67,65,.68) 84% 92%,transparent 92%);
- clip-path:polygon(0 42%,5% 42%,5% 18%,12% 18%,12% 48%,18% 48%,18% 5%,26% 5%,26% 38%,32% 38%,32% 25%,39% 25%,39% 51%,46% 51%,46% 12%,54% 12%,54% 43%,61% 43%,61% 0,69% 0,69% 47%,76% 47%,76% 19%,84% 19%,84% 49%,91% 49%,91% 28%,97% 28%,97% 44%,100% 44%,100% 100%,0 100%);
- opacity:.72;
-}
-.station-hero.station-hero-fixed .hub-scene-image::after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(180deg,rgba(215,232,224,.08),rgba(31,51,46,.22));
-}
 .station-hero.station-hero-fixed .hub-scene-image.background-group-rice-country::before,
 .station-hero.station-hero-fixed .hub-scene-image.background-group-mountain-village::before,
 .station-hero.station-hero-fixed .hub-scene-image.background-group-rural::before{
@@ -3895,54 +3337,6 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 .station-hero.station-hero-fixed .hub-scene-image.time-morning::after{background:linear-gradient(115deg,rgba(255,218,168,.28),rgba(255,242,220,.08) 65%)}
 .station-hero.station-hero-fixed .hub-scene-image.time-dusk::after{background:linear-gradient(115deg,rgba(224,120,94,.28),rgba(59,42,60,.24))}
 .station-hero.station-hero-fixed .hub-scene-image.time-night::after{background:linear-gradient(180deg,rgba(7,20,43,.58),rgba(13,28,49,.68))}
-
-
-/* v1.3.37 — location-wide silhouette audit: distinct scale and terrain layers.
-   Keep silhouettes generic; destination-specific landmarks are only drawn where verified. */
-.station-hero.station-hero-fixed .hub-scene-image::before{
-  transition:opacity .25s ease;
-}
-/* Large metropolitan areas: tall, dense skyline. */
-.station-hero.station-hero-fixed.scenery-urban-large .hub-scene-image::before{
-  inset:14% 0 15%;
-  clip-path:polygon(0 52%,4% 52%,4% 27%,9% 27%,9% 46%,14% 46%,14% 10%,20% 10%,20% 43%,25% 43%,25% 20%,31% 20%,31% 48%,37% 48%,37% 4%,44% 4%,44% 43%,50% 43%,50% 15%,56% 15%,56% 47%,62% 47%,62% 0,70% 0,70% 42%,76% 42%,76% 18%,83% 18%,83% 48%,89% 48%,89% 26%,95% 26%,95% 50%,100% 50%,100% 100%,0 100%);
-  opacity:.78;
-}
-/* Regional cities: medium-height buildings with wider gaps. */
-.station-hero.station-hero-fixed.scenery-urban-medium .hub-scene-image::before{
-  inset:24% 0 15%;
-  clip-path:polygon(0 60%,8% 60%,8% 36%,17% 36%,17% 60%,25% 60%,25% 18%,34% 18%,34% 60%,43% 60%,43% 30%,52% 30%,52% 60%,61% 60%,61% 10%,70% 10%,70% 60%,80% 60%,80% 32%,90% 32%,90% 60%,100% 60%,100% 100%,0 100%);
-  opacity:.68;
-}
-/* Smaller cities: low-rise silhouettes, avoiding a large-city skyline everywhere. */
-.station-hero.station-hero-fixed.scenery-urban-small .hub-scene-image::before{
-  inset:36% 0 15%;
-  clip-path:polygon(0 58%,12% 58%,12% 35%,23% 35%,23% 58%,36% 58%,36% 24%,48% 24%,48% 58%,61% 58%,61% 42%,73% 42%,73% 58%,86% 58%,86% 32%,95% 32%,95% 58%,100% 58%,100% 100%,0 100%);
-  opacity:.62;
-}
-/* Rural plains: broad layered ridges and field strips rather than a city skyline. */
-.station-hero.station-hero-fixed.terrain-plain .hub-scene-image::before{
-  inset:30% 0 14%;
-  background:linear-gradient(180deg,transparent 0 58%,rgba(91,119,78,.24) 58% 100%);
-  clip-path:polygon(0 52%,18% 42%,35% 50%,52% 39%,70% 48%,86% 36%,100% 44%,100% 100%,0 100%);
-  opacity:.72;
-}
-/* Mountain locations: recognizable overlapping mountain ridges. */
-.station-hero.station-hero-fixed.terrain-mountain .hub-scene-image::before{
-  inset:12% 0 13%;
-  background:linear-gradient(180deg,rgba(83,111,91,.18),rgba(44,76,62,.48));
-  clip-path:polygon(0 72%,13% 28%,24% 60%,42% 4%,57% 57%,72% 18%,88% 62%,100% 32%,100% 100%,0 100%);
-  opacity:.78;
-}
-/* Coastal settlements: a clean horizon, piers and low harbor-side buildings. */
-.station-hero.station-hero-fixed.terrain-coast .hub-scene-image::before,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-coastal-town::before,
-.station-hero.station-hero-fixed .hub-scene-image.background-group-port::before{
-  inset:38% 0 14%;
-  background:linear-gradient(180deg,transparent 0 60%,rgba(51,91,102,.30) 60% 100%);
-  clip-path:polygon(0 55%,15% 55%,15% 38%,27% 38%,27% 55%,43% 55%,43% 28%,57% 28%,57% 55%,74% 55%,74% 42%,87% 42%,87% 55%,100% 55%,100% 100%,0 100%);
-  opacity:.7;
-}
 /* Airport terminals and runways: long, low profile instead of a city tower skyline. */
 .station-hero.station-hero-fixed .hub-scene-image.background-group-airport::before{
   inset:48% 0 14%;
@@ -3962,718 +3356,6 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
   clip-path:polygon(0 66%,12% 66%,18% 46%,24% 66%,36% 66%,42% 38%,48% 66%,60% 66%,66% 49%,72% 66%,84% 66%,90% 43%,96% 66%,100% 66%,100% 100%,0 100%);
   opacity:.68;
 }
-/* Seasonal and time overlays stay on ::after; silhouettes remain stable and readable. */
-
-
-/* v1.3.39 — prefecture-specific silhouettes, attached to exact hub IDs only. */
-/* 札幌テレビ塔 — shown only at sapporo-sta */
-.station-hero.local-scene-hokkaido .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 70%,36% 70%,36% 42%,43% 42%,43% 0,57% 0,57% 42%,64% 42%,64% 70%,100% 70%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 青森ベイブリッジ — shown only at aomori-sta */
-.station-hero.local-scene-aomori .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 68%,8% 68%,8% 44%,12% 44%,12% 68%,35% 68%,45% 30%,50% 68%,55% 30%,65% 68%,88% 68%,88% 44%,92% 44%,92% 68%,100% 68%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 岩手山と城下町 — shown only at iwate-morioka-sta */
-.station-hero.local-scene-iwate .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 75%,15% 75%,34% 22%,49% 66%,63% 8%,81% 68%,100% 75%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 松島の島影 — shown only at matsushima-kaigan-sta */
-.station-hero.local-scene-miyagi .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 75%,12% 75%,20% 52%,28% 75%,39% 75%,49% 44%,58% 75%,70% 75%,80% 55%,88% 75%,100% 75%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 角館の武家屋敷 — shown only at kakunodate-sta */
-.station-hero.local-scene-akita .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 66%,12% 66%,18% 40%,25% 66%,32% 66%,40% 38%,48% 66%,56% 66%,64% 42%,72% 66%,82% 66%,90% 45%,96% 66%,100% 66%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 山寺の堂宇 — shown only at yamadera-sta */
-.station-hero.local-scene-yamagata .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 70%,18% 70%,18% 54%,30% 54%,30% 70%,38% 70%,38% 43%,50% 24%,62% 43%,62% 70%,70% 70%,70% 54%,82% 54%,82% 70%,100% 70%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 鶴ヶ城 — shown only at aizuwakamatsu-sta */
-.station-hero.local-scene-fukushima .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 76%,14% 76%,14% 57%,27% 57%,27% 76%,36% 76%,36% 42%,44% 42%,44% 24%,50% 0,56% 24%,56% 42%,64% 42%,64% 76%,73% 76%,73% 57%,86% 57%,86% 76%,100% 76%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 偕楽園の借景 — shown only at mito-sta */
-.station-hero.local-scene-ibaraki .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 76%,12% 76%,20% 52%,30% 76%,42% 61%,52% 76%,64% 42%,76% 76%,88% 58%,100% 76%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 日光東照宮 — shown only at nikko-area */
-.station-hero.local-scene-tochigi .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 73%,18% 73%,18% 54%,30% 54%,30% 73%,40% 73%,50% 28%,60% 73%,70% 73%,70% 54%,82% 54%,82% 73%,100% 73%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 草津温泉の湯畑 — shown only at kusatsu-area */
-.station-hero.local-scene-gunma .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 78%,16% 78%,16% 60%,25% 60%,25% 78%,40% 78%,40% 54%,48% 28%,54% 54%,62% 78%,75% 78%,75% 56%,84% 56%,84% 78%,100% 78%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 川越の時の鐘 — shown only at kawagoe-sta */
-.station-hero.local-scene-saitama .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 70%,36% 70%,36% 42%,43% 42%,43% 0,57% 0,57% 42%,64% 42%,64% 70%,100% 70%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 成田山新勝寺 — shown only at narita-sta */
-.station-hero.local-scene-chiba .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 70%,18% 70%,18% 54%,30% 54%,30% 70%,38% 70%,38% 43%,50% 24%,62% 43%,62% 70%,70% 70%,70% 54%,82% 54%,82% 70%,100% 70%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 東京駅丸の内駅舎 — shown only at tokyo-sta */
-.station-hero.local-scene-tokyo .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 70%,12% 70%,12% 52%,25% 52%,25% 70%,34% 70%,34% 40%,66% 40%,66% 70%,75% 70%,75% 52%,88% 52%,88% 70%,100% 70%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 鎌倉大仏と寺社の屋根 — shown only at kamakura-sta */
-.station-hero.local-scene-kanagawa .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 78%,22% 78%,22% 64%,32% 64%,32% 46%,42% 46%,42% 28%,50% 10%,58% 28%,58% 46%,68% 46%,68% 64%,78% 64%,78% 78%,100% 78%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 萬代橋と信濃川 — shown only at niigata-sta */
-.station-hero.local-scene-niigata .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 68%,8% 68%,8% 44%,12% 44%,12% 68%,35% 68%,45% 30%,50% 68%,55% 30%,65% 68%,88% 68%,88% 44%,92% 44%,92% 68%,100% 68%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 立山連峰 — shown only at tateyama-area */
-.station-hero.local-scene-toyama .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 75%,15% 75%,34% 22%,49% 66%,63% 8%,81% 68%,100% 75%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 金沢城の石川門 — shown only at kanazawa-sta */
-.station-hero.local-scene-ishikawa .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 76%,14% 76%,14% 57%,27% 57%,27% 76%,36% 76%,36% 42%,44% 42%,44% 24%,50% 0,56% 24%,56% 42%,64% 42%,64% 76%,73% 76%,73% 57%,86% 57%,86% 76%,100% 76%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 東尋坊の断崖 — shown only at echizen-area */
-.station-hero.local-scene-fukui .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 48%,16% 48%,16% 62%,30% 62%,30% 34%,46% 34%,46% 70%,60% 70%,60% 20%,76% 20%,76% 58%,90% 58%,90% 44%,100% 44%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 富士山 — shown only at fuji-area */
-.station-hero.local-scene-yamanashi .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 78%,18% 70%,34% 48%,50% 0,66% 48%,82% 70%,100% 78%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 松本城と北アルプス — shown only at matsumoto-sta */
-.station-hero.local-scene-nagano .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 76%,14% 76%,14% 57%,27% 57%,27% 76%,36% 76%,36% 42%,44% 42%,44% 24%,50% 0,56% 24%,56% 42%,64% 42%,64% 76%,73% 76%,73% 57%,86% 57%,86% 76%,100% 76%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 白川郷の合掌造り — shown only at shirakawa-area */
-.station-hero.local-scene-gifu .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 66%,12% 66%,18% 40%,25% 66%,32% 66%,40% 38%,48% 66%,56% 66%,64% 42%,72% 66%,82% 66%,90% 45%,96% 66%,100% 66%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 熱海の海岸と温泉街 — shown only at atami-sta */
-.station-hero.local-scene-shizuoka .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 76%,12% 76%,20% 60%,28% 76%,42% 76%,52% 52%,62% 76%,78% 76%,88% 60%,100% 76%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 名古屋城 — shown only at nagoya-sta */
-.station-hero.local-scene-aichi .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 76%,14% 76%,14% 57%,27% 57%,27% 76%,36% 76%,36% 42%,44% 42%,44% 24%,50% 0,56% 24%,56% 42%,64% 42%,64% 76%,73% 76%,73% 57%,86% 57%,86% 76%,100% 76%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 伊勢神宮の宇治橋 — shown only at ise-sta */
-.station-hero.local-scene-mie .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 73%,18% 73%,18% 54%,30% 54%,30% 73%,40% 73%,50% 28%,60% 73%,70% 73%,70% 54%,82% 54%,82% 73%,100% 73%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 彦根城 — shown only at rail-1160102 */
-.station-hero.local-scene-shiga .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 76%,14% 76%,14% 57%,27% 57%,27% 76%,36% 76%,36% 42%,44% 42%,44% 24%,50% 0,56% 24%,56% 42%,64% 42%,64% 76%,73% 76%,73% 57%,86% 57%,86% 76%,100% 76%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 天橋立 — shown only at amanohashidate-area */
-.station-hero.local-scene-kyoto .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 78%,12% 78%,18% 48%,24% 78%,32% 78%,40% 38%,46% 78%,54% 78%,62% 38%,68% 78%,76% 78%,84% 48%,90% 78%,100% 78%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 大阪城天守 — shown only at osaka-sta */
-.station-hero.local-scene-osaka .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 76%,14% 76%,14% 57%,27% 57%,27% 76%,36% 76%,36% 42%,44% 42%,44% 24%,50% 0,56% 24%,56% 42%,64% 42%,64% 76%,73% 76%,73% 57%,86% 57%,86% 76%,100% 76%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 姫路城 — shown only at himeji-sta */
-.station-hero.local-scene-hyogo .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 76%,14% 76%,14% 57%,27% 57%,27% 76%,36% 76%,36% 42%,44% 42%,44% 24%,50% 0,56% 24%,56% 42%,64% 42%,64% 76%,73% 76%,73% 57%,86% 57%,86% 76%,100% 76%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 東大寺大仏殿 — shown only at nara-sta */
-.station-hero.local-scene-nara .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 70%,18% 70%,18% 54%,30% 54%,30% 70%,38% 70%,38% 43%,50% 24%,62% 43%,62% 70%,70% 70%,70% 54%,82% 54%,82% 70%,100% 70%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 高野山の寺院群 — shown only at koyasan-area */
-.station-hero.local-scene-wakayama .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 70%,18% 70%,18% 54%,30% 54%,30% 70%,38% 70%,38% 43%,50% 24%,62% 43%,62% 70%,70% 70%,70% 54%,82% 54%,82% 70%,100% 70%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 鳥取砂丘 — shown only at tottori-sta */
-.station-hero.local-scene-tottori .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 78%,16% 65%,30% 72%,46% 50%,60% 62%,76% 42%,90% 58%,100% 54%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 出雲大社の大社造 — shown only at izumoshi-sta */
-.station-hero.local-scene-shimane .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 73%,18% 73%,18% 54%,30% 54%,30% 73%,40% 73%,50% 28%,60% 73%,70% 73%,70% 54%,82% 54%,82% 73%,100% 73%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 倉敷美観地区 — shown only at kurashiki-sta */
-.station-hero.local-scene-okayama .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 72%,12% 72%,12% 50%,25% 50%,25% 72%,38% 72%,38% 43%,50% 43%,50% 72%,62% 72%,62% 50%,75% 50%,75% 72%,88% 72%,88% 54%,100% 54%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 厳島神社の大鳥居 — shown only at miyajima-area */
-.station-hero.local-scene-hiroshima .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 76%,18% 76%,18% 34%,25% 34%,25% 76%,75% 76%,75% 34%,82% 34%,82% 76%,100% 76%,100% 100%,88% 100%,88% 22%,12% 22%,12% 100%)!important;
- opacity:.88!important;
-}
-/* 関門橋 — shown only at shimonoseki-sta */
-.station-hero.local-scene-yamaguchi .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 68%,8% 68%,8% 44%,12% 44%,12% 68%,35% 68%,45% 30%,50% 68%,55% 30%,65% 68%,88% 68%,88% 44%,92% 44%,92% 68%,100% 68%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 鳴門海峡の渦潮 — shown only at naruto-sta */
-.station-hero.local-scene-tokushima .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 76%,12% 76%,20% 60%,28% 76%,42% 76%,52% 52%,62% 76%,78% 76%,88% 60%,100% 76%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 高松城の水堀 — shown only at takamatsu-sta */
-.station-hero.local-scene-kagawa .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 76%,14% 76%,14% 57%,27% 57%,27% 76%,36% 76%,36% 42%,44% 42%,44% 24%,50% 0,56% 24%,56% 42%,64% 42%,64% 76%,73% 76%,73% 57%,86% 57%,86% 76%,100% 76%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 松山城 — shown only at matsuyama-sta */
-.station-hero.local-scene-ehime .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 76%,14% 76%,14% 57%,27% 57%,27% 76%,36% 76%,36% 42%,44% 42%,44% 24%,50% 0,56% 24%,56% 42%,64% 42%,64% 76%,73% 76%,73% 57%,86% 57%,86% 76%,100% 76%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 高知城 — shown only at kochi-sta */
-.station-hero.local-scene-kochi .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 76%,14% 76%,14% 57%,27% 57%,27% 76%,36% 76%,36% 42%,44% 42%,44% 24%,50% 0,56% 24%,56% 42%,64% 42%,64% 76%,73% 76%,73% 57%,86% 57%,86% 76%,100% 76%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 門司港駅舎 — shown only at rail-1190202 */
-.station-hero.local-scene-fukuoka .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 70%,12% 70%,12% 52%,25% 52%,25% 70%,34% 70%,34% 40%,66% 40%,66% 70%,75% 70%,75% 52%,88% 52%,88% 70%,100% 70%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 吉野ヶ里の物見櫓 — shown only at rail-1190504 */
-.station-hero.local-scene-saga .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 70%,36% 70%,36% 42%,43% 42%,43% 0,57% 0,57% 42%,64% 42%,64% 70%,100% 70%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 長崎港と稲佐山 — shown only at nagasaki-sta */
-.station-hero.local-scene-nagasaki .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 78%,12% 78%,12% 54%,18% 54%,18% 78%,35% 78%,35% 45%,42% 45%,42% 78%,58% 78%,58% 60%,68% 60%,68% 78%,82% 78%,82% 38%,90% 38%,90% 78%,100% 78%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 熊本城 — shown only at kumamoto-sta */
-.station-hero.local-scene-kumamoto .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 76%,14% 76%,14% 57%,27% 57%,27% 76%,36% 76%,36% 42%,44% 42%,44% 24%,50% 0,56% 24%,56% 42%,64% 42%,64% 76%,73% 76%,73% 57%,86% 57%,86% 76%,100% 76%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 別府の湯けむり — shown only at beppu-sta */
-.station-hero.local-scene-oita .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 78%,16% 78%,16% 60%,25% 60%,25% 78%,40% 78%,40% 54%,48% 28%,54% 54%,62% 78%,75% 78%,75% 56%,84% 56%,84% 78%,100% 78%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 高千穂峡の柱状節理 — shown only at takachiho-area */
-.station-hero.local-scene-miyazaki .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 48%,16% 48%,16% 62%,30% 62%,30% 34%,46% 34%,46% 70%,60% 70%,60% 20%,76% 20%,76% 58%,90% 58%,90% 44%,100% 44%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 桜島 — shown only at sakurai-area */
-.station-hero.local-scene-kagoshima .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 80%,16% 80%,30% 60%,40% 32%,50% 18%,60% 32%,70% 60%,84% 80%,100% 80%,100% 100%)!important;
- opacity:.88!important;
-}
-/* 首里城の城郭 — shown only at naha-kencho-sta */
-.station-hero.local-scene-okinawa .hub-scene-image::before{
- inset:10% 0 14%!important;
- background:linear-gradient(180deg,rgba(91,116,105,.78),rgba(35,58,53,.88))!important;
- clip-path:polygon(0 100%,0 76%,14% 76%,14% 57%,27% 57%,27% 76%,36% 76%,36% 42%,44% 42%,44% 24%,50% 0,56% 24%,56% 42%,64% 42%,64% 76%,73% 76%,73% 57%,86% 57%,86% 76%,100% 76%,100% 100%)!important;
- opacity:.88!important;
-}
-
-
-/* v1.3.41 — stronger, individually recognizable landmark silhouettes. */
-/* 札幌テレビ塔 */
-.station-hero.local-scene-hokkaido .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,42% 100%,46% 34%,39% 34%,50% 0,61% 34%,54% 34%,58% 100%,100% 100%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 青森ベイブリッジ */
-.station-hero.local-scene-aomori .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 72%,8% 72%,8% 54%,18% 54%,18% 72%,39% 72%,48% 18%,50% 7%,52% 18%,61% 72%,82% 72%,82% 54%,92% 54%,92% 72%,100% 72%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 岩手山と城下町 */
-.station-hero.local-scene-iwate .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 68%,16% 68%,31% 34%,42% 55%,55% 5%,68% 56%,79% 36%,100% 70%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 松島の島影 */
-.station-hero.local-scene-miyagi .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 73%,10% 73%,16% 52%,22% 73%,34% 73%,40% 43%,48% 73%,59% 73%,68% 49%,75% 73%,88% 73%,94% 58%,100% 73%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 角館の武家屋敷 */
-.station-hero.local-scene-akita .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 67%,8% 67%,8% 53%,22% 53%,22% 67%,30% 67%,30% 48%,43% 35%,56% 48%,56% 67%,66% 67%,66% 51%,80% 38%,94% 51%,94% 67%,100% 67%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 山寺の堂宇 */
-.station-hero.local-scene-yamagata .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 78%,20% 78%,20% 58%,33% 58%,33% 78%,39% 78%,39% 47%,50% 29%,61% 47%,61% 78%,68% 78%,68% 58%,81% 58%,81% 78%,100% 78%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 鶴ヶ城 */
-.station-hero.local-scene-fukushima .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 79%,16% 79%,16% 60%,30% 60%,30% 79%,36% 79%,36% 43%,43% 43%,43% 30%,50% 8%,57% 30%,57% 43%,64% 43%,64% 79%,70% 79%,70% 60%,84% 60%,84% 79%,100% 79%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 偕楽園の梅林 */
-.station-hero.local-scene-ibaraki .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 80%,10% 80%,10% 56%,22% 56%,22% 80%,31% 80%,31% 45%,44% 45%,44% 80%,57% 80%,57% 55%,69% 55%,69% 80%,80% 80%,80% 48%,93% 48%,93% 80%,100% 80%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 日光東照宮 */
-.station-hero.local-scene-tochigi .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 74%,8% 74%,8% 61%,24% 61%,24% 74%,31% 74%,31% 45%,20% 45%,15% 34%,35% 34%,40% 45%,60% 45%,65% 34%,85% 34%,80% 45%,69% 45%,69% 74%,76% 74%,76% 61%,92% 61%,92% 74%,100% 74%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 草津温泉の湯畑 */
-.station-hero.local-scene-gunma .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 70%,18% 70%,18% 57%,35% 57%,35% 70%,42% 70%,42% 48%,48% 35%,52% 48%,52% 70%,65% 70%,65% 55%,72% 34%,76% 55%,76% 70%,100% 70%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 川越の時の鐘 */
-.station-hero.local-scene-saitama .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 72%,34% 72%,34% 56%,42% 56%,42% 37%,46% 37%,46% 16%,54% 16%,54% 37%,58% 37%,58% 56%,66% 56%,66% 72%,100% 72%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 成田山新勝寺 */
-.station-hero.local-scene-chiba .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 72%,12% 72%,12% 58%,27% 58%,27% 72%,34% 72%,34% 45%,50% 24%,66% 45%,66% 72%,73% 72%,73% 58%,88% 58%,88% 72%,100% 72%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 東京駅丸の内駅舎 */
-.station-hero.local-scene-tokyo .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 64%,8% 64%,8% 48%,19% 48%,19% 64%,28% 64%,28% 45%,37% 45%,37% 28%,43% 28%,43% 45%,57% 45%,57% 28%,63% 28%,63% 45%,72% 45%,72% 64%,81% 64%,81% 48%,92% 48%,92% 64%,100% 64%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 鎌倉大仏 */
-.station-hero.local-scene-kanagawa .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 80%,26% 80%,26% 65%,35% 65%,35% 43%,42% 43%,42% 32%,46% 32%,46% 22%,50% 18%,54% 22%,54% 32%,58% 32%,58% 43%,65% 43%,65% 65%,74% 65%,74% 80%,100% 80%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 萬代橋 */
-.station-hero.local-scene-niigata .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 72%,7% 72%,13% 54%,20% 72%,32% 72%,39% 54%,46% 72%,54% 72%,61% 54%,68% 72%,80% 72%,87% 54%,93% 72%,100% 72%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 立山連峰 */
-.station-hero.local-scene-toyama .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 75%,10% 57%,19% 70%,33% 18%,43% 47%,52% 3%,63% 49%,74% 21%,88% 70%,100% 52%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 金沢城の石川門 */
-.station-hero.local-scene-ishikawa .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 72%,8% 72%,8% 48%,28% 48%,28% 72%,36% 72%,36% 48%,42% 48%,50% 27%,58% 48%,64% 48%,64% 72%,72% 72%,72% 48%,92% 48%,92% 72%,100% 72%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 東尋坊の断崖 */
-.station-hero.local-scene-fukui .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 36%,13% 36%,13% 62%,27% 62%,27% 27%,42% 27%,42% 70%,56% 70%,56% 16%,72% 16%,72% 55%,86% 55%,86% 39%,100% 39%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 富士山 */
-.station-hero.local-scene-yamanashi .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 79%,17% 73%,31% 55%,43% 35%,48% 20%,52% 20%,57% 35%,69% 55%,83% 73%,100% 79%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 松本城と北アルプス */
-.station-hero.local-scene-nagano .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 77%,12% 77%,12% 59%,25% 59%,25% 77%,32% 77%,32% 49%,39% 49%,39% 36%,44% 36%,44% 22%,50% 10%,56% 22%,56% 36%,61% 36%,61% 49%,68% 49%,68% 77%,75% 77%,75% 59%,88% 59%,88% 77%,100% 77%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 白川郷の合掌造り */
-.station-hero.local-scene-gifu .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 72%,7% 72%,18% 35%,29% 72%,36% 72%,47% 27%,58% 72%,66% 72%,78% 39%,90% 72%,100% 72%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 熱海の海岸と温泉街 */
-.station-hero.local-scene-shizuoka .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 74%,13% 74%,13% 55%,25% 55%,25% 74%,34% 74%,34% 44%,46% 44%,46% 74%,55% 74%,55% 35%,67% 35%,67% 74%,78% 74%,78% 52%,91% 52%,91% 74%,100% 74%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 名古屋城 */
-.station-hero.local-scene-aichi .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 78%,14% 78%,14% 60%,29% 60%,29% 78%,36% 78%,36% 48%,43% 48%,43% 35%,50% 8%,57% 35%,57% 48%,64% 48%,64% 78%,71% 78%,71% 60%,86% 60%,86% 78%,100% 78%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 伊勢神宮の宇治橋 */
-.station-hero.local-scene-mie .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 70%,10% 70%,20% 82%,30% 70%,40% 58%,50% 42%,60% 58%,70% 70%,80% 82%,90% 70%,100% 70%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 彦根城 */
-.station-hero.local-scene-shiga .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 78%,15% 78%,15% 58%,30% 58%,30% 78%,37% 78%,37% 46%,44% 46%,44% 31%,50% 12%,56% 31%,56% 46%,63% 46%,63% 78%,70% 78%,70% 58%,85% 58%,85% 78%,100% 78%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 天橋立 */
-.station-hero.local-scene-kyoto .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 72%,8% 72%,13% 48%,18% 72%,26% 72%,31% 54%,36% 72%,44% 72%,50% 42%,56% 72%,64% 72%,69% 54%,74% 72%,82% 72%,87% 48%,92% 72%,100% 72%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 大阪城 */
-.station-hero.local-scene-osaka .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 80%,13% 80%,13% 64%,28% 64%,28% 80%,35% 80%,35% 52%,42% 52%,42% 38%,50% 8%,58% 38%,58% 52%,65% 52%,65% 80%,72% 80%,72% 64%,87% 64%,87% 80%,100% 80%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 姫路城 */
-.station-hero.local-scene-hyogo .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 82%,10% 82%,10% 66%,24% 66%,24% 82%,31% 82%,31% 55%,39% 55%,39% 42%,45% 42%,45% 27%,50% 5%,55% 27%,55% 42%,61% 42%,61% 55%,69% 55%,69% 82%,76% 82%,76% 66%,90% 66%,90% 82%,100% 82%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 東大寺大仏殿 */
-.station-hero.local-scene-nara .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 72%,8% 72%,8% 57%,22% 57%,22% 72%,29% 72%,29% 45%,38% 45%,50% 25%,62% 45%,71% 45%,71% 72%,78% 72%,78% 57%,92% 57%,92% 72%,100% 72%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 高野山の寺院群 */
-.station-hero.local-scene-wakayama .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 75%,13% 75%,13% 56%,27% 56%,27% 75%,36% 75%,36% 38%,44% 38%,50% 18%,56% 38%,64% 38%,64% 75%,73% 75%,73% 56%,87% 56%,87% 75%,100% 75%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 鳥取砂丘 */
-.station-hero.local-scene-tottori .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 74%,14% 64%,27% 72%,42% 47%,56% 60%,72% 35%,86% 54%,100% 48%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 出雲大社 */
-.station-hero.local-scene-shimane .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 72%,17% 72%,17% 56%,31% 56%,31% 72%,38% 72%,38% 37%,45% 37%,50% 12%,55% 37%,62% 37%,62% 72%,69% 72%,69% 56%,83% 56%,83% 72%,100% 72%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 倉敷美観地区 */
-.station-hero.local-scene-okayama .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 65%,13% 65%,13% 48%,26% 48%,26% 65%,36% 65%,36% 39%,50% 39%,50% 65%,64% 65%,64% 48%,77% 48%,77% 65%,87% 65%,87% 53%,100% 53%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 厳島神社の大鳥居 */
-.station-hero.local-scene-hiroshima .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 79%,16% 79%,16% 30%,22% 30%,22% 79%,78% 79%,78% 30%,84% 30%,84% 79%,100% 79%,100% 100%,89% 100%,89% 18%,11% 18%,11% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 関門橋 */
-.station-hero.local-scene-yamaguchi .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 72%,12% 72%,12% 34%,17% 34%,17% 72%,30% 72%,50% 46%,70% 72%,83% 72%,83% 34%,88% 34%,88% 72%,100% 72%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 鳴門海峡の渦潮 */
-.station-hero.local-scene-tokushima .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 75%,12% 75%,18% 60%,25% 75%,34% 75%,40% 52%,47% 75%,55% 75%,61% 60%,68% 75%,78% 75%,84% 52%,91% 75%,100% 75%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 高松城の水堀 */
-.station-hero.local-scene-kagawa .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 70%,12% 70%,12% 52%,27% 52%,27% 70%,37% 70%,37% 46%,49% 46%,49% 70%,63% 70%,63% 52%,78% 52%,78% 70%,100% 70%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 松山城 */
-.station-hero.local-scene-ehime .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 80%,14% 80%,14% 61%,28% 61%,28% 80%,35% 80%,35% 50%,43% 50%,43% 35%,50% 10%,57% 35%,57% 50%,65% 50%,65% 80%,72% 80%,72% 61%,86% 61%,86% 80%,100% 80%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 高知城 */
-.station-hero.local-scene-kochi .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 77%,18% 77%,18% 59%,33% 59%,33% 77%,40% 77%,40% 47%,46% 47%,46% 31%,50% 19%,54% 31%,54% 47%,60% 47%,60% 77%,67% 77%,67% 59%,82% 59%,82% 77%,100% 77%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 門司港駅舎 */
-.station-hero.local-scene-fukuoka .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 66%,9% 66%,9% 50%,24% 50%,24% 66%,34% 66%,34% 44%,41% 44%,41% 31%,50% 31%,59% 31%,59% 44%,66% 44%,66% 66%,76% 66%,76% 50%,91% 50%,91% 66%,100% 66%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 吉野ヶ里の物見櫓 */
-.station-hero.local-scene-saga .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 76%,36% 76%,36% 34%,43% 34%,43% 17%,35% 17%,50% 0,65% 17%,57% 17%,57% 34%,64% 34%,64% 76%,100% 76%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 長崎港と稲佐山 */
-.station-hero.local-scene-nagasaki .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 75%,10% 75%,18% 52%,27% 75%,36% 75%,48% 28%,59% 75%,68% 75%,78% 46%,88% 75%,100% 75%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 熊本城 */
-.station-hero.local-scene-kumamoto .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 79%,12% 79%,12% 61%,27% 61%,27% 79%,35% 79%,35% 48%,43% 48%,43% 33%,50% 8%,57% 33%,57% 48%,65% 48%,65% 79%,73% 79%,73% 61%,88% 61%,88% 79%,100% 79%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 別府の湯けむり */
-.station-hero.local-scene-oita .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 78%,15% 78%,15% 60%,24% 60%,24% 78%,38% 78%,38% 48%,42% 48%,42% 15%,46% 48%,50% 48%,50% 5%,54% 48%,58% 48%,58% 78%,72% 78%,72% 58%,81% 58%,81% 78%,100% 78%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 高千穂峡 */
-.station-hero.local-scene-miyazaki .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 12%,18% 12%,18% 70%,28% 70%,28% 26%,42% 26%,42% 75%,58% 75%,58% 20%,73% 20%,73% 70%,84% 70%,84% 8%,100% 8%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 桜島 */
-.station-hero.local-scene-kagoshima .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 80%,14% 80%,27% 65%,37% 38%,45% 26%,49% 35%,54% 17%,62% 35%,70% 61%,84% 80%,100% 80%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
-/* 首里城 */
-.station-hero.local-scene-okinawa .hub-scene-image::before{
- inset:8% 0 10%!important;
- background:linear-gradient(180deg,rgba(31,59,59,.96),rgba(17,43,45,.98))!important;
- clip-path:polygon(0 100%,0 72%,10% 72%,10% 55%,25% 55%,25% 72%,34% 72%,34% 43%,42% 43%,50% 27%,58% 43%,66% 43%,66% 72%,75% 72%,75% 55%,90% 55%,90% 72%,100% 72%,100% 100%)!important;
- opacity:.96!important;
- filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
-}
 
 
 /* v1.3.42 — restore illustrated scenery for every ordinary hub.
@@ -4685,10 +3367,6 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
  background-position:center!important;
  background-size:cover!important;
  filter:saturate(1.14) contrast(1.12) brightness(1.01)!important;
-}
-.station-hero.station-hero-fixed:not([class*="local-scene-"]) .hub-scene-image::before{
- content:none!important;
- display:none!important;
 }
 .station-hero.station-hero-fixed .hub-scene-image.scene-0,
 .station-hero.station-hero-fixed .hub-scene-image.scene-1,
