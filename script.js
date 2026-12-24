@@ -2299,31 +2299,6 @@ function getHubBackgroundGroup(station){
  if(scenery.includes("terrain-plain"))return "rice-country";
  return "rural";
 }
-function getHubSceneIndex(station){
- const group=getHubBackgroundGroup(station),cls=getHubSceneryClass(station);
- const northern=/北海道|青森県|岩手県|秋田県|山形県|福島県|新潟県|富山県|石川県|福井県|長野県/.test(String(station?.prefecture||""));
- const winter=northern&&currentGameSeason(currentGameDate())==="冬";
- // 8枚の地域別イラストと4枚の専用風景を、拠点の性格に合わせて使い分ける。
- const sharedScenes={
-  "fuji-view":0,
-  "tokyo-metropolitan":1,
-  "urban":cls.includes("scenery-urban-large")?1:cls.includes("scenery-urban-medium")?2:3,
-  "airport":4,
-  "kyoto":5,
-  "miyajima":6,
-  "kusatsu-onsen":7,
-  "amanohashidate":11,
-  "coastal-town":11,
-  "port":11,
-  "rice-country":9,
-  "mountain-village":winter?10:8,
-  "rural":winter?10:8
- };
- if(Object.prototype.hasOwnProperty.call(sharedScenes,group))return sharedScenes[group];
- if(cls.includes("terrain-coast"))return 11;
- if(cls.includes("terrain-plain"))return 9;
- return winter?10:8;
-}
 function getHubLandmarkArtwork(type,fill,accent){
  const shapes={
   tower:'<path d="M76 14 Q90 22 88 38 L98 48 L91 55 L87 178 L62 178 L58 55 L50 48 L62 38 Q61 22 76 14Z"/><path d="M55 65 Q76 57 94 65 L96 76 Q76 69 54 76Z" fill="'+accent+'"/><path d="M59 98 Q76 90 91 98 L92 108 Q76 101 58 108Z" fill="'+accent+'"/>',
