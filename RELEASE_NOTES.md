@@ -1,3 +1,11 @@
+# v1.3.30
+- 拠点の背景を自治体の人口規模と地形で分類。新幹線停車駅かどうかだけで都会判定しないよう修正。
+- 大都市・中規模都市・小規模都市で建物の高さと密度を調整し、整った街区のシルエットに変更。
+- 海沿い・山間部・平野・丘陵を分け、港町や山間の拠点では地形を優先。
+- ゲーム内時刻に合わせて朝・昼・夕方・夜の空色と太陽・月・星・窓明かりを切り替え。
+- ゲーム内季節に合わせて春・夏・秋・冬の植生・色調・積雪表現を変更。
+- セーブデータ形式・旅行記録は変更なし。
+
 # v1.3.29
 - Replace station scenery CSS shapes with deterministic, per-hub responsive SVG illustrations so the scene changes with each destination and scales consistently across devices.
 - Replace travel loading emoji with inline SVG icons for map, timetable, and transport.
