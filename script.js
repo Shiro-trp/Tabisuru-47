@@ -3538,7 +3538,7 @@ async function renderNationalWeather(level="national",selectedRegion="",selected
   backAction=()=>renderNationalWeather("national");backLabel=english?"All Japan":"全国";
   body+='<div class="weather-map-prefecture-grid">';
   regionName.prefectures.forEach(pref=>{
-   const capital=WEATHER_PREFECTURE_CAPITALS[pref],area=getWeatherAreaForPrefecture(pref,capital),weather=getWeatherForRegion(area.key,forecastDateKey,demoGame.minutes,transportNodes.find(n=>n.prefecture===pref&&(String(n.city||"").includes(capital)||String(n.name||"").includes(capital)))));
+   const capital=WEATHER_PREFECTURE_CAPITALS[pref],area=getWeatherAreaForPrefecture(pref,capital),weather=getWeatherForRegion(area.key,forecastDateKey,demoGame.minutes,transportNodes.find(n=>n.prefecture===pref&&(String(n.city||"").includes(capital)||String(n.name||"").includes(capital))));
    const climateLabel=english?weather.climate.replace("日本海側","Sea of Japan").replace("太平洋側","Pacific").replace("中央高地","Central Highlands").replace("瀬戸内","Setouchi").replace("北海道","Hokkaido").replace("南西諸島","Southwestern Islands"):weather.climateLabel;
    body+='<button type="button" class="weather-map-prefecture weather-'+weather.condition+'" data-weather-prefecture="'+escapeGameText(pref)+'"><span class="weather-map-pref-name">'+escapeGameText(english?(WEATHER_EN_PREFECTURE[pref]||pref):pref)+'</span><small>'+escapeGameText(capital.replace(/市|区$/,""))+(english?"":"（県庁所在地）")+'</small><span class="weather-climate-tag">'+escapeGameText(climateLabel)+'</span>'+weatherSummaryMarkup(weather,english)+'<span class="weather-map-open">'+(english?"View local areas":"県内の地域を見る")+' ›</span></button>';
   });
