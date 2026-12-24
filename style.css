@@ -2841,3 +2841,10 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 .hub-scene-illustrated[data-weather="snow"] .hub-illustration-weather,.hub-scene-illustrated[data-weather="heavySnow"] .hub-illustration-weather{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.85) 1px,transparent 2px);background-size:31px 37px;opacity:.55}
 .hub-scene-illustrated[data-weather="heavySnow"] .hub-illustration-weather{background-size:23px 29px;opacity:.8}
 .hub-scene-illustrated[data-weather="strongWind"] .hub-illustration-weather{position:absolute;inset:0;background:repeating-linear-gradient(170deg,transparent 0 44px,rgba(245,247,239,.2) 45px,transparent 47px 75px)}
+
+/* Station-only railway foreground for registered illustrated scenes. */
+.hub-scene-illustrated .hub-illustration-rail{position:absolute;z-index:2;left:0;right:0;bottom:0;height:25%;pointer-events:none;background:linear-gradient(180deg,rgba(66,83,87,0) 0%,rgba(79,94,96,.18) 18%,rgba(65,78,82,.72) 100%);overflow:hidden}
+.hub-scene-illustrated .hub-illustration-rail::before,.hub-scene-illustrated .hub-illustration-rail::after{content:"";position:absolute;left:-2%;right:-2%;height:5px;background:#d8dfd9;box-shadow:0 2px 0 rgba(40,55,59,.65)}
+.hub-scene-illustrated .hub-illustration-rail::before{bottom:36%}
+.hub-scene-illustrated .hub-illustration-rail::after{bottom:8%}
+.hub-scene-illustrated .hub-illustration-rail span{position:absolute;left:0;right:0;bottom:8%;height:30%;background:repeating-linear-gradient(90deg,transparent 0 30px,#66777a 31px 38px,transparent 39px 68px);opacity:.9}
