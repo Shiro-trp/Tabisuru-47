@@ -4047,7 +4047,7 @@ function recordCurrentEnvironmentEvents(node){
  return changed;
 }
 let timetableServicesCache=null;
-let stationTransportChoicesCache=null;
+
 let timetableServicesByStopCache=null;
 function getTimetableServices() {
   if(!timetableServicesCache)timetableServicesCache=transportServices.flatMap(splitLongLocalService);
@@ -4136,9 +4136,13 @@ function isBoardingChoiceMatch(service,choice){
 }
 function getStationTransportChoices(){
  const n=getCurrentNode();if(!n)return [];
- const services=getTimetableServicesForNode(n.id),now=demoGame.minutes,all=getTimetableServices(),dateKey=gameDateKey(),seed=demoGame.disruptionSeed;
- const cached=stationTransportChoicesCache;
- if(cached&&cached.nodeId===n.id&&cached.now===now&&cached.dateKey===dateKey&&cached.seed===seed&&cached.services===services)return cached.value.slice();
+ const services=getTimetableServicesForNode(n.id),now=demoGame.minutes,all=getTimetableServices();
+ const available=choice=>services.some(service=>{
+  if(!isBoardingChoiceMatch(service,choice))return false;
+  const from=service.stops.indexOf(n.id);if(from<0||from>=service.stops.length-1)return false;
+  const end=getTransportServiceDisplayEnd(n,all,service);
+  return !!getNextDeparture(service,from,now,end)||getServiceDisruption(service)?.status==="suspended";
+ });
  const choices=[
   {id:"rail",label:"在来線",description:"普通・快速など",icon:"train"},
   {id:"limited-express",label:"特急",description:"列車名・方面別に表示",icon:"train"},
@@ -4148,15 +4152,7 @@ function getStationTransportChoices(){
   {id:"flight",label:"飛行機",icon:"plane"},
   {id:"walk",label:"徒歩連絡",icon:"footprints"}
  ];
- const available=choice=>services.some(service=>{
-  if(!isBoardingChoiceMatch(service,choice.id))return false;
-  const from=service.stops.indexOf(n.id);if(from<0||from>=service.stops.length-1)return false;
-  const end=getTransportServiceDisplayEnd(n,all,service);
-  return !!getNextDeparture(service,from,now,end)||getServiceDisruption(service)?.status==="suspended";
- });
- const value=choices.filter(choice=>available(choice.id));
- stationTransportChoicesCache={nodeId:n.id,now,dateKey,seed,services,value};
- return value.slice();
+ return choices.filter(choice=>available(choice.id));
 }
 function renderBoardingScreen(selectedMode=null){
  const choices=getStationTransportChoices(),buttons=choices.map(choice=>'<button class="transport-mode-choice '+(selectedMode===choice.id?'is-selected':'')+'" data-transport-mode="'+choice.id+'">'+gameIcon(choice.icon,24)+'<span class="transport-choice-copy"><strong>'+escapeGameText(choice.label)+'</strong><small>'+escapeGameText(choice.description||"")+'</small></span></button>').join("");
