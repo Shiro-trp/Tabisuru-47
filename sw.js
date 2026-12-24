@@ -1,4 +1,4 @@
-const CACHE_NAME = "tabisuru47-shell-v453";
+const CACHE_NAME = "tabisuru47-shell-v454";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -20,9 +20,7 @@ const APP_SHELL = [
   "./assets/icons/train.png",
   "./assets/backgrounds/spring.jpg",
   "./assets/backgrounds/summer.jpg",
-  "./assets/backgrounds/autumn.png",
   "./assets/backgrounds/autumn.jpg",
-  "./assets/backgrounds/autumn.svg",
   "./assets/backgrounds/base-scenes/metropolis.svg",
   "./assets/backgrounds/base-scenes/regional-city.svg",
   "./assets/backgrounds/base-scenes/suburban.svg",
