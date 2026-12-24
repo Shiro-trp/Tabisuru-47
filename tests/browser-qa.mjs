@@ -147,8 +147,8 @@ async function runSession(browser, config) {
           naturalHeight: image.naturalHeight,
           opacity: getComputedStyle(image).opacity
         }));
-        if (season === "autumn" && !titleBackground.src.includes("/assets/backgrounds/autumn.png")) {
-          throw new Error("秋のタイトル背景にautumn.pngが使われていません: " + titleBackground.src);
+        if (season === "autumn" && !titleBackground.src.includes("/assets/backgrounds/autumn.svg")) {
+          throw new Error("秋のタイトル背景にautumn.svgが使われていません: " + titleBackground.src);
         }
         sessionReport.titleBackgrounds.push(titleBackground);
       }
