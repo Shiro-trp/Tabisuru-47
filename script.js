@@ -3777,6 +3777,7 @@ function getDisruptionStatusLabel(disruption,english=false,service=null,dateKey=
   return english?"Suspended":"運休";
  }
  const maximum=getMaximumServiceDelayMinutes(disruption,service||disruption.service,dateKey)||Number(disruption.delayMinutes)||0;
+ if(maximum>90)return english?"Major delay · max "+maximum+" min":"大幅遅延（最大"+maximum+"分）";
  return english?"Delayed · max "+maximum+" min":"最大"+maximum+"分遅延";
 }
 let transportDisruptionsForNodeCache=null;
@@ -4308,12 +4309,12 @@ function renderTimetable() {
    const journeyIndex=journeys.push(first)-1;
    const passNote=estimate.passDiscount>0?" · パス割引 -¥"+estimate.passDiscount.toLocaleString("ja-JP"):"";
    const trainName=service.displayName||serviceKindLabel(service.kind,service);
-   const firstDelay=first.delayMinutes>0?(state.language==="en"?"Delayed "+first.delayMinutes+" min":"約"+first.delayMinutes+"分遅延"):"";
+   const firstDelay=first.delayMinutes>90?(state.language==="en"?"Major delay · "+first.delayMinutes+" min":"大幅遅延（約"+first.delayMinutes+"分）"):first.delayMinutes>0?(state.language==="en"?"Delayed "+first.delayMinutes+" min":"約"+first.delayMinutes+"分遅延"):"";
     const firstCard='<div class="line-departure-item is-boardable"><div class="line-departure-main"><strong class="line-departure-time">'+formatClock(first.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(service.kind,service)+'">'+escapeGameText(serviceKindLabel(service.kind,service))+'</span><span class="line-departure-train">'+escapeGameText(trainName)+'</span><span class="line-departure-destination">行先 '+escapeGameText(destination?.name||"")+'</span>'+(firstDelay?'<span class="line-departure-delay">'+escapeGameText(firstDelay)+'</span>':'')+'</div><div class="line-departure-action"><label for="route-destination-'+journeyIndex+'">降車駅</label><select class="route-destination-select" id="route-destination-'+journeyIndex+'">'+options+'</select><button class="route-select" data-route-journey="'+journeyIndex+'">この列車に乗る</button><small>所要 約'+estimate.minutes+'分 · ¥'+estimate.fare.toLocaleString("ja-JP")+passNote+'</small></div></div>';
    let later="";
    if(list[1]){
     const next=list[1],nextDestination=transportNodes.find(node=>node.id===next.service.stops[next.maxIndex]);
-    const nextDelay=next.delayMinutes>0?(state.language==="en"?"Delayed "+next.delayMinutes+" min":"約"+next.delayMinutes+"分遅延"):"";
+    const nextDelay=next.delayMinutes>90?(state.language==="en"?"Major delay · "+next.delayMinutes+" min":"大幅遅延（約"+next.delayMinutes+"分）"):next.delayMinutes>0?(state.language==="en"?"Delayed "+next.delayMinutes+" min":"約"+next.delayMinutes+"分遅延"):"";
     later='<div class="line-departure-next"><div class="line-departure-next-main"><span>次発</span><strong>'+formatClock(next.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(next.service.kind,next.service)+'">'+escapeGameText(serviceKindLabel(next.service.kind,next.service))+'</span><b>'+escapeGameText(next.service.displayName||serviceKindLabel(next.service.kind,next.service))+'</b><small>行先 '+escapeGameText(nextDestination?.name||"")+'</small>'+(nextDelay?'<span class="line-departure-delay">'+escapeGameText(nextDelay)+'</span>':'')+'</div></div>';
    }
    return '<section class="line-departure-group"><header><strong>'+(direction==="out"?"下り・方面A":"上り・方面B")+'</strong><span>'+escapeGameText(group.name)+'</span></header>'+firstCard+(later?'<div class="line-departure-following">'+later+'</div>':"")+'</section>';
