@@ -160,6 +160,29 @@ async function runSession(browser, config) {
       await page.locator("#mode-next").click();
       await page.locator("#begin-trip").click();
       await page.locator(".station-hero").waitFor({ state: "visible", timeout: 30000 });
+      await page.waitForFunction(() => {
+        const scene = document.querySelector(".station-hero .hub-scene-new");
+        if (!scene) return false;
+        return scene.classList.contains("hub-scene-canvas-ready") ||
+          scene.classList.contains("hub-scene-canvas-fallback");
+      }, null, { timeout: 15000 });
+      const background = await page.locator(".station-hero .hub-scene-new").evaluate(scene => {
+        const canvas = scene.querySelector("canvas.hub-landscape-canvas");
+        return {
+          hubId: scene.dataset.hubId || "",
+          artFamily: scene.dataset.artFamily || "",
+          canvasReady: scene.classList.contains("hub-scene-canvas-ready"),
+          canvasFallback: scene.classList.contains("hub-scene-canvas-fallback"),
+          canvasWidth: canvas?.width || 0,
+          canvasHeight: canvas?.height || 0
+        };
+      });
+      if (!background.canvasReady && !background.canvasFallback) throw new Error("拠点背景の描画状態を確認できません");
+      if (background.canvasReady && (background.canvasWidth !== 1200 || background.canvasHeight !== 420)) {
+        throw new Error("拠点背景Canvasのサイズが不正です: " + JSON.stringify(background));
+      }
+      sessionReport.hubBackground = background;
+      await page.screenshot({ path: path.join(outputDir, config.id + "-hub-background.png") });
       const station = (await page.locator(".station-name-weather-place strong").innerText()).trim();
       if (!station) throw new Error("拠点名が空です");
       sessionReport.initialStation = station;
@@ -204,22 +227,28 @@ async function runSession(browser, config) {
       sessionReport.checkedTransportModes = [];
       const orderedModes = config.requiredMode ? [config.requiredMode, ...modes.filter(mode => mode !== config.requiredMode)] : modes;
       for (const mode of orderedModes) {
+        await page.locator(".travel-loading-overlay").waitFor({ state: "hidden", timeout: 20000 }).catch(() => {});
         await page.locator('[data-transport-mode="' + mode + '"]').click();
         await page.locator(".game-topbar h1, .line-departure-groups, .game-panel").first().waitFor({ state: "visible", timeout: 10000 });
+        await page.locator(".travel-loading-overlay").waitFor({ state: "hidden", timeout: 20000 }).catch(() => {});
         sessionReport.checkedTransportModes.push(mode);
         await page.locator("#game-back").click();
         await page.locator("[data-transport-mode]").first().waitFor({ state: "visible", timeout: 10000 });
+        await page.locator(".travel-loading-overlay").waitFor({ state: "hidden", timeout: 20000 }).catch(() => {});
       }
       let moved = false;
       for (const mode of orderedModes) {
         try {
+          await page.locator(".travel-loading-overlay").waitFor({ state: "hidden", timeout: 20000 }).catch(() => {});
           await page.locator('[data-transport-mode="' + mode + '"]').click();
+          await page.locator(".travel-loading-overlay").waitFor({ state: "hidden", timeout: 20000 }).catch(() => {});
           const candidate = page.locator("[data-boarding-journey]").first();
           if (!(await candidate.count()) || !(await candidate.isVisible())) continue;
           const select = page.locator("#boarding-destination-0");
           if (!(await select.count()) || !(await select.locator("option").count())) continue;
           await candidate.click();
           await page.locator("#confirm-board").click();
+          await page.locator(".travel-loading-overlay").waitFor({ state: "hidden", timeout: 30000 }).catch(() => {});
           await page.locator(".station-hero").waitFor({ state: "visible", timeout: 30000 });
           const after = (await page.locator(".station-name-weather-place strong").innerText()).trim();
           if (after && before && after !== before) {
