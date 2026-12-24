@@ -193,8 +193,12 @@ async function runSession(browser, config) {
             const wrapper = document.createElement("div");
             wrapper.innerHTML = getHubSceneryMarkup(node, "sunny");
             const scene = wrapper.querySelector(".hub-scene-illustrated, .hub-scene-new");
-            return !scene || !scene.dataset.landmarkType ||
-              !wrapper.querySelector("svg.hub-illustration-overlay [data-landmark-overlay], svg.hub-landscape-svg g[transform]");
+            const hasLandmarkLayer=!!wrapper.querySelector("svg.hub-illustration-landmark-layer [data-landmark-overlay], svg.hub-landscape-svg g[transform]");
+            const depths=Array.from(wrapper.querySelectorAll("svg.hub-illustration-landmark-layer")).map(layer=>layer.dataset.landmarkLayer);
+            const needsBoth=scene?.dataset.landmarkDepth==="mixed";
+            return !scene || !scene.dataset.landmarkType || !hasLandmarkLayer ||
+              (needsBoth && (!depths.includes("far") || !depths.includes("near"))) ||
+              (!needsBoth && !depths.includes(scene.dataset.landmarkDepth));
           });
           return {
             hubCount: entries.length,
