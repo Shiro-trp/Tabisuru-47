@@ -111,6 +111,25 @@ async function runSession(browser, config) {
       if (!response || !response.ok()) throw new Error("HTTP " + (response?.status() || "no response"));
       await page.locator("#title-screen").waitFor({ state: "visible", timeout: 15000 });
       if (await page.locator(".game-title").count() !== 1) throw new Error("タイトル要素が見つかりません");
+      await page.waitForFunction(() => {
+        const image = document.querySelector("#title-background-image");
+        return !!image && image.complete && image.naturalWidth > 0 && !!image.dataset.season;
+      }, null, { timeout: 10000 }).catch(() => {
+        const image = document.querySelector("#title-background-image");
+        throw new Error("タイトル背景画像が読み込まれていません: " + JSON.stringify({
+          src: image?.getAttribute("src"),
+          complete: image?.complete,
+          naturalWidth: image?.naturalWidth,
+          season: image?.dataset?.season,
+          background: image?.dataset?.background
+        }));
+      });
+      sessionReport.titleBackground = await page.locator("#title-background-image").evaluate(image => ({
+        season: image.dataset.season,
+        src: image.currentSrc,
+        naturalWidth: image.naturalWidth,
+        naturalHeight: image.naturalHeight
+      }));
     });
 
     await step("設定画面と言語切替", async () => {
