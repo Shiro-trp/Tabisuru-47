@@ -473,3 +473,9 @@ https://shiro-trp.github.io/Tabisuru-47/
 - Bumped CSS/JavaScript asset URLs to a fresh cache key so clients request the current release assets.
 - Service worker update check now completes before startup continues, registers the controller-change listener before checking, and explicitly activates a waiting worker.
 - Incremented the shell cache to v393; existing save data remains untouched.
+
+
+## v1.3.23 — boarding screen runtime error
+- Fixed a ReferenceError in the boarding screen empty-state message: it referenced the removed `allServices` variable after the station-local service optimization.
+- The train-service closing check now receives the already available station-local service list, keeping the optimized lookup and avoiding an unnecessary full-network scan.
+- Bumped app asset URLs and service-worker shell cache; save data and timetables are unchanged.
