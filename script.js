@@ -3846,6 +3846,7 @@ function getAvailableRouteGroups() {
     if(!next)break;
    }
    if(!next)break;
+   if(occupied.some(item=>Math.abs(item.departure-next.departure)<3)){cursor=next.departure+1;continue;}
    const maxIndex=getMaxServiceStopIndex(service,fromIndex,next.departure);
    if(maxIndex>fromIndex)occupied.push({service,fromIndex,...next,maxIndex});
    cursor=next.departure+1;
@@ -3943,6 +3944,7 @@ function renderBoardingScreen(selectedMode=null){
     if(!next)break;
    }
    if(!next)break;
+   if(boardingOccupancy.get(occupancyKey).some(item=>Math.abs(item.departure-next.departure)<3)){cursor=next.departure+1;continue;}
    const maxIndex=getMaxServiceStopIndex(service,fromIndex,next.departure);
    if(maxIndex>fromIndex){
     const terminal=transportNodes.find(node=>node.id===service.stops[maxIndex]);
