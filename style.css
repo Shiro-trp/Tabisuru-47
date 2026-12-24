@@ -3692,3 +3692,42 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 
 /* SVG moon icon uses the same vector geometry at every viewport. */
 .sleep-transition-moon{display:grid;place-items:center;width:58px;height:58px;font-size:0!important}.sleep-transition-moon svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+
+/* v1.3.32 — painterly scenery atlas replaces procedural SVG geometry */
+.station-hero.station-hero-fixed .station-scenery{
+ position:absolute!important;inset:0!important;overflow:hidden!important;
+ z-index:0!important;background:none!important;
+}
+.station-hero.station-hero-fixed .station-scenery::before,
+.station-hero.station-hero-fixed .station-scenery::after{content:none!important;display:none!important}
+.station-hero.station-hero-fixed .hub-scene-image{
+ position:absolute;inset:-1%;width:102%;height:102%;
+ background-image:url("./assets/backgrounds/hub-scenes-atlas.webp");
+ background-size:400% 200%;background-repeat:no-repeat;
+ filter:saturate(.94) contrast(.97);
+ transform:scale(1.015);
+}
+.station-hero.station-hero-fixed .hub-scene-image::after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(31,51,46,.16));
+}
+.station-hero.station-hero-fixed .hub-scene-image.scene-0{background-position:0% 0%}
+.station-hero.station-hero-fixed .hub-scene-image.scene-1{background-position:33.3333% 0%}
+.station-hero.station-hero-fixed .hub-scene-image.scene-2{background-position:66.6667% 0%}
+.station-hero.station-hero-fixed .hub-scene-image.scene-3{background-position:100% 0%}
+.station-hero.station-hero-fixed .hub-scene-image.scene-4{background-position:0% 100%}
+.station-hero.station-hero-fixed .hub-scene-image.scene-5{background-position:33.3333% 100%}
+.station-hero.station-hero-fixed .hub-scene-image.scene-6{background-position:66.6667% 100%}
+.station-hero.station-hero-fixed .hub-scene-image.scene-7{background-position:100% 100%}
+.station-hero.station-hero-fixed .hub-scene-image.season-春::after{background:linear-gradient(180deg,rgba(255,224,236,.09),rgba(53,82,48,.12))}
+.station-hero.station-hero-fixed .hub-scene-image.season-夏::after{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(25,76,44,.17))}
+.station-hero.station-hero-fixed .hub-scene-image.season-秋::after{background:linear-gradient(180deg,rgba(255,187,126,.18),rgba(83,49,31,.15))}
+.station-hero.station-hero-fixed .hub-scene-image.season-冬::after{background:linear-gradient(180deg,rgba(218,235,255,.22),rgba(52,73,92,.17))}
+.station-hero.station-hero-fixed .hub-scene-image.time-night::after{background:linear-gradient(180deg,rgba(7,20,43,.55),rgba(13,28,49,.68))}
+.station-hero.station-hero-fixed .hub-scene-image.time-dusk::after{background:linear-gradient(180deg,rgba(225,112,83,.18),rgba(54,35,54,.26))}
+.station-hero.station-hero-fixed .hub-scene-image.time-morning::after{background:linear-gradient(180deg,rgba(255,220,178,.17),rgba(255,241,216,.08))}
+.station-hero.station-hero-fixed .station-overlay{position:relative!important;z-index:2!important}
+@media(max-width:560px){
+ .station-hero.station-hero-fixed .hub-scene-image{inset:0;width:100%;height:100%}
+}
