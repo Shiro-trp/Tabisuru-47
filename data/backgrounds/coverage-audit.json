@@ -290,6 +290,57 @@
       "coverageFamily": "island-landscape / island-town-and-coast / island-ferry-harbor",
       "rendererClass": "terrain-island",
       "behavior": "Separate island ridgelines and island ground treatment; coastal water remains layered independently."
-    }
+    },
+    "classificationCorrection": "completed",
+    "individualImageAssets": "not yet registered"
+  },
+  "classificationReview": {
+    "version": "rule-reviewed-v1",
+    "total": 600,
+    "confidence": "rule-reviewed-v1",
+    "method": "Source node type, city/municipality, prefecture, node identity and existing terrain tags; known metropolitan cores explicitly prioritized.",
+    "limitations": "Not a substitute for manual geographic verification. Exact local landmarks remain disabled until verified.",
+    "spotChecks": [
+      {
+        "id": "niitsu-sta",
+        "name": "新津駅",
+        "city": "新潟市秋葉区",
+        "scale": "small-to-medium",
+        "terrain": "inland-plain-or-basin",
+        "family": "regional-town-or-landscape"
+      },
+      {
+        "id": "nagaoka-sta",
+        "name": "長岡駅",
+        "city": "長岡市",
+        "scale": "medium",
+        "terrain": "inland-plain-or-basin",
+        "family": "regional-city-urban-fabric"
+      },
+      {
+        "id": "echigoyuzawa-sta",
+        "name": "越後湯沢駅",
+        "city": "湯沢町",
+        "scale": "small-to-medium",
+        "terrain": "mountain-valley-or-basin",
+        "family": "mountain-valley-settlement"
+      },
+      {
+        "id": "tokyo-sta",
+        "name": "東京駅",
+        "city": "千代田区",
+        "scale": "large",
+        "terrain": "inland-plain-or-basin",
+        "family": "major-city-urban-fabric"
+      },
+      {
+        "id": "shibuya-sta",
+        "name": "渋谷駅",
+        "city": "渋谷区",
+        "scale": "large",
+        "terrain": "inland-plain-or-basin",
+        "family": "major-city-urban-fabric"
+      }
+    ]
   }
 }
