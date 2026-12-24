@@ -2179,7 +2179,7 @@ function getHubLandmarkClass(station){
  const place=[station?.name,station?.city,station?.prefecture].filter(Boolean).join(" ");
  const rules=[
   ["landmark-tokyo-station",/東京駅|丸の内|八重洲|千代田区/],
-  ["landmark-tokyo-tower",/東京タワー|神谷町|赤羽橋|芝公園|御成門|港区/],
+  ["landmark-tokyo-tower",/東京タワー|神谷町|赤羽橋|芝公園|御成門|浜松町駅/],
   ["landmark-skytree",/東京スカイツリー|とうきょうスカイツリー|スカイツリー|押上|業平|墨田区/],
   ["landmark-kaminarimon",/雷門|浅草|浅草寺|台東区/],
   ["landmark-fuji",/富士山|富士市|富士駅|富士宮|河口湖|富士吉田|新富士/],
@@ -2241,6 +2241,7 @@ function getHubSceneIndex(station){
  const season=currentGameSeason(currentGameDate());
  const northern=/北海道|青森県|岩手県|秋田県|山形県|福島県|新潟県|富山県|石川県|福井県|長野県/.test(String(station?.prefecture||""));
  if(landmark==="landmark-fuji")return 0;
+ if(/宮島|厳島/.test(place))return 6;
  // 港・空港は市名由来のランドマークを引き継がず、施設の立地に合う景観を優先。
  if(type==="port"||type==="港")return /沖縄|宮古|石垣|与那国|久高|伊江|宮島|厳島|父島|隠岐|五島|対馬/.test(place)?6:11;
  if(type==="airport")return /那覇|宮古|石垣|与那国|奄美/.test(place)?6:/羽田|成田|中部|関西|伊丹|福岡|仙台/.test(place)?1:(season==="冬"&&northern?10:8);
@@ -2250,7 +2251,6 @@ function getHubSceneIndex(station){
  if(["landmark-hyogo","landmark-kumamoto","landmark-osaka","landmark-kanazawa","landmark-matsumoto","landmark-okayama"].includes(landmark))return 2;
  if(["landmark-kyoto","landmark-nara","landmark-shimane","landmark-ehime"].includes(landmark))return 5;
  if(["landmark-yokohama","landmark-kobe","landmark-yamaguchi","landmark-kagawa","landmark-tokushima"].includes(landmark))return 4;
- if(landmark==="landmark-hiroshima")return 6;
  if(landmark==="landmark-nagaoka")return 7;
  if(cls.includes("scenery-urban-large"))return 1;
  if(cls.includes("scenery-urban-medium")||cls.includes("scenery-urban-small"))return 7;

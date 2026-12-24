@@ -3751,3 +3751,8 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
  background-image:url("./assets/backgrounds/hub-coastal-lighthouse.webp");
  background-size:cover;background-position:center 54%;
 }
+
+/* Keep the illustration dominant; fade only the lower text area for legibility. */
+.station-hero.station-hero-fixed .station-overlay{
+ background:linear-gradient(180deg,transparent 0%,rgba(10,24,32,.05) 48%,rgba(10,24,32,.42) 100%)!important;
+}
