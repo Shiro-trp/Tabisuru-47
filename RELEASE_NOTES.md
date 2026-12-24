@@ -1,4 +1,8 @@
-# v1.3.29\n- Replace station scenery CSS shapes with deterministic, per-hub responsive SVG illustrations so the scene changes with each destination and scales consistently across devices.\n- Replace travel loading emoji with inline SVG icons for map, timetable, and transport.\n\n# v1.3.28
+# v1.3.29
+- Replace station scenery CSS shapes with deterministic, per-hub responsive SVG illustrations so the scene changes with each destination and scales consistently across devices.
+- Replace travel loading emoji with inline SVG icons for map, timetable, and transport.
+
+# v1.3.28
 - Restore station background card proportions to 300px desktop / 260px mobile minimum height.
 - Restore layered mountain silhouettes and foreground platform/track; remove the flattened fixed-height composition.
 
@@ -209,7 +213,20 @@
 
 ---
 
-# v1.2.8 — 2026-12-24\n\n拠点画面の背景に時間帯と地域別の名所モチーフを追加。\n\n- ゲーム内時刻に応じて朝・昼・夕方・夜の空色、光、星空を切り替え。\n- 東京タワー、富士山、京都の五重塔、大阪城、姫路城、厳島神社の大鳥居などをイメージしたシルエットを追加。\n- 北海道・新潟・長野・仙台・横浜・神戸・福岡などにも地域別の景観パターンを用意。\n- 既存の天候・季節・都市/地方/港/空港テーマは維持。\n- 背景はCSS描画で追加し、外部画像の読み込みやセーブデータ変更は不要。\n- 実機での表示確認は未実施。\n\n---\n\n# v1.2.7 — 2026-12-24
+# v1.2.8 — 2026-12-24
+
+拠点画面の背景に時間帯と地域別の名所モチーフを追加。
+
+- ゲーム内時刻に応じて朝・昼・夕方・夜の空色、光、星空を切り替え。
+- 東京タワー、富士山、京都の五重塔、大阪城、姫路城、厳島神社の大鳥居などをイメージしたシルエットを追加。
+- 北海道・新潟・長野・仙台・横浜・神戸・福岡などにも地域別の景観パターンを用意。
+- 既存の天候・季節・都市/地方/港/空港テーマは維持。
+- 背景はCSS描画で追加し、外部画像の読み込みやセーブデータ変更は不要。
+- 実機での表示確認は未実施。
+
+---
+
+# v1.2.7 — 2026-12-24
 
 新幹線以外の連結特急にも時刻整合ルールを適用。
 
