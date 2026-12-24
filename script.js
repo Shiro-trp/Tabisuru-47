@@ -1019,12 +1019,16 @@ function applyLanguage() {
 }
 
 function runWithTravelLoading(kind,label,task){
- const icons={map:"🗾",timetable:"🚉",transport:"🚆"};
+ const icons={
+  map:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="m5 12 12-6 14 6 12-6v30l-12 6-14-6-12 6z"/><path d="M17 6v30M31 12v30M9 15l5-2m17 3 5 2"/></svg>',
+  timetable:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="6" width="32" height="36" rx="5"/><path d="M15 14h18M15 22h18M15 30h8M30 29l4 4 7-9"/></svg>',
+  transport:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="33" rx="8"/><path d="M15 13h18v10H15zM15 30h.1M33 30h.1M15 42l5-5m13 5-5-5M5 44h38"/></svg>'
+ };
  const overlay=document.createElement("div");
  overlay.className="travel-loading-overlay";
  overlay.setAttribute("role","status");
  overlay.setAttribute("aria-live","polite");
- overlay.innerHTML='<div class="travel-loading-card"><div class="travel-loading-scene travel-loading-'+kind+'"><span class="travel-loading-icon">'+(icons[kind]||"🚆")+'</span><span class="travel-loading-track"></span></div><strong>'+escapeGameText(label)+'</strong><span class="travel-loading-dots"><i></i><i></i><i></i></span></div>';
+ overlay.innerHTML='<div class="travel-loading-card"><div class="travel-loading-scene travel-loading-'+kind+'"><span class="travel-loading-icon">'+(icons[kind]||icons.transport)+'</span><span class="travel-loading-track"></span></div><strong>'+escapeGameText(label)+'</strong><span class="travel-loading-dots"><i></i><i></i><i></i></span></div>';
  document.body.appendChild(overlay);
  const finish=()=>{overlay.classList.add("is-leaving");window.setTimeout(()=>overlay.remove(),180);};
  requestAnimationFrame(()=>window.setTimeout(()=>{
@@ -2144,6 +2148,43 @@ function getHubLandmarkClass(station){
  ];
  return (rules.find(([cls,re])=>re.test(place))||[])[0]||"";
 }
+function getHubScenerySvg(station){
+ const place=[station?.id,station?.name,station?.city,station?.prefecture].filter(Boolean).join("|");
+ const seed=place.split("").reduce((n,ch)=>(n*33+ch.charCodeAt(0))>>>0,5381);
+ const cls=getHubSceneryClass(station);
+ const urban=cls.includes("scenery-urban");
+ const variant=seed%4;
+ const skies=["#9fc5d5","#a8c5d0","#c4d2cc","#91b4c6"];
+ const sky=skies[seed%skies.length];
+ const sunX=860+(seed%180),sunY=72+(seed%45);
+ let scenery="";
+ if(urban){
+  const heights=Array.from({length:18},(_,i)=>70+((seed>>>((i%4)*5))+(i*37)+(variant*19))%145);
+  scenery='<path d="M0 265 Q170 225 330 260 T650 245 T950 255 T1200 235 V420 H0Z" fill="#718d8c"/>';
+  scenery+='<g fill="#536f7b">';
+  let x=-15;heights.forEach((h,i)=>{const w=42+(i%3)*9;scenery+='<rect x="'+x+'" y="'+(260-h)+'" width="'+w+'" height="'+(h+100)+'" rx="2"/><rect x="'+(x+9)+'" y="'+(270-h)+'" width="5" height="7" fill="#e5d6ad"/><rect x="'+(x+24)+'" y="'+(290-h)+'" width="5" height="7" fill="#e5d6ad"/>';x+=w+19;});scenery+='</g>';
+  scenery+='<path d="M0 330 Q240 300 470 325 T920 315 T1200 326 V420 H0Z" fill="#405e68"/>';
+  if(cls.includes("landmark-tokyo"))scenery+='<g stroke="#d9d5c3" stroke-width="8" fill="none"><path d="M1010 120 985 340m25-220 25 220M994 220h33M990 270h42M982 340h56"/><path d="M1003 130h14"/></g>';
+  if(cls.includes("landmark-nagaoka"))scenery+='<g fill="none" stroke="#f2d8a1" stroke-width="4"><circle cx="960" cy="112" r="48"/><circle cx="960" cy="112" r="22"/><circle cx="1060" cy="165" r="32"/><path d="M960 52v-22m0 164v-22m-60-60h-22m164 0h-22M918 70l-16-16m116 116-16-16m0-84 16-16m-116 116-16 16"/></g>';
+  if(cls.includes("landmark-matsumoto"))scenery+='<path d="M880 330v-90h25v-28h28v28h25v90z" fill="#eee9d8" stroke="#293f48" stroke-width="8"/><path d="M890 240h90l-18-20h-54z" fill="#293f48"/>';
+ }else if(cls.includes("scenery-rural-mountain")){
+  scenery='<path d="M0 300 130 155 220 245 390 65 555 250 720 110 910 260 1040 140 1200 290V420H0Z" fill="#91a994"/><path d="m0 340 190-120 155 95 205-155 190 155 180-115 280 125v100H0Z" fill="#668775"/><path d="M390 65 345 110l45-15 40 28zM720 110l-35 40 35-15 35 22z" fill="#e4e7dc"/>';
+ }else if(cls.includes("scenery-rural-rice")){
+  scenery='<path d="M0 250 Q240 210 460 255 T900 240 T1200 250V420H0Z" fill="#78976d"/><path d="M0 300 1200 265M0 345 1200 320M0 390 1200 375" stroke="#d4d39a" stroke-width="5" opacity=".8"/><path d="M0 260 1200 220M0 315 1200 285M0 365 1200 345" stroke="#557d54" stroke-width="3"/><path d="M0 230 Q200 205 380 230 T760 218 T1200 225" fill="none" stroke="#6c8d7a" stroke-width="26"/>';
+ }else if(cls.includes("scenery-rural-coast")){
+  scenery='<path d="M0 250 Q160 210 330 240 T650 230 T940 240 T1200 215V420H0Z" fill="#547e79"/><path d="M0 290 Q180 260 360 285 T720 278 T1200 265V420H0Z" fill="#4b9aa8"/><path d="M0 335 Q180 315 360 340 T720 330 T1200 320" fill="none" stroke="#d7e8df" stroke-width="8"/><path d="M760 240 860 170 940 225 1040 155 1200 225V260Z" fill="#7e9a7c"/>';
+ }else if(cls.includes("scenery-rural-basin")){
+  scenery='<path d="M0 280 180 155 350 255 510 120 690 260 850 145 1040 255 1200 165V420H0Z" fill="#90a993"/><path d="M0 315 Q220 280 430 315 T850 305 T1200 310V420H0Z" fill="#a0b58b"/><path d="M0 350 Q250 325 480 350 T930 340 T1200 350V420H0Z" fill="#718e68"/>';
+ }else if(cls.includes("scenery-rural-forest")){
+  scenery='<path d="M0 300 100 135 200 300 300 95 420 300 540 125 650 300 780 75 910 300 1020 120 1140 300 1200 230V420H0Z" fill="#58775f"/><path d="M0 330 120 180 235 330 360 160 485 330 620 180 760 330 900 155 1040 330 1160 185 1200 235V420H0Z" fill="#78936c"/>';
+ }else if(cls.includes("scenery-rural-field")){
+  scenery='<path d="M0 260 Q260 210 480 260 T900 250 T1200 245V420H0Z" fill="#8ba873"/><path d="M0 300 Q260 270 500 305 T950 290 T1200 300V420H0Z" fill="#a5b97c"/><path d="M0 345 1200 320M0 385 1200 365" stroke="#e1d8a2" stroke-width="5"/>';
+ }else{
+  scenery='<path d="M0 300 Q160 180 330 270 T650 250 T960 245 T1200 260V420H0Z" fill="#87a27d"/><path d="M0 335 Q250 280 470 330 T900 310 T1200 325V420H0Z" fill="#698b69"/>';
+ }
+ const timeTone='<rect width="1200" height="420" fill="url(#sceneShade)" opacity=".16"/>';
+ return '<svg class="station-scenery-svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+(urban?"街並み":cls.includes("coast")?"海辺":cls.includes("mountain")?"山間部":"田園・自然")+'の風景"><defs><linearGradient id="sceneSky" x2="0" y2="1"><stop stop-color="'+sky+'"/><stop offset="1" stop-color="#e4e4cf"/></linearGradient><linearGradient id="sceneShade" x2="0" y2="1"><stop stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#203b3c" stop-opacity=".42"/></linearGradient></defs><rect width="1200" height="420" fill="url(#sceneSky)"/><circle cx="'+sunX+'" cy="'+sunY+'" r="42" fill="#f7e4b7" opacity=".9"/>'+scenery+timeTone+'<path d="M0 365 1200 345V420H0Z" fill="#4a5551"/><path d="M0 374 1200 354" stroke="#c6c1a9" stroke-width="7"/><path d="M0 394 1200 374" stroke="#222d2c" stroke-width="12"/><path d="M0 402 1200 382" stroke="#8d9186" stroke-width="3"/></svg>';
+}
 function renderStationScreen(){
  const s=demoGame.station;
  if(recordCurrentEnvironmentEvents(s)){saveCurrentTrip();if(!tripInProgress)return;}
@@ -2153,7 +2194,7 @@ function renderStationScreen(){
  const hasTransportToday=!!currentNode&&getTimetableServicesForNode(currentNode.id).length>0;
  const weatherNode=currentNode||s;
  const hubWeatherArea=getWeatherAreaForNode(weatherNode),hubWeather=getWeatherForRegion(hubWeatherArea.key,gameDateKey(),demoGame.minutes,weatherNode),hubWeatherTheme="weather-"+hubWeather.condition;
-  showSubScreen('<div class="station-hero station-hero-fixed '+getHubSceneryClass(s)+' '+hubWeatherTheme+' '+getGameTimeOfDayClass()+' "><div class="station-scenery" aria-hidden="true"><div class="station-sun"></div><div class="station-ridge"></div><div class="station-platform"></div><div class="station-track"></div></div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><section class="station-name-weather" aria-label="現在の拠点"><span class="station-name-weather-prefecture">'+escapeGameText(s.prefecture)+'</span><div class="station-name-weather-main"><span class="station-name-weather-place"><strong>'+escapeGameText(s.name)+'</strong><small>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</small></span><button class="station-name-weather-forecast" id="open-national-weather-name" type="button" aria-label="天気マップを表示"><span>'+weatherConditionIcon(hubWeather.condition)+' '+weatherConditionLabel(hubWeather.condition,state.language==="en")+'</span><strong>'+hubWeather.temperature+'°C</strong><small>'+escapeGameText(hubWeatherArea.area)+'</small><em>'+(state.language==="en"?"▶ View weather":"▶ 天気マップを見る")+'</em></button></div><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></section></div></div>'+renderTransportDisruptionNotice(getCurrentNode(),true)+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+renderThemeStampNotice()+renderPlannedRoutePanel()+
+  showSubScreen('<div class="station-hero station-hero-fixed '+getHubSceneryClass(s)+' '+hubWeatherTheme+' '+getGameTimeOfDayClass()+' "><div class="station-scenery" aria-hidden="true">'+getHubScenerySvg(s)+'</div><div class="station-overlay"><span class="game-eyebrow">CURRENT LOCATION · '+escapeGameText(s.prefecture)+'</span><section class="station-name-weather" aria-label="現在の拠点"><span class="station-name-weather-prefecture">'+escapeGameText(s.prefecture)+'</span><div class="station-name-weather-main"><span class="station-name-weather-place"><strong>'+escapeGameText(s.name)+'</strong><small>'+escapeGameText(s.city)+' · '+escapeGameText(s.type)+'</small></span><button class="station-name-weather-forecast" id="open-national-weather-name" type="button" aria-label="天気マップを表示"><span>'+weatherConditionIcon(hubWeather.condition)+' '+weatherConditionLabel(hubWeather.condition,state.language==="en")+'</span><strong>'+hubWeather.temperature+'°C</strong><small>'+escapeGameText(hubWeatherArea.area)+'</small><em>'+(state.language==="en"?"▶ View weather":"▶ 天気マップを見る")+'</em></button></div><div class="station-time">'+gameIcon("clock",16)+' '+gameDateLabel()+' '+gameTime()+'</div></section></div></div>'+renderTransportDisruptionNotice(getCurrentNode(),true)+renderFlagTargetsPanel()+renderScoreAttackPanel()+renderStatusBar()+renderThemeStampNotice()+renderPlannedRoutePanel()+
  '<div class="station-primary-actions"><button class="game-main-button" id="open-boarding" '+(hasTransportToday?'':'disabled')+'>'+gameIcon("train",19)+' '+'公共交通機関に乗る'+'</button><button class="game-outline-button" id="open-timetable">時刻表</button>'+(state.mode==="flag"?"":'<button class="game-outline-button" id="open-transfer-guide">乗換案内</button>')+'</div>'+
  '<div class="game-action-grid"><button class="game-action-card" id="open-national-disruptions"><strong>全国の運行情報</strong><span>運休・遅延路線を確認</span></button><button class="game-action-card" id="open-passes"><strong>フリーパス</strong><span>乗り放題パスを購入・確認</span></button><button class="game-action-card" id="open-map">'+gameIcon("map",25)+'<strong>全国マップ</strong><span>路線と都市のつながり</span></button><button class="game-action-card game-primary-card" id="go-town">'+gameIcon("building",25)+'<strong>街へ行く</strong><span>'+escapeGameText(s.city)+'を観光する</span></button><button class="game-action-card" id="open-mission">'+gameIcon("target",25)+'<strong>旅の記録</strong><span>これまでの旅を確認</span></button><button class="game-action-card" id="open-stamp-rally">'+gameIcon("gift",25)+'<strong>スタンプラリー</strong><span>全国47都道府県のスタンプを集めよう</span></button><button class="game-action-card" id="open-rest">'+gameIcon("heart",25)+'<strong>休憩する</strong><span>拠点で時間を過ごす</span></button><button class="game-action-card" id="open-souvenir-collection">'+gameIcon("gift",25)+'<strong>お土産図鑑</strong><span>集めたお土産を確認</span></button><button class="game-action-card taxi-action-card" id="call-taxi">'+gameIcon("taxi",25)+'<strong>タクシーを呼ぶ</strong><span>50km圏内の拠点へ</span></button></div>');
  $("#stamp-notice-close")?.addEventListener("click",()=>$("#stamp-notice-overlay")?.remove());
