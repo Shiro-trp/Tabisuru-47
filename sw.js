@@ -1,4 +1,4 @@
-const CACHE_NAME = "tabisuru47-shell-v420";
+const CACHE_NAME = "tabisuru47-shell-v421";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -17,7 +17,10 @@ const APP_SHELL = [
   "./assets/icons/sinkansen.png",
   "./assets/icons/train.png",
   "./assets/backgrounds/hub-scenes-atlas.webp",
-  "./assets/backgrounds/hub-rural-valley.webp"
+  "./assets/backgrounds/hub-rural-valley.webp",
+  "./assets/backgrounds/hub-rice-fields.webp",
+  "./assets/backgrounds/hub-snowy-mountains.webp",
+  "./assets/backgrounds/hub-coastal-lighthouse.webp"
 ];
 
 self.addEventListener("install", event => {

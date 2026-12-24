@@ -2238,11 +2238,15 @@ function getHubSceneIndex(station){
  const landmark=getHubLandmarkClass({name:station?.name});
  const place=[station?.id,station?.name,station?.city,station?.prefecture].filter(Boolean).join(" ");
  const type=String(station?.type||"");
+ const season=currentGameSeason(currentGameDate());
+ const northern=/北海道|青森県|岩手県|秋田県|山形県|福島県|新潟県|富山県|石川県|福井県|長野県/.test(String(station?.prefecture||""));
  if(landmark==="landmark-fuji")return 0;
  // 港・空港は市名由来のランドマークを引き継がず、施設の立地に合う景観を優先。
- if(type==="port"||type==="港")return /宮島|厳島|久高|伊江|鳥居/.test(place)?6:4;
- if(type==="airport")return /那覇|宮古|石垣|与那国|奄美/.test(place)?6:cls.includes("scenery-urban-large")?1:8;
+ if(type==="port"||type==="港")return /沖縄|宮古|石垣|与那国|久高|伊江|宮島|厳島|父島|隠岐|五島|対馬/.test(place)?6:11;
+ if(type==="airport")return /那覇|宮古|石垣|与那国|奄美/.test(place)?6:/羽田|成田|中部|関西|伊丹|福岡|仙台/.test(place)?1:(season==="冬"&&northern?10:8);
+ if(landmark==="landmark-tokyo-station"||landmark==="landmark-skytree")return 1;
  if(landmark==="landmark-tokyo-tower")return 3;
+ if(landmark==="landmark-kaminarimon")return 5;
  if(["landmark-hyogo","landmark-kumamoto","landmark-osaka","landmark-kanazawa","landmark-matsumoto","landmark-okayama"].includes(landmark))return 2;
  if(["landmark-kyoto","landmark-nara","landmark-shimane","landmark-ehime"].includes(landmark))return 5;
  if(["landmark-yokohama","landmark-kobe","landmark-yamaguchi","landmark-kagawa","landmark-tokushima"].includes(landmark))return 4;
@@ -2250,9 +2254,9 @@ function getHubSceneIndex(station){
  if(landmark==="landmark-nagaoka")return 7;
  if(cls.includes("scenery-urban-large"))return 1;
  if(cls.includes("scenery-urban-medium")||cls.includes("scenery-urban-small"))return 7;
- if(cls.includes("terrain-coast"))return /宮島|厳島|瀬戸内/.test(place)?6:4;
- if(cls.includes("terrain-mountain"))return 8;
- if(cls.includes("terrain-plain"))return 8;
+ if(cls.includes("terrain-coast"))return /北海道|青森県|秋田県|山形県|新潟県|富山県|石川県|福井県|鳥取県|島根県|長崎県|鹿児島県/.test(place)?11:4;
+ if(cls.includes("terrain-mountain"))return season==="冬"&&northern?10:8;
+ if(cls.includes("terrain-plain"))return 9;
  return 8;
 }
 function getHubSceneryMarkup(station){

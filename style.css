@@ -3737,3 +3737,17 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
  background-image:url("./assets/backgrounds/hub-rural-valley.webp");
  background-size:cover;background-position:center 54%;
 }
+
+/* Additional painterly landscape plates: rice plains, snow mountains, and coast. */
+.station-hero.station-hero-fixed .hub-scene-image.scene-9{
+ background-image:url("./assets/backgrounds/hub-rice-fields.webp");
+ background-size:cover;background-position:center 58%;
+}
+.station-hero.station-hero-fixed .hub-scene-image.scene-10{
+ background-image:url("./assets/backgrounds/hub-snowy-mountains.webp");
+ background-size:cover;background-position:center 52%;
+}
+.station-hero.station-hero-fixed .hub-scene-image.scene-11{
+ background-image:url("./assets/backgrounds/hub-coastal-lighthouse.webp");
+ background-size:cover;background-position:center 54%;
+}
