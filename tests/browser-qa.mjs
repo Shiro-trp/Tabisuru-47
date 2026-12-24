@@ -141,7 +141,7 @@ async function runSession(browser, config) {
       await page.locator("#mode-next").click();
       await page.locator("#begin-trip").click();
       await page.locator(".station-hero").waitFor({ state: "visible", timeout: 30000 });
-      const station = (await page.locator("#open-national-weather-name .station-name-weather-place strong").innerText()).trim();
+      const station = (await page.locator(".station-name-weather-place strong").innerText()).trim();
       if (!station) throw new Error("拠点名が空です");
       sessionReport.initialStation = station;
     });
@@ -159,7 +159,7 @@ async function runSession(browser, config) {
       await page.locator("#resume-button").waitFor({ state: "visible", timeout: 15000 });
       await page.locator("#resume-button").click();
       await page.locator(".station-hero").waitFor({ state: "visible", timeout: 15000 });
-      const resumed = (await page.locator("#open-national-weather-name .station-name-weather-place strong").innerText()).trim();
+      const resumed = (await page.locator(".station-name-weather-place strong").innerText()).trim();
       if (resumed !== saved.station) throw new Error("保存地点と再開地点が一致しません");
     });
 
@@ -173,7 +173,7 @@ async function runSession(browser, config) {
     });
 
     await step("交通機関選択と移動", async () => {
-      const before = (await page.locator("#open-national-weather-name .station-name-weather-place strong").innerText()).trim();
+      const before = (await page.locator(".station-name-weather-place strong").innerText()).trim();
       await page.locator("#open-boarding").click();
       await page.locator("[data-transport-mode]").first().waitFor({ state: "visible", timeout: 15000 });
       const modes = await page.locator("[data-transport-mode]").evaluateAll(nodes => nodes.map(node => node.dataset.transportMode));
@@ -202,7 +202,7 @@ async function runSession(browser, config) {
           await candidate.click();
           await page.locator("#confirm-board").click();
           await page.locator(".station-hero").waitFor({ state: "visible", timeout: 30000 });
-          const after = (await page.locator("#open-national-weather-name .station-name-weather-place strong").innerText()).trim();
+          const after = (await page.locator(".station-name-weather-place strong").innerText()).trim();
           if (after && before && after !== before) {
             moved = true;
             sessionReport.transportMode = mode;
