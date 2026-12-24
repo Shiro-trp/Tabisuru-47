@@ -3825,19 +3825,45 @@ function getAvailableRouteGroups() {
  const current=getCurrentNode();if(!current)return [];
  const services=getTimetableServices();
  const groups=new Map();
- services.forEach(service=>{
-  if(serviceMode(service)==="taxi")return;
+ const ordered=services.filter(service=>serviceMode(service)!=="taxi"&&service.stops?.includes(current.id)).slice().sort((a,b)=>{
+  const ai=Math.max(0,a.stops.indexOf(current.id)),bi=Math.max(0,b.stops.indexOf(current.id));
+  return serviceIntervalMinutes(a,ai)-serviceIntervalMinutes(b,bi)||String(a.id).localeCompare(String(b.id),"ja");
+ });
+ ordered.forEach(service=>{
   const fromIndex=service.stops.indexOf(current.id);if(fromIndex<0||fromIndex>=service.stops.length-1)return;
   const route=transportRoutes.find(x=>x.id===service.routeId),name=route?.name||service.name,type=serviceMode(service),key=type+":"+name;
   if(!groups.has(key))groups.set(key,{id:key,name,type,directions:{out:[],back:[]}});
-  const direction=serviceDirection(service),serviceDayEnd=getTransportServiceDisplayEnd(current,services,service),first=getNextDeparture(service,fromIndex,demoGame.minutes,serviceDayEnd);if(!first)return;
-  const second=getNextDeparture(service,fromIndex,first.departure+1,serviceDayEnd);
-  [first,second].filter(Boolean).forEach(next=>{const maxIndex=getMaxServiceStopIndex(service,fromIndex,next.scheduledDeparture);if(maxIndex>fromIndex)groups.get(key).directions[direction].push({service,fromIndex,...next,maxIndex});});
+  const direction=serviceDirection(service),serviceDayEnd=getTransportServiceDisplayEnd(current,services,service);
+  const occupied=groups.get(key).directions[direction];
+  let cursor=demoGame.minutes;
+  for(let count=0;count<2;count++){
+   let next=getNextDeparture(service,fromIndex,cursor,serviceDayEnd);if(!next)break;
+   for(let attempt=0;attempt<20;attempt++){
+    const conflict=occupied.find(item=>Math.abs(item.departure-next.departure)<3);
+    if(!conflict)break;
+    cursor=conflict.departure+3;
+    next=getNextDeparture(service,fromIndex,cursor,serviceDayEnd);
+    if(!next)break;
+   }
+   if(!next)break;
+   const maxIndex=getMaxServiceStopIndex(service,fromIndex,next.departure);
+   if(maxIndex>fromIndex)occupied.push({service,fromIndex,...next,maxIndex});
+   cursor=next.departure+1;
+  }
  });
  return [...groups.values()].map(group=>{
-  for(const d of ["out","back"]){const seen=new Set();group.directions[d]=group.directions[d].filter(x=>{const k=x.departure+":"+x.service.id;if(seen.has(k))return false;seen.add(k);return true;}).sort((a,b)=>a.departure-b.departure).slice(0,2);}return group;
- }).filter(g=>g.directions.out.length||g.directions.back.length).sort((a,b)=>{
-  const at=Math.min(...["out","back"].flatMap(d=>a.directions[d].map(x=>x.departure))),bt=Math.min(...["out","back"].flatMap(d=>b.directions[d].map(x=>x.departure)));return at-bt;
+  for(const direction of ["out","back"]){
+   const seen=new Set();
+   group.directions[direction]=group.directions[direction].filter(item=>{
+    const key=item.departure+":"+item.service.id;
+    if(seen.has(key))return false;seen.add(key);return true;
+   }).sort((a,b)=>a.departure-b.departure).slice(0,2);
+  }
+  return group;
+ }).filter(group=>group.directions.out.length||group.directions.back.length).sort((a,b)=>{
+  const at=Math.min(...["out","back"].flatMap(direction=>a.directions[direction].map(item=>item.departure)));
+  const bt=Math.min(...["out","back"].flatMap(direction=>b.directions[direction].map(item=>item.departure)));
+  return at-bt;
  });
 }
 function journeyStopNames(journey) {
