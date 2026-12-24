@@ -479,3 +479,9 @@ https://shiro-trp.github.io/Tabisuru-47/
 - Fixed a ReferenceError in the boarding screen empty-state message: it referenced the removed `allServices` variable after the station-local service optimization.
 - The train-service closing check now receives the already available station-local service list, keeping the optimized lookup and avoiding an unnecessary full-network scan.
 - Bumped app asset URLs and service-worker shell cache; save data and timetables are unchanged.
+
+
+# v1.3.24 — urban background restoration
+- Restored the taller, continuous metropolitan skyline composition used before v1.3.19.
+- Reduced the foreground ridge to a narrow strip and confined platform/rail graphics to the bottom edge, preventing the city buildings from visually merging with the track.
+- Other regional scenery, timetables, and saved travel data are unchanged.
