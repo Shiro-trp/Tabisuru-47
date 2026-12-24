@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "policy": "Landmarks are part of the place-specific landscape composition, not floating stickers. Prefer accurate silhouettes and correct local context. Do not reuse a landmark for an unrelated city.",
+  "entries": [
+    {
+      "id": "bandai-bridge",
+      "name": "萬代橋",
+      "prefecture": "新潟県",
+      "city": "新潟市",
+      "category": "bridge",
+      "backgrounds": [
+        "niigata"
+      ],
+      "priority": "primary",
+      "notes": "信濃川と市街地の関係が分かる構図に組み込む。"
+    },
+    {
+      "id": "shinano-river-niigata",
+      "name": "信濃川",
+      "prefecture": "新潟県",
+      "city": "新潟市",
+      "category": "river",
+      "backgrounds": [
+        "niigata"
+      ],
+      "priority": "landscape",
+      "notes": "橋と河川敷を含む水辺の広がりとして表現。"
+    },
+    {
+      "id": "shinano-river-nagaoka",
+      "name": "信濃川",
+      "prefecture": "新潟県",
+      "city": "長岡市",
+      "category": "river",
+      "backgrounds": [
+        "nagaoka"
+      ],
+      "priority": "landscape",
+      "notes": "新潟市の萬代橋景観とは異なる、長岡の平野・市街地との関係で表現。"
+    },
+    {
+      "id": "echigo-hills",
+      "name": "東山方面の山並み",
+      "prefecture": "新潟県",
+      "city": "長岡市",
+      "category": "mountain-range",
+      "backgrounds": [
+        "nagaoka"
+      ],
+      "priority": "background",
+      "notes": "市街地の背後に遠景として配置。"
+    },
+    {
+      "id": "tokyo-station-marunouchi",
+      "name": "東京駅丸の内駅舎",
+      "prefecture": "東京都",
+      "city": "千代田区",
+      "category": "historic-station-building",
+      "backgrounds": [
+        "tokyo"
+      ],
+      "priority": "primary",
+      "notes": "東京駅周辺の都市景観の中に自然に組み込む。他地域では流用しない。"
+    }
+  ]
+}
