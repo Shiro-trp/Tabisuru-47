@@ -4674,3 +4674,65 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
  opacity:.96!important;
  filter:drop-shadow(0 3px 2px rgba(10,25,28,.28));
 }
+
+
+/* v1.3.42 — restore illustrated scenery for every ordinary hub.
+   Generic polygon skylines are removed; the location-appropriate raster scene is the
+   actual landscape. Exact-hub landmark silhouettes remain layered above it. */
+.station-hero.station-hero-fixed .hub-scene-image{
+ background-color:#526b68!important;
+ background-repeat:no-repeat!important;
+ background-position:center!important;
+ background-size:cover!important;
+ filter:saturate(1.14) contrast(1.12) brightness(1.01)!important;
+}
+.station-hero.station-hero-fixed:not([class*="local-scene-"]) .hub-scene-image::before{
+ content:none!important;
+ display:none!important;
+}
+.station-hero.station-hero-fixed .hub-scene-image.scene-0,
+.station-hero.station-hero-fixed .hub-scene-image.scene-1,
+.station-hero.station-hero-fixed .hub-scene-image.scene-2,
+.station-hero.station-hero-fixed .hub-scene-image.scene-3,
+.station-hero.station-hero-fixed .hub-scene-image.scene-4,
+.station-hero.station-hero-fixed .hub-scene-image.scene-5,
+.station-hero.station-hero-fixed .hub-scene-image.scene-6,
+.station-hero.station-hero-fixed .hub-scene-image.scene-7{
+ background-image:url("./assets/backgrounds/hub-scenes-atlas.webp")!important;
+ background-size:400% 200%!important;
+}
+.station-hero.station-hero-fixed .hub-scene-image.scene-0{background-position:0% 0%!important}
+.station-hero.station-hero-fixed .hub-scene-image.scene-1{background-position:33.3333% 0%!important}
+.station-hero.station-hero-fixed .hub-scene-image.scene-2{background-position:66.6667% 0%!important}
+.station-hero.station-hero-fixed .hub-scene-image.scene-3{background-position:100% 0%!important}
+.station-hero.station-hero-fixed .hub-scene-image.scene-4{background-position:0% 100%!important}
+.station-hero.station-hero-fixed .hub-scene-image.scene-5{background-position:33.3333% 100%!important}
+.station-hero.station-hero-fixed .hub-scene-image.scene-6{background-position:66.6667% 100%!important}
+.station-hero.station-hero-fixed .hub-scene-image.scene-7{background-position:100% 100%!important}
+.station-hero.station-hero-fixed .hub-scene-image.scene-8{
+ background-image:url("./assets/backgrounds/hub-rural-valley.webp")!important;
+ background-size:cover!important;background-position:center 54%!important;
+}
+.station-hero.station-hero-fixed .hub-scene-image.scene-9{
+ background-image:url("./assets/backgrounds/hub-rice-fields.webp")!important;
+ background-size:cover!important;background-position:center 58%!important;
+}
+.station-hero.station-hero-fixed .hub-scene-image.scene-10{
+ background-image:url("./assets/backgrounds/hub-snowy-mountains.webp")!important;
+ background-size:cover!important;background-position:center 52%!important;
+}
+.station-hero.station-hero-fixed .hub-scene-image.scene-11{
+ background-image:url("./assets/backgrounds/hub-coastal-lighthouse.webp")!important;
+ background-size:cover!important;background-position:center 54%!important;
+}
+/* Keep seasonal atmosphere, but do not wash out the underlying landscape. */
+.station-hero.station-hero-fixed .hub-scene-image.season-春{filter:saturate(1.18) contrast(1.10) brightness(1.04)!important}
+.station-hero.station-hero-fixed .hub-scene-image.season-夏{filter:saturate(1.24) contrast(1.12) brightness(1.03)!important}
+.station-hero.station-hero-fixed .hub-scene-image.season-秋{filter:saturate(1.20) contrast(1.12) sepia(.08) brightness(1.00)!important}
+.station-hero.station-hero-fixed .hub-scene-image.season-冬{filter:saturate(.92) contrast(1.15) brightness(1.03)!important}
+.station-hero.station-hero-fixed .hub-scene-image.time-night::after{
+ background:linear-gradient(180deg,rgba(7,20,43,.38),rgba(13,28,49,.48))!important;
+}
+.station-hero.station-hero-fixed .hub-scene-image.time-dusk::after{
+ background:linear-gradient(115deg,rgba(224,120,83,.20),rgba(54,35,54,.18))!important;
+}
