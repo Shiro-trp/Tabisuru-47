@@ -2098,7 +2098,7 @@ function getHubSceneryClass(station){
  const type=String(station?.type||"").toLowerCase();
  if(type==="空港"||type==="airport"||/空港/.test(place))return "scenery-airport";
  if(type==="港"||type==="port"||/フェリーターミナル|埠頭|ふ頭|漁港|マリーナ/.test(place))return "scenery-port";
- if(/港町|海辺の町|漁師町|海沿いの町/.test(place))return "scenery-port-town";
+ if(/港町|海辺の町|漁師町|海沿いの町|小樽|函館|釧路|室蘭|苫小牧|青森|八戸|酒田|新潟|横浜|横須賀|清水|焼津|鳥羽|尾鷲|舞鶴|境港|尾道|呉|下関|門司|博多港|長崎|佐世保|別府|鹿児島港|那覇港|石垣港|宮古島/.test(place))return "scenery-port-town";
  if(/港|海岸|岬|海水浴場|湾/.test(place))return "scenery-rural-coast";
  if(/山間|山岳|山頂|山麓|高原|峠|渓谷|中津川|恵那|馬籠|温泉|白馬|妙高|魚沼|十日町|飯山|高山|飛騨|奥飛騨|箱根|日光|那須|軽井沢|富良野|美瑛|阿蘇|霧島|高千穂|由布|白川|湯沢|津南/.test(place))return "scenery-rural-mountain";
  if(/田園|水田|庄内|酒田|鶴岡|大潟|佐賀平野|越後平野|米どころ|長岡|三条|燕|新潟県|秋田県/.test(place))return "scenery-rural-rice";
