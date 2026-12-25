@@ -2243,6 +2243,16 @@ const HUB_LOCAL_SCENES={
  "takamatsu-sta":{className:"local-scene-takamatsu",label:"高松城と玉藻公園"}
 };
 const HUB_LOCAL_LANDMARK_TYPES={
+ "hirosaki-sta":"castle-hirosaki",
+ "nagano-sta":"zenkoji-temple",
+ "takayama-sta":"takayama-oldtown",
+ "kyoto-sta":"kyoto-pagoda",
+ "uji-sta":"byodoin",
+ "kobe-sta":"kobe-port-tower",
+ "onomichi-sta":"onomichi-slope",
+ "kagoshima-chuo-sta":"sakurajima",
+ "toyama-sta":"toyama-castle",
+ "takaoka-sta":"takaoka-buddha",
  "sapporo-sta":"sapporo-tv-tower",
  "aomori-sta":"bridge-aomori",
  "iwate-morioka-sta":"mountain",
@@ -2458,6 +2468,24 @@ function getHubBackgroundGroup(station){
  if(scenery.includes("terrain-plain"))return "rice-country";
  return "rural";
 }
+function getHubLandmarkPalette(type,isNight=false){
+ const t=String(type||"");
+ const palettes=[
+  [/^castle-shuri$/,{fill:"#b95f4f",accent:"#e1b37d",night:"#87564f",nightAccent:"#c79b75"}],
+  [/^castle-|^matsue-castle$|^takamatsu-(?:moat|castle)$/,{fill:"#d7d2c2",accent:"#4b5558",night:"#8e9b9c",nightAccent:"#394b55"}],
+  [/^tokyo-tower$|^sapporo-tv-tower$|^kobe-port-tower$/,{fill:"#c96d48",accent:"#efc18b",night:"#985e4d",nightAccent:"#d4a67c"}],
+  [/^tokyo-skytree$/,{fill:"#a9c3c6",accent:"#e0e8e4",night:"#718e99",nightAccent:"#b5c7c7"}],
+  [/temple|shrine|pagoda|byodoin|todaiji|nikko|izumo|yamadera|naritasan/,{fill:"#765c48",accent:"#bd9563",night:"#554e4b",nightAccent:"#a88a68"}],
+  [/tower|yokohama-landmark-tower/,{fill:"#d0d0c3",accent:"#b9654f",night:"#89999a",nightAccent:"#a96857"}],
+  [/bridge/,{fill:"#b9c5bd",accent:"#718e91",night:"#778f94",nightAccent:"#9cb3b2"}],
+  [/mountain|fuji|volcano|sakurajima|cliffs|gorge|islands|sandbar|dunes/,{fill:"#647f78",accent:"#d0d9ce",night:"#536b70",nightAccent:"#aab9b8"}],
+  [/oldtown|canal|station|port|coast|garden/,{fill:"#8b7862",accent:"#c3ad8c",night:"#625f5a",nightAccent:"#a99b83"}],
+  [/buddha/,{fill:"#9a9a8d",accent:"#d0c6ad",night:"#747f80",nightAccent:"#b2b7ae"}]
+ ];
+ const match=palettes.find(([re])=>re.test(t));
+ const p=match?.[1]||{fill:"#71888a",accent:"#c5d4cf",night:"#586e73",nightAccent:"#a8b8b6"};
+ return isNight?{fill:p.night,accent:p.nightAccent}:{fill:p.fill,accent:p.accent};
+}
 function getHubLandmarkArtwork(type,fill,accent){
  const shapes={
   tower:'<path d="M76 14 Q90 22 88 38 L98 48 L91 55 L87 178 L62 178 L58 55 L50 48 L62 38 Q61 22 76 14Z"/><path d="M55 65 Q76 57 94 65 L96 76 Q76 69 54 76Z" fill="'+accent+'"/><path d="M59 98 Q76 90 91 98 L92 108 Q76 101 58 108Z" fill="'+accent+'"/>',
@@ -2527,6 +2555,16 @@ function getHubLandmarkArtwork(type,fill,accent){
   "tokyo-tower":'<path d="M70 176 L83 46 L97 46 L110 176Z"/><path d="M77 46 L84 27 H96 L103 46Z M84 27 L88 8 H92 L96 27Z" fill="'+accent+'"/><path d="M79 70 H101 M76 98 H104 M73 128 H107" stroke="'+accent+'" stroke-width="5"/><path d="M64 176 H116" stroke="'+fill+'" stroke-width="5"/>',
   "tokyo-station-building":'<g><path d="M0 176 V112 H92 V176Z"/><path d="M-6 112 Q46 88 98 112 L92 122 H0Z" fill="'+accent+'"/><path d="M12 132 H28 V160 H12Z M38 132 H54 V160 H38Z M64 132 H80 V160 H64Z" fill="'+accent+'"/></g>',
   "tokyo-skytree":'<g><path d="M82 176 L88 55 L92 55 L98 176Z"/><path d="M86 55 L88 34 H92 L94 55Z M88 34 L89 12 H91 L92 34Z" fill="'+accent+'"/><path d="M77 83 H103 L100 91 H80Z M79 112 H101 L99 120 H81Z M82 145 H98 L97 152 H83Z" fill="'+accent+'"/><path d="M64 176 H116" stroke="'+accent+'" stroke-width="5"/>',
+  "castle-hirosaki":'<path d="M28 176 V118 H152 V176Z"/><path d="M38 118 Q90 88 142 118 L132 128 H48Z M54 92 Q90 65 126 92 L116 102 H64Z M70 68 Q90 48 110 68 L102 78 H78Z" fill="'+accent+'"/><path d="M80 136 H100 V176 H80Z"/>',
+  "zenkoji-temple":'<path d="M20 176 V104 H160 V176Z"/><path d="M8 104 Q90 55 172 104 L158 116 Q90 79 22 116Z M38 78 Q90 38 142 78 L130 90 H50Z"/><path d="M62 78 V176 M118 78 V176" stroke="'+accent+'" stroke-width="5"/>',
+  "takayama-oldtown":'<path d="M8 176 V100 H58 V176 M64 176 V80 H116 V176 M122 176 V108 H172 V176Z"/><path d="M2 100 L33 76 L64 100 M58 80 L90 53 L122 80 M116 108 L147 84 L178 108" fill="none" stroke="'+accent+'" stroke-width="8"/><path d="M18 122 H48 M74 104 H106 M132 130 H162" stroke="'+accent+'" stroke-width="4"/>',
+  "kyoto-pagoda":'<path d="M48 176 V144 H132 V176Z M55 139 H125 L139 128 Q90 103 41 128Z M61 111 H119 L132 100 Q90 78 48 100Z M68 83 H112 L124 73 Q90 54 56 73Z"/><path d="M76 54 L86 25 H94 L104 54 M84 25 V10" fill="none" stroke="'+accent+'" stroke-width="6"/>',
+  "byodoin":'<path d="M10 145 H170 V176 H10Z"/><path d="M28 145 V102 H52 V145 M128 145 V102 H152 V145"/><path d="M0 102 Q45 72 90 102 Q135 72 180 102 L168 112 Q135 90 90 118 Q45 90 12 112Z" fill="'+accent+'"/><path d="M78 96 L90 70 L102 96 M90 70 V46" fill="none" stroke="'+accent+'" stroke-width="6"/>',
+  "kobe-port-tower":'<path d="M70 176 L78 54 H102 L110 176Z"/><path d="M74 54 H106 V68 H74Z M78 88 H102 V100 H78Z M82 122 H98 V134 H82Z" fill="'+accent+'"/><path d="M56 176 V112 H70 V176 M110 176 V112 H124 V176" fill="'+fill+'"/>',
+  "onomichi-slope":'<path d="M0 176 L0 130 L38 112 L65 128 L92 82 L118 99 L146 58 L180 78 V176Z"/><path d="M20 130 V108 H52 V130 M76 108 V82 H108 V108 M128 78 V52 H160 V78" fill="'+accent+'"/><path d="M0 151 L180 98" stroke="'+fill+'" stroke-width="5"/>',
+  "sakurajima":'<path d="M0 176 Q28 130 56 120 Q82 60 106 96 Q130 112 150 130 Q165 138 180 176Z"/><path d="M65 108 Q82 70 106 96 L118 115 Q97 104 85 119Z" fill="'+accent+'"/><path d="M90 82 Q82 62 98 42 Q108 62 120 72" fill="none" stroke="'+accent+'" stroke-width="7" opacity=".7"/>',
+  "toyama-castle":'<path d="M28 176 V122 H152 V176Z"/><path d="M38 122 Q90 92 142 122 L132 132 H48Z M54 96 Q90 70 126 96 L116 106 H64Z M68 72 Q90 52 112 72 L104 82 H76Z" fill="'+accent+'"/><path d="M0 154 Q90 145 180 154" fill="none" stroke="'+accent+'" stroke-width="5"/>',
+  "takaoka-buddha":'<path d="M86 40 Q112 40 116 70 Q119 91 102 103 Q125 112 130 142 L145 176 H27 L42 142 Q46 112 69 103 Q52 91 56 70 Q60 40 86 40Z"/><path d="M71 78 Q86 70 101 78 M68 116 Q86 108 104 116" fill="none" stroke="'+accent+'" stroke-width="5" stroke-linecap="round"/>',
   "tokyo-station-tower":'<g><path d="M0 176 V112 H92 V176Z"/><path d="M-6 112 Q46 88 98 112 L92 122 H0Z" fill="'+accent+'"/><path d="M12 132 H28 V160 H12Z M38 132 H54 V160 H38Z M64 132 H80 V160 H64Z" fill="'+accent+'" opacity=".65"/><path d="M126 176 L136 45 L151 45 L162 176Z"/><path d="M132 45 L140 27 H147 L156 45Z M140 27 L143 8 H145 L150 27Z" fill="'+accent+'"/><path d="M134 70 H158 M132 98 H160 M130 128 H162" stroke="'+accent+'" stroke-width="5"/></g>',
  };
  const baseType=String(type||"").split("-")[0];
@@ -2680,7 +2718,8 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
    const x=isFar?(isMountain?390:680):(localLandmarkType.startsWith("bridge-")?540:660);
    const baseY=isFar?(isMountain?326:310):392;
    const y=baseY-176*scale;
-   const artwork='<g data-landmark-overlay="'+escapeGameText(localLandmarkType)+'" data-landmark-depth="'+landmarkDepth+'"><ellipse cx="'+(x+90*scale)+'" cy="'+(baseY+2)+'" rx="'+(94*scale)+'" ry="'+(5*scale)+'" fill="#263d3d" opacity="'+(isFar?".10":".22")+'"/><g transform="translate('+x+' '+y+') scale('+scale+')" fill="#596f70" stroke="#435b5e" stroke-width="1.5" stroke-linejoin="round" opacity="'+(isFar?".82":".96")+'">'+getHubLandmarkArtwork(localLandmarkType,"#71888a","#c5d4cf")+'</g></g>';
+   const landmarkPalette=getHubLandmarkPalette(localLandmarkType,/night|深夜|夜/.test(time));
+   const artwork='<g data-landmark-overlay="'+escapeGameText(localLandmarkType)+'" data-landmark-depth="'+landmarkDepth+'"><ellipse cx="'+(x+90*scale)+'" cy="'+(baseY+2)+'" rx="'+(94*scale)+'" ry="'+(5*scale)+'" fill="#263d3d" opacity="'+(isFar?".10":".22")+'"/><g transform="translate('+x+' '+y+') scale('+scale+')" fill="'+landmarkPalette.fill+'" stroke="'+landmarkPalette.fill+'" stroke-width="1.5" stroke-linejoin="round" opacity="'+(isFar?".82":".96")+'">'+getHubLandmarkArtwork(localLandmarkType,landmarkPalette.fill,landmarkPalette.accent)+'</g></g>';
    if(isFar)landmarkFarMarkup=artwork;else landmarkNearMarkup=artwork;
   }
   const landmarkLayerMarkup=(markup,depth)=>markup?'<svg class="hub-illustration-landmark-layer landmark-'+depth+'" data-landmark-layer="'+depth+'" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+markup+'</svg>':"";
