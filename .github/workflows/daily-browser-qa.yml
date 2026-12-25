@@ -67,7 +67,7 @@ jobs:
           BASE_URL: http://127.0.0.1:4173
 
       - name: Run all-mode interactive feature coverage
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' || startsWith(github.head_ref, 'qa/')
         run: node tests/full-coverage-qa.mjs
         env:
           BASE_URL: http://127.0.0.1:4173
