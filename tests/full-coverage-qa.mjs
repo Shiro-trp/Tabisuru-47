@@ -255,6 +255,19 @@ async function currentScreenSignature(page) {
   return JSON.stringify(snapshot);
 }
 
+
+async function navigationFingerprint(page) {
+  return page.evaluate(() => {
+    const root = document.querySelector("#sub-content");
+    if (!root) return "";
+    const title = root.querySelector("h1,h2,.game-topbar h1")?.textContent?.trim() || "";
+    const buttons = Array.from(root.querySelectorAll("button"))
+      .filter(node => node.getClientRects().length)
+      .map(node => [node.id || "", (node.innerText || node.getAttribute("aria-label") || "").replace(/\\s+/g, " ").trim(), !!node.disabled]);
+    return JSON.stringify({ title, buttons });
+  });
+}
+
 async function playUntilTerminal(page, mode, deadline = Date.now() + PLAYTHROUGH_TIMEOUT_MS) {
   const actions = [];
   let stalled = 0;
@@ -525,13 +538,14 @@ async function playUntilTerminal(page, mode, deadline = Date.now() + PLAYTHROUGH
         }
       }
       if (await page.locator("#game-back").isVisible().catch(() => false)) {
-        const beforeBack = await currentScreenSignature(page);
+        const beforeBack = await navigationFingerprint(page);
+        const beforeScreen = await currentScreenSignature(page);
         await clickAndSettle(page.locator("#game-back"), page);
-        const afterBack = await currentScreenSignature(page);
+        const afterBack = await navigationFingerprint(page);
         const backStillVisible = await page.locator("#game-back").isVisible().catch(() => false);
         if (afterBack === beforeBack && backStillVisible) {
-          const screen = JSON.parse(afterBack);
-          actions.push("game-back-no-change:" + safeLabel(screen.title));
+          const screen = JSON.parse(beforeScreen);
+          actions.push("game-back-no-change:" + safeLabel(screen.title) + ":" + afterBack.slice(0, 500));
           stalled++;
           if (stalled >= 3) {
             const screenshot = path.join(RESULTS, mode + "-playthrough-stalled.png");
