@@ -2646,7 +2646,7 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
    ?'<svg class="hub-illustration-overlay" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+ruralOverlay+'</svg>'
    :"";
   const landmarkLayerOverlays=landmarkLayerMarkup(landmarkFarMarkup,"far")+landmarkLayerMarkup(landmarkNearMarkup,"near");
-  const stationTrackOverlay=String(station?.type||"")==="station"?'<div class="hub-illustration-rail" aria-hidden="true"></div>':"";
+  const stationTrackOverlay=String(station?.type||"")==="station"?'<div class="hub-illustration-rail" aria-hidden="true"><span class="rail-platform-edge"></span><span class="rail-bed"></span><span class="rail-sleepers"></span><span class="rail-lines"></span></div>':"";
   return '<div class="hub-scene-image hub-scene-illustrated season-'+season+' '+time+'" data-weather="'+escapeGameText(weather)+'" data-hub-id="'+escapeGameText(hubId)+'" data-art-family="'+escapeGameText(illustrationFamily)+'" data-rural-variant="'+(ruralVariant>=0?String(ruralVariant):"")+'" data-landmark-type="'+escapeGameText(localLandmarkType)+'" data-landmark-depth="'+escapeGameText(landmarkDepth)+'" data-background-asset="'+escapeGameText(illustrationAsset)+'" role="img" aria-label="'+escapeGameText(label)+'の風景" style="--hub-art:url('+illustrationAsset+');--hub-focus-x:'+focusX+'%;--hub-focus-y:'+focusY+'%"><div class="hub-illustration-art"></div>'+illustrationOverlay+landmarkLayerOverlays+portGroundOverlay+'<div class="hub-illustration-atmosphere" aria-hidden="true"></div><div class="hub-illustration-weather" aria-hidden="true"></div>'+stationTrackOverlay+'</div>';
  }
  const isAirport=hubType==="airport"||hubType.includes("空港")||group==="airport",isStation=hubType==="station";
