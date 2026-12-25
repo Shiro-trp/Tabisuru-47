@@ -2254,7 +2254,9 @@ const HUB_LOCAL_LANDMARK_TYPES={
  "kusatsu-area":"kusatsu-yubatake",
  "kawagoe-sta":"kawagoe-bell",
  "narita-sta":"naritasan-temple",
- "tokyo-sta":"tokyo-station-tower",
+ "tokyo-sta":"tokyo-station-building",
+ "asakusa-sta":"tokyo-skytree",
+ "hamamatsucho-sta":"tokyo-tower",
  "kamakura-sta":"buddha",
  "niigata-sta":"bridge-bandai",
  "nagaoka-sta":"shinano-river-hills",
@@ -2511,6 +2513,8 @@ function getHubLandmarkArtwork(type,fill,accent){
   "hiroshima-dome":'<path d="M22 176 V110 H158 V176Z"/><path d="M40 110 V75 H140 V110 M55 75 V52 H125 V75" fill="none" stroke="'+fill+'" stroke-width="7"/><path d="M76 52 Q90 26 104 52 L100 75 H80Z" fill="'+accent+'"/><path d="M12 176 H168" stroke="'+accent+'" stroke-width="5"/>',
   "takamatsu-castle":'<path d="M24 176 V112 H156 V176Z"/><path d="M38 112 Q90 82 142 112 L132 122 H48Z M54 88 Q90 60 126 88 L118 98 H62Z M70 64 Q90 46 110 64 L102 74 H78Z" fill="'+accent+'"/><path d="M0 154 Q90 144 180 154" fill="none" stroke="'+accent+'" stroke-width="6"/>',
   "tokyo-tower":'<path d="M70 176 L83 46 L97 46 L110 176Z"/><path d="M77 46 L84 27 H96 L103 46Z M84 27 L88 8 H92 L96 27Z" fill="'+accent+'"/><path d="M79 70 H101 M76 98 H104 M73 128 H107" stroke="'+accent+'" stroke-width="5"/><path d="M64 176 H116" stroke="'+fill+'" stroke-width="5"/>',
+  "tokyo-station-building":'<g><path d="M0 176 V112 H92 V176Z"/><path d="M-6 112 Q46 88 98 112 L92 122 H0Z" fill="'+accent+'"/><path d="M12 132 H28 V160 H12Z M38 132 H54 V160 H38Z M64 132 H80 V160 H64Z" fill="'+accent+'"/></g>',
+  "tokyo-skytree":'<g><path d="M82 176 L88 55 L92 55 L98 176Z"/><path d="M86 55 L88 34 H92 L94 55Z M88 34 L89 12 H91 L92 34Z" fill="'+accent+'"/><path d="M77 83 H103 L100 91 H80Z M79 112 H101 L99 120 H81Z M82 145 H98 L97 152 H83Z" fill="'+accent+'"/><path d="M64 176 H116" stroke="'+accent+'" stroke-width="5"/>',
   "tokyo-station-tower":'<g><path d="M0 176 V112 H92 V176Z"/><path d="M-6 112 Q46 88 98 112 L92 122 H0Z" fill="'+accent+'"/><path d="M12 132 H28 V160 H12Z M38 132 H54 V160 H38Z M64 132 H80 V160 H64Z" fill="'+accent+'" opacity=".65"/><path d="M126 176 L136 45 L151 45 L162 176Z"/><path d="M132 45 L140 27 H147 L156 45Z M140 27 L143 8 H145 L150 27Z" fill="'+accent+'"/><path d="M134 70 H158 M132 98 H160 M130 128 H162" stroke="'+accent+'" stroke-width="5"/></g>',
  };
  const baseType=String(type||"").split("-")[0];
