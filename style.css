@@ -3031,3 +3031,11 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 @media(max-width:560px){
   .station-hero.station-hero-fixed .hub-scene-illustrated .hub-illustration-rail{height:29%!important}
 }
+
+
+/* The explicit rail elements replace the legacy pseudo-element rails;
+   keep one visible pair of rails instead of drawing duplicate parallel lines. */
+.station-hero.station-hero-fixed .hub-scene-illustrated .hub-illustration-rail::before,
+.station-hero.station-hero-fixed .hub-scene-illustrated .hub-illustration-rail::after{
+  content:none!important;display:none!important;
+}
