@@ -2986,3 +2986,48 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
   .hub-scene-illustrated .hub-illustration-weather,
   .hub-scene-illustrated .hub-illustration-weather::after{animation:none!important}
 }
+
+
+/* 2026-12-25: fit the complete illustrated scene into the hub banner.
+   Keep the 3:1 artwork undistorted; use the surrounding sky tone as letterbox fill. */
+.station-hero.station-hero-fixed .hub-scene-illustrated .hub-illustration-art{
+  transform:none!important;
+  background-size:100% auto,cover!important;
+  background-position:center bottom,center!important;
+  background-repeat:no-repeat!important;
+  background-image:var(--hub-art),linear-gradient(180deg,#b9cbd0 0%,#d9d8ca 100%)!important;
+}
+.station-hero.station-hero-fixed .hub-scene-illustrated .hub-illustration-overlay,
+.station-hero.station-hero-fixed .hub-scene-illustrated .hub-illustration-port-ground{
+  transform:none!important;
+}
+.station-hero.station-hero-fixed .hub-scene-illustrated .hub-illustration-landmark-layer{
+  overflow:hidden!important;
+}
+.station-hero.station-hero-fixed .hub-scene-illustrated .hub-illustration-rail{
+  position:absolute!important;z-index:6!important;left:0!important;right:0!important;bottom:0!important;
+  height:31%!important;overflow:hidden!important;pointer-events:none!important;
+  background:linear-gradient(180deg,rgba(35,49,53,0) 0%,rgba(35,49,53,.10) 18%,rgba(35,49,53,.58) 100%)!important;
+}
+.station-hero.station-hero-fixed .hub-scene-illustrated .hub-illustration-rail span{position:absolute;display:block;pointer-events:none}
+.station-hero.station-hero-fixed .hub-scene-illustrated .rail-platform-edge{
+  left:0;right:0;top:5%;height:3px;background:#d5d7ca;
+  box-shadow:0 2px 0 rgba(43,57,59,.55),0 7px 0 rgba(211,216,205,.34);
+}
+.station-hero.station-hero-fixed .hub-scene-illustrated .rail-bed{
+  left:0;right:0;bottom:0;height:62%;
+  background:linear-gradient(180deg,rgba(75,87,88,.48),rgba(42,55,59,.82));
+}
+.station-hero.station-hero-fixed .hub-scene-illustrated .rail-sleepers{
+  left:-2%;right:-2%;bottom:5%;height:56%;
+  background:repeating-linear-gradient(90deg,transparent 0 25px,rgba(37,48,51,.92) 26px 34px,transparent 35px 62px);
+  opacity:.95;
+}
+.station-hero.station-hero-fixed .hub-scene-illustrated .rail-lines{
+  left:-1%;right:-1%;bottom:18%;height:4px;
+  background:#d8ded7;
+  box-shadow:0 2px 0 rgba(34,47,51,.78),0 15px 0 #c5cec8,0 17px 0 rgba(34,47,51,.72);
+}
+@media(max-width:560px){
+  .station-hero.station-hero-fixed .hub-scene-illustrated .hub-illustration-rail{height:29%!important}
+}
