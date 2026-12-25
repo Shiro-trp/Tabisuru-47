@@ -2640,7 +2640,7 @@ function getHubPortGroundOverlayMarkup(){
 function getHubTransportForegroundMarkup(station){
  const type=String(station?.type||"").toLowerCase(),group=String(getHubBackgroundGroup(station)||"").toLowerCase();
  const extra=[station?.facilityType,station?.transportType,station?.category,station?.kind].map(v=>String(v||"").toLowerCase()).join(" ");
- const isStation=type==="station"||type.includes("駅"),isPort=type==="port"||type.includes("港")||group==="port",isAirport=type==="airport"||type.includes("空港")||group==="airport";
+ const isStation=type==="station"||type.includes("駅"),isAirport=type==="airport"||type.includes("空港")||group==="airport",isPort=!isAirport&&(type==="port"||type.includes("港")||group==="port");
  const isBus=!isStation&&!isPort&&!isAirport&&/bus|バス/.test(type+" "+group+" "+extra);
  if(!isStation&&!isPort&&!isAirport&&!isBus)return "";
  let scene="";
@@ -2670,7 +2670,8 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
  const group=getHubBackgroundGroup(station),cls=getHubCoverageSceneryClass(station,getHubSceneryClass(station)),localScene=getHubLocalScene(station);
  const hubId=String(station?.id||"");
  const hubType=String(station?.type||"");
- const isPort=hubType==="port"||hubType.includes("港")||group==="port";
+ const isAirportHub=hubType==="airport"||hubType.includes("空港")||group==="airport";
+ const isPort=!isAirportHub&&(hubType==="port"||hubType.includes("港")||group==="port");
  const hubIllustrationEntry=hubIllustrationManifest?.hubBackgrounds?.find(item=>item.nodeId===hubId);
  const prototypeIllustrationEntry=hubIllustrationManifest?.prototypes?.find(item=>item.hubName===String(station?.name||""));
  const illustrationEntry=typeof hubIllustrationEntry?.asset==="string"?hubIllustrationEntry:(prototypeIllustrationEntry||hubIllustrationEntry);
