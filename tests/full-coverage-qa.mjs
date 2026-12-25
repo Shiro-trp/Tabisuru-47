@@ -514,6 +514,16 @@ async function playUntilTerminal(page, mode, deadline = Date.now() + PLAYTHROUGH
           continue;
         }
       }
+      if (await page.locator(".station-hero").isVisible().catch(() => false) &&
+          !(await page.locator("[data-transport-mode]:visible").count())) {
+        const town = page.locator("#go-town");
+        if (await town.isVisible().catch(() => false)) {
+          await town.click();
+          actions.push("station-to-town");
+          stalled = 0;
+          continue;
+        }
+      }
       if (await page.locator("#game-back").isVisible().catch(() => false)) {
         const beforeBack = await currentScreenSignature(page);
         await clickAndSettle(page.locator("#game-back"), page);
@@ -534,15 +544,6 @@ async function playUntilTerminal(page, mode, deadline = Date.now() + PLAYTHROUGH
           stalled = 0;
         }
         continue;
-      }
-      if (await page.locator(".station-hero").isVisible().catch(() => false)) {
-        const town = page.locator("#go-town");
-        if (await town.isVisible().catch(() => false)) {
-          await town.click();
-          actions.push("station-to-town");
-          stalled = 0;
-          continue;
-        }
       }
       stalled++;
       if (stalled >= 3) break;
