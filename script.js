@@ -2610,7 +2610,7 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
   const ruralVariant=isRuralIllustration?illustrationSeed%4:-1;
   const localLandmarkType=getHubLocalLandmarkType(station);
   // ランドマークは遠景（山・タワー等）と近景（橋・川・建造物）で縮尺・地面位置・描画層を分離する。
-  const landmarkFarTypes=new Set(["mountain","tower","mountain-range","fuji","volcano","cliffs","islands","gorge","sandbar","dunes","whirlpool","hakodate-mountain-view","sapporo-tv-tower","yokohama-landmark-tower"]);
+  const landmarkFarTypes=new Set(["mountain","tower","tokyo-tower","tokyo-skytree","mountain-range","fuji","volcano","cliffs","islands","gorge","sandbar","dunes","whirlpool","hakodate-mountain-view","sapporo-tv-tower","yokohama-landmark-tower"]);
   let landmarkFarMarkup="",landmarkNearMarkup="",landmarkDepth="";
   if(localLandmarkType==="tokyo-station-building"){
    landmarkDepth="near";
