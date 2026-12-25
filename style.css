@@ -2916,7 +2916,7 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
    scene plane while preserving the original SVG background crop. */
 .hub-scene-illustrated .hub-illustration-art{z-index:0}
 .hub-scene-illustrated .hub-illustration-overlay{position:absolute;inset:0;z-index:1;width:100%;height:100%;overflow:visible;pointer-events:none;transform:scale(1.015)}
-.hub-scene-illustrated .hub-illustration-landmark-layer{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;transform:scale(1.015)}
+.hub-scene-illustrated .hub-illustration-landmark-layer{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .hub-scene-illustrated .hub-illustration-landmark-layer.landmark-far{z-index:1}
 .hub-scene-illustrated .hub-illustration-landmark-layer.landmark-near{z-index:2}
 .hub-scene-illustrated .hub-illustration-port-ground{position:absolute;inset:0;z-index:3;width:100%;height:100%;overflow:visible;pointer-events:none;transform:scale(1.015)}

@@ -224,6 +224,11 @@ async function runSession(browser, config) {
           const ruralVariants = new Set();
           const sceneAssets = new Set();
           const portGroundAudit = { portCount: 0, missingQuays: [], missingBuildings: [], floatingBuildingBases: [] };
+          const majorRiverHubIds = new Set(["niigata-sta", "nagaoka-sta"]);
+          const incorrectRiverHighlights = [];
+          const tokyoLandmarkExpectations = { "tokyo-sta": "tokyo-station-building", "asakusa-sta": "tokyo-skytree", "hamamatsucho-sta": "tokyo-tower" };
+          const incorrectTokyoLandmarks = [];
+          const clippedLandmarkLayers = [];
           for (const entry of entries) {
             const node = nodeById.get(entry.nodeId);
             if (!node) { missingNodes.push(entry.nodeId); continue; }
@@ -231,6 +236,19 @@ async function runSession(browser, config) {
             wrapper.innerHTML = getHubSceneryMarkup(node, "sunny");
             const scene = wrapper.querySelector(".hub-scene-illustrated, .hub-scene-new");
             if (!scene) { missingScenes.push(entry.nodeId); continue; }
+            const hasMajorRiver = !!wrapper.querySelector("[data-major-river-hub]");
+            if (majorRiverHubIds.has(entry.nodeId) !== hasMajorRiver) incorrectRiverHighlights.push(entry.nodeId);
+            const expectedTokyoLandmark = tokyoLandmarkExpectations[entry.nodeId];
+            if (expectedTokyoLandmark) {
+              const actual = scene.dataset.landmarkType;
+              const count = wrapper.querySelectorAll("[data-landmark-overlay]").length;
+              if (actual !== expectedTokyoLandmark || count !== 1) incorrectTokyoLandmarks.push({ id: entry.nodeId, actual, count });
+            }
+            for (const layer of wrapper.querySelectorAll("svg.hub-illustration-landmark-layer")) {
+              if (layer.getAttribute("preserveAspectRatio") !== "xMidYMid meet" || layer.getAttribute("viewBox") !== "0 0 1200 400") {
+                clippedLandmarkLayers.push(entry.nodeId);
+              }
+            }
             if (entry.hubType === "port") {
               portGroundAudit.portCount++;
               const quay = wrapper.querySelector("[data-port-ground-contact]");
@@ -279,13 +297,17 @@ async function runSession(browser, config) {
             missingLandmarkMappings,
             missingLandmarkArtwork,
             missingAssets,
-            portGroundAudit
+            portGroundAudit,
+            incorrectRiverHighlights,
+            incorrectTokyoLandmarks,
+            clippedLandmarkLayers
           };
         });
         sessionReport.backgroundAudit = audit;
         if (audit.hubCount !== 600 || audit.missingNodes.length || audit.missingScenes.length ||
             audit.familyMismatches.length || audit.missingLandmarkMappings.length ||
             audit.missingLandmarkArtwork.length || audit.missingAssets.length || audit.ruralVariantCount < 4 ||
+            audit.incorrectRiverHighlights.length || audit.incorrectTokyoLandmarks.length || audit.clippedLandmarkLayers.length ||
             audit.portGroundAudit.portCount !== 66 || audit.portGroundAudit.missingQuays.length ||
             audit.portGroundAudit.missingBuildings.length || audit.portGroundAudit.floatingBuildingBases.length) {
           throw new Error("全国背景監査に不一致があります: " + JSON.stringify(audit));
