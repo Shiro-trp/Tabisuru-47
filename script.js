@@ -2619,10 +2619,6 @@ function getHubTransportForegroundMarkup(station){
    +'<g fill="#b7a991">'+Array.from({length:34},(_,i)=>'<rect x="'+(i*38)+'" y="382" width="25" height="19" rx="2"/>').join("")+'</g>'
    +'<path d="M0 416 H1200" stroke="#929a94" stroke-width="4" opacity=".72"/>'
   +'</g>'
-  +'<g class="station-platform-pillars" fill="#c4c9c0" stroke="#68736f" stroke-width="3">'
-   +'<path d="M172 225 H198 V365 H172Z M962 225 H988 V365 H962Z"/>'
-   +'<path d="M164 360 H206 V375 H164Z M954 360 H996 V375 H954Z" fill="#737e79"/>'
-  +'</g>'
   +'<path d="M0 320 H1200" stroke="#f1e7bb" stroke-width="3" opacity=".85"/>'
  +'</g>';
  else if(isBus)scene='<g><path d="M0 292 H1200 V420 H0Z" fill="#858d8a"/><path d="M0 292 H1200" stroke="#d7d4c7" stroke-width="8"/><path d="M0 322 H1200" stroke="#e7cf4c" stroke-width="5" stroke-dasharray="46 20"/><path d="M80 278 V90 M1120 278 V90 M80 90 H1120" stroke="#465b60" stroke-width="18" fill="none"/><path d="M80 105 H1120" stroke="#d8dfd8" stroke-width="7"/><g transform="translate(420 210)"><path d="M0 35 Q0 0 35 0 H245 Q280 0 290 35 L300 83 H-5Z" fill="#e6e4d9" stroke="#4d6266" stroke-width="7"/><path d="M35 10 H248 L265 48 H25Z" fill="#789aa0"/><path d="M-5 57 H300 V84 H-5Z" fill="#c45d43"/><circle cx="55" cy="84" r="16" fill="#303a3c"/><circle cx="242" cy="84" r="16" fill="#303a3c"/></g></g>';
