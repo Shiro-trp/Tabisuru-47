@@ -2716,7 +2716,7 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
    const x=isFar?(isMountain?390:680):(localLandmarkType.startsWith("bridge-")?540:660);
    const baseY=isFar?(isMountain?326:310):392;
    const y=baseY-176*scale;
-   const landmarkPalette=getHubLandmarkPalette(localLandmarkType,isNight);
+   const landmarkPalette=getHubLandmarkPalette(localLandmarkType,/night|深夜|夜/.test(time));
    const artwork='<g data-landmark-overlay="'+escapeGameText(localLandmarkType)+'" data-landmark-depth="'+landmarkDepth+'"><ellipse cx="'+(x+90*scale)+'" cy="'+(baseY+2)+'" rx="'+(94*scale)+'" ry="'+(5*scale)+'" fill="#263d3d" opacity="'+(isFar?".10":".22")+'"/><g transform="translate('+x+' '+y+') scale('+scale+')" fill="'+landmarkPalette.fill+'" stroke="'+landmarkPalette.fill+'" stroke-width="1.5" stroke-linejoin="round" opacity="'+(isFar?".82":".96")+'">'+getHubLandmarkArtwork(localLandmarkType,landmarkPalette.fill,landmarkPalette.accent)+'</g></g>';
    if(isFar)landmarkFarMarkup=artwork;else landmarkNearMarkup=artwork;
   }
