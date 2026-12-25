@@ -2368,6 +2368,17 @@ function getHubTerrainClass(station){
  return "terrain-rolling";
 }
 function getHubLandmarkClass(station){
+ const hubId=String(station?.id||"");
+ // 東京エリアでは都名・区名による一括割り当てを避け、拠点IDごとの登録だけを表示する。
+ if(String(station?.prefecture||"")==="東京都"){
+  const tokyoLandmarks={
+   "tokyo-sta":"landmark-tokyo-station",
+   "asakusa-sta":"landmark-skytree",
+   "hamamatsucho-sta":"landmark-tokyo-tower"
+  };
+  return tokyoLandmarks[hubId]||"";
+ }
+
  const place=[station?.name,station?.city,station?.prefecture].filter(Boolean).join(" ");
  const rules=[
   ["landmark-tokyo-station",/東京駅|丸の内駅舎|丸の内口|八重洲口/],
