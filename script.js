@@ -1543,7 +1543,8 @@ function setSeasonalBackground() {
 
   tryImage(selected);
 }
-// Title background is selected once after the DOM is ready, below.\n// Try title music on load; browsers may defer playback until the first user gesture.
+// Title background is selected once after the DOM is ready, below.
+// Try title music on load; browsers may defer playback until the first user gesture.
 startTitleBgm();
 titleScreen.addEventListener("click",event=>{
   if(event.target.closest("[data-mode], #resume-button")) return;
