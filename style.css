@@ -3092,3 +3092,11 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 .hub-transport-foreground .transport-port,
 .hub-transport-foreground .transport-airport{filter:drop-shadow(0 -3px 4px rgba(25,35,36,.16))}
 .hub-scene-image{isolation:isolate}
+
+/* 拠点の地面接地：背景景観を隠さず、足元だけに薄い接地面を追加 */
+.hub-scene-illustrated .hub-illustration-ground-contact,
+.hub-scene-illustrated .hub-illustration-terminal-ground{
+ position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;
+}
+.hub-scene-illustrated .hub-illustration-ground-contact{z-index:2}
+.hub-scene-illustrated .hub-illustration-terminal-ground{z-index:2}
