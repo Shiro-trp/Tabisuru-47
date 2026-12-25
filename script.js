@@ -2619,6 +2619,15 @@ function getHubSceneryMarkup(station,weatherCondition="sunny"){
    landmarkDepth="mixed";
    landmarkFarMarkup='<g data-landmark-overlay="'+localLandmarkType+'" data-landmark-depth="far" transform="translate(405 72) scale(1.42)" opacity=".94">'+getHubLandmarkArtwork("mountain-range","#71888a","#c5d4cf")+'</g>';
    landmarkNearMarkup='<g data-landmark-overlay="'+localLandmarkType+'" data-landmark-depth="near" data-major-river-hub="nagaoka-sta"><path d="M0 292 C160 270 300 330 455 300 S760 270 930 310 S1080 330 1200 288 L1200 420 H0Z" fill="#719da8" opacity=".9"/><path d="M0 300 C160 278 300 338 455 308 S760 278 930 318 S1080 338 1200 296" fill="none" stroke="#d5e4df" stroke-width="7" opacity=".82"/></g>';
+  }else if(localLandmarkType==="mountain"||localLandmarkType==="mountain-range"){
+   // 山は単独の小さな三角形ではなく、地平線の奥に連なる大きな山並みとして描く。
+   landmarkDepth="far";
+   landmarkFarMarkup='<g data-landmark-overlay="'+localLandmarkType+'" data-landmark-depth="far" data-mountain-range="true">'
+    +'<path d="M0 310 L0 250 Q70 205 145 246 Q220 150 315 222 Q390 125 485 218 Q575 150 665 220 Q760 115 850 218 Q940 155 1035 232 Q1120 178 1200 238 L1200 400 H0Z" fill="#8da2a0" opacity=".58"/>'
+    +'<path d="M0 326 L0 278 Q90 226 180 270 Q270 184 360 258 Q450 166 540 250 Q635 176 730 258 Q820 170 910 250 Q1010 194 1090 270 Q1150 236 1200 260 L1200 400 H0Z" fill="#718987" opacity=".84"/>'
+    +'<path d="M0 338 Q120 280 245 318 Q350 235 470 304 Q580 244 700 310 Q820 232 930 304 Q1060 250 1200 318 L1200 400 H0Z" fill="#596f70" opacity=".92"/>'
+    +'<path d="M270 258 L315 222 L348 256 L326 247 L314 253 L302 242 L290 255Z M438 257 L485 218 L520 255 L500 244 L484 250 L469 238 L455 255Z M806 257 L850 218 L884 253 L865 244 L850 250 L837 239 L822 255Z" fill="#d0d9d3" opacity=".72"/>'
+    +'</g>';
   }else if(localLandmarkType==="bridge-bandai"){
    landmarkDepth="near";
    landmarkNearMarkup='<g data-landmark-overlay="bridge-bandai" data-landmark-depth="near" data-major-river-hub="niigata-sta"><path d="M0 248 C170 226 330 258 500 244 S850 220 1030 248 S1140 252 1200 238 L1200 420 H0Z" fill="#719da8" opacity=".92"/><path d="M0 257 C170 235 330 267 500 253 S850 229 1030 257 S1140 261 1200 247" fill="none" stroke="#d5e4df" stroke-width="7" opacity=".86"/><g transform="translate(450 142) scale(1.58)" fill="#596f70" stroke="#435b5e" stroke-width="1.5" stroke-linejoin="round">'+getHubLandmarkArtwork("bridge-bandai","#71888a","#c5d4cf")+'</g></g>';
