@@ -2471,10 +2471,12 @@ function getHubBackgroundGroup(station){
 function getHubLandmarkPalette(type,isNight=false){
  const t=String(type||"");
  const palettes=[
-  [/^castle-|^matsue-castle$|^takamatsu-(?:moat|castle)$/,{fill:"#d7d2c2",accent:"#4b5558",night:"#8e9b9c",nightAccent:"#394b55"}],
   [/^castle-shuri$/,{fill:"#b95f4f",accent:"#e1b37d",night:"#87564f",nightAccent:"#c79b75"}],
+  [/^castle-|^matsue-castle$|^takamatsu-(?:moat|castle)$/,{fill:"#d7d2c2",accent:"#4b5558",night:"#8e9b9c",nightAccent:"#394b55"}],
+  [/^tokyo-tower$|^sapporo-tv-tower$|^kobe-port-tower$/,{fill:"#c96d48",accent:"#efc18b",night:"#985e4d",nightAccent:"#d4a67c"}],
+  [/^tokyo-skytree$/,{fill:"#a9c3c6",accent:"#e0e8e4",night:"#718e99",nightAccent:"#b5c7c7"}],
   [/temple|shrine|pagoda|byodoin|todaiji|nikko|izumo|yamadera|naritasan/,{fill:"#765c48",accent:"#bd9563",night:"#554e4b",nightAccent:"#a88a68"}],
-  [/tower|tokyo-tower|sapporo-tv|kobe-port/,{fill:"#d0d0c3",accent:"#b9654f",night:"#89999a",nightAccent:"#a96857"}],
+  [/tower|yokohama-landmark-tower/,{fill:"#d0d0c3",accent:"#b9654f",night:"#89999a",nightAccent:"#a96857"}],
   [/bridge/,{fill:"#b9c5bd",accent:"#718e91",night:"#778f94",nightAccent:"#9cb3b2"}],
   [/mountain|fuji|volcano|sakurajima|cliffs|gorge|islands|sandbar|dunes/,{fill:"#647f78",accent:"#d0d9ce",night:"#536b70",nightAccent:"#aab9b8"}],
   [/oldtown|canal|station|port|coast|garden/,{fill:"#8b7862",accent:"#c3ad8c",night:"#625f5a",nightAccent:"#a99b83"}],
