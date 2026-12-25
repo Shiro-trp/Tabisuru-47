@@ -224,6 +224,7 @@ async function runSession(browser, config) {
           const ruralVariants = new Set();
           const sceneAssets = new Set();
           const portGroundAudit = { portCount: 0, missingQuays: [], missingBuildings: [], floatingBuildingBases: [] };
+          const transportTypeAudit = { airportCount: 0, portCount: 0, airportAsPort: [], portAsAirport: [] };
           const majorRiverHubIds = new Set(["niigata-sta", "nagaoka-sta"]);
           const incorrectRiverHighlights = [];
           const tokyoLandmarkExpectations = { "tokyo-sta": "tokyo-station-building", "asakusa-sta": "tokyo-skytree", "hamamatsucho-sta": "tokyo-tower" };
@@ -236,6 +237,25 @@ async function runSession(browser, config) {
             wrapper.innerHTML = getHubSceneryMarkup(node, "sunny");
             const scene = wrapper.querySelector(".hub-scene-illustrated, .hub-scene-new");
             if (!scene) { missingScenes.push(entry.nodeId); continue; }
+            const backgroundGroup = getHubBackgroundGroup(node);
+            const transportForeground = wrapper.querySelector(".hub-transport-foreground");
+            if (entry.hubType === "airport") {
+              transportTypeAudit.airportCount++;
+              if (backgroundGroup !== "airport" ||
+                  !transportForeground?.classList.contains("transport-airport") ||
+                  transportForeground.classList.contains("transport-port") ||
+                  wrapper.querySelector(".transport-port, [data-port-ground-contact]")) {
+                transportTypeAudit.airportAsPort.push({ id: entry.nodeId, group: backgroundGroup, foreground: transportForeground?.getAttribute("class") || "" });
+              }
+            } else if (entry.hubType === "port") {
+              transportTypeAudit.portCount++;
+              if (backgroundGroup !== "port" ||
+                  !transportForeground?.classList.contains("transport-port") ||
+                  transportForeground.classList.contains("transport-airport") ||
+                  !wrapper.querySelector("[data-port-ground-contact]")) {
+                transportTypeAudit.portAsAirport.push({ id: entry.nodeId, group: backgroundGroup, foreground: transportForeground?.getAttribute("class") || "" });
+              }
+            }
             const hasMajorRiver = !!wrapper.querySelector("[data-major-river-hub]");
             if (majorRiverHubIds.has(entry.nodeId) !== hasMajorRiver) incorrectRiverHighlights.push(entry.nodeId);
             const expectedTokyoLandmark = tokyoLandmarkExpectations[entry.nodeId];
@@ -298,6 +318,7 @@ async function runSession(browser, config) {
             missingLandmarkArtwork,
             missingAssets,
             portGroundAudit,
+            transportTypeAudit,
             incorrectRiverHighlights,
             incorrectTokyoLandmarks,
             clippedLandmarkLayers
@@ -308,6 +329,8 @@ async function runSession(browser, config) {
             audit.familyMismatches.length || audit.missingLandmarkMappings.length ||
             audit.missingLandmarkArtwork.length || audit.missingAssets.length || audit.ruralVariantCount < 4 ||
             audit.incorrectRiverHighlights.length || audit.incorrectTokyoLandmarks.length || audit.clippedLandmarkLayers.length ||
+            audit.transportTypeAudit.airportCount !== 16 || audit.transportTypeAudit.portCount !== 66 ||
+            audit.transportTypeAudit.airportAsPort.length || audit.transportTypeAudit.portAsAirport.length ||
             audit.portGroundAudit.portCount !== 66 || audit.portGroundAudit.missingQuays.length ||
             audit.portGroundAudit.missingBuildings.length || audit.portGroundAudit.floatingBuildingBases.length) {
           throw new Error("全国背景監査に不一致があります: " + JSON.stringify(audit));
