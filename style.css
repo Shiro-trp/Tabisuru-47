@@ -3043,3 +3043,43 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 .station-hero.station-hero-fixed .hub-scene-illustrated .hub-illustration-rail::after{
   content:none!important;display:none!important;
 }
+
+
+/* 2026-12-25: natural depth ordering and unmistakably straight station rails. */
+.hub-scene-illustrated .hub-illustration-art{z-index:0}
+.hub-scene-illustrated .hub-illustration-landmark-layer.landmark-far{z-index:1}
+.hub-scene-illustrated .hub-illustration-overlay{z-index:2}
+.hub-scene-illustrated .hub-illustration-landmark-layer.landmark-near{z-index:3}
+.hub-scene-illustrated .hub-illustration-port-ground{z-index:4}
+.hub-scene-illustrated .hub-illustration-atmosphere{z-index:5}
+.hub-scene-illustrated .hub-illustration-weather{z-index:6}
+.hub-scene-illustrated .hub-illustration-rail{z-index:8}
+.hub-scene-illustrated .hub-illustration-landmark-layer[data-mountain-range="true"]{
+  overflow:hidden!important;transform:none!important;
+}
+.hub-scene-illustrated .hub-illustration-landmark-layer[data-mountain-range="true"] svg{
+  preserveAspectRatio:xMidYMid slice;
+}
+.station-hero.station-hero-fixed .hub-scene-illustrated .hub-illustration-rail{
+  height:36%!important;
+  background:linear-gradient(180deg,rgba(25,38,42,.08),rgba(25,38,42,.68) 18%,#263b40 100%)!important;
+}
+.station-hero.station-hero-fixed .hub-scene-illustrated .rail-platform-edge{
+  top:0!important;height:9%!important;
+  background:linear-gradient(180deg,#e8e2cf 0 38%,#526467 39% 70%,#26383c 71% 100%)!important;
+  box-shadow:0 2px 0 rgba(236,232,213,.8),0 5px 0 rgba(24,39,43,.7)!important;
+}
+.station-hero.station-hero-fixed .hub-scene-illustrated .rail-bed{
+  top:9%!important;bottom:0!important;
+  background:linear-gradient(180deg,#697a78 0%,#43585a 55%,#293e43 100%)!important;
+}
+.station-hero.station-hero-fixed .hub-scene-illustrated .rail-sleepers{
+  left:0!important;right:0!important;top:15%!important;bottom:5%!important;
+  background:repeating-linear-gradient(90deg,transparent 0 17px,#273638 18px 25px,#a9a28e 26px 29px,transparent 30px 48px)!important;
+}
+.station-hero.station-hero-fixed .hub-scene-illustrated .rail-lines{
+  left:0!important;right:0!important;top:0!important;bottom:0!important;
+  background:
+    linear-gradient(to bottom,transparent 0 35%,#253638 35% 37%,#e5e8df 37% 40%,#7f908c 40% 41%,transparent 41% 72%,#253638 72% 74%,#e5e8df 74% 77%,#7f908c 77% 78%,transparent 78% 100%)!important;
+  filter:drop-shadow(0 2px 1px rgba(10,20,22,.9))!important;
+}
