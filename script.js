@@ -1659,7 +1659,11 @@ const placesDataReady = fetch("data/places.json?v=20261224-001")
 
 let souvenirCatalog = {version:1,prefectures:[],shops:[],items:[]};
 const souvenirCollectionKey = "tabisuru47-souvenir-collection";
-// Preserve previously collected souvenirs; never clear user collection data during startup.
+const souvenirCollectionResetKey = "tabisuru47-souvenir-collection-reset-v2";
+if(localStorage.getItem(souvenirCollectionResetKey)!=="done"){
+  localStorage.removeItem(souvenirCollectionKey);
+  localStorage.setItem(souvenirCollectionResetKey,"done");
+}
 function formatSouvenirAcquiredAt(value){
   if(!value)return "記録あり";
   const date=new Date(value);
