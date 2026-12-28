@@ -4659,7 +4659,9 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
  const routeInfo=getTransportRouteById(service.routeId);
  const stops=Array.isArray(routeInfo?.stops)&&routeInfo.stops.length>1?routeInfo.stops:(Array.isArray(service.stops)&&service.stops.length?service.stops:[]);
  const managementSections=getServiceManagementSections(stops);
- const managementSection=managementSections.length?managementSections[stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|management-area")%managementSections.length]:null;
+ const daily=getDailyWeatherAffectedRoutes(dateKey);
+ const regionalSection=managementSections.find(section=>section.area===daily.region);
+ const managementSection=regionalSection||(managementSections.length?managementSections[stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|management-area")%managementSections.length]:null);
  const sectionStops=managementSection?.stops?.length>1?managementSection.stops:stops;
  const sectionSegments=new Set(sectionStops.slice(1).map((id,index)=>[sectionStops[index],id].sort().join("|")));
  const regions=[...new Set(sectionStops.map(id=>{const node=getTransportNodeById(id);return node?getWeatherAreaForNode(node).key:null;}).filter(Boolean))];
@@ -4667,7 +4669,7 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
  const weather=warnedRegions.length?getWeatherForRegion(warnedRegions[0],dateKey,0):getWeatherForRegion(regions[0]||"全国",dateKey,0);
  const region=weather.region||warnedRegions[0]||regions[0]||"全国";
  const isLocal=mode==="rail"&&(routeInfo?.speedClass==="local"||/ローカル線|支線/.test(service.name+" "+routeKey));
- const daily=getDailyWeatherAffectedRoutes(dateKey),weatherAffected=warnedRegions.length>0&&daily.selected.has(routeKey);
+ const weatherAffected=warnedRegions.includes(daily.region)&&daily.selected.has(routeKey);
  let result=null;
  if(mode==="shinkansen"){
   const technical=stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|technical")%100;
