@@ -10,30 +10,34 @@ try {
   await page.locator("#title-screen").waitFor({ state: "visible", timeout: 20000 });
   const result = await page.evaluate(async () => {
     await Promise.all([transportNodesReady, transportServicesReady, placesDataReady]);
-    const station = transportNodes.find(node => node.id === "akabane-sta");
-    if (!station) throw new Error("赤羽駅のテスト拠点がありません");
-    if (placeDataByNodeId[station.id]) throw new Error("赤羽駅には想定外の個別施設データがあります");
-    demoGame.station = station;
-    const places = getTownPlaces();
-    const restaurants = places.filter(place => place.category === "飲食店");
-    const lodging = places.filter(place => place.category === "宿泊施設");
-    const menu = restaurants.length
-      ? getMealMenuForCuisine(restaurants[0].cuisine, restaurants[0].signatureDish, restaurants[0])
-      : [];
-    return {
-      station: station.name,
-      restaurantCount: restaurants.length,
-      restaurantName: restaurants[0]?.name || "",
-      signatureDish: restaurants[0]?.signatureDish || "",
-      lodgingCount: lodging.length,
-      mealOptions: menu.length
-    };
+    const uncuratedHubs = transportNodes.filter(node => !placeDataByNodeId[node.id]);
+    if (!uncuratedHubs.length) throw new Error("施設データ未登録拠点がありません。テスト対象を確認してください");
+    const results = uncuratedHubs.map(station => {
+      demoGame.station = station;
+      const places = getTownPlaces();
+      const restaurants = places.filter(place => place.category === "飲食店");
+      const lodging = places.filter(place => place.category === "宿泊施設");
+      const menu = restaurants.length
+        ? getMealMenuForCuisine(restaurants[0].cuisine, restaurants[0].signatureDish, restaurants[0])
+        : [];
+      return {
+        id: station.id,
+        name: station.name,
+        restaurantCount: restaurants.length,
+        restaurantName: restaurants[0]?.name || "",
+        signatureDish: restaurants[0]?.signatureDish || "",
+        lodgingCount: lodging.length,
+        mealOptions: menu.length
+      };
+    });
+    return { count: uncuratedHubs.length, results };
   });
-  if (result.restaurantCount < 1 || !result.restaurantName || !result.signatureDish) {
-    throw new Error("施設データ未登録拠点に食事処がありません: " + JSON.stringify(result));
-  }
-  if (result.lodgingCount < 1) throw new Error("施設データ未登録拠点に宿泊施設がありません");
-  if (result.mealOptions < 1) throw new Error("フォールバック食事処に注文可能なメニューがありません");
+  const failures = result.results.filter(item =>
+    item.restaurantCount < 1 || !item.restaurantName || !item.signatureDish ||
+    item.lodgingCount < 1 || item.mealOptions < 1
+  );
+  if (failures.length) throw new Error("未登録拠点の飲食・宿泊フォールバックに問題があります: " + JSON.stringify(failures));
+
   console.log("拠点フォールバックテストに合格: " + JSON.stringify(result));
 } finally {
   await context.close();
