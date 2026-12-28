@@ -599,6 +599,11 @@ if (!appScript.includes('const modeOptions=[["rail","在来線"],["shinkansen","
   errors.push("乗換案内に自由な徒歩移動が追加されていないことを確認できません");
 }
 if (!appScript.includes('filter(def=>rally.sheets.some(item=>item.id===def.id))')) errors.push("未取得テーマ別スタンプラリーが非表示になっていません");
+if (!appScript.includes("const THEME_STAMP_MILESTONES=[{count:3,reward:1000},{count:5,reward:3000},{count:8,reward:8000}]")) errors.push("テーマ別スタンプラリーの3・5・8か所報酬がありません");
+if (!appScript.includes("function createThemeStampSheet(def,nodeId,rallyState)")) errors.push("訪問地点を起点にしたテーマ別8地点シート生成処理がありません");
+if (!appScript.includes("shuffleStampTargets(def.targets.filter(item=>item.id!==nodeId)).slice(0,7)")) errors.push("テーマ別スタンプラリーの残り7地点がランダム選出されていません");
+if (!appScript.includes("const targetCards=targets.map")) errors.push("テーマ別シートが抽選済み8地点を表示していません");
+
 if (!appScript.includes('function showDestinationArrivalNotice(')) errors.push("目的地到着演出がありません");
 if (!appScript.includes('return {mode:"flag"')) errors.push("フラッグモードの中間目的地達成通知がありません");
 if (!scoreAttackScript.includes('return {mode:"score"')) errors.push("スコアアタックの目的地到着通知がありません");
