@@ -544,6 +544,10 @@ async function runSession(browser, config) {
           if (!(await candidate.count()) || !(await candidate.isVisible())) continue;
           const select = page.locator("#boarding-destination-0");
           if (!(await select.count()) || !(await select.locator("option").count())) continue;
+          if (config.requiredMode === "walk" && ["kobe-sta", "sannomiya-bus-terminal"].includes(config.startNodeId)) {
+            const boardingLabel = await candidate.innerText();
+            if (!boardingLabel.includes("徒歩連絡を開始")) throw new Error("徒歩連絡の便選択ボタンがありません: " + boardingLabel);
+          }
           await candidate.click();
           if (config.requiredMode === "walk" && ["kobe-sta", "sannomiya-bus-terminal"].includes(config.startNodeId)) {
             const confirmText = await page.locator("#confirm-board").innerText();
