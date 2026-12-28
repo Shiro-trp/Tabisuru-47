@@ -3449,6 +3449,16 @@ function generateFlagTargets(startNode,flagType,count) {
   }
   return chosen;
 }
+function showDestinationArrivalNotice(notice,returnAction=renderTownScreen){
+ if(!notice)return;
+ const isFlag=notice.mode==="flag";
+ const title=isFlag?"フラッグ達成！":"目的地到着！";
+ const progress=isFlag?'<p class="destination-arrival-progress">達成 '+notice.completed+' / '+notice.total+' か所</p>':'<p class="destination-arrival-progress">獲得スコア <strong>+'+Number(notice.points||0).toLocaleString("ja-JP")+' pt</strong></p>';
+ const next=isFlag?(notice.nextName?'<p>次の目的地：<strong>'+escapeGameText(notice.nextName)+'</strong>'+(notice.nextNodeName?'（'+escapeGameText(notice.nextNodeName)+'）':'')+'</p>':''):'<p>次の目的地を探して旅を続けよう。</p>';
+ const body='<div class="game-panel score-result-panel destination-arrival-panel"><span class="mission-tag">'+(isFlag?'FLAG DESTINATION':'SCORE DESTINATION')+'</span><h2>'+title+'</h2><div class="destination-arrival-stamp" aria-hidden="true">'+(isFlag?'⚑':'★')+'</div><h3>'+escapeGameText(notice.name)+'</h3><p>'+escapeGameText(notice.prefecture||"")+'</p>'+progress+next+'<button class="game-main-button" id="destination-arrival-continue" type="button">旅を続ける</button></div>';
+ renderGameFrame("目的地達成",body,"旅を続ける",returnAction);
+ $("#destination-arrival-continue")?.addEventListener("click",returnAction);
+}
 function completeFlagVisit(place) {
   const targets=demoGame.flagTargets||[];
   if(!targets.some(target=>target.id===place.id))return;
@@ -3474,7 +3484,12 @@ function completeFlagVisit(place) {
       renderGameFrame("フラッグチャレンジ達成",'<div class="game-panel score-result-panel"><span class="mission-tag">CHALLENGE CLEAR</span><h2>すべての目的地を制覇！</h2><p>訪問した目的地：'+targets.length+'か所</p><p>所要時間：約'+Math.floor(elapsed/60)+'時間'+(elapsed%60)+'分</p><p>交通費：¥'+(demoGame.flagTransportCost||0).toLocaleString("ja-JP")+'</p><p>この旅行は終了しました。保存データから再開することはできません。</p><button class="game-main-button" id="flag-result-home" type="button">タイトル画面へ</button></div>',"タイトル画面へ",goHome);
       $("#flag-result-home")?.addEventListener("click",goHome);
     },0);
+    return null;
   }
+  const completedTarget=targets.find(target=>target.id===place.id);
+  const nextTarget=targets.find(target=>!completed.has(target.id));
+  playMissionClearSound();
+  return {mode:"flag",name:completedTarget?.name||place.name,prefecture:completedTarget?.prefecture||"",completed:completed.size,total:targets.length,nextName:nextTarget?.name||"",nextNodeName:nextTarget?.nodeName||""};
 }
 
 function distanceKm(a,b) {
@@ -6653,7 +6668,7 @@ function registerPrefectureStamp(prefecture){
  playMissionClearSound();
  return demoGame.stampNotice;
 }
-const STAMP_RALLY_DEFINITIONS=[{id:"hot-spring-tour",name:"全国温泉巡り",description:"全国の名湯・温泉地を巡るスタンプラリー。対象の温泉地に到着するとシートを入手し、その場でスタンプが押されます。",triggerLabel:"対象の温泉地に到着",targets:[{"id":"noboribetsu-sta","name":"登別駅","prefecture":"北海道"},{"id":"zao-area","name":"蔵王温泉","prefecture":"山形県"},{"id":"kinugawa-onsen-sta","name":"鬼怒川温泉駅","prefecture":"栃木県"},{"id":"naruko-onsen-sta","name":"鳴子温泉駅","prefecture":"宮城県"},{"id":"kusatsu-area","name":"草津温泉","prefecture":"群馬県"},{"id":"hakone-area","name":"箱根","prefecture":"神奈川県"},{"id":"atami-sta","name":"熱海駅","prefecture":"静岡県"},{"id":"unazuki-onsen-area","name":"宇奈月温泉","prefecture":"富山県"},{"id":"wakuraonsen-sta","name":"和倉温泉駅","prefecture":"石川県"},{"id":"kagaonsen-sta","name":"加賀温泉駅","prefecture":"石川県"},{"id":"awaraonsen-sta","name":"芦原温泉駅","prefecture":"福井県"},{"id":"gero-sta","name":"下呂駅","prefecture":"岐阜県"},{"id":"yudanaka-sta","name":"湯田中駅","prefecture":"長野県"},{"id":"togari-nozawaonsen-sta","name":"戸狩野沢温泉駅","prefecture":"長野県"},{"id":"rail-1161603","name":"城崎温泉駅","prefecture":"兵庫県"},{"id":"rail-1170108","name":"玉造温泉駅","prefecture":"島根県"},{"id":"takeo-onsen-sta","name":"武雄温泉駅","prefecture":"佐賀県"},{"id":"yufuin-area","name":"由布院","prefecture":"大分県"},{"id":"beppu-sta","name":"別府駅","prefecture":"大分県"},{"id":"ibusuki-sta","name":"指宿駅","prefecture":"鹿児島県"}],milestones:[{count:3,reward:3000},{count:5,reward:7000},{count:10,reward:20000},{count:15,reward:35000},{count:20,reward:50000}]}];
+const STAMP_RALLY_DEFINITIONS=[{"id":"hot-spring-tour","name":"全国温泉巡り","description":"全国の名湯・温泉地を巡るスタンプラリー。対象の温泉地に到着するとシートを入手し、その場でスタンプが押されます。","triggerLabel":"対象の温泉地に到着","targets":[{"id":"shibata-sta","name":"月岡温泉","prefecture":"新潟県"},{"id":"murakami-sta","name":"瀬波温泉","prefecture":"新潟県"},{"id":"echigoyuzawa-sta","name":"越後湯沢温泉","prefecture":"新潟県"},{"id":"oshimambe-sta","name":"洞爺湖温泉","prefecture":"北海道"},{"id":"noboribetsu-sta","name":"登別温泉","prefecture":"北海道"},{"id":"aomori-sta","name":"酸ヶ湯温泉","prefecture":"青森県"},{"id":"hirosaki-sta","name":"青荷温泉","prefecture":"青森県"},{"id":"iwaki-sta","name":"いわき湯本温泉","prefecture":"福島県"},{"id":"zao-area","name":"蔵王温泉街","prefecture":"山形県"},{"id":"kobe-sta","name":"有馬温泉","prefecture":"兵庫県"},{"id":"matsuyama-sta","name":"道後温泉本館","prefecture":"愛媛県"},{"id":"beppu-sta","name":"別府温泉","prefecture":"大分県"},{"id":"shibukawa-sta","name":"伊香保温泉","prefecture":"群馬県"},{"id":"minakami-sta","name":"水上温泉","prefecture":"群馬県"},{"id":"naruko-onsen-sta","name":"鳴子温泉街","prefecture":"宮城県"},{"id":"ginzan-area","name":"銀山温泉街","prefecture":"山形県"},{"id":"wakuraonsen-sta","name":"和倉温泉街","prefecture":"石川県"},{"id":"kagaonsen-sta","name":"山中温泉・鶴仙渓","prefecture":"石川県"},{"id":"awaraonsen-sta","name":"あわら温泉街","prefecture":"福井県"},{"id":"iiyama-sta","name":"野沢温泉","prefecture":"長野県"},{"id":"gero-sta","name":"下呂温泉街","prefecture":"岐阜県"},{"id":"unazuki-onsen-area","name":"宇奈月温泉街","prefecture":"富山県"},{"id":"yudanaka-sta","name":"渋温泉","prefecture":"長野県"},{"id":"shin-hotaka-area","name":"奥飛騨温泉郷","prefecture":"岐阜県"},{"id":"shuzenji-sta","name":"修善寺温泉街","prefecture":"静岡県"},{"id":"rail-1121425","name":"あつみ温泉街・温海川","prefecture":"山形県"},{"id":"rail-1121612","name":"赤湯温泉","prefecture":"山形県"},{"id":"rail-1140220","name":"下部温泉郷・身延山周辺","prefecture":"山梨県"},{"id":"rail-1131129","name":"石和温泉郷","prefecture":"山梨県"},{"id":"rail-1161603","name":"城崎温泉街・外湯めぐり","prefecture":"兵庫県"},{"id":"rail-1170108","name":"玉造温泉街","prefecture":"島根県"},{"id":"gotsu-sta","name":"有福温泉","prefecture":"島根県"},{"id":"nagatoshi-sta","name":"長門湯本温泉","prefecture":"山口県"},{"id":"kurayoshi-sta","name":"三朝温泉","prefecture":"鳥取県"},{"id":"kamisuwa-sta","name":"上諏訪温泉街","prefecture":"長野県"},{"id":"rail-1122118","name":"赤倉温泉街","prefecture":"山形県"},{"id":"kirishima-jingu-sta","name":"霧島温泉郷","prefecture":"鹿児島県"},{"id":"takeo-onsen-sta","name":"武雄温泉楼門","prefecture":"佐賀県"},{"id":"sakunami-sta","name":"作並温泉","prefecture":"宮城県"},{"id":"shinano-omachi-sta","name":"大町温泉郷（路線バス）","prefecture":"長野県"},{"id":"minami-otari-sta","name":"小谷温泉方面（路線バス）","prefecture":"長野県"},{"id":"togari-nozawaonsen-sta","name":"戸狩温泉郷","prefecture":"長野県"}],"milestones":[{"count":5,"reward":3000},{"count":10,"reward":7000},{"count":20,"reward":20000},{"count":30,"reward":35000},{"count":42,"reward":50000}]},{"id":"castle-tour","name":"日本の名城巡り","description":"各地に残る名城と城下町を訪ねるスタンプラリー。","triggerLabel":"対象の城郭・城下町に到着","targets":[{"id":"himeji-sta","name":"姫路城","prefecture":"兵庫県"},{"id":"matsumoto-sta","name":"松本城","prefecture":"長野県"},{"id":"rail-1160102","name":"彦根城・城下町","prefecture":"滋賀県"},{"id":"matsue-sta","name":"松江城","prefecture":"島根県"},{"id":"kumamoto-sta","name":"熊本城","prefecture":"熊本県"},{"id":"okayama-sta","name":"岡山後楽園","prefecture":"岡山県"}],"milestones":[{"count":2,"reward":3000},{"count":4,"reward":8000},{"count":6,"reward":25000}]},{"id":"garden-tour","name":"日本の名園巡り","description":"歴史ある大名庭園や名勝庭園を巡るスタンプラリー。","triggerLabel":"対象の庭園がある拠点に到着","targets":[{"id":"mito-sta","name":"偕楽園","prefecture":"茨城県"},{"id":"kanazawa-sta","name":"兼六園","prefecture":"石川県"},{"id":"takamatsu-sta","name":"栗林公園","prefecture":"香川県"},{"id":"obihiro-sta","name":"真鍋庭園","prefecture":"北海道"},{"id":"hofu-sta","name":"毛利氏庭園","prefecture":"山口県"}],"milestones":[{"count":2,"reward":3000},{"count":3,"reward":7000},{"count":5,"reward":18000}]},{"id":"heritage-tour","name":"世界遺産・歴史探訪","description":"世界遺産や日本を代表する歴史文化遺産を巡るスタンプラリー。","triggerLabel":"対象の歴史文化遺産がある拠点に到着","targets":[{"id":"nikko-sta","name":"日光東照宮","prefecture":"栃木県"},{"id":"miyajima-area","name":"厳島神社","prefecture":"広島県"},{"id":"shirakawa-area","name":"白川郷合掌造り集落","prefecture":"岐阜県"},{"id":"rail-1160707","name":"法隆寺・斑鳩の里","prefecture":"奈良県"},{"id":"rail-1163617","name":"高野山・九度山の歴史文化","prefecture":"和歌山県"}],"milestones":[{"count":2,"reward":4000},{"count":3,"reward":9000},{"count":5,"reward":22000}]}];
 function checkStampRallyArrival(nodeId){
  const node=transportNodes.find(item=>item.id===nodeId);if(!node)return null;
  const rallyState=getStampRallyState();let latest=null;
@@ -6683,13 +6698,13 @@ function renderStampRally(){
  const milestones=[{count:5,reward:5000},{count:10,reward:15000},{count:20,reward:35000},{count:30,reward:60000},{count:47,reward:100000}];
  const progress=milestones.map(item=>'<div class="game-panel"><strong>'+item.count+'都道府県達成</strong><p>賞金：¥'+item.reward.toLocaleString("ja-JP")+'</p><small>'+(rally.rewards.includes(item.count)?'獲得済み':rally.prefectures.length>=item.count?'達成・獲得可能':'あと'+Math.max(0,item.count-rally.prefectures.length)+'県')+'</small></div>').join("");
  const stamps=prefectures.map(pref=>'<div class="game-panel"><strong>'+(earned.has(pref)?'● ':'○ ')+escapeGameText(pref)+'</strong><small>'+(earned.has(pref)?'スタンプ獲得済み':'未獲得')+'</small></div>').join("");
- const themeSheets=STAMP_RALLY_DEFINITIONS.map(def=>{
+ const themeSheets=STAMP_RALLY_DEFINITIONS.filter(def=>rally.sheets.some(item=>item.id===def.id)).map(def=>{
   const sheet=rally.sheets.find(item=>item.id===def.id),count=sheet?.stamps?.length||0,stamped=new Set(sheet?.stamps||[]);
   const rewards=def.milestones.map(item=>'<div class="game-panel"><strong>'+item.count+'か所達成</strong><p>賞金：¥'+item.reward.toLocaleString("ja-JP")+'</p><small>'+(sheet?.rewards?.includes(item.count)?'獲得済み':count>=item.count?'達成':'あと'+Math.max(0,item.count-count)+'か所')+'</small></div>').join("");
   const targetCards=def.targets.map(item=>'<div class="game-panel"><strong>'+(stamped.has(item.id)?'● ':'○ ')+escapeGameText(item.name)+'</strong><small>'+escapeGameText(item.prefecture)+(stamped.has(item.id)?' · 獲得済み':' · 未獲得')+'</small></div>').join("");
-  return '<section class="theme-stamp-sheet"><div class="game-panel"><span class="game-eyebrow">THEME STAMP RALLY</span><h3>'+escapeGameText(def.name)+'</h3><p>'+escapeGameText(def.description)+'</p><p><strong>'+(sheet?'シート入手済み':'未入手')+'</strong> · '+escapeGameText(def.triggerLabel)+'</p><div class="travel-status"><div><span>スタンプ</span><strong>'+count+' / '+def.targets.length+'</strong></div><div><span>達成率</span><strong>'+Math.floor(count/def.targets.length*100)+'%</strong></div></div><div class="souvenir-progress"><span style="width:'+Math.floor(count/def.targets.length*100)+'%"></span></div></div>'+(sheet?'<h4>達成報酬</h4><div class="stamp-reward-list">'+rewards+'</div><h4>対象温泉地</h4><div class="stamp-prefecture-grid">'+targetCards+'</div>':'<p class="muted">対象の温泉地に到着すると、自動でスタンプラリーシートを入手できます。</p>')+'</section>';
+  return '<section class="theme-stamp-sheet"><div class="game-panel"><span class="game-eyebrow">THEME STAMP RALLY</span><h3>'+escapeGameText(def.name)+'</h3><p>'+escapeGameText(def.description)+'</p><p><strong>'+(sheet?'シート入手済み':'未入手')+'</strong> · '+escapeGameText(def.triggerLabel)+'</p><div class="travel-status"><div><span>スタンプ</span><strong>'+count+' / '+def.targets.length+'</strong></div><div><span>達成率</span><strong>'+Math.floor(count/def.targets.length*100)+'%</strong></div></div><div class="souvenir-progress"><span style="width:'+Math.floor(count/def.targets.length*100)+'%"></span></div></div>'+(sheet?'<h4>達成報酬</h4><div class="stamp-reward-list">'+rewards+'</div><h4>対象スポット</h4><div class="stamp-prefecture-grid">'+targetCards+'</div>':'<p class="muted">対象の温泉地に到着すると、自動でスタンプラリーシートを入手できます。</p>')+'</section>';
  }).join("");
- renderGameFrame("スタンプラリー",'<div class="game-panel"><span class="game-eyebrow">JAPAN 47 PREFECTURES</span><h2>全国都道府県スタンプ</h2><p>各都道府県で観光地を1か所訪問すると、その県のスタンプを1つ獲得できます。同じ県で何か所訪問してもスタンプは1つです。</p><div class="travel-status"><div><span>獲得スタンプ</span><strong>'+rally.prefectures.length+' / 47</strong></div><div><span>達成率</span><strong>'+Math.floor(rally.prefectures.length/47*100)+'%</strong></div></div><div class="souvenir-progress"><span style="width:'+Math.floor(rally.prefectures.length/47*100)+'%"></span></div></div><h3>全国制覇の報酬</h3><div class="stamp-reward-list">'+progress+'</div><h3>都道府県スタンプ</h3><div class="stamp-prefecture-grid">'+stamps+'</div><h2>テーマ別スタンプラリー</h2>'+themeSheets,"拠点に戻る",renderStationScreen);
+ renderGameFrame("スタンプラリー",'<div class="game-panel"><span class="game-eyebrow">JAPAN 47 PREFECTURES</span><h2>全国都道府県スタンプ</h2><p>各都道府県で観光地を1か所訪問すると、その県のスタンプを1つ獲得できます。同じ県で何か所訪問してもスタンプは1つです。</p><div class="travel-status"><div><span>獲得スタンプ</span><strong>'+rally.prefectures.length+' / 47</strong></div><div><span>達成率</span><strong>'+Math.floor(rally.prefectures.length/47*100)+'%</strong></div></div><div class="souvenir-progress"><span style="width:'+Math.floor(rally.prefectures.length/47*100)+'%"></span></div></div><h3>全国制覇の報酬</h3><div class="stamp-reward-list">'+progress+'</div><h3>都道府県スタンプ</h3><div class="stamp-prefecture-grid">'+stamps+'</div>'+(themeSheets?'<h2>テーマ別スタンプラリー</h2>'+themeSheets:''),"拠点に戻る",renderStationScreen);
 }
 function visitPlace(index) {
   const place=getTownPlaces()[index];
@@ -6730,6 +6745,7 @@ function visitPlace(index) {
     if(place.isAttraction)recordTravelLog("attraction",{placeId:place.id,placeName:place.name,category:place.category,cost:totalCost,durationMinutes:elapsed,weather:currentWeatherImpact.condition,weatherExtraMinutes:currentWeatherImpact.minutes});
     demoGame.stamina=Math.max(0,Math.min(getStaminaMax(),demoGame.stamina-place.stamina-currentWeatherImpact.stamina));
     if(demoGame.stamina<=0)triggerStaminaGameOver();
+    let destinationArrivalNotice=null;
     if(place.isAttraction){
       if(state.mode==="score"&&(Array.isArray(place.availableSeasons)||Array.isArray(place.availableMonths))){
         const seasonKey=({春:"spring",夏:"summer",秋:"autumn",冬:"winter"})[currentGameSeason()]||"spring";
@@ -6740,14 +6756,21 @@ function visitPlace(index) {
       const currentNode=transportNodes.find(node=>node.id===demoGame.station.id);
       if(currentNode)registerPrefectureStamp(currentNode.prefecture);
       demoGame.lastVisitedPlace=place.name;
-      if(state.mode==="flag") completeFlagVisit(place);
+      if(state.mode==="flag") destinationArrivalNotice=completeFlagVisit(place);
       if(state.mode==="score"){
         demoGame.score=(demoGame.score||0)+(place.source==="curated"?SCORE_POINTS.iconicAttraction:SCORE_POINTS.attraction);
-        completeScoreDestination(place.id);
+        destinationArrivalNotice=completeScoreDestination(place.id);
         var clearedMissions=updateScoreMissions();
       }
     }
     saveCurrentTrip();
+    if(destinationArrivalNotice){
+      showDestinationArrivalNotice(destinationArrivalNotice,()=>{
+        if(state.mode==="score"&&clearedMissions?.length)showScoreMissionClear(clearedMissions,renderTownScreen);
+        else renderTownScreen();
+      });
+      return;
+    }
     if(place.facilityType==="lottery-counter"){renderLotteryScreen("",renderTownScreen);return;}
     if(place.facilityType==="racecourse-visit"){
       if(state.mode==="score"&&clearedMissions?.length)showScoreMissionClear(clearedMissions,renderHorseRacingScreen);

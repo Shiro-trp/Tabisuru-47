@@ -642,3 +642,12 @@ https://shiro-trp.github.io/Tabisuru-47/
 - Apply the multiplier only to fatigue accumulated during the empty-fullness portion of a time advance, including when fullness reaches zero mid-trip.
 - Preserve previously accumulated fractional stamina load without multiplying it again.
 - Keep food recovery, sleep, travel fatigue, and save-data structure unchanged.
+
+## v1.5.0 — destination celebrations and collectible stamp rallies
+- Add an intermediate destination-complete presentation for multi-target Flag Mode; the final destination still uses the full clear result.
+- Add the same destination arrival presentation to Score Attack and show the +500 point award before continuing.
+- Keep theme stamp-rally sheets hidden until the player reaches one of their target hubs; the 47-prefecture sheet remains the only initial sheet.
+- Expand the hot-spring rally to registered hot-spring hubs and add Castle, Japanese Garden, and World Heritage / History stamp rallies, all unlocked on arrival.
+- Add Japanese-style inn accommodation to hot-spring hubs that previously had no ryokan / onsen lodging option.
+- Add regression checks for destination notifications, hidden locked sheets, theme target registration, and hot-spring lodging coverage.
+- Save-data shape remains backward compatible; previously earned stamps and rewards are preserved.

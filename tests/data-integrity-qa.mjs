@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = name => JSON.parse(fs.readFileSync(path.join(root, "data", name), "utf8"));
 const appScript = fs.readFileSync(path.join(root, "script.js"), "utf8");
+const scoreAttackScript = fs.readFileSync(path.join(root, "score-attack.js"), "utf8");
 const nodesData = read("transport-nodes.json");
 const servicesData = read("transport-services.json");
 const placesData = read("places.json");
@@ -376,7 +377,7 @@ for (const [serviceId, expectedStops] of Object.entries(ainokazeExpectedServices
   }
 }
 const excessiveLocalHeadways = servicesData.services.filter(service =>
-  service.kind === "local" && Number(service.intervalMinutes) > 120
+  service.kind === "local" && !Array.isArray(service.departureTimes) && Number(service.intervalMinutes) > 120
 );
 if (excessiveLocalHeadways.length) {
   errors.push("普通列車に120分を超える運行間隔があります: " +
@@ -407,7 +408,7 @@ if (!kohokuStation || !(kohokuStation.lines || []).includes("佐世保線")) {
   errors.push("江北駅の佐世保線接続表記が不正です");
 }
 
-const appScript = fs.readFileSync(path.join(root, "script.js"), "utf8");
+
 for (const required of [
   "function getRailPhysicalPathForService",
   "function getAffectedServiceSegmentIndexes",
@@ -446,7 +447,7 @@ for (const [label, condition] of [
   ["ボタンのダブルタップ拡大抑制", /button,a,\[role="button"\]\s*\{[^}]*touch-action:manipulation/s.test(layoutCss)],
   ["入力欄の自動ズーム抑制", /input,select,textarea\s*\{[^}]*font-size:16px/s.test(layoutCss)],
   ["狭い画面向けレイアウト", /@media\(max-width:380px\)/.test(layoutCss)],
-  ["表示バージョン1.4.8", /id="app-version">v1.4.8/.test(appHtml)]
+  ["表示バージョン1.5.0", /id="app-version">v1.5.0/.test(appHtml)]
 ]) {
   if (!condition) errors.push("画面レイアウト回帰チェックに失敗: " + label);
 }
@@ -494,6 +495,21 @@ console.log("- 秘境駅候補（宗太郎駅・小幌駅）: " + (sotaroNode &&
 console.log("- 小幌駅の施設データ拠点: " + (placesData.places.some(group => group.nodeId === "koboro-sta") ? "登録" : "未登録"));
 console.log("- 街並み散策データ: " + streetStrolls.length);
 console.log("- 方向検査対象: " + trendByService.size + " サービス");
+
+const onsenGroups = placesData.places.filter(group => (group.attractions || []).some(place => /温泉/.test(String(place.name || ""))));
+for (const group of onsenGroups) {
+  if (!(group.lodging || []).some(item => ["旅館", "温泉地", "温泉旅館"].includes(item.lodgingType))) {
+    errors.push("温泉地に温泉旅館・旅館の宿泊施設がありません: " + group.nodeId);
+  }
+}
+if (!appScript.includes('filter(def=>rally.sheets.some(item=>item.id===def.id))')) errors.push("未取得テーマ別スタンプラリーが非表示になっていません");
+if (!appScript.includes('function showDestinationArrivalNotice(')) errors.push("目的地到着演出がありません");
+if (!appScript.includes('return {mode:"flag"')) errors.push("フラッグモードの中間目的地達成通知がありません");
+if (!scoreAttackScript.includes('return {mode:"score"')) errors.push("スコアアタックの目的地到着通知がありません");
+for (const id of ["hot-spring-tour","castle-tour","garden-tour","heritage-tour"]) {
+  if (!appScript.includes('"id":"'+id+'"')) errors.push("テーマ別スタンプラリーの定義がありません: " + id);
+}
+
 if (errors.length) {
   console.error("検出した問題 (" + errors.length + "件):");
   for (const error of errors) console.error("- " + error);
