@@ -5492,7 +5492,7 @@ function renderTimetable() {
 function getTransportSeatOptions(service,baseFare){
  const mode=serviceMode(service),kind=service.kind,base=Math.max(0,Number(baseFare)||0);
  const surcharge=(rate,fixed)=>Math.max(fixed,Math.round(base*rate/100/100)*100);
- if(mode==="shinkansen"||kind==="limited-express"||kind==="sleeper-express")return [
+ if(mode==="shinkansen"||kind==="limited-express")return [
   {id:"standard",label:"普通車",surcharge:0,fatigue:1},
   {id:"green",label:"グリーン車（グリーン券）",surcharge:surcharge(30,1200),fatigue:.62}
  ];
