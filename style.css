@@ -3185,3 +3185,124 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
   .transport-mode-grid{gap:7px}
   .transport-mode-choice{min-height:58px;padding:9px;font-size:13px}
 }
+
+
+/* v1.4.4: viewport-safe layout and stable touch behavior.
+   Preserve pinch zoom for accessibility; maps retain their dedicated gesture rules. */
+html,body{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+  touch-action:pan-x pan-y pinch-zoom;
+}
+body{
+  min-width:320px;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+#app,.app-shell,.sub-screen,.sub-content,.game-screen{
+  min-width:0;
+  max-width:100%;
+}
+.sub-screen{
+  box-sizing:border-box;
+  padding-left:clamp(10px,3vw,24px);
+  padding-right:clamp(10px,3vw,24px);
+}
+.sub-header,.game-topbar,.game-topbar-actions,
+.station-primary-actions,.game-action-grid,.transport-mode-grid,
+.line-departure-groups,.game-panel,.route-card{
+  min-width:0;
+  max-width:100%;
+}
+.sub-header,.game-topbar{
+  flex-wrap:wrap;
+}
+.sub-header>*,
+.game-topbar>*,
+.game-topbar-actions>*,
+.station-primary-actions>*,
+.game-action-grid>*,
+.transport-mode-grid>*,
+.game-panel>*,
+.route-card>*{
+  min-width:0;
+  max-width:100%;
+}
+.game-topbar h1,.game-topbar .game-clock{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.game-topbar-actions{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  gap:6px;
+}
+button,a,[role="button"]{
+  max-width:100%;
+  min-width:0;
+  touch-action:manipulation;
+}
+button{
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+input,select,textarea{
+  max-width:100%;
+  min-width:0;
+  font-size:16px;
+}
+img,svg,canvas,video{
+  max-width:100%;
+}
+.station-primary-actions{
+  grid-template-columns:minmax(0,1fr) minmax(0,auto);
+}
+.game-action-grid,.transport-mode-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.game-action-card,.transport-mode-choice,
+.line-departure-item,.place-card,.souvenir-shop-item{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.game-action-card strong,.game-action-card span,
+.transport-choice-copy,.line-departure-item>*{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.settings-button{
+  top:max(12px,env(safe-area-inset-top));
+  left:max(12px,env(safe-area-inset-left));
+}
+@media(max-width:560px){
+  .sub-screen{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(18px,env(safe-area-inset-bottom))}
+  .sub-header{gap:8px}
+  .sub-header .text-button{max-width:calc(100% - 112px);font-size:12px;overflow-wrap:anywhere}
+  .sub-brand{font-size:14px;white-space:nowrap}
+  .game-topbar{align-items:flex-start}
+  .game-topbar h1{flex:1 1 150px}
+  .game-topbar-actions{flex:1 1 100%;justify-content:flex-start}
+  .station-primary-actions{grid-template-columns:minmax(0,1fr) minmax(0,auto)}
+  .game-action-grid,.transport-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .game-action-card{width:100%;min-width:0}
+  .title-screen{padding-top:max(58px,env(safe-area-inset-top));padding-bottom:max(18px,env(safe-area-inset-bottom))}
+  .title-footer{position:relative;right:auto;bottom:auto;align-self:flex-end;margin-top:12px;max-width:100%;text-align:right}
+}
+@media(max-width:380px){
+  .station-primary-actions{grid-template-columns:minmax(0,1fr)}
+  .station-primary-actions>*{width:100%;white-space:normal}
+  .game-action-grid,.transport-mode-grid{grid-template-columns:minmax(0,1fr)}
+  .game-action-card{min-height:64px}
+  .travel-status>div{min-width:0}
+  .travel-status strong{font-size:11px;overflow-wrap:anywhere}
+  .title-copy{padding:12px 13px}
+  .main-menu{width:100%}
+}
+@media(max-height:700px) and (max-width:560px){
+  .title-screen{justify-content:flex-start}
+  .title-copy{margin-bottom:12px}
+  .main-menu{gap:4px}
+  .menu-button{min-height:34px}
+}
