@@ -82,11 +82,22 @@ async function runSession(browser, config) {
     }
   }
 
+  async function dismissStampNoticeIfPresent() {
+    const close = page.locator("#stamp-notice-close");
+    if (await close.isVisible().catch(() => false)) {
+      await close.click({ timeout: 3000 }).catch(() => {});
+      await page.locator("#stamp-notice-overlay").waitFor({ state: "hidden", timeout: 3000 }).catch(() => {});
+    }
+  }
+
   async function step(name, action, options = {}) {
     const entry = { name, startedAt: new Date().toISOString(), status: "running" };
     sessionReport.steps.push(entry);
     try {
+      await dismissStampNoticeIfPresent();
       const result = await action();
+      await page.waitForTimeout(120);
+      await dismissStampNoticeIfPresent();
       entry.status = "passed";
       entry.finishedAt = new Date().toISOString();
       if (options.check !== false) check(name, true, options.details || "", config.id);
@@ -570,8 +581,9 @@ async function runSession(browser, config) {
             if (!animationState.className.includes("travel-animation--walk")) {
               throw new Error("三宮の徒歩連絡演出が表示されていません: " + JSON.stringify(animationState));
             }
-            const animationText = await page.locator(".travel-animation--walk").innerText();
-            if (!animationText.includes("徒歩連絡中") || !animationText.includes("連絡通路")) throw new Error("三宮の徒歩連絡演出の文言が不正です");
+            if (!(await page.locator(".walk-animation-person").count()) || !(await page.locator(".walk-animation-footsteps").count())) {
+              throw new Error("三宮の徒歩連絡アニメーション素材が不足しています");
+            }
           }
           await page.locator(".travel-loading-overlay").waitFor({ state: "hidden", timeout: 30000 }).catch(() => {});
           await page.locator(".station-hero").waitFor({ state: "visible", timeout: 30000 });
