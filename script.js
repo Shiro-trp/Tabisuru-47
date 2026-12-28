@@ -2072,19 +2072,22 @@ function removeWhiteIconBackground(img) {
   else img.addEventListener("load", process, { once:true });
 }
 
-function beginTravelAnimation({from,to,mode="rail",minutes=0,detail=""},onArrive) {
-  const vehicle=getTravelVehicleImage(mode);
-  const modeName=({rail:"鉄道",shinkansen:"新幹線",bus:"バス",ferry:"船",flight:"飛行機",taxi:"タクシー"})[mode]||"移動";
-  const body='<section class="travel-animation" role="status" aria-live="polite">'+
+function beginTravelAnimation({from,to,mode="rail",minutes=0,detail="",walkingTransfer=false},onArrive) {
+  const vehicle=walkingTransfer?"":getTravelVehicleImage(mode);
+  const modeName=walkingTransfer?"徒歩連絡":({rail:"鉄道",shinkansen:"新幹線",bus:"バス",ferry:"船",flight:"飛行機",taxi:"タクシー"})[mode]||"移動";
+  const walkMotion=walkingTransfer
+    ?'<span class="walk-animation-footsteps" aria-hidden="true"></span><span class="walk-animation-person" aria-hidden="true"><svg viewBox="0 0 48 64" focusable="false"><circle cx="24" cy="8" r="6" fill="currentColor"/><path d="M24 17 L24 37 M24 22 L13 31 M24 22 L35 29 M24 37 L14 53 M24 37 L34 53" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 53 L9 59 M34 53 L39 59" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span>'
+    :'<span class="travel-animation-vehicle"><img src="' + vehicle + '" alt="" aria-hidden="true" draggable="false"></span>';
+  const body='<section class="travel-animation'+(walkingTransfer?' travel-animation--walk':'')+'" role="status" aria-live="polite">'+
     '<p class="travel-animation-kicker">'+modeName+'で移動中</p>'+
     '<div class="travel-animation-route"><div class="travel-animation-place"><span class="travel-animation-pin">●</span><strong>'+escapeGameText(from)+'</strong><small>出発</small></div>'+
-    '<div class="travel-animation-track"><span class="travel-animation-line"></span><span class="travel-animation-vehicle"><img src="' + vehicle + '" alt="" aria-hidden="true" draggable="false"></span></div>'+
+    '<div class="travel-animation-track"><span class="travel-animation-line"></span>'+walkMotion+'</div>'+
     '<div class="travel-animation-place destination"><span class="travel-animation-pin">●</span><strong>'+escapeGameText(to)+'</strong><small>到着予定</small></div></div>'+
     '<div class="travel-animation-info"><strong>約'+Math.max(1,Math.round(minutes))+'分</strong>'+(detail?'<span>'+escapeGameText(detail)+'</span>':"")+'</div>'+
-    '<p class="travel-animation-caption">車窓の景色を楽しみながら、目的地へ向かっています…</p>'+
+    '<p class="travel-animation-caption">'+(walkingTransfer?'連絡通路を通って、次の乗り場へ向かっています…':'車窓の景色を楽しみながら、目的地へ向かっています…')+'</p>'+
     '<div class="travel-animation-progress"><span></span></div></section>';
-  renderGameFrame("移動中",body);
-  removeWhiteIconBackground(document.querySelector(".travel-animation-vehicle img"));
+  renderGameFrame(walkingTransfer?"徒歩連絡中":"移動中",body);
+  if(!walkingTransfer)removeWhiteIconBackground(document.querySelector(".travel-animation-vehicle img"));
   if(["rail","shinkansen","bus","ferry","flight","taxi"].includes(mode))playGameEffect(mode);
   window.setTimeout(()=>{if(typeof onArrive==="function")onArrive();},3200);
 }
@@ -5558,13 +5561,17 @@ function confirmJourney(journey) {
  const {service,destination,minutes,fare,type,waitMinutes,departure}=journey;
  if(["rail","shinkansen"].includes(serviceMode(service))&&isTrainServiceClosedToday(getCurrentNode(),getTimetableServices()))return;
  const stops=journeyStopNames(journey).map(escapeGameText).join(" → ");
+ const isSannomiyaWalkingTransfer=serviceMode(service)==="walk"&&service.routeId==="sannomiya-terminal-walk"&&(
+  (getCurrentNode()?.id==="kobe-sta"&&destination?.id==="sannomiya-bus-terminal")||
+  (getCurrentNode()?.id==="sannomiya-bus-terminal"&&destination?.id==="kobe-sta")
+ );
  const fareItems=(journey.fareItems||[{label:"運賃",amount:fare}]).map(item=>escapeGameText(item.label)+" ¥"+Number(item.amount).toLocaleString("ja-JP")).join(" ＋ ");
- const seatOptions=getTransportSeatOptions(service,fare),initialSeat=seatOptions[0];
- const seatSelect=seatOptions.length>1?'<label class="travel-seat-picker"><span>座席・客室</span><select id="travel-seat-class">'+seatOptions.map(option=>'<option value="'+option.id+'">'+escapeGameText(option.label)+(option.surcharge?'（追加 ¥'+option.surcharge.toLocaleString("ja-JP")+'）':'（追加料金なし）')+'</option>').join("")+'</select></label>':'<p>座席・客室：'+escapeGameText(initialSeat.label)+'</p>';
+ const seatOptions=isSannomiyaWalkingTransfer?[{id:"walk",label:"徒歩連絡",surcharge:0,fatigue:1}]:getTransportSeatOptions(service,fare),initialSeat=seatOptions[0];
+ const seatSelect=isSannomiyaWalkingTransfer?'<p>移動方法：徒歩連絡（追加料金なし）</p>':seatOptions.length>1?'<label class="travel-seat-picker"><span>座席・客室</span><select id="travel-seat-class">'+seatOptions.map(option=>'<option value="'+option.id+'">'+escapeGameText(option.label)+(option.surcharge?'（追加 ¥'+option.surcharge.toLocaleString("ja-JP")+'）':'（追加料金なし）')+'</option>').join("")+'</select></label>':'<p>座席・客室：'+escapeGameText(initialSeat.label)+'</p>';
  const sleeperRecovery=service.kind==="sleeper-express"?Math.min(50,Math.floor(minutes/60*5)):0;
  const waitAlert=waitMinutes>=120?'<div class="game-panel wait-time-alert" role="alert"><strong>'+gameIcon("alert",18)+' 発車まで2時間以上あります</strong><p>待ち時間は約'+waitMinutes+'分です。休憩や食事をしてから乗車することもできます。</p></div>':"";
  const seatDetails=seatOptions.length>1?'<p>座席追加料金：<strong id="seat-surcharge">¥'+initialSeat.surcharge.toLocaleString("ja-JP")+'</strong></p><p>疲労軽減：<strong id="seat-fatigue-label">'+Math.round((1-initialSeat.fatigue)*100)+'%軽減</strong></p>':"";
- const body=waitAlert+'<div class="game-panel"><span class="route-type">'+serviceModeLabel(type)+' · '+serviceKindLabel(service.kind,service)+'</span><h2>'+escapeGameText(demoGame.station.name)+' → '+escapeGameText(destination.name)+'</h2><p>次の発車：'+formatClock(departure)+'</p><p>出発まで：約'+waitMinutes+'分</p><p>'+(service.kind==="ferry"?"乗船時間":"乗車時間")+'：約'+minutes+'分</p><p>到着予定：'+formatClock(departure+minutes)+'</p>'+seatSelect+seatDetails+(service.kind==="sleeper-express"?'<p>車内で休息：体力回復 約+'+sleeperRecovery+'（ホテルより少なめ）</p>':"")+'<p>運賃内訳：'+fareItems+'</p><p>基本運賃：¥'+fare.toLocaleString("ja-JP")+'</p><p><strong>合計：<span id="travel-total-fare">¥'+(fare+initialSeat.surcharge).toLocaleString("ja-JP")+'</span></strong></p><div class="route-meta"><span>経由</span><strong>'+stops+'</strong></div><p class="muted">座席料金・所要時間・運賃はゲーム内の推定値です。</p><button class="game-main-button" id="confirm-board" '+(demoGame.money<fare+initialSeat.surcharge?'disabled':'')+'>乗車する</button></div>';
+ const body=waitAlert+'<div class="game-panel"><span class="route-type">'+serviceModeLabel(type)+' · '+serviceKindLabel(service.kind,service)+'</span><h2>'+escapeGameText(demoGame.station.name)+' → '+escapeGameText(destination.name)+'</h2><p>'+(isSannomiyaWalkingTransfer?"連絡開始予定：":"次の発車：")+formatClock(departure)+'</p><p>'+(isSannomiyaWalkingTransfer?"連絡開始まで：約":"出発まで：約")+waitMinutes+'分</p><p>'+(isSannomiyaWalkingTransfer?"徒歩連絡時間":service.kind==="ferry"?"乗船時間":"乗車時間")+'：約'+minutes+'分</p><p>到着予定：'+formatClock(departure+minutes)+'</p>'+seatSelect+seatDetails+(service.kind==="sleeper-express"?'<p>車内で休息：体力回復 約+'+sleeperRecovery+'（ホテルより少なめ）</p>':"")+'<p>運賃内訳：'+fareItems+'</p><p>基本運賃：¥'+fare.toLocaleString("ja-JP")+'</p><p><strong>合計：<span id="travel-total-fare">¥'+(fare+initialSeat.surcharge).toLocaleString("ja-JP")+'</span></strong></p><div class="route-meta"><span>経由</span><strong>'+stops+'</strong></div><p class="muted">座席料金・所要時間・運賃はゲーム内の推定値です。</p><button class="game-main-button" id="confirm-board" '+(demoGame.money<fare+initialSeat.surcharge?'disabled':'')+'>'+(isSannomiyaWalkingTransfer?"徒歩連絡を開始":"乗車する")+'</button></div>';
  renderGameFrame("移動の確認",body,"時刻表へ戻る",renderTimetable);
  const seatControl=$("#travel-seat-class"),button=$("#confirm-board");
  const getSelectedSeat=()=>seatOptions.find(option=>option.id===seatControl?.value)||initialSeat;
@@ -5582,7 +5589,7 @@ function confirmJourney(journey) {
   const selectedSeat=getSelectedSeat(),totalFare=fare+selectedSeat.surcharge;
   const fromName=demoGame.station.name,fromNodeId=demoGame.station.id,departureGameMinute=demoGame.minutes;
   if(demoGame.money<totalFare)return;
-  beginTravelAnimation({from:fromName,to:destination.name,mode:type,minutes,detail:waitMinutes>0?"発車待ち約"+waitMinutes+"分を含む":"乗車時間"},()=>{
+  beginTravelAnimation({from:fromName,to:destination.name,mode:type,minutes,detail:waitMinutes>0?(isSannomiyaWalkingTransfer?"連絡開始待ち約"+waitMinutes+"分":"発車待ち約"+waitMinutes+"分を含む"):(isSannomiyaWalkingTransfer?"駅間の徒歩連絡":"乗車時間"),walkingTransfer:isSannomiyaWalkingTransfer},()=>{
    demoGame.money-=totalFare;
    if(state.mode==="flag")demoGame.flagTransportCost=(demoGame.flagTransportCost||0)+totalFare;
    const fatigueMultiplier=getTransportFatigueBase(service)*selectedSeat.fatigue;
