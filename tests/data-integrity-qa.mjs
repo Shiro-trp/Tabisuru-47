@@ -200,7 +200,9 @@ for (const routeId of ["ainokaze-toyama", "oito"]) {
 }
 for (const id of ["oito-matsumoto-shinano-omachi-out", "oito-shinano-omachi-matsumoto-back"]) {
   const service = servicesData.services.find(item => item.id === id);
-  if (!service || service.intervalMinutes !== 60 || !service.stops.includes("shinano-omachi-sta")) errors.push("大糸線の信濃大町行短区間列車がありません: " + id);
+  if (!service || service.intervalMinutes !== 60 || !service.stops.includes("shinano-omachi-sta") ||
+      (id.endsWith("-out") && (service.startMinute !== 356 || service.endMinute !== 1387)) ||
+      (id.endsWith("-back") && (service.startMinute !== 330 || service.endMinute !== 1313))) errors.push("大糸線の信濃大町行短区間列車・始終発時刻が不正: " + id);
 }
 for (const id of ["ainokaze-takaoka-toyama", "ainokaze-toyama-uozu", "ainokaze-uozu-toyama", "ainokaze-toyama-takaoka", "ainokaze-uozu-itoigawa", "ainokaze-itoigawa-uozu"]) {
   const service = servicesData.services.find(item => item.id === id);
