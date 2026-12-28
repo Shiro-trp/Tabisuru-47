@@ -3128,3 +3128,60 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
  .souvenir-buy-button{grid-column:1;width:100%!important;min-width:0;min-height:44px}
  .souvenir-shop-summary{align-items:flex-start;flex-direction:column;gap:4px}
 }
+
+
+/* v1.4.3: compact, consistent layouts across game screens. */
+.sub-content{
+  margin:clamp(12px,2vh,22px) auto;
+  padding-inline:clamp(10px,2vw,18px);
+}
+.game-topbar{gap:10px;margin-bottom:12px;padding-bottom:10px}
+.game-topbar h1{font-size:clamp(21px,3.8vw,30px)}
+.game-clock{font-size:13px}
+.station-hero-fixed{height:150px;min-height:150px;margin-bottom:9px}
+.station-hero-fixed .station-overlay{min-height:150px;padding:12px 16px}
+.station-hero-fixed .station-time{margin-top:8px;font-size:12px}
+.travel-status{gap:6px;margin-bottom:10px}
+.travel-status>div{gap:3px;padding:8px 10px}
+.travel-status strong{font-size:14px}
+.station-primary-actions{gap:7px;margin:8px 0}
+.station-primary-actions .game-main-button,
+.station-primary-actions .game-outline-button{min-height:44px}
+.game-action-grid{gap:8px}
+.game-action-card{min-height:82px;padding:11px 13px;gap:5px}
+.game-action-card strong{font-size:14px;line-height:1.35}
+.game-action-card span{font-size:10px;line-height:1.45}
+.game-panel{padding:14px}
+.game-panel h2{margin:6px 0}
+.route-card{padding:12px}
+.transport-mode-grid{gap:8px;margin:10px 0}
+.transport-mode-choice{min-height:62px;padding:10px;gap:9px}
+.line-departure-groups{gap:8px;margin:9px 0}
+.line-departure-group>header{padding:8px 10px}
+.line-departure-item{padding:8px 10px}
+.game-footer{margin-top:16px;padding-top:9px}
+@media(max-width:560px){
+  .sub-content{margin:10px auto 16px;padding-inline:10px}
+  .game-topbar{align-items:flex-start;gap:8px;margin-bottom:10px;padding-bottom:8px}
+  .game-topbar h1{font-size:22px}
+  .game-topbar-actions{gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .game-clock{font-size:11px}
+  .station-hero-fixed{height:146px;min-height:146px}
+  .station-hero-fixed .station-overlay{min-height:146px;padding:10px 12px}
+  .station-hero-fixed .station-name-weather-place strong{font-size:25px}
+  .station-hero-fixed .station-time{margin-top:6px;font-size:11px}
+  .travel-status{gap:5px;margin-bottom:8px}
+  .travel-status>div{padding:7px 6px}
+  .travel-status span{font-size:10px}
+  .travel-status strong{font-size:12px}
+  .station-primary-actions{grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:7px 0}
+  .station-primary-actions .game-main-button,
+  .station-primary-actions .game-outline-button{min-height:42px;padding-inline:9px;font-size:12px}
+  .game-action-grid{gap:7px}
+  .game-action-card{min-height:74px;padding:9px 10px;gap:4px}
+  .game-action-card strong{font-size:13px}
+  .game-action-card span{font-size:9px}
+  .game-panel{padding:12px}
+  .transport-mode-grid{gap:7px}
+  .transport-mode-choice{min-height:58px;padding:9px;font-size:13px}
+}
