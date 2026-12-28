@@ -128,6 +128,16 @@ for (const [routeId, stats] of routeDirectionStats) {
 }
 
 unique(placesData.places.map(group => group.nodeId), "施設データ拠点ID");
+
+for (const group of placesData.places) {
+  const attractionCount = (group.attractions || []).filter(item => item.category === "観光地").length;
+  if (attractionCount > 3) errors.push("観光地が拠点上限3件を超過: " + group.nodeId + " / " + attractionCount);
+  if ((group.lodging || []).length > 2) errors.push("宿泊施設が拠点上限2件を超過: " + group.nodeId + " / " + group.lodging.length);
+  if ((group.restaurants || []).length > 3) errors.push("飲食店が拠点上限3件を超過: " + group.nodeId + " / " + group.restaurants.length);
+  const cuisines = (group.restaurants || []).map(item => String(item.cuisine || "").trim()).filter(Boolean);
+  if (new Set(cuisines).size !== cuisines.length) errors.push("飲食店ジャンルが拠点内で重複: " + group.nodeId + " / " + cuisines.join(", "));
+}
+
 const attractionIds = [];
 for (const group of placesData.places) {
   const hub = nodeMap.get(group.nodeId);
@@ -151,6 +161,12 @@ for (const group of placesData.places) {
 unique(attractionIds, "観光・体験ID");
 
 const serviceStopIds = new Set(servicesData.services.flatMap(service => service.stops || []));
+
+const sotaroNode = nodeMap.get("rail-1190706");
+if (!sotaroNode || sotaroNode.name !== "宗太郎駅" || sotaroNode.type !== "station") {
+  errors.push("秘境駅ミッション候補の宗太郎駅が交通拠点データから欠落しています");
+}
+
 for (const node of nodesData.nodes) {
   if (!serviceStopIds.has(node.id)) errors.push("運行サービスに接続されていない拠点: " + node.id + " / " + node.name);
 }
@@ -206,6 +222,8 @@ console.log("- 運行サービス: " + servicesData.services.length);
 console.log("- 施設登録拠点: " + placesData.places.length);
 console.log("- 観光・体験スポット: " + attractionCount);
 console.log("- 観光地0件の拠点: " + zeroAttractionHubs.length);
+console.log("- 施設上限・飲食店ジャンル重複チェック: 拠点ごとに検査");
+console.log("- 秘境駅ミッション候補（宗太郎駅）: " + (sotaroNode ? "保持" : "未登録"));
 console.log("- 街並み散策データ: " + streetStrolls.length);
 console.log("- 方向検査対象: " + trendByService.size + " サービス");
 if (errors.length) {
