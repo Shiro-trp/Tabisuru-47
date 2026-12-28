@@ -13403,16 +13403,6 @@
       "speedClass": "trunk"
     },
     {
-      "id": "air-narita-haneda-flight",
-      "name": "成田空港〜羽田空港航空路線",
-      "type": "flight",
-      "stops": [
-        "narita-airport",
-        "haneda-airport"
-      ],
-      "speedClass": "trunk"
-    },
-    {
       "id": "air-hiroshima-kansai-flight",
       "name": "広島空港〜関西国際空港航空路線",
       "type": "flight",
