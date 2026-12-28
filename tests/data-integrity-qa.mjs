@@ -450,6 +450,29 @@ for (const [label, condition] of [
   if (!condition) errors.push("画面レイアウト回帰チェックに失敗: " + label);
 }
 
+
+const kiseiServices = servicesData.services.filter(service => service.routeId === "mie-kisei-line" && service.kind === "local");
+const byServiceId = id => servicesData.services.find(service => service.id === id);
+const expectedKisei = [
+  ["mie-kisei-line-out-local", ["rail-1150818","tsu-sta","rail-1151008","rail-1151021","rail-1151025","rail-1151034","rail-1151041"], ["06:08","15:14","17:58"]],
+  ["mie-kisei-line-back-local", ["rail-1151041","rail-1151034","rail-1151025","rail-1151021","rail-1151008","tsu-sta","rail-1150818"], ["15:31"]],
+  ["wakayama-kisei-line-out-local", ["wakayama-sta","rail-1163938","rail-1163929"], null],
+  ["wakayama-kisei-line-back-local", ["rail-1163929","rail-1163938","wakayama-sta"], null],
+  ["wakayama-kisei-tanabe-shingu-out-local", ["rail-1163929","rail-1163926","rail-1163907","rail-1151041"], ["06:24","07:51","10:45","13:42","16:51","19:08","20:35"]],
+  ["wakayama-kisei-shingu-tanabe-back-local", ["rail-1151041","rail-1163907","rail-1163926","rail-1163929"], ["06:46","09:42","11:44","12:57","15:50","17:09","19:03"]]
+];
+for (const [id, expectedStops, expectedDepartures] of expectedKisei) {
+  const service = byServiceId(id);
+  if (!service) { errors.push("紀勢本線の普通列車サービスがありません: " + id); continue; }
+  if (JSON.stringify(service.stops) !== JSON.stringify(expectedStops)) errors.push("紀勢本線の普通列車の停車順が不正です: " + id);
+  if (expectedDepartures && JSON.stringify(service.departureTimes) !== JSON.stringify(expectedDepartures)) errors.push("紀勢本線の普通列車の発車時刻が不正です: " + id);
+}
+for (const id of ["mie-kisei-line-short-out","mie-kisei-line-short-out-mirror","wakayama-kisei-line-short-out","wakayama-kisei-line-short-out-mirror"]) {
+  if (byServiceId(id)) errors.push("紀勢本線の重複する短区間普通列車が残っています: " + id);
+}
+if (!kiseiServices.some(service => service.stops?.includes("rail-1163929") && service.stops?.includes("wakayama-sta"))) errors.push("紀伊田辺駅と和歌山駅の普通列車接続がありません");
+if (!kiseiServices.some(service => service.stops?.[0] === "rail-1163929" && service.stops?.at(-1) === "rail-1151041")) errors.push("紀伊田辺駅から新宮駅への普通列車接続がありません");
+
 const attractionCount = placesData.places.reduce((sum, group) => sum + (group.attractions || []).length, 0);
 console.log("全国データ整合性チェック:");
 console.log("- 交通拠点: " + nodesData.nodes.length);
