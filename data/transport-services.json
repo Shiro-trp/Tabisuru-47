@@ -3297,7 +3297,7 @@
         "rail-1163938",
         "rail-1163929"
       ],
-      "direction": "out",
+      "direction": "back",
       "intervalMinutes": 60,
       "startOffsetMinutes": 0
     },
@@ -3311,7 +3311,7 @@
         "rail-1163938",
         "wakayama-sta"
       ],
-      "direction": "back",
+      "direction": "out",
       "intervalMinutes": 60,
       "startOffsetMinutes": 0
     },
@@ -18752,7 +18752,7 @@
         "rail-1163907",
         "rail-1151041"
       ],
-      "direction": "out",
+      "direction": "back",
       "intervalMinutes": 180,
       "startOffsetMinutes": 0,
       "departureTimes": [
@@ -18776,7 +18776,7 @@
         "rail-1163926",
         "rail-1163929"
       ],
-      "direction": "back",
+      "direction": "out",
       "intervalMinutes": 180,
       "startOffsetMinutes": 0,
       "departureTimes": [
