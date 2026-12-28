@@ -31,7 +31,7 @@ const zeroAttractionHubs = nodesData.nodes.filter(node =>
 const weekdayFields = ["closedWeekdays", "weeklyClosedDays"];
 
 
-const intentionallyRemovedStations = ["大津港駅","南羽咋駅","木造駅","鰺ケ沢駅","深浦駅","岩館駅","相知駅","多久駅","船岡（宮城）駅"];
+const intentionallyRemovedStations = ["大津港駅","南羽咋駅","木造駅","鰺ケ沢駅","深浦駅","岩館駅","相知駅","多久駅","船岡（宮城）駅","大草駅","肥前古賀駅","高田（長崎）駅","湯江駅","中山香駅","豊前善光寺駅","豊後荻駅","滝水駅","湯之元駅","櫛ヶ浜駅","佃駅"];
 const intentionallyKeptStations = ["小海駅","下仁田駅","那須烏山駅"];
 for (const name of intentionallyRemovedStations) if (nodesData.nodes.some(node => node.name === name)) errors.push("削除済み駅が残っています: " + name);
 for (const name of intentionallyKeptStations) if (!nodesData.nodes.some(node => node.name === name)) errors.push("保持対象駅がありません: " + name);
