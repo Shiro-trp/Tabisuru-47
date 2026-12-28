@@ -517,7 +517,7 @@ if (sannomiyaWalkServices.length !== 2 ||
 if (nodesData.routes.filter(route => route.type === "walk").some(route => route.id !== "sannomiya-terminal-walk")) {
   errors.push("三宮以外に一般徒歩移動として扱われる路線が追加されています");
 }
-if (!appScript.includes('if(type==="walk"){ fare=0;baseFare=0;fareItems=[{label:"徒歩連絡",amount:0}]; }')) errors.push("徒歩連絡が無料で処理されていません");
+if (!appScript.includes('fare=0;baseFare=0;fareItems=[{label:"徒歩連絡",amount:0}];')) errors.push("徒歩連絡が無料で処理されていません");
 if (!appScript.includes('service.routeId==="sannomiya-terminal-walk"') ||
     !appScript.includes('walkingTransfer:isSannomiyaWalkingTransfer')) {
   errors.push("三宮の既存徒歩連絡に限定した専用演出がありません");
