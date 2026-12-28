@@ -3497,3 +3497,64 @@ body{
   .game-action-card strong{font-size:13px}
   .game-action-card span{font-size:9px}
 }
+
+
+/* v1.4.7: compact, consistent three-line hub menu cards */
+.game-action-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px;
+  margin-top:9px;
+}
+.game-action-card{
+  box-sizing:border-box;
+  display:flex;
+  min-width:0;
+  min-height:78px;
+  height:78px;
+  padding:7px 8px;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  overflow:hidden;
+  border-radius:10px;
+  text-align:center;
+}
+.game-action-card > .game-icon,
+.game-action-card > svg{
+  display:block;
+  width:19px !important;
+  height:19px !important;
+  flex:0 0 19px;
+  margin:0 0 1px;
+}
+.game-action-card strong{
+  display:block;
+  max-width:100%;
+  margin:0;
+  font-size:13px;
+  line-height:1.25;
+  font-weight:600;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+.game-action-card span{
+  display:block;
+  max-width:100%;
+  margin:0;
+  color:#7a8588;
+  font-size:9px;
+  line-height:1.25;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+.game-action-card.game-primary-card{
+  box-shadow:inset 3px 0 0 #718d79;
+}
+@media(max-width:380px){
+  .game-action-grid{gap:6px}
+  .game-action-card{height:74px;min-height:74px;padding:6px}
+  .game-action-card > .game-icon,.game-action-card > svg{width:18px!important;height:18px!important;flex-basis:18px}
+  .game-action-card strong{font-size:12px}
+  .game-action-card span{font-size:8px}
+}

@@ -622,3 +622,9 @@ https://shiro-trp.github.io/Tabisuru-47/
 - Keep vertical scrolling available and prevent unintended horizontal overflow.
 - Keep pinch-to-zoom disabled for the game UI while preserving the map's own zoom controls.
 - No changes to game rules, travel data, or saved games.
+
+## v1.4.7 — compact hub menu cards
+- Reduce the two-column hub action cards to a compact 78px height (74px on narrow phones).
+- Standardize each card to icon, menu title, and smaller description in a centered vertical stack.
+- Add matching icons to national disruption information, free passes, and pastime actions.
+- Keep the two-column layout and preserve all existing menu actions and game state.
