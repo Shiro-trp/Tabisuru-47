@@ -423,10 +423,10 @@ for (const required of [
 }
 
 const namerikawaNode = nodesData.nodes.find(node => node.id === "rail-9942514" && node.name === "滑川駅");
-const ainokazeRoute = nodesData.routes.find(route => route.id === "ainokaze-toyama");
+const ainokazeRouteForNamerikawa = nodesData.routes.find(route => route.id === "ainokaze-toyama");
 const namerikawaPlace = placesData.places.find(group => group.nodeId === "rail-9942514");
 if (!namerikawaNode || !namerikawaNode.lines?.includes("あいの風とやま鉄道")) errors.push("滑川駅の交通拠点・路線登録がありません");
-if (!ainokazeRoute || ainokazeRoute.stops.indexOf("rail-9942514") !== ainokazeRoute.stops.indexOf("toyama-sta") + 1 || ainokazeRoute.stops.indexOf("rail-9942516") !== ainokazeRoute.stops.indexOf("rail-9942514") + 1) errors.push("あいの風とやま鉄道線の富山〜滑川〜魚津の駅順が不正です");
+if (!ainokazeRouteForNamerikawa || ainokazeRouteForNamerikawa.stops.indexOf("rail-9942514") !== ainokazeRouteForNamerikawa.stops.indexOf("toyama-sta") + 1 || ainokazeRouteForNamerikawa.stops.indexOf("rail-9942516") !== ainokazeRouteForNamerikawa.stops.indexOf("rail-9942514") + 1) errors.push("あいの風とやま鉄道線の富山〜滑川〜魚津の駅順が不正です");
 if (!namerikawaPlace) errors.push("滑川駅の観光・施設データがありません");
 for (const service of servicesData.services.filter(item => item.routeId === "ainokaze-toyama" && item.stops.includes("toyama-sta") && item.stops.includes("rail-9942516"))) {
   const toyamaIndex = service.stops.indexOf("toyama-sta");
