@@ -651,3 +651,9 @@ https://shiro-trp.github.io/Tabisuru-47/
 - Add Japanese-style inn accommodation to hot-spring hubs that previously had no ryokan / onsen lodging option.
 - Add regression checks for destination notifications, hidden locked sheets, theme target registration, and hot-spring lodging coverage.
 - Save-data shape remains backward compatible; previously earned stamps and rewards are preserved.
+
+
+## スタンプラリー報酬の調整
+- 都道府県巡りと4種類のテーマ別スタンプラリーの新規達成報酬を見直し
+- 全シートを新規に完走した場合の累計報酬を約17.6万円に調整（従来約42.9万円）
+- 既存セーブの獲得済みスタンプ・受取済み報酬は維持し、過去分の差額調整は行わない
