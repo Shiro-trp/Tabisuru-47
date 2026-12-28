@@ -4,9 +4,9 @@
   "source": "data/transport-nodes.json",
   "strategy": "coverage-first",
   "summary": {
-    "total": 581,
+    "total": 582,
     "byType": {
-      "station": 462,
+      "station": 463,
       "destination": 37,
       "airport": 16,
       "port": 66
@@ -17,7 +17,7 @@
       "東北": 74,
       "関東": 82,
       "東海": 34,
-      "近畿": 74,
+      "近畿": 75,
       "中国": 51,
       "四国": 35,
       "九州": 72,
@@ -26,7 +26,7 @@
     },
     "byTerrain": {
       "inland-plain-or-basin": 389,
-      "mountain-valley-or-basin": 62,
+      "mountain-valley-or-basin": 63,
       "island-landscape": 10,
       "airport-coastal-or-inland": 16,
       "coastal-harbor": 51,
@@ -36,14 +36,14 @@
       "island-harbor": 16
     },
     "byStatus": {
-      "procedural-background-assigned": 581
+      "procedural-background-assigned": 582
     },
     "byArtFamily": {
       "major-city-urban-fabric": 44,
       "regional-town-or-landscape": 3,
       "regional-city-urban-fabric": 300,
       "rural-station-landscape": 51,
-      "mountain-valley-settlement": 58,
+      "mountain-valley-settlement": 59,
       "island-landscape": 10,
       "airport-terminal-and-runway": 16,
       "coastal-ferry-harbor": 50,
@@ -56,20 +56,20 @@
       "large": 44,
       "small-to-medium": 7,
       "medium": 338,
-      "small": 73,
+      "small": 74,
       "tourism-area": 37,
       "infrastructure-dominant": 16,
       "harbor-settlement": 50,
       "island-harbor": 16
     },
-    "runtimeProceduralAssignments": 581,
+    "runtimeProceduralAssignments": 582,
     "registeredIllustrationAssets": 0,
     "familyCounts": {
       "major-city-urban-fabric": 44,
       "regional-town-or-landscape": 3,
       "regional-city-urban-fabric": 300,
       "rural-station-landscape": 51,
-      "mountain-valley-settlement": 58,
+      "mountain-valley-settlement": 59,
       "island-landscape": 10,
       "airport-terminal-and-runway": 16,
       "coastal-ferry-harbor": 50,
@@ -12281,6 +12281,30 @@
       "classificationConfidence": "rule-reviewed-v1",
       "artFamily": "rural-station-landscape",
       "firstPassVisualDirection": "山林に囲まれた小さな駅。手前に線路とホーム、背後に山並みと森林を重ね、海は遠景に控えめに置く。",
+      "runtimeBackground": "procedural-scene-family",
+      "assetStatus": "illustration-pending"
+    },
+    {
+      "nodeId": "ayabe-sta",
+      "name": "綾部駅",
+      "prefecture": "京都府",
+      "region": "近畿",
+      "hubType": "station",
+      "terrain": "mountain-valley-or-basin",
+      "urbanScale": "small",
+      "climate": {
+        "snow": "light",
+        "vegetation": "warm-temperate"
+      },
+      "landmarkCandidates": [
+        "あやべグンゼスクエア",
+        "由良川"
+      ],
+      "asset": null,
+      "status": "procedural-background-assigned",
+      "classificationConfidence": "rule-reviewed-v1",
+      "artFamily": "mountain-valley-settlement",
+      "firstPassVisualDirection": "由良川沿いの盆地に広がる綾部の市街地。駅前の低層建築と遠景の里山を重ね、落ち着いた地方都市として描く。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     }
