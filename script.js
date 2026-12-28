@@ -5503,7 +5503,8 @@ function getTransportSeatOptions(service,baseFare){
  ];
  if(mode==="flight"){
   const options=[{id:"economy",label:"エコノミークラス",surcharge:0,fatigue:1}];
-  if(service.kind!=="lcc"){
+  const isLcc=service.kind==="lcc"||/LCC|格安/.test(String(service.airline||service.operator||""));
+  if(!isLcc){
    options.push({id:"business",label:"ビジネスクラス",surcharge:surcharge(75,3500),fatigue:.68});
    options.push({id:"first",label:"ファーストクラス",surcharge:surcharge(150,8000),fatigue:.5});
   }
