@@ -3553,7 +3553,8 @@ function travelEstimate(service,fromIndex,toIndex) {
   if(type==="walk"){
     fare=0;baseFare=0;fareItems=[{label:"徒歩連絡",amount:0}];
   }else if(type==="bus"){
-    fare=Math.max(200,round10(km*12));
+    const fixedBusFare=Number(service.fixedFare);
+    fare=Number.isFinite(fixedBusFare)&&fixedBusFare>0?round10(fixedBusFare):Math.max(200,round10(km*12));
     baseFare=fare;
     fareItems=[{label:"バス運賃",amount:fare}];
   }else if(type==="rail"){
@@ -3768,12 +3769,16 @@ function isRouteDepartureSlotTakenByLongerService(service,fromIndex,departure) {
   });
 }
 function serviceStartMinute(service) {
+ const configured=Number(service?.startMinute);
+ if(Number.isFinite(configured)&&configured>=0)return Math.min(1439,Math.floor(configured));
  const type=serviceMode(service);if(type==="shinkansen")return 360;if(type==="bus")return 330;return 300;
 }
 function isOvernightFerryService(service){
  return serviceMode(service)==="ferry"&&service.overnight===true;
 }
 function serviceEndMinute(service,fromIndex=0) {
+ const configured=Number(service?.endMinute);
+ if(Number.isFinite(configured)&&configured>=0)return Math.min(1499,Math.floor(configured));
  const mode=serviceMode(service);
  if(mode==="flight")return 22*60;
  if(mode==="shinkansen")return 1440;
