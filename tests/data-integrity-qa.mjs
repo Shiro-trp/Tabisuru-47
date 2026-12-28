@@ -177,6 +177,8 @@ if (!muroranRoute || muroranRoute.stops.indexOf("koboro-sta") !== muroranRoute.s
 for (const id of ["hokkaido-muroran-out-local", "hokkaido-muroran-back-local"]) {
   const service = servicesData.services.find(item => item.id === id);
   if (!service || !(service.stops || []).includes("koboro-sta")) errors.push("小幌駅を通る室蘭本線普通列車がありません: " + id);
+  if (service && id.endsWith("out-local") && service.stops.indexOf("koboro-sta") !== service.stops.indexOf("oshimambe-sta") + 1) errors.push("長万部方面からの小幌駅の停車順が不正です");
+  if (service && id.endsWith("back-local") && service.stops.indexOf("koboro-sta") !== service.stops.indexOf("noboribetsu-sta") + 1) errors.push("登別方面からの小幌駅の停車順が不正です");
 }
 const sotaroNode = nodeMap.get("rail-1190706");
 if (!sotaroNode || sotaroNode.name !== "宗太郎駅" || sotaroNode.type !== "station") {
