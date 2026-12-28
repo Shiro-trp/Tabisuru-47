@@ -230,7 +230,7 @@ for (const id of ["ainokaze-takaoka-toyama", "ainokaze-toyama-uozu", "ainokaze-u
 }
 for (const id of ["oito-west-out-local", "oito-west-back-local"]) {
   const service = servicesData.services.find(item => item.id === id);
-  if (!service || service.intervalMinutes !== 180) errors.push("大糸線の南小谷〜糸魚川区間の運行間隔が不正: " + id);
+  if (!service || service.intervalMinutes !== 120) errors.push("大糸線の南小谷〜糸魚川区間の運行間隔が不正: " + id);
 }
 const serviceStopIds = new Set(servicesData.services.flatMap(service => service.stops || []));
 
@@ -382,6 +382,20 @@ if (excessiveLocalHeadways.length) {
     excessiveLocalHeadways.map(service => service.id + "(" + service.intervalMinutes + "分)").join(", "));
 }
 
+const appScript = fs.readFileSync(path.join(root, "script.js"), "utf8");
+for (const required of [
+  "function getRailPhysicalPathForService",
+  "function getAffectedServiceSegmentIndexes",
+  "function getTransportSeatOptions",
+  "function getTransportFatigueBase",
+  "travel.fatigueMultiplier",
+  'id:"green"',
+  'id:"suite"',
+  'id:"business"',
+  'id:"first"'
+]) {
+  if (!appScript.includes(required)) errors.push("交通・座席機能の実装が不足しています: " + required);
+}
 const attractionCount = placesData.places.reduce((sum, group) => sum + (group.attractions || []).length, 0);
 console.log("全国データ整合性チェック:");
 console.log("- 交通拠点: " + nodesData.nodes.length);

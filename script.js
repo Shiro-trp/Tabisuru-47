@@ -1934,7 +1934,10 @@ function advanceGame(minutes,travel={}) {
   // 体力：1日の活動で夜に消耗しきる水準。休憩・睡眠中は体力が減らない。
   const activeTravelMinutes=Math.max(0,travelMinutes-sleepMinutes);
   const activeTravelRatio=travelMinutes>0?activeTravelMinutes/travelMinutes:0;
-  let staminaLoad=(Number(demoGame.staminaLoad)||0)+(elapsed-sleepMinutes-staminaRecoveryMinutes)/12+waitMinutes/30+activeTravelMinutes/20+distance*activeTravelRatio/60;
+  const travelFatigueMultiplier=Math.max(.2,Math.min(2,Number(travel.fatigueMultiplier)||1));
+  const distanceFatigueMultiplier=1+Math.min(.8,Math.max(0,distance-100)/500);
+  const nonTravelActiveMinutes=Math.max(0,elapsed-sleepMinutes-staminaRecoveryMinutes-activeTravelMinutes);
+  let staminaLoad=(Number(demoGame.staminaLoad)||0)+nonTravelActiveMinutes/12+waitMinutes/30+(activeTravelMinutes/20+distance*activeTravelRatio/60)*travelFatigueMultiplier*distanceFatigueMultiplier;
   // 満腹度が0の間は空腹による疲労が進み、体力消耗を通常の1.5倍にする。
   if(demoGame.fullness<=0)staminaLoad*=1.5;
   const staminaLoss=Math.floor(staminaLoad);
@@ -3834,13 +3837,10 @@ function getServiceSuspensionStopLimit(service,fromIndex,maxIndex,departure){
  if(disruption?.status!=="suspended")return maxIndex;
  const stops=service.stops||[];
  const affectedSegments=Array.isArray(disruption.affectedSegmentKeys)?disruption.affectedSegmentKeys:[];
- // No section is specified for this suspension: the entire service is suspended.
  if(!affectedSegments.length)return fromIndex;
- // A segment key identifies the exact adjacent pair of stations, not a broad
- // weather area. Stop immediately before the first closed segment ahead.
+ const affectedIndexes=new Set(getAffectedServiceSegmentIndexes(service,affectedSegments));
  for(let index=Math.max(0,fromIndex);index<stops.length-1&&index<maxIndex;index++){
-  const key=[stops[index],stops[index+1]].sort().join("|");
-  if(affectedSegments.includes(key))return Math.min(maxIndex,index);
+  if(affectedIndexes.has(index))return Math.min(maxIndex,index);
  }
  return maxIndex;
 }
@@ -4613,6 +4613,55 @@ function getDailyWeatherAffectedRoutes(dateKey){
  if(dailyWeatherAffectedRoutesCache.size>90)dailyWeatherAffectedRoutesCache.delete(dailyWeatherAffectedRoutesCache.keys().next().value);
  return result;
 }
+const railPhysicalPathCache=new Map();
+function getRailPhysicalPathForService(service){
+ if(!service||serviceMode(service)!=="rail")return service?.stops||[];
+ const cacheKey=String(service.id||"")+"|"+String(service.routeId||"");
+ if(railPhysicalPathCache.has(cacheKey))return railPhysicalPathCache.get(cacheKey);
+ const serviceStops=Array.isArray(service.stops)?service.stops:[];
+ if(serviceStops.length<2)return serviceStops;
+ const ownRoute=getTransportRouteById(service.routeId);
+ const basePath=Array.isArray(ownRoute?.stops)&&ownRoute.stops.length>1?ownRoute.stops:serviceStops;
+ const containsInOrder=(path,sequence)=>{
+  let cursor=0;
+  for(const id of sequence){const found=path.indexOf(id,cursor);if(found<0)return false;cursor=found+1;}
+  return true;
+ };
+ const orientedBase=containsInOrder(basePath,serviceStops)?basePath:
+  containsInOrder(basePath.slice().reverse(),serviceStops)?basePath.slice().reverse():basePath;
+ const candidates=[];
+ const routePaths=transportRoutes.filter(route=>route.type==="rail"&&Array.isArray(route.stops)&&route.stops.length>=orientedBase.length);
+ for(const route of routePaths){
+  for(const path of [route.stops,route.stops.slice().reverse()]){
+   let cursor=0,indices=[],matched=true;
+   for(const id of orientedBase){const found=path.indexOf(id,cursor);if(found<0){matched=false;break;}indices.push(found);cursor=found+1;}
+   if(!matched)continue;
+   const corridor=path.slice(indices[0],indices.at(-1)+1);
+   candidates.push({path:corridor,routeMatch:route.id===service.routeId});
+  }
+ }
+ candidates.sort((a,b)=>b.path.length-a.path.length||Number(b.routeMatch)-Number(a.routeMatch));
+ let result=candidates[0]?.path||orientedBase;
+ if(!containsInOrder(result,serviceStops))result=result.slice().reverse();
+ if(!containsInOrder(result,serviceStops))result=serviceStops;
+ railPhysicalPathCache.set(cacheKey,result);
+ if(railPhysicalPathCache.size>2500)railPhysicalPathCache.delete(railPhysicalPathCache.keys().next().value);
+ return result;
+}
+function getAffectedServiceSegmentIndexes(service,affectedSegments){
+ const stops=service?.stops||[],path=getRailPhysicalPathForService(service),indexes=[];
+ if(stops.length<2||!affectedSegments?.length)return indexes;
+ const affected=new Set(affectedSegments);
+ let cursor=0,pathIndexes=[];
+ for(const id of stops){const found=path.indexOf(id,cursor);if(found<0){pathIndexes=[];break;}pathIndexes.push(found);cursor=found+1;}
+ if(pathIndexes.length!==stops.length)return indexes;
+ for(let i=0;i<stops.length-1;i++){
+  for(let p=pathIndexes[i];p<pathIndexes[i+1];p++){
+   if(affected.has([path[p],path[p+1]].sort().join("|"))){indexes.push(i);break;}
+  }
+ }
+ return indexes;
+}
 let railDisruptionSharingIndex=null;
 function getRailDisruptionSharingIndex(){
  if(railDisruptionSharingIndex)return railDisruptionSharingIndex;
@@ -4624,7 +4673,7 @@ function getRailDisruptionSharingIndex(){
  });
  routeOrder.forEach(id=>{
   const service=serviceByRoute.get(id),route=routeById.get(id);
-  const stops=route?.stops?.length?route.stops:(service?.stops||[]);
+  const stops=getRailPhysicalPathForService(service);
   const segments=new Set(stops.slice(1).map((nodeId,index)=>[stops[index],nodeId].sort().join("|")));
   routeSegments.set(id,segments);
   segments.forEach(segment=>{
@@ -4654,12 +4703,18 @@ function getServiceManagementSections(stops){
 function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
  if(!service)return null;
  const disruptionSeed=ensureDisruptionSeed();
- const mode=serviceMode(service),routeKey=service.routeId||service.id,cacheKey=dateKey+"|"+routeKey;
+ const mode=serviceMode(service),routeKey=service.routeId||service.id;
+ const physicalPath=mode==="rail"?getRailPhysicalPathForService(service):[];
+ const forwardPathKey=physicalPath.join(">");
+ const reversePathKey=physicalPath.slice().reverse().join(">");
+ const physicalPathKey=forwardPathKey&&reversePathKey?(forwardPathKey<reversePathKey?forwardPathKey:reversePathKey):routeKey;
+ const visitKey=mode==="rail"?"rail:"+physicalPathKey:routeKey;
+ const cacheKey=dateKey+"|"+visitKey;
  if(transportDisruptionCache.has(cacheKey))return resolveTransportDisruptionState(transportDisruptionCache.get(cacheKey),dateKey);
- if(visited.has(routeKey))return null;
- visited.add(routeKey);
+ if(visited.has(visitKey)||visited.has(routeKey))return null;
+ visited.add(visitKey);visited.add(routeKey);
  const routeInfo=getTransportRouteById(service.routeId);
- const stops=Array.isArray(routeInfo?.stops)&&routeInfo.stops.length>1?routeInfo.stops:(Array.isArray(service.stops)&&service.stops.length?service.stops:[]);
+ const stops=mode==="rail"?physicalPath:(Array.isArray(routeInfo?.stops)&&routeInfo.stops.length>1?routeInfo.stops:(Array.isArray(service.stops)&&service.stops.length?service.stops:[]));
  const managementSections=getServiceManagementSections(stops);
  const daily=getDailyWeatherAffectedRoutes(dateKey);
  const regionalSection=managementSections.find(section=>section.area===daily.region);
@@ -4750,6 +4805,9 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
    result={...result,affectedSegmentKeys:[[stops[chosen],stops[chosen+1]].sort().join("|")]};
   }
  }
+ // Cache the route-local event before resolving shared-track effects. This lets
+ // overlapping express/local services read the same source event regardless of query order.
+ transportDisruptionCache.set(cacheKey,result);
  // Share weather-related suspension/delay across services that traverse the
  // same physical rail section, even when their timetable route IDs differ.
  if(mode==="rail"&&stops.length>1){
@@ -4760,14 +4818,27 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
   serviceSegments.forEach(segment=>(sharingIndex.routesBySegment.get(segment)||[]).forEach(id=>overlappingRoutes.add(id)));
   // Preserve the original candidate order: selected weather routes first, then timetable route order.
   const candidateRouteIds=[...daily.selected,...sharingIndex.routeOrder].filter((id,index,list)=>id!==routeKey&&overlappingRoutes.has(id)&&list.indexOf(id)===index);
+  const routeOrderIndex=new Map(sharingIndex.routeOrder.map((id,index)=>[id,index]));
+  const isExpressService=item=>["limited-express","sleeper-express"].includes(item?.kind);
+  candidateRouteIds.sort((a,b)=>{
+   const aService=sharingIndex.serviceByRoute.get(a),bService=sharingIndex.serviceByRoute.get(b);
+   const aCross=isExpressService(service)!==isExpressService(aService)?1:0;
+   const bCross=isExpressService(service)!==isExpressService(bService)?1:0;
+   return bCross-aCross||(routeOrderIndex.get(a)??9999)-(routeOrderIndex.get(b)??9999);
+  });
   for(const affectedRouteId of candidateRouteIds.slice(0,4)){
    if(visited.size>=4)break;
-   if(visited.has(affectedRouteId))continue;
    const affectedService=sharingIndex.serviceByRoute.get(affectedRouteId);
    if(!affectedService)continue;
+   const affectedPath=getRailPhysicalPathForService(affectedService);
+   const affectedForward=affectedPath.join(">"),affectedReverse=affectedPath.slice().reverse().join(">");
+   const affectedVisitKey="rail:"+(affectedForward<affectedReverse?affectedForward:affectedReverse);
+   const affectedCacheKey=dateKey+"|"+affectedVisitKey;
+   const sourceAlreadyResolved=transportDisruptionCache.has(affectedCacheKey);
+   if((visited.has(affectedVisitKey)||visited.has(affectedRouteId))&&!sourceAlreadyResolved)continue;
    // Reuse an existing incident only on identical physical track sections.
    // This prevents a route-wide or multi-route cascade from being invented.
-   const nextVisited=new Set(visited);nextVisited.add(routeKey);
+   const nextVisited=new Set(visited);nextVisited.add(visitKey);nextVisited.add(routeKey);
    const sourceDisruption=getServiceDisruption(affectedService,dateKey,nextVisited);
    if(!sourceDisruption)continue;
    const sourceSegments=Array.isArray(sourceDisruption.affectedSegmentKeys)?sourceDisruption.affectedSegmentKeys:[];
@@ -4815,8 +4886,7 @@ function getRunDelayMinutes(disruption,stopIndex,service=null,runId="",dateKey=g
  const trainDelay=Math.max(5,Math.min(150,Math.round((initial+variation)/5)*5));
  const affected=Array.isArray(disruption?.affectedSegmentKeys)?disruption.affectedSegmentKeys:[];
  if(affected.length&&Array.isArray(service?.stops)){
-  const indexes=[];
-  for(let i=0;i<service.stops.length-1;i++)if(affected.includes([service.stops[i],service.stops[i+1]].sort().join("|")))indexes.push(i);
+  const indexes=getAffectedServiceSegmentIndexes(service,affected);
   if(!indexes.length)return remember(0);
   const index=Number(stopIndex)||0;
   const nearest=Math.min(...indexes.map(value=>Math.abs(index-value)));
@@ -4868,7 +4938,7 @@ function getTransportDisruptionsForNode(node=getCurrentNode()){
   const key=service.routeId||service.id,disruption=getServiceDisruption(service);if(!disruption)return;
   const affected=Array.isArray(disruption.affectedSegmentKeys)?disruption.affectedSegmentKeys:[];
   if(affected.length){
-   const routeStops=getTransportRouteById(service.routeId)?.stops||service.stops||[];
+   const routeStops=getRailPhysicalPathForService(service);
    const index=routeStops.indexOf(node.id);
    const nearby=affected.some(segment=>{
     const parts=segment.split("|"),a=routeStops.indexOf(parts[0]),b=routeStops.indexOf(parts[1]);
@@ -4890,7 +4960,7 @@ function getNationalTransportDisruptions(){
   if(!["rail","shinkansen"].includes(serviceMode(service)))return;
   const key=service.routeId||service.id;if(unique.has(key))return;
   const disruption=getServiceDisruption(service);if(!disruption)return;
-  const route=getTransportRouteById(service.routeId),stops=(route?.stops?.length?route.stops:service.stops||[]).map(id=>getTransportNodeById(id)).filter(Boolean);
+  const route=getTransportRouteById(service.routeId),stops=getRailPhysicalPathForService(service).map(id=>getTransportNodeById(id)).filter(Boolean);
   const affected=Array.isArray(disruption.affectedSegmentKeys)?disruption.affectedSegmentKeys:[];
   let from=null,to=null;
   if(affected.length){
@@ -5419,54 +5489,88 @@ function renderTimetable() {
   confirmJourney({service:journey.service,destination:node,fromIndex:journey.fromIndex,toIndex,...estimate,departure:journey.departure,waitMinutes:journey.waitMinutes,interval:serviceIntervalMinutes(journey.service,journey.fromIndex)});
  }));
 }
-function confirmJourney(journey) {
-  if(!journey)return;
-  const {service,destination,minutes,fare,type,waitMinutes,departure}=journey;
-  if(["rail","shinkansen"].includes(serviceMode(service))&&isTrainServiceClosedToday(getCurrentNode(),getTimetableServices()))return;
-  const stops=journeyStopNames(journey).map(escapeGameText).join(" → ");
-  const fareItems=(journey.fareItems||[{label:"運賃",amount:fare}]).map(item=>escapeGameText(item.label)+" ¥"+Number(item.amount).toLocaleString("ja-JP")).join(" ＋ ");
-  const sleeperRecovery=service.kind==="sleeper-express"?Math.min(50,Math.floor(minutes/60*5)):0;
-  const ferryRecovery=service.kind==="ferry"?Math.min(70,Math.floor(minutes/60*8)):0;
-  const waitAlert=waitMinutes>=120?'<div class="game-panel wait-time-alert" role="alert"><strong>'+gameIcon("alert",18)+' 発車まで2時間以上あります</strong><p>待ち時間は約'+waitMinutes+'分です。休憩や食事をしてから乗車することもできます。</p></div>':"";
-  const body=waitAlert+'<div class="game-panel"><span class="route-type">'+serviceModeLabel(type)+' · '+serviceKindLabel(service.kind,service)+'</span><h2>'+escapeGameText(demoGame.station.name)+' → '+escapeGameText(destination.name)+'</h2><p>次の発車：'+formatClock(departure)+'</p><p>出発まで：約'+waitMinutes+'分</p><p>'+(service.kind==="ferry"?"乗船時間":"乗車時間")+'：約'+minutes+'分</p><p>到着予定：'+formatClock(departure+minutes)+'</p>'+(service.kind==="ferry"?'<p>船内で休息：体力消費なし・体力回復 約+'+ferryRecovery+'</p>':service.kind==="sleeper-express"?'<p>車内で休息：体力回復 約+'+sleeperRecovery+'（ホテルより少なめ）</p>':'')+'<p>運賃内訳：'+fareItems+'</p><p><strong>合計：¥'+fare.toLocaleString("ja-JP")+'</strong></p><div class="route-meta"><span>経由</span><strong>'+stops+'</strong></div><p class="muted">所要時間・運賃はゲーム内の推定値です。</p><button class="game-main-button" id="confirm-board" '+(demoGame.money<fare?'disabled':'')+'>乗車する</button></div>';
-  renderGameFrame("移動の確認",body,"時刻表へ戻る",renderTimetable);
-  const button=$("#confirm-board");
-  if(demoGame.money<fare){button.insertAdjacentHTML("afterend",'<p class="muted">所持金が足りません。</p>');return;}
-  button.addEventListener("click",()=>{
-    const fromName=demoGame.station.name,fromNodeId=demoGame.station.id,departureGameMinute=demoGame.minutes;
-    if(demoGame.money<fare)return;
-    beginTravelAnimation({from:fromName,to:destination.name,mode:type,minutes,detail:waitMinutes>0?"発車待ち約"+waitMinutes+"分を含む":"乗車時間"},()=>{
-      demoGame.money-=fare;
-      if(state.mode==="flag")demoGame.flagTransportCost=(demoGame.flagTransportCost||0)+fare;
-      advanceGame(waitMinutes+minutes,{
-        waitMinutes,
-        travelMinutes:minutes,
-        distanceKm:journey.km,
-        sleepMinutes:(service.kind==="sleeper-express"||service.kind==="ferry")?minutes:0,
-        staminaRecovery:service.kind==="ferry"?ferryRecovery:0
-      });
-      if(service.kind==="sleeper-express")demoGame.stamina=Math.min(getStaminaMax(),demoGame.stamina+sleeperRecovery);
-      demoGame.station={
-        id:destination.id,name:destination.name,prefecture:destination.prefecture,
-        city:destination.city,region:destination.region,
-        type:destination.type==="station"?"駅":destination.type==="airport"?"空港":destination.type==="destination"?"観光拠点":"港",
-        lines:destination.lines||[],walkAreas:destination.walkAreas||[],
-        nearbyPlaces:destination.nearbyPlaces||[],spots:destination.spots||[]
-      };
-      recordTravelLog("transport",{fromNodeId,fromName,toNodeId:destination.id,toName:destination.name,mode:type,serviceName:service.displayName||service.name||serviceKindLabel(service.kind,service),fare,distanceKm:Number(journey.km)||0,waitMinutes,rideMinutes:minutes,elapsedMinutes:demoGame.minutes-departureGameMinute,scheduledDeparture:journey.scheduledDeparture??departure,actualDeparture:departure,arrivalMinute:demoGame.minutes});
-      checkStampRallyArrival(destination.id);
-      const clearedMissions=recordScoreStationVisit(destination);
-      if(demoGame.plannedRoute){const planned=demoGame.plannedRoute.legs[demoGame.plannedRoute.currentLeg];if(planned&&planned.serviceId===service.id&&planned.toId===destination.id){demoGame.plannedRoute.currentLeg++;if(demoGame.plannedRoute.currentLeg>=demoGame.plannedRoute.legs.length)demoGame.plannedRoute=null;}}
-      saveCurrentTrip();
-      if(clearedMissions.length)showScoreMissionClear(clearedMissions,renderStationScreen);else renderStationScreen();
-    });
-  });
+function getTransportSeatOptions(service,baseFare){
+ const mode=serviceMode(service),kind=service.kind,base=Math.max(0,Number(baseFare)||0);
+ const surcharge=(rate,fixed)=>Math.max(fixed,Math.round(base*rate/100/100)*100);
+ if(mode==="shinkansen"||kind==="limited-express")return [
+  {id:"standard",label:"普通車",surcharge:0,fatigue:1},
+  {id:"green",label:"グリーン車（グリーン券）",surcharge:surcharge(30,1200),fatigue:.62}
+ ];
+ if(mode==="ferry")return [
+  {id:"second",label:"二等船室",surcharge:0,fatigue:1},
+  {id:"first",label:"一等船室",surcharge:surcharge(35,1200),fatigue:.72},
+  {id:"suite",label:"スイートルーム",surcharge:surcharge(90,3500),fatigue:.48}
+ ];
+ if(mode==="flight"){
+  const options=[{id:"economy",label:"エコノミークラス",surcharge:0,fatigue:1}];
+  const isLcc=service.kind==="lcc"||/LCC|格安/.test(String(service.airline||service.operator||""));
+  if(!isLcc){
+   options.push({id:"business",label:"ビジネスクラス",surcharge:surcharge(75,3500),fatigue:.68});
+   options.push({id:"first",label:"ファーストクラス",surcharge:surcharge(150,8000),fatigue:.5});
+  }
+  return options;
+ }
+ return [{id:"standard",label:"通常座席",surcharge:0,fatigue:1}];
 }
-const demoRegions = [
-  ["北海道","北海道"],["東北","青森・岩手・宮城・秋田・山形・福島"],["関東","茨城・栃木・群馬・埼玉・千葉・東京・神奈川"],
-  ["北陸","新潟・富山・石川・福井"],["中部","山梨・長野・岐阜・静岡・愛知"],["近畿","三重・滋賀・京都・大阪・兵庫・奈良・和歌山"],
-  ["中国","鳥取・島根・岡山・広島・山口"],["四国","徳島・香川・愛媛・高知"],["九州","福岡・佐賀・長崎・熊本・大分・宮崎・鹿児島"],["沖縄","沖縄"]
-];
+function getTransportFatigueBase(service){
+ const mode=serviceMode(service),kind=service?.kind;
+ if(mode==="shinkansen")return .55;
+ if(mode==="ferry")return .46;
+ if(mode==="flight")return .66;
+ if(mode==="bus")return 1.18;
+ if(mode==="walk")return 1.5;
+ if(mode==="taxi")return .9;
+ if(kind==="sleeper-express")return .72;
+ if(kind==="limited-express")return .9;
+ if(["rapid","rapid-airport","new-rapid"].includes(kind))return 1.15;
+ if(mode==="rail")return 1.42;
+ return 1;
+}
+function confirmJourney(journey) {
+ if(!journey)return;
+ const {service,destination,minutes,fare,type,waitMinutes,departure}=journey;
+ if(["rail","shinkansen"].includes(serviceMode(service))&&isTrainServiceClosedToday(getCurrentNode(),getTimetableServices()))return;
+ const stops=journeyStopNames(journey).map(escapeGameText).join(" → ");
+ const fareItems=(journey.fareItems||[{label:"運賃",amount:fare}]).map(item=>escapeGameText(item.label)+" ¥"+Number(item.amount).toLocaleString("ja-JP")).join(" ＋ ");
+ const seatOptions=getTransportSeatOptions(service,fare),initialSeat=seatOptions[0];
+ const seatSelect=seatOptions.length>1?'<label class="travel-seat-picker"><span>座席・客室</span><select id="travel-seat-class">'+seatOptions.map(option=>'<option value="'+option.id+'">'+escapeGameText(option.label)+(option.surcharge?'（追加 ¥'+option.surcharge.toLocaleString("ja-JP")+'）':'（追加料金なし）')+'</option>').join("")+'</select></label>':'<p>座席・客室：'+escapeGameText(initialSeat.label)+'</p>';
+ const sleeperRecovery=service.kind==="sleeper-express"?Math.min(50,Math.floor(minutes/60*5)):0;
+ const waitAlert=waitMinutes>=120?'<div class="game-panel wait-time-alert" role="alert"><strong>'+gameIcon("alert",18)+' 発車まで2時間以上あります</strong><p>待ち時間は約'+waitMinutes+'分です。休憩や食事をしてから乗車することもできます。</p></div>':"";
+ const seatDetails=seatOptions.length>1?'<p>座席追加料金：<strong id="seat-surcharge">¥'+initialSeat.surcharge.toLocaleString("ja-JP")+'</strong></p><p>疲労軽減：<strong id="seat-fatigue-label">'+Math.round((1-initialSeat.fatigue)*100)+'%軽減</strong></p>':"";
+ const body=waitAlert+'<div class="game-panel"><span class="route-type">'+serviceModeLabel(type)+' · '+serviceKindLabel(service.kind,service)+'</span><h2>'+escapeGameText(demoGame.station.name)+' → '+escapeGameText(destination.name)+'</h2><p>次の発車：'+formatClock(departure)+'</p><p>出発まで：約'+waitMinutes+'分</p><p>'+(service.kind==="ferry"?"乗船時間":"乗車時間")+'：約'+minutes+'分</p><p>到着予定：'+formatClock(departure+minutes)+'</p>'+seatSelect+seatDetails+(service.kind==="sleeper-express"?'<p>車内で休息：体力回復 約+'+sleeperRecovery+'（ホテルより少なめ）</p>':"")+'<p>運賃内訳：'+fareItems+'</p><p>基本運賃：¥'+fare.toLocaleString("ja-JP")+'</p><p><strong>合計：<span id="travel-total-fare">¥'+(fare+initialSeat.surcharge).toLocaleString("ja-JP")+'</span></strong></p><div class="route-meta"><span>経由</span><strong>'+stops+'</strong></div><p class="muted">座席料金・所要時間・運賃はゲーム内の推定値です。</p><button class="game-main-button" id="confirm-board" '+(demoGame.money<fare+initialSeat.surcharge?'disabled':'')+'>乗車する</button></div>';
+ renderGameFrame("移動の確認",body,"時刻表へ戻る",renderTimetable);
+ const seatControl=$("#travel-seat-class"),button=$("#confirm-board");
+ const getSelectedSeat=()=>seatOptions.find(option=>option.id===seatControl?.value)||initialSeat;
+ const updateSeatPreview=()=>{
+  const option=getSelectedSeat(),total=fare+option.surcharge;
+  const surchargeLabel=$("#seat-surcharge"),fatigueLabel=$("#seat-fatigue-label"),totalLabel=$("#travel-total-fare");
+  if(surchargeLabel)surchargeLabel.textContent="¥"+option.surcharge.toLocaleString("ja-JP");
+  if(fatigueLabel)fatigueLabel.textContent=Math.round((1-option.fatigue)*100)+"%軽減";
+  if(totalLabel)totalLabel.textContent="¥"+total.toLocaleString("ja-JP");
+  if(button)button.disabled=demoGame.money<total;
+ };
+ seatControl?.addEventListener("change",updateSeatPreview);
+ if(demoGame.money<fare+initialSeat.surcharge){button?.insertAdjacentHTML("afterend",'<p class="muted">所持金が足りません。</p>');return;}
+ button?.addEventListener("click",()=>{
+  const selectedSeat=getSelectedSeat(),totalFare=fare+selectedSeat.surcharge;
+  const fromName=demoGame.station.name,fromNodeId=demoGame.station.id,departureGameMinute=demoGame.minutes;
+  if(demoGame.money<totalFare)return;
+  beginTravelAnimation({from:fromName,to:destination.name,mode:type,minutes,detail:waitMinutes>0?"発車待ち約"+waitMinutes+"分を含む":"乗車時間"},()=>{
+   demoGame.money-=totalFare;
+   if(state.mode==="flag")demoGame.flagTransportCost=(demoGame.flagTransportCost||0)+totalFare;
+   const fatigueMultiplier=getTransportFatigueBase(service)*selectedSeat.fatigue;
+   advanceGame(waitMinutes+minutes,{waitMinutes,travelMinutes:minutes,distanceKm:journey.km,mode:type,serviceKind:service.kind,seatClass:selectedSeat.id,fatigueMultiplier,sleepMinutes:service.kind==="sleeper-express"?minutes:0});
+   if(service.kind==="sleeper-express")demoGame.stamina=Math.min(getStaminaMax(),demoGame.stamina+sleeperRecovery);
+   demoGame.station={id:destination.id,name:destination.name,prefecture:destination.prefecture,city:destination.city,region:destination.region,type:destination.type==="station"?"駅":destination.type==="airport"?"空港":destination.type==="destination"?"観光拠点":"港",lines:destination.lines||[],walkAreas:destination.walkAreas||[],nearbyPlaces:destination.nearbyPlaces||[],spots:destination.spots||[]};
+   recordTravelLog("transport",{fromNodeId,fromName,toNodeId:destination.id,toName:destination.name,mode:type,serviceName:service.displayName||service.name||serviceKindLabel(service.kind,service),fare:totalFare,baseFare:fare,seatClass:selectedSeat.id,seatLabel:selectedSeat.label,seatSurcharge:selectedSeat.surcharge,distanceKm:Number(journey.km)||0,waitMinutes,rideMinutes:minutes,elapsedMinutes:demoGame.minutes-departureGameMinute,scheduledDeparture:journey.scheduledDeparture??departure,actualDeparture:departure,arrivalMinute:demoGame.minutes});
+   checkStampRallyArrival(destination.id);
+   const clearedMissions=recordScoreStationVisit(destination);
+   if(demoGame.plannedRoute){const planned=demoGame.plannedRoute.legs[demoGame.plannedRoute.currentLeg];if(planned&&planned.serviceId===service.id&&planned.toId===destination.id){demoGame.plannedRoute.currentLeg++;if(demoGame.plannedRoute.currentLeg>=demoGame.plannedRoute.legs.length)demoGame.plannedRoute=null;}}
+   saveCurrentTrip();
+   if(clearedMissions.length)showScoreMissionClear(clearedMissions,renderStationScreen);else renderStationScreen();
+  });
+ });
+}
 function addTransportMarkers(map, selectedPrefecture=null, onNodeSelect=null) {
   const ns="http://www.w3.org/2000/svg";
   const markerGroup=document.createElementNS(ns,"g");

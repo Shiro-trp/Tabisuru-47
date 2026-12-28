@@ -110,6 +110,76 @@ async function runSession(browser, config) {
     await page.goto(baseURL, { waitUntil: "domcontentloaded", timeout: 30000 });
     await page.locator("#title-screen").waitFor({ state: "visible", timeout: 15000 });
 
+    await step("特急列車の物理区間連動と座席クラス", async () => {
+      const result = await page.evaluate(async () => {
+        await Promise.all([transportNodesReady, transportServicesReady]);
+        const express = getTimetableServices().find(service => service.id === "limited-azusa-down");
+        if (!express) throw new Error("特急あずさのテスト便が見つかりません");
+        const path = getRailPhysicalPathForService(express);
+        const segment = [path[1], path[2]].sort().join("|");
+        const affectedIndexes = getAffectedServiceSegmentIndexes(express, [segment]);
+        const local = getTimetableServices().find(service => service.id === "chuo-hachioji-takao-section-out");
+        if (!local) throw new Error("中央線の区間普通列車が見つかりません");
+        const localPath = getRailPhysicalPathForService(local);
+        const dateKey = gameDateKey();
+        const canonical = value => {
+          const forward = value.join(">");
+          const reverse = value.slice().reverse().join(">");
+          return forward < reverse ? forward : reverse;
+        };
+        const sharedSegment = ["hachioji-sta", "takao-sta"].sort().join("|");
+        const sourceCacheKey = dateKey + "|rail:" + canonical(path);
+        transportDisruptionCache.set(sourceCacheKey, {
+          status: "suspended", delayMinutes: 0, region: "関東", weather: "rain",
+          cause: "QA regression", routeId: express.routeId,
+          affectedSegmentKeys: [sharedSegment]
+        });
+        const expressState = getServiceDisruption(express, dateKey);
+        const localState = getServiceDisruption(local, dateKey);
+        transportDisruptionCache.clear();
+        const green = getTransportSeatOptions({ mode: "shinkansen", kind: "shinkansen" }, 10000);
+        const ferry = getTransportSeatOptions({ mode: "ferry", kind: "ferry" }, 10000);
+        const flight = getTransportSeatOptions({ mode: "flight", kind: "flight" }, 10000);
+        const lcc = getTransportSeatOptions({ mode: "flight", kind: "flight", airline: "LCC" }, 10000);
+        return {
+          expressStops: express.stops,
+          physicalPath: path,
+          localPhysicalPath: localPath,
+          affectedIndexes,
+          sharedStatus: [expressState?.status, localState?.status],
+          sharedSections: [expressState?.affectedSegmentKeys, localState?.affectedSegmentKeys],
+          green: green.map(item => ({ id: item.id, surcharge: item.surcharge, fatigue: item.fatigue })),
+          ferry: ferry.map(item => item.id),
+          flight: flight.map(item => item.id),
+          lcc: lcc.map(item => item.id),
+          localFatigue: getTransportFatigueBase({ mode: "rail", kind: "local" }),
+          expressFatigue: getTransportFatigueBase({ mode: "rail", kind: "limited-express" }),
+          shinkansenFatigue: getTransportFatigueBase({ mode: "shinkansen", kind: "shinkansen" }),
+          ferryFatigue: getTransportFatigueBase({ mode: "ferry", kind: "ferry" })
+        };
+      });
+      if (!result.physicalPath.includes("takao-sta") || result.affectedIndexes[0] !== 1) {
+        throw new Error("特急が通過する中間駅の線路障害を停車駅間へ投影できません: " + JSON.stringify(result));
+      }
+      if (result.sharedStatus[0] !== "suspended" || result.sharedStatus[1] !== "suspended" ||
+          !result.sharedSections[1]?.includes("hachioji-sta|takao-sta")) {
+        throw new Error("特急と普通列車の共用区間で運休状態が一致しません: " + JSON.stringify(result));
+      }
+      if (!result.green.some(item => item.id === "green" && item.surcharge > 0 && item.fatigue < 1)) {
+        throw new Error("グリーン車の追加料金・疲労軽減が設定されていません");
+      }
+      if (!result.ferry.includes("second") || !result.ferry.includes("first") || !result.ferry.includes("suite") ||
+          !result.flight.includes("economy") || !result.flight.includes("business") || !result.flight.includes("first") ||
+          result.lcc.length !== 1 || result.lcc[0] !== "economy") {
+        throw new Error("船・航空便の座席クラス設定が不正です: " + JSON.stringify(result));
+      }
+      if (!(result.localFatigue > result.expressFatigue &&
+            result.expressFatigue > result.shinkansenFatigue &&
+            result.shinkansenFatigue > result.ferryFatigue)) {
+        throw new Error("交通手段別の疲労係数が想定順になっていません: " + JSON.stringify(result));
+      }
+    });
+
     await step("雨・雪の不均一な降り方", async () => {
       const result = await page.evaluate(() => {
         const scene = document.createElement("div");
