@@ -561,9 +561,17 @@ async function runSession(browser, config) {
           }
           await page.locator("#confirm-board").click();
           if (config.requiredMode === "walk" && mode === "walk" && ["kobe-sta", "sannomiya-bus-terminal"].includes(config.startNodeId)) {
-            await page.locator(".travel-animation--walk").waitFor({ state: "visible", timeout: 10000 });
+            await page.locator(".travel-animation").waitFor({ state: "visible", timeout: 3000 }).catch(() => {});
+            const animationState = await page.evaluate(() => ({
+              title: document.querySelector(".game-topbar h1")?.textContent || "",
+              className: document.querySelector(".travel-animation")?.className || "",
+              confirmStillVisible: !!document.querySelector("#confirm-board")
+            }));
+            if (!animationState.className.includes("travel-animation--walk")) {
+              throw new Error("三宮の徒歩連絡演出が表示されていません: " + JSON.stringify(animationState));
+            }
             const animationText = await page.locator(".travel-animation--walk").innerText();
-            if (!animationText.includes("徒歩連絡中") || !animationText.includes("連絡通路")) throw new Error("三宮の徒歩連絡演出が表示されていません");
+            if (!animationText.includes("徒歩連絡中") || !animationText.includes("連絡通路")) throw new Error("三宮の徒歩連絡演出の文言が不正です");
           }
           await page.locator(".travel-loading-overlay").waitFor({ state: "hidden", timeout: 30000 }).catch(() => {});
           await page.locator(".station-hero").waitFor({ state: "visible", timeout: 30000 });
