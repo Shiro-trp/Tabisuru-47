@@ -473,6 +473,12 @@ for (const id of ["mie-kisei-line-short-out","mie-kisei-line-short-out-mirror","
 if (!kiseiServices.some(service => service.stops?.includes("rail-1163929") && service.stops?.includes("wakayama-sta"))) errors.push("紀伊田辺駅と和歌山駅の普通列車接続がありません");
 if (!kiseiServices.some(service => service.stops?.[0] === "rail-1163929" && service.stops?.at(-1) === "rail-1151041")) errors.push("紀伊田辺駅から新宮駅への普通列車接続がありません");
 
+
+const staminaLogic = appScript.slice(appScript.indexOf("const previousStaminaLoad="), appScript.indexOf("const staminaLoss=Math.floor(staminaLoad)", appScript.indexOf("const previousStaminaLoad=")));
+if (!staminaLogic.includes("newStaminaLoad*(1+0.5*emptyHungerRatio)")) errors.push("満腹度0の体力消耗1.5倍計算がありません");
+if (!staminaLogic.includes("progressUntilEmpty")) errors.push("満腹度が途中で0になった場合の体力消耗割合計算がありません");
+if (!staminaLogic.includes("fullnessBefore<=0")) errors.push("開始時点で満腹度0の場合の体力消耗計算がありません");
+
 const attractionCount = placesData.places.reduce((sum, group) => sum + (group.attractions || []).length, 0);
 console.log("全国データ整合性チェック:");
 console.log("- 交通拠点: " + nodesData.nodes.length);
