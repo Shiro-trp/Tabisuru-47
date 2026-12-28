@@ -4826,7 +4826,7 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
    const bCross=isExpressService(service)!==isExpressService(bService)?1:0;
    return bCross-aCross||(routeOrderIndex.get(a)??9999)-(routeOrderIndex.get(b)??9999);
   });
-  for(const affectedRouteId of candidateRouteIds.slice(0,8)){
+  for(const affectedRouteId of candidateRouteIds.slice(0,4)){
    if(visited.size>=4)break;
    const affectedService=sharingIndex.serviceByRoute.get(affectedRouteId);
    if(!affectedService)continue;
