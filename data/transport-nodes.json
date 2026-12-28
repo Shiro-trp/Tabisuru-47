@@ -14573,7 +14573,7 @@
       "speedClass": "air"
     },
     {
-      "id": "air-kushiro-kansai-kansai",
+      "id": "air-kushiro-kansai",
       "name": "釧路空港〜関西国際空港航空路線",
       "type": "flight",
       "stops": [
