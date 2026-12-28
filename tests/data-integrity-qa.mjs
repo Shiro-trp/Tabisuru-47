@@ -12,9 +12,9 @@ const errors = [];
 const isSkiArea = place => /スキー場/.test(String(place.name || "")) ||
   String(place.category || "") === "スキー場" || place.facilityType === "ski-resort";
 const isOnsen = place => !isSkiArea(place) &&
-  (/温泉/.test(String(place.name || "")) || /温泉/.test(String(place.category || "")));
+  /温泉/.test(String(place.name || "")) && !/温泉郷|温泉街|温泉地|温泉公園/.test(String(place.name || ""));
 const visibleAttractions = group => (group?.attractions || []).filter(place =>
-  place.category !== "食文化体験" &&
+  place.category === "観光地" &&
   !isOnsen(place) &&
   !/街並み散策/.test(String(place.name || "") + " " + String(place.category || "")) &&
   place.facilityType !== "lottery-counter"
@@ -28,6 +28,13 @@ if (streetStrolls.length) errors.push("街並み散策が観光地データに�
 const zeroAttractionHubs = nodesData.nodes.filter(node =>
   visibleAttractions(placesData.places.find(group => group.nodeId === node.id)).length === 0
 );
+const weekdayFields = ["closedWeekdays", "weeklyClosedDays"];
+for (const group of placesData.places) for (const place of group.attractions || []) for (const field of weekdayFields) {
+  if (place[field] !== undefined && (!Array.isArray(place[field]) || place[field].some(day => !Number.isInteger(day) || day < 0 || day > 6))) errors.push("休業曜日データが不正: " + place.name + " / " + field);
+}
+for (const group of placesData.places) for (const collection of [group.lodging || [], group.restaurants || [], group.souvenirShops || []]) for (const place of collection) for (const field of weekdayFields) {
+  if (place[field] !== undefined && (!Array.isArray(place[field]) || place[field].some(day => !Number.isInteger(day) || day < 0 || day > 6))) errors.push("休業曜日データが不正: " + place.name + " / " + field);
+}
 
 const unique = (values, label) => {
   const seen = new Set();
