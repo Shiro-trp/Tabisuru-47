@@ -377,7 +377,7 @@ for (const [serviceId, expectedStops] of Object.entries(ainokazeExpectedServices
   }
 }
 const excessiveLocalHeadways = servicesData.services.filter(service =>
-  service.kind === "local" && Number(service.intervalMinutes) > 120
+  service.kind === "local" && !Array.isArray(service.departureTimes) && Number(service.intervalMinutes) > 120
 );
 if (excessiveLocalHeadways.length) {
   errors.push("普通列車に120分を超える運行間隔があります: " +
@@ -447,7 +447,7 @@ for (const [label, condition] of [
   ["ボタンのダブルタップ拡大抑制", /button,a,\[role="button"\]\s*\{[^}]*touch-action:manipulation/s.test(layoutCss)],
   ["入力欄の自動ズーム抑制", /input,select,textarea\s*\{[^}]*font-size:16px/s.test(layoutCss)],
   ["狭い画面向けレイアウト", /@media\(max-width:380px\)/.test(layoutCss)],
-  ["表示バージョン1.4.8", /id="app-version">v1.4.8/.test(appHtml)]
+  ["表示バージョン1.5.0", /id="app-version">v1.5.0/.test(appHtml)]
 ]) {
   if (!condition) errors.push("画面レイアウト回帰チェックに失敗: " + label);
 }
