@@ -568,7 +568,7 @@ async function runSession(browser, config) {
           await page.locator(".travel-loading-overlay").waitFor({ state: "hidden", timeout: 30000 }).catch(() => {});
           await page.locator(".station-hero").waitFor({ state: "visible", timeout: 30000 });
           const after = (await page.locator(".station-name-weather-place strong").innerText()).trim();
-          if (config.requiredMode === "walk") {
+          if (config.requiredMode === "walk" && mode === "walk") {
             const expectedDestination = config.startNodeId === "kobe-sta" ? "神姫バス神戸三宮バスターミナル" : "三宮駅";
             if (after !== expectedDestination) throw new Error("三宮徒歩連絡の到着拠点が不正です: " + after);
           }
