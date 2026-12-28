@@ -156,7 +156,18 @@ for (const [routeId, stats] of routeDirectionStats) {
 unique(placesData.places.map(group => group.nodeId), "施設データ拠点ID");
 
 for (const group of placesData.places) {
-  const attractionCount = (group.attractions || []).filter(item => item.category === "観光地").length;
+  const maizuruRoute = routeMap.get("fukuchiyama-maizuru-line");
+const maizuruOut = servicesData.services.find(service => service.id === "fukuchiyama-maizuru-out");
+const maizuruBack = servicesData.services.find(service => service.id === "fukuchiyama-maizuru-back");
+if (!nodeIds.has("ayabe-sta")) errors.push("舞鶴線の綾部駅がありません");
+if (!placesData.places.some(group => group.nodeId === "ayabe-sta" && (group.attractions || []).some(place => place.id === "attr-ayabe-gunze-square"))) errors.push("綾部駅の観光地登録がありません");
+if (maizuruRoute?.stops?.join("|") !== "rail-1161514|ayabe-sta|nishi-maizuru-sta|higashi-maizuru-sta") errors.push("舞鶴線の駅順が不正です");
+for (const service of [maizuruOut, maizuruBack]) {
+  if (!service || service.kind !== "local" || service.mode !== "rail" || service.stops.some(id => !maizuruRoute.stops.includes(id))) errors.push("舞鶴線の列車設定が不正です");
+}
+if (nodesData.routes.find(route => route.id === "miyazu-line-game")?.operatorType !== "third-sector") errors.push("京都丹後鉄道の事業者区分が不正です");
+
+const attractionCount = (group.attractions || []).filter(item => item.category === "観光地").length;
   if (attractionCount > 3) errors.push("観光地が拠点上限3件を超過: " + group.nodeId + " / " + attractionCount);
   if ((group.lodging || []).length > 2) errors.push("宿泊施設が拠点上限2件を超過: " + group.nodeId + " / " + group.lodging.length);
   if ((group.restaurants || []).length > 3) errors.push("飲食店が拠点上限3件を超過: " + group.nodeId + " / " + group.restaurants.length);
