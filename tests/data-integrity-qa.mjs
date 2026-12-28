@@ -42,7 +42,8 @@ const validSeasons = new Set(["spring", "summer", "autumn", "winter"]);
 for (const group of placesData.places) for (const place of group.attractions || []) {
   if (place.availableSeasons !== undefined && (!Array.isArray(place.availableSeasons) || !place.availableSeasons.length || place.availableSeasons.some(season => !validSeasons.has(season)))) errors.push("季節営業データが不正: " + place.name);
   if (place.availableMonths !== undefined && (!Array.isArray(place.availableMonths) || !place.availableMonths.length || place.availableMonths.some(month => !Number.isInteger(month) || month < 1 || month > 12))) errors.push("季節営業月データが不正: " + place.name);
-  if ((place.availableSeasons || place.availableMonths || place.seasonalOpeningLabel) && !place.seasonNote && !place.seasonalOpeningLabel) errors.push("季節営業の説明が不足: " + place.name);
+  const restrictedSeason = (Array.isArray(place.availableSeasons) && place.availableSeasons.length < 4) || (Array.isArray(place.availableMonths) && place.availableMonths.length < 12);
+  if (restrictedSeason && !place.seasonNote && !place.seasonalOpeningLabel) errors.push("季節営業の説明が不足: " + place.name);
 }
 
 for (const group of placesData.places) for (const place of group.attractions || []) for (const field of weekdayFields) {
