@@ -230,7 +230,7 @@ for (const id of ["ainokaze-takaoka-toyama", "ainokaze-toyama-uozu", "ainokaze-u
 }
 for (const id of ["oito-west-out-local", "oito-west-back-local"]) {
   const service = servicesData.services.find(item => item.id === id);
-  if (!service || service.intervalMinutes !== 180) errors.push("大糸線の南小谷〜糸魚川区間の運行間隔が不正: " + id);
+  if (!service || service.intervalMinutes !== 120) errors.push("大糸線の南小谷〜糸魚川区間の運行間隔が不正: " + id);
 }
 const serviceStopIds = new Set(servicesData.services.flatMap(service => service.stops || []));
 
