@@ -3955,8 +3955,8 @@
       "stops": [
         "itoigawa-sta",
         "rail-9942520",
-        "rail-9942514",
         "rail-9942516",
+        "rail-9942514",
         "toyama-sta",
         "takaoka-sta",
         "kurikara-sta"
@@ -18786,7 +18786,6 @@
       "stops": [
         "itoigawa-sta",
         "rail-9942520",
-        "rail-9942514",
         "rail-9942516"
       ],
       "intervalMinutes": 60,
