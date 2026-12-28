@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "systemVersion": "2.4",
-  "description": "All 600 hubs are registered to reusable SVG base-scene assets by art family, urban scale and terrain. Unique landmarks remain separate overlays.",
+  "description": "All 582 active hubs are registered to reusable SVG base-scene assets by art family, urban scale and terrain. Unique landmarks remain separate overlays.",
   "defaults": {
     "fit": "cover",
     "position": "50% 50%",
@@ -184,7 +184,7 @@
   ],
   "rollout": {
     "strategy": "coverage-first",
-    "target": "all-hubs",
+    "target": "all-active-hubs",
     "stages": [
       {
         "id": "coverage",
@@ -205,55 +205,93 @@
     "priorityRule": "Coverage first; do not finish one hub while the rest remain unassigned.",
     "assetRule": "Use broad, consistent regional scene families as an interim baseline; never reuse a unique landmark outside its actual locality.",
     "runtimeIntegration": {
-      "status": "600-hub-svg-base-scene-registration",
+      "status": "582-active-hub-svg-base-scene-registration",
       "coverageIndex": "data/backgrounds/coverage.json",
       "landmarkPolicy": "Do not draw city/prefecture-level landmark silhouettes at unrelated hubs; add only verified hub-specific landmarks.",
       "assetStatus": "No new per-hub image assets are implied by this integration.",
-      "perHubRegistrationCount": 600,
-      "registeredHubAssetCount": 600,
+      "perHubRegistrationCount": 582,
+      "registeredHubAssetCount": 582,
       "stationForeground": "Horizontal railway tracks are a separate foreground overlay for station hubs only; destination hubs do not receive tracks.",
-      "portAirport": "Dedicated harbor and airport SVG scenes are registered for port and airport hubs."
+      "portAirport": "Dedicated harbor and airport SVG scenes are registered for port and airport hubs.",
+      "description": "Every active transport node has a deterministic procedural background registration; removed nodes are excluded."
     }
   },
   "coverageIndex": "data/backgrounds/coverage.json",
   "coverageSummary": {
-    "total": 600,
+    "total": 582,
     "byType": {
-      "station": 481,
+      "station": 463,
       "destination": 37,
       "airport": 16,
       "port": 66
     },
     "byRegion": {
       "甲信越": 56,
-      "北海道": 41,
-      "東北": 79,
-      "関東": 83,
+      "北海道": 42,
+      "東北": 74,
+      "関東": 82,
       "東海": 34,
-      "近畿": 74,
-      "中国": 52,
-      "四国": 36,
-      "九州": 83,
+      "近畿": 75,
+      "中国": 51,
+      "四国": 35,
+      "九州": 72,
       "沖縄": 28,
-      "北陸": 34
+      "北陸": 33
     },
     "byTerrain": {
-      "inland-plain-or-basin": 355,
-      "coastal-plain": 27,
-      "mountain-valley-or-basin": 75,
-      "island-landscape": 11,
+      "inland-plain-or-basin": 389,
+      "mountain-valley-or-basin": 63,
+      "island-landscape": 10,
       "airport-coastal-or-inland": 16,
-      "coastal-harbor": 48,
-      "island-harbor": 18,
-      "mountain-tourism-area": 19,
-      "coastal-tourism-area": 1,
-      "island-coastal": 24,
-      "regional-town-or-landscape": 6
+      "coastal-harbor": 51,
+      "coastal-tourism-area": 6,
+      "mountain-tourism-area": 17,
+      "coastal-plain": 14,
+      "island-harbor": 16
     },
     "byStatus": {
-      "initial-classification": 600
+      "procedural-background-assigned": 582
     },
+    "byArtFamily": {
+      "major-city-urban-fabric": 44,
+      "regional-town-or-landscape": 3,
+      "regional-city-urban-fabric": 300,
+      "rural-station-landscape": 51,
+      "mountain-valley-settlement": 59,
+      "island-landscape": 10,
+      "airport-terminal-and-runway": 16,
+      "coastal-ferry-harbor": 50,
+      "coastal-tourism-area": 6,
+      "mountain-tourism-area": 18,
+      "island-ferry-harbor": 16,
+      "coastal-town": 9
+    },
+    "byUrbanScale": {
+      "large": 44,
+      "small-to-medium": 7,
+      "medium": 338,
+      "small": 74,
+      "tourism-area": 37,
+      "infrastructure-dominant": 16,
+      "harbor-settlement": 50,
+      "island-harbor": 16
+    },
+    "runtimeProceduralAssignments": 582,
     "registeredIllustrationAssets": 8,
+    "familyCounts": {
+      "major-city-urban-fabric": 44,
+      "regional-town-or-landscape": 3,
+      "regional-city-urban-fabric": 300,
+      "rural-station-landscape": 51,
+      "mountain-valley-settlement": 59,
+      "island-landscape": 10,
+      "airport-terminal-and-runway": 16,
+      "coastal-ferry-harbor": 50,
+      "coastal-tourism-area": 6,
+      "mountain-tourism-area": 18,
+      "island-ferry-harbor": 16,
+      "coastal-town": 9
+    },
     "baseSceneAssetCount": 8
   },
   "hubBackgrounds": [
@@ -3846,18 +3884,6 @@
       "status": "registered-base-scene-svg"
     },
     {
-      "nodeId": "rail-1123135",
-      "hubName": "船岡（宮城）駅",
-      "region": "東北",
-      "hubType": "station",
-      "artFamily": "regional-town-or-landscape",
-      "urbanScale": "small",
-      "terrain": "inland-plain-or-basin",
-      "asset": "assets/backgrounds/base-scenes/suburban.svg",
-      "renderMode": "illustrated-base-scene-svg",
-      "status": "registered-base-scene-svg"
-    },
-    {
       "nodeId": "rail-1120241",
       "hubName": "東能代駅",
       "region": "東北",
@@ -3930,18 +3956,6 @@
       "status": "registered-base-scene-svg"
     },
     {
-      "nodeId": "rail-1122929",
-      "hubName": "大津港駅",
-      "region": "関東",
-      "hubType": "station",
-      "artFamily": "coastal-town",
-      "urbanScale": "medium",
-      "terrain": "coastal-plain",
-      "asset": "assets/backgrounds/base-scenes/coastal.svg",
-      "renderMode": "illustrated-base-scene-svg",
-      "status": "registered-base-scene-svg"
-    },
-    {
       "nodeId": "rail-1131113",
       "hubName": "相模湖駅",
       "region": "関東",
@@ -3992,18 +4006,6 @@
     {
       "nodeId": "rail-9942516",
       "hubName": "魚津駅",
-      "region": "北陸",
-      "hubType": "station",
-      "artFamily": "regional-city-urban-fabric",
-      "urbanScale": "medium",
-      "terrain": "inland-plain-or-basin",
-      "asset": "assets/backgrounds/base-scenes/regional-city.svg",
-      "renderMode": "illustrated-base-scene-svg",
-      "status": "registered-base-scene-svg"
-    },
-    {
-      "nodeId": "rail-1141911",
-      "hubName": "南羽咋駅",
       "region": "北陸",
       "hubType": "station",
       "artFamily": "regional-city-urban-fabric",
@@ -4422,18 +4424,6 @@
       "status": "registered-base-scene-svg"
     },
     {
-      "nodeId": "rail-1161215",
-      "hubName": "櫛ヶ浜駅",
-      "region": "中国",
-      "hubType": "station",
-      "artFamily": "regional-city-urban-fabric",
-      "urbanScale": "medium",
-      "terrain": "inland-plain-or-basin",
-      "asset": "assets/backgrounds/base-scenes/regional-city.svg",
-      "renderMode": "illustrated-base-scene-svg",
-      "status": "registered-base-scene-svg"
-    },
-    {
       "nodeId": "rail-100316",
       "hubName": "厚狭駅",
       "region": "中国",
@@ -4448,18 +4438,6 @@
     {
       "nodeId": "rail-1180116",
       "hubName": "大歩危駅",
-      "region": "四国",
-      "hubType": "station",
-      "artFamily": "regional-city-urban-fabric",
-      "urbanScale": "medium",
-      "terrain": "inland-plain-or-basin",
-      "asset": "assets/backgrounds/base-scenes/regional-city.svg",
-      "renderMode": "illustrated-base-scene-svg",
-      "status": "registered-base-scene-svg"
-    },
-    {
-      "nodeId": "rail-1180110",
-      "hubName": "佃駅",
       "region": "四国",
       "hubType": "station",
       "artFamily": "regional-city-urban-fabric",
@@ -4662,18 +4640,6 @@
       "status": "registered-base-scene-svg"
     },
     {
-      "nodeId": "rail-1190523",
-      "hubName": "湯江駅",
-      "region": "九州",
-      "hubType": "station",
-      "artFamily": "regional-city-urban-fabric",
-      "urbanScale": "medium",
-      "terrain": "inland-plain-or-basin",
-      "asset": "assets/backgrounds/base-scenes/regional-city.svg",
-      "renderMode": "illustrated-base-scene-svg",
-      "status": "registered-base-scene-svg"
-    },
-    {
       "nodeId": "rail-101204",
       "hubName": "諫早駅",
       "region": "九州",
@@ -4688,42 +4654,6 @@
     {
       "nodeId": "rail-1191810",
       "hubName": "三河内駅",
-      "region": "九州",
-      "hubType": "station",
-      "artFamily": "regional-city-urban-fabric",
-      "urbanScale": "medium",
-      "terrain": "inland-plain-or-basin",
-      "asset": "assets/backgrounds/base-scenes/regional-city.svg",
-      "renderMode": "illustrated-base-scene-svg",
-      "status": "registered-base-scene-svg"
-    },
-    {
-      "nodeId": "rail-1190534",
-      "hubName": "大草駅",
-      "region": "九州",
-      "hubType": "station",
-      "artFamily": "regional-city-urban-fabric",
-      "urbanScale": "medium",
-      "terrain": "inland-plain-or-basin",
-      "asset": "assets/backgrounds/base-scenes/regional-city.svg",
-      "renderMode": "illustrated-base-scene-svg",
-      "status": "registered-base-scene-svg"
-    },
-    {
-      "nodeId": "rail-1190537",
-      "hubName": "高田（長崎）駅",
-      "region": "九州",
-      "hubType": "station",
-      "artFamily": "rural-station-landscape",
-      "urbanScale": "small",
-      "terrain": "inland-plain-or-basin",
-      "asset": "assets/backgrounds/base-scenes/rural.svg",
-      "renderMode": "illustrated-base-scene-svg",
-      "status": "registered-base-scene-svg"
-    },
-    {
-      "nodeId": "rail-1190531",
-      "hubName": "肥前古賀駅",
       "region": "九州",
       "hubType": "station",
       "artFamily": "regional-city-urban-fabric",
@@ -4770,18 +4700,6 @@
       "status": "registered-base-scene-svg"
     },
     {
-      "nodeId": "rail-1192322",
-      "hubName": "滝水駅",
-      "region": "九州",
-      "hubType": "station",
-      "artFamily": "regional-city-urban-fabric",
-      "urbanScale": "medium",
-      "terrain": "inland-plain-or-basin",
-      "asset": "assets/backgrounds/base-scenes/regional-city.svg",
-      "renderMode": "illustrated-base-scene-svg",
-      "status": "registered-base-scene-svg"
-    },
-    {
       "nodeId": "rail-1190344",
       "hubName": "松橋駅",
       "region": "九州",
@@ -4796,30 +4714,6 @@
     {
       "nodeId": "rail-1190706",
       "hubName": "宗太郎駅",
-      "region": "九州",
-      "hubType": "station",
-      "artFamily": "regional-city-urban-fabric",
-      "urbanScale": "medium",
-      "terrain": "inland-plain-or-basin",
-      "asset": "assets/backgrounds/base-scenes/regional-city.svg",
-      "renderMode": "illustrated-base-scene-svg",
-      "status": "registered-base-scene-svg"
-    },
-    {
-      "nodeId": "rail-1190626",
-      "hubName": "豊前善光寺駅",
-      "region": "九州",
-      "hubType": "station",
-      "artFamily": "regional-city-urban-fabric",
-      "urbanScale": "medium",
-      "terrain": "inland-plain-or-basin",
-      "asset": "assets/backgrounds/base-scenes/regional-city.svg",
-      "renderMode": "illustrated-base-scene-svg",
-      "status": "registered-base-scene-svg"
-    },
-    {
-      "nodeId": "rail-1192323",
-      "hubName": "豊後荻駅",
       "region": "九州",
       "hubType": "station",
       "artFamily": "regional-city-urban-fabric",
@@ -4854,18 +4748,6 @@
       "status": "registered-base-scene-svg"
     },
     {
-      "nodeId": "rail-1190632",
-      "hubName": "中山香駅",
-      "region": "九州",
-      "hubType": "station",
-      "artFamily": "mountain-valley-settlement",
-      "urbanScale": "medium",
-      "terrain": "mountain-valley-or-basin",
-      "asset": "assets/backgrounds/base-scenes/mountain.svg",
-      "renderMode": "illustrated-base-scene-svg",
-      "status": "registered-base-scene-svg"
-    },
-    {
       "nodeId": "rail-1190723",
       "hubName": "高鍋駅",
       "region": "九州",
@@ -4874,18 +4756,6 @@
       "urbanScale": "small",
       "terrain": "inland-plain-or-basin",
       "asset": "assets/backgrounds/base-scenes/rural.svg",
-      "renderMode": "illustrated-base-scene-svg",
-      "status": "registered-base-scene-svg"
-    },
-    {
-      "nodeId": "rail-1190406",
-      "hubName": "湯之元駅",
-      "region": "九州",
-      "hubType": "station",
-      "artFamily": "regional-city-urban-fabric",
-      "urbanScale": "medium",
-      "terrain": "inland-plain-or-basin",
-      "asset": "assets/backgrounds/base-scenes/regional-city.svg",
       "renderMode": "illustrated-base-scene-svg",
       "status": "registered-base-scene-svg"
     },
@@ -7350,80 +7220,8 @@
       "status": "registered-base-scene-svg"
     },
     {
-      "nodeId": "kizukuri-sta",
-      "hubName": "木造駅",
-      "region": "東北",
-      "hubType": "station",
-      "artFamily": "regional-city-urban-fabric",
-      "urbanScale": "medium",
-      "terrain": "inland-plain-or-basin",
-      "asset": "assets/backgrounds/base-scenes/regional-city.svg",
-      "renderMode": "illustrated-base-scene-svg",
-      "status": "registered-base-scene-svg"
-    },
-    {
-      "nodeId": "ajigasawa-sta",
-      "hubName": "鰺ケ沢駅",
-      "region": "東北",
-      "hubType": "station",
-      "artFamily": "rural-station-landscape",
-      "urbanScale": "small",
-      "terrain": "inland-plain-or-basin",
-      "asset": "assets/backgrounds/base-scenes/rural.svg",
-      "renderMode": "illustrated-base-scene-svg",
-      "status": "registered-base-scene-svg"
-    },
-    {
-      "nodeId": "fukaura-sta",
-      "hubName": "深浦駅",
-      "region": "東北",
-      "hubType": "station",
-      "artFamily": "rural-station-landscape",
-      "urbanScale": "small",
-      "terrain": "inland-plain-or-basin",
-      "asset": "assets/backgrounds/base-scenes/rural.svg",
-      "renderMode": "illustrated-base-scene-svg",
-      "status": "registered-base-scene-svg"
-    },
-    {
-      "nodeId": "iwadate-sta",
-      "hubName": "岩館駅",
-      "region": "東北",
-      "hubType": "station",
-      "artFamily": "rural-station-landscape",
-      "urbanScale": "small",
-      "terrain": "inland-plain-or-basin",
-      "asset": "assets/backgrounds/base-scenes/rural.svg",
-      "renderMode": "illustrated-base-scene-svg",
-      "status": "registered-base-scene-svg"
-    },
-    {
       "nodeId": "karatsu-sta",
       "hubName": "唐津駅",
-      "region": "九州",
-      "hubType": "station",
-      "artFamily": "regional-city-urban-fabric",
-      "urbanScale": "medium",
-      "terrain": "inland-plain-or-basin",
-      "asset": "assets/backgrounds/base-scenes/regional-city.svg",
-      "renderMode": "illustrated-base-scene-svg",
-      "status": "registered-base-scene-svg"
-    },
-    {
-      "nodeId": "ochi-sta",
-      "hubName": "相知駅",
-      "region": "九州",
-      "hubType": "station",
-      "artFamily": "regional-city-urban-fabric",
-      "urbanScale": "medium",
-      "terrain": "inland-plain-or-basin",
-      "asset": "assets/backgrounds/base-scenes/regional-city.svg",
-      "renderMode": "illustrated-base-scene-svg",
-      "status": "registered-base-scene-svg"
-    },
-    {
-      "nodeId": "taku-sta",
-      "hubName": "多久駅",
       "region": "九州",
       "hubType": "station",
       "artFamily": "regional-city-urban-fabric",
@@ -7454,6 +7252,30 @@
       "urbanScale": "small",
       "terrain": "inland-plain-or-basin",
       "asset": "assets/backgrounds/base-scenes/rural.svg",
+      "renderMode": "illustrated-base-scene-svg",
+      "status": "registered-base-scene-svg"
+    },
+    {
+      "nodeId": "koboro-sta",
+      "hubName": "小幌駅",
+      "region": "北海道",
+      "hubType": "station",
+      "artFamily": "rural-station-landscape",
+      "urbanScale": "small",
+      "terrain": "mountain-valley-or-basin",
+      "asset": "assets/backgrounds/base-scenes/rural.svg",
+      "renderMode": "illustrated-base-scene-svg",
+      "status": "registered-base-scene-svg"
+    },
+    {
+      "nodeId": "ayabe-sta",
+      "hubName": "綾部駅",
+      "region": "近畿",
+      "hubType": "station",
+      "artFamily": "mountain-valley-settlement",
+      "urbanScale": "small",
+      "terrain": "mountain-valley-or-basin",
+      "asset": "assets/backgrounds/base-scenes/mountain.svg",
       "renderMode": "illustrated-base-scene-svg",
       "status": "registered-base-scene-svg"
     }
