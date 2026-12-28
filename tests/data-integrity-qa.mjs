@@ -1,0 +1,161 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const read = name => JSON.parse(fs.readFileSync(path.join(root, "data", name), "utf8"));
+const nodesData = read("transport-nodes.json");
+const servicesData = read("transport-services.json");
+const placesData = read("places.json");
+
+const errors = [];
+const unique = (values, label) => {
+  const seen = new Set();
+  for (const value of values) {
+    if (!value || seen.has(value)) errors.push(label + " が重複または未設定: " + String(value));
+    seen.add(value);
+  }
+};
+const nodeIds = new Set(nodesData.nodes.map(node => node.id));
+const routeMap = new Map(nodesData.routes.map(route => [route.id, route]));
+const nodeMap = new Map(nodesData.nodes.map(node => [node.id, node]));
+
+unique(nodesData.nodes.map(node => node.id), "交通拠点ID");
+unique(nodesData.routes.map(route => route.id), "路線ID");
+unique(servicesData.services.map(service => service.id), "運行サービスID");
+
+if (nodesData.nodes.length > 600) errors.push("交通拠点数が上限600を超過: " + nodesData.nodes.length);
+
+for (const node of nodesData.nodes) {
+  if (!Number.isFinite(node.lat) || !Number.isFinite(node.lon)) {
+    errors.push("座標が不正: " + node.id);
+  }
+}
+for (const route of nodesData.routes) {
+  for (const stopId of route.stops || []) {
+    if (!nodeIds.has(stopId)) errors.push("路線の未登録拠点: " + route.id + " / " + stopId);
+  }
+}
+for (const service of servicesData.services) {
+  if (!routeMap.has(service.routeId)) errors.push("路線未登録: " + service.id + " / " + service.routeId);
+  if (!Array.isArray(service.stops) || service.stops.length < 2) {
+    errors.push("停車拠点不足: " + service.id);
+    continue;
+  }
+  for (const stopId of service.stops) {
+    if (!nodeIds.has(stopId)) errors.push("運行サービスの未登録拠点: " + service.id + " / " + stopId);
+  }
+}
+
+// Route direction is checked only when a service is a monotonic subsequence of its
+// route and both directions have a clear, opposing majority. Circular and through
+// services that intentionally extend beyond a simplified route are excluded.
+const trendByService = new Map();
+const routeDirectionStats = new Map();
+for (const service of servicesData.services) {
+  const route = routeMap.get(service.routeId);
+  if (!route || !Array.isArray(service.stops)) continue;
+  const indexes = service.stops.map(id => route.stops.indexOf(id));
+  if (indexes.some(index => index < 0)) continue;
+  const deltas = indexes.slice(1).map((index, i) => index - indexes[i]).filter(delta => delta !== 0);
+  const trend = deltas.length && deltas.every(delta => delta > 0)
+    ? "increasing"
+    : deltas.length && deltas.every(delta => delta < 0)
+      ? "decreasing"
+      : "mixed";
+  if (trend === "mixed") continue;
+  const direction = ["out", "down"].includes(service.direction)
+    ? "out"
+    : ["back", "up"].includes(service.direction)
+      ? "back"
+      : null;
+  if (!direction) continue;
+  trendByService.set(service.id, trend);
+  if (!routeDirectionStats.has(service.routeId)) {
+    routeDirectionStats.set(service.routeId, {
+      out: { increasing: 0, decreasing: 0 },
+      back: { increasing: 0, decreasing: 0 }
+    });
+  }
+  routeDirectionStats.get(service.routeId)[direction][trend]++;
+}
+for (const [routeId, stats] of routeDirectionStats) {
+  const outTotal = stats.out.increasing + stats.out.decreasing;
+  const backTotal = stats.back.increasing + stats.back.decreasing;
+  if (!outTotal || !backTotal) continue;
+  const outTrend = stats.out.increasing >= stats.out.decreasing ? "increasing" : "decreasing";
+  const backTrend = stats.back.increasing >= stats.back.decreasing ? "increasing" : "decreasing";
+  const outConfidence = Math.max(stats.out.increasing, stats.out.decreasing) / outTotal;
+  const backConfidence = Math.max(stats.back.increasing, stats.back.decreasing) / backTotal;
+  const opposite = outTrend !== backTrend;
+  if (!opposite || outConfidence < 0.6 || backConfidence < 0.6) continue;
+  for (const service of servicesData.services.filter(item => item.routeId === routeId)) {
+    const trend = trendByService.get(service.id);
+    if (!trend) continue;
+    const direction = ["out", "down"].includes(service.direction) ? "out" : "back";
+    const expected = direction === "out" ? outTrend : backTrend;
+    if (trend !== expected) {
+      errors.push("路線方向と運行方向が不一致: " + service.id + " / " + service.name);
+    }
+  }
+}
+
+unique(placesData.places.map(group => group.nodeId), "施設データ拠点ID");
+const attractionIds = [];
+for (const group of placesData.places) {
+  const hub = nodeMap.get(group.nodeId);
+  if (!hub) {
+    errors.push("施設データの拠点未登録: " + group.nodeId);
+    continue;
+  }
+  for (const attraction of group.attractions || []) {
+    attractionIds.push(attraction.id);
+    // A station-based attraction should name the station represented by its own hub.
+    // Parenthetical disambiguators such as 観音寺（香川） are normalized.
+    const accessStation = String(attraction.access || "").match(/^(.+?駅)から/);
+    if (hub.type === "station" && accessStation) {
+      const normalize = value => String(value).replace(/（.*?）|\\(.*?\\)/g, "").replace(/\\s/g, "");
+      if (normalize(accessStation[1]) !== normalize(hub.name)) {
+        errors.push("観光地のアクセス駅と登録拠点が不一致: " + attraction.name + " / " + hub.name + " / " + accessStation[1]);
+      }
+    }
+  }
+}
+unique(attractionIds, "観光・体験ID");
+
+const expectedHubs = {
+  "別府温泉": "beppu-sta",
+  "鳴門の渦潮": "naruto-sta",
+  "酸ヶ湯温泉": "aomori-sta",
+  "東京タワー": "hamamatsucho-sta",
+  "東京スカイツリー": "asakusa-sta",
+  "熊野速玉大社": "rail-1151041"
+};
+for (const [name, expectedNodeId] of Object.entries(expectedHubs)) {
+  const matches = placesData.places.flatMap(group =>
+    (group.attractions || []).filter(item => item.name === name).map(item => group.nodeId)
+  );
+  if (matches.length !== 1 || matches[0] !== expectedNodeId) {
+    errors.push("観光地の登録先が不正: " + name + " / expected=" + expectedNodeId + " / actual=" + matches.join(","));
+  }
+}
+const duplicateHoryuji = placesData.places.some(group =>
+  (group.attractions || []).some(item => item.name === "法隆寺地域の仏教建造物")
+);
+if (duplicateHoryuji) errors.push("重複していた法隆寺地域の観光地データが残っています");
+
+const attractionCount = placesData.places.reduce((sum, group) => sum + (group.attractions || []).length, 0);
+console.log("全国データ整合性チェック:");
+console.log("- 交通拠点: " + nodesData.nodes.length);
+console.log("- 路線: " + nodesData.routes.length);
+console.log("- 運行サービス: " + servicesData.services.length);
+console.log("- 施設登録拠点: " + placesData.places.length);
+console.log("- 観光・体験スポット: " + attractionCount);
+console.log("- 方向検査対象: " + trendByService.size + " サービス");
+if (errors.length) {
+  console.error("検出した問題 (" + errors.length + "件):");
+  for (const error of errors) console.error("- " + error);
+  process.exitCode = 1;
+} else {
+  console.log("全国のID・接続・方向・観光地配置チェックに合格しました。");
+}
