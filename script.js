@@ -1601,7 +1601,7 @@ let transportServicesData = {};
 let lastTransportEvents = []; // 直近の時間進行で発生した全国の発着イベント
 let passCatalog = {version:1,jrPasses:[],prefecturePasses:[]};
 const passCatalogReady = fetch("data/passes.json?v=20261220-2").then(r=>{if(!r.ok)throw new Error("フリーパスデータを読み込めませんでした");return r.json();}).then(data=>{passCatalog=data;return data;}).catch(error=>{console.warn("フリーパス:",error.message);return passCatalog;});
-const transportNodesReady = fetch("data/transport-nodes.json?v=20261228-002")
+const transportNodesReady = fetch("data/transport-nodes.json?v=20261228-003")
   .then(response => {
     if (!response.ok) throw new Error("交通データを読み込めませんでした");
     return response.json();
@@ -1616,7 +1616,7 @@ const transportNodesReady = fetch("data/transport-nodes.json?v=20261228-002")
     console.warn("交通データ:", error.message);
     return [];
   });
-const transportServicesReady = fetch("data/transport-services.json?v=20261228-002")
+const transportServicesReady = fetch("data/transport-services.json?v=20261228-003")
   .then(response => {
     if (!response.ok) throw new Error("運行サービスデータを読み込めませんでした");
     return response.json();
@@ -6181,7 +6181,17 @@ function getTownPlaces() {
   (source.nearbyPlaces||[]).forEach(p=>typeof p==="string"?add(p):add(p.name,p.access||""));
   (source.walkAreas||[]).forEach(p=>add(p));
   if(!attractions.length){const city=source.city||station.city||station.name||"周辺エリア",pref=source.prefecture||station.prefecture||"この地域";add(city+"の中心市街地散策");add(pref+"の食文化を楽しむ","","地域の名物料理や地元食材を味わおう。");add(pref+"の歴史・文化に触れる");}
-  return attractions.concat(getLodgingOptionsForNode(node||station).map(p=>{const rates=getLodgingRates(p);return {...p,weekdayCost:rates.weekdayCost,weekendCost:rates.weekendCost,cost:rates.currentCost,checkInTime:"16:00",checkOutTime:"10:00"};})).slice(0,20);
+  const fallbackRestaurant={
+    id:"restaurant:"+String(station.id||station.name)+":fallback",
+    name:(source.city||station.city||station.name||"周辺エリア")+"の食事処",
+    category:"飲食店",
+    icon:"utensils",
+    cuisine:"郷土料理",
+    signatureDish:(source.prefecture||station.prefecture||"地域")+"の郷土料理",
+    description:"地域の食材や郷土料理を味わえる食事処。",
+    isAttraction:false
+  };
+  return attractions.concat([fallbackRestaurant],getLodgingOptionsForNode(node||station).map(p=>{const rates=getLodgingRates(p);return {...p,weekdayCost:rates.weekdayCost,weekendCost:rates.weekendCost,cost:rates.currentCost,checkInTime:"16:00",checkOutTime:"10:00"};})).slice(0,20);
 }
 
 
