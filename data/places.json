@@ -1773,17 +1773,6 @@
         },
         {
           "id": "stay-11w1qdz",
-          "name": "湯沢町のシティホテル",
-          "lodgingType": "シティホテル",
-          "cost": 11000,
-          "description": "市街地でゆっくり滞在できるホテル。",
-          "weekdayCost": 11000,
-          "weekendCost": 14000,
-          "checkInTime": "16:00",
-          "checkOutTime": "10:00"
-        },
-        {
-          "id": "stay-onsen-echigoyuzawa-sta",
           "name": "越後湯沢温泉の温泉旅館",
           "lodgingType": "旅館",
           "cost": 14000,
@@ -8206,17 +8195,6 @@
         },
         {
           "id": "stay-180wy8q",
-          "name": "青森市のシティホテル",
-          "lodgingType": "シティホテル",
-          "cost": 11000,
-          "description": "市街地でゆっくり滞在できるホテル。",
-          "weekdayCost": 11000,
-          "weekendCost": 14000,
-          "checkInTime": "16:00",
-          "checkOutTime": "10:00"
-        },
-        {
-          "id": "stay-onsen-aomori-sta",
           "name": "酸ヶ湯温泉の温泉旅館",
           "lodgingType": "旅館",
           "cost": 14000,
@@ -18972,17 +18950,6 @@
         },
         {
           "id": "stay-rhkero",
-          "name": "神戸市のシティホテル",
-          "lodgingType": "シティホテル",
-          "cost": 11000,
-          "description": "市街地でゆっくり滞在できるホテル。",
-          "weekdayCost": 11000,
-          "weekendCost": 14000,
-          "checkInTime": "16:00",
-          "checkOutTime": "10:00"
-        },
-        {
-          "id": "stay-onsen-kobe-sta",
           "name": "有馬温泉の温泉旅館",
           "lodgingType": "旅館",
           "cost": 14000,
@@ -38922,17 +38889,6 @@
         },
         {
           "id": "stay-zbe0qo",
-          "name": "加賀市のシティホテル",
-          "lodgingType": "シティホテル",
-          "cost": 11000,
-          "description": "市街地でゆっくり滞在できるホテル。",
-          "weekdayCost": 11000,
-          "weekendCost": 14000,
-          "checkInTime": "16:00",
-          "checkOutTime": "10:00"
-        },
-        {
-          "id": "stay-onsen-kagaonsen-sta",
           "name": "山中温泉・鶴仙渓の温泉旅館",
           "lodgingType": "旅館",
           "cost": 14000,
@@ -39056,17 +39012,6 @@
         },
         {
           "id": "stay-1hvadjg",
-          "name": "あわら市のシティホテル",
-          "lodgingType": "シティホテル",
-          "cost": 11000,
-          "description": "市街地でゆっくり滞在できるホテル。",
-          "weekdayCost": 11000,
-          "weekendCost": 14000,
-          "checkInTime": "16:00",
-          "checkOutTime": "10:00"
-        },
-        {
-          "id": "stay-onsen-awaraonsen-sta",
           "name": "あわら温泉街の温泉旅館",
           "lodgingType": "旅館",
           "cost": 14000,
@@ -40091,17 +40036,6 @@
         },
         {
           "id": "stay-k4nksb",
-          "name": "飯山市のシティホテル",
-          "lodgingType": "シティホテル",
-          "cost": 11000,
-          "description": "市街地でゆっくり滞在できるホテル。",
-          "weekdayCost": 11000,
-          "weekendCost": 14000,
-          "checkInTime": "16:00",
-          "checkOutTime": "10:00"
-        },
-        {
-          "id": "stay-onsen-iiyama-sta",
           "name": "野沢温泉の温泉旅館",
           "lodgingType": "旅館",
           "cost": 14000,
@@ -65318,17 +65252,6 @@
         },
         {
           "id": "stay-9b0afz",
-          "name": "武雄市のシティホテル",
-          "lodgingType": "シティホテル",
-          "cost": 11000,
-          "description": "市街地でゆっくり滞在できるホテル。",
-          "weekdayCost": 11000,
-          "weekendCost": 14000,
-          "checkInTime": "16:00",
-          "checkOutTime": "10:00"
-        },
-        {
-          "id": "stay-onsen-takeo-onsen-sta",
           "name": "武雄温泉楼門の温泉旅館",
           "lodgingType": "旅館",
           "cost": 14000,
