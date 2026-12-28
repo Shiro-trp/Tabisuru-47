@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "600拠点すべてに拠点固有の手続き型背景定義を割当。個別イラスト画像は別途制作・登録する。",
+  "description": "All 582 active hubs have a hub-specific procedural background definition. Individual illustration assets are registered separately by reusable scene family.",
   "source": "data/transport-nodes.json",
   "strategy": "coverage-first",
   "summary": {

@@ -9,8 +9,25 @@ const scoreAttackScript = fs.readFileSync(path.join(root, "score-attack.js"), "u
 const nodesData = read("transport-nodes.json");
 const servicesData = read("transport-services.json");
 const placesData = read("places.json");
-
 const errors = [];
+const backgroundManifest = JSON.parse(fs.readFileSync(path.join(root, "data", "backgrounds", "manifest.json"), "utf8"));
+const backgroundCoverage = JSON.parse(fs.readFileSync(path.join(root, "data", "backgrounds", "coverage.json"), "utf8"));
+const activeNodeIds = new Set(nodesData.nodes.map(node => node.id));
+const manifestNodeIds = backgroundManifest.hubBackgrounds.map(item => item.nodeId);
+const coverageNodeIds = backgroundCoverage.entries.map(item => item.nodeId);
+if (new Set(manifestNodeIds).size !== manifestNodeIds.length) errors.push("背景マニフェストの拠点IDが重複しています");
+if (new Set(coverageNodeIds).size !== coverageNodeIds.length) errors.push("背景カバレッジの拠点IDが重複しています");
+for (const node of nodesData.nodes) {
+  if (!manifestNodeIds.includes(node.id)) errors.push("背景マニフェストに現行拠点がありません: " + node.id);
+  if (!coverageNodeIds.includes(node.id)) errors.push("背景カバレッジに現行拠点がありません: " + node.id);
+}
+for (const id of manifestNodeIds) if (!activeNodeIds.has(id)) errors.push("背景マニフェストに削除済み拠点が残っています: " + id);
+for (const id of coverageNodeIds) if (!activeNodeIds.has(id)) errors.push("背景カバレッジに削除済み拠点が残っています: " + id);
+if (manifestNodeIds.length !== nodesData.nodes.length) errors.push("背景マニフェストの登録件数が現行拠点数と一致しません");
+if (coverageNodeIds.length !== nodesData.nodes.length) errors.push("背景カバレッジの登録件数が現行拠点数と一致しません");
+if (backgroundManifest.coverageSummary?.total !== nodesData.nodes.length) errors.push("背景マニフェスト集計件数が現行拠点数と一致しません");
+if (backgroundCoverage.summary?.total !== nodesData.nodes.length) errors.push("背景カバレッジ集計件数が現行拠点数と一致しません");
+
 const isSkiArea = place => /スキー場/.test(String(place.name || "")) ||
   String(place.category || "") === "スキー場" || place.facilityType === "ski-resort";
 const isOnsen = place => !isSkiArea(place) &&
