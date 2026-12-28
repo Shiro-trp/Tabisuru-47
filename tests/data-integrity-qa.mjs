@@ -33,10 +33,10 @@ const weekdayFields = ["closedWeekdays", "weeklyClosedDays"];
 
 const intentionallyRemovedStations = ["大津港駅","南羽咋駅","木造駅","鰺ケ沢駅","深浦駅","岩館駅","相知駅","多久駅","船岡（宮城）駅"];
 const intentionallyKeptStations = ["小海駅","下仁田駅","那須烏山駅"];
-for (const name of intentionallyRemovedStations) if (transportData.nodes.some(node => node.name === name)) errors.push("削除済み駅が残っています: " + name);
-for (const name of intentionallyKeptStations) if (!transportData.nodes.some(node => node.name === name)) errors.push("保持対象駅がありません: " + name);
-const validNodeIds = new Set(transportData.nodes.map(node => node.id));
-for (const route of transportData.routes) for (const stopId of route.stops || []) if (!validNodeIds.has(stopId)) errors.push("路線に存在しない拠点ID: " + route.id + " / " + stopId);
+for (const name of intentionallyRemovedStations) if (nodesData.nodes.some(node => node.name === name)) errors.push("削除済み駅が残っています: " + name);
+for (const name of intentionallyKeptStations) if (!nodesData.nodes.some(node => node.name === name)) errors.push("保持対象駅がありません: " + name);
+const validNodeIds = new Set(nodesData.nodes.map(node => node.id));
+for (const route of nodesData.routes) for (const stopId of route.stops || []) if (!validNodeIds.has(stopId)) errors.push("路線に存在しない拠点ID: " + route.id + " / " + stopId);
 for (const service of servicesData.services) for (const stopId of service.stops || []) if (!validNodeIds.has(stopId)) errors.push("運行サービスに存在しない拠点ID: " + service.id + " / " + stopId);
 const validSeasons = new Set(["spring", "summer", "autumn", "winter"]);
 for (const group of placesData.places) for (const place of group.attractions || []) {
