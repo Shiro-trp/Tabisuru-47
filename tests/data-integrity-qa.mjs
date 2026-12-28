@@ -353,6 +353,35 @@ const duplicateHoryuji = placesData.places.some(group =>
 );
 if (duplicateHoryuji) errors.push("重複していた法隆寺地域の観光地データが残っています");
 
+// Ainokaze-toyama station order and local-train headway regression checks.
+const ainokazeRoute = routeMap.get("ainokaze-toyama");
+const expectedAinokazeRoute = [
+  "kurikara-sta", "takaoka-sta", "toyama-sta",
+  "rail-9942514", "rail-9942516", "rail-9942520", "itoigawa-sta"
+];
+if (!ainokazeRoute || JSON.stringify(ainokazeRoute.stops) !== JSON.stringify(expectedAinokazeRoute)) {
+  errors.push("あいの風とやま鉄道の富山〜糸魚川間の駅順が不正です");
+}
+const ainokazeExpectedServices = {
+  "ainokaze-toyama-out-local": expectedAinokazeRoute,
+  "ainokaze-toyama-back-local": [...expectedAinokazeRoute].reverse(),
+  "ainokaze-uozu-itoigawa": ["rail-9942516", "rail-9942520", "itoigawa-sta"],
+  "ainokaze-itoigawa-uozu": ["itoigawa-sta", "rail-9942520", "rail-9942516"]
+};
+for (const [serviceId, expectedStops] of Object.entries(ainokazeExpectedServices)) {
+  const service = servicesData.services.find(item => item.id === serviceId);
+  if (!service || JSON.stringify(service.stops) !== JSON.stringify(expectedStops)) {
+    errors.push("あいの風とやま鉄道の停車駅順が不正: " + serviceId);
+  }
+}
+const excessiveLocalHeadways = servicesData.services.filter(service =>
+  service.kind === "local" && Number(service.intervalMinutes) > 120
+);
+if (excessiveLocalHeadways.length) {
+  errors.push("普通列車に120分を超える運行間隔があります: " +
+    excessiveLocalHeadways.map(service => service.id + "(" + service.intervalMinutes + "分)").join(", "));
+}
+
 const attractionCount = placesData.places.reduce((sum, group) => sum + (group.attractions || []).length, 0);
 console.log("全国データ整合性チェック:");
 console.log("- 交通拠点: " + nodesData.nodes.length);
