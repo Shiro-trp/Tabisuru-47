@@ -256,8 +256,8 @@ if (nodesData.nodes.some(node => node.id === "matsuyama-airport" || /松山空�
 }
 const kochiAirportBus = servicesData.services.filter(service => service.routeId === "kochi-airport-bus");
 if (kochiAirportBus.length !== 2 ||
-    !kochiAirportBus.some(service => service.direction === "out" && service.stops.join(",") === "kochi-sta,kochi-airport") ||
-    !kochiAirportBus.some(service => service.direction === "back" && service.stops.join(",") === "kochi-airport,kochi-sta")) {
+    !kochiAirportBus.some(service => service.direction === "out" && service.stops.join(",") === "kochi-sta,kochi-airport" && service.travelMinutes === 25 && service.fixedFare === 1000 && service.startMinute === 375 && service.endMinute === 1080) ||
+    !kochiAirportBus.some(service => service.direction === "back" && service.stops.join(",") === "kochi-airport,kochi-sta" && service.travelMinutes === 25 && service.fixedFare === 1000 && service.startMinute === 480 && service.endMinute === 1175)) {
   errors.push("高知駅〜高知龍馬空港の往復バスが不正です");
 }
 const towadaAccess = placesData.places.find(group => group.nodeId === "shichinohe-towada-sta");
