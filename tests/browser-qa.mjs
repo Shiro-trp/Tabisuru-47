@@ -528,7 +528,7 @@ async function runSession(browser, config) {
       }
       sessionReport.availableTransportModes = modes;
       sessionReport.checkedTransportModes = [];
-      const orderedModes = config.requiredMode ? [config.requiredMode, ...modes.filter(mode => mode !== config.requiredMode)] : modes;
+      const orderedModes = config.requiredMode ? [config.requiredMode] : modes;
       for (const mode of orderedModes) {
         await page.locator(".travel-loading-overlay").waitFor({ state: "hidden", timeout: 20000 }).catch(() => {});
         await page.locator('[data-transport-mode="' + mode + '"]').click();
