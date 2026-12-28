@@ -4836,17 +4836,17 @@
       "targetCount": 5,
       "attractions": [
         {
-          "id": "attr-sahoro-ski-resort",
-          "name": "サホロリゾートスキー場",
+          "id": "attr-shintoku-yama-ski",
+          "name": "新得山スキー場",
           "category": "娯楽",
-          "description": "十勝の山並みを望むスキーリゾート。積雪期にスキー・スノーボードを楽しめる。",
+          "description": "新得町中心部近くの町営スキー場。リフトと複数のコースがあり、冬季にスキーやそり遊びを楽しめる。",
           "duration": 180,
           "cost": 0,
           "source": "curated",
           "missionEligible": true,
-          "access": "新得駅から予約制送迎・路線バス等で約20分",
-          "accessMode": "バス・送迎",
-          "accessMinutes": 25,
+          "access": "新得駅からタクシーで約5分",
+          "accessMode": "タクシー",
+          "accessMinutes": 5,
           "accessCost": 0,
           "openingTime": "08:30",
           "closingTime": "16:00",
@@ -4860,8 +4860,8 @@
             2,
             3
           ],
-          "seasonNote": "営業期間・リフト運行は積雪や天候で変動。",
-          "seasonalOpeningLabel": "例年12月〜翌3月（積雪状況により変動）",
+          "seasonNote": "例年12月下旬〜3月中旬ごろ開設。積雪・営業状況は年度により変動。",
+          "seasonalOpeningLabel": "例年12月下旬〜3月中旬（積雪状況により変動）",
           "facilityType": "ski-resort"
         }
       ],
@@ -76145,6 +76145,15 @@
           ]
         }
       ],
+      "lodging": [],
+      "souvenirShops": []
+    },
+    {
+      "nodeId": "koboro-sta",
+      "areaType": "rural",
+      "targetCount": 0,
+      "attractions": [],
+      "restaurants": [],
       "lodging": [],
       "souvenirShops": []
     }
