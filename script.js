@@ -1611,7 +1611,7 @@ let transportServicesData = {};
 let lastTransportEvents = []; // 直近の時間進行で発生した全国の発着イベント
 let passCatalog = {version:1,jrPasses:[],prefecturePasses:[]};
 const passCatalogReady = fetch("data/passes.json?v=20261220-2").then(r=>{if(!r.ok)throw new Error("フリーパスデータを読み込めませんでした");return r.json();}).then(data=>{passCatalog=data;return data;}).catch(error=>{console.warn("フリーパス:",error.message);return passCatalog;});
-const transportNodesReady = fetch("data/transport-nodes.json?v=20261228-national-audit-12")
+const transportNodesReady = fetch("data/transport-nodes.json?v=20261228-national-audit-13")
   .then(response => {
     if (!response.ok) throw new Error("交通データを読み込めませんでした");
     return response.json();
@@ -1626,7 +1626,7 @@ const transportNodesReady = fetch("data/transport-nodes.json?v=20261228-national
     console.warn("交通データ:", error.message);
     return [];
   });
-const transportServicesReady = fetch("data/transport-services.json?v=20261228-national-audit-12")
+const transportServicesReady = fetch("data/transport-services.json?v=20261228-national-audit-13")
   .then(response => {
     if (!response.ok) throw new Error("運行サービスデータを読み込めませんでした");
     return response.json();
@@ -1654,7 +1654,7 @@ Promise.all([transportNodesReady,transportServicesReady]).then(()=>{
 let placeDataByNodeId = {};
 let dishCatalogById = {};
 const dishesDataReady = fetch("data/dishes.json?v=20261222-005").then(response=>{if(!response.ok)throw new Error("料理データを読み込めませんでした");return response.json();}).then(data=>{dishCatalogById=Object.fromEntries((data.dishes||[]).map(dish=>[dish.id,dish]));return dishCatalogById;}).catch(error=>{console.warn("料理データ:",error.message);return {};});
-const placesDataReady = fetch("data/places.json?v=20261228-national-audit-12")
+const placesDataReady = fetch("data/places.json?v=20261228-national-audit-13")
   .then(response => {
     if (!response.ok) throw new Error("施設データを読み込めませんでした");
     return response.json();
@@ -6229,7 +6229,17 @@ function getTownPlaces() {
     const lodging=(record.lodging||[]).slice(0,3).map(p=>{const rates=getLodgingRates(p);return {...p,id:"lodging:"+record.nodeId+":"+p.id,category:"宿泊施設",icon:"bed",weekdayCost:rates.weekdayCost,weekendCost:rates.weekendCost,cost:rates.currentCost,checkInTime:"16:00",checkOutTime:"10:00",duration:60,stamina:-20,score:0,isAttraction:false};});
     const onsenLodging=sourceAttractions.filter(isOnsen).slice(0,Math.max(0,3-lodging.length)).map(p=>({...p,id:"onsen:"+record.nodeId+":"+p.id,category:"宿泊施設",icon:"bed",lodgingType:"温泉旅館",isOnsen:true,cost:/草津|有馬|箱根|登別|由布院|道後|銀山/.test(p.name)?11000:9000,description:p.name+"の温泉を楽しめる宿。日帰り入浴と宿泊を選べます。",duration:60,stamina:0,score:0,isAttraction:false}));
     const souvenirShops=(record.souvenirShops||[]).map(shop=>({...shop,id:"souvenir:"+shop.id,shopId:shop.id,category:"お土産ショップ",icon:"gift",cost:0,duration:5,isAttraction:false}));
-    return souvenirShops.concat(attractions,restaurants,localFood,lodging,onsenLodging).slice(0,24);
+    const fallbackRestaurant=restaurants.length||localFood.length?[]:[{
+      id:"restaurant:"+record.nodeId+":fallback",name:(source.city||station.city||station.name||"周辺エリア")+"の食事処",
+      category:"飲食店",source:"fallback",missionEligible:false,cuisine:"郷土料理",
+      signatureDish:(source.prefecture||station.prefecture||"地域")+"の郷土料理",
+      description:"地域の食材や郷土料理を味わえる食事処。",isAttraction:false
+    }];
+    const fallbackLodging=lodging.length||onsenLodging.length?[]:getLodgingOptionsForNode(node||station).map(p=>{
+      const rates=getLodgingRates(p);
+      return {...p,weekdayCost:rates.weekdayCost,weekendCost:rates.weekendCost,cost:rates.currentCost,checkInTime:"16:00",checkOutTime:"10:00"};
+    });
+    return souvenirShops.concat(attractions,restaurants,localFood,fallbackRestaurant,lodging,onsenLodging,fallbackLodging).slice(0,24);
   }
   const attractions=[];
   const add=(name,access="",description="")=>{const n=String(name||"").trim();if(!n||attractions.some(p=>p.name===n))return;attractions.push({id:"visit:"+String(station.id||station.name)+":"+n,name:n,category:"観光地",icon:"landmark",description:description||(access?"周辺の観光スポット。アクセス："+access:"このエリアを散策して地域の見どころを楽しもう。"),access,cost:0,duration:45,stamina:5,score:30,isAttraction:true});};
