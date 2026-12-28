@@ -297,8 +297,8 @@
       "kind": "local",
       "stops": [
         "tomakomai-sta",
-        "koboro-sta",
         "noboribetsu-sta",
+        "koboro-sta",
         "oshimambe-sta"
       ],
       "direction": "back",
