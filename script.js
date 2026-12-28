@@ -1924,11 +1924,13 @@ function advanceGame(minutes,travel={}) {
   // 睡眠中は消耗を緩やかにし、翌朝に満腹度が必ず0になるのを防ぐ。
   const activeMinutes=elapsed-sleepMinutes;
   const hungerMinutes=activeMinutes-fullnessRecoveryMinutes+sleepMinutes*0.35;
-  let hungerLoad=((Number(demoGame.fullnessElapsedMinutes)||0)%42)+hungerMinutes+distance*(120/180);
-  const hungerLoss=Math.floor(hungerLoad/42);
-  demoGame.fullness=Math.max(0,demoGame.fullness-hungerLoss);
-  hungerLoad%=42;
-  demoGame.fullnessElapsedMinutes=hungerLoad;
+  const fullnessBefore=Math.max(0,Number(demoGame.fullness)||0);
+  const fullnessProgressBefore=Math.max(0,Number(demoGame.fullnessElapsedMinutes)||0)%42;
+  const hungerProgressAdded=Math.max(0,hungerMinutes+distance*(120/180));
+  const hungerLoad=fullnessProgressBefore+hungerMinutes+distance*(120/180);
+  const hungerLoss=Math.floor(Math.max(0,hungerLoad)/42);
+  demoGame.fullness=Math.max(0,fullnessBefore-hungerLoss);
+  demoGame.fullnessElapsedMinutes=((Math.max(0,hungerLoad)%42)+42)%42;
   demoGame.fullnessDistanceKm=0;
 
   // 体力：1日の活動で夜に消耗しきる水準。休憩・睡眠中は体力が減らない。
@@ -1937,9 +1939,19 @@ function advanceGame(minutes,travel={}) {
   const travelFatigueMultiplier=Math.max(.2,Math.min(2,Number(travel.fatigueMultiplier)||1));
   const distanceFatigueMultiplier=1+Math.min(.8,Math.max(0,distance-100)/500);
   const nonTravelActiveMinutes=Math.max(0,elapsed-sleepMinutes-staminaRecoveryMinutes-activeTravelMinutes);
-  let staminaLoad=(Number(demoGame.staminaLoad)||0)+nonTravelActiveMinutes/12+waitMinutes/30+(activeTravelMinutes/20+distance*activeTravelRatio/60)*travelFatigueMultiplier*distanceFatigueMultiplier;
-  // 満腹度が0の間は空腹による疲労が進み、体力消耗を通常の1.5倍にする。
-  if(demoGame.fullness<=0)staminaLoad*=1.5;
+  const previousStaminaLoad=Math.max(0,Number(demoGame.staminaLoad)||0);
+  const newStaminaLoad=nonTravelActiveMinutes/12+waitMinutes/30+(activeTravelMinutes/20+distance*activeTravelRatio/60)*travelFatigueMultiplier*distanceFatigueMultiplier;
+
+  // 満腹度が0になる前の疲労は通常どおり。0になった後の疲労だけ1.5倍にする。
+  // 時間経過中に満腹度が0になった場合も、空腹だった区間の割合だけを増幅する。
+  let emptyHungerRatio=0;
+  if(fullnessBefore<=0){
+    emptyHungerRatio=1;
+  }else if(hungerProgressAdded>0){
+    const progressUntilEmpty=Math.max(0,fullnessBefore*42-fullnessProgressBefore);
+    emptyHungerRatio=Math.max(0,Math.min(1,(hungerProgressAdded-progressUntilEmpty)/hungerProgressAdded));
+  }
+  const staminaLoad=previousStaminaLoad+newStaminaLoad*(1+0.5*emptyHungerRatio);
   const staminaLoss=Math.floor(staminaLoad);
   demoGame.stamina=Math.max(0,demoGame.stamina-staminaLoss);
   demoGame.staminaLoad=staminaLoad-staminaLoss;
