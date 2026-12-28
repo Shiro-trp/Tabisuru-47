@@ -421,6 +421,20 @@ for (const required of [
 ]) {
   if (!appScript.includes(required)) errors.push("交通・座席機能の実装が不足しています: " + required);
 }
+
+const layoutCss = fs.readFileSync(path.join(root, "style.css"), "utf8");
+const appHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
+for (const [label, condition] of [
+  ["横方向の画面はみ出し対策", /html,body\s*\{[^}]*overflow-x:hidden/s.test(layoutCss)],
+  ["ピンチズームのアクセシビリティ維持", /touch-action:pan-x pan-y pinch-zoom/.test(layoutCss)],
+  ["ボタンのダブルタップ拡大抑制", /button,a,\[role="button"\]\s*\{[^}]*touch-action:manipulation/s.test(layoutCss)],
+  ["入力欄の自動ズーム抑制", /input,select,textarea\s*\{[^}]*font-size:16px/s.test(layoutCss)],
+  ["狭い画面向けレイアウト", /@media\(max-width:380px\)/.test(layoutCss)],
+  ["表示バージョン1.4.4", /id="app-version">v1\.4\.4/.test(appHtml)]
+]) {
+  if (!condition) errors.push("画面レイアウト回帰チェックに失敗: " + label);
+}
+
 const attractionCount = placesData.places.reduce((sum, group) => sum + (group.attractions || []).length, 0);
 console.log("全国データ整合性チェック:");
 console.log("- 交通拠点: " + nodesData.nodes.length);
