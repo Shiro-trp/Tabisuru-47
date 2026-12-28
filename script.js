@@ -1611,7 +1611,7 @@ let transportServicesData = {};
 let lastTransportEvents = []; // 直近の時間進行で発生した全国の発着イベント
 let passCatalog = {version:1,jrPasses:[],prefecturePasses:[]};
 const passCatalogReady = fetch("data/passes.json?v=20261220-2").then(r=>{if(!r.ok)throw new Error("フリーパスデータを読み込めませんでした");return r.json();}).then(data=>{passCatalog=data;return data;}).catch(error=>{console.warn("フリーパス:",error.message);return passCatalog;});
-const transportNodesReady = fetch("data/transport-nodes.json?v=20261228-003")
+const transportNodesReady = fetch("data/transport-nodes.json?v=20261228-national-audit-06")
   .then(response => {
     if (!response.ok) throw new Error("交通データを読み込めませんでした");
     return response.json();
@@ -1626,7 +1626,7 @@ const transportNodesReady = fetch("data/transport-nodes.json?v=20261228-003")
     console.warn("交通データ:", error.message);
     return [];
   });
-const transportServicesReady = fetch("data/transport-services.json?v=20261228-003")
+const transportServicesReady = fetch("data/transport-services.json?v=20261228-national-audit-06")
   .then(response => {
     if (!response.ok) throw new Error("運行サービスデータを読み込めませんでした");
     return response.json();
@@ -1654,7 +1654,7 @@ Promise.all([transportNodesReady,transportServicesReady]).then(()=>{
 let placeDataByNodeId = {};
 let dishCatalogById = {};
 const dishesDataReady = fetch("data/dishes.json?v=20261222-005").then(response=>{if(!response.ok)throw new Error("料理データを読み込めませんでした");return response.json();}).then(data=>{dishCatalogById=Object.fromEntries((data.dishes||[]).map(dish=>[dish.id,dish]));return dishCatalogById;}).catch(error=>{console.warn("料理データ:",error.message);return {};});
-const placesDataReady = fetch("data/places.json?v=20261228-facilitycaps2")
+const placesDataReady = fetch("data/places.json?v=20261228-national-audit-06")
   .then(response => {
     if (!response.ok) throw new Error("施設データを読み込めませんでした");
     return response.json();
@@ -3553,7 +3553,8 @@ function travelEstimate(service,fromIndex,toIndex) {
   if(type==="walk"){
     fare=0;baseFare=0;fareItems=[{label:"徒歩連絡",amount:0}];
   }else if(type==="bus"){
-    fare=Math.max(200,round10(km*12));
+    const fixedBusFare=Number(service.fixedFare);
+    fare=Number.isFinite(fixedBusFare)&&fixedBusFare>0?round10(fixedBusFare):Math.max(200,round10(km*12));
     baseFare=fare;
     fareItems=[{label:"バス運賃",amount:fare}];
   }else if(type==="rail"){
@@ -3768,12 +3769,16 @@ function isRouteDepartureSlotTakenByLongerService(service,fromIndex,departure) {
   });
 }
 function serviceStartMinute(service) {
+ const configured=Number(service?.startMinute);
+ if(Number.isFinite(configured)&&configured>=0)return Math.min(1439,Math.floor(configured));
  const type=serviceMode(service);if(type==="shinkansen")return 360;if(type==="bus")return 330;return 300;
 }
 function isOvernightFerryService(service){
  return serviceMode(service)==="ferry"&&service.overnight===true;
 }
 function serviceEndMinute(service,fromIndex=0) {
+ const configured=Number(service?.endMinute);
+ if(Number.isFinite(configured)&&configured>=0)return Math.min(1499,Math.floor(configured));
  const mode=serviceMode(service);
  if(mode==="flight")return 22*60;
  if(mode==="shinkansen")return 1440;

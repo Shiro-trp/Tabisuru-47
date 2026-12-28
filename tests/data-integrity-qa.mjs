@@ -29,6 +29,23 @@ const zeroAttractionHubs = nodesData.nodes.filter(node =>
   visibleAttractions(placesData.places.find(group => group.nodeId === node.id)).length === 0
 );
 const weekdayFields = ["closedWeekdays", "weeklyClosedDays"];
+
+
+const intentionallyRemovedStations = ["大津港駅","南羽咋駅","木造駅","鰺ケ沢駅","深浦駅","岩館駅","相知駅","多久駅","船岡（宮城）駅","大草駅","肥前古賀駅","高田（長崎）駅","湯江駅","中山香駅","豊前善光寺駅","豊後荻駅","滝水駅","湯之元駅","櫛ヶ浜駅","佃駅"];
+const intentionallyKeptStations = ["小海駅","下仁田駅","那須烏山駅"];
+for (const name of intentionallyRemovedStations) if (nodesData.nodes.some(node => node.name === name)) errors.push("削除済み駅が残っています: " + name);
+for (const name of intentionallyKeptStations) if (!nodesData.nodes.some(node => node.name === name)) errors.push("保持対象駅がありません: " + name);
+const validNodeIds = new Set(nodesData.nodes.map(node => node.id));
+for (const route of nodesData.routes) for (const stopId of route.stops || []) if (!validNodeIds.has(stopId)) errors.push("路線に存在しない拠点ID: " + route.id + " / " + stopId);
+for (const service of servicesData.services) for (const stopId of service.stops || []) if (!validNodeIds.has(stopId)) errors.push("運行サービスに存在しない拠点ID: " + service.id + " / " + stopId);
+const validSeasons = new Set(["spring", "summer", "autumn", "winter"]);
+for (const group of placesData.places) for (const place of group.attractions || []) {
+  if (place.availableSeasons !== undefined && (!Array.isArray(place.availableSeasons) || !place.availableSeasons.length || place.availableSeasons.some(season => !validSeasons.has(season)))) errors.push("季節営業データが不正: " + place.name);
+  if (place.availableMonths !== undefined && (!Array.isArray(place.availableMonths) || !place.availableMonths.length || place.availableMonths.some(month => !Number.isInteger(month) || month < 1 || month > 12))) errors.push("季節営業月データが不正: " + place.name);
+  const restrictedSeason = (Array.isArray(place.availableSeasons) && place.availableSeasons.length < 4) || (Array.isArray(place.availableMonths) && place.availableMonths.length < 12);
+  if (restrictedSeason && !place.seasonNote && !place.seasonalOpeningLabel) errors.push("季節営業の説明が不足: " + place.name);
+}
+
 for (const group of placesData.places) for (const place of group.attractions || []) for (const field of weekdayFields) {
   if (place[field] !== undefined && (!Array.isArray(place[field]) || place[field].some(day => !Number.isInteger(day) || day < 0 || day > 6))) errors.push("休業曜日データが不正: " + place.name + " / " + field);
 }
@@ -162,6 +179,16 @@ unique(attractionIds, "観光・体験ID");
 
 const serviceStopIds = new Set(servicesData.services.flatMap(service => service.stops || []));
 
+const koboroNode = nodeMap.get("koboro-sta");
+const muroranRoute = routeMap.get("hokkaido-muroran");
+if (!koboroNode || koboroNode.name !== "小幌駅" || koboroNode.prefecture !== "北海道" || koboroNode.city !== "豊浦町") errors.push("小幌駅の交通拠点登録が不正です");
+if (!muroranRoute || muroranRoute.stops.indexOf("koboro-sta") !== muroranRoute.stops.indexOf("oshimambe-sta") + 1) errors.push("小幌駅が室蘭本線の長万部〜登別間にありません");
+for (const id of ["hokkaido-muroran-out-local", "hokkaido-muroran-back-local"]) {
+  const service = servicesData.services.find(item => item.id === id);
+  if (!service || !(service.stops || []).includes("koboro-sta")) errors.push("小幌駅を通る室蘭本線普通列車がありません: " + id);
+  if (service && id.endsWith("out-local") && service.stops.indexOf("koboro-sta") !== service.stops.indexOf("oshimambe-sta") + 1) errors.push("長万部方面からの小幌駅の停車順が不正です");
+  if (service && id.endsWith("back-local") && service.stops.indexOf("koboro-sta") !== service.stops.indexOf("noboribetsu-sta") + 1) errors.push("登別方面からの小幌駅の停車順が不正です");
+}
 const sotaroNode = nodeMap.get("rail-1190706");
 if (!sotaroNode || sotaroNode.name !== "宗太郎駅" || sotaroNode.type !== "station") {
   errors.push("秘境駅ミッション候補の宗太郎駅が交通拠点データから欠落しています");
@@ -193,13 +220,70 @@ for (const id of ["limited-thunderbird-down", "limited-thunderbird-up"]) {
   }
 }
 
+// Airport network policy: local airports connect to their nearest regional hub
+// plus the appropriate Tokyo/Kansai gateway. Kushiro and Kagoshima retain both
+// long-distance gateways as explicit exceptions.
+const expectedAirportPartners = {
+  "niigata-airport": ["sendai-airport", "kansai-airport"],
+  "kushiro-airport": ["new-chitose-airport", "haneda-airport", "kansai-airport"],
+  "aomori-airport": ["new-chitose-airport", "kansai-airport"],
+  "komatsu-airport": ["chubu-airport", "haneda-airport"],
+  "yonago-airport": ["hiroshima-airport", "haneda-airport"],
+  "kochi-airport": ["hiroshima-airport", "haneda-airport"],
+  "kagoshima-airport": ["fukuoka-airport", "haneda-airport", "kansai-airport"]
+};
+const airportFlightRoutes = nodesData.routes.filter(route => route.type === "flight");
+for (const [airportId, expectedPartners] of Object.entries(expectedAirportPartners)) {
+  const actualPartners = airportFlightRoutes
+    .filter(route => (route.stops || []).includes(airportId))
+    .map(route => route.stops.find(stopId => stopId !== airportId))
+    .sort();
+  if (JSON.stringify(actualPartners) !== JSON.stringify([...expectedPartners].sort())) {
+    errors.push("地方空港の航空路線構成が不正: " + airportId + " / " + actualPartners.join(","));
+  }
+}
+const chinaShikokuAirports = nodesData.nodes.filter(node =>
+  node.type === "airport" && ["中国", "四国"].includes(node.region)
+).map(node => node.id).sort();
+if (JSON.stringify(chinaShikokuAirports) !== JSON.stringify(["hiroshima-airport", "kochi-airport", "yonago-airport"].sort())) {
+  errors.push("中国・四国地方の空港構成が不正です");
+}
+if (nodesData.routes.some(route => route.type === "flight" && route.stops.includes("narita-airport") && route.stops.includes("haneda-airport"))) {
+  errors.push("羽田空港と成田空港の間に不要な直行便があります");
+}
+if (nodesData.nodes.some(node => node.id === "matsuyama-airport" || /松山空港/.test(node.name))) {
+  errors.push("削除対象の松山空港が残っています");
+}
+const kochiAirportBus = servicesData.services.filter(service => service.routeId === "kochi-airport-bus");
+if (kochiAirportBus.length !== 2 ||
+    !kochiAirportBus.some(service => service.direction === "out" && service.stops.join(",") === "kochi-sta,kochi-airport" && service.travelMinutes === 25 && service.fixedFare === 1000 && service.startMinute === 375 && service.endMinute === 1080) ||
+    !kochiAirportBus.some(service => service.direction === "back" && service.stops.join(",") === "kochi-airport,kochi-sta" && service.travelMinutes === 25 && service.fixedFare === 1000 && service.startMinute === 480 && service.endMinute === 1175)) {
+  errors.push("高知駅〜高知龍馬空港の往復バスが不正です");
+}
+const towadaAccess = placesData.places.find(group => group.nodeId === "shichinohe-towada-sta");
+if (!towadaAccess || !(towadaAccess.attractions || []).some(place => place.id === "attr-shichinohe-towada-oirase")) {
+  errors.push("七戸十和田駅の十和田湖・奥入瀬観光アクセスがありません");
+}
+
 const expectedHubs = {
   "別府温泉": "beppu-sta",
   "鳴門の渦潮": "naruto-sta",
   "酸ヶ湯温泉": "aomori-sta",
   "東京タワー": "hamamatsucho-sta",
   "東京スカイツリー": "asakusa-sta",
-  "熊野速玉大社": "rail-1151041"
+  "熊野速玉大社": "rail-1151041",
+  "厚岸味覚ターミナル・コンキリエ": "akkeshi-sta",
+  "米沢城址・上杉神社": "yonezawa-sta",
+  "志波彦神社・鹽竈神社": "shiogama-sta",
+  "荒船風穴": "shimonita-sta",
+  "我孫子市鳥の博物館・手賀沼": "abiko-sta",
+  "那智の滝・熊野那智大社": "rail-1163907",
+  "マイントピア別子・別子銅山": "rail-1180631",
+  "高野山・金剛峯寺": "rail-3200742",
+  "メッツァビレッジ・宮沢湖": "hanno-sta",
+  "あつみ温泉街・温海川": "rail-1121425",
+  "燕三条地場産センター": "tsubamesanjo-sta",
+  "沼津港・港周辺散策": "rail-1150104"
 };
 for (const [name, expectedNodeId] of Object.entries(expectedHubs)) {
   const matches = placesData.places.flatMap(group =>
@@ -222,8 +306,10 @@ console.log("- 運行サービス: " + servicesData.services.length);
 console.log("- 施設登録拠点: " + placesData.places.length);
 console.log("- 観光・体験スポット: " + attractionCount);
 console.log("- 観光地0件の拠点: " + zeroAttractionHubs.length);
+console.log("- 季節営業スポット: " + placesData.places.flatMap(group => group.attractions || []).filter(place => place.availableMonths || place.availableSeasons?.length < 4 || place.seasonalOpeningLabel).length);
 console.log("- 施設上限・飲食店ジャンル重複チェック: 拠点ごとに検査");
-console.log("- 秘境駅ミッション候補（宗太郎駅）: " + (sotaroNode ? "保持" : "未登録"));
+console.log("- 秘境駅候補（宗太郎駅・小幌駅）: " + (sotaroNode && koboroNode ? "保持" : "要確認"));
+console.log("- 小幌駅の施設データ拠点: " + (placesData.places.some(group => group.nodeId === "koboro-sta") ? "登録" : "未登録"));
 console.log("- 街並み散策データ: " + streetStrolls.length);
 console.log("- 方向検査対象: " + trendByService.size + " サービス");
 if (errors.length) {
