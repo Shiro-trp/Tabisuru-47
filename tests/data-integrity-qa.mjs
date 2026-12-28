@@ -382,12 +382,37 @@ if (excessiveLocalHeadways.length) {
     excessiveLocalHeadways.map(service => service.id + "(" + service.intervalMinutes + "分)").join(", "));
 }
 
+
+const sagaTakeoRoute = routeMap.get("nagasaki-sasebo-direct");
+const expectedSagaTakeoStops = [
+  "tosu-sta", "shin-tosu-sta", "rail-1190504",
+  "saga-sta", "rail-1190512", "takeo-onsen-sta"
+];
+if (!sagaTakeoRoute || JSON.stringify(sagaTakeoRoute.stops) !== JSON.stringify(expectedSagaTakeoStops)) {
+  errors.push("佐賀駅〜武雄温泉駅の長崎本線・佐世保線連絡経路が不正です");
+}
+for (const [serviceId, expectedStops] of Object.entries({
+  "nagasaki-local-down": expectedSagaTakeoStops,
+  "nagasaki-local-up": [...expectedSagaTakeoStops].reverse()
+})) {
+  const service = servicesData.services.find(item => item.id === serviceId);
+  if (!service || service.routeId !== "nagasaki-sasebo-direct" ||
+      JSON.stringify(service.stops) !== JSON.stringify(expectedStops)) {
+    errors.push("佐賀〜武雄温泉の直通普通列車が不正です: " + serviceId);
+  }
+}
+const kohokuStation = nodesData.nodes.find(node => node.id === "rail-1190512");
+if (!kohokuStation || !(kohokuStation.lines || []).includes("佐世保線")) {
+  errors.push("江北駅の佐世保線接続表記が不正です");
+}
+
 const appScript = fs.readFileSync(path.join(root, "script.js"), "utf8");
 for (const required of [
   "function getRailPhysicalPathForService",
   "function getAffectedServiceSegmentIndexes",
   "function getTransportSeatOptions",
   "function getTransportFatigueBase",
+  "function renderStationScreen(){",
   "travel.fatigueMultiplier",
   'id:"green"',
   'id:"suite"',
