@@ -248,6 +248,9 @@ const chinaShikokuAirports = nodesData.nodes.filter(node =>
 if (JSON.stringify(chinaShikokuAirports) !== JSON.stringify(["hiroshima-airport", "kochi-airport", "yonago-airport"].sort())) {
   errors.push("中国・四国地方の空港構成が不正です");
 }
+if (nodesData.routes.some(route => route.type === "flight" && route.stops.includes("narita-airport") && route.stops.includes("haneda-airport"))) {
+  errors.push("羽田空港と成田空港の間に不要な直行便があります");
+}
 if (nodesData.nodes.some(node => node.id === "matsuyama-airport" || /松山空港/.test(node.name))) {
   errors.push("削除対象の松山空港が残っています");
 }
