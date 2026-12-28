@@ -1,6 +1,6 @@
 {
-  "version": 62,
-  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。 離島フェリーターミナルへの接続バスおよび宮古〜多良間航路を追加。 広島・福岡ハブ空港を中心に航空便を整理し、快速エアポート・鳴門方面直通列車・神戸〜鳴門高速バス・小豆島フェリーを追加。 快速エアポート・鳴門線直通・神戸三宮〜高速鳴門バス・小豆島土庄港フェリーの停車駅を実際の接続に合わせて修正。 成田線・成田エクスプレスと成田空港ハブ発着の国内線を追加。 成田エクスプレスの新宿・横浜方面直通系統を追加し、旧重複アクセス経路を整理。 列車種別を普通・快速・新快速・快速エアポート・特急・寝台特急・新幹線に整理し、区間運転は普通列車として統合。サンライズ瀬戸・出雲を唯一の夜行列車として追加。 新幹線は各駅・準速達・速達の3タイプに分類し、路線・区間別の運行間隔と停車パターンを設定。東海道・山陽新幹線は新大阪を境に区間別本数を管理。 同一区間の列車種別は発車オフセットを設定し、同時刻への集中を抑制。 秋田・山形・北海道・西九州新幹線にも種別と運行サービスを追加。 山陽新幹線の各駅タイプは新大阪〜博多間で60分間隔を基本とする。 小笠原・対馬・種子島・松山〜呉・八幡浜〜別府と新日本海フェリー主要航路を追加。長距離船はtravelMinutesByLegとstopoverMinutesで所要時間・寄港時間を管理。 種子島フェリーはプリンセスわかさの鹿児島08:40発・西之表12:10着／西之表13:45発・鹿児島17:25着を採用。 沖縄本島から安座真港・本部港へのアクセスバスを追加。 小浜線の運行区間を東舞鶴駅まで延長。 東舞鶴駅〜西舞鶴駅の市内連絡バスを追加し、舞鶴港方面への接続を補完。 全国の同一路線・同一始発駅で行先が分かれる列車は、原則として短距離3本＋長距離直通1本の4本サイクルに統一。 東京・大宮・高崎・福島・盛岡の新幹線ホームを駅別に再編。はやぶさ＋こまち、やまびこ＋つばさの併結運転を発車案内に反映。 在来線普通列車は都市圏外の県境を基本的に運転区間の境界として分割。サンライズ・成田エクスプレスの連結表示を追加。 飯山線の戸狩野沢温泉駅・飯山駅の順序を修正し、宮古〜多良間航路の復路方向属性を補正。 鹿児島〜名瀬〜那覇の上下便を追加し、名瀬港での接続時刻を実ダイヤに合わせて設定。 岩切駅・利府駅の整理に合わせて利府支線サービスを削除し、仙石東北ラインの停車拠点を簡略化。 東京圏の在来線運転間隔を都市階層に合わせて再編。都心〜近郊は10〜15分、近郊〜地方都市は30分、郊外区間は60分を基本とし、東北本線・東海道本線は東京〜大宮／横浜とその先を区間分割。 東海道本線は東京〜横浜を10分間隔、横浜〜熱海を30分間隔とする区間分割を追加。常磐線の復路も取手〜北千住を接続する停車順に修正。 未登録拠点の湯河原駅を停車駅配列から除外し、区間列車の名称を実際の停車区間に合わせて修正。 全国の在来線普通・快速系サービスの未設定運転間隔243件を補完。都市圏は5〜30分、地方幹線は30〜60分、ローカル線は60〜240分を基本に地域階層別で設定。 都市圏接続の往復間隔を再点検し、関西空港アクセス・中央線郊外区間・常磐線県境区間の不自然な本数差を補正。 路線別の発車時刻オフセット基準を各方向の最短運転間隔に統一し、都市圏・地方幹線・ローカル線で列車パターンが不自然に離れる問題を抑制。新幹線の区間別設定は維持。 ver.0.5.1：幹線の普通・快速列車は原則120分以内、ローカル線は240分以内に運行間隔を補正。飯山線の復路も飯山駅で分割し、往路と同じ接続拠点に統一。新幹線の路線別運行間隔を上越30分・東北15分・北陸20分・東海道10分・山陽15分・九州20分・西九州60分・北海道60分に整理。北海道新幹線（新青森〜新函館北斗）と函館本線の新函館北斗駅接続は既存登録を確認し維持。大阪環状線を全周19拠点で構成し、大和路快速・関空快速・紀州路快速の直通経路を追加。湖西線経由の敦賀発新快速（大阪・京都・米原・三宮・姫路）と北陸本線普通列車を追加し、JR京都線普通列車に新大阪を反映。 九州主要幹線の重複普通列車データを削除し、既存の運行間隔を維持。 屋久島航路の重複登録を解消し、鹿児島空港から羽田・那覇への直行便を追加。 全国点検：停車駅・方向・種別が完全一致する重複普通列車14件を整理し、既存の運行間隔設定を維持。 奄美大島フェリーの表示名を鹿児島・名瀬・那覇の接続が分かる名称に整理。鹿児島〜名瀬は毎日18:00発・所要約11時間、名瀬〜鹿児島は毎日21:20発・所要約11時間10分のゲーム内ダイヤ。 ver.0.7.3：信越本線の新潟〜新津・新潟〜長岡・長岡〜直江津を区間運転化し、長岡〜直江津は上下各60分間隔。新潟〜五泉の磐越西線直通列車を上下各120分間隔で設定。 往復運行間隔の整合と横須賀〜逗子〜鎌倉〜横浜〜東京〜千葉直通を反映（v0.8.2）。 札幌〜旭川の函館本線に普通列車の上下サービスを追加し、大和路快速の重複停車を解消。 山手線浜松町延伸、東海道線東京〜横浜直通化、上野東京ライン・湘南新宿ライン直通ダイヤ追加（v0.9.2）。 中央東線の相模湖行きを高尾行きに整理、特急かいじ・川越線埼京線直通・常磐線水戸行き・しなの鉄道線等のダイヤ追加（v0.9.3）。 横浜線と新富士〜富士連絡バスを追加。東海道新幹線東京発の発車間隔を整理し、時刻重複を抑制（v0.9.4）。 東北・上越・北陸・東海道・九州・西九州新幹線の停車パターンを調整し、各系統の中間駅への停車を拡充（v0.9.5）。 東海道・山陽新幹線上り便の新横浜・品川の停車順を修正。 中央線東京〜大月の運転系統を再編。東京発は大月60分・高尾30分・八王子30分・新宿60分間隔、八王子発の高尾・大月方面区間列車を追加。 特急しらゆき（新潟〜上越妙高）と特急スーパーつがる（青森〜秋田）を新設。 東京〜新宿の旧15分間隔サービスを整理し、新宿行きは毎時1本に統一。 v1.1.1：磐越西線の会津若松駅発・郡山駅行（猪苗代駅経由）の普通列車を追加。 v1.1.3：在来線の始発時刻を5:00〜6:30に統一し、終電の下限を21:30へ調整。会津若松駅の磐越西線は新津方面・郡山方面でホームを分離。 往路・復路の行き先パターンを全路線で照合し、不足する逆方向サービスを補完（環状運転を除く）。 東北・北海道新幹線に新函館北斗直通のはやぶさ、少数運転の各駅停車はやて、盛岡以北各駅停車のやまびこを追加。五能線を五所川原〜東能代に延伸、筑肥線を姪浜〜唐津に延伸、唐津線（唐津〜佐賀）を新設。 連結運転する新幹線（はやぶさ＋こまち、やまびこ＋つばさ）は共通区間の発車時刻が一致するよう、運転間隔と時刻位相を統一。分割・併合駅に向けた所要時間差を反映。 ver.1.4.1：飯田線の普通列車を豊橋〜岡谷まで延長し、豊橋〜天竜峡の区間列車を上下各120分間隔・60分位相差で追加。特急伊那路（豊橋〜飯田）の上下系統は維持。飯田線の主要行先を天竜峡・飯田・豊橋・岡谷に拡充。 東北本線・予讃線・日豊本線・磐越西線の一部列車で、停車駅順と運行方向ラベルの不一致を修正。 サンダーバードの路線参照を敦賀〜姫路の湖西線・JR京都線系統へ修正し、停車駅順に合わせて方向ラベルを反転。 室蘭本線の普通列車運行系統に小幌駅を追加。",
+  "version": 65,
+  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。 離島フェリーターミナルへの接続バスおよび宮古〜多良間航路を追加。 広島・福岡ハブ空港を中心に航空便を整理し、快速エアポート・鳴門方面直通列車・神戸〜鳴門高速バス・小豆島フェリーを追加。 快速エアポート・鳴門線直通・神戸三宮〜高速鳴門バス・小豆島土庄港フェリーの停車駅を実際の接続に合わせて修正。 成田線・成田エクスプレスと成田空港ハブ発着の国内線を追加。 成田エクスプレスの新宿・横浜方面直通系統を追加し、旧重複アクセス経路を整理。 列車種別を普通・快速・新快速・快速エアポート・特急・寝台特急・新幹線に整理し、区間運転は普通列車として統合。サンライズ瀬戸・出雲を唯一の夜行列車として追加。 新幹線は各駅・準速達・速達の3タイプに分類し、路線・区間別の運行間隔と停車パターンを設定。東海道・山陽新幹線は新大阪を境に区間別本数を管理。 同一区間の列車種別は発車オフセットを設定し、同時刻への集中を抑制。 秋田・山形・北海道・西九州新幹線にも種別と運行サービスを追加。 山陽新幹線の各駅タイプは新大阪〜博多間で60分間隔を基本とする。 小笠原・対馬・種子島・松山〜呉・八幡浜〜別府と新日本海フェリー主要航路を追加。長距離船はtravelMinutesByLegとstopoverMinutesで所要時間・寄港時間を管理。 種子島フェリーはプリンセスわかさの鹿児島08:40発・西之表12:10着／西之表13:45発・鹿児島17:25着を採用。 沖縄本島から安座真港・本部港へのアクセスバスを追加。 小浜線の運行区間を東舞鶴駅まで延長。 東舞鶴駅〜西舞鶴駅の市内連絡バスを追加し、舞鶴港方面への接続を補完。 全国の同一路線・同一始発駅で行先が分かれる列車は、原則として短距離3本＋長距離直通1本の4本サイクルに統一。 東京・大宮・高崎・福島・盛岡の新幹線ホームを駅別に再編。はやぶさ＋こまち、やまびこ＋つばさの併結運転を発車案内に反映。 在来線普通列車は都市圏外の県境を基本的に運転区間の境界として分割。サンライズ・成田エクスプレスの連結表示を追加。 飯山線の戸狩野沢温泉駅・飯山駅の順序を修正し、宮古〜多良間航路の復路方向属性を補正。 鹿児島〜名瀬〜那覇の上下便を追加し、名瀬港での接続時刻を実ダイヤに合わせて設定。 岩切駅・利府駅の整理に合わせて利府支線サービスを削除し、仙石東北ラインの停車拠点を簡略化。 東京圏の在来線運転間隔を都市階層に合わせて再編。都心〜近郊は10〜15分、近郊〜地方都市は30分、郊外区間は60分を基本とし、東北本線・東海道本線は東京〜大宮／横浜とその先を区間分割。 東海道本線は東京〜横浜を10分間隔、横浜〜熱海を30分間隔とする区間分割を追加。常磐線の復路も取手〜北千住を接続する停車順に修正。 未登録拠点の湯河原駅を停車駅配列から除外し、区間列車の名称を実際の停車区間に合わせて修正。 全国の在来線普通・快速系サービスの未設定運転間隔243件を補完。都市圏は5〜30分、地方幹線は30〜60分、ローカル線は60〜240分を基本に地域階層別で設定。 都市圏接続の往復間隔を再点検し、関西空港アクセス・中央線郊外区間・常磐線県境区間の不自然な本数差を補正。 路線別の発車時刻オフセット基準を各方向の最短運転間隔に統一し、都市圏・地方幹線・ローカル線で列車パターンが不自然に離れる問題を抑制。新幹線の区間別設定は維持。 ver.0.5.1：幹線の普通・快速列車は原則120分以内、ローカル線は240分以内に運行間隔を補正。飯山線の復路も飯山駅で分割し、往路と同じ接続拠点に統一。新幹線の路線別運行間隔を上越30分・東北15分・北陸20分・東海道10分・山陽15分・九州20分・西九州60分・北海道60分に整理。北海道新幹線（新青森〜新函館北斗）と函館本線の新函館北斗駅接続は既存登録を確認し維持。大阪環状線を全周19拠点で構成し、大和路快速・関空快速・紀州路快速の直通経路を追加。湖西線経由の敦賀発新快速（大阪・京都・米原・三宮・姫路）と北陸本線普通列車を追加し、JR京都線普通列車に新大阪を反映。 九州主要幹線の重複普通列車データを削除し、既存の運行間隔を維持。 屋久島航路の重複登録を解消し、鹿児島空港から羽田・那覇への直行便を追加。 全国点検：停車駅・方向・種別が完全一致する重複普通列車14件を整理し、既存の運行間隔設定を維持。 奄美大島フェリーの表示名を鹿児島・名瀬・那覇の接続が分かる名称に整理。鹿児島〜名瀬は毎日18:00発・所要約11時間、名瀬〜鹿児島は毎日21:20発・所要約11時間10分のゲーム内ダイヤ。 ver.0.7.3：信越本線の新潟〜新津・新潟〜長岡・長岡〜直江津を区間運転化し、長岡〜直江津は上下各60分間隔。新潟〜五泉の磐越西線直通列車を上下各120分間隔で設定。 往復運行間隔の整合と横須賀〜逗子〜鎌倉〜横浜〜東京〜千葉直通を反映（v0.8.2）。 札幌〜旭川の函館本線に普通列車の上下サービスを追加し、大和路快速の重複停車を解消。 山手線浜松町延伸、東海道線東京〜横浜直通化、上野東京ライン・湘南新宿ライン直通ダイヤ追加（v0.9.2）。 中央東線の相模湖行きを高尾行きに整理、特急かいじ・川越線埼京線直通・常磐線水戸行き・しなの鉄道線等のダイヤ追加（v0.9.3）。 横浜線と新富士〜富士連絡バスを追加。東海道新幹線東京発の発車間隔を整理し、時刻重複を抑制（v0.9.4）。 東北・上越・北陸・東海道・九州・西九州新幹線の停車パターンを調整し、各系統の中間駅への停車を拡充（v0.9.5）。 東海道・山陽新幹線上り便の新横浜・品川の停車順を修正。 中央線東京〜大月の運転系統を再編。東京発は大月60分・高尾30分・八王子30分・新宿60分間隔、八王子発の高尾・大月方面区間列車を追加。 特急しらゆき（新潟〜上越妙高）と特急スーパーつがる（青森〜秋田）を新設。 東京〜新宿の旧15分間隔サービスを整理し、新宿行きは毎時1本に統一。 v1.1.1：磐越西線の会津若松駅発・郡山駅行（猪苗代駅経由）の普通列車を追加。 v1.1.3：在来線の始発時刻を5:00〜6:30に統一し、終電の下限を21:30へ調整。会津若松駅の磐越西線は新津方面・郡山方面でホームを分離。 往路・復路の行き先パターンを全路線で照合し、不足する逆方向サービスを補完（環状運転を除く）。 東北・北海道新幹線に新函館北斗直通のはやぶさ、少数運転の各駅停車はやて、盛岡以北各駅停車のやまびこを追加。五能線を五所川原〜東能代に延伸、筑肥線を姪浜〜唐津に延伸、唐津線（唐津〜佐賀）を新設。 連結運転する新幹線（はやぶさ＋こまち、やまびこ＋つばさ）は共通区間の発車時刻が一致するよう、運転間隔と時刻位相を統一。分割・併合駅に向けた所要時間差を反映。 ver.1.4.1：飯田線の普通列車を豊橋〜岡谷まで延長し、豊橋〜天竜峡の区間列車を上下各120分間隔・60分位相差で追加。特急伊那路（豊橋〜飯田）の上下系統は維持。飯田線の主要行先を天竜峡・飯田・豊橋・岡谷に拡充。 東北本線・予讃線・日豊本線・磐越西線の一部列車で、停車駅順と運行方向ラベルの不一致を修正。 サンダーバードの路線参照を敦賀〜姫路の湖西線・JR京都線系統へ修正し、停車駅順に合わせて方向ラベルを反転。 室蘭本線の普通列車運行系統に小幌駅を追加。 第2弾拠点整理に伴う停車駅削除・運行経路更新。高知駅〜高知龍馬空港の往復バスを追加。 地方空港の航空路線を再編し、東日本〜関西、西日本〜羽田の基本ルールと釧路・鹿児島の例外を反映。 羽田空港・成田空港間の直行便サービスと時刻表を削除。",
   "services": [
     {
       "id": "hakushin-out-local",
@@ -1660,7 +1660,6 @@
       "stops": [
         "tadotsu-sta",
         "rail-1180111",
-        "rail-1180110",
         "rail-1180116",
         "tosayamada-sta"
       ],
@@ -1715,12 +1714,11 @@
     {
       "id": "nippo-line-out-local-pref-1",
       "routeId": "nippo-line",
-      "name": "小倉駅発・豊前善光寺駅行（普通）",
+      "name": "小倉駅発・行橋駅行（普通）",
       "kind": "local",
       "stops": [
         "kokura-sta",
-        "yukuhashi-sta",
-        "rail-1190626"
+        "yukuhashi-sta"
       ],
       "direction": "out",
       "intervalMinutes": 120,
@@ -1729,12 +1727,10 @@
     {
       "id": "nippo-line-out-local-pref-2",
       "routeId": "nippo-line",
-      "name": "豊前善光寺駅発・延岡駅行（普通）",
+      "name": "宇佐駅発・延岡駅行（普通）",
       "kind": "local",
       "stops": [
-        "rail-1190626",
         "rail-1190629",
-        "rail-1190632",
         "beppu-sta",
         "oita-sta",
         "rail-1190657",
@@ -1818,9 +1814,7 @@
         "rail-1190657",
         "oita-sta",
         "beppu-sta",
-        "rail-1190632",
         "rail-1190629",
-        "rail-1190626",
         "yukuhashi-sta"
       ],
       "direction": "back",
@@ -1843,13 +1837,11 @@
     {
       "id": "hohi-line-out-local-pref-1",
       "routeId": "hohi-line",
-      "name": "熊本駅発・豊後荻駅行（普通）",
+      "name": "熊本駅発・阿蘇駅行（普通）",
       "kind": "local",
       "stops": [
         "kumamoto-sta",
-        "aso-sta",
-        "rail-1192322",
-        "rail-1192323"
+        "aso-sta"
       ],
       "direction": "out",
       "intervalMinutes": 120,
@@ -1858,10 +1850,9 @@
     {
       "id": "hohi-line-out-local-pref-2",
       "routeId": "hohi-line",
-      "name": "豊後荻駅発・大分駅行（普通）",
+      "name": "三重町駅発・大分駅行（普通）",
       "kind": "local",
       "stops": [
-        "rail-1192323",
         "rail-1192329",
         "oita-sta"
       ],
@@ -1872,13 +1863,11 @@
     {
       "id": "hohi-line-back-local-pref-1",
       "routeId": "hohi-line",
-      "name": "大分駅発・滝水駅行（普通）",
+      "name": "大分駅発・三重町駅行（普通）",
       "kind": "local",
       "stops": [
         "oita-sta",
-        "rail-1192329",
-        "rail-1192323",
-        "rail-1192322"
+        "rail-1192329"
       ],
       "direction": "back",
       "startOffsetMinutes": 0,
@@ -1887,10 +1876,9 @@
     {
       "id": "hohi-line-back-local-pref-2",
       "routeId": "hohi-line",
-      "name": "滝水駅発・熊本駅行（普通）",
+      "name": "阿蘇駅発・熊本駅行（普通）",
       "kind": "local",
       "stops": [
-        "rail-1192322",
         "aso-sta",
         "kumamoto-sta"
       ],
@@ -1901,15 +1889,14 @@
     {
       "id": "nagasaki-line-out-local-pref-1",
       "routeId": "nagasaki-line",
-      "name": "鳥栖駅発・湯江駅行（普通）",
+      "name": "鳥栖駅発・肥前大浦駅行（普通）",
       "kind": "local",
       "stops": [
         "tosu-sta",
         "rail-1190504",
         "saga-sta",
         "rail-1190516",
-        "rail-1190520",
-        "rail-1190523"
+        "rail-1190520"
       ],
       "direction": "out",
       "intervalMinutes": 120,
@@ -1918,14 +1905,10 @@
     {
       "id": "nagasaki-line-out-local-pref-2",
       "routeId": "nagasaki-line",
-      "name": "湯江駅発・長崎駅行（普通）",
+      "name": "諫早駅発・長崎駅行（普通）",
       "kind": "local",
       "stops": [
-        "rail-1190523",
         "rail-101204",
-        "rail-1190534",
-        "rail-1190531",
-        "rail-1190537",
         "nagasaki-sta"
       ],
       "direction": "out",
@@ -1939,11 +1922,7 @@
       "kind": "local",
       "stops": [
         "nagasaki-sta",
-        "rail-1190537",
-        "rail-1190531",
-        "rail-1190534",
         "rail-101204",
-        "rail-1190523",
         "rail-1190520"
       ],
       "direction": "back",
@@ -9007,32 +8986,6 @@
       "fareMultiplier": 1
     },
     {
-      "id": "air-narita-haneda-flight-out",
-      "routeId": "air-narita-haneda-flight",
-      "name": "成田空港発・羽田空港行（航空便）",
-      "kind": "flight",
-      "direction": "out",
-      "stops": [
-        "narita-airport",
-        "haneda-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
-      "id": "air-narita-haneda-flight-back",
-      "routeId": "air-narita-haneda-flight",
-      "name": "羽田空港発・成田空港行（航空便）",
-      "kind": "flight",
-      "direction": "back",
-      "stops": [
-        "haneda-airport",
-        "narita-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
       "id": "air-hiroshima-kansai-flight-out",
       "routeId": "air-hiroshima-kansai-flight",
       "name": "広島空港発・関西国際空港行（航空便）",
@@ -10804,7 +10757,6 @@
       "stops": [
         "rail-1161128",
         "rail-1161208",
-        "rail-1161215",
         "tokuyama-sta",
         "hofu-sta",
         "shin-yamaguchi-sta",
@@ -10827,7 +10779,6 @@
         "shin-yamaguchi-sta",
         "hofu-sta",
         "tokuyama-sta",
-        "rail-1161215",
         "rail-1161208",
         "rail-1161128",
         "rail-1161119"
@@ -11423,7 +11374,6 @@
         "rail-1190349",
         "rail-101010",
         "rail-101011",
-        "rail-1190406",
         "kagoshima-chuo-sta"
       ],
       "direction": "out",
@@ -11436,7 +11386,6 @@
       "kind": "local",
       "stops": [
         "kagoshima-chuo-sta",
-        "rail-1190406",
         "rail-101011",
         "rail-101010",
         "rail-1190349"
@@ -11756,7 +11705,6 @@
       "kind": "local",
       "stops": [
         "rail-1180111",
-        "rail-1180110",
         "rail-1180116",
         "tosayamada-sta"
       ],
@@ -11800,7 +11748,6 @@
       "kind": "local",
       "stops": [
         "rail-1180116",
-        "rail-1180110",
         "rail-1180111"
       ],
       "direction": "back",
@@ -12510,136 +12457,6 @@
       "coupledToStop": "tokyo-sta"
     },
     {
-      "id": "air-narita-new-chitose-out",
-      "routeId": "air-narita-new-chitose",
-      "name": "成田空港発・新千歳空港行（航空便）",
-      "kind": "flight",
-      "direction": "out",
-      "stops": [
-        "narita-airport",
-        "new-chitose-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
-      "id": "air-narita-new-chitose-back",
-      "routeId": "air-narita-new-chitose",
-      "name": "新千歳空港発・成田空港行（航空便）",
-      "kind": "flight",
-      "direction": "back",
-      "stops": [
-        "new-chitose-airport",
-        "narita-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
-      "id": "air-narita-sendai-out",
-      "routeId": "air-narita-sendai",
-      "name": "成田空港発・仙台空港行（航空便）",
-      "kind": "flight",
-      "direction": "out",
-      "stops": [
-        "narita-airport",
-        "sendai-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
-      "id": "air-narita-sendai-back",
-      "routeId": "air-narita-sendai",
-      "name": "仙台空港発・成田空港行（航空便）",
-      "kind": "flight",
-      "direction": "back",
-      "stops": [
-        "sendai-airport",
-        "narita-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
-      "id": "air-narita-niigata-out",
-      "routeId": "air-narita-niigata",
-      "name": "成田空港発・新潟空港行（航空便）",
-      "kind": "flight",
-      "direction": "out",
-      "stops": [
-        "narita-airport",
-        "niigata-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
-      "id": "air-narita-niigata-back",
-      "routeId": "air-narita-niigata",
-      "name": "新潟空港発・成田空港行（航空便）",
-      "kind": "flight",
-      "direction": "back",
-      "stops": [
-        "niigata-airport",
-        "narita-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
-      "id": "air-narita-chubu-out",
-      "routeId": "air-narita-chubu",
-      "name": "成田空港発・中部国際空港行（航空便）",
-      "kind": "flight",
-      "direction": "out",
-      "stops": [
-        "narita-airport",
-        "chubu-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
-      "id": "air-narita-chubu-back",
-      "routeId": "air-narita-chubu",
-      "name": "中部国際空港発・成田空港行（航空便）",
-      "kind": "flight",
-      "direction": "back",
-      "stops": [
-        "chubu-airport",
-        "narita-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
-      "id": "air-narita-kansai-out",
-      "routeId": "air-narita-kansai",
-      "name": "成田空港発・関西国際空港行（航空便）",
-      "kind": "flight",
-      "direction": "out",
-      "stops": [
-        "narita-airport",
-        "kansai-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
-      "id": "air-narita-kansai-back",
-      "routeId": "air-narita-kansai",
-      "name": "関西国際空港発・成田空港行（航空便）",
-      "kind": "flight",
-      "direction": "back",
-      "stops": [
-        "kansai-airport",
-        "narita-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
       "id": "air-narita-hiroshima-out",
       "routeId": "air-narita-hiroshima",
       "name": "成田空港発・広島空港行（航空便）",
@@ -12660,58 +12477,6 @@
       "direction": "back",
       "stops": [
         "hiroshima-airport",
-        "narita-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
-      "id": "air-narita-fukuoka-out",
-      "routeId": "air-narita-fukuoka",
-      "name": "成田空港発・福岡空港行（航空便）",
-      "kind": "flight",
-      "direction": "out",
-      "stops": [
-        "narita-airport",
-        "fukuoka-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
-      "id": "air-narita-fukuoka-back",
-      "routeId": "air-narita-fukuoka",
-      "name": "福岡空港発・成田空港行（航空便）",
-      "kind": "flight",
-      "direction": "back",
-      "stops": [
-        "fukuoka-airport",
-        "narita-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
-      "id": "air-narita-naha-out",
-      "routeId": "air-narita-naha",
-      "name": "成田空港発・那覇空港行（航空便）",
-      "kind": "flight",
-      "direction": "out",
-      "stops": [
-        "narita-airport",
-        "naha-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
-      "id": "air-narita-naha-back",
-      "routeId": "air-narita-naha",
-      "name": "那覇空港発・成田空港行（航空便）",
-      "kind": "flight",
-      "direction": "back",
-      "stops": [
-        "naha-airport",
         "narita-airport"
       ],
       "airline": "大手航空",
@@ -14894,32 +14659,6 @@
       "fareMultiplier": 1
     },
     {
-      "id": "air-kagoshima-naha-out",
-      "routeId": "air-kagoshima-naha",
-      "name": "鹿児島空港発・那覇空港（那覇空港駅）行（航空便）",
-      "kind": "flight",
-      "direction": "out",
-      "stops": [
-        "kagoshima-airport",
-        "naha-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
-      "id": "air-kagoshima-naha-back",
-      "routeId": "air-kagoshima-naha",
-      "name": "那覇空港（那覇空港駅）発・鹿児島空港行（航空便）",
-      "kind": "flight",
-      "direction": "back",
-      "stops": [
-        "naha-airport",
-        "kagoshima-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
       "id": "sannomiya-terminal-walk-out",
       "routeId": "sannomiya-terminal-walk",
       "name": "三宮駅発・神戸三宮バスターミナル行（徒歩連絡）",
@@ -17021,7 +16760,6 @@
       "stops": [
         "tosayamada-sta",
         "rail-1180116",
-        "rail-1180110",
         "rail-1180111",
         "tadotsu-sta"
       ],
@@ -17037,7 +16775,6 @@
       "stops": [
         "tosayamada-sta",
         "rail-1180116",
-        "rail-1180110",
         "rail-1180111"
       ],
       "direction": "back",
@@ -17080,7 +16817,6 @@
       "kind": "local",
       "stops": [
         "rail-1180111",
-        "rail-1180110",
         "rail-1180116"
       ],
       "direction": "out",
@@ -17220,10 +16956,9 @@
     {
       "id": "nippo-line-out-local-pref-1-mirror",
       "routeId": "nippo-line",
-      "name": "豊前善光寺駅発・小倉駅行（普通）",
+      "name": "行橋駅発・小倉駅行（普通）",
       "kind": "local",
       "stops": [
-        "rail-1190626",
         "yukuhashi-sta",
         "kokura-sta"
       ],
@@ -17234,7 +16969,7 @@
     {
       "id": "nippo-line-out-local-pref-2-mirror",
       "routeId": "nippo-line",
-      "name": "延岡駅発・豊前善光寺駅行（普通）",
+      "name": "延岡駅発・宇佐駅行（普通）",
       "kind": "local",
       "stops": [
         "rail-1190711",
@@ -17243,9 +16978,7 @@
         "rail-1190657",
         "oita-sta",
         "beppu-sta",
-        "rail-1190632",
-        "rail-1190629",
-        "rail-1190626"
+        "rail-1190629"
       ],
       "direction": "back",
       "intervalMinutes": 120,
@@ -17319,9 +17052,7 @@
       "kind": "local",
       "stops": [
         "yukuhashi-sta",
-        "rail-1190626",
         "rail-1190629",
-        "rail-1190632",
         "beppu-sta",
         "oita-sta",
         "rail-1190657",
@@ -17348,11 +17079,9 @@
     {
       "id": "hohi-line-out-local-pref-1-mirror",
       "routeId": "hohi-line",
-      "name": "豊後荻駅発・熊本駅行（普通）",
+      "name": "阿蘇駅発・熊本駅行（普通）",
       "kind": "local",
       "stops": [
-        "rail-1192323",
-        "rail-1192322",
         "aso-sta",
         "kumamoto-sta"
       ],
@@ -17363,12 +17092,11 @@
     {
       "id": "hohi-line-out-local-pref-2-mirror",
       "routeId": "hohi-line",
-      "name": "大分駅発・豊後荻駅行（普通）",
+      "name": "大分駅発・三重町駅行（普通）",
       "kind": "local",
       "stops": [
         "oita-sta",
-        "rail-1192329",
-        "rail-1192323"
+        "rail-1192329"
       ],
       "direction": "back",
       "intervalMinutes": 120,
@@ -17377,11 +17105,9 @@
     {
       "id": "hohi-line-back-local-pref-1-mirror",
       "routeId": "hohi-line",
-      "name": "滝水駅発・大分駅行（普通）",
+      "name": "三重町駅発・大分駅行（普通）",
       "kind": "local",
       "stops": [
-        "rail-1192322",
-        "rail-1192323",
         "rail-1192329",
         "oita-sta"
       ],
@@ -17392,12 +17118,11 @@
     {
       "id": "hohi-line-back-local-pref-2-mirror",
       "routeId": "hohi-line",
-      "name": "熊本駅発・滝水駅行（普通）",
+      "name": "熊本駅発・阿蘇駅行（普通）",
       "kind": "local",
       "stops": [
         "kumamoto-sta",
-        "aso-sta",
-        "rail-1192322"
+        "aso-sta"
       ],
       "direction": "out",
       "startOffsetMinutes": 99,
@@ -17406,10 +17131,9 @@
     {
       "id": "nagasaki-line-out-local-pref-1-mirror",
       "routeId": "nagasaki-line",
-      "name": "湯江駅発・鳥栖駅行（普通）",
+      "name": "肥前大浦駅発・鳥栖駅行（普通）",
       "kind": "local",
       "stops": [
-        "rail-1190523",
         "rail-1190520",
         "rail-1190516",
         "saga-sta",
@@ -17423,15 +17147,11 @@
     {
       "id": "nagasaki-line-out-local-pref-2-mirror",
       "routeId": "nagasaki-line",
-      "name": "長崎駅発・湯江駅行（普通）",
+      "name": "長崎駅発・諫早駅行（普通）",
       "kind": "local",
       "stops": [
         "nagasaki-sta",
-        "rail-1190537",
-        "rail-1190531",
-        "rail-1190534",
-        "rail-101204",
-        "rail-1190523"
+        "rail-101204"
       ],
       "direction": "back",
       "intervalMinutes": 120,
@@ -17444,11 +17164,7 @@
       "kind": "local",
       "stops": [
         "rail-1190520",
-        "rail-1190523",
         "rail-101204",
-        "rail-1190534",
-        "rail-1190531",
-        "rail-1190537",
         "nagasaki-sta"
       ],
       "direction": "out",
@@ -17857,7 +17573,6 @@
         "shin-yamaguchi-sta",
         "hofu-sta",
         "tokuyama-sta",
-        "rail-1161215",
         "rail-1161208",
         "rail-1161128"
       ],
@@ -17907,7 +17622,6 @@
         "rail-1161119",
         "rail-1161128",
         "rail-1161208",
-        "rail-1161215",
         "tokuyama-sta",
         "hofu-sta",
         "shin-yamaguchi-sta",
@@ -18410,6 +18124,236 @@
       ],
       "intervalMinutes": 120,
       "startOffsetMinutes": 60
+    },
+    {
+      "id": "kochi-airport-bus-out",
+      "routeId": "kochi-airport-bus",
+      "name": "高知駅発・高知龍馬空港行（バス）",
+      "kind": "bus",
+      "direction": "out",
+      "stops": [
+        "kochi-sta",
+        "kochi-airport"
+      ]
+    },
+    {
+      "id": "kochi-airport-bus-back",
+      "routeId": "kochi-airport-bus",
+      "name": "高知龍馬空港発・高知駅行（バス）",
+      "kind": "bus",
+      "direction": "back",
+      "stops": [
+        "kochi-airport",
+        "kochi-sta"
+      ]
+    },
+    {
+      "id": "air-niigata-kansai-out",
+      "routeId": "air-niigata-kansai",
+      "name": "新潟空港発・関西空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "niigata-airport",
+        "kansai-airport"
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
+    },
+    {
+      "id": "air-niigata-kansai-back",
+      "routeId": "air-niigata-kansai",
+      "name": "関西空港発・新潟空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "kansai-airport",
+        "niigata-airport"
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
+    },
+    {
+      "id": "air-kushiro-haneda-out",
+      "routeId": "air-kushiro-haneda",
+      "name": "釧路空港発・羽田空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "kushiro-airport",
+        "haneda-airport"
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
+    },
+    {
+      "id": "air-kushiro-haneda-back",
+      "routeId": "air-kushiro-haneda",
+      "name": "羽田空港発・釧路空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "haneda-airport",
+        "kushiro-airport"
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
+    },
+    {
+      "id": "air-kushiro-kansai-out",
+      "routeId": "air-kushiro-kansai",
+      "name": "釧路空港発・関西空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "kushiro-airport",
+        "kansai-airport"
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
+    },
+    {
+      "id": "air-kushiro-kansai-back",
+      "routeId": "air-kushiro-kansai",
+      "name": "関西空港発・釧路空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "kansai-airport",
+        "kushiro-airport"
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
+    },
+    {
+      "id": "air-aomori-kansai-out",
+      "routeId": "air-aomori-kansai",
+      "name": "青森空港発・関西空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "aomori-airport",
+        "kansai-airport"
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
+    },
+    {
+      "id": "air-aomori-kansai-back",
+      "routeId": "air-aomori-kansai",
+      "name": "関西空港発・青森空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "kansai-airport",
+        "aomori-airport"
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
+    },
+    {
+      "id": "air-komatsu-haneda-out",
+      "routeId": "air-komatsu-haneda",
+      "name": "小松空港発・羽田空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "komatsu-airport",
+        "haneda-airport"
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
+    },
+    {
+      "id": "air-komatsu-haneda-back",
+      "routeId": "air-komatsu-haneda",
+      "name": "羽田空港発・小松空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "haneda-airport",
+        "komatsu-airport"
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
+    },
+    {
+      "id": "air-yonago-haneda-out",
+      "routeId": "air-yonago-haneda",
+      "name": "米子鬼太郎空港発・羽田空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "yonago-airport",
+        "haneda-airport"
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
+    },
+    {
+      "id": "air-yonago-haneda-back",
+      "routeId": "air-yonago-haneda",
+      "name": "羽田空港発・米子鬼太郎空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "haneda-airport",
+        "yonago-airport"
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
+    },
+    {
+      "id": "air-kochi-haneda-out",
+      "routeId": "air-kochi-haneda",
+      "name": "高知龍馬空港発・羽田空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "kochi-airport",
+        "haneda-airport"
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
+    },
+    {
+      "id": "air-kochi-haneda-back",
+      "routeId": "air-kochi-haneda",
+      "name": "羽田空港発・高知龍馬空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "haneda-airport",
+        "kochi-airport"
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
+    },
+    {
+      "id": "air-kagoshima-kansai-out",
+      "routeId": "air-kagoshima-kansai",
+      "name": "鹿児島空港発・関西空港行（航空便）",
+      "kind": "flight",
+      "direction": "out",
+      "stops": [
+        "kagoshima-airport",
+        "kansai-airport"
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
+    },
+    {
+      "id": "air-kagoshima-kansai-back",
+      "routeId": "air-kagoshima-kansai",
+      "name": "関西空港発・鹿児島空港行（航空便）",
+      "kind": "flight",
+      "direction": "back",
+      "stops": [
+        "kansai-airport",
+        "kagoshima-airport"
+      ],
+      "airline": "大手航空",
+      "fareMultiplier": 1
     }
   ],
   "routeSchedules": {
@@ -21651,306 +21595,6 @@
         "rail"
       ]
     },
-    "tohoku-shinkansen-full_out": {
-      "baseIntervalMinutes": 15,
-      "sections": [
-        {
-          "from": "tokyo-sta",
-          "to": "shin-aomori-sta",
-          "baseIntervalMinutes": 15,
-          "intervalsByType": {
-            "all-stop": 15,
-            "semi-fast": 15,
-            "fast": 15
-          }
-        }
-      ],
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "tohoku-shinkansen-full_back": {
-      "baseIntervalMinutes": 15,
-      "sections": [
-        {
-          "from": "shin-aomori-sta",
-          "to": "tokyo-sta",
-          "baseIntervalMinutes": 15,
-          "intervalsByType": {
-            "all-stop": 15,
-            "semi-fast": 15,
-            "fast": 15
-          }
-        }
-      ],
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "tokaido-sanyo-shinkansen-full_out": {
-      "baseIntervalMinutes": 15,
-      "sections": [
-        {
-          "from": "tokyo-sta",
-          "to": "shin-osaka-sta",
-          "baseIntervalMinutes": 15,
-          "intervalsByType": {
-            "all-stop": 15,
-            "semi-fast": 15,
-            "fast": 15,
-            "short-turn": 15
-          }
-        },
-        {
-          "from": "shin-osaka-sta",
-          "to": "hakata-sta",
-          "baseIntervalMinutes": 15,
-          "intervalsByType": {
-            "all-stop": 15,
-            "semi-fast": 15,
-            "fast": 15,
-            "short-turn": 15
-          }
-        }
-      ],
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "tokaido-sanyo-shinkansen-full_back": {
-      "baseIntervalMinutes": 15,
-      "sections": [
-        {
-          "from": "hakata-sta",
-          "to": "shin-osaka-sta",
-          "baseIntervalMinutes": 15,
-          "intervalsByType": {
-            "all-stop": 15,
-            "semi-fast": 15,
-            "fast": 15,
-            "short-turn": 15
-          }
-        },
-        {
-          "from": "shin-osaka-sta",
-          "to": "tokyo-sta",
-          "baseIntervalMinutes": 15,
-          "intervalsByType": {
-            "all-stop": 15,
-            "semi-fast": 15,
-            "fast": 15,
-            "short-turn": 15
-          }
-        }
-      ],
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "hokuriku-shinkansen-full_out": {
-      "baseIntervalMinutes": 20,
-      "sections": [
-        {
-          "from": "tokyo-sta",
-          "to": "tsuruga-sta",
-          "baseIntervalMinutes": 20,
-          "intervalsByType": {
-            "all-stop": 20,
-            "semi-fast": 20,
-            "fast": 20,
-            "short-turn": 20
-          }
-        },
-        {
-          "from": "toyama-sta",
-          "to": "tsuruga-sta",
-          "baseIntervalMinutes": 20,
-          "intervalsByType": {
-            "all-stop": 20,
-            "semi-fast": 20,
-            "fast": 20,
-            "short-turn": 20
-          }
-        }
-      ],
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "hokuriku-shinkansen-full_back": {
-      "baseIntervalMinutes": 20,
-      "sections": [
-        {
-          "from": "tsuruga-sta",
-          "to": "tokyo-sta",
-          "baseIntervalMinutes": 20,
-          "intervalsByType": {
-            "all-stop": 20,
-            "semi-fast": 20,
-            "fast": 20,
-            "short-turn": 20
-          }
-        },
-        {
-          "from": "tsuruga-sta",
-          "to": "toyama-sta",
-          "baseIntervalMinutes": 20,
-          "intervalsByType": {
-            "all-stop": 20,
-            "semi-fast": 20,
-            "fast": 20,
-            "short-turn": 20
-          }
-        }
-      ],
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "kyushu-shinkansen-full_out": {
-      "baseIntervalMinutes": 20,
-      "sections": [
-        {
-          "from": "hakata-sta",
-          "to": "kagoshima-chuo-sta",
-          "baseIntervalMinutes": 20,
-          "intervalsByType": {
-            "all-stop": 20,
-            "semi-fast": 20,
-            "fast": 20
-          }
-        }
-      ],
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "kyushu-shinkansen-full_back": {
-      "baseIntervalMinutes": 20,
-      "sections": [
-        {
-          "from": "kagoshima-chuo-sta",
-          "to": "hakata-sta",
-          "baseIntervalMinutes": 20,
-          "intervalsByType": {
-            "all-stop": 20,
-            "semi-fast": 20,
-            "fast": 20
-          }
-        }
-      ],
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "limited-hokuto-route_out": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "limited-hokuto-route_back": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "limited-soya-route_out": {
-      "baseIntervalMinutes": 120,
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "limited-soya-route_back": {
-      "baseIntervalMinutes": 120,
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "limited-okhotsk-route_out": {
-      "baseIntervalMinutes": 120,
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "limited-okhotsk-route_back": {
-      "baseIntervalMinutes": 120,
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "limited-kamui-route_out": {
-      "baseIntervalMinutes": 30,
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "limited-kamui-route_back": {
-      "baseIntervalMinutes": 30,
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "limited-azusa-route_out": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "limited-azusa-route_back": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "limited-shinano-route_out": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "limited-shinano-route_back": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "limited-hitachi-route_out": {
-      "baseIntervalMinutes": 30,
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "limited-hitachi-route_back": {
-      "baseIntervalMinutes": 30,
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "limited-inaho-route_out": {
-      "baseIntervalMinutes": 120,
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "limited-inaho-route_back": {
-      "baseIntervalMinutes": 120,
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "limited-hida-route_out": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "limited-hida-route_back": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
     "sanin-line_back": {
       "baseIntervalMinutes": 90,
       "serviceIds": [
@@ -21988,42 +21632,6 @@
       "serviceModes": [
         "rail"
       ]
-    },
-    "joetsu-shinkansen-full_out": {
-      "baseIntervalMinutes": 30,
-      "sections": [
-        {
-          "from": "tokyo-sta",
-          "to": "niigata-sta",
-          "baseIntervalMinutes": 30,
-          "intervalsByType": {
-            "all-stop": 30,
-            "semi-fast": 30,
-            "fast": 30
-          }
-        }
-      ],
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "joetsu-shinkansen-full_back": {
-      "baseIntervalMinutes": 30,
-      "sections": [
-        {
-          "from": "niigata-sta",
-          "to": "tokyo-sta",
-          "baseIntervalMinutes": 30,
-          "intervalsByType": {
-            "all-stop": 30,
-            "semi-fast": 30,
-            "fast": 30
-          }
-        }
-      ],
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
     },
     "igr-galaxy_out": {
       "baseIntervalMinutes": 60,
@@ -22607,18 +22215,6 @@
       "serviceModes": [
         "rail"
       ]
-    },
-    "hokkaido-otaru-akita-ferry_out": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "hokkaido-otaru-akita-ferry_back": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
     },
     "hokkaido-hakodate-aomori-ferry_out": {
       "baseIntervalMinutes": 60,
@@ -24504,30 +24100,6 @@
         "rail"
       ]
     },
-    "air-narita-haneda-flight_out": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [
-        "air-narita-haneda-flight-out"
-      ],
-      "serviceKinds": [
-        "flight"
-      ],
-      "serviceModes": [
-        "rail"
-      ]
-    },
-    "air-narita-haneda-flight_back": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [
-        "air-narita-haneda-flight-back"
-      ],
-      "serviceKinds": [
-        "flight"
-      ],
-      "serviceModes": [
-        "rail"
-      ]
-    },
     "air-hiroshima-kansai-flight_out": {
       "baseIntervalMinutes": 60,
       "serviceIds": [
@@ -25515,18 +25087,6 @@
         "rail"
       ]
     },
-    "naruto-station-access-bus_out": {
-      "baseIntervalMinutes": 20,
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "naruto-station-access-bus_back": {
-      "baseIntervalMinutes": 20,
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
     "shodoshima-island-access-bus_out": {
       "baseIntervalMinutes": 30,
       "serviceIds": [
@@ -25575,126 +25135,6 @@
         "rail"
       ]
     },
-    "air-narita-new-chitose_out": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [
-        "air-narita-new-chitose-out"
-      ],
-      "serviceKinds": [
-        "flight"
-      ],
-      "serviceModes": [
-        "rail"
-      ]
-    },
-    "air-narita-new-chitose_back": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [
-        "air-narita-new-chitose-back"
-      ],
-      "serviceKinds": [
-        "flight"
-      ],
-      "serviceModes": [
-        "rail"
-      ]
-    },
-    "air-narita-sendai_out": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [
-        "air-narita-sendai-out"
-      ],
-      "serviceKinds": [
-        "flight"
-      ],
-      "serviceModes": [
-        "rail"
-      ]
-    },
-    "air-narita-sendai_back": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [
-        "air-narita-sendai-back"
-      ],
-      "serviceKinds": [
-        "flight"
-      ],
-      "serviceModes": [
-        "rail"
-      ]
-    },
-    "air-narita-niigata_out": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [
-        "air-narita-niigata-out"
-      ],
-      "serviceKinds": [
-        "flight"
-      ],
-      "serviceModes": [
-        "rail"
-      ]
-    },
-    "air-narita-niigata_back": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [
-        "air-narita-niigata-back"
-      ],
-      "serviceKinds": [
-        "flight"
-      ],
-      "serviceModes": [
-        "rail"
-      ]
-    },
-    "air-narita-chubu_out": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [
-        "air-narita-chubu-out"
-      ],
-      "serviceKinds": [
-        "flight"
-      ],
-      "serviceModes": [
-        "rail"
-      ]
-    },
-    "air-narita-chubu_back": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [
-        "air-narita-chubu-back"
-      ],
-      "serviceKinds": [
-        "flight"
-      ],
-      "serviceModes": [
-        "rail"
-      ]
-    },
-    "air-narita-kansai_out": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [
-        "air-narita-kansai-out"
-      ],
-      "serviceKinds": [
-        "flight"
-      ],
-      "serviceModes": [
-        "rail"
-      ]
-    },
-    "air-narita-kansai_back": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [
-        "air-narita-kansai-back"
-      ],
-      "serviceKinds": [
-        "flight"
-      ],
-      "serviceModes": [
-        "rail"
-      ]
-    },
     "air-narita-hiroshima_out": {
       "baseIntervalMinutes": 60,
       "serviceIds": [
@@ -25711,54 +25151,6 @@
       "baseIntervalMinutes": 60,
       "serviceIds": [
         "air-narita-hiroshima-back"
-      ],
-      "serviceKinds": [
-        "flight"
-      ],
-      "serviceModes": [
-        "rail"
-      ]
-    },
-    "air-narita-fukuoka_out": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [
-        "air-narita-fukuoka-out"
-      ],
-      "serviceKinds": [
-        "flight"
-      ],
-      "serviceModes": [
-        "rail"
-      ]
-    },
-    "air-narita-fukuoka_back": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [
-        "air-narita-fukuoka-back"
-      ],
-      "serviceKinds": [
-        "flight"
-      ],
-      "serviceModes": [
-        "rail"
-      ]
-    },
-    "air-narita-naha_out": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [
-        "air-narita-naha-out"
-      ],
-      "serviceKinds": [
-        "flight"
-      ],
-      "serviceModes": [
-        "rail"
-      ]
-    },
-    "air-narita-naha_back": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [
-        "air-narita-naha-back"
       ],
       "serviceKinds": [
         "flight"
@@ -25863,177 +25255,6 @@
         "rail"
       ]
     },
-    "akita-shinkansen_out": {
-      "baseIntervalMinutes": 15,
-      "sections": [
-        {
-          "from": "tokyo-sta",
-          "to": "akita-sta",
-          "baseIntervalMinutes": 15,
-          "intervalsByType": {
-            "all-stop": 60,
-            "semi-fast": 15,
-            "fast": 60
-          }
-        }
-      ],
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "akita-shinkansen_back": {
-      "baseIntervalMinutes": 15,
-      "sections": [
-        {
-          "from": "akita-sta",
-          "to": "tokyo-sta",
-          "baseIntervalMinutes": 15,
-          "intervalsByType": {
-            "all-stop": 60,
-            "semi-fast": 15,
-            "fast": 60
-          }
-        }
-      ],
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "yamagata-shinkansen_out": {
-      "baseIntervalMinutes": 15,
-      "sections": [
-        {
-          "from": "tokyo-sta",
-          "to": "shinjo-sta",
-          "baseIntervalMinutes": 15,
-          "intervalsByType": {
-            "all-stop": 60,
-            "semi-fast": 15,
-            "fast": 60
-          }
-        }
-      ],
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "yamagata-shinkansen_back": {
-      "baseIntervalMinutes": 15,
-      "sections": [
-        {
-          "from": "shinjo-sta",
-          "to": "tokyo-sta",
-          "baseIntervalMinutes": 15,
-          "intervalsByType": {
-            "all-stop": 60,
-            "semi-fast": 15,
-            "fast": 60
-          }
-        }
-      ],
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "nishi-kyushu-shinkansen_out": {
-      "baseIntervalMinutes": 60,
-      "sections": [
-        {
-          "from": "takeo-onsen-sta",
-          "to": "nagasaki-sta",
-          "baseIntervalMinutes": 60,
-          "intervalsByType": {
-            "all-stop": 60,
-            "semi-fast": 60,
-            "fast": 60
-          }
-        }
-      ],
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "nishi-kyushu-shinkansen_back": {
-      "baseIntervalMinutes": 60,
-      "sections": [
-        {
-          "from": "nagasaki-sta",
-          "to": "takeo-onsen-sta",
-          "baseIntervalMinutes": 60,
-          "intervalsByType": {
-            "all-stop": 60,
-            "semi-fast": 60,
-            "fast": 60
-          }
-        }
-      ],
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "hokkaido-shinkansen-full_out": {
-      "baseIntervalMinutes": 60,
-      "sections": [
-        {
-          "from": "shin-aomori-sta",
-          "to": "shin-hakodate-hokuto-sta",
-          "baseIntervalMinutes": 60,
-          "intervalsByType": {
-            "all-stop": 60,
-            "semi-fast": 60,
-            "fast": 60
-          }
-        }
-      ],
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "hokkaido-shinkansen-full_back": {
-      "baseIntervalMinutes": 60,
-      "sections": [
-        {
-          "from": "shin-hakodate-hokuto-sta",
-          "to": "shin-aomori-sta",
-          "baseIntervalMinutes": 60,
-          "intervalsByType": {
-            "all-stop": 60,
-            "semi-fast": 60,
-            "fast": 60
-          }
-        }
-      ],
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "kagoshima-amami-okinawa-ferry": {
-      "id": "kagoshima-amami-okinawa-ferry",
-      "name": "鹿児島〜奄美大島〜沖縄航路",
-      "type": "ferry",
-      "stops": [
-        "kagoshima-port",
-        "naze-port",
-        "naha-port"
-      ],
-      "speedClass": "trunk",
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
-    "amami-naze-access": {
-      "id": "amami-naze-access",
-      "name": "名瀬港〜奄美大島市街アクセス",
-      "type": "bus",
-      "stops": [
-        "naze-port",
-        "amami-area"
-      ],
-      "speedClass": "local",
-      "serviceIds": [],
-      "serviceKinds": [],
-      "serviceModes": []
-    },
     "mugi-line_out": {
       "baseIntervalMinutes": 60,
       "serviceIds": [
@@ -26074,30 +25295,6 @@
       "baseIntervalMinutes": 60,
       "serviceIds": [
         "air-kagoshima-haneda-back"
-      ],
-      "serviceKinds": [
-        "flight"
-      ],
-      "serviceModes": [
-        "rail"
-      ]
-    },
-    "air-kagoshima-naha_out": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [
-        "air-kagoshima-naha-out"
-      ],
-      "serviceKinds": [
-        "flight"
-      ],
-      "serviceModes": [
-        "rail"
-      ]
-    },
-    "air-kagoshima-naha_back": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [
-        "air-kagoshima-naha-back"
       ],
       "serviceKinds": [
         "flight"
@@ -26157,26 +25354,6 @@
         "rail"
       ],
       "baseIntervalMinutes": 30
-    },
-    "chuo-shinonoi-direct_out": {
-      "serviceIds": [],
-      "serviceKinds": [
-        "local"
-      ],
-      "serviceModes": [
-        "rail"
-      ],
-      "baseIntervalMinutes": 120
-    },
-    "chuo-shinonoi-direct_back": {
-      "serviceIds": [],
-      "serviceKinds": [
-        "local"
-      ],
-      "serviceModes": [
-        "rail"
-      ],
-      "baseIntervalMinutes": 120
     },
     "shinano-railway-line_out": {
       "serviceIds": [
@@ -26393,6 +25570,222 @@
       ],
       "serviceKinds": [
         "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "kochi-airport-bus_out": {
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "kochi-airport-bus-out"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "kochi-airport-bus_back": {
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "kochi-airport-bus-back"
+      ],
+      "serviceKinds": [
+        "bus"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "air-niigata-kansai_out": {
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-niigata-kansai-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "air-niigata-kansai_back": {
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-niigata-kansai-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "air-kushiro-haneda_out": {
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-kushiro-haneda-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "air-kushiro-haneda_back": {
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-kushiro-haneda-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "air-aomori-kansai_out": {
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-aomori-kansai-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "air-aomori-kansai_back": {
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-aomori-kansai-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "air-komatsu-haneda_out": {
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-komatsu-haneda-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "air-komatsu-haneda_back": {
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-komatsu-haneda-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "air-yonago-haneda_out": {
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-yonago-haneda-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "air-yonago-haneda_back": {
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-yonago-haneda-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "air-kochi-haneda_out": {
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-kochi-haneda-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "air-kochi-haneda_back": {
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-kochi-haneda-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "air-kagoshima-kansai_out": {
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-kagoshima-kansai-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "air-kagoshima-kansai_back": {
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-kagoshima-kansai-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "air-kushiro-kansai_out": {
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-kushiro-kansai-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "air-kushiro-kansai_back": {
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-kushiro-kansai-back"
+      ],
+      "serviceKinds": [
+        "flight"
       ],
       "serviceModes": [
         "rail"
