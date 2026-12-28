@@ -4633,7 +4633,7 @@ function getRailPhysicalPathForService(service){
    candidates.push({path,endpointMatch,routeMatch:route.id===service.routeId});
   }
  }
- candidates.sort((a,b)=>Number(b.endpointMatch)-Number(a.endpointMatch)||Number(b.routeMatch)-Number(a.routeMatch)||b.path.length-a.path.length);
+ candidates.sort((a,b)=>Number(b.endpointMatch)-Number(a.endpointMatch)||b.path.length-a.path.length||Number(b.routeMatch)-Number(a.routeMatch));
  let result=candidates[0]?.path||basePath;
  let cursor=0,ordered=true;
  for(const id of stops){const found=result.indexOf(id,cursor);if(found<0){ordered=false;break;}cursor=found+1;}
