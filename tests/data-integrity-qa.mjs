@@ -162,6 +162,14 @@ unique(attractionIds, "観光・体験ID");
 
 const serviceStopIds = new Set(servicesData.services.flatMap(service => service.stops || []));
 
+const koboroNode = nodeMap.get("koboro-sta");
+const muroranRoute = routeMap.get("hokkaido-muroran");
+if (!koboroNode || koboroNode.name !== "小幌駅" || koboroNode.prefecture !== "北海道" || koboroNode.city !== "豊浦町") errors.push("小幌駅の交通拠点登録が不正です");
+if (!muroranRoute || muroranRoute.stops.indexOf("koboro-sta") !== muroranRoute.stops.indexOf("oshimambe-sta") + 1) errors.push("小幌駅が室蘭本線の長万部〜登別間にありません");
+for (const id of ["hokkaido-muroran-out-local", "hokkaido-muroran-back-local"]) {
+  const service = servicesData.services.find(item => item.id === id);
+  if (!service || !(service.stops || []).includes("koboro-sta")) errors.push("小幌駅を通る室蘭本線普通列車がありません: " + id);
+}
 const sotaroNode = nodeMap.get("rail-1190706");
 if (!sotaroNode || sotaroNode.name !== "宗太郎駅" || sotaroNode.type !== "station") {
   errors.push("秘境駅ミッション候補の宗太郎駅が交通拠点データから欠落しています");
@@ -222,8 +230,9 @@ console.log("- 運行サービス: " + servicesData.services.length);
 console.log("- 施設登録拠点: " + placesData.places.length);
 console.log("- 観光・体験スポット: " + attractionCount);
 console.log("- 観光地0件の拠点: " + zeroAttractionHubs.length);
+console.log("- 季節営業スポット: " + placesData.places.flatMap(group => group.attractions || []).filter(place => place.availableMonths || place.availableSeasons?.length < 4 || place.seasonalOpeningLabel).length);
 console.log("- 施設上限・飲食店ジャンル重複チェック: 拠点ごとに検査");
-console.log("- 秘境駅ミッション候補（宗太郎駅）: " + (sotaroNode ? "保持" : "未登録"));
+console.log("- 秘境駅候補（宗太郎駅・小幌駅）: " + (sotaroNode && koboroNode ? "保持" : "要確認"));
 console.log("- 街並み散策データ: " + streetStrolls.length);
 console.log("- 方向検査対象: " + trendByService.size + " サービス");
 if (errors.length) {
