@@ -8986,32 +8986,6 @@
       "fareMultiplier": 1
     },
     {
-      "id": "air-narita-haneda-flight-out",
-      "routeId": "air-narita-haneda-flight",
-      "name": "成田空港発・羽田空港行（航空便）",
-      "kind": "flight",
-      "direction": "out",
-      "stops": [
-        "narita-airport",
-        "haneda-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
-      "id": "air-narita-haneda-flight-back",
-      "routeId": "air-narita-haneda-flight",
-      "name": "羽田空港発・成田空港行（航空便）",
-      "kind": "flight",
-      "direction": "back",
-      "stops": [
-        "haneda-airport",
-        "narita-airport"
-      ],
-      "airline": "大手航空",
-      "fareMultiplier": 1
-    },
-    {
       "id": "air-hiroshima-kansai-flight-out",
       "routeId": "air-hiroshima-kansai-flight",
       "name": "広島空港発・関西国際空港行（航空便）",
@@ -24118,30 +24092,6 @@
       "baseIntervalMinutes": 60,
       "serviceIds": [
         "air-aomori-new-chitose-flight-back"
-      ],
-      "serviceKinds": [
-        "flight"
-      ],
-      "serviceModes": [
-        "rail"
-      ]
-    },
-    "air-narita-haneda-flight_out": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [
-        "air-narita-haneda-flight-out"
-      ],
-      "serviceKinds": [
-        "flight"
-      ],
-      "serviceModes": [
-        "rail"
-      ]
-    },
-    "air-narita-haneda-flight_back": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [
-        "air-narita-haneda-flight-back"
       ],
       "serviceKinds": [
         "flight"
