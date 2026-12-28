@@ -5270,21 +5270,27 @@ function renderBoardingScreen(selectedMode=null,availableChoices=null){
   const loopDirection=first.service.loopDirection;
   const loopDirectionLabel=state.language==="en"?(loopDirection==="外回り"?"Outer loop":"Inner loop"):loopDirection;
   const loopTarget=transportNodes.find(node=>node.id===first.service.stops[from+1]);
-  const directionLabel=group.name+" "+(first.service.loopDirection|| (group.direction==="back"?"上り":"下り"));
+  const isWalkingLink=serviceMode(first.service)==="walk"&&first.service.routeId==="sannomiya-terminal-walk";
+  const directionLabel=isWalkingLink?group.name:group.name+" "+(first.service.loopDirection|| (group.direction==="back"?"上り":"下り"));
   const trainName=first.service.displayName||serviceKindLabel(first.service.kind,first.service);
-  const waitLabel=state.language==="en"?"Wait for this train · "+first.waitMinutes+" min":"この列車まで待つ（約"+first.waitMinutes+"分）";
+  const waitLabel=isWalkingLink
+   ?(state.language==="en"?"Start walking link · "+first.waitMinutes+" min":"連絡開始まで待つ（約"+first.waitMinutes+"分）")
+   :(state.language==="en"?"Wait for this train · "+first.waitMinutes+" min":"この列車まで待つ（約"+first.waitMinutes+"分）");
   const waitButton=first.waitMinutes>0
    ?'<button class="game-outline-button line-departure-wait" data-boarding-wait="'+journeyIndex+'">'+escapeGameText(waitLabel)+'</button>'
-   :'<span class="line-departure-ready">まもなく発車</span>';
-  const main='<div class="line-departure-item is-boardable"><div class="line-departure-main"><strong class="line-departure-time">'+formatClock(first.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(first.service.kind,first.service)+'">'+escapeGameText(serviceKindLabel(first.service.kind,first.service))+'</span><span class="line-departure-train">'+escapeGameText(trainName)+'</span><span class="line-departure-destination">行先 '+escapeGameText(first.terminal?.name||"")+'</span></div><div class="line-departure-action"><label for="boarding-destination-'+journeyIndex+'">降車駅</label><select class="route-destination-select" id="boarding-destination-'+journeyIndex+'">'+destinationOptions+'</select><button class="route-select" data-boarding-journey="'+journeyIndex+'">この列車に乗る</button><small>所要 約'+estimate.minutes+'分 · ¥'+estimate.fare.toLocaleString("ja-JP")+(estimate.passDiscount>0?" · パス割引 -¥"+estimate.passDiscount.toLocaleString("ja-JP"):"")+'</small></div><div class="line-departure-wait-row">'+waitButton+'</div></div>';
+   :'<span class="line-departure-ready">'+(isWalkingLink?"すぐに連絡可能":"まもなく発車")+'</span>';
+  const main='<div class="line-departure-item is-boardable"><div class="line-departure-main"><strong class="line-departure-time">'+formatClock(first.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(first.service.kind,first.service)+'">'+escapeGameText(serviceKindLabel(first.service.kind,first.service))+'</span><span class="line-departure-train">'+escapeGameText(trainName)+'</span><span class="line-departure-destination">行先 '+escapeGameText(first.terminal?.name||"")+'</span></div><div class="line-departure-action"><label for="boarding-destination-'+journeyIndex+'">降車駅</label><select class="route-destination-select" id="boarding-destination-'+journeyIndex+'">'+destinationOptions+'</select><button class="route-select" data-boarding-journey="'+journeyIndex+'">'+(isWalkingLink?"徒歩連絡を開始":"この列車に乗る")+'</button><small>所要 約'+estimate.minutes+'分 · ¥'+estimate.fare.toLocaleString("ja-JP")+(estimate.passDiscount>0?" · パス割引 -¥"+estimate.passDiscount.toLocaleString("ja-JP"):"")+'</small></div><div class="line-departure-wait-row">'+waitButton+'</div></div>';
   const later=group.items.slice(1).map((item,index)=>{
    const laterWaitMinutes=Math.max(0,item.departure-demoGame.minutes);
    const laterIndex=journeys.push({...item,waitMinutes:laterWaitMinutes})-1;
    const laterTrainName=item.service.displayName||serviceKindLabel(item.service.kind,item.service);
-   const laterWaitLabel=state.language==="en"?"Advance to departure · "+laterWaitMinutes+" min":"発車時刻まで進む（約"+laterWaitMinutes+"分）";
+   const laterIsWalkingLink=serviceMode(item.service)==="walk"&&item.service.routeId==="sannomiya-terminal-walk";
+   const laterWaitLabel=laterIsWalkingLink
+    ?(state.language==="en"?"Start walking link · "+laterWaitMinutes+" min":"連絡開始まで進む（約"+laterWaitMinutes+"分）")
+    :(state.language==="en"?"Advance to departure · "+laterWaitMinutes+" min":"発車時刻まで進む（約"+laterWaitMinutes+"分）");
    const laterAction=laterWaitMinutes>0
     ?'<button class="game-outline-button line-departure-wait" data-boarding-wait="'+laterIndex+'">'+escapeGameText(laterWaitLabel)+'</button>'
-    :'<span class="line-departure-ready">まもなく発車</span>';
+    :'<span class="line-departure-ready">'+(laterIsWalkingLink?"すぐに連絡可能":"まもなく発車")+'</span>';
    return '<div class="line-departure-next"><div class="line-departure-next-main"><span>'+(index===0?"次発":"次々発")+'</span><strong>'+formatClock(item.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(item.service.kind,item.service)+'">'+escapeGameText(serviceKindLabel(item.service.kind,item.service))+'</span><b>'+escapeGameText(laterTrainName)+'</b><small>行先 '+escapeGameText(item.terminal?.name||"")+'</small></div><div class="line-departure-next-action">'+laterAction+'</div></div>';
   }).join("");
   return '<section class="line-departure-group"><header><strong>'+escapeGameText(directionLabel)+'</strong><span>'+escapeGameText(group.trainType||"方面別")+'</span>'+(statusLabel?'<b class="line-departure-delay">'+escapeGameText(statusLabel)+'</b>':"")+'</header>'+main+(later?'<div class="line-departure-following">'+later+'</div>':"")+'</section>';
