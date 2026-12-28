@@ -1936,7 +1936,8 @@ function advanceGame(minutes,travel={}) {
   const activeTravelRatio=travelMinutes>0?activeTravelMinutes/travelMinutes:0;
   const travelFatigueMultiplier=Math.max(.2,Math.min(2,Number(travel.fatigueMultiplier)||1));
   const distanceFatigueMultiplier=1+Math.min(.8,Math.max(0,distance-100)/500);
-  let staminaLoad=(Number(demoGame.staminaLoad)||0)+(elapsed-sleepMinutes-staminaRecoveryMinutes)/12+waitMinutes/30+(activeTravelMinutes/20+distance*activeTravelRatio/60)*travelFatigueMultiplier*distanceFatigueMultiplier;
+  const nonTravelActiveMinutes=Math.max(0,elapsed-sleepMinutes-staminaRecoveryMinutes-activeTravelMinutes);
+  let staminaLoad=(Number(demoGame.staminaLoad)||0)+nonTravelActiveMinutes/12+waitMinutes/30+(activeTravelMinutes/20+distance*activeTravelRatio/60)*travelFatigueMultiplier*distanceFatigueMultiplier;
   // 満腹度が0の間は空腹による疲労が進み、体力消耗を通常の1.5倍にする。
   if(demoGame.fullness<=0)staminaLoad*=1.5;
   const staminaLoss=Math.floor(staminaLoad);
