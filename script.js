@@ -6745,6 +6745,7 @@ function visitPlace(index) {
     if(place.isAttraction)recordTravelLog("attraction",{placeId:place.id,placeName:place.name,category:place.category,cost:totalCost,durationMinutes:elapsed,weather:currentWeatherImpact.condition,weatherExtraMinutes:currentWeatherImpact.minutes});
     demoGame.stamina=Math.max(0,Math.min(getStaminaMax(),demoGame.stamina-place.stamina-currentWeatherImpact.stamina));
     if(demoGame.stamina<=0)triggerStaminaGameOver();
+    let destinationArrivalNotice=null;
     if(place.isAttraction){
       if(state.mode==="score"&&(Array.isArray(place.availableSeasons)||Array.isArray(place.availableMonths))){
         const seasonKey=({春:"spring",夏:"summer",秋:"autumn",冬:"winter"})[currentGameSeason()]||"spring";
@@ -6755,7 +6756,6 @@ function visitPlace(index) {
       const currentNode=transportNodes.find(node=>node.id===demoGame.station.id);
       if(currentNode)registerPrefectureStamp(currentNode.prefecture);
       demoGame.lastVisitedPlace=place.name;
-      let destinationArrivalNotice=null;
       if(state.mode==="flag") destinationArrivalNotice=completeFlagVisit(place);
       if(state.mode==="score"){
         demoGame.score=(demoGame.score||0)+(place.source==="curated"?SCORE_POINTS.iconicAttraction:SCORE_POINTS.attraction);
