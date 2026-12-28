@@ -3403,7 +3403,7 @@ function generateFlagTargets(startNode,flagType,count) {
   Object.values(placeDataByNodeId||{}).forEach(record=>{
     const node=nodesById.get(record.nodeId);
     if(!node||node.id===startNode.id||!Number.isFinite(node.lat)||!Number.isFinite(node.lon))return;
-    (record.attractions||[]).filter(place=>place.missionEligible&&isYearRoundAttraction(place)&&isMissionDestinationEligiblePlace(place)).forEach(place=>{
+    (record.attractions||[]).filter(place=>place.category==="観光地"&&place.missionEligible&&isYearRoundAttraction(place)&&isMissionDestinationEligiblePlace(place)).forEach(place=>{
       candidates.push({id:"visit:"+record.nodeId+":"+place.id,name:place.name,prefecture:node.prefecture,nodeId:node.id,nodeName:node.name,region:getFlagRegion(node.prefecture,node.region),lat:node.lat,lon:node.lon});
     });
   });
@@ -6150,8 +6150,8 @@ function getPlaceWeatherImpact(place,dateKey=gameDateKey(),minute=demoGame.minut
  return {...impact,label,condition:weather.condition};
 }
 function getPlaceOpeningStatus(place) {
- const accessMinutes=Math.max(0,Number(place.accessMinutes)||0),arrivalAbsolute=demoGame.minutes+accessMinutes;
- const currentDay=Math.floor(demoGame.minutes/1440),arrivalDay=Math.floor(arrivalAbsolute/1440);
+ const arrivalAbsolute=demoGame.minutes;
+ const currentDay=Math.floor(demoGame.minutes/1440),arrivalDay=currentDay;
  const arrivalDate=new Date(currentGameDate().getTime()+(arrivalDay-currentDay)*86400000);
  const arrivalDateKey=arrivalDate.toISOString().slice(0,10);
  if(!isPlaceAvailableOnDate(place,arrivalDate)){
@@ -6190,13 +6190,13 @@ function getTownPlaces() {
   const source=node||station;
   const record=placeDataByNodeId[station.id];
   const isSkiArea=place=>/スキー場/.test(String(place.name||""))||String(place.category||"")==="スキー場"||place.facilityType==="ski-resort";
-  const isOnsen=place=>!isSkiArea(place)&&(/温泉/.test(String(place.name||""))||/温泉/.test(String(place.category||"")));
+  const isOnsen=place=>!isSkiArea(place)&&/温泉/.test(String(place.name||""))&&!/温泉郷|温泉街|温泉地|温泉公園/.test(String(place.name||""));
   const cuisineFor=name=>/ラーメン/.test(name)?"ラーメン":/寿司|海鮮丼|のっけ丼|まぐろ/.test(name)?"寿司":/そば|蕎麦/.test(name)?"蕎麦":/うどん/.test(name)?"うどん":/餃子/.test(name)?"中華料理":"郷土料理";
   if(record){
     const currentSeasonKey=({春:"spring",夏:"summer",秋:"autumn",冬:"winter"})[currentGameSeason()]||"spring";
     const currentMonth=currentGameDate().getUTCMonth()+1;
     const sourceAttractions=(record.attractions||[]);
-    const attractions=sourceAttractions.filter(p=>p.category!=="食文化体験"&&!isOnsen(p)).map(p=>({...p,id:"visit:"+record.nodeId+":"+p.id,category:isSkiArea(p)?"娯楽":p.category||"観光地",icon:p.icon||"landmark",cost:Number(p.cost)||0,duration:Number(p.duration)||45,openingTime:p.openingTime||"09:00",closingTime:p.closingTime||"17:00",openingHours:p.openingHours||"09:00〜17:00",accessMinutes:Math.max(0,Number(p.accessMinutes)||0),accessCost:Math.max(0,Number(p.accessCost)||0),accessMode:p.accessMode||"徒歩・周辺交通",totalCost:(Number(p.cost)||0)+(Number(p.accessCost)||0),totalDuration:(Number(p.duration)||45)+(Number(p.accessMinutes)||0),stamina:5,score:30,isAttraction:p.facilityType!=="lottery-counter"}));
+    const attractions=sourceAttractions.filter(p=>p.category!=="食文化体験"&&!isOnsen(p)).map(p=>({...p,id:"visit:"+record.nodeId+":"+p.id,category:isSkiArea(p)?"娯楽":p.category||"観光地",icon:p.icon||"landmark",cost:Number(p.cost)||0,duration:Number(p.duration)||45,openingTime:p.openingTime||"09:00",closingTime:p.closingTime||"17:00",openingHours:p.openingHours||"09:00〜17:00",accessMinutes:Math.max(0,Number(p.accessMinutes)||0),accessCost:Math.max(0,Number(p.accessCost)||0),accessMode:p.accessMode||"徒歩・周辺交通",totalCost:Number(p.cost)||0,totalDuration:Number(p.duration)||45,stamina:5,score:30,isAttraction:p.facilityType!=="lottery-counter"}));
     const restaurants=(record.restaurants||[]).slice(0,3).map(p=>{const dish=(p.dishIds||[]).map(id=>dishCatalogById[id]).find(Boolean);return {...p,id:"restaurant:"+record.nodeId+":"+p.id,category:"飲食店",icon:"utensils",cuisine:p.cuisine||dish?.cuisine,signatureDish:dish?.name||p.signatureDish||"",description:p.description,isAttraction:false};});
     const localFood=sourceAttractions.filter(p=>p.category==="食文化体験").slice(0,Math.max(0,3-restaurants.length)).map(p=>{const dish=dishCatalogById[p.dishId];return {...p,id:"restaurant:"+record.nodeId+":"+p.id,category:"飲食店",icon:"utensils",cuisine:p.cuisine||dish?.cuisine||cuisineFor(p.name),signatureDish:dish?.name||p.name,description:p.description||p.name+"を地域の飲食店で味わおう。",isAttraction:false,isLocalSpecialty:true};});
     const lodging=(record.lodging||[]).slice(0,3).map(p=>{const rates=getLodgingRates(p);return {...p,id:"lodging:"+record.nodeId+":"+p.id,category:"宿泊施設",icon:"bed",weekdayCost:rates.weekdayCost,weekendCost:rates.weekendCost,cost:rates.currentCost,checkInTime:"16:00",checkOutTime:"10:00",duration:60,stamina:-20,score:0,isAttraction:false};});
@@ -6298,7 +6298,7 @@ function renderTownScreen() {
     const detail=place.category==="飲食店"?"メニューから選択":place.category==="宿泊施設"?"チェックイン 16:00":place.category==="お土産ショップ"?((souvenirCatalog.items.filter(item=>item.availability==="prefecture"?item.prefecture===place.prefecture:(item.shopIds||[item.shopId]).includes(place.shopId)).length||3)+"種類のお土産"):place.isAttraction?'合計約'+(place.totalDuration??place.duration??0)+'分':place.duration+'分';
     const disabled=(isVisited&&!isRacecourse)||(opening&&!opening.available);
     const actionLabel=place.category==="お土産ショップ"?"商品を見る":isRacecourse?(opening&&!opening.available?"営業時間外":"競馬場へ"):isVisited?"訪問済み":opening&&!opening.available?(opening.label.startsWith("季節営業期間外")?"季節営業外":opening.label.startsWith("開催日外")?"開催日外":"営業時間外"):place.category==="宿泊施設"?"宿泊":place.category==="飲食店"?"食事する":"行く";
-    return '<article class="place-card" data-place-category="'+escapeGameText(place.category)+'"><div class="place-icon">'+gameIcon(place.icon,24)+'</div><div class="place-info"><span class="place-category">'+escapeGameText(place.category)+(isVisited?' · 訪問済み':'')+'</span>'+(scoreMissionTarget?'<span class="mission-tag place-mission-tag">スコアミッション対象</span>':'')+'<h3>'+escapeGameText(place.name)+'</h3><p>'+escapeGameText(place.description)+'</p>'+(place.access?'<p class="muted place-access">アクセス：'+escapeGameText(place.access)+'（'+escapeGameText(place.accessMode||"徒歩・周辺交通")+'・約'+(place.accessMinutes||0)+'分・¥'+(place.accessCost||0).toLocaleString("ja-JP")+'）</p>':"")+(place.seasonNote?'<p class="muted place-season">'+escapeGameText(place.seasonNote)+'</p>':"")+(place.seasonalOpeningLabel?'<p class="muted place-season">営業期間：'+escapeGameText(place.seasonalOpeningLabel)+'</p>':"")+(place.eventSchedule?'<p class="muted place-season">開催日：'+escapeGameText(place.eventSchedule.label)+'</p>':"")+hours+rates+'<div class="place-meta"><span>'+price+'</span><span>'+detail+'</span></div></div><button class="place-action" data-visit="'+index+'" '+(disabled?'disabled':'')+'>'+actionLabel+'</button></article>';
+    return '<article class="place-card" data-place-category="'+escapeGameText(place.category)+'"><div class="place-icon">'+gameIcon(place.icon,24)+'</div><div class="place-info"><span class="place-category">'+escapeGameText(place.category)+(isVisited?' · 訪問済み':'')+'</span>'+(scoreMissionTarget?'<span class="mission-tag place-mission-tag">スコアミッション対象</span>':'')+'<h3>'+escapeGameText(place.name)+'</h3><p>'+escapeGameText(place.description)+'</p>'+(place.access?'<p class="muted place-access">アクセス：'+escapeGameText(place.access)+'（'+escapeGameText(place.accessMode||"徒歩・周辺交通")+'）</p>':"")+(place.seasonNote?'<p class="muted place-season">'+escapeGameText(place.seasonNote)+'</p>':"")+(place.seasonalOpeningLabel?'<p class="muted place-season">営業期間：'+escapeGameText(place.seasonalOpeningLabel)+'</p>':"")+(place.eventSchedule?'<p class="muted place-season">開催日：'+escapeGameText(place.eventSchedule.label)+'</p>':"")+hours+rates+'<div class="place-meta"><span>'+price+'</span><span>'+detail+'</span></div></div><button class="place-action" data-visit="'+index+'" '+(disabled?'disabled':'')+'>'+actionLabel+'</button></article>';
   }).join("");
   const nearby=demoGame.station.nearbyPlaces&&demoGame.station.nearbyPlaces.length?demoGame.station.nearbyPlaces:demoGame.station.spots||[];
   const nearbyPanel=nearby.length?'<div class="game-panel"><h2>周辺スポット・アクセス</h2><ul>'+nearby.map(place=>{
