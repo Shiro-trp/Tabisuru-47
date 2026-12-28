@@ -9,6 +9,8 @@ on:
   pull_request:
     paths:
       - "tests/**"
+      - "data/**"
+      - "sw.js"
       - ".github/workflows/daily-browser-qa.yml"
       - "index.html"
       - "script.js"
@@ -43,6 +45,9 @@ jobs:
         run: |
           find . \( -name "*.js" -o -name "*.mjs" \) -not -path "./node_modules/*" -print0 | xargs -0 -n1 node --check
 
+      - name: Run national data integrity checks
+        run: node tests/data-integrity-qa.mjs
+
       - name: Install Playwright
         run: |
           npm install --no-save playwright
@@ -60,6 +65,11 @@ jobs:
           done
           cat /tmp/tabisuru-http.log
           exit 1
+
+      - name: Run train end-of-day display test
+        run: node tests/timetable-end-of-day-qa.mjs
+        env:
+          BASE_URL: http://127.0.0.1:4173
 
       - name: Run existing browser smoke test
         run: node tests/browser-qa.mjs
