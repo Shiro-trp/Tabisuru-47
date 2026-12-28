@@ -3105,3 +3105,26 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 /* Selectable town-stroll pastime */
 .pastime-panel{display:grid;gap:12px;max-width:620px;margin:16px auto}.pastime-panel h2{margin:0}.pastime-panel p{margin:0}.pastime-duration-label{display:block;margin-top:8px;font-weight:700;color:#40594a}.pastime-duration-select{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);font-size:16px}.pastime-result{max-width:620px;margin:0 auto}
 @media(max-width:560px){.town-heading-actions .game-outline-button{padding:7px 8px;font-size:11px}}
+
+
+/* Souvenir shop responsive layout: prevent purchase controls from squeezing product text */
+.souvenir-shop-intro{display:grid;gap:10px;margin:0 0 14px}
+.souvenir-shop-intro>p{margin:0;color:#68777a;font-size:13px;line-height:1.7}
+.souvenir-shop-summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 13px;background:#f3f0e8;border:1px solid var(--line);font-size:12px}
+.souvenir-shop-summary strong{font-size:15px;white-space:nowrap}
+.souvenir-shop-list{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0}
+.souvenir-shop-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;min-width:0;padding:14px;border:1px solid var(--line);background:#fff}
+.souvenir-shop-info{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.souvenir-shop-tags{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.souvenir-shop-tags .souvenir-availability-tag{margin:0}
+.souvenir-shop-item h3{margin:7px 0 5px;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.souvenir-shop-item p{margin:0 0 9px;color:#718087;font-size:12px;line-height:1.65;overflow-wrap:anywhere}
+.souvenir-shop-price{display:inline-block;font-size:16px}
+.souvenir-buy-button{display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;min-width:104px;max-width:100%;min-height:42px;padding:9px 13px;white-space:nowrap;flex:none}
+.souvenir-buy-button:disabled{opacity:.65;cursor:not-allowed}
+.souvenir-shop-empty{padding:18px;text-align:center;background:#fff;border:1px dashed var(--line);color:#718087}
+@media(max-width:420px){
+ .souvenir-shop-item{grid-template-columns:minmax(0,1fr);gap:12px;padding:13px}
+ .souvenir-buy-button{grid-column:1;width:100%!important;min-width:0;min-height:44px}
+ .souvenir-shop-summary{align-items:flex-start;flex-direction:column;gap:4px}
+}
