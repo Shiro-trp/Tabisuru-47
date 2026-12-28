@@ -28942,24 +28942,6 @@
       "targetCount": 7,
       "attractions": [
         {
-          "id": "attr-11pkrzg",
-          "name": "桜島フェリーターミナル",
-          "access": "鹿児島港からフェリー",
-          "description": "地域の見どころ。現地の交通や案内に従って訪問しよう。",
-          "duration": 45,
-          "cost": 0,
-          "source": "registered",
-          "missionEligible": true,
-          "accessMinutes": 60,
-          "accessCost": 1500,
-          "accessMode": "鉄道・フェリー",
-          "openingTime": "09:00",
-          "closingTime": "17:00",
-          "openingHours": "09:00〜17:00",
-          "priceClass": "free",
-          "category": "観光地"
-        },
-        {
           "id": "attr-113895g",
           "name": "湯之平展望所",
           "access": "島内路線バス・車",
