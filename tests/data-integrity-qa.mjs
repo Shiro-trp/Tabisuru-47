@@ -19,6 +19,13 @@ const visibleAttractions = group => (group?.attractions || []).filter(place =>
   !/街並み散策/.test(String(place.name || "") + " " + String(place.category || "")) &&
   place.facilityType !== "lottery-counter"
 );
+const restrictedVenueEntries = placesData.places.flatMap(group =>
+  (group.attractions || []).filter(place =>
+    place.facilityType === "lottery-counter" || place.facilityType === "racecourse" ||
+    /宝くじ売り場|競馬場見学エリア/.test(String(place.name || ""))
+  )
+);
+if (restrictedVenueEntries.length) errors.push("年齢制限のある娯楽施設が観光地データに残っています: " + restrictedVenueEntries.length);
 const streetStrolls = placesData.places.flatMap(group =>
   (group.attractions || []).filter(place =>
     /街並み散策/.test(String(place.name || "") + " " + String(place.category || ""))
