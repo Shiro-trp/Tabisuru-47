@@ -636,3 +636,9 @@ https://shiro-trp.github.io/Tabisuru-47/
 - Remove duplicate hourly short-turn services that conflicted with the through-service pattern.
 - Add regression checks for Kisei Line local stopping order, departure patterns, and transfer links.
 - No save-data format or game progress changes.
+
+## v1.4.9 — hunger-related stamina drain
+- Increase stamina fatigue by 1.5× while fullness is zero.
+- Apply the multiplier only to fatigue accumulated during the empty-fullness portion of a time advance, including when fullness reaches zero mid-trip.
+- Preserve previously accumulated fractional stamina load without multiplying it again.
+- Keep food recovery, sleep, travel fatigue, and save-data structure unchanged.
