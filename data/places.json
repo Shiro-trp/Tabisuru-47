@@ -15583,6 +15583,23 @@
           "openingHours": "10:00〜21:00",
           "source": "curated",
           "dishId": "dish-1xxh73q"
+        },
+        {
+          "id": "attr-kofu-sta-maizuru-park",
+          "name": "舞鶴城公園（甲府城跡）",
+          "category": "観光地",
+          "description": "甲府駅近くに残る甲府城跡。石垣や稲荷櫓、天守台から甲府盆地を望める。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "甲府駅南口から徒歩約5分",
+          "accessMode": "徒歩",
+          "accessMinutes": 5,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "公園・屋外エリアは終日（建物内部は別途）"
         }
       ],
       "restaurants": [
@@ -17210,6 +17227,23 @@
           "openingHours": "10:00〜21:00",
           "source": "curated",
           "dishId": "dish-1ezm311"
+        },
+        {
+          "id": "attr-nagoya-sta-noritake-garden",
+          "name": "ノリタケの森",
+          "category": "観光地",
+          "description": "陶磁器メーカーの歴史を伝える産業文化施設。赤レンガ建築や緑豊かな敷地を散策できる。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "名古屋駅から徒歩約15分",
+          "accessMode": "徒歩",
+          "accessMinutes": 15,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "公園・屋外エリアは終日（建物内部は別途）"
         }
       ],
       "restaurants": [
@@ -40491,7 +40525,25 @@
       "nodeId": "otsuki-sta",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-otsuki-sta-saruhashi",
+          "name": "猿橋",
+          "category": "観光地",
+          "description": "桂川に架かる日本三奇橋の一つ。渓谷と独特な構造の橋を眺められる。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "大月駅から中央本線で猿橋駅、徒歩約15分",
+          "accessMode": "鉄道・徒歩",
+          "accessMinutes": 20,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "公園・屋外エリアは終日（建物内部は別途）"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-otsuki-sta-54",
@@ -45685,7 +45737,25 @@
       "nodeId": "rail-1131129",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-rail-1131129-isawa-onsen-town",
+          "name": "石和温泉郷",
+          "category": "観光地",
+          "description": "笛吹川沿いに広がる温泉地。温泉街の散策や周辺の果樹園風景を楽しめる。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "石和温泉駅周辺",
+          "accessMode": "徒歩",
+          "accessMinutes": 5,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "公園・屋外エリアは終日（建物内部は別途）"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1131129-fallback",
