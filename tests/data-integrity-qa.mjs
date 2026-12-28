@@ -39,6 +39,62 @@ const zeroAttractionHubs = nodesData.nodes.filter(node =>
 );
 if (zeroAttractionHubs.length) errors.push("観光地0件の拠点があります: " + zeroAttractionHubs.map(node => node.id).join(", "));
 if (placesData.places.length !== nodesData.nodes.length) errors.push("交通拠点と施設データ拠点の件数が一致しません");
+
+const curatedKoshinetsuDescriptionIds = [
+  "attr-186udji",
+  "attr-19erjqu",
+  "attr-tu75sy",
+  "attr-1j9vx62",
+  "attr-131jeyb",
+  "attr-1nxyzsf",
+  "attr-ue9357",
+  "attr-7xodcz",
+  "attr-gpobpb",
+  "attr-14d95p3",
+  "attr-1nejo4h",
+  "attr-ofsqkn",
+  "attr-3lhdb2",
+  "attr-1k2i3tr",
+  "attr-qjtwcq",
+  "attr-vphx1p",
+  "attr-1qjieel",
+  "attr-1mwxzzd",
+  "attr-1km9n0g",
+  "attr-3tovyc",
+  "attr-1c4ghb0",
+  "attr-zh9bbr",
+  "attr-yp0d7l",
+  "attr-ro3d8z",
+  "attr-1pznukh",
+  "attr-1vvtao0",
+  "attr-ly4fun",
+  "attr-1sxtt8n",
+  "attr-1kswjdd",
+  "attr-11h3o1x",
+  "attr-yf0duw",
+  "attr-1fb213m",
+  "attr-ybr5ea",
+  "attr-vcs1xh",
+  "attr-1p4gzvz",
+  "attr-sow1b0",
+  "attr-1c2tdhr",
+  "attr-1iqsqhh",
+  "attr-1yu5kbw",
+  "attr-aqh375",
+  "attr-1r50sdg",
+  "attr-1j2suc",
+  "attr-3jstpm",
+  "attr-18lveod"
+];
+const genericDescriptionPattern = /地域の見どころ|現地の交通や案内に従って|周辺の観光スポット|地域を代表する観光地/;
+const attractionById = new Map(placesData.places.flatMap(group => (group.attractions || []).map(place => [place.id, place])));
+for (const id of curatedKoshinetsuDescriptionIds) {
+  const place = attractionById.get(id);
+  if (!place || !String(place.description || "").trim() || genericDescriptionPattern.test(place.description)) {
+    errors.push("甲信越地域の観光説明文が未整備または汎用文です: " + id);
+  }
+}
+
 const weekdayFields = ["closedWeekdays", "weeklyClosedDays"];
 
 
