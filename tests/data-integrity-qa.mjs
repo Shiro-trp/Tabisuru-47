@@ -267,7 +267,13 @@ const expectedHubs = {
   "酸ヶ湯温泉": "aomori-sta",
   "東京タワー": "hamamatsucho-sta",
   "東京スカイツリー": "asakusa-sta",
-  "熊野速玉大社": "rail-1151041"
+  "熊野速玉大社": "rail-1151041",
+  "厚岸味覚ターミナル・コンキリエ": "akkeshi-sta",
+  "米沢城址・上杉神社": "yonezawa-sta",
+  "志波彦神社・鹽竈神社": "shiogama-sta",
+  "荒船風穴": "shimonita-sta",
+  "我孫子市鳥の博物館・手賀沼": "abiko-sta",
+  "那智の滝・熊野那智大社": "rail-1163907"
 };
 for (const [name, expectedNodeId] of Object.entries(expectedHubs)) {
   const matches = placesData.places.flatMap(group =>
