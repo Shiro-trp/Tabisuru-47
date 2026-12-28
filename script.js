@@ -4824,7 +4824,9 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
    const affectedPath=getRailPhysicalPathForService(affectedService);
    const affectedForward=affectedPath.join(">"),affectedReverse=affectedPath.slice().reverse().join(">");
    const affectedVisitKey="rail:"+(affectedForward<affectedReverse?affectedForward:affectedReverse);
-   if(visited.has(affectedVisitKey)||visited.has(affectedRouteId))continue;
+   const affectedCacheKey=dateKey+"|"+affectedVisitKey;
+   const sourceAlreadyResolved=transportDisruptionCache.has(affectedCacheKey);
+   if((visited.has(affectedVisitKey)||visited.has(affectedRouteId))&&!sourceAlreadyResolved)continue;
    // Reuse an existing incident only on identical physical track sections.
    // This prevents a route-wide or multi-route cascade from being invented.
    const nextVisited=new Set(visited);nextVisited.add(visitKey);nextVisited.add(routeKey);
