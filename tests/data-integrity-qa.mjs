@@ -422,6 +422,21 @@ for (const required of [
   if (!appScript.includes(required)) errors.push("交通・座席機能の実装が不足しています: " + required);
 }
 
+const namerikawaNode = nodesData.nodes.find(node => node.id === "rail-9942514" && node.name === "滑川駅");
+const ainokazeRoute = nodesData.routes.find(route => route.id === "ainokaze-toyama");
+const namerikawaPlace = placesData.places.find(group => group.nodeId === "rail-9942514");
+if (!namerikawaNode || !namerikawaNode.lines?.includes("あいの風とやま鉄道")) errors.push("滑川駅の交通拠点・路線登録がありません");
+if (!ainokazeRoute || ainokazeRoute.stops.indexOf("rail-9942514") !== ainokazeRoute.stops.indexOf("toyama-sta") + 1 || ainokazeRoute.stops.indexOf("rail-9942516") !== ainokazeRoute.stops.indexOf("rail-9942514") + 1) errors.push("あいの風とやま鉄道線の富山〜滑川〜魚津の駅順が不正です");
+if (!namerikawaPlace) errors.push("滑川駅の観光・施設データがありません");
+for (const service of servicesData.services.filter(item => item.routeId === "ainokaze-toyama" && item.stops.includes("toyama-sta") && item.stops.includes("rail-9942516"))) {
+  const toyamaIndex = service.stops.indexOf("toyama-sta");
+  const uozuIndex = service.stops.indexOf("rail-9942516");
+  const namerikawaIndex = service.stops.indexOf("rail-9942514");
+  if (namerikawaIndex < 0 || !(toyamaIndex < namerikawaIndex && namerikawaIndex < uozuIndex) && !(uozuIndex < namerikawaIndex && namerikawaIndex < toyamaIndex)) {
+    errors.push("滑川駅が停車駅に含まれていません: " + service.id);
+  }
+}
+
 const layoutCss = fs.readFileSync(path.join(root, "style.css"), "utf8");
 const appHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
 for (const [label, condition] of [
@@ -430,7 +445,7 @@ for (const [label, condition] of [
   ["ボタンのダブルタップ拡大抑制", /button,a,\[role="button"\]\s*\{[^}]*touch-action:manipulation/s.test(layoutCss)],
   ["入力欄の自動ズーム抑制", /input,select,textarea\s*\{[^}]*font-size:16px/s.test(layoutCss)],
   ["狭い画面向けレイアウト", /@media\(max-width:380px\)/.test(layoutCss)],
-  ["表示バージョン1.4.4", /id="app-version">v1\.4\.4/.test(appHtml)]
+  ["表示バージョン1.4.5", /id="app-version">v1.4.5/.test(appHtml)]
 ]) {
   if (!condition) errors.push("画面レイアウト回帰チェックに失敗: " + label);
 }
