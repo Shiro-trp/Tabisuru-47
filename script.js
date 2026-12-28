@@ -4796,6 +4796,9 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
    result={...result,affectedSegmentKeys:[[stops[chosen],stops[chosen+1]].sort().join("|")]};
   }
  }
+ // Cache the route-local event before resolving shared-track effects. This lets
+ // overlapping express/local services read the same source event regardless of query order.
+ transportDisruptionCache.set(cacheKey,result);
  // Share weather-related suspension/delay across services that traverse the
  // same physical rail section, even when their timetable route IDs differ.
  if(mode==="rail"&&stops.length>1){
