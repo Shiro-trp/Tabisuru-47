@@ -502,6 +502,29 @@ for (const group of onsenGroups) {
     errors.push("温泉地に温泉旅館・旅館の宿泊施設がありません: " + group.nodeId);
   }
 }
+const sannomiyaWalkRoute = nodesData.routes.find(route => route.id === "sannomiya-terminal-walk");
+const sannomiyaWalkServices = servicesData.services.filter(service => service.routeId === "sannomiya-terminal-walk");
+if (!sannomiyaWalkRoute || sannomiyaWalkRoute.type !== "walk" ||
+    JSON.stringify(sannomiyaWalkRoute.stops) !== JSON.stringify(["kobe-sta", "sannomiya-bus-terminal"])) {
+  errors.push("三宮駅と神戸三宮バスターミナルの既存徒歩連絡路線が不正です");
+}
+if (sannomiyaWalkServices.length !== 2 ||
+    !sannomiyaWalkServices.some(service => service.direction === "out" && service.stops?.[0] === "kobe-sta" && service.stops?.[1] === "sannomiya-bus-terminal") ||
+    !sannomiyaWalkServices.some(service => service.direction === "back" && service.stops?.[0] === "sannomiya-bus-terminal" && service.stops?.[1] === "kobe-sta") ||
+    sannomiyaWalkServices.some(service => service.mode !== "walk" || Number(service.travelMinutes) !== 5)) {
+  errors.push("三宮の徒歩連絡サービスは往復各1件・所要5分である必要があります");
+}
+if (nodesData.routes.filter(route => route.type === "walk").some(route => route.id !== "sannomiya-terminal-walk")) {
+  errors.push("三宮以外に一般徒歩移動として扱われる路線が追加されています");
+}
+if (!appScript.includes('fare=0;baseFare=0;fareItems=[{label:"徒歩連絡",amount:0}];')) errors.push("徒歩連絡が無料で処理されていません");
+if (!appScript.includes('service.routeId==="sannomiya-terminal-walk"') ||
+    !appScript.includes('walkingTransfer:isSannomiyaWalkingTransfer')) {
+  errors.push("三宮の既存徒歩連絡に限定した専用演出がありません");
+}
+if (!appScript.includes('const modeOptions=[["rail","在来線"],["shinkansen","新幹線"],["bus","バス"],["ferry","フェリー"],["flight","飛行機"]]')) {
+  errors.push("乗換案内に自由な徒歩移動が追加されていないことを確認できません");
+}
 if (!appScript.includes('filter(def=>rally.sheets.some(item=>item.id===def.id))')) errors.push("未取得テーマ別スタンプラリーが非表示になっていません");
 if (!appScript.includes('function showDestinationArrivalNotice(')) errors.push("目的地到着演出がありません");
 if (!appScript.includes('return {mode:"flag"')) errors.push("フラッグモードの中間目的地達成通知がありません");

@@ -82,11 +82,22 @@ async function runSession(browser, config) {
     }
   }
 
+  async function dismissStampNoticeIfPresent() {
+    const close = page.locator("#stamp-notice-close");
+    if (await close.isVisible().catch(() => false)) {
+      await close.click({ timeout: 3000 }).catch(() => {});
+      await page.locator("#stamp-notice-overlay").waitFor({ state: "hidden", timeout: 3000 }).catch(() => {});
+    }
+  }
+
   async function step(name, action, options = {}) {
     const entry = { name, startedAt: new Date().toISOString(), status: "running" };
     sessionReport.steps.push(entry);
     try {
+      await dismissStampNoticeIfPresent();
       const result = await action();
+      await page.waitForTimeout(120);
+      await dismissStampNoticeIfPresent();
       entry.status = "passed";
       entry.finishedAt = new Date().toISOString();
       if (options.check !== false) check(name, true, options.details || "", config.id);
@@ -437,6 +448,11 @@ async function runSession(browser, config) {
       await page.locator("#mode-next").click();
       await page.locator("#begin-trip").click();
       await page.locator(".station-hero").waitFor({ state: "visible", timeout: 30000 });
+      const initialStampNotice = page.locator("#stamp-notice-close");
+      if (await initialStampNotice.isVisible().catch(() => false)) {
+        await initialStampNotice.click();
+        await page.locator("#stamp-notice-overlay").waitFor({ state: "hidden", timeout: 5000 });
+      }
       await page.waitForFunction(() => {
         const scene = document.querySelector(".station-hero .hub-scene-image");
         if (!scene || !scene.dataset.artFamily || scene.dataset.artFamily === "legacy-fallback") return false;
@@ -523,7 +539,7 @@ async function runSession(browser, config) {
       }
       sessionReport.availableTransportModes = modes;
       sessionReport.checkedTransportModes = [];
-      const orderedModes = config.requiredMode ? [config.requiredMode, ...modes.filter(mode => mode !== config.requiredMode)] : modes;
+      const orderedModes = config.requiredMode ? [config.requiredMode] : modes;
       for (const mode of orderedModes) {
         await page.locator(".travel-loading-overlay").waitFor({ state: "hidden", timeout: 20000 }).catch(() => {});
         await page.locator('[data-transport-mode="' + mode + '"]').click();
@@ -544,11 +560,38 @@ async function runSession(browser, config) {
           if (!(await candidate.count()) || !(await candidate.isVisible())) continue;
           const select = page.locator("#boarding-destination-0");
           if (!(await select.count()) || !(await select.locator("option").count())) continue;
+          if (config.requiredMode === "walk" && mode === "walk" && ["kobe-sta", "sannomiya-bus-terminal"].includes(config.startNodeId)) {
+            const boardingLabel = await candidate.innerText();
+            if (!boardingLabel.includes("徒歩連絡を開始")) throw new Error("徒歩連絡の便選択ボタンがありません: " + boardingLabel);
+          }
           await candidate.click();
+          if (config.requiredMode === "walk" && mode === "walk" && ["kobe-sta", "sannomiya-bus-terminal"].includes(config.startNodeId)) {
+            const confirmText = await page.locator("#confirm-board").innerText();
+            if (!confirmText.includes("徒歩連絡を開始")) throw new Error("徒歩連絡専用の開始ボタンがありません: " + confirmText);
+            if (await page.locator("#travel-seat-class").count()) throw new Error("徒歩連絡に座席選択が表示されています");
+          }
           await page.locator("#confirm-board").click();
+          if (config.requiredMode === "walk" && mode === "walk" && ["kobe-sta", "sannomiya-bus-terminal"].includes(config.startNodeId)) {
+            await page.locator(".travel-animation").waitFor({ state: "visible", timeout: 3000 }).catch(() => {});
+            const animationState = await page.evaluate(() => ({
+              title: document.querySelector(".game-topbar h1")?.textContent || "",
+              className: document.querySelector(".travel-animation")?.className || "",
+              confirmStillVisible: !!document.querySelector("#confirm-board")
+            }));
+            if (!animationState.className.includes("travel-animation--walk")) {
+              throw new Error("三宮の徒歩連絡演出が表示されていません: " + JSON.stringify(animationState));
+            }
+            if (!(await page.locator(".walk-animation-person").count()) || !(await page.locator(".walk-animation-footsteps").count())) {
+              throw new Error("三宮の徒歩連絡アニメーション素材が不足しています");
+            }
+          }
           await page.locator(".travel-loading-overlay").waitFor({ state: "hidden", timeout: 30000 }).catch(() => {});
           await page.locator(".station-hero").waitFor({ state: "visible", timeout: 30000 });
           const after = (await page.locator(".station-name-weather-place strong").innerText()).trim();
+          if (config.requiredMode === "walk" && mode === "walk") {
+            const expectedDestination = config.startNodeId === "kobe-sta" ? "神姫バス神戸三宮バスターミナル" : "三宮駅";
+            if (after !== expectedDestination) throw new Error("三宮徒歩連絡の到着拠点が不正です: " + after);
+          }
           if (after && before && after !== before) {
             moved = true;
             sessionReport.transportMode = mode;
@@ -633,6 +676,8 @@ try {
     { id: "mobile-b", viewport: { width: 430, height: 932 }, startNodeId: "niigata-sta" },
     { id: "desktop", viewport: { width: 1365, height: 900 }, startNodeId: "nagaoka-sta" },
     { id: "airport-flight", viewport: { width: 390, height: 844 }, startNodeId: "new-chitose-airport", requiredMode: "flight" },
+    { id: "sannomiya-walk-out", viewport: { width: 390, height: 844 }, startNodeId: "kobe-sta", requiredMode: "walk" },
+    { id: "sannomiya-walk-back", viewport: { width: 390, height: 844 }, startNodeId: "sannomiya-bus-terminal", requiredMode: "walk" },
   ];
   for (const config of sessions) {
     try {
@@ -692,7 +737,7 @@ fs.writeFileSync(path.join(outputDir, "browser-qa.md"), [
   ...(report.repairs.length ? report.repairs.map(item => "- " + item) : ["- この実行ではゲーム本体の自動修正は行っていません。"]),
 ].join("\n"));
 
-const expectedSessionCount = 4;
+const expectedSessionCount = 6;
 if (report.summary.failed > 0 || report.summary.errors > 0 || report.summary.pageErrors > 0 || report.summary.consoleErrors > 0 || report.summary.failedRequests > 0 || report.summary.sessions !== expectedSessionCount) {
   process.exitCode = 1;
 }
