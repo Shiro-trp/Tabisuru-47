@@ -134,7 +134,7 @@ if (!imabariWestbound || imabariWestbound.direction !== "out" ||
   errors.push("今治駅の松山方面列車の方向設定が不正です");
 }
 if (!imabariEastbound || imabariEastbound.direction !== "back" ||
-    imabariEastbound.stops[imabariEastbound.stops.indexOf("imabari-sta") + 1] !== "iyo-saijo-sta") {
+    imabariEastbound.stops[imabariEastbound.stops.indexOf("imabari-sta") + 1] !== "rail-1180633") {
   errors.push("今治駅の伊予西条方面列車の方向設定が不正です");
 }
 
