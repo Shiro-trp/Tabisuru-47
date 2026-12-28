@@ -279,7 +279,11 @@ const expectedHubs = {
   "我孫子市鳥の博物館・手賀沼": "abiko-sta",
   "那智の滝・熊野那智大社": "rail-1163907",
   "マイントピア別子・別子銅山": "rail-1180631",
-  "高野山・金剛峯寺": "rail-3200742"
+  "高野山・金剛峯寺": "rail-3200742",
+  "メッツァビレッジ・宮沢湖": "hanno-sta",
+  "あつみ温泉街・温海川": "rail-1121425",
+  "燕三条地場産センター": "tsubamesanjo-sta",
+  "沼津港・港周辺散策": "rail-1150104"
 };
 for (const [name, expectedNodeId] of Object.entries(expectedHubs)) {
   const matches = placesData.places.flatMap(group =>
