@@ -628,3 +628,11 @@ https://shiro-trp.github.io/Tabisuru-47/
 - Standardize each card to icon, menu title, and smaller description in a centered vertical stack.
 - Add matching icons to national disruption information, free passes, and pastime actions.
 - Keep the two-column layout and preserve all existing menu actions and game state.
+
+## v1.4.8 — Kisei Line local train connections
+- Separate the Wakayama–Kii-Tanabe local section from the Kii-Tanabe–Shingu local section so transfers are available at Kii-Tanabe.
+- Add the published Kii-Tanabe–Shingu and Shingu–Kii-Tanabe local departure patterns.
+- Replace the Kameyama–Shingu local service's generic two-hour pattern with the three published through departures; correct the Shingu–Kameyama return to its published direct service.
+- Remove duplicate hourly short-turn services that conflicted with the through-service pattern.
+- Add regression checks for Kisei Line local stopping order, departure patterns, and transfer links.
+- No save-data format or game progress changes.

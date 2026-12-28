@@ -423,10 +423,10 @@ for (const required of [
 }
 
 const namerikawaNode = nodesData.nodes.find(node => node.id === "rail-9942514" && node.name === "滑川駅");
-const ainokazeRoute = nodesData.routes.find(route => route.id === "ainokaze-toyama");
+const ainokazeRouteForNamerikawa = nodesData.routes.find(route => route.id === "ainokaze-toyama");
 const namerikawaPlace = placesData.places.find(group => group.nodeId === "rail-9942514");
 if (!namerikawaNode || !namerikawaNode.lines?.includes("あいの風とやま鉄道")) errors.push("滑川駅の交通拠点・路線登録がありません");
-if (!ainokazeRoute || ainokazeRoute.stops.indexOf("rail-9942514") !== ainokazeRoute.stops.indexOf("toyama-sta") + 1 || ainokazeRoute.stops.indexOf("rail-9942516") !== ainokazeRoute.stops.indexOf("rail-9942514") + 1) errors.push("あいの風とやま鉄道線の富山〜滑川〜魚津の駅順が不正です");
+if (!ainokazeRouteForNamerikawa || ainokazeRouteForNamerikawa.stops.indexOf("rail-9942514") !== ainokazeRouteForNamerikawa.stops.indexOf("toyama-sta") + 1 || ainokazeRouteForNamerikawa.stops.indexOf("rail-9942516") !== ainokazeRouteForNamerikawa.stops.indexOf("rail-9942514") + 1) errors.push("あいの風とやま鉄道線の富山〜滑川〜魚津の駅順が不正です");
 if (!namerikawaPlace) errors.push("滑川駅の観光・施設データがありません");
 for (const service of servicesData.services.filter(item => item.routeId === "ainokaze-toyama" && item.stops.includes("toyama-sta") && item.stops.includes("rail-9942516"))) {
   const toyamaIndex = service.stops.indexOf("toyama-sta");
@@ -445,10 +445,33 @@ for (const [label, condition] of [
   ["ボタンのダブルタップ拡大抑制", /button,a,\[role="button"\]\s*\{[^}]*touch-action:manipulation/s.test(layoutCss)],
   ["入力欄の自動ズーム抑制", /input,select,textarea\s*\{[^}]*font-size:16px/s.test(layoutCss)],
   ["狭い画面向けレイアウト", /@media\(max-width:380px\)/.test(layoutCss)],
-  ["表示バージョン1.4.5", /id="app-version">v1.4.5/.test(appHtml)]
+  ["表示バージョン1.4.8", /id="app-version">v1.4.8/.test(appHtml)]
 ]) {
   if (!condition) errors.push("画面レイアウト回帰チェックに失敗: " + label);
 }
+
+
+const kiseiServices = servicesData.services.filter(service => service.routeId === "mie-kisei-line" && service.kind === "local");
+const byServiceId = id => servicesData.services.find(service => service.id === id);
+const expectedKisei = [
+  ["mie-kisei-line-out-local", ["rail-1150818","tsu-sta","rail-1151008","rail-1151021","rail-1151025","rail-1151034","rail-1151041"], ["06:08","15:14","17:58"]],
+  ["mie-kisei-line-back-local", ["rail-1151041","rail-1151034","rail-1151025","rail-1151021","rail-1151008","tsu-sta","rail-1150818"], ["15:31"]],
+  ["wakayama-kisei-line-out-local", ["wakayama-sta","rail-1163938","rail-1163929"], null],
+  ["wakayama-kisei-line-back-local", ["rail-1163929","rail-1163938","wakayama-sta"], null],
+  ["wakayama-kisei-tanabe-shingu-out-local", ["rail-1163929","rail-1163926","rail-1163907","rail-1151041"], ["06:24","07:51","10:45","13:42","16:51","19:08","20:35"]],
+  ["wakayama-kisei-shingu-tanabe-back-local", ["rail-1151041","rail-1163907","rail-1163926","rail-1163929"], ["06:46","09:42","11:44","12:57","15:50","17:09","19:03"]]
+];
+for (const [id, expectedStops, expectedDepartures] of expectedKisei) {
+  const service = byServiceId(id);
+  if (!service) { errors.push("紀勢本線の普通列車サービスがありません: " + id); continue; }
+  if (JSON.stringify(service.stops) !== JSON.stringify(expectedStops)) errors.push("紀勢本線の普通列車の停車順が不正です: " + id);
+  if (expectedDepartures && JSON.stringify(service.departureTimes) !== JSON.stringify(expectedDepartures)) errors.push("紀勢本線の普通列車の発車時刻が不正です: " + id);
+}
+for (const id of ["mie-kisei-line-short-out","mie-kisei-line-short-out-mirror","wakayama-kisei-line-short-out","wakayama-kisei-line-short-out-mirror"]) {
+  if (byServiceId(id)) errors.push("紀勢本線の重複する短区間普通列車が残っています: " + id);
+}
+if (!kiseiServices.some(service => service.stops?.includes("rail-1163929") && service.stops?.includes("wakayama-sta"))) errors.push("紀伊田辺駅と和歌山駅の普通列車接続がありません");
+if (!kiseiServices.some(service => service.stops?.[0] === "rail-1163929" && service.stops?.at(-1) === "rail-1151041")) errors.push("紀伊田辺駅から新宮駅への普通列車接続がありません");
 
 const attractionCount = placesData.places.reduce((sum, group) => sum + (group.attractions || []).length, 0);
 console.log("全国データ整合性チェック:");
