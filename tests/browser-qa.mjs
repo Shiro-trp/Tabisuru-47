@@ -437,6 +437,11 @@ async function runSession(browser, config) {
       await page.locator("#mode-next").click();
       await page.locator("#begin-trip").click();
       await page.locator(".station-hero").waitFor({ state: "visible", timeout: 30000 });
+      const initialStampNotice = page.locator("#stamp-notice-close");
+      if (await initialStampNotice.isVisible().catch(() => false)) {
+        await initialStampNotice.click();
+        await page.locator("#stamp-notice-overlay").waitFor({ state: "hidden", timeout: 5000 });
+      }
       await page.waitForFunction(() => {
         const scene = document.querySelector(".station-hero .hub-scene-image");
         if (!scene || !scene.dataset.artFamily || scene.dataset.artFamily === "legacy-fallback") return false;
@@ -544,18 +549,18 @@ async function runSession(browser, config) {
           if (!(await candidate.count()) || !(await candidate.isVisible())) continue;
           const select = page.locator("#boarding-destination-0");
           if (!(await select.count()) || !(await select.locator("option").count())) continue;
-          if (config.requiredMode === "walk" && ["kobe-sta", "sannomiya-bus-terminal"].includes(config.startNodeId)) {
+          if (config.requiredMode === "walk" && mode === "walk" && ["kobe-sta", "sannomiya-bus-terminal"].includes(config.startNodeId)) {
             const boardingLabel = await candidate.innerText();
             if (!boardingLabel.includes("徒歩連絡を開始")) throw new Error("徒歩連絡の便選択ボタンがありません: " + boardingLabel);
           }
           await candidate.click();
-          if (config.requiredMode === "walk" && ["kobe-sta", "sannomiya-bus-terminal"].includes(config.startNodeId)) {
+          if (config.requiredMode === "walk" && mode === "walk" && ["kobe-sta", "sannomiya-bus-terminal"].includes(config.startNodeId)) {
             const confirmText = await page.locator("#confirm-board").innerText();
             if (!confirmText.includes("徒歩連絡を開始")) throw new Error("徒歩連絡専用の開始ボタンがありません: " + confirmText);
             if (await page.locator("#travel-seat-class").count()) throw new Error("徒歩連絡に座席選択が表示されています");
           }
           await page.locator("#confirm-board").click();
-          if (config.requiredMode === "walk" && ["kobe-sta", "sannomiya-bus-terminal"].includes(config.startNodeId)) {
+          if (config.requiredMode === "walk" && mode === "walk" && ["kobe-sta", "sannomiya-bus-terminal"].includes(config.startNodeId)) {
             await page.locator(".travel-animation--walk").waitFor({ state: "visible", timeout: 10000 });
             const animationText = await page.locator(".travel-animation--walk").innerText();
             if (!animationText.includes("徒歩連絡中") || !animationText.includes("連絡通路")) throw new Error("三宮の徒歩連絡演出が表示されていません");
