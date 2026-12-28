@@ -114,7 +114,7 @@ for (const group of placesData.places) {
     // Parenthetical disambiguators such as 観音寺（香川） are normalized.
     const accessStation = String(attraction.access || "").match(/^(.+?駅)から/);
     if (hub.type === "station" && accessStation) {
-      const normalize = value => String(value).replace(/（.*?）|\\(.*?\\)/g, "").replace(/\\s/g, "");
+      const normalize = value => String(value).replace(/（[^）]*）/g, "").replaceAll(" ", "");
       if (normalize(accessStation[1]) !== normalize(hub.name)) {
         errors.push("観光地のアクセス駅と登録拠点が不一致: " + attraction.name + " / " + hub.name + " / " + accessStation[1]);
       }
