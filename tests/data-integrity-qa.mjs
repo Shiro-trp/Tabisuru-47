@@ -9,6 +9,7 @@ const scoreAttackScript = fs.readFileSync(path.join(root, "score-attack.js"), "u
 const nodesData = read("transport-nodes.json");
 const servicesData = read("transport-services.json");
 const placesData = read("places.json");
+const errors = [];
 const backgroundManifest = JSON.parse(fs.readFileSync(path.join(root, "data", "backgrounds", "manifest.json"), "utf8"));
 const backgroundCoverage = JSON.parse(fs.readFileSync(path.join(root, "data", "backgrounds", "coverage.json"), "utf8"));
 const activeNodeIds = new Set(nodesData.nodes.map(node => node.id));
@@ -27,8 +28,6 @@ if (coverageNodeIds.length !== nodesData.nodes.length) errors.push("背景カバ
 if (backgroundManifest.coverageSummary?.total !== nodesData.nodes.length) errors.push("背景マニフェスト集計件数が現行拠点数と一致しません");
 if (backgroundCoverage.summary?.total !== nodesData.nodes.length) errors.push("背景カバレッジ集計件数が現行拠点数と一致しません");
 
-
-const errors = [];
 const isSkiArea = place => /スキー場/.test(String(place.name || "")) ||
   String(place.category || "") === "スキー場" || place.facilityType === "ski-resort";
 const isOnsen = place => !isSkiArea(place) &&
