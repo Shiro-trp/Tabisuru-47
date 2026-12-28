@@ -123,6 +123,21 @@ for (const group of placesData.places) {
 }
 unique(attractionIds, "観光・体験ID");
 
+const serviceStopIds = new Set(servicesData.services.flatMap(service => service.stops || []));
+for (const node of nodesData.nodes) {
+  if (!serviceStopIds.has(node.id)) errors.push("運行サービスに接続されていない拠点: " + node.id + " / " + node.name);
+}
+const imabariWestbound = servicesData.services.find(item => item.id === "yosan-line-west-short-back");
+const imabariEastbound = servicesData.services.find(item => item.id === "yosan-line-west-short-out");
+if (!imabariWestbound || imabariWestbound.direction !== "out" ||
+    imabariWestbound.stops[imabariWestbound.stops.indexOf("imabari-sta") + 1] !== "matsuyama-sta") {
+  errors.push("今治駅の松山方面列車の方向設定が不正です");
+}
+if (!imabariEastbound || imabariEastbound.direction !== "back" ||
+    imabariEastbound.stops[imabariEastbound.stops.indexOf("imabari-sta") + 1] !== "iyo-saijo-sta") {
+  errors.push("今治駅の伊予西条方面列車の方向設定が不正です");
+}
+
 const iidaRoute = routeMap.get("iida-line");
 if (!iidaRoute || iidaRoute.stops.at(-1) !== "okaya-sta") {
   errors.push("飯田線の路線終端に岡谷駅がありません");
