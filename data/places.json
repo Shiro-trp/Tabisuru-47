@@ -1,6 +1,6 @@
 {
-  "version": 42,
-  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。 空港・港の施設拡充：空港・港81拠点の飲食店を地域料理に合わせて整備し、全空港にゲーム内オリジナル展望デッキ、主要港に展望テラス・港のミュージアムを追加。 お土産コレクション追加：47都道府県の主要拠点にお土産ショップを設置。 北海道のお土産ショップを札幌駅に設置。 お土産ショップを各都道府県の第二拠点にも追加。 お土産ショップを地域ごとの主要拠点に分散配置。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 全交通拠点に飲食店・宿泊施設を最低1件ずつ配置するよう不足分を補完。 奄美大島観光拠点・名瀬港に観光施設、飲食店、宿泊施設を追加。 白石駅に白石城を観光地として追加。岩切駅・利府駅の拠点整理に伴い施設データを削除。 白石城の季節別開館時間・年末休館を公式情報に合わせて反映。 USJを桜島駅の街歩き観光地へ移管。桜島駅周辺に重複していた飲食店・宿泊施設は既存登録を維持し、USJ専用の重複施設レコードを削除。 スタンプラリー施設追加：主要駅前の宝くじ売り場からゲーム内通貨で抽選可能に変更。札幌・新潟・東京・中京（名古屋）・京都・小倉の6競馬場を街歩きモードから利用できるように追加・整備。 五泉駅にゲーム内オリジナルの飲食店・宿泊施設を追加。 観光分類を整理：観光施設・城郭・歴史・美術館・博物館系を観光地へ統合。商業施設をお土産ショップへ統合し、競馬場見学・宝くじ売り場・レジャー施設を娯楽に分類。 宝くじ売り場を全国60の主要都市・拠点駅に配置（既存売り場を含む）。スキー場は娯楽として扱い、温泉を含む名称でも宿泊施設に誤分類しない。 v0.8.0: add curated prefectural local-food specialties at capital-city hubs; limit displayed restaurant and lodging choices to three each. 観光地未設定の駅・港拠点に周辺散策スポットを追加（v0.8.2）。 v0.8.5: remove generic auto-generated restaurant entries and replace with regional specialties and B-grade local dishes, categorized for cuisine missions. 料理カタログを店舗データから分離し、料理ID・都道府県タグで一元管理。店舗はdishIdsを参照し、食文化体験はdishIdを参照。 料理カタログをdata/dishes.jsonへ分離。飲食店はdishIds、食文化体験はdishIdで参照。 地域名を含む一般的な料理名を整理し、地域情報は料理カタログのタグに集約。 削除済み拠点・未登録バス停に残っていた孤立施設データを削除。京都駅の重複した湯豆腐データを統合。 飲食店名から重複する地域名を整理し、料理名と提供地域を分離。 飲食店ごとに料理ID・価格・提供可能曜日・所要時間・満腹度を持つメニュー情報を追加。 料理ジャンルの表記ゆれ（蕎麦/そば、寿司/寿司・海鮮）を統一。 同一料理名をジャンル表記の違いに関係なく統合し、料理IDを一意化。料理ジャンルはcuisineTagsとして複数保持。 全国の観光スポット配置を点検し、別府温泉・鳴門の渦潮・酸ヶ湯温泉・東京タワー・東京スカイツリー・熊野速玉大社を最寄り拠点へ再配置。法隆寺地域の重複登録を整理。 街並み散策244件を観光地データから削除し、拠点メニューの暇つぶし機能へ移行。所要時間は5分単位で選択可能。 新潟県の観光地0件拠点を再調査し、新津・新発田・村上・小出・越後湯沢・直江津・妙高高原・津川に公式観光情報で確認できた観光地を追加（2026-12）。温泉宿泊施設とは別に温泉街を観光地として登録。 全国47都道府県の観光地カテゴリを整理し、観光地として扱うべき神社・寺院・公園・自然景観・史跡等55件のカテゴリを統一。さらに全国の観光地0件拠点を再調査し、交通拠点から訪問可能な候補を追加（2026-12）。",
+  "version": 43,
+  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。 空港・港の施設拡充：空港・港81拠点の飲食店を地域料理に合わせて整備し、全空港にゲーム内オリジナル展望デッキ、主要港に展望テラス・港のミュージアムを追加。 お土産コレクション追加：47都道府県の主要拠点にお土産ショップを設置。 北海道のお土産ショップを札幌駅に設置。 お土産ショップを各都道府県の第二拠点にも追加。 お土産ショップを地域ごとの主要拠点に分散配置。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 全交通拠点に飲食店・宿泊施設を最低1件ずつ配置するよう不足分を補完。 奄美大島観光拠点・名瀬港に観光施設、飲食店、宿泊施設を追加。 白石駅に白石城を観光地として追加。岩切駅・利府駅の拠点整理に伴い施設データを削除。 白石城の季節別開館時間・年末休館を公式情報に合わせて反映。 USJを桜島駅の街歩き観光地へ移管。桜島駅周辺に重複していた飲食店・宿泊施設は既存登録を維持し、USJ専用の重複施設レコードを削除。 スタンプラリー施設追加：主要駅前の宝くじ売り場からゲーム内通貨で抽選可能に変更。札幌・新潟・東京・中京（名古屋）・京都・小倉の6競馬場を街歩きモードから利用できるように追加・整備。 五泉駅にゲーム内オリジナルの飲食店・宿泊施設を追加。 観光分類を整理：観光施設・城郭・歴史・美術館・博物館系を観光地へ統合。商業施設をお土産ショップへ統合し、競馬場見学・宝くじ売り場・レジャー施設を娯楽に分類。 宝くじ売り場を全国60の主要都市・拠点駅に配置（既存売り場を含む）。スキー場は娯楽として扱い、温泉を含む名称でも宿泊施設に誤分類しない。 v0.8.0: add curated prefectural local-food specialties at capital-city hubs; limit displayed restaurant and lodging choices to three each. 観光地未設定の駅・港拠点に周辺散策スポットを追加（v0.8.2）。 v0.8.5: remove generic auto-generated restaurant entries and replace with regional specialties and B-grade local dishes, categorized for cuisine missions. 料理カタログを店舗データから分離し、料理ID・都道府県タグで一元管理。店舗はdishIdsを参照し、食文化体験はdishIdを参照。 料理カタログをdata/dishes.jsonへ分離。飲食店はdishIds、食文化体験はdishIdで参照。 地域名を含む一般的な料理名を整理し、地域情報は料理カタログのタグに集約。 削除済み拠点・未登録バス停に残っていた孤立施設データを削除。京都駅の重複した湯豆腐データを統合。 飲食店名から重複する地域名を整理し、料理名と提供地域を分離。 飲食店ごとに料理ID・価格・提供可能曜日・所要時間・満腹度を持つメニュー情報を追加。 料理ジャンルの表記ゆれ（蕎麦/そば、寿司/寿司・海鮮）を統一。 同一料理名をジャンル表記の違いに関係なく統合し、料理IDを一意化。料理ジャンルはcuisineTagsとして複数保持。 全国の観光スポット配置を点検し、別府温泉・鳴門の渦潮・酸ヶ湯温泉・東京タワー・東京スカイツリー・熊野速玉大社を最寄り拠点へ再配置。法隆寺地域の重複登録を整理。 街並み散策244件を観光地データから削除し、拠点メニューの暇つぶし機能へ移行。所要時間は5分単位で選択可能。 新潟県の観光地0件拠点を再調査し、新津・新発田・村上・小出・越後湯沢・直江津・妙高高原・津川に公式観光情報で確認できた観光地を追加（2026-12）。温泉宿泊施設とは別に温泉街を観光地として登録。 全国47都道府県の観光地カテゴリを整理し、観光地として扱うべき神社・寺院・公園・自然景観・史跡等55件のカテゴリを統一。さらに全国の観光地0件拠点を再調査し、交通拠点から訪問可能な候補を追加（2026-12）。 季節限定スポットを追加し、知名度・観光価値が弱い小出公園を観光地から除外。",
   "places": [
     {
       "nodeId": "niigata-sta",
@@ -1515,23 +1515,6 @@
       "areaType": "rural",
       "targetCount": 5,
       "attractions": [
-        {
-          "id": "attr-koide-park",
-          "name": "小出公園",
-          "category": "観光地",
-          "description": "魚沼市街地と越後三山を望む高台の公園。春の花や秋の草花など四季の自然を楽しめる。",
-          "duration": 60,
-          "cost": 0,
-          "source": "curated",
-          "missionEligible": true,
-          "access": "小出駅から徒歩約10分",
-          "accessMode": "徒歩",
-          "accessMinutes": 10,
-          "accessCost": 0,
-          "openingTime": "00:00",
-          "closingTime": "24:00",
-          "openingHours": "終日"
-        },
         {
           "id": "attr-uonogawa-sakura",
           "name": "魚野川桜づつみ",
@@ -4851,7 +4834,37 @@
       "nodeId": "shintoku-sta",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-sahoro-ski-resort",
+          "name": "サホロリゾートスキー場",
+          "category": "娯楽",
+          "description": "十勝の山並みを望むスキーリゾート。積雪期にスキー・スノーボードを楽しめる。",
+          "duration": 180,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "新得駅から予約制送迎・路線バス等で約20分",
+          "accessMode": "バス・送迎",
+          "accessMinutes": 25,
+          "accessCost": 0,
+          "openingTime": "08:30",
+          "closingTime": "16:00",
+          "openingHours": "日中営業（運行リフト・営業時間は日ごとに変動）",
+          "availableSeasons": [
+            "winter"
+          ],
+          "availableMonths": [
+            12,
+            1,
+            2,
+            3
+          ],
+          "seasonNote": "営業期間・リフト運行は積雪や天候で変動。",
+          "seasonalOpeningLabel": "例年12月〜翌3月（積雪状況により変動）",
+          "facilityType": "ski-resort"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-shintoku-sta-fallback",
@@ -5533,7 +5546,26 @@
       "nodeId": "nayoro-sta",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-nayoro-kitasubaru",
+          "name": "なよろ市立天文台 きたすばる",
+          "category": "観光地",
+          "description": "大型望遠鏡を備えた道北の天文台。星空観察や天文学の展示を楽しめる。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "名寄駅から車・路線バスで約10分",
+          "accessMode": "路線バス",
+          "accessMinutes": 15,
+          "accessCost": 0,
+          "openingTime": "13:00",
+          "closingTime": "21:30",
+          "openingHours": "日中・夜間開館（曜日・季節で異なる）",
+          "seasonNote": "開館日・観望時間は公式カレンダーで要確認。"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-nayoro-sta-fallback",
@@ -8628,7 +8660,25 @@
       "nodeId": "noheji-sta",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-noheji-tokoyo-lantern",
+          "name": "野辺地常夜燈公園",
+          "category": "観光地",
+          "description": "江戸時代に北前船の寄港地として栄えた野辺地湊の歴史を伝える常夜燈が残る海辺の史跡。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "野辺地駅から徒歩約15分",
+          "accessMode": "徒歩",
+          "accessMinutes": 15,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "終日散策可"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-noheji-sta-fallback",
@@ -43101,7 +43151,25 @@
       "nodeId": "rail-1120914",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-tono-story-museum",
+          "name": "とおの物語の館",
+          "category": "観光地",
+          "description": "遠野の昔話や民話文化を映像・展示で紹介する文化施設。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "遠野駅から徒歩約10分",
+          "accessMode": "徒歩",
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "9:00〜17:00（休館日あり）"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1120914-fallback",
@@ -43195,7 +43263,32 @@
       "nodeId": "rail-1123135",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-funaoka-castle-sakura",
+          "name": "船岡城址公園の桜",
+          "category": "観光地",
+          "description": "白石川堤一目千本桜とともに知られる桜の名所。山頂付近から桜並木と蔵王連峰を望める。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "船岡駅から徒歩約15分",
+          "accessMode": "徒歩",
+          "accessMinutes": 15,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "終日散策可",
+          "availableSeasons": [
+            "spring"
+          ],
+          "availableMonths": [
+            4
+          ],
+          "seasonNote": "桜の見頃は例年4月上旬〜中旬。開花状況は年により変動。"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1123135-fallback",
@@ -43402,7 +43495,32 @@
       "nodeId": "rail-1121450",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-honjo-park-sakura",
+          "name": "本荘公園の桜",
+          "category": "観光地",
+          "description": "本荘城跡を整備した公園。春には園内の桜が咲き、城跡と花見を楽しめる。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "羽後本荘駅から徒歩約15分",
+          "accessMode": "徒歩",
+          "accessMinutes": 15,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "終日散策可",
+          "availableSeasons": [
+            "spring"
+          ],
+          "availableMonths": [
+            4
+          ],
+          "seasonNote": "桜の見頃は例年4月中旬ごろ。開花状況は年により変動。"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1121450-fallback",
@@ -43739,7 +43857,25 @@
       "nodeId": "rail-1122728",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-tadami-beech-center",
+          "name": "ただみ・ブナと川のミュージアム",
+          "category": "観光地",
+          "description": "只見のブナ林や雪国の自然、生態系を紹介する展示施設。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "只見駅から徒歩約10分",
+          "accessMode": "徒歩",
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "9:00〜17:00（休館日あり）"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1122728-fallback",
@@ -44134,7 +44270,25 @@
       "nodeId": "rail-1141636",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-jinzu-gorge",
+          "name": "神通峡",
+          "category": "観光地",
+          "description": "神通川が山間を刻む渓谷景観。季節ごとの山並みと川の流れを楽しめる。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "猪谷駅周辺から車・路線バス",
+          "accessMode": "周辺交通",
+          "accessMinutes": 25,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "終日散策可"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1141636-fallback",
@@ -44359,7 +44513,25 @@
       "nodeId": "rail-9942520",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-sugisawa-sugi",
+          "name": "杉沢の沢スギ",
+          "category": "観光地",
+          "description": "湧水地に広がる天然のスギ林。平地に残る貴重な自然環境を遊歩道から観察できる。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "入善駅から車・路線バスで約10分",
+          "accessMode": "周辺交通",
+          "accessMinutes": 15,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "終日散策可"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-9942520-fallback",
@@ -45184,7 +45356,54 @@
       "nodeId": "rail-1141131",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-kiso-fukushima-checkpoint",
+          "name": "福島関所資料館・木曽福島宿",
+          "category": "観光地",
+          "description": "中山道の関所跡と宿場町の歴史を伝える資料館・町並み。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "木曽福島駅から徒歩約15分",
+          "accessMode": "徒歩",
+          "accessMinutes": 15,
+          "accessCost": 0,
+          "openingTime": "08:30",
+          "closingTime": "17:00",
+          "openingHours": "8:30〜17:00（季節・休館日あり）"
+        },
+        {
+          "id": "attr-kiso-fukushima-ski",
+          "name": "木曽福島スキー場",
+          "category": "娯楽",
+          "description": "御嶽山を望む木曽エリアのスキー場。冬季にスキー・スノーボードを楽しめる。",
+          "duration": 180,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "木曽福島駅から路線バス・車で約25分",
+          "accessMode": "路線バス",
+          "accessMinutes": 30,
+          "accessCost": 0,
+          "openingTime": "08:30",
+          "closingTime": "16:30",
+          "openingHours": "日中営業（運行リフト・営業時間は日ごとに変動）",
+          "availableSeasons": [
+            "winter"
+          ],
+          "availableMonths": [
+            12,
+            1,
+            2,
+            3
+          ],
+          "seasonNote": "営業期間・リフト運行は積雪や天候で変動。",
+          "seasonalOpeningLabel": "例年12月〜翌3月（積雪状況により変動）",
+          "facilityType": "ski-resort"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1141131-fallback",
@@ -45278,7 +45497,25 @@
       "nodeId": "rail-1141115",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-mizunami-fossil-museum",
+          "name": "瑞浪市化石博物館",
+          "category": "観光地",
+          "description": "瑞浪周辺で発見された化石や地層を展示する自然史博物館。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "瑞浪駅から徒歩約20分",
+          "accessMode": "徒歩",
+          "accessMinutes": 20,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "9:00〜17:00（休館日あり）"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1141115-75",
@@ -45466,7 +45703,25 @@
       "nodeId": "rail-1150221",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-anjo-denpark",
+          "name": "安城産業文化公園デンパーク",
+          "category": "観光地",
+          "description": "花壇や温室、農業体験施設が集まる花と緑のテーマパーク。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "安城駅から路線バスで約25分",
+          "accessMode": "路線バス",
+          "accessMinutes": 30,
+          "accessCost": 0,
+          "openingTime": "09:30",
+          "closingTime": "17:00",
+          "openingHours": "9:30〜17:00（季節・休園日あり）"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1150221-fallback",
@@ -46252,7 +46507,25 @@
       "nodeId": "rail-1161514",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-fukuchiyama-castle",
+          "name": "福知山城",
+          "category": "観光地",
+          "description": "明智光秀が築いた城を復元した天守と城郭資料を見学できる。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "福知山駅から徒歩約15分",
+          "accessMode": "徒歩",
+          "accessMinutes": 15,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "9:00〜17:00（最終入館16:30・休館日あり）"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1161514-93",
@@ -46346,7 +46619,35 @@
       "nodeId": "rail-1160119",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-yamashina-canal",
+          "name": "山科疏水",
+          "category": "観光地",
+          "description": "琵琶湖疏水沿いの散策路。春は桜、秋は紅葉が水辺を彩る。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "山科駅から徒歩約10分",
+          "accessMode": "徒歩",
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "終日散策可",
+          "availableSeasons": [
+            "spring",
+            "autumn"
+          ],
+          "availableMonths": [
+            3,
+            4,
+            11
+          ],
+          "seasonNote": "桜は例年3月下旬〜4月、紅葉は例年11月ごろ。"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1160119-fallback",
@@ -47215,7 +47516,25 @@
       "nodeId": "rail-1161630",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-gosho-aoyama-museum",
+          "name": "青山剛昌ふるさと館",
+          "category": "観光地",
+          "description": "『名探偵コナン』の作者・青山剛昌の作品や創作資料を紹介する記念館。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "由良駅から徒歩約20分",
+          "accessMode": "徒歩",
+          "accessMinutes": 20,
+          "accessCost": 0,
+          "openingTime": "09:30",
+          "closingTime": "17:30",
+          "openingHours": "9:30〜17:30（最終入館17:00）"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1161630-fallback",
@@ -47428,7 +47747,31 @@
       "nodeId": "rail-1170108",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-tamatsukuri-onsen-town",
+          "name": "玉造温泉街",
+          "category": "観光地",
+          "description": "玉湯川沿いに旅館や足湯、神社が並ぶ温泉街。温泉地の町並みを散策できる。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "玉造温泉駅から路線バスで約5分",
+          "accessMode": "路線バス",
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "終日散策可",
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ]
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1170108-fallback",
@@ -47522,7 +47865,25 @@
       "nodeId": "rail-1170121",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-iwami-ginzan-omori",
+          "name": "石見銀山・大森の町並み",
+          "category": "観光地",
+          "description": "世界遺産・石見銀山の歴史を伝える鉱山遺跡と保存された町並み。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "大田市駅から路線バスで約30分",
+          "accessMode": "路線バス",
+          "accessMinutes": 35,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "町並み散策は終日可。各施設は営業時間・休館日あり。"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1170121-fallback",
@@ -47616,7 +47977,25 @@
       "nodeId": "rail-1161011",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-kasaoka-kabutogani",
+          "name": "笠岡市立カブトガニ博物館",
+          "category": "観光地",
+          "description": "生きたカブトガニの展示や化石資料を通じて、瀬戸内の自然を学べる博物館。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "笠岡駅から路線バスで約20分",
+          "accessMode": "路線バス",
+          "accessMinutes": 25,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "9:00〜17:00（休館日あり）"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1161011-fallback",
@@ -47710,7 +48089,25 @@
       "nodeId": "rail-1163425",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-ikura-cave",
+          "name": "井倉洞",
+          "category": "観光地",
+          "description": "高梁川沿いの石灰岩地帯に広がる鍾乳洞。洞内の滝や鍾乳石を見学できる。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "新見駅から路線バスで約25分",
+          "accessMode": "路線バス",
+          "accessMinutes": 30,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "9:00〜17:00（季節で変動）"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1163425-fallback",
@@ -48925,7 +49322,34 @@
       "nodeId": "rail-1180214",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-tsuda-beach",
+          "name": "津田の松原海水浴場",
+          "category": "観光地",
+          "description": "白砂の浜と松林が続く瀬戸内海沿岸の海水浴場。夏季に海水浴を楽しめる。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "讃岐津田駅から徒歩約10分",
+          "accessMode": "徒歩",
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "終日散策可",
+          "availableSeasons": [
+            "summer"
+          ],
+          "availableMonths": [
+            7,
+            8
+          ],
+          "seasonNote": "海水浴場の開設期間・遊泳可能日は年度ごとに要確認。",
+          "seasonalOpeningLabel": "例年7月〜8月（開設期間のみ遊泳可）"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1180214-fallback",
@@ -49019,7 +49443,25 @@
       "nodeId": "rail-1180624",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-kawanoe-castle",
+          "name": "川之江城",
+          "category": "観光地",
+          "description": "川之江の市街地と瀬戸内海を望む城山に建つ城。城郭の歴史を紹介する展示もある。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "川之江駅から徒歩約20分",
+          "accessMode": "徒歩",
+          "accessMinutes": 20,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "終日散策可"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1180624-fallback",
@@ -49113,7 +49555,25 @@
       "nodeId": "rail-1180633",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-saijo-railway-history",
+          "name": "鉄道歴史パーク in SAIJO",
+          "category": "観光地",
+          "description": "四国の鉄道の歴史を紹介する博物館群。新幹線車両や鉄道資料を見学できる。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "伊予西条駅前",
+          "accessMode": "徒歩",
+          "accessMinutes": 3,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "9:00〜17:00（休館日あり）"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1180633-fallback",
@@ -49207,7 +49667,25 @@
       "nodeId": "rail-1180156",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-kure-taisho-market",
+          "name": "久礼大正町市場",
+          "category": "観光地",
+          "description": "カツオの一本釣りで知られる中土佐町の市場。地元の魚や食文化、港町の雰囲気を楽しめる。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "土佐久礼駅から徒歩約5分",
+          "accessMode": "徒歩",
+          "accessMinutes": 5,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "店舗により異なる。市場は日中が中心。"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1180156-fallback",
@@ -50047,7 +50525,25 @@
       "nodeId": "rail-1190516",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-hizen-hamashuku",
+          "name": "肥前浜宿・酒蔵通りの歴史的町並み",
+          "category": "観光地",
+          "description": "白壁の町家や伝統的な建物が残る旧宿場町。歴史的建築と町並みを散策できる。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "肥前浜駅から徒歩約5分",
+          "accessMode": "徒歩",
+          "accessMinutes": 5,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "終日散策可"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1190516-fallback",
@@ -50235,7 +50731,25 @@
       "nodeId": "rail-101204",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-isahaya-megane-bridge",
+          "name": "諫早公園・眼鏡橋",
+          "category": "観光地",
+          "description": "諫早公園内に移築された石造りの眼鏡橋。市街地に残る歴史的景観を楽しめる。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "諫早駅から徒歩約20分",
+          "accessMode": "徒歩",
+          "accessMinutes": 20,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "終日散策可"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-101204-fallback",
@@ -50329,7 +50843,25 @@
       "nodeId": "rail-1191810",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-mikawachi-porcelain-museum",
+          "name": "三川内焼伝統産業会館",
+          "category": "観光地",
+          "description": "佐世保の伝統工芸・三川内焼の歴史や作品を展示する施設。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "三河内駅から徒歩約10分",
+          "accessMode": "徒歩",
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "openingTime": "09:00",
+          "closingTime": "17:00",
+          "openingHours": "9:00〜17:00（休館日あり）"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1191810-fallback",
@@ -50799,7 +51331,25 @@
       "nodeId": "rail-1190349",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-yatsushiro-castle",
+          "name": "八代城跡・八代宮",
+          "category": "観光地",
+          "description": "石垣や堀が残る八代城跡と、城内に鎮座する八代宮を巡る史跡。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "八代駅から路線バスで約10分",
+          "accessMode": "路線バス",
+          "accessMinutes": 15,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "終日散策可"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1190349-fallback",
@@ -51480,7 +52030,25 @@
       "nodeId": "rail-1190657",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-bungo-futamigaura",
+          "name": "豊後二見ヶ浦",
+          "category": "観光地",
+          "description": "夫婦岩を大しめ縄で結んだ海岸景勝地。日の出の名所として知られる。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "浅海井駅から徒歩約20分",
+          "accessMode": "徒歩",
+          "accessMinutes": 20,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "終日散策可"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1190657-fallback",
@@ -51762,7 +52330,40 @@
       "nodeId": "rail-1190723",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-takanabe-wetland",
+          "name": "高鍋湿原",
+          "category": "観光地",
+          "description": "水辺の植物やトンボなどの生き物を観察できる自然湿原。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "高鍋駅から車・路線バスで約10分",
+          "accessMode": "周辺交通",
+          "accessMinutes": 15,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "終日散策可",
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "autumn"
+          ],
+          "availableMonths": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "seasonNote": "開園期間は春〜秋。年度ごとの開園日を確認。"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1190723-fallback",
@@ -52161,7 +52762,25 @@
       "nodeId": "rail-1150818",
       "areaType": "urban",
       "targetCount": 10,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-seki-juku",
+          "name": "関宿",
+          "category": "観光地",
+          "description": "東海道五十三次の宿場町。江戸時代の町家や格子戸が残る町並みを散策できる。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "亀山駅から路線バスで約10分",
+          "accessMode": "路線バス",
+          "accessMinutes": 15,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "終日散策可"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1150818-fallback",
@@ -52614,7 +53233,25 @@
       "nodeId": "rail-1151034",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-kumano-onigajo",
+          "name": "鬼ヶ城",
+          "category": "観光地",
+          "description": "熊野灘に面した奇岩や海食洞が続く海岸景勝地。遊歩道から独特の岩壁を望める。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "熊野市駅から路線バス・徒歩で約15分",
+          "accessMode": "路線バス",
+          "accessMinutes": 20,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "終日散策可"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1151034-fallback",
@@ -52921,7 +53558,25 @@
       "nodeId": "rail-1160708",
       "areaType": "urban",
       "targetCount": 10,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-daruma-ji",
+          "name": "達磨寺",
+          "category": "観光地",
+          "description": "聖徳太子ゆかりの伝承が残る寺院。達磨大師にまつわる歴史を伝える。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "王寺駅から徒歩約15分",
+          "accessMode": "徒歩",
+          "accessMinutes": 15,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "終日散策可"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1160708-fallback",
@@ -53573,7 +54228,25 @@
       "nodeId": "rail-3100201",
       "areaType": "urban",
       "targetCount": 10,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-heijo-palace",
+          "name": "平城宮跡歴史公園",
+          "category": "観光地",
+          "description": "奈良時代の平城宮跡を保存・整備した広大な歴史公園。復原建物や資料展示を見学できる。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "大和西大寺駅から徒歩約20分",
+          "accessMode": "徒歩",
+          "accessMinutes": 20,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "終日散策可"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-3100201-fallback",
@@ -53960,7 +54633,25 @@
       "nodeId": "rail-1163938",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-dojoji-temple",
+          "name": "道成寺",
+          "category": "観光地",
+          "description": "安珍・清姫伝説で知られる古刹。縁起堂や寺宝の文化財を見学できる。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "御坊駅から路線バスで約10分",
+          "accessMode": "路線バス",
+          "accessMinutes": 15,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "終日散策可"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1163938-fallback",
@@ -54054,7 +54745,25 @@
       "nodeId": "rail-1163929",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-tokei-shrine",
+          "name": "闘雞神社",
+          "category": "観光地",
+          "description": "熊野詣と源平合戦にゆかりのある田辺市の古社。境内に歴史的な社殿が残る。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "紀伊田辺駅から徒歩約5分",
+          "accessMode": "徒歩",
+          "accessMinutes": 5,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "終日散策可"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1163929-fallback",
@@ -54686,7 +55395,34 @@
       "nodeId": "rail-1142205",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-wakamiya-beach",
+          "name": "若宮海水浴場",
+          "category": "観光地",
+          "description": "高浜の海水浴場発祥の地。砂浜と若狭湾の景色を楽しめる夏季限定の海水浴スポット。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "若狭高浜駅から徒歩約10分",
+          "accessMode": "徒歩",
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "終日散策可",
+          "availableSeasons": [
+            "summer"
+          ],
+          "availableMonths": [
+            7,
+            8
+          ],
+          "seasonNote": "2026年の海水浴場開設は7月11日〜8月23日。年度により変わる。",
+          "seasonalOpeningLabel": "例年7月中旬〜8月下旬（開設期間のみ海水浴可）"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1142205-fallback",
@@ -61072,7 +61808,25 @@
       "nodeId": "rail-1123171",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-komagata-jinja",
+          "name": "駒形神社",
+          "category": "観光地",
+          "description": "奥州市水沢の歴史ある神社。陸奥国一宮として知られ、境内を参拝できる。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "水沢駅から徒歩約15分",
+          "accessMode": "徒歩",
+          "accessMinutes": 15,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "終日散策可"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1123171-fallback",
@@ -61260,7 +62014,32 @@
       "nodeId": "rail-1131150",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [],
+      "attractions": [
+        {
+          "id": "attr-tatsuno-firefly-park",
+          "name": "ほたる童謡公園",
+          "category": "観光地",
+          "description": "天竜川沿いに整備されたホタル観賞地。初夏の限られた時期にゲンジボタルが飛び交う。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "辰野駅から徒歩約15分",
+          "accessMode": "徒歩",
+          "accessMinutes": 15,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "終日散策可",
+          "availableSeasons": [
+            "summer"
+          ],
+          "availableMonths": [
+            6
+          ],
+          "seasonNote": "ホタルの見頃は例年6月中旬〜下旬。発生状況は天候により変動。"
+        }
+      ],
       "restaurants": [
         {
           "id": "food-local-rail-1131150-fallback",
@@ -68563,6 +69342,37 @@
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
           "priceClass": "rural"
+        },
+        {
+          "id": "attr-nozawa-ski-resort",
+          "name": "野沢温泉スキー場",
+          "category": "娯楽",
+          "description": "毛無山の斜面に広がる大規模なスキー場。多彩なコースと温泉街を組み合わせて楽しめる。",
+          "duration": 180,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "戸狩野沢温泉駅から路線バスで約20分",
+          "accessMode": "路線バス",
+          "accessMinutes": 25,
+          "accessCost": 0,
+          "openingTime": "08:30",
+          "closingTime": "16:30",
+          "openingHours": "日中営業（運行リフト・営業時間は日ごとに変動）",
+          "availableSeasons": [
+            "winter"
+          ],
+          "availableMonths": [
+            12,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "seasonNote": "営業期間・リフト運行は積雪や天候で変動。",
+          "seasonalOpeningLabel": "例年11月下旬〜翌5月上旬（積雪状況により変動）",
+          "facilityType": "ski-resort"
         }
       ],
       "restaurants": [
