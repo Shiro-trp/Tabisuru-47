@@ -45402,6 +45402,31 @@
           "seasonNote": "営業期間・リフト運行は積雪や天候で変動。",
           "seasonalOpeningLabel": "例年12月〜翌3月（積雪状況により変動）",
           "facilityType": "ski-resort"
+        },
+        {
+          "id": "attr-kiso-fukushima-autumn-leaves",
+          "name": "中山道 福島宿の紅葉",
+          "category": "観光地",
+          "description": "中山道の宿場町・福島宿。秋は周囲の山や木々が色づき、歴史ある町並みと紅葉を一緒に楽しめる。",
+          "duration": 75,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "access": "木曽福島駅から徒歩約10分",
+          "accessMode": "徒歩",
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "町並み散策は終日可。各施設は営業時間・休館日あり。",
+          "availableSeasons": [
+            "autumn"
+          ],
+          "availableMonths": [
+            10,
+            11
+          ],
+          "seasonNote": "紅葉は例年10月下旬〜11月中旬。色づきは天候・標高により変動。"
         }
       ],
       "restaurants": [
