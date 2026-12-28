@@ -69367,37 +69367,6 @@
           "closingTime": "18:00",
           "openingHours": "09:00〜18:00",
           "priceClass": "rural"
-        },
-        {
-          "id": "attr-nozawa-ski-resort",
-          "name": "野沢温泉スキー場",
-          "category": "娯楽",
-          "description": "毛無山の斜面に広がる大規模なスキー場。多彩なコースと温泉街を組み合わせて楽しめる。",
-          "duration": 180,
-          "cost": 0,
-          "source": "curated",
-          "missionEligible": true,
-          "access": "戸狩野沢温泉駅から路線バスで約20分",
-          "accessMode": "路線バス",
-          "accessMinutes": 25,
-          "accessCost": 0,
-          "openingTime": "08:30",
-          "closingTime": "16:30",
-          "openingHours": "日中営業（運行リフト・営業時間は日ごとに変動）",
-          "availableSeasons": [
-            "winter"
-          ],
-          "availableMonths": [
-            12,
-            1,
-            2,
-            3,
-            4,
-            5
-          ],
-          "seasonNote": "営業期間・リフト運行は積雪や天候で変動。",
-          "seasonalOpeningLabel": "例年11月下旬〜翌5月上旬（積雪状況により変動）",
-          "facilityType": "ski-resort"
         }
       ],
       "restaurants": [
