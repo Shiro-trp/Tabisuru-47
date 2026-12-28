@@ -4760,7 +4760,8 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
   serviceSegments.forEach(segment=>(sharingIndex.routesBySegment.get(segment)||[]).forEach(id=>overlappingRoutes.add(id)));
   // Preserve the original candidate order: selected weather routes first, then timetable route order.
   const candidateRouteIds=[...daily.selected,...sharingIndex.routeOrder].filter((id,index,list)=>id!==routeKey&&overlappingRoutes.has(id)&&list.indexOf(id)===index);
-  for(const affectedRouteId of candidateRouteIds){
+  for(const affectedRouteId of candidateRouteIds.slice(0,4)){
+   if(visited.size>=4)break;
    if(visited.has(affectedRouteId))continue;
    const affectedService=sharingIndex.serviceByRoute.get(affectedRouteId);
    if(!affectedService)continue;
