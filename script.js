@@ -4630,7 +4630,7 @@ function getRailPhysicalPathForService(service){
    candidates.push({path:path.slice(indices[0],indices.at(-1)+1),exactEndpoints,span:indices.at(-1)-indices[0]});
   }
  }
- candidates.sort((a,b)=>Number(b.exactEndpoints)-Number(a.exactEndpoints)||(a.exactEndpoints?b.path.length-a.path.length:a.span-b.span));
+ candidates.sort((a,b)=>b.path.length-a.path.length||Number(b.exactEndpoints)-Number(a.exactEndpoints)||a.span-b.span);
  const ownRoute=getTransportRouteById(service.routeId);
  let result=candidates[0]?.path||ownRoute?.stops||stops;
  if(result[0]!==stops[0]&&result.at(-1)===stops[0])result=result.slice().reverse();
