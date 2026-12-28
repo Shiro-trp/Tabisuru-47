@@ -212,7 +212,7 @@ async function runSession(browser, config) {
     });
 
     if (config.id === "mobile-a") {
-      await step("全国600拠点の背景割当とご当地ランドマーク", async () => {
+      await step("全国拠点の背景割当とご当地ランドマーク", async () => {
         const audit = await page.evaluate(async () => {
           await Promise.all([loadHubCoverageIndex(), loadHubIllustrationManifest(), transportNodesReady]);
           const entries = Array.from(hubCoverageIndex.values());
@@ -308,6 +308,7 @@ async function runSession(browser, config) {
           });
           return {
             hubCount: entries.length,
+            expectedHubCount: transportNodes.length,
             uniqueArtFamilies: families.size,
             missingNodes,
             missingScenes,
@@ -325,7 +326,7 @@ async function runSession(browser, config) {
           };
         });
         sessionReport.backgroundAudit = audit;
-        if (audit.hubCount !== 600 || audit.missingNodes.length || audit.missingScenes.length ||
+        if (audit.hubCount !== audit.expectedHubCount || audit.missingNodes.length || audit.missingScenes.length ||
             audit.familyMismatches.length || audit.missingLandmarkMappings.length ||
             audit.missingLandmarkArtwork.length || audit.missingAssets.length || audit.ruralVariantCount < 4 ||
             audit.incorrectRiverHighlights.length || audit.incorrectTokyoLandmarks.length || audit.clippedLandmarkLayers.length ||

@@ -1,6 +1,6 @@
 {
-  "version": 66,
-  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。 離島フェリーターミナルへの接続バスおよび宮古〜多良間航路を追加。 広島・福岡ハブ空港を中心に航空便を整理し、快速エアポート・鳴門方面直通列車・神戸〜鳴門高速バス・小豆島フェリーを追加。 快速エアポート・鳴門線直通・神戸三宮〜高速鳴門バス・小豆島土庄港フェリーの停車駅を実際の接続に合わせて修正。 成田線・成田エクスプレスと成田空港ハブ発着の国内線を追加。 成田エクスプレスの新宿・横浜方面直通系統を追加し、旧重複アクセス経路を整理。 列車種別を普通・快速・新快速・快速エアポート・特急・寝台特急・新幹線に整理し、区間運転は普通列車として統合。サンライズ瀬戸・出雲を唯一の夜行列車として追加。 新幹線は各駅・準速達・速達の3タイプに分類し、路線・区間別の運行間隔と停車パターンを設定。東海道・山陽新幹線は新大阪を境に区間別本数を管理。 同一区間の列車種別は発車オフセットを設定し、同時刻への集中を抑制。 秋田・山形・北海道・西九州新幹線にも種別と運行サービスを追加。 山陽新幹線の各駅タイプは新大阪〜博多間で60分間隔を基本とする。 小笠原・対馬・種子島・松山〜呉・八幡浜〜別府と新日本海フェリー主要航路を追加。長距離船はtravelMinutesByLegとstopoverMinutesで所要時間・寄港時間を管理。 種子島フェリーはプリンセスわかさの鹿児島08:40発・西之表12:10着／西之表13:45発・鹿児島17:25着を採用。 沖縄本島から安座真港・本部港へのアクセスバスを追加。 小浜線の運行区間を東舞鶴駅まで延長。 東舞鶴駅〜西舞鶴駅の市内連絡バスを追加し、舞鶴港方面への接続を補完。 全国の同一路線・同一始発駅で行先が分かれる列車は、原則として短距離3本＋長距離直通1本の4本サイクルに統一。 東京・大宮・高崎・福島・盛岡の新幹線ホームを駅別に再編。はやぶさ＋こまち、やまびこ＋つばさの併結運転を発車案内に反映。 在来線普通列車は都市圏外の県境を基本的に運転区間の境界として分割。サンライズ・成田エクスプレスの連結表示を追加。 飯山線の戸狩野沢温泉駅・飯山駅の順序を修正し、宮古〜多良間航路の復路方向属性を補正。 鹿児島〜名瀬〜那覇の上下便を追加し、名瀬港での接続時刻を実ダイヤに合わせて設定。 岩切駅・利府駅の整理に合わせて利府支線サービスを削除し、仙石東北ラインの停車拠点を簡略化。 東京圏の在来線運転間隔を都市階層に合わせて再編。都心〜近郊は10〜15分、近郊〜地方都市は30分、郊外区間は60分を基本とし、東北本線・東海道本線は東京〜大宮／横浜とその先を区間分割。 東海道本線は東京〜横浜を10分間隔、横浜〜熱海を30分間隔とする区間分割を追加。常磐線の復路も取手〜北千住を接続する停車順に修正。 未登録拠点の湯河原駅を停車駅配列から除外し、区間列車の名称を実際の停車区間に合わせて修正。 全国の在来線普通・快速系サービスの未設定運転間隔243件を補完。都市圏は5〜30分、地方幹線は30〜60分、ローカル線は60〜240分を基本に地域階層別で設定。 都市圏接続の往復間隔を再点検し、関西空港アクセス・中央線郊外区間・常磐線県境区間の不自然な本数差を補正。 路線別の発車時刻オフセット基準を各方向の最短運転間隔に統一し、都市圏・地方幹線・ローカル線で列車パターンが不自然に離れる問題を抑制。新幹線の区間別設定は維持。 ver.0.5.1：幹線の普通・快速列車は原則120分以内、ローカル線は240分以内に運行間隔を補正。飯山線の復路も飯山駅で分割し、往路と同じ接続拠点に統一。新幹線の路線別運行間隔を上越30分・東北15分・北陸20分・東海道10分・山陽15分・九州20分・西九州60分・北海道60分に整理。北海道新幹線（新青森〜新函館北斗）と函館本線の新函館北斗駅接続は既存登録を確認し維持。大阪環状線を全周19拠点で構成し、大和路快速・関空快速・紀州路快速の直通経路を追加。湖西線経由の敦賀発新快速（大阪・京都・米原・三宮・姫路）と北陸本線普通列車を追加し、JR京都線普通列車に新大阪を反映。 九州主要幹線の重複普通列車データを削除し、既存の運行間隔を維持。 屋久島航路の重複登録を解消し、鹿児島空港から羽田・那覇への直行便を追加。 全国点検：停車駅・方向・種別が完全一致する重複普通列車14件を整理し、既存の運行間隔設定を維持。 奄美大島フェリーの表示名を鹿児島・名瀬・那覇の接続が分かる名称に整理。鹿児島〜名瀬は毎日18:00発・所要約11時間、名瀬〜鹿児島は毎日21:20発・所要約11時間10分のゲーム内ダイヤ。 ver.0.7.3：信越本線の新潟〜新津・新潟〜長岡・長岡〜直江津を区間運転化し、長岡〜直江津は上下各60分間隔。新潟〜五泉の磐越西線直通列車を上下各120分間隔で設定。 往復運行間隔の整合と横須賀〜逗子〜鎌倉〜横浜〜東京〜千葉直通を反映（v0.8.2）。 札幌〜旭川の函館本線に普通列車の上下サービスを追加し、大和路快速の重複停車を解消。 山手線浜松町延伸、東海道線東京〜横浜直通化、上野東京ライン・湘南新宿ライン直通ダイヤ追加（v0.9.2）。 中央東線の相模湖行きを高尾行きに整理、特急かいじ・川越線埼京線直通・常磐線水戸行き・しなの鉄道線等のダイヤ追加（v0.9.3）。 横浜線と新富士〜富士連絡バスを追加。東海道新幹線東京発の発車間隔を整理し、時刻重複を抑制（v0.9.4）。 東北・上越・北陸・東海道・九州・西九州新幹線の停車パターンを調整し、各系統の中間駅への停車を拡充（v0.9.5）。 東海道・山陽新幹線上り便の新横浜・品川の停車順を修正。 中央線東京〜大月の運転系統を再編。東京発は大月60分・高尾30分・八王子30分・新宿60分間隔、八王子発の高尾・大月方面区間列車を追加。 特急しらゆき（新潟〜上越妙高）と特急スーパーつがる（青森〜秋田）を新設。 東京〜新宿の旧15分間隔サービスを整理し、新宿行きは毎時1本に統一。 v1.1.1：磐越西線の会津若松駅発・郡山駅行（猪苗代駅経由）の普通列車を追加。 v1.1.3：在来線の始発時刻を5:00〜6:30に統一し、終電の下限を21:30へ調整。会津若松駅の磐越西線は新津方面・郡山方面でホームを分離。 往路・復路の行き先パターンを全路線で照合し、不足する逆方向サービスを補完（環状運転を除く）。 東北・北海道新幹線に新函館北斗直通のはやぶさ、少数運転の各駅停車はやて、盛岡以北各駅停車のやまびこを追加。五能線を五所川原〜東能代に延伸、筑肥線を姪浜〜唐津に延伸、唐津線（唐津〜佐賀）を新設。 連結運転する新幹線（はやぶさ＋こまち、やまびこ＋つばさ）は共通区間の発車時刻が一致するよう、運転間隔と時刻位相を統一。分割・併合駅に向けた所要時間差を反映。 ver.1.4.1：飯田線の普通列車を豊橋〜岡谷まで延長し、豊橋〜天竜峡の区間列車を上下各120分間隔・60分位相差で追加。特急伊那路（豊橋〜飯田）の上下系統は維持。飯田線の主要行先を天竜峡・飯田・豊橋・岡谷に拡充。 東北本線・予讃線・日豊本線・磐越西線の一部列車で、停車駅順と運行方向ラベルの不一致を修正。 サンダーバードの路線参照を敦賀〜姫路の湖西線・JR京都線系統へ修正し、停車駅順に合わせて方向ラベルを反転。 室蘭本線の普通列車運行系統に小幌駅を追加。 第2弾拠点整理に伴う停車駅削除・運行経路更新。高知駅〜高知龍馬空港の往復バスを追加。 地方空港の航空路線を再編し、東日本〜関西、西日本〜羽田の基本ルールと釧路・鹿児島の例外を反映。 羽田空港・成田空港間の直行便サービスと時刻表を削除。 高知空港連絡バスを2026年12月時点の運行案内に合わせ、所要約25分・片道1,000円・方向別運行時間帯で設定。",
+  "version": 69,
+  "note": "路線データとは独立したゲーム用運行系統。停車駅はtransport-nodes.jsonの登録拠点を基準に簡略化。実際の時刻・運賃・現行ダイヤを示すものではない。 磐越西線の主要駅区間を補完し、盛岡以北の列車をIGRいわて銀河鉄道・青い森鉄道の別サービスとして登録。 バス・フェリー・航空路線は各ルートに往復サービスを登録。 航空網をハブ＆スポーク型に再編し、LCC運賃区分とフェリー曜日・発着時刻データを追加。 中央本線の重複サービスを整理し、羽越本線・予讃線・紀勢本線・東北本線・東海道山陽本線の区間サービスを各統合路線へ集約。 五島・隠岐・与那国および沖縄離島のフェリー便を追加。 離島フェリーターミナルへの接続バスおよび宮古〜多良間航路を追加。 広島・福岡ハブ空港を中心に航空便を整理し、快速エアポート・鳴門方面直通列車・神戸〜鳴門高速バス・小豆島フェリーを追加。 快速エアポート・鳴門線直通・神戸三宮〜高速鳴門バス・小豆島土庄港フェリーの停車駅を実際の接続に合わせて修正。 成田線・成田エクスプレスと成田空港ハブ発着の国内線を追加。 成田エクスプレスの新宿・横浜方面直通系統を追加し、旧重複アクセス経路を整理。 列車種別を普通・快速・新快速・快速エアポート・特急・寝台特急・新幹線に整理し、区間運転は普通列車として統合。サンライズ瀬戸・出雲を唯一の夜行列車として追加。 新幹線は各駅・準速達・速達の3タイプに分類し、路線・区間別の運行間隔と停車パターンを設定。東海道・山陽新幹線は新大阪を境に区間別本数を管理。 同一区間の列車種別は発車オフセットを設定し、同時刻への集中を抑制。 秋田・山形・北海道・西九州新幹線にも種別と運行サービスを追加。 山陽新幹線の各駅タイプは新大阪〜博多間で60分間隔を基本とする。 小笠原・対馬・種子島・松山〜呉・八幡浜〜別府と新日本海フェリー主要航路を追加。長距離船はtravelMinutesByLegとstopoverMinutesで所要時間・寄港時間を管理。 種子島フェリーはプリンセスわかさの鹿児島08:40発・西之表12:10着／西之表13:45発・鹿児島17:25着を採用。 沖縄本島から安座真港・本部港へのアクセスバスを追加。 小浜線の運行区間を東舞鶴駅まで延長。 東舞鶴駅〜西舞鶴駅の市内連絡バスを追加し、舞鶴港方面への接続を補完。 全国の同一路線・同一始発駅で行先が分かれる列車は、原則として短距離3本＋長距離直通1本の4本サイクルに統一。 東京・大宮・高崎・福島・盛岡の新幹線ホームを駅別に再編。はやぶさ＋こまち、やまびこ＋つばさの併結運転を発車案内に反映。 在来線普通列車は都市圏外の県境を基本的に運転区間の境界として分割。サンライズ・成田エクスプレスの連結表示を追加。 飯山線の戸狩野沢温泉駅・飯山駅の順序を修正し、宮古〜多良間航路の復路方向属性を補正。 鹿児島〜名瀬〜那覇の上下便を追加し、名瀬港での接続時刻を実ダイヤに合わせて設定。 岩切駅・利府駅の整理に合わせて利府支線サービスを削除し、仙石東北ラインの停車拠点を簡略化。 東京圏の在来線運転間隔を都市階層に合わせて再編。都心〜近郊は10〜15分、近郊〜地方都市は30分、郊外区間は60分を基本とし、東北本線・東海道本線は東京〜大宮／横浜とその先を区間分割。 東海道本線は東京〜横浜を10分間隔、横浜〜熱海を30分間隔とする区間分割を追加。常磐線の復路も取手〜北千住を接続する停車順に修正。 未登録拠点の湯河原駅を停車駅配列から除外し、区間列車の名称を実際の停車区間に合わせて修正。 全国の在来線普通・快速系サービスの未設定運転間隔243件を補完。都市圏は5〜30分、地方幹線は30〜60分、ローカル線は60〜240分を基本に地域階層別で設定。 都市圏接続の往復間隔を再点検し、関西空港アクセス・中央線郊外区間・常磐線県境区間の不自然な本数差を補正。 路線別の発車時刻オフセット基準を各方向の最短運転間隔に統一し、都市圏・地方幹線・ローカル線で列車パターンが不自然に離れる問題を抑制。新幹線の区間別設定は維持。 ver.0.5.1：幹線の普通・快速列車は原則120分以内、ローカル線は240分以内に運行間隔を補正。飯山線の復路も飯山駅で分割し、往路と同じ接続拠点に統一。新幹線の路線別運行間隔を上越30分・東北15分・北陸20分・東海道10分・山陽15分・九州20分・西九州60分・北海道60分に整理。北海道新幹線（新青森〜新函館北斗）と函館本線の新函館北斗駅接続は既存登録を確認し維持。大阪環状線を全周19拠点で構成し、大和路快速・関空快速・紀州路快速の直通経路を追加。湖西線経由の敦賀発新快速（大阪・京都・米原・三宮・姫路）と北陸本線普通列車を追加し、JR京都線普通列車に新大阪を反映。 九州主要幹線の重複普通列車データを削除し、既存の運行間隔を維持。 屋久島航路の重複登録を解消し、鹿児島空港から羽田・那覇への直行便を追加。 全国点検：停車駅・方向・種別が完全一致する重複普通列車14件を整理し、既存の運行間隔設定を維持。 奄美大島フェリーの表示名を鹿児島・名瀬・那覇の接続が分かる名称に整理。鹿児島〜名瀬は毎日18:00発・所要約11時間、名瀬〜鹿児島は毎日21:20発・所要約11時間10分のゲーム内ダイヤ。 ver.0.7.3：信越本線の新潟〜新津・新潟〜長岡・長岡〜直江津を区間運転化し、長岡〜直江津は上下各60分間隔。新潟〜五泉の磐越西線直通列車を上下各120分間隔で設定。 往復運行間隔の整合と横須賀〜逗子〜鎌倉〜横浜〜東京〜千葉直通を反映（v0.8.2）。 札幌〜旭川の函館本線に普通列車の上下サービスを追加し、大和路快速の重複停車を解消。 山手線浜松町延伸、東海道線東京〜横浜直通化、上野東京ライン・湘南新宿ライン直通ダイヤ追加（v0.9.2）。 中央東線の相模湖行きを高尾行きに整理、特急かいじ・川越線埼京線直通・常磐線水戸行き・しなの鉄道線等のダイヤ追加（v0.9.3）。 横浜線と新富士〜富士連絡バスを追加。東海道新幹線東京発の発車間隔を整理し、時刻重複を抑制（v0.9.4）。 東北・上越・北陸・東海道・九州・西九州新幹線の停車パターンを調整し、各系統の中間駅への停車を拡充（v0.9.5）。 東海道・山陽新幹線上り便の新横浜・品川の停車順を修正。 中央線東京〜大月の運転系統を再編。東京発は大月60分・高尾30分・八王子30分・新宿60分間隔、八王子発の高尾・大月方面区間列車を追加。 特急しらゆき（新潟〜上越妙高）と特急スーパーつがる（青森〜秋田）を新設。 東京〜新宿の旧15分間隔サービスを整理し、新宿行きは毎時1本に統一。 v1.1.1：磐越西線の会津若松駅発・郡山駅行（猪苗代駅経由）の普通列車を追加。 v1.1.3：在来線の始発時刻を5:00〜6:30に統一し、終電の下限を21:30へ調整。会津若松駅の磐越西線は新津方面・郡山方面でホームを分離。 往路・復路の行き先パターンを全路線で照合し、不足する逆方向サービスを補完（環状運転を除く）。 東北・北海道新幹線に新函館北斗直通のはやぶさ、少数運転の各駅停車はやて、盛岡以北各駅停車のやまびこを追加。五能線を五所川原〜東能代に延伸、筑肥線を姪浜〜唐津に延伸、唐津線（唐津〜佐賀）を新設。 連結運転する新幹線（はやぶさ＋こまち、やまびこ＋つばさ）は共通区間の発車時刻が一致するよう、運転間隔と時刻位相を統一。分割・併合駅に向けた所要時間差を反映。 ver.1.4.1：飯田線の普通列車を豊橋〜岡谷まで延長し、豊橋〜天竜峡の区間列車を上下各120分間隔・60分位相差で追加。特急伊那路（豊橋〜飯田）の上下系統は維持。飯田線の主要行先を天竜峡・飯田・豊橋・岡谷に拡充。 東北本線・予讃線・日豊本線・磐越西線の一部列車で、停車駅順と運行方向ラベルの不一致を修正。 サンダーバードの路線参照を敦賀〜姫路の湖西線・JR京都線系統へ修正し、停車駅順に合わせて方向ラベルを反転。 室蘭本線の普通列車運行系統に小幌駅を追加。 第2弾拠点整理に伴う停車駅削除・運行経路更新。高知駅〜高知龍馬空港の往復バスを追加。 地方空港の航空路線を再編し、東日本〜関西、西日本〜羽田の基本ルールと釧路・鹿児島の例外を反映。 羽田空港・成田空港間の直行便サービスと時刻表を削除。 高知空港連絡バスを2026年12月時点の運行案内に合わせ、所要約25分・片道1,000円・方向別運行時間帯で設定。 バス全156サービスに都市部・地方・空港港湾連絡・遠隔観光路線別の始発／最終時刻を明示。あいの風とやま鉄道線・大糸線は区間別運行間隔を導入し、短区間列車を追加。 あいの風とやま鉄道は魚津〜糸魚川の短区間列車を上下に追加し、北側区間の運行間隔を60分目安に統一。大糸線の南小谷〜糸魚川区間は180分目安とし、松本〜信濃大町の60分運行と差別化。 大糸線の松本発始発5:56・最終23:07、信濃大町発松本方面の始発5:30・最終21:53を反映し、北部区間は別時間帯に設定。",
   "services": [
     {
       "id": "hakushin-out-local",
@@ -6104,7 +6104,9 @@
       "stops": [
         "niigata-sta",
         "niigata-airport"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1320
     },
     {
       "id": "niigata-airport-bus-back",
@@ -6115,7 +6117,9 @@
       "stops": [
         "niigata-airport",
         "niigata-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1320
     },
     {
       "id": "niigata-port-bus-out",
@@ -6126,7 +6130,9 @@
       "stops": [
         "niigata-sta",
         "niigata-port"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "niigata-port-bus-back",
@@ -6137,7 +6143,9 @@
       "stops": [
         "niigata-port",
         "niigata-sta"
-      ]
+      ],
+      "startMinute": 330,
+      "endMinute": 1290
     },
     {
       "id": "naoetsu-port-bus-out",
@@ -6148,7 +6156,9 @@
       "stops": [
         "naoetsu-sta",
         "naoetsu-port"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "naoetsu-port-bus-back",
@@ -6159,7 +6169,9 @@
       "stops": [
         "naoetsu-port",
         "naoetsu-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "ryotsu-sado-bus-out",
@@ -6170,7 +6182,9 @@
       "stops": [
         "ryotsu-port",
         "sado-area"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "ryotsu-sado-bus-back",
@@ -6181,7 +6195,9 @@
       "stops": [
         "sado-area",
         "ryotsu-port"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "ogi-sado-bus-out",
@@ -6192,7 +6208,9 @@
       "stops": [
         "ogi-port",
         "sado-area"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "ogi-sado-bus-back",
@@ -6203,7 +6221,9 @@
       "stops": [
         "sado-area",
         "ogi-port"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "niigata-ryotsu-ferry-out",
@@ -6314,7 +6334,9 @@
       "stops": [
         "furano-sta",
         "shintoku-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1230
     },
     {
       "id": "hokkaido-furano-shintoku-bus-back",
@@ -6325,7 +6347,9 @@
       "stops": [
         "shintoku-sta",
         "furano-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1230
     },
     {
       "id": "hokkaido-kushiro-airport-bus-out",
@@ -6336,7 +6360,9 @@
       "stops": [
         "kushiro-sta",
         "kushiro-airport"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1320
     },
     {
       "id": "hokkaido-kushiro-airport-bus-back",
@@ -6347,7 +6373,9 @@
       "stops": [
         "kushiro-airport",
         "kushiro-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1320
     },
     {
       "id": "hokkaido-soya-misaki-bus-out",
@@ -6358,7 +6386,9 @@
       "stops": [
         "wakkanai-sta",
         "soya-misaki"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "hokkaido-soya-misaki-bus-back",
@@ -6369,7 +6399,9 @@
       "stops": [
         "soya-misaki",
         "wakkanai-sta"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "hokkaido-wakkanai-port-bus-out",
@@ -6380,7 +6412,9 @@
       "stops": [
         "wakkanai-sta",
         "wakkanai-port"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "hokkaido-wakkanai-port-bus-back",
@@ -6391,7 +6425,9 @@
       "stops": [
         "wakkanai-port",
         "wakkanai-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "hokkaido-rishiri-ferry-out",
@@ -6440,7 +6476,9 @@
       "stops": [
         "shiretoko-shari-sta",
         "shiretoko-misaki"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "hokkaido-shiretoko-bus-back",
@@ -6451,7 +6489,9 @@
       "stops": [
         "shiretoko-misaki",
         "shiretoko-shari-sta"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "hokkaido-erimo-bus-out",
@@ -6462,7 +6502,9 @@
       "stops": [
         "mukawa-sta",
         "erimo-misaki"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "hokkaido-erimo-bus-back",
@@ -6473,7 +6515,9 @@
       "stops": [
         "erimo-misaki",
         "mukawa-sta"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "hokkaido-chitose-airport-bus-out",
@@ -6484,7 +6528,9 @@
       "stops": [
         "chitose-sta",
         "new-chitose-airport"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1320
     },
     {
       "id": "hokkaido-chitose-airport-bus-back",
@@ -6495,7 +6541,9 @@
       "stops": [
         "new-chitose-airport",
         "chitose-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1320
     },
     {
       "id": "hokkaido-otaru-port-bus-out",
@@ -6506,7 +6554,9 @@
       "stops": [
         "otaru-sta",
         "otaru-port"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "hokkaido-otaru-port-bus-back",
@@ -6517,7 +6567,9 @@
       "stops": [
         "otaru-port",
         "otaru-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "hokkaido-hakodate-port-bus-out",
@@ -6528,7 +6580,9 @@
       "stops": [
         "hakodate-sta",
         "hakodate-port"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "hokkaido-hakodate-port-bus-back",
@@ -6539,7 +6593,9 @@
       "stops": [
         "hakodate-port",
         "hakodate-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "hokkaido-muroran-port-bus-out",
@@ -6550,7 +6606,9 @@
       "stops": [
         "muroran-sta",
         "muroran-port"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "hokkaido-muroran-port-bus-back",
@@ -6561,7 +6619,9 @@
       "stops": [
         "muroran-port",
         "muroran-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "hokkaido-tomakomai-port-bus-out",
@@ -6572,7 +6632,9 @@
       "stops": [
         "tomakomai-sta",
         "tomakomai-port"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "hokkaido-tomakomai-port-bus-back",
@@ -6583,7 +6645,9 @@
       "stops": [
         "tomakomai-port",
         "tomakomai-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "hokkaido-hakodate-aomori-ferry-out",
@@ -6738,7 +6802,9 @@
       "stops": [
         "aomori-sta",
         "aomori-airport"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1320
     },
     {
       "id": "aomori-airport-bus-back",
@@ -6749,7 +6815,9 @@
       "stops": [
         "aomori-airport",
         "aomori-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1320
     },
     {
       "id": "sendai-port-bus-out",
@@ -6760,7 +6828,9 @@
       "stops": [
         "sendai-sta",
         "sendai-port"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "sendai-port-bus-back",
@@ -6771,7 +6841,9 @@
       "stops": [
         "sendai-port",
         "sendai-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "towada-bus-out",
@@ -6783,7 +6855,9 @@
         "aomori-sta",
         "towada-area",
         "hachinohe-sta"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "towada-bus-back",
@@ -6795,7 +6869,9 @@
         "hachinohe-sta",
         "towada-area",
         "aomori-sta"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "zao-bus-out",
@@ -6806,7 +6882,9 @@
       "stops": [
         "yamagata-sta",
         "zao-area"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "zao-bus-back",
@@ -6817,7 +6895,9 @@
       "stops": [
         "zao-area",
         "yamagata-sta"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "sendai-tomakomai-ferry-out",
@@ -6868,7 +6948,9 @@
       "stops": [
         "aomori-sta",
         "aomori-port"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "aomori-port-bus-back",
@@ -6879,7 +6961,9 @@
       "stops": [
         "aomori-port",
         "aomori-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "hachinohe-port-bus-out",
@@ -6890,7 +6974,9 @@
       "stops": [
         "hachinohe-sta",
         "hachinohe-port"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "hachinohe-port-bus-back",
@@ -6901,7 +6987,9 @@
       "stops": [
         "hachinohe-port",
         "hachinohe-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "akita-port-bus-out",
@@ -6912,7 +7000,9 @@
       "stops": [
         "akita-sta",
         "akita-port"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "akita-port-bus-back",
@@ -6923,7 +7013,9 @@
       "stops": [
         "akita-port",
         "akita-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "nikko-access-out",
@@ -6935,7 +7027,9 @@
         "utsunomiya-sta",
         "nikko-sta",
         "nikko-area"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1230
     },
     {
       "id": "nikko-access-back",
@@ -6947,7 +7041,9 @@
         "nikko-area",
         "nikko-sta",
         "utsunomiya-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1230
     },
     {
       "id": "hakone-access-out",
@@ -6958,7 +7054,9 @@
       "stops": [
         "odawara-sta",
         "hakone-area"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1230
     },
     {
       "id": "hakone-access-back",
@@ -6969,7 +7067,9 @@
       "stops": [
         "hakone-area",
         "odawara-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1230
     },
     {
       "id": "fuji-bus-out",
@@ -6980,7 +7080,9 @@
       "stops": [
         "kofu-sta",
         "fuji-area"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1230
     },
     {
       "id": "fuji-bus-back",
@@ -6991,7 +7093,9 @@
       "stops": [
         "fuji-area",
         "kofu-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1230
     },
     {
       "id": "shirakawa-bus-out",
@@ -7002,7 +7106,9 @@
       "stops": [
         "takayama-sta",
         "shirakawa-area"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "shirakawa-bus-back",
@@ -7013,7 +7119,9 @@
       "stops": [
         "shirakawa-area",
         "takayama-sta"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "kumano-bus-out",
@@ -7024,7 +7132,9 @@
       "stops": [
         "wakayama-sta",
         "kumano-area"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "kumano-bus-back",
@@ -7035,7 +7145,9 @@
       "stops": [
         "kumano-area",
         "wakayama-sta"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "miyajima-ferry-out",
@@ -7096,7 +7208,9 @@
       "stops": [
         "takamatsu-sta",
         "konpira-area"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1230
     },
     {
       "id": "konpira-bus-back",
@@ -7107,7 +7221,9 @@
       "stops": [
         "konpira-area",
         "takamatsu-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1230
     },
     {
       "id": "kagoshima-airport-bus-out",
@@ -7118,7 +7234,9 @@
       "stops": [
         "kagoshima-chuo-sta",
         "kagoshima-airport"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1320
     },
     {
       "id": "kagoshima-airport-bus-back",
@@ -7129,7 +7247,9 @@
       "stops": [
         "kagoshima-airport",
         "kagoshima-chuo-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1320
     },
     {
       "id": "takachiho-bus-out",
@@ -7140,7 +7260,9 @@
       "stops": [
         "aso-sta",
         "takachiho-area"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "takachiho-bus-back",
@@ -7151,7 +7273,9 @@
       "stops": [
         "takachiho-area",
         "aso-sta"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "sakurajima-ferry-out",
@@ -7212,7 +7336,9 @@
       "stops": [
         "naha-kencho-sta",
         "naha-port"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "naha-port-bus-back",
@@ -7223,7 +7349,9 @@
       "stops": [
         "naha-port",
         "naha-kencho-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "okinawa-tour-bus-out",
@@ -7234,7 +7362,9 @@
       "stops": [
         "naha-airport",
         "nago-area"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1320
     },
     {
       "id": "okinawa-tour-bus-back",
@@ -7245,7 +7375,9 @@
       "stops": [
         "nago-area",
         "naha-airport"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1320
     },
     {
       "id": "ishigaki-flight-out",
@@ -7309,7 +7441,9 @@
         "kanazawa-sta",
         "komatsu-sta",
         "komatsu-airport"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1320
     },
     {
       "id": "komatsu-airport-bus-back",
@@ -7321,7 +7455,9 @@
         "komatsu-airport",
         "komatsu-sta",
         "kanazawa-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1320
     },
     {
       "id": "echizen-bus-out",
@@ -7332,7 +7468,9 @@
       "stops": [
         "fukui-sta",
         "echizen-area"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1230
     },
     {
       "id": "echizen-bus-back",
@@ -7343,7 +7481,9 @@
       "stops": [
         "echizen-area",
         "fukui-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1230
     },
     {
       "id": "kusatsu-bus-out",
@@ -7354,7 +7494,9 @@
       "stops": [
         "naganohara-kusatsuguchi-sta",
         "kusatsu-area"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "kusatsu-bus-back",
@@ -7365,7 +7507,9 @@
       "stops": [
         "kusatsu-area",
         "naganohara-kusatsuguchi-sta"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "karuizawa-bus-out",
@@ -7376,7 +7520,9 @@
       "stops": [
         "yokokawa-sta",
         "karuizawa-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1230
     },
     {
       "id": "karuizawa-bus-back",
@@ -7387,7 +7533,9 @@
       "stops": [
         "karuizawa-sta",
         "yokokawa-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1230
     },
     {
       "id": "ginzan-bus-out",
@@ -7398,7 +7546,9 @@
       "stops": [
         "shinjo-sta",
         "ginzan-area"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "ginzan-bus-back",
@@ -7409,7 +7559,9 @@
       "stops": [
         "ginzan-area",
         "shinjo-sta"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "ouchijuku-bus-out",
@@ -7420,7 +7572,9 @@
       "stops": [
         "aizuwakamatsu-sta",
         "ouchijuku-area"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "ouchijuku-bus-back",
@@ -7431,7 +7585,9 @@
       "stops": [
         "ouchijuku-area",
         "aizuwakamatsu-sta"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "kurobe-access-out",
@@ -7442,7 +7598,9 @@
       "stops": [
         "kurobe-unazukionsen-sta",
         "unazuki-onsen-area"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1230
     },
     {
       "id": "kurobe-access-back",
@@ -7453,7 +7611,9 @@
       "stops": [
         "unazuki-onsen-area",
         "kurobe-unazukionsen-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1230
     },
     {
       "id": "shimizu-port-access-out",
@@ -7464,7 +7624,9 @@
       "stops": [
         "shimizu-sta",
         "shimizu-port"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "shimizu-port-access-back",
@@ -7475,7 +7637,9 @@
       "stops": [
         "shimizu-port",
         "shimizu-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "shimizu-toi-ferry-out",
@@ -7536,7 +7700,9 @@
       "stops": [
         "nagoya-sta",
         "nagoya-port"
-      ]
+      ],
+      "startMinute": 330,
+      "endMinute": 1290
     },
     {
       "id": "nagoya-port-access-back",
@@ -7547,7 +7713,9 @@
       "stops": [
         "nagoya-port",
         "nagoya-sta"
-      ]
+      ],
+      "startMinute": 330,
+      "endMinute": 1290
     },
     {
       "id": "nagoya-sendai-tomakomai-ferry-out",
@@ -7600,7 +7768,9 @@
       "stops": [
         "tsuruga-sta",
         "tsuruga-port"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "tsuruga-port-access-back",
@@ -7611,7 +7781,9 @@
       "stops": [
         "tsuruga-port",
         "tsuruga-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "tsuruga-tomakomai-ferry-out",
@@ -7668,7 +7840,9 @@
       "stops": [
         "takaoka-sta",
         "fushiki-toyama-port"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "fushiki-toyama-port-access-back",
@@ -7679,7 +7853,9 @@
       "stops": [
         "fushiki-toyama-port",
         "takaoka-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "kanazawa-port-access-out",
@@ -7690,7 +7866,9 @@
       "stops": [
         "kanazawa-sta",
         "kanazawa-port"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "kanazawa-port-access-back",
@@ -7701,7 +7879,9 @@
       "stops": [
         "kanazawa-port",
         "kanazawa-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "kamikochi-bus-out",
@@ -7712,7 +7892,9 @@
       "stops": [
         "matsumoto-sta",
         "kamikochi-area"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "kamikochi-bus-back",
@@ -7723,7 +7905,9 @@
       "stops": [
         "kamikochi-area",
         "matsumoto-sta"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "togakushi-access-out",
@@ -7734,7 +7918,9 @@
       "stops": [
         "nagano-sta",
         "togakushi-area"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "togakushi-access-back",
@@ -7745,7 +7931,9 @@
       "stops": [
         "togakushi-area",
         "nagano-sta"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "shin-hotaka-access-out",
@@ -7756,7 +7944,9 @@
       "stops": [
         "takayama-sta",
         "shin-hotaka-area"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "shin-hotaka-access-back",
@@ -7767,7 +7957,9 @@
       "stops": [
         "shin-hotaka-area",
         "takayama-sta"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "iwami-ginzan-access-out",
@@ -7778,7 +7970,9 @@
       "stops": [
         "rail-1170124",
         "iwami-ginzan-area"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "iwami-ginzan-access-back",
@@ -7789,7 +7983,9 @@
       "stops": [
         "iwami-ginzan-area",
         "rail-1170124"
-      ]
+      ],
+      "startMinute": 390,
+      "endMinute": 1080
     },
     {
       "id": "yokohama-port-access-out",
@@ -7800,7 +7996,9 @@
       "stops": [
         "yokohama-sta",
         "yokohama-port"
-      ]
+      ],
+      "startMinute": 330,
+      "endMinute": 1290
     },
     {
       "id": "yokohama-port-access-back",
@@ -7811,7 +8009,9 @@
       "stops": [
         "yokohama-port",
         "yokohama-sta"
-      ]
+      ],
+      "startMinute": 330,
+      "endMinute": 1290
     },
     {
       "id": "osaka-port-access-out",
@@ -7822,7 +8022,9 @@
       "stops": [
         "osaka-sta",
         "osaka-port"
-      ]
+      ],
+      "startMinute": 330,
+      "endMinute": 1290
     },
     {
       "id": "osaka-port-access-back",
@@ -7833,7 +8035,9 @@
       "stops": [
         "osaka-port",
         "osaka-sta"
-      ]
+      ],
+      "startMinute": 330,
+      "endMinute": 1290
     },
     {
       "id": "shimonoseki-port-access-out",
@@ -7844,7 +8048,9 @@
       "stops": [
         "shimonoseki-sta",
         "shimonoseki-port"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "shimonoseki-port-access-back",
@@ -7855,7 +8061,9 @@
       "stops": [
         "shimonoseki-port",
         "shimonoseki-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "takamatsu-port-access-out",
@@ -7866,7 +8074,9 @@
       "stops": [
         "takamatsu-sta",
         "takamatsu-port"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "takamatsu-port-access-back",
@@ -7877,7 +8087,9 @@
       "stops": [
         "takamatsu-port",
         "takamatsu-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "hiroshima-airport-bus-out",
@@ -7888,7 +8100,9 @@
       "stops": [
         "hiroshima-sta",
         "hiroshima-airport"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1320
     },
     {
       "id": "hiroshima-airport-bus-back",
@@ -7899,7 +8113,9 @@
       "stops": [
         "hiroshima-airport",
         "hiroshima-sta"
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1320
     },
     {
       "id": "kagoshima-yakushima-ferry-out",
@@ -9076,7 +9292,9 @@
         "minami-otari-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 120
+      "intervalMinutes": 120,
+      "startMinute": 356,
+      "endMinute": 1387
     },
     {
       "id": "oito-east-back-local",
@@ -9091,7 +9309,9 @@
         "matsumoto-sta"
       ],
       "direction": "back",
-      "intervalMinutes": 120
+      "intervalMinutes": 120,
+      "startMinute": 351,
+      "endMinute": 1284
     },
     {
       "id": "oito-west-out-local",
@@ -9103,7 +9323,9 @@
         "itoigawa-sta"
       ],
       "direction": "out",
-      "intervalMinutes": 120
+      "intervalMinutes": 180,
+      "startMinute": 420,
+      "endMinute": 1290
     },
     {
       "id": "oito-west-back-local",
@@ -9115,7 +9337,9 @@
         "minami-otari-sta"
       ],
       "direction": "back",
-      "intervalMinutes": 120
+      "intervalMinutes": 180,
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "chuo-tatsuno-out-local",
@@ -10091,7 +10315,9 @@
         4,
         5,
         6
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "nagasaki-port-access-back",
@@ -10111,7 +10337,9 @@
         4,
         5,
         6
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "sakaiminato-port-access-out",
@@ -10131,7 +10359,9 @@
         4,
         5,
         6
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "sakaiminato-port-access-back",
@@ -10151,7 +10381,9 @@
         4,
         5,
         6
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "ishigaki-port-access-out",
@@ -10171,7 +10403,9 @@
         4,
         5,
         6
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "ishigaki-port-access-back",
@@ -10191,7 +10425,9 @@
         4,
         5,
         6
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "naha-tomari-access-out",
@@ -10211,7 +10447,9 @@
         4,
         5,
         6
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "naha-tomari-access-back",
@@ -10231,7 +10469,9 @@
         4,
         5,
         6
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "miyako-port-access-out",
@@ -10251,7 +10491,9 @@
         4,
         5,
         6
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "miyako-port-access-back",
@@ -10271,7 +10513,9 @@
         4,
         5,
         6
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "miyako-tarama-ferry-out",
@@ -12368,7 +12612,9 @@
         "tonosho-port",
         "shodoshima-area"
       ],
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "shodoshima-island-access-back",
@@ -12380,7 +12626,9 @@
         "shodoshima-area",
         "tonosho-port"
       ],
-      "intervalMinutes": 30
+      "intervalMinutes": 30,
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "narita-express-out",
@@ -13577,7 +13825,9 @@
         "takeshiba-port"
       ],
       "intervalMinutes": 10,
-      "travelMinutes": 7
+      "travelMinutes": 7,
+      "startMinute": 330,
+      "endMinute": 1290
     },
     {
       "id": "hamamatsucho-takeshiba-back",
@@ -13590,7 +13840,9 @@
         "hamamatsucho-sta"
       ],
       "intervalMinutes": 10,
-      "travelMinutes": 7
+      "travelMinutes": 7,
+      "startMinute": 330,
+      "endMinute": 1290
     },
     {
       "id": "fukuchiyama-maizuru-out",
@@ -13603,7 +13855,9 @@
         "nishi-maizuru-sta"
       ],
       "intervalMinutes": 60,
-      "travelMinutes": 45
+      "travelMinutes": 45,
+      "startMinute": 360,
+      "endMinute": 1230
     },
     {
       "id": "fukuchiyama-maizuru-back",
@@ -13616,7 +13870,9 @@
         "rail-1161514"
       ],
       "intervalMinutes": 60,
-      "travelMinutes": 45
+      "travelMinutes": 45,
+      "startMinute": 360,
+      "endMinute": 1230
     },
     {
       "id": "maizuru-port-access-out",
@@ -13629,7 +13885,9 @@
         "maizuru-port"
       ],
       "intervalMinutes": 30,
-      "travelMinutes": 15
+      "travelMinutes": 15,
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "maizuru-port-access-back",
@@ -13642,7 +13900,9 @@
         "nishi-maizuru-sta"
       ],
       "intervalMinutes": 30,
-      "travelMinutes": 15
+      "travelMinutes": 15,
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "matsuyama-port-access-out",
@@ -13655,7 +13915,9 @@
         "matsuyama-kanko-port"
       ],
       "intervalMinutes": 30,
-      "travelMinutes": 25
+      "travelMinutes": 25,
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "matsuyama-port-access-back",
@@ -13668,7 +13930,9 @@
         "matsuyama-sta"
       ],
       "intervalMinutes": 30,
-      "travelMinutes": 25
+      "travelMinutes": 25,
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "kure-port-access-out",
@@ -13681,7 +13945,9 @@
         "kure-port"
       ],
       "intervalMinutes": 20,
-      "travelMinutes": 10
+      "travelMinutes": 10,
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "kure-port-access-back",
@@ -13694,7 +13960,9 @@
         "kure-sta"
       ],
       "intervalMinutes": 20,
-      "travelMinutes": 10
+      "travelMinutes": 10,
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "yawatahama-port-access-out",
@@ -13707,7 +13975,9 @@
         "yawatahama-port"
       ],
       "intervalMinutes": 20,
-      "travelMinutes": 10
+      "travelMinutes": 10,
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "yawatahama-port-access-back",
@@ -13720,7 +13990,9 @@
         "yawatahama-sta"
       ],
       "intervalMinutes": 20,
-      "travelMinutes": 10
+      "travelMinutes": 10,
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "beppu-port-access-out",
@@ -13733,7 +14005,9 @@
         "beppu-port"
       ],
       "intervalMinutes": 20,
-      "travelMinutes": 15
+      "travelMinutes": 15,
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "beppu-port-access-back",
@@ -13746,7 +14020,9 @@
         "beppu-sta"
       ],
       "intervalMinutes": 20,
-      "travelMinutes": 15
+      "travelMinutes": 15,
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "hakata-port-access-out",
@@ -13759,7 +14035,9 @@
         "hakata-port"
       ],
       "intervalMinutes": 20,
-      "travelMinutes": 20
+      "travelMinutes": 20,
+      "startMinute": 330,
+      "endMinute": 1290
     },
     {
       "id": "hakata-port-access-back",
@@ -13772,7 +14050,9 @@
         "hakata-sta"
       ],
       "intervalMinutes": 20,
-      "travelMinutes": 20
+      "travelMinutes": 20,
+      "startMinute": 330,
+      "endMinute": 1290
     },
     {
       "id": "kagoshima-port-access-out",
@@ -13785,7 +14065,9 @@
         "kagoshima-port"
       ],
       "intervalMinutes": 20,
-      "travelMinutes": 15
+      "travelMinutes": 15,
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "kagoshima-port-access-back",
@@ -13798,7 +14080,9 @@
         "kagoshima-chuo-sta"
       ],
       "intervalMinutes": 20,
-      "travelMinutes": 15
+      "travelMinutes": 15,
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "tohoku-mainline-section-05-out",
@@ -13839,7 +14123,9 @@
         "azama-port"
       ],
       "intervalMinutes": 60,
-      "travelMinutes": 60
+      "travelMinutes": 60,
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "naha-azama-bus-back",
@@ -13852,7 +14138,9 @@
         "naha-kencho-sta"
       ],
       "intervalMinutes": 60,
-      "travelMinutes": 60
+      "travelMinutes": 60,
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "nago-motobu-port-bus-out",
@@ -13865,7 +14153,9 @@
         "motobu-port"
       ],
       "intervalMinutes": 30,
-      "travelMinutes": 30
+      "travelMinutes": 30,
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "nago-motobu-port-bus-back",
@@ -13878,7 +14168,9 @@
         "nago-area"
       ],
       "intervalMinutes": 30,
-      "travelMinutes": 30
+      "travelMinutes": 30,
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "maizuru-city-bus-out",
@@ -13891,7 +14183,9 @@
         "nishi-maizuru-sta"
       ],
       "intervalMinutes": 30,
-      "travelMinutes": 20
+      "travelMinutes": 20,
+      "startMinute": 360,
+      "endMinute": 1230
     },
     {
       "id": "maizuru-city-bus-back",
@@ -13904,7 +14198,9 @@
         "higashi-maizuru-sta"
       ],
       "intervalMinutes": 30,
-      "travelMinutes": 20
+      "travelMinutes": 20,
+      "startMinute": 360,
+      "endMinute": 1230
     },
     {
       "id": "kagayaki-kanazawa-down",
@@ -14200,7 +14496,9 @@
         6
       ],
       "intervalMinutes": 20,
-      "travelMinutes": 10
+      "travelMinutes": 10,
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "amami-naze-access-back",
@@ -14222,7 +14520,9 @@
         6
       ],
       "intervalMinutes": 20,
-      "travelMinutes": 10
+      "travelMinutes": 10,
+      "startMinute": 360,
+      "endMinute": 1290
     },
     {
       "id": "tokaido-yokohama-odawara-out",
@@ -14701,7 +15001,9 @@
       "travelMinutesByLeg": [
         75,
         45
-      ]
+      ],
+      "startMinute": 330,
+      "endMinute": 1320
     },
     {
       "id": "kobe-awaji-naruto-back",
@@ -14718,7 +15020,9 @@
       "travelMinutesByLeg": [
         45,
         75
-      ]
+      ],
+      "startMinute": 360,
+      "endMinute": 1320
     },
     {
       "id": "shinetsu-niitsu-out",
@@ -15513,7 +15817,9 @@
       ],
       "direction": "out",
       "intervalMinutes": 30,
-      "startOffsetMinutes": 0
+      "startOffsetMinutes": 0,
+      "startMinute": 360,
+      "endMinute": 1230
     },
     {
       "id": "shin-fuji-fuji-bus-back",
@@ -15526,7 +15832,9 @@
       ],
       "direction": "back",
       "intervalMinutes": 30,
-      "startOffsetMinutes": 15
+      "startOffsetMinutes": 15,
+      "startMinute": 360,
+      "endMinute": 1230
     },
     {
       "id": "shin-omura-isahaya-bus-out",
@@ -15539,7 +15847,9 @@
       ],
       "direction": "out",
       "intervalMinutes": 30,
-      "startOffsetMinutes": 0
+      "startOffsetMinutes": 0,
+      "startMinute": 360,
+      "endMinute": 1230
     },
     {
       "id": "shin-omura-isahaya-bus-back",
@@ -15552,7 +15862,9 @@
       ],
       "direction": "back",
       "intervalMinutes": 30,
-      "startOffsetMinutes": 15
+      "startOffsetMinutes": 15,
+      "startMinute": 360,
+      "endMinute": 1230
     },
     {
       "id": "chuo-tokyo-otsuki-out",
@@ -18362,6 +18674,120 @@
       ],
       "airline": "大手航空",
       "fareMultiplier": 1
+    },
+    {
+      "id": "ainokaze-takaoka-toyama",
+      "routeId": "ainokaze-toyama",
+      "name": "高岡駅発・富山駅行（普通）",
+      "kind": "local",
+      "direction": "out",
+      "stops": [
+        "takaoka-sta",
+        "toyama-sta"
+      ],
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "ainokaze-toyama-uozu",
+      "routeId": "ainokaze-toyama",
+      "name": "富山駅発・魚津駅行（普通）",
+      "kind": "local",
+      "direction": "out",
+      "stops": [
+        "toyama-sta",
+        "rail-9942516"
+      ],
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "ainokaze-uozu-toyama",
+      "routeId": "ainokaze-toyama",
+      "name": "魚津駅発・富山駅行（普通）",
+      "kind": "local",
+      "direction": "back",
+      "stops": [
+        "rail-9942516",
+        "toyama-sta"
+      ],
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "ainokaze-toyama-takaoka",
+      "routeId": "ainokaze-toyama",
+      "name": "富山駅発・高岡駅行（普通）",
+      "kind": "local",
+      "direction": "back",
+      "stops": [
+        "toyama-sta",
+        "takaoka-sta"
+      ],
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "oito-matsumoto-shinano-omachi-out",
+      "routeId": "oito",
+      "name": "松本駅発・信濃大町駅行（普通）",
+      "kind": "local",
+      "direction": "out",
+      "stops": [
+        "matsumoto-sta",
+        "hotaka-sta",
+        "shinano-omachi-sta"
+      ],
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0,
+      "startMinute": 356,
+      "endMinute": 1387
+    },
+    {
+      "id": "oito-shinano-omachi-matsumoto-back",
+      "routeId": "oito",
+      "name": "信濃大町駅発・松本駅行（普通）",
+      "kind": "local",
+      "direction": "back",
+      "stops": [
+        "shinano-omachi-sta",
+        "hotaka-sta",
+        "matsumoto-sta"
+      ],
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0,
+      "startMinute": 330,
+      "endMinute": 1313
+    },
+    {
+      "id": "ainokaze-uozu-itoigawa",
+      "routeId": "ainokaze-toyama",
+      "name": "魚津駅発・糸魚川駅行（普通）",
+      "kind": "local",
+      "direction": "out",
+      "stops": [
+        "rail-9942516",
+        "rail-9942514",
+        "rail-9942520",
+        "itoigawa-sta"
+      ],
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "ainokaze-itoigawa-uozu",
+      "routeId": "ainokaze-toyama",
+      "name": "糸魚川駅発・魚津駅行（普通）",
+      "kind": "local",
+      "direction": "back",
+      "stops": [
+        "itoigawa-sta",
+        "rail-9942520",
+        "rail-9942514",
+        "rail-9942516"
+      ],
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
     }
   ],
   "routeSchedules": {
@@ -21244,26 +21670,96 @@
       "baseIntervalMinutes": 60,
       "serviceIds": [
         "ainokaze-toyama-out-local",
-        "ainokaze-toyama-short-out"
+        "ainokaze-toyama-short-out",
+        "ainokaze-takaoka-toyama",
+        "ainokaze-toyama-uozu",
+        "ainokaze-uozu-itoigawa"
       ],
       "serviceKinds": [
         "local"
       ],
       "serviceModes": [
         "rail"
+      ],
+      "sections": [
+        {
+          "from": "kurikara-sta",
+          "to": "takaoka-sta",
+          "baseIntervalMinutes": 60
+        },
+        {
+          "from": "takaoka-sta",
+          "to": "toyama-sta",
+          "baseIntervalMinutes": 30
+        },
+        {
+          "from": "toyama-sta",
+          "to": "rail-9942516",
+          "baseIntervalMinutes": 30
+        },
+        {
+          "from": "rail-9942516",
+          "to": "rail-9942514",
+          "baseIntervalMinutes": 60
+        },
+        {
+          "from": "rail-9942514",
+          "to": "rail-9942520",
+          "baseIntervalMinutes": 60
+        },
+        {
+          "from": "rail-9942520",
+          "to": "itoigawa-sta",
+          "baseIntervalMinutes": 60
+        }
       ]
     },
     "ainokaze-toyama_back": {
       "baseIntervalMinutes": 60,
       "serviceIds": [
         "ainokaze-toyama-back-local",
-        "ainokaze-toyama-short-out-mirror"
+        "ainokaze-toyama-short-out-mirror",
+        "ainokaze-uozu-toyama",
+        "ainokaze-toyama-takaoka",
+        "ainokaze-itoigawa-uozu"
       ],
       "serviceKinds": [
         "local"
       ],
       "serviceModes": [
         "rail"
+      ],
+      "sections": [
+        {
+          "from": "kurikara-sta",
+          "to": "takaoka-sta",
+          "baseIntervalMinutes": 60
+        },
+        {
+          "from": "takaoka-sta",
+          "to": "toyama-sta",
+          "baseIntervalMinutes": 30
+        },
+        {
+          "from": "toyama-sta",
+          "to": "rail-9942516",
+          "baseIntervalMinutes": 30
+        },
+        {
+          "from": "rail-9942516",
+          "to": "rail-9942514",
+          "baseIntervalMinutes": 60
+        },
+        {
+          "from": "rail-9942514",
+          "to": "rail-9942520",
+          "baseIntervalMinutes": 60
+        },
+        {
+          "from": "rail-9942520",
+          "to": "itoigawa-sta",
+          "baseIntervalMinutes": 60
+        }
       ]
     },
     "hapi-line-fukui_out": {
@@ -24181,29 +24677,85 @@
       ]
     },
     "oito_out": {
-      "baseIntervalMinutes": 120,
+      "baseIntervalMinutes": 60,
       "serviceIds": [
         "oito-east-out-local",
-        "oito-west-out-local"
+        "oito-west-out-local",
+        "oito-matsumoto-shinano-omachi-out"
       ],
       "serviceKinds": [
         "local"
       ],
       "serviceModes": [
         "rail"
+      ],
+      "sections": [
+        {
+          "from": "matsumoto-sta",
+          "to": "hotaka-sta",
+          "baseIntervalMinutes": 60
+        },
+        {
+          "from": "hotaka-sta",
+          "to": "shinano-omachi-sta",
+          "baseIntervalMinutes": 60
+        },
+        {
+          "from": "shinano-omachi-sta",
+          "to": "hakuba-sta",
+          "baseIntervalMinutes": 120
+        },
+        {
+          "from": "hakuba-sta",
+          "to": "minami-otari-sta",
+          "baseIntervalMinutes": 120
+        },
+        {
+          "from": "minami-otari-sta",
+          "to": "itoigawa-sta",
+          "baseIntervalMinutes": 180
+        }
       ]
     },
     "oito_back": {
-      "baseIntervalMinutes": 120,
+      "baseIntervalMinutes": 60,
       "serviceIds": [
         "oito-east-back-local",
-        "oito-west-back-local"
+        "oito-west-back-local",
+        "oito-shinano-omachi-matsumoto-back"
       ],
       "serviceKinds": [
         "local"
       ],
       "serviceModes": [
         "rail"
+      ],
+      "sections": [
+        {
+          "from": "matsumoto-sta",
+          "to": "hotaka-sta",
+          "baseIntervalMinutes": 60
+        },
+        {
+          "from": "hotaka-sta",
+          "to": "shinano-omachi-sta",
+          "baseIntervalMinutes": 60
+        },
+        {
+          "from": "shinano-omachi-sta",
+          "to": "hakuba-sta",
+          "baseIntervalMinutes": 120
+        },
+        {
+          "from": "hakuba-sta",
+          "to": "minami-otari-sta",
+          "baseIntervalMinutes": 120
+        },
+        {
+          "from": "minami-otari-sta",
+          "to": "itoigawa-sta",
+          "baseIntervalMinutes": 180
+        }
       ]
     },
     "chuo-tatsuno_out": {

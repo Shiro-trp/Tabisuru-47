@@ -1611,7 +1611,7 @@ let transportServicesData = {};
 let lastTransportEvents = []; // 直近の時間進行で発生した全国の発着イベント
 let passCatalog = {version:1,jrPasses:[],prefecturePasses:[]};
 const passCatalogReady = fetch("data/passes.json?v=20261220-2").then(r=>{if(!r.ok)throw new Error("フリーパスデータを読み込めませんでした");return r.json();}).then(data=>{passCatalog=data;return data;}).catch(error=>{console.warn("フリーパス:",error.message);return passCatalog;});
-const transportNodesReady = fetch("data/transport-nodes.json?v=20261228-national-audit-06")
+const transportNodesReady = fetch("data/transport-nodes.json?v=20261228-national-audit-13")
   .then(response => {
     if (!response.ok) throw new Error("交通データを読み込めませんでした");
     return response.json();
@@ -1626,7 +1626,7 @@ const transportNodesReady = fetch("data/transport-nodes.json?v=20261228-national
     console.warn("交通データ:", error.message);
     return [];
   });
-const transportServicesReady = fetch("data/transport-services.json?v=20261228-national-audit-06")
+const transportServicesReady = fetch("data/transport-services.json?v=20261228-national-audit-13")
   .then(response => {
     if (!response.ok) throw new Error("運行サービスデータを読み込めませんでした");
     return response.json();
@@ -1654,7 +1654,7 @@ Promise.all([transportNodesReady,transportServicesReady]).then(()=>{
 let placeDataByNodeId = {};
 let dishCatalogById = {};
 const dishesDataReady = fetch("data/dishes.json?v=20261222-005").then(response=>{if(!response.ok)throw new Error("料理データを読み込めませんでした");return response.json();}).then(data=>{dishCatalogById=Object.fromEntries((data.dishes||[]).map(dish=>[dish.id,dish]));return dishCatalogById;}).catch(error=>{console.warn("料理データ:",error.message);return {};});
-const placesDataReady = fetch("data/places.json?v=20261228-national-audit-06")
+const placesDataReady = fetch("data/places.json?v=20261228-national-audit-13")
   .then(response => {
     if (!response.ok) throw new Error("施設データを読み込めませんでした");
     return response.json();
@@ -3606,14 +3606,20 @@ function travelEstimate(service,fromIndex,toIndex) {
   if(passAdjustment.discount>0)fareItems=[{label:passAdjustment.label+"（乗車運賃適用）",amount:-passAdjustment.discount},...fareItems];
   return {km,minutes,fare,type,multiplier,baseFare,surcharge,fareItems,passDiscount:passAdjustment.discount};
 }
-function shinkansenSectionSchedule(service,fromIndex=0) {
-  if(serviceMode(service)!=="shinkansen")return null;
+function routeSectionSchedule(service,fromIndex=0) {
   const direction=serviceDirection(service),schedule=transportServicesData?.routeSchedules?.[String(service.routeId||service.id)+"_"+direction];
   const sections=Array.isArray(schedule?.sections)?schedule.sections:[];
   const route=transportRoutes.find(item=>item.id===service.routeId),routeStops=route?.stops||[];
-  const stationId=service.stops?.[Math.max(0,Math.min(fromIndex,(service.stops||[]).length-1))];
-  const stationIndex=routeStops.indexOf(stationId);
-  return sections.filter(section=>{const a=routeStops.indexOf(section.from),b=routeStops.indexOf(section.to);return stationIndex>=0&&a>=0&&b>=0&&(a<b?stationIndex>=a&&stationIndex<b:stationIndex<=a&&stationIndex>b);}).sort((x,y)=>Math.abs(routeStops.indexOf(x.to)-routeStops.indexOf(x.from))-Math.abs(routeStops.indexOf(y.to)-routeStops.indexOf(y.from)))[0]||null;
+  const currentId=service.stops?.[Math.max(0,Math.min(fromIndex,(service.stops||[]).length-1))];
+  const nextId=service.stops?.[Math.max(0,Math.min(fromIndex+1,(service.stops||[]).length-1))];
+  const currentIndex=routeStops.indexOf(currentId),nextIndex=routeStops.indexOf(nextId);
+  const forward=nextIndex>currentIndex;
+  return sections.filter(section=>{
+    const a=routeStops.indexOf(section.from),b=routeStops.indexOf(section.to);
+    if(currentIndex<0||nextIndex<0||a<0||b<0)return false;
+    const low=Math.min(a,b),high=Math.max(a,b);
+    return forward?(currentIndex>=low&&currentIndex<high):(currentIndex>low&&currentIndex<=high);
+  }).sort((x,y)=>Math.abs(routeStops.indexOf(x.to)-routeStops.indexOf(x.from))-Math.abs(routeStops.indexOf(y.to)-routeStops.indexOf(y.from)))[0]||null;
 }
 function getTokyoRadialIntervalMinutes(service,fromIndex=0){
  if(serviceMode(service)!=="rail"||["limited-express","sleeper-express"].includes(service.kind))return 0;
@@ -3641,23 +3647,21 @@ function getTokyoRadialIntervalMinutes(service,fromIndex=0){
 function serviceIntervalMinutes(service,fromIndex=0) {
   const type=serviceMode(service);
   const applyRadial=value=>type==="rail"?Math.max(value,getTokyoRadialIntervalMinutes(service,fromIndex)):value;
-  if(type==="shinkansen") {const section=shinkansenSectionSchedule(service,fromIndex),configured=Number(section?.intervalsByType?.[service.shinkansenType]);if(Number.isFinite(configured)&&configured>0)return configured;}
-  // Rural local railways use a deliberately sparse 2–4 hour base frequency.
-  // Keep dense metropolitan local services unchanged.
+  const section=routeSectionSchedule(service,fromIndex);
+  const sectionByKind=Number(section?.intervalsByKind?.[service.kind]);
+  const sectionByType=Number(section?.intervalsByType?.[service.shinkansenType]);
+  const sectionConfigured=Number.isFinite(sectionByKind)&&sectionByKind>0?sectionByKind:
+    Number.isFinite(sectionByType)&&sectionByType>0?sectionByType:Number(section?.baseIntervalMinutes);
+  if(Number.isFinite(sectionConfigured)&&sectionConfigured>0)return applyRadial(sectionConfigured);
+  // Explicit service headways are authoritative; rural fallback is only for missing data.
+  if(Number.isFinite(Number(service.intervalMinutes))&&Number(service.intervalMinutes)>0)return applyRadial(Number(service.intervalMinutes));
   const routeInfo=transportRoutes.find(route=>route.id===(service.routeId||service.id));
   const routeStopIds=routeInfo?.stops?.length?routeInfo.stops:(service.stops||[]);
   const urbanRoute=routeStopIds.some(id=>{
     const node=getTransportNodeById(id)||transportNodes.find(item=>item.id===id);
     return /東京都|千代田区|中央区|港区|新宿区|渋谷区|豊島区|台東区|墨田区|江東区|品川区|目黒区|大田区|世田谷区|中野区|杉並区|北区|荒川区|板橋区|練馬区|足立区|葛飾区|江戸川区|横浜市|川崎市|さいたま市|千葉市|大阪市|京都市|神戸市|名古屋市|福岡市/.test(String(node?.city||""))||(["東京都","大阪府"].includes(node?.prefecture)&&(node?.lines||[]).length>=2);
   });
-  if(type==="rail"&&service.kind==="local"&&routeInfo?.speedClass==="local"&&!urbanRoute){
-    const configured=Number(service.intervalMinutes);
-    return Math.max(120,Math.min(240,Number.isFinite(configured)&&configured>0?configured:180));
-  }
-  if(Number.isFinite(Number(service.intervalMinutes))&&Number(service.intervalMinutes)>0){
-    const configured=Number(service.intervalMinutes);
-    return applyRadial(configured);
-  }
+  if(type==="rail"&&service.kind==="local"&&routeInfo?.speedClass==="local"&&!urbanRoute)return 180;
   const stops=(service.stops||[]).map(id=>transportNodes.find(node=>node.id===id)).filter(Boolean);
   const routeName=transportRoutes.find(route=>route.id===service.routeId)?.name||"";
   const stationLines=(service.stops||[]).map(id=>transportNodes.find(node=>node.id===id)?.lines||[]).flat().join(" ");
@@ -3722,13 +3726,18 @@ function getRouteScheduleGroup(service) {
 }
 function routeBaseIntervalMinutes(service,fromIndex=0) {
   const direction=serviceDirection(service),schedule=getRouteScheduleGroup(service);
-  const section=shinkansenSectionSchedule(service,fromIndex),sectionBase=Number(section?.baseIntervalMinutes);
+  const section=routeSectionSchedule(service,fromIndex);
+  const sectionBase=Number(section?.intervalsByKind?.[service.kind]??section?.intervalsByType?.[service.shinkansenType]??section?.baseIntervalMinutes);
   if(Number.isFinite(sectionBase)&&sectionBase>0)return sectionBase;
   const configured=Number(schedule?.baseIntervalMinutes);
   if(Number.isFinite(configured)&&configured>0)return configured;
   const peers=transportServices.filter(item=>(item.routeId||item.id)===(service.routeId||service.id)&&serviceDirection(item)===direction&&serviceMode(item)===serviceMode(service));
   const intervals=peers.map(item=>Number(item.intervalMinutes)).filter(value=>Number.isFinite(value)&&value>0);
   return intervals.length?Math.min(...intervals):serviceIntervalMinutes(service,0);
+}
+function serviceOriginIntervalMinutes(service) {
+  const configured=Number(service?.intervalMinutes);
+  return Number.isFinite(configured)&&configured>0?configured:serviceIntervalMinutes(service,0);
 }
 function servicePatternPeers(service) {
   return transportServices.filter(item=>(item.routeId||item.id)===(service.routeId||service.id)&&serviceDirection(item)===serviceDirection(service)&&serviceMode(item)===serviceMode(service)&&(item.stops||[])[0]===(service.stops||[])[0]&&!(item.startOffsetMinutes!==undefined&&item.startOffsetMinutes!==null&&item.startOffsetMinutes!==""));
@@ -3751,7 +3760,7 @@ function serviceStartOffset(service) {
     }
   }
   if(service.startOffsetMinutes!==undefined&&service.startOffsetMinutes!==null&&service.startOffsetMinutes!=="")return Number(service.startOffsetMinutes)||0;
-  const peers=servicePatternPeers(service).slice().sort((a,b)=>String(a.id).localeCompare(String(b.id),"ja")),interval=serviceIntervalMinutes(service,0),base=routeBaseIntervalMinutes(service);
+  const peers=servicePatternPeers(service).slice().sort((a,b)=>String(a.id).localeCompare(String(b.id),"ja")),interval=serviceOriginIntervalMinutes(service),base=routeBaseIntervalMinutes(service);
   if(interval>base)return Math.max(0,interval-base);
   const frequent=peers.filter(item=>serviceIntervalMinutes(item,0)<=base),index=frequent.findIndex(item=>item.id===service.id);
   return frequent.length>1?Math.round(base*Math.max(0,index)/frequent.length):0;
@@ -3786,8 +3795,21 @@ function serviceEndMinute(service,fromIndex=0) {
  // generation must not spill into a second calendar day.
  if(service.kind==="sleeper-express")return 1439;
  if(mode==="ferry")return isOvernightFerryService(service)?1439:25*60-1;
- if(mode==="bus"||mode==="walk"||mode==="taxi")return 25*60-1;
- const route=transportRoutes.find(item=>item.id===service.routeId);
+ if(mode==="bus"){
+   const route=transportRoutes.find(item=>item.id===service.routeId);
+   const stops=(service.stops||[]).map(id=>transportNodes.find(n=>n.id===id)).filter(Boolean);
+   const city=String(stops[0]?.city||""),prefecture=String(stops[0]?.prefecture||"");
+   const text=[service.id,service.routeId,service.name,route?.name].join(" ");
+   const urban=/東京都|千代田区|中央区|港区|新宿区|渋谷区|豊島区|台東区|墨田区|江東区|品川区|目黒区|大田区|世田谷区|中野区|杉並区|北区|荒川区|板橋区|練馬区|足立区|葛飾区|江戸川区|横浜市|川崎市|さいたま市|千葉市|大阪市|京都市|神戸市|名古屋市|福岡市/.test(city);
+   if(/空港|airport/i.test(text))return 22*60;
+   if(/港|port/i.test(text))return 21*60+30;
+   if(/宗谷|知床|襟裳|十和田|高千穂|祖谷|尾瀬|白川郷|上高地|戸隠|新穂高|熊野|奥入瀬|蔵王|草津|銀山|大内宿|石見銀山|屋久島|利尻/i.test(text))return 18*60;
+   if(/高速バス|高速/.test(text))return 22*60;
+   if(urban||(["東京都","大阪府"].includes(prefecture)))return 22*60+30;
+   return 20*60+30;
+  }
+  if(mode==="walk"||mode==="taxi")return 24*60;
+  const route=transportRoutes.find(item=>item.id===service.routeId);
  const stops=(service.stops||[]).map(id=>transportNodes.find(n=>n.id===id)).filter(Boolean);
  const station=stops[Math.min(Math.max(0,fromIndex),Math.max(0,stops.length-1))]||stops[0];
  const city=String(station?.city||""),prefecture=String(station?.prefecture||"");
@@ -3797,13 +3819,13 @@ function serviceEndMinute(service,fromIndex=0) {
  const majorCity=/札幌市|仙台市|新潟市|長岡市|金沢市|富山市|長野市|静岡市|浜松市|岐阜市|岡山市|広島市|高松市|松山市|北九州市|熊本市|鹿児島市/.test(city);
  const localRoute=route?.speedClass==="local"||/只見|飯山|大糸|木次|五能|釧網|山田線|大湊線|津軽線|芸備線|因美線|姫新線|吉備線|秘境|tadami|iiyama|ooito|kisuki|gonou|senmo/i.test(text);
  const sparseRoute=/只見|飯山|大糸|木次|五能|釧網|山田線|大湊線|津軽線|秘境|tadami|iiyama|ooito|kisuki|gonou|senmo/i.test(text);
- if(urbanCity||(["東京都","大阪府"].includes(prefecture)&&lineCount>=2))return 1500;
+ if(urbanCity||(["東京都","大阪府"].includes(prefecture)&&lineCount>=2))return 1440;
  if(localRoute){
   if(sparseRoute)return 1290; // 21:30
   if(majorCity||lineCount>=2)return 1350; // 22:30
   return 1290; // 21:30
  }
- if(majorCity)return 1440; // 24:00
+ if(majorCity)return 1380; // 23:00
  return 1410; // 23:30
 }
 function getServiceSuspensionStopLimit(service,fromIndex,maxIndex,departure){
@@ -3874,7 +3896,7 @@ function getTransportServiceRunsForDay(service,dayStart) {
  const dayOffset=Math.floor(dayStart/1440)-Math.floor(demoGame.minutes/1440);
  const weekday=new Date(currentGameDate().getTime()+dayOffset*86400000).getUTCDay();
  if(!operatingDays.includes(weekday)){transportTimetableDayCache.set(cacheKey,[]);return [];}
- const interval=serviceIntervalMinutes(service,0),offset=serviceStartOffset(service);
+ const interval=serviceOriginIntervalMinutes(service),offset=serviceStartOffset(service);
  const endMinute=serviceEndMinute(service,0),last=Math.min(dayStart+endMinute,dayStart+2879);
  const explicit=Array.isArray(service.departureTimes)&&service.departureTimes.length>0;
  const starts=[];
@@ -3933,7 +3955,7 @@ function isLocalRouteDepartureAllowed(service,fromIndex,scheduledDeparture,actua
  if(!accepted){
   const peers=transportServices.filter(item=>isRuralLocalRailService(item)&&(item.routeId||item.id)===routeId&&serviceDirection(item)===direction&&(item.stops||[]).includes(stopId));
   const intervals=peers.map(item=>serviceIntervalMinutes(item,Math.max(0,item.stops.indexOf(stopId)))).filter(value=>Number.isFinite(value)&&value>0);
-  const minimumGap=Math.max(120,Math.min(240,intervals.length?Math.min(...intervals):180));
+  const minimumGap=Math.max(30,Math.min(240,intervals.length?Math.min(...intervals):180));
   const candidates=[];
   peers.forEach(peer=>{
    const index=peer.stops.indexOf(stopId);
@@ -6207,7 +6229,17 @@ function getTownPlaces() {
     const lodging=(record.lodging||[]).slice(0,3).map(p=>{const rates=getLodgingRates(p);return {...p,id:"lodging:"+record.nodeId+":"+p.id,category:"宿泊施設",icon:"bed",weekdayCost:rates.weekdayCost,weekendCost:rates.weekendCost,cost:rates.currentCost,checkInTime:"16:00",checkOutTime:"10:00",duration:60,stamina:-20,score:0,isAttraction:false};});
     const onsenLodging=sourceAttractions.filter(isOnsen).slice(0,Math.max(0,3-lodging.length)).map(p=>({...p,id:"onsen:"+record.nodeId+":"+p.id,category:"宿泊施設",icon:"bed",lodgingType:"温泉旅館",isOnsen:true,cost:/草津|有馬|箱根|登別|由布院|道後|銀山/.test(p.name)?11000:9000,description:p.name+"の温泉を楽しめる宿。日帰り入浴と宿泊を選べます。",duration:60,stamina:0,score:0,isAttraction:false}));
     const souvenirShops=(record.souvenirShops||[]).map(shop=>({...shop,id:"souvenir:"+shop.id,shopId:shop.id,category:"お土産ショップ",icon:"gift",cost:0,duration:5,isAttraction:false}));
-    return souvenirShops.concat(attractions,restaurants,localFood,lodging,onsenLodging).slice(0,24);
+    const fallbackRestaurant=restaurants.length||localFood.length?[]:[{
+      id:"restaurant:"+record.nodeId+":fallback",name:(source.city||station.city||station.name||"周辺エリア")+"の食事処",
+      category:"飲食店",source:"fallback",missionEligible:false,cuisine:"郷土料理",
+      signatureDish:(source.prefecture||station.prefecture||"地域")+"の郷土料理",
+      description:"地域の食材や郷土料理を味わえる食事処。",isAttraction:false
+    }];
+    const fallbackLodging=lodging.length||onsenLodging.length?[]:getLodgingOptionsForNode(node||station).map(p=>{
+      const rates=getLodgingRates(p);
+      return {...p,weekdayCost:rates.weekdayCost,weekendCost:rates.weekendCost,cost:rates.currentCost,checkInTime:"16:00",checkOutTime:"10:00"};
+    });
+    return souvenirShops.concat(attractions,restaurants,localFood,fallbackRestaurant,lodging,onsenLodging,fallbackLodging).slice(0,24);
   }
   const attractions=[];
   const add=(name,access="",description="")=>{const n=String(name||"").trim();if(!n||attractions.some(p=>p.name===n))return;attractions.push({id:"visit:"+String(station.id||station.name)+":"+n,name:n,category:"観光地",icon:"landmark",description:description||(access?"周辺の観光スポット。アクセス："+access:"このエリアを散策して地域の見どころを楽しもう。"),access,cost:0,duration:45,stamina:5,score:30,isAttraction:true});};

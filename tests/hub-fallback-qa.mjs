@@ -10,9 +10,12 @@ try {
   await page.locator("#title-screen").waitFor({ state: "visible", timeout: 20000 });
   const result = await page.evaluate(async () => {
     await Promise.all([transportNodesReady, transportServicesReady, placesDataReady]);
-    const uncuratedHubs = transportNodes.filter(node => !placeDataByNodeId[node.id]);
-    if (!uncuratedHubs.length) throw new Error("施設データ未登録拠点がありません。テスト対象を確認してください");
-    const results = uncuratedHubs.map(station => {
+    const fallbackHubs = transportNodes.filter(node => {
+      const group = placeDataByNodeId[node.id];
+      return !group || !(group.restaurants || []).length || !(group.lodging || []).length;
+    });
+    if (!fallbackHubs.length) throw new Error("飲食店・宿泊施設のフォールバック対象がありません。テスト対象を確認してください");
+    const results = fallbackHubs.map(station => {
       demoGame.station = station;
       const places = getTownPlaces();
       const restaurants = places.filter(place => place.category === "飲食店");
@@ -30,13 +33,13 @@ try {
         mealOptions: menu.length
       };
     });
-    return { count: uncuratedHubs.length, results };
+    return { count: fallbackHubs.length, results };
   });
   const failures = result.results.filter(item =>
     item.restaurantCount < 1 || !item.restaurantName || !item.signatureDish ||
     item.lodgingCount < 1 || item.mealOptions < 1
   );
-  if (failures.length) throw new Error("未登録拠点の飲食・宿泊フォールバックに問題があります: " + JSON.stringify(failures));
+  if (failures.length) throw new Error("施設未登録項目の飲食・宿泊フォールバックに問題があります: " + JSON.stringify(failures));
 
   console.log("拠点フォールバックテストに合格: " + JSON.stringify(result));
 } finally {

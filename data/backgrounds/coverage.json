@@ -4,81 +4,79 @@
   "source": "data/transport-nodes.json",
   "strategy": "coverage-first",
   "summary": {
-    "total": 600,
+    "total": 581,
     "byType": {
-      "station": 481,
+      "station": 462,
       "destination": 37,
       "airport": 16,
       "port": 66
     },
     "byRegion": {
       "甲信越": 56,
-      "北海道": 41,
-      "東北": 79,
-      "関東": 83,
+      "北海道": 42,
+      "東北": 74,
+      "関東": 82,
       "東海": 34,
       "近畿": 74,
-      "中国": 52,
-      "四国": 36,
-      "九州": 83,
+      "中国": 51,
+      "四国": 35,
+      "九州": 72,
       "沖縄": 28,
-      "北陸": 34
+      "北陸": 33
     },
     "byTerrain": {
-      "inland-plain-or-basin": 355,
-      "coastal-plain": 27,
-      "mountain-valley-or-basin": 75,
-      "island-landscape": 11,
+      "inland-plain-or-basin": 389,
+      "mountain-valley-or-basin": 62,
+      "island-landscape": 10,
       "airport-coastal-or-inland": 16,
-      "coastal-harbor": 48,
-      "island-harbor": 18,
-      "mountain-tourism-area": 19,
-      "coastal-tourism-area": 1,
-      "island-coastal": 24,
-      "regional-town-or-landscape": 6
+      "coastal-harbor": 51,
+      "coastal-tourism-area": 6,
+      "mountain-tourism-area": 17,
+      "coastal-plain": 14,
+      "island-harbor": 16
     },
     "byStatus": {
-      "background-assignment-ready": 600
+      "procedural-background-assigned": 581
     },
     "byArtFamily": {
-      "major-city-urban-fabric": 50,
-      "regional-town-or-landscape": 7,
-      "regional-city-urban-fabric": 288,
-      "rural-station-landscape": 61,
-      "mountain-valley-settlement": 75,
-      "island-landscape": 9,
+      "major-city-urban-fabric": 44,
+      "regional-town-or-landscape": 3,
+      "regional-city-urban-fabric": 300,
+      "rural-station-landscape": 51,
+      "mountain-valley-settlement": 58,
+      "island-landscape": 10,
       "airport-terminal-and-runway": 16,
       "coastal-ferry-harbor": 50,
-      "coastal-tourism-area": 14,
-      "mountain-tourism-area": 8,
+      "coastal-tourism-area": 6,
+      "mountain-tourism-area": 18,
       "island-ferry-harbor": 16,
-      "coastal-town": 6
+      "coastal-town": 9
     },
     "byUrbanScale": {
-      "large": 50,
-      "small-to-medium": 2,
-      "medium": 349,
-      "small": 80,
+      "large": 44,
+      "small-to-medium": 7,
+      "medium": 338,
+      "small": 73,
       "tourism-area": 37,
       "infrastructure-dominant": 16,
       "harbor-settlement": 50,
       "island-harbor": 16
     },
-    "runtimeProceduralAssignments": 600,
+    "runtimeProceduralAssignments": 581,
     "registeredIllustrationAssets": 0,
     "familyCounts": {
       "major-city-urban-fabric": 44,
-      "regional-town-or-landscape": 10,
-      "regional-city-urban-fabric": 313,
-      "rural-station-landscape": 54,
-      "mountain-valley-settlement": 56,
-      "island-landscape": 9,
+      "regional-town-or-landscape": 3,
+      "regional-city-urban-fabric": 300,
+      "rural-station-landscape": 51,
+      "mountain-valley-settlement": 58,
+      "island-landscape": 10,
       "airport-terminal-and-runway": 16,
       "coastal-ferry-harbor": 50,
-      "coastal-tourism-area": 14,
-      "mountain-tourism-area": 8,
+      "coastal-tourism-area": 6,
+      "mountain-tourism-area": 18,
       "island-ferry-harbor": 16,
-      "coastal-town": 10
+      "coastal-town": 9
     }
   },
   "entries": [
@@ -6362,27 +6360,6 @@
       "assetStatus": "illustration-pending"
     },
     {
-      "nodeId": "rail-1123135",
-      "name": "船岡（宮城）駅",
-      "prefecture": "宮城県",
-      "region": "東北",
-      "hubType": "station",
-      "terrain": "inland-plain-or-basin",
-      "urbanScale": "small",
-      "climate": {
-        "snow": "heavy",
-        "vegetation": "cool-temperate"
-      },
-      "landmarkCandidates": [],
-      "asset": null,
-      "status": "procedural-background-assigned",
-      "classificationConfidence": "manual-rule-correction-v2",
-      "artFamily": "regional-town-or-landscape",
-      "firstPassVisualDirection": "低層の町並みと周辺の地形・田園を組み合わせる。大都市の高層群は描かない。",
-      "runtimeBackground": "procedural-scene-family",
-      "assetStatus": "illustration-pending"
-    },
-    {
       "nodeId": "rail-1120241",
       "name": "東能代駅",
       "prefecture": "秋田県",
@@ -6509,27 +6486,6 @@
       "assetStatus": "illustration-pending"
     },
     {
-      "nodeId": "rail-1122929",
-      "name": "大津港駅",
-      "prefecture": "茨城県",
-      "region": "関東",
-      "hubType": "station",
-      "terrain": "coastal-plain",
-      "urbanScale": "medium",
-      "climate": {
-        "snow": "rare",
-        "vegetation": "temperate"
-      },
-      "landmarkCandidates": [],
-      "asset": null,
-      "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "coastal-town",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
-      "runtimeBackground": "procedural-scene-family",
-      "assetStatus": "illustration-pending"
-    },
-    {
       "nodeId": "rail-1131113",
       "name": "相模湖駅",
       "prefecture": "神奈川県",
@@ -6617,27 +6573,6 @@
       "nodeId": "rail-9942516",
       "name": "魚津駅",
       "prefecture": "富山県",
-      "region": "北陸",
-      "hubType": "station",
-      "terrain": "inland-plain-or-basin",
-      "urbanScale": "medium",
-      "climate": {
-        "snow": "heavy",
-        "vegetation": "temperate"
-      },
-      "landmarkCandidates": [],
-      "asset": null,
-      "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "regional-city-urban-fabric",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
-      "runtimeBackground": "procedural-scene-family",
-      "assetStatus": "illustration-pending"
-    },
-    {
-      "nodeId": "rail-1141911",
-      "name": "南羽咋駅",
-      "prefecture": "石川県",
       "region": "北陸",
       "hubType": "station",
       "terrain": "inland-plain-or-basin",
@@ -7370,27 +7305,6 @@
       "assetStatus": "illustration-pending"
     },
     {
-      "nodeId": "rail-1161215",
-      "name": "櫛ヶ浜駅",
-      "prefecture": "山口県",
-      "region": "中国",
-      "hubType": "station",
-      "terrain": "inland-plain-or-basin",
-      "urbanScale": "medium",
-      "climate": {
-        "snow": "light",
-        "vegetation": "warm-temperate"
-      },
-      "landmarkCandidates": [],
-      "asset": null,
-      "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "regional-city-urban-fabric",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
-      "runtimeBackground": "procedural-scene-family",
-      "assetStatus": "illustration-pending"
-    },
-    {
       "nodeId": "rail-100316",
       "name": "厚狭駅",
       "prefecture": "山口県",
@@ -7414,27 +7328,6 @@
     {
       "nodeId": "rail-1180116",
       "name": "大歩危駅",
-      "prefecture": "徳島県",
-      "region": "四国",
-      "hubType": "station",
-      "terrain": "inland-plain-or-basin",
-      "urbanScale": "medium",
-      "climate": {
-        "snow": "rare",
-        "vegetation": "warm-temperate"
-      },
-      "landmarkCandidates": [],
-      "asset": null,
-      "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "regional-city-urban-fabric",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
-      "runtimeBackground": "procedural-scene-family",
-      "assetStatus": "illustration-pending"
-    },
-    {
-      "nodeId": "rail-1180110",
-      "name": "佃駅",
       "prefecture": "徳島県",
       "region": "四国",
       "hubType": "station",
@@ -7790,27 +7683,6 @@
       "assetStatus": "illustration-pending"
     },
     {
-      "nodeId": "rail-1190523",
-      "name": "湯江駅",
-      "prefecture": "長崎県",
-      "region": "九州",
-      "hubType": "station",
-      "terrain": "inland-plain-or-basin",
-      "urbanScale": "medium",
-      "climate": {
-        "snow": "rare",
-        "vegetation": "warm-temperate"
-      },
-      "landmarkCandidates": [],
-      "asset": null,
-      "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "regional-city-urban-fabric",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
-      "runtimeBackground": "procedural-scene-family",
-      "assetStatus": "illustration-pending"
-    },
-    {
       "nodeId": "rail-101204",
       "name": "諫早駅",
       "prefecture": "長崎県",
@@ -7834,69 +7706,6 @@
     {
       "nodeId": "rail-1191810",
       "name": "三河内駅",
-      "prefecture": "長崎県",
-      "region": "九州",
-      "hubType": "station",
-      "terrain": "inland-plain-or-basin",
-      "urbanScale": "medium",
-      "climate": {
-        "snow": "rare",
-        "vegetation": "warm-temperate"
-      },
-      "landmarkCandidates": [],
-      "asset": null,
-      "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "regional-city-urban-fabric",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
-      "runtimeBackground": "procedural-scene-family",
-      "assetStatus": "illustration-pending"
-    },
-    {
-      "nodeId": "rail-1190534",
-      "name": "大草駅",
-      "prefecture": "長崎県",
-      "region": "九州",
-      "hubType": "station",
-      "terrain": "inland-plain-or-basin",
-      "urbanScale": "medium",
-      "climate": {
-        "snow": "rare",
-        "vegetation": "warm-temperate"
-      },
-      "landmarkCandidates": [],
-      "asset": null,
-      "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "regional-city-urban-fabric",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
-      "runtimeBackground": "procedural-scene-family",
-      "assetStatus": "illustration-pending"
-    },
-    {
-      "nodeId": "rail-1190537",
-      "name": "高田（長崎）駅",
-      "prefecture": "長崎県",
-      "region": "九州",
-      "hubType": "station",
-      "terrain": "inland-plain-or-basin",
-      "urbanScale": "small",
-      "climate": {
-        "snow": "rare",
-        "vegetation": "warm-temperate"
-      },
-      "landmarkCandidates": [],
-      "asset": null,
-      "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "rural-station-landscape",
-      "firstPassVisualDirection": "小規模な駅前集落、住宅・農地・森林のまとまり。建物は地面に接し、空白を不自然に残さない。",
-      "runtimeBackground": "procedural-scene-family",
-      "assetStatus": "illustration-pending"
-    },
-    {
-      "nodeId": "rail-1190531",
-      "name": "肥前古賀駅",
       "prefecture": "長崎県",
       "region": "九州",
       "hubType": "station",
@@ -7979,27 +7788,6 @@
       "assetStatus": "illustration-pending"
     },
     {
-      "nodeId": "rail-1192322",
-      "name": "滝水駅",
-      "prefecture": "熊本県",
-      "region": "九州",
-      "hubType": "station",
-      "terrain": "inland-plain-or-basin",
-      "urbanScale": "medium",
-      "climate": {
-        "snow": "rare",
-        "vegetation": "warm-temperate"
-      },
-      "landmarkCandidates": [],
-      "asset": null,
-      "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "regional-city-urban-fabric",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
-      "runtimeBackground": "procedural-scene-family",
-      "assetStatus": "illustration-pending"
-    },
-    {
       "nodeId": "rail-1190344",
       "name": "松橋駅",
       "prefecture": "熊本県",
@@ -8023,48 +7811,6 @@
     {
       "nodeId": "rail-1190706",
       "name": "宗太郎駅",
-      "prefecture": "大分県",
-      "region": "九州",
-      "hubType": "station",
-      "terrain": "inland-plain-or-basin",
-      "urbanScale": "medium",
-      "climate": {
-        "snow": "rare",
-        "vegetation": "warm-temperate"
-      },
-      "landmarkCandidates": [],
-      "asset": null,
-      "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "regional-city-urban-fabric",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
-      "runtimeBackground": "procedural-scene-family",
-      "assetStatus": "illustration-pending"
-    },
-    {
-      "nodeId": "rail-1190626",
-      "name": "豊前善光寺駅",
-      "prefecture": "大分県",
-      "region": "九州",
-      "hubType": "station",
-      "terrain": "inland-plain-or-basin",
-      "urbanScale": "medium",
-      "climate": {
-        "snow": "rare",
-        "vegetation": "warm-temperate"
-      },
-      "landmarkCandidates": [],
-      "asset": null,
-      "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "regional-city-urban-fabric",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
-      "runtimeBackground": "procedural-scene-family",
-      "assetStatus": "illustration-pending"
-    },
-    {
-      "nodeId": "rail-1192323",
-      "name": "豊後荻駅",
       "prefecture": "大分県",
       "region": "九州",
       "hubType": "station",
@@ -8126,27 +7872,6 @@
       "assetStatus": "illustration-pending"
     },
     {
-      "nodeId": "rail-1190632",
-      "name": "中山香駅",
-      "prefecture": "大分県",
-      "region": "九州",
-      "hubType": "station",
-      "terrain": "mountain-valley-or-basin",
-      "urbanScale": "medium",
-      "climate": {
-        "snow": "rare",
-        "vegetation": "warm-temperate"
-      },
-      "landmarkCandidates": [],
-      "asset": null,
-      "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "mountain-valley-settlement",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
-      "runtimeBackground": "procedural-scene-family",
-      "assetStatus": "illustration-pending"
-    },
-    {
       "nodeId": "rail-1190723",
       "name": "高鍋駅",
       "prefecture": "宮崎県",
@@ -8164,27 +7889,6 @@
       "classificationConfidence": "rule-reviewed-v1",
       "artFamily": "rural-station-landscape",
       "firstPassVisualDirection": "小規模な駅前集落、住宅・農地・森林のまとまり。建物は地面に接し、空白を不自然に残さない。",
-      "runtimeBackground": "procedural-scene-family",
-      "assetStatus": "illustration-pending"
-    },
-    {
-      "nodeId": "rail-1190406",
-      "name": "湯之元駅",
-      "prefecture": "鹿児島県",
-      "region": "九州",
-      "hubType": "station",
-      "terrain": "inland-plain-or-basin",
-      "urbanScale": "medium",
-      "climate": {
-        "snow": "rare",
-        "vegetation": "warm-temperate"
-      },
-      "landmarkCandidates": [],
-      "asset": null,
-      "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "regional-city-urban-fabric",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     },
@@ -12494,134 +12198,8 @@
       "assetStatus": "illustration-pending"
     },
     {
-      "nodeId": "kizukuri-sta",
-      "name": "木造駅",
-      "prefecture": "青森県",
-      "region": "東北",
-      "hubType": "station",
-      "terrain": "inland-plain-or-basin",
-      "urbanScale": "medium",
-      "climate": {
-        "snow": "heavy",
-        "vegetation": "cool-temperate"
-      },
-      "landmarkCandidates": [],
-      "asset": null,
-      "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "regional-city-urban-fabric",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
-      "runtimeBackground": "procedural-scene-family",
-      "assetStatus": "illustration-pending"
-    },
-    {
-      "nodeId": "ajigasawa-sta",
-      "name": "鰺ケ沢駅",
-      "prefecture": "青森県",
-      "region": "東北",
-      "hubType": "station",
-      "terrain": "inland-plain-or-basin",
-      "urbanScale": "small",
-      "climate": {
-        "snow": "heavy",
-        "vegetation": "cool-temperate"
-      },
-      "landmarkCandidates": [],
-      "asset": null,
-      "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "rural-station-landscape",
-      "firstPassVisualDirection": "小規模な駅前集落、住宅・農地・森林のまとまり。建物は地面に接し、空白を不自然に残さない。",
-      "runtimeBackground": "procedural-scene-family",
-      "assetStatus": "illustration-pending"
-    },
-    {
-      "nodeId": "fukaura-sta",
-      "name": "深浦駅",
-      "prefecture": "青森県",
-      "region": "東北",
-      "hubType": "station",
-      "terrain": "inland-plain-or-basin",
-      "urbanScale": "small",
-      "climate": {
-        "snow": "heavy",
-        "vegetation": "cool-temperate"
-      },
-      "landmarkCandidates": [],
-      "asset": null,
-      "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "rural-station-landscape",
-      "firstPassVisualDirection": "小規模な駅前集落、住宅・農地・森林のまとまり。建物は地面に接し、空白を不自然に残さない。",
-      "runtimeBackground": "procedural-scene-family",
-      "assetStatus": "illustration-pending"
-    },
-    {
-      "nodeId": "iwadate-sta",
-      "name": "岩館駅",
-      "prefecture": "秋田県",
-      "region": "東北",
-      "hubType": "station",
-      "terrain": "inland-plain-or-basin",
-      "urbanScale": "small",
-      "climate": {
-        "snow": "heavy",
-        "vegetation": "cool-temperate"
-      },
-      "landmarkCandidates": [],
-      "asset": null,
-      "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "rural-station-landscape",
-      "firstPassVisualDirection": "小規模な駅前集落、住宅・農地・森林のまとまり。建物は地面に接し、空白を不自然に残さない。",
-      "runtimeBackground": "procedural-scene-family",
-      "assetStatus": "illustration-pending"
-    },
-    {
       "nodeId": "karatsu-sta",
       "name": "唐津駅",
-      "prefecture": "佐賀県",
-      "region": "九州",
-      "hubType": "station",
-      "terrain": "inland-plain-or-basin",
-      "urbanScale": "medium",
-      "climate": {
-        "snow": "rare",
-        "vegetation": "warm-temperate"
-      },
-      "landmarkCandidates": [],
-      "asset": null,
-      "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "regional-city-urban-fabric",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
-      "runtimeBackground": "procedural-scene-family",
-      "assetStatus": "illustration-pending"
-    },
-    {
-      "nodeId": "ochi-sta",
-      "name": "相知駅",
-      "prefecture": "佐賀県",
-      "region": "九州",
-      "hubType": "station",
-      "terrain": "inland-plain-or-basin",
-      "urbanScale": "medium",
-      "climate": {
-        "snow": "rare",
-        "vegetation": "warm-temperate"
-      },
-      "landmarkCandidates": [],
-      "asset": null,
-      "status": "procedural-background-assigned",
-      "classificationConfidence": "rule-reviewed-v1",
-      "artFamily": "regional-city-urban-fabric",
-      "firstPassVisualDirection": "地方都市の低〜中層市街地、駅前施設、周辺の地形を同じ画面に収める。",
-      "runtimeBackground": "procedural-scene-family",
-      "assetStatus": "illustration-pending"
-    },
-    {
-      "nodeId": "taku-sta",
-      "name": "多久駅",
       "prefecture": "佐賀県",
       "region": "九州",
       "hubType": "station",
@@ -12679,6 +12257,30 @@
       "classificationConfidence": "rule-reviewed-v1",
       "artFamily": "rural-station-landscape",
       "firstPassVisualDirection": "小規模な駅前集落、住宅・農地・森林のまとまり。建物は地面に接し、空白を不自然に残さない。",
+      "runtimeBackground": "procedural-scene-family",
+      "assetStatus": "illustration-pending"
+    },
+    {
+      "nodeId": "koboro-sta",
+      "name": "小幌駅",
+      "prefecture": "北海道",
+      "region": "北海道",
+      "hubType": "station",
+      "terrain": "mountain-valley-or-basin",
+      "urbanScale": "small",
+      "climate": {
+        "snow": "heavy",
+        "vegetation": "cool-temperate"
+      },
+      "landmarkCandidates": [
+        "噴火湾",
+        "豊浦町の山林景観"
+      ],
+      "asset": null,
+      "status": "procedural-background-assigned",
+      "classificationConfidence": "rule-reviewed-v1",
+      "artFamily": "rural-station-landscape",
+      "firstPassVisualDirection": "山林に囲まれた小さな駅。手前に線路とホーム、背後に山並みと森林を重ね、海は遠景に控えめに置く。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
     }
