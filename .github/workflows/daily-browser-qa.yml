@@ -71,6 +71,11 @@ jobs:
         env:
           BASE_URL: http://127.0.0.1:4173
 
+      - name: Run souvenir shop responsive layout test
+        run: node tests/souvenir-shop-qa.mjs
+        env:
+          BASE_URL: http://127.0.0.1:4173
+
       - name: Run hub fallback dining test
         run: node tests/hub-fallback-qa.mjs
         env:
