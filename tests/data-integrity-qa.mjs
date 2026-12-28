@@ -123,6 +123,18 @@ for (const group of placesData.places) {
 }
 unique(attractionIds, "観光・体験ID");
 
+const iidaRoute = routeMap.get("iida-line");
+if (!iidaRoute || iidaRoute.stops.at(-1) !== "okaya-sta") {
+  errors.push("飯田線の路線終端に岡谷駅がありません");
+}
+for (const id of ["limited-thunderbird-down", "limited-thunderbird-up"]) {
+  const service = servicesData.services.find(item => item.id === id);
+  const route = service && routeMap.get(service.routeId);
+  if (!service || service.routeId !== "jr-kosei-tokaido-sanyo" || !route || !service.stops.every(stopId => route.stops.includes(stopId))) {
+    errors.push("サンダーバードの路線参照が不正: " + id);
+  }
+}
+
 const expectedHubs = {
   "別府温泉": "beppu-sta",
   "鳴門の渦潮": "naruto-sta",
