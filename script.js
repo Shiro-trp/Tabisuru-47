@@ -3245,14 +3245,13 @@ function launchPlannedRouteLeg(){
  const transferNode=getCurrentNode();
  const readyTime=demoGame.minutes+(previousLeg?getTransferBufferMinutes(transferNode,previousService,service):0);
  const departure=getNextDeparture(service,fromIndex,readyTime,serviceDayEnd);
- if(!departure){renderGameFrame("乗換案内",'<div class="game-panel"><h2>本日の便は終了しました</h2><p>翌日の始発便は表示せず、翌日になってから経路を再検索できます。</p></div>',"拠点に戻る",renderStationScreen);return;}
- const estimate=travelEstimate(service,fromIndex,toIndex);
+ if(!departure){const endMessage=["rail","shinkansen"].includes(serviceMode(service))?"本日の電車は終了しました。":"本日の便は終了しました。";renderGameFrame("乗換案内",'<div class="game-panel"><p>'+endMessage+'</p></div>',"拠点に戻る",renderStationScreen);return;} const estimate=travelEstimate(service,fromIndex,toIndex);
  confirmJourney({service,destination:transportNodes.find(node=>node.id===leg.toId),fromIndex,toIndex,...estimate,departure:departure.departure,waitMinutes:departure.waitMinutes,interval:serviceIntervalMinutes(service,fromIndex)});
 }
 
 function renderTaxiScreen() {
  const current=getCurrentNode();
- if(isTrainServiceClosedToday(current,getTimetableServices())){renderGameFrame("タクシー",'<div class="game-panel"><p>本日の電車は終了しました。。始発の1時間前まで移動できません。</p></div>',"駅に戻る",renderStationScreen);return;}
+ if(isTrainServiceClosedToday(current,getTimetableServices())){renderGameFrame("タクシー",'<div class="game-panel"><p>本日の電車は終了しました。始発の1時間前まで移動できません。</p></div>',"駅に戻る",renderStationScreen);return;}
  const targets=transportNodes.filter(n=>n.id!==current?.id&&["station","destination","airport","port"].includes(n.type)&&Number.isFinite(n.lat)&&Number.isFinite(n.lon)&&current&&Number.isFinite(current.lat)&&Number.isFinite(current.lon)&&distanceKm(current,n)<=50)
   .map(node=>{const km=distanceKm(current,node),fare=Math.min(7500,Math.round((800+km*134)/100)*100),minutes=Math.max(5,Math.round(km/0.75+5));return {node,km,fare,minutes};}).sort((a,b)=>a.km-b.km);
  const cards=targets.map((x,i)=>'<article class="route-card taxi-destination-card"><div class="route-card-head"><div><span class="route-type">'+(x.node.type==="station"?"駅":x.node.type==="destination"?"観光拠点":x.node.type==="airport"?"空港":"港")+'</span><h2>'+escapeGameText(x.node.name)+'</h2><p>'+escapeGameText(x.node.prefecture)+' · '+escapeGameText(x.node.city)+'</p></div><div class="next-time"><strong>¥'+x.fare.toLocaleString("ja-JP")+'</strong><span>タクシー料金</span></div></div><div class="route-meta"><span>距離 約'+x.km.toFixed(1)+'km</span><span>所要 約'+x.minutes+'分</span></div><button class="game-main-button" data-taxi-target="'+i+'" '+(demoGame.money<x.fare?"disabled":"")+'>'+(demoGame.money<x.fare?"所持金不足":"ここまで乗車する")+'</button></article>').join("");
