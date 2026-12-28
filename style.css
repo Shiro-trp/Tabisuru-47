@@ -3558,3 +3558,7 @@ body{
   .game-action-card strong{font-size:12px}
   .game-action-card span{font-size:8px}
 }
+
+
+/* Destination arrival feedback */
+.destination-arrival-panel{text-align:center;padding:26px 20px}.destination-arrival-stamp{display:grid;place-items:center;width:76px;height:76px;margin:16px auto;border:3px double #718c7e;border-radius:50%;color:#29414b;font-size:38px;animation:destination-stamp-in .38s cubic-bezier(.2,.8,.25,1) both}.destination-arrival-panel h3{font-size:1.3rem;margin:8px 0}.destination-arrival-progress{margin:14px 0;font-weight:700;color:#526f61}.destination-arrival-panel .game-main-button{width:100%;margin-top:14px}@keyframes destination-stamp-in{from{opacity:0;transform:scale(1.35) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}@media(prefers-reduced-motion:reduce){.destination-arrival-stamp{animation:none}}
