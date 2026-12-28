@@ -408,7 +408,7 @@ if (!kohokuStation || !(kohokuStation.lines || []).includes("佐世保線")) {
   errors.push("江北駅の佐世保線接続表記が不正です");
 }
 
-const appScript = fs.readFileSync(path.join(root, "script.js"), "utf8");
+
 for (const required of [
   "function getRailPhysicalPathForService",
   "function getAffectedServiceSegmentIndexes",
