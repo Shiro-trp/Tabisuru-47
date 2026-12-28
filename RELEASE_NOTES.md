@@ -615,3 +615,10 @@ https://shiro-trp.github.io/Tabisuru-47/
 - Add several rural scenery variations: mountain, rice-field, coast, basin, forest, rolling hills, and open fields.
 - Connect local landmark scenery classes to station rendering, including Tokyo, Yokohama, Niigata, Nagaoka, Matsumoto, Kyoto, Osaka, Kanazawa, Sapporo, Sendai, Hiroshima, Fukuoka, Okinawa, and Mt. Fuji.
 - Keep saves, timetables, and travel progress unchanged.
+
+## v1.4.6 — compact two-column mobile menu
+- Change the in-game hub action menu to a compact two-column grid on mobile screens.
+- Align menu icons, titles, and descriptions consistently while reducing card height and spacing.
+- Keep vertical scrolling available and prevent unintended horizontal overflow.
+- Keep pinch-to-zoom disabled for the game UI while preserving the map's own zoom controls.
+- No changes to game rules, travel data, or saved games.
