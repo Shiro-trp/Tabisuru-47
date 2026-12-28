@@ -5491,7 +5491,7 @@ function getTransportSeatOptions(service,baseFare){
  const surcharge=(rate,fixed)=>Math.max(fixed,Math.round(base*rate/100/100)*100);
  if(mode==="shinkansen"||kind==="limited-express"||kind==="sleeper-express")return [
   {id:"standard",label:"普通車",surcharge:0,fatigue:1},
-  {id:"green",label:"グリーン車",surcharge:surcharge(30,1200),fatigue:.62}
+  {id:"green",label:"グリーン車（グリーン券）",surcharge:surcharge(30,1200),fatigue:.62}
  ];
  if(mode==="ferry")return [
   {id:"second",label:"二等船室",surcharge:0,fatigue:1},
@@ -5527,12 +5527,13 @@ function confirmJourney(journey) {
  const {service,destination,minutes,fare,type,waitMinutes,departure}=journey;
  if(["rail","shinkansen"].includes(serviceMode(service))&&isTrainServiceClosedToday(getCurrentNode(),getTimetableServices()))return;
  const stops=journeyStopNames(journey).map(escapeGameText).join(" → ");
+ const fareItems=(journey.fareItems||[{label:"運賃",amount:fare}]).map(item=>escapeGameText(item.label)+" ¥"+Number(item.amount).toLocaleString("ja-JP")).join(" ＋ ");
  const seatOptions=getTransportSeatOptions(service,fare),initialSeat=seatOptions[0];
  const seatSelect=seatOptions.length>1?'<label class="travel-seat-picker"><span>座席・客室</span><select id="travel-seat-class">'+seatOptions.map(option=>'<option value="'+option.id+'">'+escapeGameText(option.label)+(option.surcharge?'（追加 ¥'+option.surcharge.toLocaleString("ja-JP")+'）':'（追加料金なし）')+'</option>').join("")+'</select></label>':'<p>座席・客室：'+escapeGameText(initialSeat.label)+'</p>';
  const sleeperRecovery=service.kind==="sleeper-express"?Math.min(50,Math.floor(minutes/60*5)):0;
  const waitAlert=waitMinutes>=120?'<div class="game-panel wait-time-alert" role="alert"><strong>'+gameIcon("alert",18)+' 発車まで2時間以上あります</strong><p>待ち時間は約'+waitMinutes+'分です。休憩や食事をしてから乗車することもできます。</p></div>':"";
  const seatDetails=seatOptions.length>1?'<p>座席追加料金：<strong id="seat-surcharge">¥'+initialSeat.surcharge.toLocaleString("ja-JP")+'</strong></p><p>疲労軽減：<strong id="seat-fatigue-label">'+Math.round((1-initialSeat.fatigue)*100)+'%軽減</strong></p>':"";
- const body=waitAlert+'<div class="game-panel"><span class="route-type">'+serviceModeLabel(type)+' · '+serviceKindLabel(service.kind,service)+'</span><h2>'+escapeGameText(demoGame.station.name)+' → '+escapeGameText(destination.name)+'</h2><p>次の発車：'+formatClock(departure)+'</p><p>出発まで：約'+waitMinutes+'分</p><p>'+(service.kind==="ferry"?"乗船時間":"乗車時間")+'：約'+minutes+'分</p><p>到着予定：'+formatClock(departure+minutes)+'</p>'+seatSelect+seatDetails+(service.kind==="sleeper-express"?'<p>車内で休息：体力回復 約+'+sleeperRecovery+'（ホテルより少なめ）</p>':"")+'<p>基本運賃：¥'+fare.toLocaleString("ja-JP")+'</p><p><strong>合計：<span id="travel-total-fare">¥'+(fare+initialSeat.surcharge).toLocaleString("ja-JP")+'</span></strong></p><div class="route-meta"><span>経由</span><strong>'+stops+'</strong></div><p class="muted">座席料金・所要時間・運賃はゲーム内の推定値です。</p><button class="game-main-button" id="confirm-board" '+(demoGame.money<fare+initialSeat.surcharge?'disabled':'')+'>乗車する</button></div>';
+ const body=waitAlert+'<div class="game-panel"><span class="route-type">'+serviceModeLabel(type)+' · '+serviceKindLabel(service.kind,service)+'</span><h2>'+escapeGameText(demoGame.station.name)+' → '+escapeGameText(destination.name)+'</h2><p>次の発車：'+formatClock(departure)+'</p><p>出発まで：約'+waitMinutes+'分</p><p>'+(service.kind==="ferry"?"乗船時間":"乗車時間")+'：約'+minutes+'分</p><p>到着予定：'+formatClock(departure+minutes)+'</p>'+seatSelect+seatDetails+(service.kind==="sleeper-express"?'<p>車内で休息：体力回復 約+'+sleeperRecovery+'（ホテルより少なめ）</p>':"")+'<p>運賃内訳：'+fareItems+'</p><p>基本運賃：¥'+fare.toLocaleString("ja-JP")+'</p><p><strong>合計：<span id="travel-total-fare">¥'+(fare+initialSeat.surcharge).toLocaleString("ja-JP")+'</span></strong></p><div class="route-meta"><span>経由</span><strong>'+stops+'</strong></div><p class="muted">座席料金・所要時間・運賃はゲーム内の推定値です。</p><button class="game-main-button" id="confirm-board" '+(demoGame.money<fare+initialSeat.surcharge?'disabled':'')+'>乗車する</button></div>';
  renderGameFrame("移動の確認",body,"時刻表へ戻る",renderTimetable);
  const seatControl=$("#travel-seat-class"),button=$("#confirm-board");
  const getSelectedSeat=()=>seatOptions.find(option=>option.id===seatControl?.value)||initialSeat;
