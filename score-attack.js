@@ -166,9 +166,10 @@ function recordScoreStationVisit(node){
   return updateScoreMissions();
 }
 function completeScoreDestination(placeId){
-  if(state.mode!=="score")return;
+  if(state.mode!=="score")return null;
   const targets=demoGame.scoreDestinations||[];
-  if(!targets.some(item=>item.id===placeId))return;
+  const target=targets.find(item=>item.id===placeId);
+  if(!target)return null;
   demoGame.score+=SCORE_POINTS.destination;
   demoGame.scoreCompletedDestinations=Array.from(new Set([...(demoGame.scoreCompletedDestinations||[]),placeId]));
   demoGame.scoreDestinations=targets.filter(item=>item.id!==placeId);
@@ -177,9 +178,11 @@ function completeScoreDestination(placeId){
   const remainingMinutes=Math.max(0,(demoGame.scoreDeadline||0)-demoGame.minutes);
   const remainingDays=Math.max(1,Math.ceil(remainingMinutes/1440));
   const reachKm=remainingDays<=1?450:remainingDays===2?900:remainingDays<=3?1200:remainingDays<=5?2200:3200;
-  const remaining=getScoreAttractionPool().filter(item=>!completed.has(item.id)&&!demoGame.scoreDestinations.some(target=>target.id===item.id)&&currentNode&&distanceKm(currentNode,item)<=reachKm);
+  const remaining=getScoreAttractionPool().filter(item=>!completed.has(item.id)&&!demoGame.scoreDestinations.some(destination=>destination.id===item.id)&&currentNode&&distanceKm(currentNode,item)<=reachKm);
   const next=pickScoreTargets(remaining,1);
   if(next.length)demoGame.scoreDestinations.push(next[0]);
+  playMissionClearSound();
+  return {mode:"score",name:target.name,prefecture:target.prefecture,points:SCORE_POINTS.destination,nextName:next[0]?.name||"",nextNodeName:next[0]?.nodeName||""};
 }
 function getScoreMissionTargetPlaces(mission){
   if(!mission||mission.type!=="region_attractions")return [];
