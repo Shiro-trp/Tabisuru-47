@@ -545,13 +545,13 @@ async function runSession(browser, config) {
           const select = page.locator("#boarding-destination-0");
           if (!(await select.count()) || !(await select.locator("option").count())) continue;
           await candidate.click();
-          if (config.requiredMode === "walk" && config.startNodeId === "kobe-sta") {
+          if (config.requiredMode === "walk" && ["kobe-sta", "sannomiya-bus-terminal"].includes(config.startNodeId)) {
             const confirmText = await page.locator("#confirm-board").innerText();
             if (!confirmText.includes("徒歩連絡を開始")) throw new Error("徒歩連絡専用の開始ボタンがありません: " + confirmText);
             if (await page.locator("#travel-seat-class").count()) throw new Error("徒歩連絡に座席選択が表示されています");
           }
           await page.locator("#confirm-board").click();
-          if (config.requiredMode === "walk" && config.startNodeId === "kobe-sta") {
+          if (config.requiredMode === "walk" && ["kobe-sta", "sannomiya-bus-terminal"].includes(config.startNodeId)) {
             await page.locator(".travel-animation--walk").waitFor({ state: "visible", timeout: 10000 });
             const animationText = await page.locator(".travel-animation--walk").innerText();
             if (!animationText.includes("徒歩連絡中") || !animationText.includes("連絡通路")) throw new Error("三宮の徒歩連絡演出が表示されていません");
@@ -559,6 +559,10 @@ async function runSession(browser, config) {
           await page.locator(".travel-loading-overlay").waitFor({ state: "hidden", timeout: 30000 }).catch(() => {});
           await page.locator(".station-hero").waitFor({ state: "visible", timeout: 30000 });
           const after = (await page.locator(".station-name-weather-place strong").innerText()).trim();
+          if (config.requiredMode === "walk") {
+            const expectedDestination = config.startNodeId === "kobe-sta" ? "神姫バス神戸三宮バスターミナル" : "三宮駅";
+            if (after !== expectedDestination) throw new Error("三宮徒歩連絡の到着拠点が不正です: " + after);
+          }
           if (after && before && after !== before) {
             moved = true;
             sessionReport.transportMode = mode;
@@ -643,7 +647,8 @@ try {
     { id: "mobile-b", viewport: { width: 430, height: 932 }, startNodeId: "niigata-sta" },
     { id: "desktop", viewport: { width: 1365, height: 900 }, startNodeId: "nagaoka-sta" },
     { id: "airport-flight", viewport: { width: 390, height: 844 }, startNodeId: "new-chitose-airport", requiredMode: "flight" },
-    { id: "sannomiya-walk", viewport: { width: 390, height: 844 }, startNodeId: "kobe-sta", requiredMode: "walk" },
+    { id: "sannomiya-walk-out", viewport: { width: 390, height: 844 }, startNodeId: "kobe-sta", requiredMode: "walk" },
+    { id: "sannomiya-walk-back", viewport: { width: 390, height: 844 }, startNodeId: "sannomiya-bus-terminal", requiredMode: "walk" },
   ];
   for (const config of sessions) {
     try {
@@ -703,7 +708,7 @@ fs.writeFileSync(path.join(outputDir, "browser-qa.md"), [
   ...(report.repairs.length ? report.repairs.map(item => "- " + item) : ["- この実行ではゲーム本体の自動修正は行っていません。"]),
 ].join("\n"));
 
-const expectedSessionCount = 5;
+const expectedSessionCount = 6;
 if (report.summary.failed > 0 || report.summary.errors > 0 || report.summary.pageErrors > 0 || report.summary.consoleErrors > 0 || report.summary.failedRequests > 0 || report.summary.sessions !== expectedSessionCount) {
   process.exitCode = 1;
 }
