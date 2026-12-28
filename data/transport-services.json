@@ -18226,8 +18226,8 @@
       "fareMultiplier": 1
     },
     {
-      "id": "air-kushiro-kansai-kansai-out",
-      "routeId": "air-kushiro-kansai-kansai",
+      "id": "air-kushiro-kansai-out",
+      "routeId": "air-kushiro-kansai",
       "name": "釧路空港発・関西空港行（航空便）",
       "kind": "flight",
       "direction": "out",
@@ -18239,8 +18239,8 @@
       "fareMultiplier": 1
     },
     {
-      "id": "air-kushiro-kansai-kansai-back",
-      "routeId": "air-kushiro-kansai-kansai",
+      "id": "air-kushiro-kansai-back",
+      "routeId": "air-kushiro-kansai",
       "name": "関西空港発・釧路空港行（航空便）",
       "kind": "flight",
       "direction": "back",
@@ -25697,30 +25697,6 @@
         "rail"
       ]
     },
-    "air-kushiro-kansai-kansai_out": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [
-        "air-kushiro-kansai-kansai-out"
-      ],
-      "serviceKinds": [
-        "flight"
-      ],
-      "serviceModes": [
-        "rail"
-      ]
-    },
-    "air-kushiro-kansai-kansai_back": {
-      "baseIntervalMinutes": 60,
-      "serviceIds": [
-        "air-kushiro-kansai-kansai-back"
-      ],
-      "serviceKinds": [
-        "flight"
-      ],
-      "serviceModes": [
-        "rail"
-      ]
-    },
     "air-aomori-kansai_out": {
       "baseIntervalMinutes": 60,
       "serviceIds": [
@@ -25833,6 +25809,30 @@
       "baseIntervalMinutes": 60,
       "serviceIds": [
         "air-kagoshima-kansai-back"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "air-kushiro-kansai_out": {
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-kushiro-kansai-out"
+      ],
+      "serviceKinds": [
+        "flight"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "air-kushiro-kansai_back": {
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "air-kushiro-kansai-back"
       ],
       "serviceKinds": [
         "flight"
