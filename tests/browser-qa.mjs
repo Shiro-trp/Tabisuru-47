@@ -140,7 +140,7 @@ async function runSession(browser, config) {
         const green = getTransportSeatOptions({ mode: "shinkansen", kind: "shinkansen" }, 10000);
         const ferry = getTransportSeatOptions({ mode: "ferry", kind: "ferry" }, 10000);
         const flight = getTransportSeatOptions({ mode: "flight", kind: "flight" }, 10000);
-        const lcc = getTransportSeatOptions({ mode: "flight", kind: "lcc" }, 10000);
+        const lcc = getTransportSeatOptions({ mode: "flight", kind: "flight", airline: "LCC" }, 10000);
         return {
           expressStops: express.stops,
           physicalPath: path,
