@@ -4619,22 +4619,28 @@ function getRailPhysicalPathForService(service){
  if(railPhysicalPathCache.has(cacheKey))return railPhysicalPathCache.get(cacheKey);
  const stops=Array.isArray(service.stops)?service.stops:[];
  if(stops.length<2)return stops;
- const routePaths=transportRoutes.filter(route=>route.type==="rail"&&Array.isArray(route.stops)&&route.stops.length>=stops.length).map(route=>route.stops);
+ const ownRoute=getTransportRouteById(service.routeId);
+ const basePath=Array.isArray(ownRoute?.stops)&&ownRoute.stops.length>1?ownRoute.stops:stops;
  const candidates=[];
- for(const originalPath of routePaths){
-  for(const path of [originalPath,originalPath.slice().reverse()]){
-   let cursor=0,indices=[];
-   for(const id of stops){const found=path.indexOf(id,cursor);if(found<0){indices=[];break;}indices.push(found);cursor=found+1;}
-   if(indices.length!==stops.length)continue;
-   const exactEndpoints=indices[0]===0&&indices.at(-1)===path.length-1;
-   candidates.push({path:path.slice(indices[0],indices.at(-1)+1),exactEndpoints,span:indices.at(-1)-indices[0]});
+ const routePaths=transportRoutes.filter(route=>route.type==="rail"&&Array.isArray(route.stops)&&route.stops.length>=stops.length);
+ for(const route of routePaths){
+  for(const path of [route.stops,route.stops.slice().reverse()]){
+   let cursor=0,matched=true;
+   for(const id of stops){const found=path.indexOf(id,cursor);if(found<0){matched=false;break;}cursor=found+1;}
+   if(!matched)continue;
+   const endpointMatch=(path[0]===basePath[0]&&path.at(-1)===basePath.at(-1))||
+    (path[0]===basePath.at(-1)&&path.at(-1)===basePath[0]);
+   candidates.push({path,endpointMatch,routeMatch:route.id===service.routeId});
   }
  }
- candidates.sort((a,b)=>b.path.length-a.path.length||Number(b.exactEndpoints)-Number(a.exactEndpoints)||a.span-b.span);
- const ownRoute=getTransportRouteById(service.routeId);
- let result=candidates[0]?.path||ownRoute?.stops||stops;
- if(result[0]!==stops[0]&&result.at(-1)===stops[0])result=result.slice().reverse();
- if(result[0]!==stops[0]||result.at(-1)!==stops.at(-1))result=stops;
+ candidates.sort((a,b)=>Number(b.endpointMatch)-Number(a.endpointMatch)||Number(b.routeMatch)-Number(a.routeMatch)||b.path.length-a.path.length);
+ let result=candidates[0]?.path||basePath;
+ let cursor=0,ordered=true;
+ for(const id of stops){const found=result.indexOf(id,cursor);if(found<0){ordered=false;break;}cursor=found+1;}
+ if(!ordered)result=result.slice().reverse();
+ cursor=0;ordered=true;
+ for(const id of stops){const found=result.indexOf(id,cursor);if(found<0){ordered=false;break;}cursor=found+1;}
+ if(!ordered)result=stops;
  railPhysicalPathCache.set(cacheKey,result);
  if(railPhysicalPathCache.size>2500)railPhysicalPathCache.delete(railPhysicalPathCache.keys().next().value);
  return result;
