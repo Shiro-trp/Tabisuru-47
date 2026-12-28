@@ -1,16 +1,21 @@
-const CACHE_NAME = "tabisuru47-shell-v473";
+const CACHE_NAME = "tabisuru47-shell-v474";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./style.css",
   "./script.js",
   "./data/passes.json",
+  "./data/i18n-en.json",
+  "./data/dishes.json",
+  "./data/places.json",
+  "./data/souvenirs.json",
   "./data/transport-nodes.json",
   "./data/backgrounds/coverage.json",
   "./data/backgrounds/manifest.json",
   "./data/transport-services.json",
   "./score-attack.js",
   "./manifest.json",
+  "./assets/maps/japan-prefectures.svg",
   "./assets/icons/tabisuru-icon.png",
   "./assets/icons/taxi.png",
   "./assets/icons/plane.png",
