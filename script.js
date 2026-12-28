@@ -454,6 +454,7 @@ Object.assign(uiTextEn, {
   "を観光する":" — Explore the City",
   "公共交通機関に乗る":"Take Public Transport",
   "本日の公共交通機関は終了しました":"Public transport has ended for today",
+  "本日の電車は終了しました。":"No more trains are running today.",
   "時刻表":"Timetable",
   "乗換案内":"Route Search",
   "フリーパス":"Travel Passes",
@@ -1615,7 +1616,7 @@ const transportNodesReady = fetch("data/transport-nodes.json?v=20261224-002")
     console.warn("交通データ:", error.message);
     return [];
   });
-const transportServicesReady = fetch("data/transport-services.json?v=20261224-002")
+const transportServicesReady = fetch("data/transport-services.json?v=20261228-001")
   .then(response => {
     if (!response.ok) throw new Error("運行サービスデータを読み込めませんでした");
     return response.json();
@@ -1643,7 +1644,7 @@ Promise.all([transportNodesReady,transportServicesReady]).then(()=>{
 let placeDataByNodeId = {};
 let dishCatalogById = {};
 const dishesDataReady = fetch("data/dishes.json?v=20261222-005").then(response=>{if(!response.ok)throw new Error("料理データを読み込めませんでした");return response.json();}).then(data=>{dishCatalogById=Object.fromEntries((data.dishes||[]).map(dish=>[dish.id,dish]));return dishCatalogById;}).catch(error=>{console.warn("料理データ:",error.message);return {};});
-const placesDataReady = fetch("data/places.json?v=20261224-001")
+const placesDataReady = fetch("data/places.json?v=20261228-001")
   .then(response => {
     if (!response.ok) throw new Error("施設データを読み込めませんでした");
     return response.json();
@@ -3251,7 +3252,7 @@ function launchPlannedRouteLeg(){
 
 function renderTaxiScreen() {
  const current=getCurrentNode();
- if(isTrainServiceClosedToday(current,getTimetableServices())){renderGameFrame("タクシー",'<div class="game-panel"><p>本日の列車は終了しました。始発の1時間前まで移動できません。</p></div>',"駅に戻る",renderStationScreen);return;}
+ if(isTrainServiceClosedToday(current,getTimetableServices())){renderGameFrame("タクシー",'<div class="game-panel"><p>本日の電車は終了しました。。始発の1時間前まで移動できません。</p></div>',"駅に戻る",renderStationScreen);return;}
  const targets=transportNodes.filter(n=>n.id!==current?.id&&["station","destination","airport","port"].includes(n.type)&&Number.isFinite(n.lat)&&Number.isFinite(n.lon)&&current&&Number.isFinite(current.lat)&&Number.isFinite(current.lon)&&distanceKm(current,n)<=50)
   .map(node=>{const km=distanceKm(current,node),fare=Math.min(7500,Math.round((800+km*134)/100)*100),minutes=Math.max(5,Math.round(km/0.75+5));return {node,km,fare,minutes};}).sort((a,b)=>a.km-b.km);
  const cards=targets.map((x,i)=>'<article class="route-card taxi-destination-card"><div class="route-card-head"><div><span class="route-type">'+(x.node.type==="station"?"駅":x.node.type==="destination"?"観光拠点":x.node.type==="airport"?"空港":"港")+'</span><h2>'+escapeGameText(x.node.name)+'</h2><p>'+escapeGameText(x.node.prefecture)+' · '+escapeGameText(x.node.city)+'</p></div><div class="next-time"><strong>¥'+x.fare.toLocaleString("ja-JP")+'</strong><span>タクシー料金</span></div></div><div class="route-meta"><span>距離 約'+x.km.toFixed(1)+'km</span><span>所要 約'+x.minutes+'分</span></div><button class="game-main-button" data-taxi-target="'+i+'" '+(demoGame.money<x.fare?"disabled":"")+'>'+(demoGame.money<x.fare?"所持金不足":"ここまで乗車する")+'</button></article>').join("");
@@ -3951,45 +3952,41 @@ function getNextDeparture(service,fromIndex,nowMinutes,dayEnd=null) {
 }
 let trainServiceDisplayEndCache=null;
 function getTrainServiceDisplayEnd(current,services){
- const now=demoGame.minutes,dayStart=Math.floor(now/1440)*1440,todayEnd=dayStart+1500;
+ const now=demoGame.minutes,dayStart=Math.floor(now/1440)*1440,todayEnd=dayStart+1440;
  if(!current)return todayEnd;
  const dateKey=gameDateKey(),seed=demoGame.disruptionSeed;
  const cached=trainServiceDisplayEndCache;
  if(cached&&cached.nodeId===current.id&&cached.now===now&&cached.dateKey===dateKey&&cached.seed===seed&&cached.services===services)return cached.value;
- const trains=getTimetableServicesForNode(current.id).filter(service=>["rail","shinkansen"].includes(serviceMode(service)));
- let value=todayEnd;
- if(trains.length){
-  let nextToday=Infinity,nextAny=Infinity;
-  trains.forEach(service=>{
-   const from=service.stops.indexOf(current.id);
-   if(from<0||from>=service.stops.length-1)return;
-   const today=getNextDeparture(service,from,now,todayEnd);
-   if(today)nextToday=Math.min(nextToday,today.departure);
-   const any=getNextDeparture(service,from,now);
-   if(any)nextAny=Math.min(nextAny,any.departure);
-  });
-  if(nextToday===Infinity&&nextAny!==Infinity&&nextAny-now<=60)value=now+61;
- }
- trainServiceDisplayEndCache={nodeId:current.id,now,dateKey,seed,services,value};
- return value;
+ // 鉄道の表示範囲は当日の24:00まで。翌日分の始発・深夜便を混在させない。
+ trainServiceDisplayEndCache={nodeId:current.id,now,dateKey,seed,services,value:todayEnd};
+ return todayEnd;
 }
 function getTransportServiceDisplayEnd(current,services,service){
  const mode=serviceMode(service);
  if(mode==="rail"||mode==="shinkansen")return getTrainServiceDisplayEnd(current,services);
  return Math.floor(demoGame.minutes/1440)*1440+1500;
 }
+function hasTrainDepartureToday(current,services,matcher=()=>true){
+ if(!current)return false;
+ const dayEnd=getTrainServiceDisplayEnd(current,services);
+ return services.some(service=>{
+  if(!["rail","shinkansen"].includes(serviceMode(service))||!matcher(service))return false;
+  const from=service.stops?.indexOf(current.id)??-1;
+  return from>=0&&from<service.stops.length-1&&!!getNextDeparture(service,from,demoGame.minutes,dayEnd);
+ });
+}
 
 let trainServiceClosedTodayCache=null;
 function isTrainServiceClosedToday(current,services){
  if(!current)return false;
- const now=demoGame.minutes,dayStart=Math.floor(now/1440)*1440,todayEnd=dayStart+1500;
+ const now=demoGame.minutes,dayStart=Math.floor(now/1440)*1440,todayEnd=dayStart+1440;
  const dateKey=gameDateKey(),seed=demoGame.disruptionSeed;
  const cached=trainServiceClosedTodayCache;
  if(cached&&cached.nodeId===current.id&&cached.now===now&&cached.dateKey===dateKey&&cached.seed===seed&&cached.services===services)return cached.value;
  const trains=services.filter(service=>["rail","shinkansen"].includes(serviceMode(service))&&service.stops?.includes(current.id));
  let value=false;
  if(trains.length){
-  let firstToday=Infinity,nextToday=Infinity,nextAny=Infinity;
+  let firstToday=Infinity,nextToday=Infinity;
   trains.forEach(service=>{
    const from=service.stops.indexOf(current.id);
    if(from<0||from>=service.stops.length-1)return;
@@ -3997,12 +3994,9 @@ function isTrainServiceClosedToday(current,services){
    if(first)firstToday=Math.min(firstToday,first.departure);
    const today=getNextDeparture(service,from,now,todayEnd);
    if(today)nextToday=Math.min(nextToday,today.departure);
-   const any=getNextDeparture(service,from,now);
-   if(any)nextAny=Math.min(nextAny,any.departure);
   });
-  if(firstToday!==Infinity&&now<firstToday-60)value=true;
-  else if(nextToday!==Infinity)value=false;
-  else value=!Number.isFinite(nextAny)||nextAny-now>60;
+  // 始発前は終了扱いにせず、当日の最終便を過ぎた後だけ終了とする。
+  value=nextToday===Infinity&&(firstToday===Infinity||now>=firstToday);
  }
  trainServiceClosedTodayCache={nodeId:current.id,now,dateKey,seed,services,value};
  return value;
@@ -5018,6 +5012,13 @@ function renderBoardingScreen(selectedMode=null,availableChoices=null){
   document.querySelectorAll("[data-transport-mode]").forEach(button=>button.addEventListener("click",()=>runWithTravelLoading("transport","交通機関を読み込み中",()=>renderBoardingScreen(button.dataset.transportMode,choices))));
   return;
  }
+ if(selectedMode&&(["rail","limited-express","shinkansen","shinkansen-fast","shinkansen-semi","shinkansen-local"].includes(selectedMode)||selectedMode.startsWith("shinkansen-service:"))){
+  const station=getCurrentNode(),services=station?getTimetableServicesForNode(station.id):[];
+  if(!hasTrainDepartureToday(station,services,service=>isBoardingChoiceMatch(service,selectedMode))){
+   renderGameFrame("公共交通機関に乗る",'<div class="game-panel train-closed-notice"><p>本日の電車は終了しました。</p></div>');
+   return;
+  }
+ }
  if(selectedMode==="shinkansen"){
   const station=getCurrentNode(),services=getTimetableServicesForNode(station.id);
   const availableNames=[...new Set(services.filter(service=>{
@@ -5122,7 +5123,7 @@ function renderBoardingScreen(selectedMode=null,availableChoices=null){
   }).join("");
   return '<section class="line-departure-group"><header><strong>'+escapeGameText(directionLabel)+'</strong><span>'+escapeGameText(group.trainType||"方面別")+'</span>'+(statusLabel?'<b class="line-departure-delay">'+escapeGameText(statusLabel)+'</b>':"")+'</header>'+main+(later?'<div class="line-departure-following">'+later+'</div>':"")+'</section>';
  }).join("");
- const emptyMessage=(selectedMode==="rail"||selectedMode==="limited-express"||selectedMode.startsWith("shinkansen-"))&&isTrainServiceClosedToday(current,stationServices)?"本日の列車は終了しました":"現在の時刻以降に利用できる便がありません。";
+ const emptyMessage=(selectedMode==="rail"||selectedMode==="limited-express"||selectedMode.startsWith("shinkansen-"))&&isTrainServiceClosedToday(current,stationServices)?"本日の電車は終了しました。":"現在の時刻以降に利用できる便がありません。";
  const selectedChoice=choices.find(choice=>choice.id===selectedMode);
  const body='<p class="game-lead">'+escapeGameText(current?.name||demoGame.station.name)+' 発 · '+escapeGameText(selectedChoice?.label||serviceModeLabel(selectedMode))+'</p><div class="boarding-guidance">各方面の次発・次々発の行き先も確認できます。街で観光や買い物をしてから戻ることも、発車時刻まで時間を進めることもできます。</div>'+(groupCards?'<div class="line-departure-groups">'+groupCards+'</div>':'<div class="game-panel"><p>'+emptyMessage+'</p></div>')+'<div class="boarding-return-row"><button class="game-outline-button" id="boarding-return-station">駅・街へ戻る</button></div>';
  renderGameFrame("公共交通機関に乗る",body,"交通機関を選び直す",()=>renderBoardingScreen());
@@ -5304,7 +5305,7 @@ function renderDetailedTimetable(){
   const rows=displayDepartures.slice(0,4).map(x=>{const route=transportRoutes.find(r=>r.id===x.service.routeId);const badge=x.coupled?x.service.coupledLabel:serviceKindLabel(x.service.kind,x.service);const coupledLines={"hayabusa-komachi":"東北・秋田新幹線","yamabiko-tsubasa":"東北・山形新幹線","sunrise-twin":"東海道・山陽本線","narita-express":"成田空港線"};const line=categoryLabel||(x.coupled?(coupledLines[x.service.coupledGroup]||route?.name||serviceModeLabel(group.mode)):(route?.name||serviceModeLabel(group.mode)));const delay=x.delayMinutes>0?(state.language==="en"?"Delayed "+x.delayMinutes+" min":"約"+x.delayMinutes+"分遅延"):"";return '<div class="departure-board-row"><strong class="departure-time">'+formatClock(x.departure)+'</strong><span class="service-kind-badge kind-'+serviceBadgeClass(x.service.kind,x.service)+'">'+escapeGameText(badge)+'</span><span class="departure-destination">'+escapeGameText([...new Set(x.terminals)].join("・"))+'</span><span class="departure-line">'+escapeGameText(line)+'</span>'+(delay?'<span class="departure-delay">'+escapeGameText(delay)+'</span>':'')+'</div>';}).join("")||'<div class="departure-board-row departure-board-empty">この方向の発車予定はありません</div>';
   return '<section class="platform-board platform-board-'+group.mode+'"><header><strong>'+names[group.mode]+'</strong><span class="platform-type platform-mode-'+group.mode+'">'+(group.mode==="rail"?"鉄道":group.mode==="shinkansen"?"新幹線":group.mode==="bus"?"バス":group.mode==="ferry"?"船":"航空")+'</span></header>'+rows+'</section>';
  }).join("");
- const closedNotice=isTrainServiceClosedToday(current,services)?'<div class="game-panel train-closed-notice"><strong>本日の列車は終了しました</strong></div>':"";
+ const closedNotice=isTrainServiceClosedToday(current,services)?'<div class="game-panel train-closed-notice"><strong>本日の電車は終了しました。</strong></div>':"";
  renderGameFrame("駅・交通拠点の発車案内",renderTransportDisruptionNotice(current)+'<div class="departure-board-title"><strong>'+escapeGameText(current.name)+' 発車案内</strong><span>'+gameDateLabel()+' '+gameTime()+'</span></div><p class="muted">鉄道・新幹線と、バス・船・航空は独立した番号で管理しています。</p>'+closedNotice+'<div class="departure-board">'+(boards||"発車案内を表示できる路線がありません。")+'</div>');
 }
 function renderTimetable() {
@@ -5340,7 +5341,7 @@ function renderTimetable() {
   return '<article class="route-card route-line-card"><div class="route-card-head"><div><span class="route-type">'+serviceModeLabel(group.type)+'</span><h2>'+escapeGameText(group.name)+'</h2></div><span class="route-direction-count">'+count+'方面</span></div>'+sections+'</article>';
  }).join("");
  const closed=isTrainServiceClosedToday(getCurrentNode(),getTimetableServices());
- const body=groups.length?'<p class="game-lead">'+escapeGameText(demoGame.station.name)+'から利用できる路線</p><div class="demo-note">方面ごとに次発・次々発の行先、降車駅、運賃を確認できます。</div><div class="route-list">'+rows+'</div>':closed?'<div class="game-panel"><h2>本日の列車は終了しました</h2></div>':'<div class="game-panel"><h2>移動できる交通機関がありません</h2></div>';
+ const body=groups.length?'<p class="game-lead">'+escapeGameText(demoGame.station.name)+'から利用できる路線</p><div class="demo-note">方面ごとに次発・次々発の行先、降車駅、運賃を確認できます。</div><div class="route-list">'+rows+'</div>':closed?'<div class="game-panel"><h2>本日の電車は終了しました。</h2></div>':'<div class="game-panel"><h2>移動できる交通機関がありません</h2></div>';
  renderGameFrame("路線別時刻表",renderTransportDisruptionNotice(current)+body);
  document.querySelectorAll("[data-route-journey]").forEach(button=>button.addEventListener("click",()=>{
   const journey=journeys[Number(button.dataset.routeJourney)];
