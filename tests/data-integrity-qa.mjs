@@ -382,6 +382,20 @@ if (excessiveLocalHeadways.length) {
     excessiveLocalHeadways.map(service => service.id + "(" + service.intervalMinutes + "分)").join(", "));
 }
 
+const appScript = fs.readFileSync(path.join(root, "script.js"), "utf8");
+for (const required of [
+  "function getRailPhysicalPathForService",
+  "function getAffectedServiceSegmentIndexes",
+  "function getTransportSeatOptions",
+  "function getTransportFatigueBase",
+  "travel.fatigueMultiplier",
+  'id:"green"',
+  'id:"suite"',
+  'id:"business"',
+  'id:"first"'
+]) {
+  if (!appScript.includes(required)) errors.push("交通・座席機能の実装が不足しています: " + required);
+}
 const attractionCount = placesData.places.reduce((sum, group) => sum + (group.attractions || []).length, 0);
 console.log("全国データ整合性チェック:");
 console.log("- 交通拠点: " + nodesData.nodes.length);
