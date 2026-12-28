@@ -4580,7 +4580,8 @@ function ensureDisruptionSeed(){
 function getDailyWeatherAffectedRoutes(dateKey){
  const disruptionSeed=ensureDisruptionSeed();
  if(dailyWeatherAffectedRoutesCache.has(dateKey))return dailyWeatherAffectedRoutesCache.get(dateKey);
- // Aggregate complete conventional-rail routes; timetable fragments must not count as separate lines.
+ // Select one weather region per day. A regional event must never fan out across
+ // unrelated weather regions simply because many routes are registered nationally.
  const routeMap=new Map();
  getTimetableServices().forEach(service=>{
   if(serviceMode(service)!=="rail")return;
@@ -4594,11 +4595,20 @@ function getDailyWeatherAffectedRoutes(dateKey){
   const warned=regions.filter(region=>getWeatherForRegion(region,dateKey,0).warning);
   return {...item,regions,warned};
  }).filter(item=>item.warned.length);
+ const activeRegions=[...new Set(candidates.flatMap(item=>item.warned))].sort();
+ if(!activeRegions.length){
+  const empty={selected:new Set(),major:false,count:0,region:null};
+  dailyWeatherAffectedRoutesCache.set(dateKey,empty);
+  return empty;
+ }
  const major=stableGameHash(disruptionSeed+"|"+dateKey+"|major-weather-disaster")%100<3;
- const count=major?Math.min(candidates.length,12+stableGameHash(disruptionSeed+"|"+dateKey+"|major-count")%7):Math.min(candidates.length,3+stableGameHash(disruptionSeed+"|"+dateKey+"|weather-count")%5);
- const ranked=candidates.sort((a,b)=>stableGameHash(disruptionSeed+"|"+dateKey+"|"+a.key+"|route-order")-stableGameHash(disruptionSeed+"|"+dateKey+"|"+b.key+"|route-order"));
- const selected=new Set(ranked.slice(0,count).map(item=>item.key));
- const result={selected,major,count};
+ const region=activeRegions[stableGameHash(disruptionSeed+"|"+dateKey+"|regional-weather-area")%activeRegions.length];
+ const regionalCandidates=candidates.filter(item=>item.warned.includes(region)).sort((a,b)=>
+  stableGameHash(disruptionSeed+"|"+dateKey+"|"+region+"|"+a.key+"|route-order")-
+  stableGameHash(disruptionSeed+"|"+dateKey+"|"+region+"|"+b.key+"|route-order"));
+ const count=Math.min(regionalCandidates.length,major?3+stableGameHash(disruptionSeed+"|"+dateKey+"|"+region+"|major-count")%3:1+stableGameHash(disruptionSeed+"|"+dateKey+"|"+region+"|weather-count")%2);
+ const selected=new Set(regionalCandidates.slice(0,count).map(item=>item.key));
+ const result={selected,major,count,region};
  dailyWeatherAffectedRoutesCache.set(dateKey,result);
  if(dailyWeatherAffectedRoutesCache.size>90)dailyWeatherAffectedRoutesCache.delete(dailyWeatherAffectedRoutesCache.keys().next().value);
  return result;
@@ -4629,14 +4639,7 @@ const transportRunDelayCache=new Map();
 const transportMaximumDelayCache=new Map();
 function getRailManagementAreaKey(node){
  if(!node)return "不明";
- const prefecture=String(node.prefecture||"");
- if(prefecture==="北海道")return "JR北海道";
- if(["青森県","岩手県","宮城県","秋田県","山形県","福島県","茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県","新潟県","山梨県","長野県"].includes(prefecture))return "JR東日本";
- if(["静岡県","愛知県","岐阜県","三重県"].includes(prefecture))return "JR東海";
- if(["富山県","石川県","福井県","滋賀県","京都府","大阪府","兵庫県","奈良県","和歌山県","鳥取県","島根県","岡山県","広島県","山口県"].includes(prefecture))return "JR西日本";
- if(["徳島県","香川県","愛媛県","高知県"].includes(prefecture))return "JR四国";
- if(["福岡県","佐賀県","長崎県","熊本県","大分県","宮崎県","鹿児島県"].includes(prefecture))return "JR九州";
- return prefecture;
+ return getWeatherAreaForNode(node).key||"全国";
 }
 function getServiceManagementSections(stops){
  const sections=[];
@@ -4653,10 +4656,14 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
  const disruptionSeed=ensureDisruptionSeed();
  const mode=serviceMode(service),routeKey=service.routeId||service.id,cacheKey=dateKey+"|"+routeKey;
  if(transportDisruptionCache.has(cacheKey))return resolveTransportDisruptionState(transportDisruptionCache.get(cacheKey),dateKey);
+ if(visited.has(routeKey))return null;
+ visited.add(routeKey);
  const routeInfo=getTransportRouteById(service.routeId);
  const stops=Array.isArray(routeInfo?.stops)&&routeInfo.stops.length>1?routeInfo.stops:(Array.isArray(service.stops)&&service.stops.length?service.stops:[]);
  const managementSections=getServiceManagementSections(stops);
- const managementSection=managementSections.length?managementSections[stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|management-area")%managementSections.length]:null;
+ const daily=getDailyWeatherAffectedRoutes(dateKey);
+ const regionalSection=managementSections.find(section=>section.area===daily.region);
+ const managementSection=regionalSection||(managementSections.length?managementSections[stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|management-area")%managementSections.length]:null);
  const sectionStops=managementSection?.stops?.length>1?managementSection.stops:stops;
  const sectionSegments=new Set(sectionStops.slice(1).map((id,index)=>[sectionStops[index],id].sort().join("|")));
  const regions=[...new Set(sectionStops.map(id=>{const node=getTransportNodeById(id);return node?getWeatherAreaForNode(node).key:null;}).filter(Boolean))];
@@ -4664,7 +4671,7 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
  const weather=warnedRegions.length?getWeatherForRegion(warnedRegions[0],dateKey,0):getWeatherForRegion(regions[0]||"全国",dateKey,0);
  const region=weather.region||warnedRegions[0]||regions[0]||"全国";
  const isLocal=mode==="rail"&&(routeInfo?.speedClass==="local"||/ローカル線|支線/.test(service.name+" "+routeKey));
- const daily=getDailyWeatherAffectedRoutes(dateKey),weatherAffected=warnedRegions.length>0&&daily.selected.has(routeKey);
+ const weatherAffected=warnedRegions.includes(daily.region)&&daily.selected.has(routeKey);
  let result=null;
  if(mode==="shinkansen"){
   const technical=stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|technical")%100;
@@ -4680,16 +4687,26 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
   }
   if(!result){const roll=stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|"+mode+"-incident")%100;if(roll<2.2)result={status:"suspended",delayMinutes:0,region,weather:weather.condition,cause:mode==="flight"?"機材点検":"船舶点検",routeId:routeKey,temporary:true,recoveryAt:540+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|"+mode+"-recovery")%600)};else if(roll<6.5)result={status:"delayed",delayMinutes:15+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|"+mode+"-incident-delay")%4)*15,region,weather:weather.condition,cause:mode==="flight"?"機材繰り":"港内混雑",routeId:routeKey};}
  }else if(weatherAffected){
+  // Two explicit scopes: one local section, or a regional weather event.
   const roll=stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|impact-type")%100;
-  if(isLocal||roll<35){
-   const affectedSegmentKeys=sectionStops.slice(1).flatMap((id,index)=>{
-    const left=getTransportNodeById(sectionStops[index]),right=getTransportNodeById(id);
-    const leftArea=left?getWeatherAreaForNode(left).key:"",rightArea=right?getWeatherAreaForNode(right).key:"";
-    return warnedRegions.includes(leftArea)||warnedRegions.includes(rightArea)?[[sectionStops[index],id].sort().join("|")]:[];
-   });
-   result={status:"suspended",delayMinutes:0,region,weather:weather.condition,cause:weather.warningLabel,routeId:routeKey,affectedSegmentKeys};
+  const regionalEvent=!isLocal&&roll>=70;
+  const targetRegion=warnedRegions.slice().sort((a,b)=>String(a).localeCompare(String(b),"ja"))[stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|weather-region")%warnedRegions.length];
+  const regionalSegments=sectionStops.slice(1).flatMap((id,index)=>{
+   const left=getTransportNodeById(sectionStops[index]),right=getTransportNodeById(id);
+   const leftArea=left?getWeatherAreaForNode(left).key:"",rightArea=right?getWeatherAreaForNode(right).key:"";
+   return leftArea===targetRegion&&rightArea===targetRegion?[[sectionStops[index],id].sort().join("|")]:[];
+  });
+  const localCandidates=sectionStops.slice(1).flatMap((id,index)=>{
+   const left=getTransportNodeById(sectionStops[index]),right=getTransportNodeById(id);
+   const leftArea=left?getWeatherAreaForNode(left).key:"",rightArea=right?getWeatherAreaForNode(right).key:"";
+   return leftArea===targetRegion||rightArea===targetRegion?[[sectionStops[index],id].sort().join("|")]:[];
+  });
+  const ordered=localCandidates.slice().sort((a,b)=>stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|local-weather-segment|"+a)-stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|local-weather-segment|"+b));
+  const affectedSegmentKeys=regionalEvent?regionalSegments:(ordered.length?[ordered[0]]:[]);
+  if(affectedSegmentKeys.length){
+   const suspended=stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|weather-status")%100<(regionalEvent?35:25);
+   result={status:suspended?"suspended":"delayed",delayMinutes:suspended?0:10+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|delay")%5)*10,region:targetRegion,weather:weather.condition,cause:weather.warningLabel,routeId:routeKey,affectedSegmentKeys,disruptionScope:regionalEvent?"regional":"local",affectedRegionKey:targetRegion};
   }
-  else result={status:"delayed",delayMinutes:10+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|delay")%5)*10,region,weather:weather.condition,cause:weather.warningLabel,routeId:routeKey};
  }else if(mode==="rail"){
   // Conventional rail incidents: railway-only causes belong exclusively to rail services.
   const roll=stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|incident")%100;
@@ -4743,26 +4760,20 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
   serviceSegments.forEach(segment=>(sharingIndex.routesBySegment.get(segment)||[]).forEach(id=>overlappingRoutes.add(id)));
   // Preserve the original candidate order: selected weather routes first, then timetable route order.
   const candidateRouteIds=[...daily.selected,...sharingIndex.routeOrder].filter((id,index,list)=>id!==routeKey&&overlappingRoutes.has(id)&&list.indexOf(id)===index);
-  for(const affectedRouteId of candidateRouteIds){
+  for(const affectedRouteId of candidateRouteIds.slice(0,4)){
+   if(visited.size>=4)break;
+   if(visited.has(affectedRouteId))continue;
    const affectedService=sharingIndex.serviceByRoute.get(affectedRouteId);
-   const affectedRoute=sharingIndex.routeById.get(affectedRouteId);
-   const affectedStops=affectedRoute?.stops?.length?affectedRoute.stops:(affectedService?.stops||[]);
-   if(!affectedService||affectedStops.length<2)continue;
-   const affectedSegments=sharingIndex.routeSegments.get(affectedRouteId)||new Set();
-   const sharedSegmentNodes=affectedStops.slice(1).flatMap((id,index)=>affectedSegments.has([affectedStops[index],id].sort().join("|"))?[affectedStops[index],id]:[]);
-   const affectedWeather=sharedSegmentNodes.map(id=>getTransportNodeById(id)).filter(Boolean).map(node=>getWeatherForRegion(getWeatherAreaForNode(node).key,dateKey,0,node)).find(item=>item.warning);
-   const candidateWeatherAffected=!!affectedWeather&&daily.selected.has(affectedRouteId);
-   const candidateIncident=stableGameHash(disruptionSeed+"|"+dateKey+"|"+affectedRouteId+"|incident")%100<2;
-   if(!candidateWeatherAffected&&!candidateIncident)continue;
-   const affectedLocal=affectedRoute?.speedClass==="local"||/ローカル線|支線/.test((affectedService.name||"")+" "+affectedRouteId);
-   const impactRoll=stableGameHash(disruptionSeed+"|"+dateKey+"|"+affectedRouteId+"|impact-type")%100;
-   const affectedRegion=affectedWeather?.region||region;
-   const affectedCondition=affectedWeather?.condition||weather.condition;
-   if(candidateWeatherAffected&&(affectedLocal||impactRoll<35)){
-    shared={status:"suspended",delayMinutes:0,region:affectedRegion,weather:affectedCondition,cause:affectedWeather?.warningLabel||"同一区間の運休",routeId:routeKey,affectedSegmentKeys:affectedStops.slice(1).flatMap((id,index)=>serviceSegments.has([affectedStops[index],id].sort().join("|"))?[[affectedStops[index],id].sort().join("|")]:[])};
-   }else{
-    shared={status:"delayed",delayMinutes:10+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+affectedRouteId+"|delay")%5)*10,region:affectedRegion,weather:affectedCondition,cause:candidateWeatherAffected?(affectedWeather?.warningLabel||"同一区間の遅延"):"同一区間の輸送障害",routeId:routeKey,affectedSegmentKeys:affectedStops.slice(1).flatMap((id,index)=>serviceSegments.has([affectedStops[index],id].sort().join("|"))?[[affectedStops[index],id].sort().join("|")]:[])};
-   }
+   if(!affectedService)continue;
+   // Reuse an existing incident only on identical physical track sections.
+   // This prevents a route-wide or multi-route cascade from being invented.
+   const nextVisited=new Set(visited);nextVisited.add(routeKey);
+   const sourceDisruption=getServiceDisruption(affectedService,dateKey,nextVisited);
+   if(!sourceDisruption)continue;
+   const sourceSegments=Array.isArray(sourceDisruption.affectedSegmentKeys)?sourceDisruption.affectedSegmentKeys:[];
+   const sharedSegments=sourceSegments.filter(segment=>serviceSegments.has(segment));
+   if(!sharedSegments.length)continue;
+   shared={...sourceDisruption,routeId:routeKey,affectedSegmentKeys:sharedSegments,sharedPhysicalSection:true};
    if(shared.status==="suspended")break;
   }
   if(shared)result=shared;
