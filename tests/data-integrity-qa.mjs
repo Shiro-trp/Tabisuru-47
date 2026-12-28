@@ -219,6 +219,48 @@ for (const id of ["limited-thunderbird-down", "limited-thunderbird-up"]) {
   }
 }
 
+// Airport network policy: local airports connect to their nearest regional hub
+// plus the appropriate Tokyo/Kansai gateway. Kushiro and Kagoshima retain both
+// long-distance gateways as explicit exceptions.
+const expectedAirportPartners = {
+  "niigata-airport": ["sendai-airport", "kansai-airport"],
+  "kushiro-airport": ["new-chitose-airport", "haneda-airport", "kansai-airport"],
+  "aomori-airport": ["new-chitose-airport", "kansai-airport"],
+  "komatsu-airport": ["chubu-airport", "haneda-airport"],
+  "yonago-airport": ["hiroshima-airport", "haneda-airport"],
+  "kochi-airport": ["hiroshima-airport", "haneda-airport"],
+  "kagoshima-airport": ["fukuoka-airport", "haneda-airport", "kansai-airport"]
+};
+const airportFlightRoutes = nodesData.routes.filter(route => route.type === "flight");
+for (const [airportId, expectedPartners] of Object.entries(expectedAirportPartners)) {
+  const actualPartners = airportFlightRoutes
+    .filter(route => (route.stops || []).includes(airportId))
+    .map(route => route.stops.find(stopId => stopId !== airportId))
+    .sort();
+  if (JSON.stringify(actualPartners) !== JSON.stringify([...expectedPartners].sort())) {
+    errors.push("地方空港の航空路線構成が不正: " + airportId + " / " + actualPartners.join(","));
+  }
+}
+const chinaShikokuAirports = nodesData.nodes.filter(node =>
+  node.type === "airport" && ["中国", "四国"].includes(node.region)
+).map(node => node.id).sort();
+if (JSON.stringify(chinaShikokuAirports) !== JSON.stringify(["hiroshima-airport", "kochi-airport", "yonago-airport"].sort())) {
+  errors.push("中国・四国地方の空港構成が不正です");
+}
+if (nodesData.nodes.some(node => node.id === "matsuyama-airport" || /松山空港/.test(node.name))) {
+  errors.push("削除対象の松山空港が残っています");
+}
+const kochiAirportBus = servicesData.services.filter(service => service.routeId === "kochi-airport-bus");
+if (kochiAirportBus.length !== 2 ||
+    !kochiAirportBus.some(service => service.direction === "out" && service.stops.join(",") === "kochi-sta,kochi-airport") ||
+    !kochiAirportBus.some(service => service.direction === "back" && service.stops.join(",") === "kochi-airport,kochi-sta")) {
+  errors.push("高知駅〜高知龍馬空港の往復バスが不正です");
+}
+const towadaAccess = placesData.places.find(group => group.nodeId === "shichinohe-towada-sta");
+if (!towadaAccess || !(towadaAccess.attractions || []).some(place => place.id === "attr-shichinohe-towada-oirase")) {
+  errors.push("七戸十和田駅の十和田湖・奥入瀬観光アクセスがありません");
+}
+
 const expectedHubs = {
   "別府温泉": "beppu-sta",
   "鳴門の渦潮": "naruto-sta",
