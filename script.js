@@ -4621,12 +4621,14 @@ function getRailPhysicalPathForService(service){
  if(stops.length<2)return stops;
  const routePaths=transportRoutes.filter(route=>route.type==="rail"&&Array.isArray(route.stops)&&route.stops.length>=stops.length).map(route=>route.stops);
  const candidates=[];
- for(const path of routePaths){
-  let cursor=0,indices=[];
-  for(const id of stops){const found=path.indexOf(id,cursor);if(found<0){indices=[];break;}indices.push(found);cursor=found+1;}
-  if(indices.length!==stops.length)continue;
-  const exactEndpoints=indices[0]===0&&indices.at(-1)===path.length-1;
-  candidates.push({path:path.slice(indices[0],indices.at(-1)+1),exactEndpoints,span:indices.at(-1)-indices[0]});
+ for(const originalPath of routePaths){
+  for(const path of [originalPath,originalPath.slice().reverse()]){
+   let cursor=0,indices=[];
+   for(const id of stops){const found=path.indexOf(id,cursor);if(found<0){indices=[];break;}indices.push(found);cursor=found+1;}
+   if(indices.length!==stops.length)continue;
+   const exactEndpoints=indices[0]===0&&indices.at(-1)===path.length-1;
+   candidates.push({path:path.slice(indices[0],indices.at(-1)+1),exactEndpoints,span:indices.at(-1)-indices[0]});
+  }
  }
  candidates.sort((a,b)=>Number(b.exactEndpoints)-Number(a.exactEndpoints)||(a.exactEndpoints?b.path.length-a.path.length:a.span-b.span));
  const ownRoute=getTransportRouteById(service.routeId);
@@ -4692,12 +4694,18 @@ function getServiceManagementSections(stops){
 function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
  if(!service)return null;
  const disruptionSeed=ensureDisruptionSeed();
- const mode=serviceMode(service),routeKey=service.routeId||service.id,cacheKey=dateKey+"|"+routeKey;
+ const mode=serviceMode(service),routeKey=service.routeId||service.id;
+ const physicalPath=mode==="rail"?getRailPhysicalPathForService(service):[];
+ const forwardPathKey=physicalPath.join(">");
+ const reversePathKey=physicalPath.slice().reverse().join(">");
+ const physicalPathKey=forwardPathKey&&reversePathKey?(forwardPathKey<reversePathKey?forwardPathKey:reversePathKey):routeKey;
+ const visitKey=mode==="rail"?"rail:"+physicalPathKey:routeKey;
+ const cacheKey=dateKey+"|"+visitKey;
  if(transportDisruptionCache.has(cacheKey))return resolveTransportDisruptionState(transportDisruptionCache.get(cacheKey),dateKey);
- if(visited.has(routeKey))return null;
- visited.add(routeKey);
+ if(visited.has(visitKey)||visited.has(routeKey))return null;
+ visited.add(visitKey);visited.add(routeKey);
  const routeInfo=getTransportRouteById(service.routeId);
- const stops=mode==="rail"?getRailPhysicalPathForService(service):(Array.isArray(routeInfo?.stops)&&routeInfo.stops.length>1?routeInfo.stops:(Array.isArray(service.stops)&&service.stops.length?service.stops:[]));
+ const stops=mode==="rail"?physicalPath:(Array.isArray(routeInfo?.stops)&&routeInfo.stops.length>1?routeInfo.stops:(Array.isArray(service.stops)&&service.stops.length?service.stops:[]));
  const managementSections=getServiceManagementSections(stops);
  const daily=getDailyWeatherAffectedRoutes(dateKey);
  const regionalSection=managementSections.find(section=>section.area===daily.region);
@@ -4800,12 +4808,15 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
   const candidateRouteIds=[...daily.selected,...sharingIndex.routeOrder].filter((id,index,list)=>id!==routeKey&&overlappingRoutes.has(id)&&list.indexOf(id)===index);
   for(const affectedRouteId of candidateRouteIds.slice(0,4)){
    if(visited.size>=4)break;
-   if(visited.has(affectedRouteId))continue;
    const affectedService=sharingIndex.serviceByRoute.get(affectedRouteId);
    if(!affectedService)continue;
+   const affectedPath=getRailPhysicalPathForService(affectedService);
+   const affectedForward=affectedPath.join(">"),affectedReverse=affectedPath.slice().reverse().join(">");
+   const affectedVisitKey="rail:"+(affectedForward<affectedReverse?affectedForward:affectedReverse);
+   if(visited.has(affectedVisitKey)||visited.has(affectedRouteId))continue;
    // Reuse an existing incident only on identical physical track sections.
    // This prevents a route-wide or multi-route cascade from being invented.
-   const nextVisited=new Set(visited);nextVisited.add(routeKey);
+   const nextVisited=new Set(visited);nextVisited.add(visitKey);nextVisited.add(routeKey);
    const sourceDisruption=getServiceDisruption(affectedService,dateKey,nextVisited);
    if(!sourceDisruption)continue;
    const sourceSegments=Array.isArray(sourceDisruption.affectedSegmentKeys)?sourceDisruption.affectedSegmentKeys:[];
