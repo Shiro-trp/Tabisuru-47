@@ -66,6 +66,11 @@ jobs:
           cat /tmp/tabisuru-http.log
           exit 1
 
+      - name: Run selectable pastime test
+        run: node tests/pastime-qa.mjs
+        env:
+          BASE_URL: http://127.0.0.1:4173
+
       - name: Run hub fallback dining test
         run: node tests/hub-fallback-qa.mjs
         env:

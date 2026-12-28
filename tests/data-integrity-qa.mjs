@@ -9,6 +9,26 @@ const servicesData = read("transport-services.json");
 const placesData = read("places.json");
 
 const errors = [];
+const isSkiArea = place => /スキー場/.test(String(place.name || "")) ||
+  String(place.category || "") === "スキー場" || place.facilityType === "ski-resort";
+const isOnsen = place => !isSkiArea(place) &&
+  (/温泉/.test(String(place.name || "")) || /温泉/.test(String(place.category || "")));
+const visibleAttractions = group => (group?.attractions || []).filter(place =>
+  place.category !== "食文化体験" &&
+  !isOnsen(place) &&
+  !/街並み散策/.test(String(place.name || "") + " " + String(place.category || "")) &&
+  place.facilityType !== "lottery-counter"
+);
+const streetStrolls = placesData.places.flatMap(group =>
+  (group.attractions || []).filter(place =>
+    /街並み散策/.test(String(place.name || "") + " " + String(place.category || ""))
+  )
+);
+if (streetStrolls.length) errors.push("街並み散策が観光地データに残っています: " + streetStrolls.length);
+const zeroAttractionHubs = nodesData.nodes.filter(node =>
+  visibleAttractions(placesData.places.find(group => group.nodeId === node.id)).length === 0
+);
+
 const unique = (values, label) => {
   const seen = new Set();
   for (const value of values) {
@@ -178,6 +198,8 @@ console.log("- 路線: " + nodesData.routes.length);
 console.log("- 運行サービス: " + servicesData.services.length);
 console.log("- 施設登録拠点: " + placesData.places.length);
 console.log("- 観光・体験スポット: " + attractionCount);
+console.log("- 観光地0件の拠点: " + zeroAttractionHubs.length);
+console.log("- 街並み散策データ: " + streetStrolls.length);
 console.log("- 方向検査対象: " + trendByService.size + " サービス");
 if (errors.length) {
   console.error("検出した問題 (" + errors.length + "件):");
