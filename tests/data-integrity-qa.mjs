@@ -29,6 +29,14 @@ const zeroAttractionHubs = nodesData.nodes.filter(node =>
   visibleAttractions(placesData.places.find(group => group.nodeId === node.id)).length === 0
 );
 const weekdayFields = ["closedWeekdays", "weeklyClosedDays"];
+
+const validSeasons = new Set(["spring", "summer", "autumn", "winter"]);
+for (const group of placesData.places) for (const place of group.attractions || []) {
+  if (place.availableSeasons !== undefined && (!Array.isArray(place.availableSeasons) || !place.availableSeasons.length || place.availableSeasons.some(season => !validSeasons.has(season)))) errors.push("季節営業データが不正: " + place.name);
+  if (place.availableMonths !== undefined && (!Array.isArray(place.availableMonths) || !place.availableMonths.length || place.availableMonths.some(month => !Number.isInteger(month) || month < 1 || month > 12))) errors.push("季節営業月データが不正: " + place.name);
+  if ((place.availableSeasons || place.availableMonths || place.seasonalOpeningLabel) && !place.seasonNote && !place.seasonalOpeningLabel) errors.push("季節営業の説明が不足: " + place.name);
+}
+
 for (const group of placesData.places) for (const place of group.attractions || []) for (const field of weekdayFields) {
   if (place[field] !== undefined && (!Array.isArray(place[field]) || place[field].some(day => !Number.isInteger(day) || day < 0 || day > 6))) errors.push("休業曜日データが不正: " + place.name + " / " + field);
 }
@@ -233,6 +241,7 @@ console.log("- 観光地0件の拠点: " + zeroAttractionHubs.length);
 console.log("- 季節営業スポット: " + placesData.places.flatMap(group => group.attractions || []).filter(place => place.availableMonths || place.availableSeasons?.length < 4 || place.seasonalOpeningLabel).length);
 console.log("- 施設上限・飲食店ジャンル重複チェック: 拠点ごとに検査");
 console.log("- 秘境駅候補（宗太郎駅・小幌駅）: " + (sotaroNode && koboroNode ? "保持" : "要確認"));
+console.log("- 小幌駅の施設データ拠点: " + (placesData.places.some(group => group.nodeId === "koboro-sta") ? "登録" : "未登録"));
 console.log("- 街並み散策データ: " + streetStrolls.length);
 console.log("- 方向検査対象: " + trendByService.size + " サービス");
 if (errors.length) {
