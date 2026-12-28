@@ -28,6 +28,8 @@ if (streetStrolls.length) errors.push("街並み散策が観光地データに�
 const zeroAttractionHubs = nodesData.nodes.filter(node =>
   visibleAttractions(placesData.places.find(group => group.nodeId === node.id)).length === 0
 );
+if (zeroAttractionHubs.length) errors.push("観光地0件の拠点があります: " + zeroAttractionHubs.map(node => node.id).join(", "));
+if (placesData.places.length !== nodesData.nodes.length) errors.push("交通拠点と施設データ拠点の件数が一致しません");
 const weekdayFields = ["closedWeekdays", "weeklyClosedDays"];
 
 
@@ -177,6 +179,29 @@ for (const group of placesData.places) {
 }
 unique(attractionIds, "観光・体験ID");
 
+const busServices = servicesData.services.filter(service => service.kind === "bus");
+for (const service of busServices) {
+  if (!Number.isInteger(service.startMinute) || !Number.isInteger(service.endMinute) ||
+      service.startMinute < 0 || service.startMinute >= service.endMinute || service.endMinute > 1439) {
+    errors.push("バスの始発・最終時刻が未設定または不正: " + service.id);
+  }
+}
+for (const routeId of ["ainokaze-toyama", "oito"]) {
+  for (const direction of ["out", "back"]) {
+    const schedule = servicesData.routeSchedules[routeId + "_" + direction];
+    if (!Array.isArray(schedule?.sections) || !schedule.sections.length) errors.push("区間別運行間隔が未設定: " + routeId + "_" + direction);
+    else for (const section of schedule.sections) {
+      if (!Number.isFinite(section.baseIntervalMinutes) || section.baseIntervalMinutes <= 0 ||
+          !nodesData.nodes.some(node => node.id === section.from) || !nodesData.nodes.some(node => node.id === section.to)) {
+        errors.push("区間運行間隔が不正: " + routeId + " / " + section.from + "-" + section.to);
+      }
+    }
+  }
+}
+for (const id of ["oito-matsumoto-shinano-omachi-out", "oito-shinano-omachi-matsumoto-back"]) {
+  const service = servicesData.services.find(item => item.id === id);
+  if (!service || service.intervalMinutes !== 60 || !service.stops.includes("shinano-omachi-sta")) errors.push("大糸線の信濃大町行短区間列車がありません: " + id);
+}
 const serviceStopIds = new Set(servicesData.services.flatMap(service => service.stops || []));
 
 const koboroNode = nodeMap.get("koboro-sta");
