@@ -82077,7 +82077,19 @@
           "checkOutTime": "10:00"
         }
       ],
-      "souvenirShops": []
+      "souvenirShops": [],
+      "convenienceStores": [
+        {
+          "id": "convenience-higashi-maizuru-sta",
+          "name": "東舞鶴駅前のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
+      ]
     },
     {
       "nodeId": "tenryukyo-sta",
@@ -82200,7 +82212,19 @@
           "checkOutTime": "10:00"
         }
       ],
-      "souvenirShops": []
+      "souvenirShops": [],
+      "convenienceStores": [
+        {
+          "id": "convenience-tenryukyo-sta",
+          "name": "天竜峡駅前のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
+      ]
     },
     {
       "nodeId": "iida-sta",
@@ -82324,7 +82348,19 @@
           "checkOutTime": "10:00"
         }
       ],
-      "souvenirShops": []
+      "souvenirShops": [],
+      "convenienceStores": [
+        {
+          "id": "convenience-iida-sta",
+          "name": "飯田駅前のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
+      ]
     },
     {
       "nodeId": "komagane-sta",
@@ -82447,7 +82483,19 @@
           "checkOutTime": "10:00"
         }
       ],
-      "souvenirShops": []
+      "souvenirShops": [],
+      "convenienceStores": [
+        {
+          "id": "convenience-komagane-sta",
+          "name": "駒ケ根駅前のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
+      ]
     },
     {
       "nodeId": "naruto-sta",
@@ -82571,7 +82619,19 @@
           "checkOutTime": "10:00"
         }
       ],
-      "souvenirShops": []
+      "souvenirShops": [],
+      "convenienceStores": [
+        {
+          "id": "convenience-naruto-sta",
+          "name": "鳴門駅前のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
+      ]
     },
     {
       "nodeId": "shin-sapporo-sta",
@@ -82696,7 +82756,19 @@
           "checkOutTime": "10:00"
         }
       ],
-      "souvenirShops": []
+      "souvenirShops": [],
+      "convenienceStores": [
+        {
+          "id": "convenience-shin-sapporo-sta",
+          "name": "新札幌駅前のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
+      ]
     },
     {
       "nodeId": "minami-chitose-sta",
@@ -82820,7 +82892,19 @@
           "checkOutTime": "10:00"
         }
       ],
-      "souvenirShops": []
+      "souvenirShops": [],
+      "convenienceStores": [
+        {
+          "id": "convenience-minami-chitose-sta",
+          "name": "南千歳駅前のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
+      ]
     },
     {
       "nodeId": "sannomiya-bus-terminal",
@@ -82944,7 +83028,19 @@
           "checkOutTime": "10:00"
         }
       ],
-      "souvenirShops": []
+      "souvenirShops": [],
+      "convenienceStores": [
+        {
+          "id": "convenience-sannomiya-bus-terminal",
+          "name": "神姫バス神戸三宮バスターミナル前のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
+      ]
     },
     {
       "nodeId": "hamamatsucho-sta",
@@ -83068,7 +83164,19 @@
           "checkOutTime": "10:00"
         }
       ],
-      "souvenirShops": []
+      "souvenirShops": [],
+      "convenienceStores": [
+        {
+          "id": "convenience-hamamatsucho-sta",
+          "name": "浜松町駅前のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
+      ]
     },
     {
       "nodeId": "yawatahama-sta",
@@ -83192,7 +83300,19 @@
           "checkOutTime": "10:00"
         }
       ],
-      "souvenirShops": []
+      "souvenirShops": [],
+      "convenienceStores": [
+        {
+          "id": "convenience-yawatahama-sta",
+          "name": "八幡浜駅前のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
+      ]
     },
     {
       "nodeId": "nishi-maizuru-sta",
@@ -83313,7 +83433,19 @@
           "checkOutTime": "10:00"
         }
       ],
-      "souvenirShops": []
+      "souvenirShops": [],
+      "convenienceStores": [
+        {
+          "id": "convenience-nishi-maizuru-sta",
+          "name": "西舞鶴駅前のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
+      ]
     },
     {
       "nodeId": "amami-area",
@@ -84661,7 +84793,19 @@
       ],
       "lodging": [],
       "restaurants": [],
-      "souvenirShops": []
+      "souvenirShops": [],
+      "convenienceStores": [
+        {
+          "id": "convenience-akabane-sta",
+          "name": "赤羽駅前のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
+      ]
     },
     {
       "nodeId": "takao-sta",
@@ -84829,7 +84973,19 @@
       ],
       "lodging": [],
       "restaurants": [],
-      "souvenirShops": []
+      "souvenirShops": [],
+      "convenienceStores": [
+        {
+          "id": "convenience-higashi-kanagawa-sta",
+          "name": "東神奈川駅前のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
+      ]
     },
     {
       "nodeId": "shin-yokohama-sta",
@@ -84859,7 +85015,19 @@
       ],
       "lodging": [],
       "restaurants": [],
-      "souvenirShops": []
+      "souvenirShops": [],
+      "convenienceStores": [
+        {
+          "id": "convenience-shin-yokohama-sta",
+          "name": "新横浜駅前のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
+      ]
     },
     {
       "nodeId": "machida-sta",
@@ -84885,7 +85053,19 @@
       ],
       "lodging": [],
       "restaurants": [],
-      "souvenirShops": []
+      "souvenirShops": [],
+      "convenienceStores": [
+        {
+          "id": "convenience-machida-sta",
+          "name": "町田駅前のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
+      ]
     },
     {
       "nodeId": "hashimoto-kanagawa-sta",
@@ -84911,7 +85091,19 @@
       ],
       "lodging": [],
       "restaurants": [],
-      "souvenirShops": []
+      "souvenirShops": [],
+      "convenienceStores": [
+        {
+          "id": "convenience-hashimoto-kanagawa-sta",
+          "name": "橋本駅前のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
+      ]
     },
     {
       "nodeId": "shin-fuji-sta",
@@ -84937,7 +85129,19 @@
       ],
       "lodging": [],
       "restaurants": [],
-      "souvenirShops": []
+      "souvenirShops": [],
+      "convenienceStores": [
+        {
+          "id": "convenience-shin-fuji-sta",
+          "name": "新富士駅前のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
+      ]
     },
     {
       "nodeId": "shin-omura-sta",
@@ -84963,7 +85167,19 @@
       ],
       "lodging": [],
       "restaurants": [],
-      "souvenirShops": []
+      "souvenirShops": [],
+      "convenienceStores": [
+        {
+          "id": "convenience-shin-omura-sta",
+          "name": "新大村駅前のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
+      ]
     },
     {
       "nodeId": "karatsu-sta",
@@ -84992,7 +85208,19 @@
       ],
       "lodging": [],
       "restaurants": [],
-      "souvenirShops": []
+      "souvenirShops": [],
+      "convenienceStores": [
+        {
+          "id": "convenience-karatsu-sta",
+          "name": "唐津駅前のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
+      ]
     },
     {
       "nodeId": "kubota-sta",
