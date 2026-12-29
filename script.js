@@ -2094,8 +2094,8 @@ function beginTravelAnimation({from,to,mode="rail",minutes=0,detail="",walkingTr
   if(["rail","shinkansen","bus","ferry","flight","taxi"].includes(mode))playGameEffect(mode);
   window.setTimeout(()=>{if(typeof onArrive==="function")onArrive();},3200);
 }
-function getStaminaMax(){return Math.max(100,Number(demoGame.staminaMax)||100);}
-function getFullnessMax(){return Math.max(10,Number(demoGame.fullnessMax)||10);}
+function getStaminaMax(){return Math.max(100,Number(demoGame.staminaMax)||100,Number(demoGame.stamina)||0);}
+function getFullnessMax(){return Math.max(10,Number(demoGame.fullnessMax)||10,Number(demoGame.fullness)||0);}
 function renderStatusBar() {
   return '<div class="travel-status"><div><span>所持金</span><strong>¥'+demoGame.money.toLocaleString("ja-JP")+'</strong></div><div><span>体力</span><strong>'+gameIcon("heart",15)+' '+demoGame.stamina+'/'+getStaminaMax()+'</strong></div><div><span>満腹度</span><strong>'+gameIcon("meal",15)+' '+demoGame.fullness+'/'+getFullnessMax()+'</strong></div></div>';
 }
@@ -6638,8 +6638,8 @@ function isPremiumMeal(place,item){return Number(item?.cost)>=2600||place?.premi
 function renderConvenienceStore(place) {
   const items=[
     {name:"お菓子",description:"チョコレートやスナックなど、手軽に食べられるお菓子。",price:700,fullness:2},
-    {name:"おにぎり",description:"具材を選べる定番のおにぎり。",price:1100,fullness:4},
-    {name:"お弁当",description:"主菜とご飯がそろったボリュームのあるお弁当。",price:1900,fullness:7}
+    {name:"おにぎり",description:"具材を選べる定番のおにぎり。",price:1200,fullness:4},
+    {name:"お弁当",description:"主菜とご飯がそろったボリュームのあるお弁当。",price:2200,fullness:7}
   ];
   const cards=items.map((item,index)=>{
     const canPay=demoGame.money>=item.price,canEat=demoGame.fullness<getFullnessMax();
