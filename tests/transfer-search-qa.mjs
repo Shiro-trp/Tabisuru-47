@@ -38,6 +38,8 @@ try {
     return { id: node.id, name: node.name };
   });
   await page.locator(".station-hero").waitFor({ state: "visible", timeout: 15000 });
+  const stampClose = page.locator("#stamp-notice-close");
+  if (await stampClose.isVisible().catch(() => false)) await stampClose.click();
   await page.locator("#open-transfer-guide").click();
   await page.locator("#transfer-destination-search").waitFor({ state: "visible", timeout: 10000 });
 
