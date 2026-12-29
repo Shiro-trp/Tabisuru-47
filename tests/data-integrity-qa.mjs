@@ -611,7 +611,10 @@ try {
 
 if (!appScript.includes("function createThemeStampSheet(def,nodeId,rallyState)")) errors.push("訪問地点を起点にしたテーマ別8地点シート生成処理がありません");
 if (!appScript.includes("shuffleStampTargets(def.targets.filter(item=>item.id!==nodeId)).slice(0,7)")) errors.push("テーマ別スタンプラリーの残り7地点がランダム選出されていません");
-if (!appScript.includes("const targetCards=targets.map")) errors.push("テーマ別シートが抽選済み8地点を表示していません");
+if (!appScript.includes("const targetCards=sortStampTargetsByRegion(targets).map")) errors.push("テーマ別シートの対象地点が地方順で表示されていません");
+if (!appScript.includes("const STAMP_PREFECTURE_NORTH_TO_SOUTH=")) errors.push("テーマ別スタンプラリーの北から南への地方順が定義されていません");
+if (!appScript.includes("拠点：'+escapeGameText(hubName)")) errors.push("テーマ別スタンプラリーの対象拠点名が表示されていません");
+if (!appScript.includes("const targets=sortStampTargetsByRegion(selected)")) errors.push("テーマ別シート生成時に対象地点を地方順へ並べ替えていません");
 
 if (!appScript.includes('function showDestinationArrivalNotice(')) errors.push("目的地到着演出がありません");
 if (!appScript.includes('return {mode:"flag"')) errors.push("フラッグモードの中間目的地達成通知がありません");
