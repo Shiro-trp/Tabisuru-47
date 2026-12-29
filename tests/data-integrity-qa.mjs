@@ -543,7 +543,7 @@ for (const [label, condition] of [
   ["ボタンのダブルタップ拡大抑制", /button,a,\[role="button"\]\s*\{[^}]*touch-action:manipulation/s.test(layoutCss)],
   ["入力欄の自動ズーム抑制", /input,select,textarea\s*\{[^}]*font-size:16px/s.test(layoutCss)],
   ["狭い画面向けレイアウト", /@media\(max-width:380px\)/.test(layoutCss)],
-  ["表示バージョン1.8.0", /id="app-version">v1.8.0/.test(appHtml)]
+  ["表示バージョン1.8.1", /id="app-version">v1.8.1/.test(appHtml)]
 ]) {
   if (!condition) errors.push("画面レイアウト回帰チェックに失敗: " + label);
 }
@@ -614,6 +614,10 @@ if (nodesData.routes.filter(route => route.type === "walk").some(route => route.
   errors.push("三宮以外に一般徒歩移動として扱われる路線が追加されています");
 }
 if (!appScript.includes('fare=0;baseFare=0;fareItems=[{label:"徒歩連絡",amount:0}];')) errors.push("徒歩連絡が無料で処理されていません");
+if (appScript.includes('新快速料金') || appScript.includes('快速料金')) errors.push("快速・新快速に追加料金が残っています");
+if (!appScript.includes('count:5,reward:10000},{count:10,reward:25000},{count:20,reward:60000},{count:30,reward:120000},{count:47,reward:250000')) errors.push("都道府県スタンプ報酬が更新されていません");
+if (!appScript.includes('THEME_STAMP_MILESTONES=[{count:3,reward:5000},{count:5,reward:15000},{count:8,reward:30000}]')) errors.push("テーマ別スタンプ報酬が更新されていません");
+
 if (!appScript.includes('service.routeId==="sannomiya-terminal-walk"') ||
     !appScript.includes('walkingTransfer:isSannomiyaWalkingTransfer')) {
   errors.push("三宮の既存徒歩連絡に限定した専用演出がありません");
@@ -676,10 +680,10 @@ if (!appScript.includes("let weatherForecastOffset=0,weatherRenderToken=0;")) er
 if (!appScript.includes("if(renderToken!==weatherRenderToken)return;")) errors.push("古い天気画面の非同期描画を破棄する処理がありません");
 const serviceWorkerScript = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const indexHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
-if (!serviceWorkerScript.includes('tabisuru47-shell-v514')) errors.push("Service Workerのキャッシュ世代が更新されていません");
+if (!serviceWorkerScript.includes('tabisuru47-shell-v515')) errors.push("Service Workerのキャッシュ世代が更新されていません");
 if (!serviceWorkerScript.includes("Promise.allSettled(APP_SHELL.map(path => cache.add(path)))")) errors.push("一部アセットのキャッシュ失敗でService Worker全体がインストール失敗する可能性があります");
 if (!serviceWorkerScript.includes('caches.match(request, { ignoreSearch: true }).then(cached => cached || response)')) errors.push("HTTPエラー時にキャッシュ済みアプリ資産へフォールバックしません");
-if (!indexHtml.includes("script.js?v=20261229-fare-tiers1") || !indexHtml.includes("style.css?v=20261229-fare-tiers1")) errors.push("アプリ本体のキャッシュバスターが更新されていません");
+if (!indexHtml.includes("script.js?v=20261229-stamp-fares1") || !indexHtml.includes("style.css?v=20261229-stamp-fares1")) errors.push("アプリ本体のキャッシュバスターが更新されていません");
 
 const naraRouteExpectations = {
   "nara-kintetsu-nara-line": ["namba-sta","loop-tsuruhashi","ikoma-sta","rail-3100201","kintetsu-nara-sta"],
