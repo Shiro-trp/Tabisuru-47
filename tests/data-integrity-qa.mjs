@@ -669,6 +669,7 @@ if (!disruptionCardCss.includes("-webkit-line-clamp:2")) errors.push("運休・�
 
 if (!appScript.includes("const hasLocalDisruptions=getTransportDisruptionsForNode(currentNode).length>0")) errors.push("現在地に影響する運行情報の判定がありません");
 if (!appScript.includes("(index===a||index===b)")) errors.push("運休情報が影響区間に隣接する駅へ誤って拡大表示されます");
+if (!appScript.includes("const start=pathIndexes[i],end=pathIndexes[i+1],step=start<=end?1:-1;")) errors.push("上下線の逆方向で影響区間を正しく判定できません");
 if (!appScript.includes("if(!from||!to)continue;")) errors.push("影響区間を特定できない路線を全線運休として表示する可能性があります");
 if (!appScript.includes("hasLocalDisruptions?'game-action-card-alert':''")) errors.push("現在地に影響する場合の全国運行情報ボタン強調がありません");
 if (appScript.includes("renderTransportDisruptionNotice(getCurrentNode(),true)")) errors.push("拠点画面に大きな運行情報カードが残っています");
