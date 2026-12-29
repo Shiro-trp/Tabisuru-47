@@ -2204,7 +2204,8 @@
       "operator": "各鉄道事業者",
       "lines": [
         "大和路線",
-        "奈良線"
+        "奈良線",
+        "JR関西本線・大和路線"
       ],
       "lat": 34.681,
       "lon": 135.818,
@@ -6639,7 +6640,8 @@
       "lines": [
         "JR関西本線(大和路線)(加茂～ＪＲ難波)",
         "JR和歌山線",
-        "近鉄生駒線"
+        "近鉄生駒線",
+        "近鉄田原本線"
       ],
       "lat": 34.597448,
       "lon": 135.704005,
@@ -8299,7 +8301,8 @@
         "大阪環状線",
         "阪和線",
         "大和路線",
-        "大阪メトロ"
+        "大阪メトロ",
+        "近鉄南大阪線"
       ],
       "lat": 34.647,
       "lon": 135.513
@@ -8315,7 +8318,8 @@
       "lines": [
         "南海本線",
         "南海高野線",
-        "大阪メトロ御堂筋線・四つ橋線・千日前線"
+        "大阪メトロ御堂筋線・四つ橋線・千日前線",
+        "近鉄奈良線"
       ],
       "lat": 34.666,
       "lon": 135.501
@@ -9715,7 +9719,9 @@
       "region": "近畿",
       "operator": "JR西日本",
       "lines": [
-        "大阪環状線"
+        "大阪環状線",
+        "近鉄奈良線",
+        "近鉄大阪線"
       ],
       "lat": 34.6658,
       "lon": 135.533
@@ -10052,6 +10058,239 @@
       "lat": 37.6517,
       "lon": 139.8747,
       "source": "https://www.jreast.co.jp/"
+    },
+    {
+      "id": "ikoma-sta",
+      "name": "生駒駅",
+      "type": "station",
+      "prefecture": "奈良県",
+      "city": "生駒市",
+      "region": "近畿",
+      "operator": "近畿日本鉄道",
+      "lines": [
+        "近鉄奈良線",
+        "近鉄生駒線",
+        "近鉄けいはんな線",
+        "生駒ケーブル"
+      ],
+      "lat": 34.6914,
+      "lon": 135.7006,
+      "source": "https://www.kintetsu.co.jp/station/",
+      "walkAreas": [
+        "生駒山・宝山寺"
+      ]
+    },
+    {
+      "id": "gakken-nara-tomigaoka-sta",
+      "name": "学研奈良登美ヶ丘駅",
+      "type": "station",
+      "prefecture": "奈良県",
+      "city": "奈良市",
+      "region": "近畿",
+      "operator": "近畿日本鉄道",
+      "lines": [
+        "近鉄けいはんな線"
+      ],
+      "lat": 34.7269,
+      "lon": 135.7493,
+      "source": "https://www.kintetsu.co.jp/station/"
+    },
+    {
+      "id": "kintetsu-nara-sta",
+      "name": "近鉄奈良駅",
+      "type": "station",
+      "prefecture": "奈良県",
+      "city": "奈良市",
+      "region": "近畿",
+      "operator": "近畿日本鉄道",
+      "lines": [
+        "近鉄奈良線"
+      ],
+      "lat": 34.684,
+      "lon": 135.827,
+      "source": "https://www.kintetsu.co.jp/station/",
+      "walkAreas": [
+        "奈良公園・東大寺・ならまち"
+      ]
+    },
+    {
+      "id": "yamatoyagi-sta",
+      "name": "大和八木駅",
+      "type": "station",
+      "prefecture": "奈良県",
+      "city": "橿原市",
+      "region": "近畿",
+      "operator": "近畿日本鉄道",
+      "lines": [
+        "近鉄大阪線",
+        "近鉄橿原線"
+      ],
+      "lat": 34.5133,
+      "lon": 135.7926,
+      "source": "https://www.kintetsu.co.jp/station/",
+      "walkAreas": [
+        "橿原市街・今井町"
+      ]
+    },
+    {
+      "id": "yamatotakada-sta",
+      "name": "大和高田駅",
+      "type": "station",
+      "prefecture": "奈良県",
+      "city": "大和高田市",
+      "region": "近畿",
+      "operator": "近畿日本鉄道",
+      "lines": [
+        "近鉄大阪線"
+      ],
+      "lat": 34.5157,
+      "lon": 135.7366,
+      "source": "https://www.kintetsu.co.jp/station/"
+    },
+    {
+      "id": "goido-sta",
+      "name": "五位堂駅",
+      "type": "station",
+      "prefecture": "奈良県",
+      "city": "香芝市",
+      "region": "近畿",
+      "operator": "近畿日本鉄道",
+      "lines": [
+        "近鉄大阪線"
+      ],
+      "lat": 34.5352,
+      "lon": 135.7155,
+      "source": "https://www.kintetsu.co.jp/station/"
+    },
+    {
+      "id": "haibara-sta",
+      "name": "榛原駅",
+      "type": "station",
+      "prefecture": "奈良県",
+      "city": "宇陀市",
+      "region": "近畿",
+      "operator": "近畿日本鉄道",
+      "lines": [
+        "近鉄大阪線"
+      ],
+      "lat": 34.5324,
+      "lon": 135.9525,
+      "source": "https://www.kintetsu.co.jp/station/",
+      "walkAreas": [
+        "室生寺・宇陀"
+      ]
+    },
+    {
+      "id": "yoshino-sta",
+      "name": "吉野駅",
+      "type": "station",
+      "prefecture": "奈良県",
+      "city": "吉野郡吉野町",
+      "region": "近畿",
+      "operator": "近畿日本鉄道",
+      "lines": [
+        "近鉄吉野線"
+      ],
+      "lat": 34.3968,
+      "lon": 135.8572,
+      "source": "https://www.kintetsu.co.jp/station/",
+      "walkAreas": [
+        "吉野山・吉野桜"
+      ]
+    },
+    {
+      "id": "takada-sta",
+      "name": "高田駅",
+      "type": "station",
+      "prefecture": "奈良県",
+      "city": "大和高田市",
+      "region": "近畿",
+      "operator": "近畿日本鉄道",
+      "lines": [
+        "JR和歌山線",
+        "JR桜井線"
+      ],
+      "lat": 34.5155,
+      "lon": 135.7456,
+      "source": "https://www.kintetsu.co.jp/station/"
+    },
+    {
+      "id": "shakudo-sta",
+      "name": "尺土駅",
+      "type": "station",
+      "prefecture": "奈良県",
+      "city": "葛城市",
+      "region": "近畿",
+      "operator": "近畿日本鉄道",
+      "lines": [
+        "近鉄南大阪線",
+        "近鉄御所線"
+      ],
+      "lat": 34.508,
+      "lon": 135.737,
+      "source": "https://www.kintetsu.co.jp/station/"
+    },
+    {
+      "id": "furuichi-sta",
+      "name": "古市駅",
+      "type": "station",
+      "prefecture": "奈良県",
+      "city": "羽曳野市",
+      "region": "近畿",
+      "operator": "近畿日本鉄道",
+      "lines": [
+        "近鉄南大阪線",
+        "近鉄長野線"
+      ],
+      "lat": 34.552,
+      "lon": 135.606,
+      "source": "https://www.kintetsu.co.jp/station/"
+    },
+    {
+      "id": "hirahata-sta",
+      "name": "平端駅",
+      "type": "station",
+      "prefecture": "奈良県",
+      "city": "大和郡山市",
+      "region": "近畿",
+      "operator": "近畿日本鉄道",
+      "lines": [
+        "近鉄橿原線",
+        "近鉄天理線"
+      ],
+      "lat": 34.565,
+      "lon": 135.782,
+      "source": "https://www.kintetsu.co.jp/station/"
+    },
+    {
+      "id": "nishi-tawaramoto-sta",
+      "name": "西田原本駅",
+      "type": "station",
+      "prefecture": "奈良県",
+      "city": "磯城郡田原本町",
+      "region": "近畿",
+      "operator": "近畿日本鉄道",
+      "lines": [
+        "近鉄田原本線"
+      ],
+      "lat": 34.556,
+      "lon": 135.792,
+      "source": "https://www.kintetsu.co.jp/station/"
+    },
+    {
+      "id": "gose-sta",
+      "name": "近鉄御所駅",
+      "type": "station",
+      "prefecture": "奈良県",
+      "city": "御所市",
+      "region": "近畿",
+      "operator": "近畿日本鉄道",
+      "lines": [
+        "近鉄御所線"
+      ],
+      "lat": 34.463,
+      "lon": 135.74,
+      "source": "https://www.kintetsu.co.jp/station/"
     }
   ],
   "routes": [
@@ -12239,7 +12478,8 @@
       "stops": [
         "nara-sta",
         "rail-1163705",
-        "rail-1163710"
+        "rail-1163710",
+        "takada-sta"
       ],
       "speedClass": "trunk",
       "operatorType": "jr",
@@ -12252,6 +12492,8 @@
       "type": "rail",
       "stops": [
         "rail-3100201",
+        "hirahata-sta",
+        "yamatoyagi-sta",
         "rail-3100217"
       ],
       "speedClass": "trunk",
@@ -12265,6 +12507,7 @@
       "type": "rail",
       "stops": [
         "rail-1160708",
+        "takada-sta",
         "rail-1163613",
         "rail-1163611",
         "rail-1163617",
@@ -12281,7 +12524,8 @@
       "type": "rail",
       "stops": [
         "rail-3100217",
-        "rail-1163611"
+        "rail-1163611",
+        "yoshino-sta"
       ],
       "speedClass": "trunk",
       "operatorType": "private",
@@ -14684,6 +14928,132 @@
       "operatorType": "jr",
       "fareMultiplier": 1,
       "speedFactor": 1
+    },
+    {
+      "id": "nara-kintetsu-nara-line",
+      "name": "近鉄奈良線（大阪難波～近鉄奈良）",
+      "type": "rail",
+      "stops": [
+        "namba-sta",
+        "loop-tsuruhashi",
+        "ikoma-sta",
+        "rail-3100201",
+        "kintetsu-nara-sta"
+      ],
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "nara-kintetsu-kyoto-line",
+      "name": "近鉄京都線（京都～大和西大寺）",
+      "type": "rail",
+      "stops": [
+        "kyoto-sta",
+        "rail-3100201"
+      ],
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "nara-kintetsu-keihanna-line",
+      "name": "近鉄けいはんな線（生駒～学研奈良登美ヶ丘）",
+      "type": "rail",
+      "stops": [
+        "ikoma-sta",
+        "gakken-nara-tomigaoka-sta"
+      ],
+      "speedClass": "urban",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "nara-kintetsu-ikoma-line",
+      "name": "近鉄生駒線（生駒～王寺）",
+      "type": "rail",
+      "stops": [
+        "ikoma-sta",
+        "rail-1160708"
+      ],
+      "speedClass": "local",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "nara-kintetsu-osaka-line",
+      "name": "近鉄大阪線（大阪上本町～榛原）",
+      "type": "rail",
+      "stops": [
+        "loop-tsuruhashi",
+        "goido-sta",
+        "yamatotakada-sta",
+        "yamatoyagi-sta",
+        "rail-1163710",
+        "haibara-sta"
+      ],
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "nara-kintetsu-minamiosaka-line",
+      "name": "近鉄南大阪線（大阪阿部野橋～橿原神宮前）",
+      "type": "rail",
+      "stops": [
+        "tennoji-sta",
+        "furuichi-sta",
+        "shakudo-sta",
+        "rail-3100217"
+      ],
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "nara-kintetsu-tenri-line",
+      "name": "近鉄天理線（平端～天理）",
+      "type": "rail",
+      "stops": [
+        "hirahata-sta",
+        "rail-1163705"
+      ],
+      "speedClass": "local",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "nara-kintetsu-gose-line",
+      "name": "近鉄御所線（尺土～近鉄御所）",
+      "type": "rail",
+      "stops": [
+        "shakudo-sta",
+        "gose-sta"
+      ],
+      "speedClass": "local",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "nara-kintetsu-tawaramoto-line",
+      "name": "近鉄田原本線（新王寺～西田原本）",
+      "type": "rail",
+      "stops": [
+        "rail-1160708",
+        "nishi-tawaramoto-sta"
+      ],
+      "speedClass": "local",
+      "operatorType": "private",
+      "fareMultiplier": 0.88,
+      "speedFactor": 0.9
     }
   ],
   "coordinateNote": "緯度・経度は地図表示用の概略座標。観光拠点は代表位置。 追加駅の座標はstation_databaseの駅データを参照。",
