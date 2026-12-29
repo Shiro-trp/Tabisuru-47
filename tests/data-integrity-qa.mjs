@@ -69,7 +69,15 @@ for (const group of placesData.places) {
 if (!appScript.includes("return attractions.concat(souvenirShops,restaurants,localFood,fallbackRestaurant,lodging,onsenLodging,fallbackLodging);")) errors.push("拠点画面で登録済み観光地を全件表示する処理がありません");
 if (!appScript.includes('if(state.mode==="flag"||state.mode==="score")await placesDataReady;')) errors.push("スコアアタック開始前に観光地データの読み込み完了を待機していません");
 if (appScript.includes("return souvenirShops.concat(attractions,restaurants,localFood,fallbackRestaurant,lodging,onsenLodging,fallbackLodging).slice(0,24)")) errors.push("拠点画面の表示件数制限で目的地観光地が隠れる可能性があります");
-if (!scoreAttackScript.includes('place.category==="観光地"&&place.missionEligible')) errors.push("スコアアタックの目的地が観光地カテゴリに限定されていません");
+if (!appScript.includes("function isTownVisibleAttraction(place)")) errors.push("目的地として選べる観光地と街歩き画面の表示判定が共通化されていません");
+if (!appScript.includes("isTownVisibleAttraction(place)&&place.missionEligible")) errors.push("フラッグモードの目的地が街歩き画面に表示される観光地に限定されていません");
+if (!scoreAttackScript.includes("isTownVisibleAttraction(place)&&place.missionEligible")) errors.push("スコアアタックの目的地が街歩き画面に表示される観光地に限定されていません");
+const hiddenOnsenDestinationCandidates = placesData.places.flatMap(group => (group.attractions || []).filter(place => {
+  const name = String(place.name || "");
+  const skiArea = /スキー場/.test(name) || String(place.category || "") === "スキー場" || place.facilityType === "ski-resort";
+  return place.category === "観光地" && place.missionEligible === true && !skiArea && /温泉/.test(name) && !/温泉公園/.test(name);
+}));
+if (hiddenOnsenDestinationCandidates.length && (!appScript.includes("const isOnsen=!isSkiArea&&/温泉/.test(name)&&!/温泉公園/.test(name);") || !appScript.includes("return !isOnsen;"))) errors.push("街歩きで宿泊施設扱いとなる温泉を目的地候補から除外できていません");
 if (!appScript.includes('const isOnsen=place=>!isSkiArea(place)&&/温泉/.test(String(place.name||""))&&!/温泉公園/.test(String(place.name||""));')) errors.push("温泉街・温泉郷を温泉宿泊候補に含める判定がありません");
 if (!appScript.includes('isOnsen:isOnsenLodging')) errors.push("既存の温泉宿泊施設が温泉施設として判定されません");
 if (!appScript.includes('currentMinute<6*60||currentMinute+60>18*60')) errors.push("日帰り温泉の営業時間が06:00〜18:00ではありません");
