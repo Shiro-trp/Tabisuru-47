@@ -1427,6 +1427,7 @@ async function startNewTrip() {
   demoGame.horseRacing = null; demoGame.horseRaceNumber = 0; demoGame.lastLotteryResult = null;
   demoGame.stampNotice = null;
   demoGame.themeStampNotice = null;
+  demoGame.themeStampNotices = [];
   demoGame.lastVisitedPlace = null;
   demoGame.fullnessElapsedMinutes = 0;
   demoGame.staminaLoad = 0;
@@ -3028,7 +3029,7 @@ function renderStationScreen(){
   scenery.innerHTML=getHubSceneryMarkup(latestStation,latestWeather.condition);
   scanHubSceneCanvases(scenery);
  }).catch(error=>console.warn("Hub background refresh skipped:",error));
- $("#stamp-notice-close")?.addEventListener("click",()=>$("#stamp-notice-overlay")?.remove());
+ $("#stamp-notice-close")?.addEventListener("click",()=>{ $("#stamp-notice-overlay")?.remove(); if(demoGame.themeStampNotices?.length)renderStationScreen(); });
  $("#open-boarding").addEventListener("click",()=>runWithTravelLoading("transport","交通機関を準備しています",()=>Promise.all([transportNodesReady,transportServicesReady]).then(()=>renderBoardingScreen())));
  $("#open-stamp-rally").addEventListener("click",renderStampRally);
  $("#open-national-disruptions")?.addEventListener("click",()=>runWithTravelLoading("transport","運行情報を確認しています",()=>Promise.all([transportNodesReady,transportServicesReady]).then(renderNationalTransportDisruptions)));
@@ -6711,27 +6712,48 @@ function migrateThemeStampSheet(def,sheet){
  if(!Array.isArray(sheet.stamps))sheet.stamps=[];
  return sheet;
 }
+function renderThemeStampGlyph(id){
+ const glyphs={
+  "hot-spring-tour":'<path d="M18 49c-5-5 5-8 0-13s5-8 0-13M32 49c-5-5 5-8 0-13s5-8 0-13M46 49c-5-5 5-8 0-13s5-8 0-13"/><path d="M12 53h40"/>',
+  "castle-tour":'<path d="M13 52V25h8V17h7v8h8V17h7v8h8v27z"/><path d="M25 52V39h14v13M8 52h48M17 32h5m20 0h5"/>',
+  "garden-tour":'<path d="M32 52V30M32 39c-10 0-15-5-15-13 9 0 15 5 15 13ZM32 34c0-10 6-16 16-16 0 10-6 16-16 16Z"/><path d="M20 52h24"/>',
+  "heritage-tour":'<path d="M12 52h40M17 52V24h30v28M12 24h40L32 11zM24 30v15m16-15v15"/>',
+  "ramen-tour":'<path d="M10 31h44l-5 17H15zM8 31h48M18 25c-3-4 3-5 0-9m14 9c-3-4 3-5 0-9m14 9c-3-4 3-5 0-9"/><path d="M20 39h24"/>',
+  "dam-tour":'<path d="M12 52 21 16h22l9 36zM18 39h28M16 47h32"/><path d="M26 16v36m12-36v36"/>'
+ };
+ return '<svg class="stamp-icon-svg" viewBox="0 0 64 64" role="img" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">'+(glyphs[id]||'<path d="M18 10h28v44l-14-9-14 9z"/>')+'</g></svg>';
+}
 function checkStampRallyArrival(nodeId){
  const node=transportNodes.find(item=>item.id===nodeId);if(!node)return null;
- const rallyState=getStampRallyState();let latest=null;
+ const rallyState=getStampRallyState();const notices=[];
  STAMP_RALLY_DEFINITIONS.forEach(def=>{
   if(!def.targets.some(item=>item.id===nodeId))return;
-  let sheet=rallyState.sheets.find(item=>item.id===def.id),acquired=false;
-  if(!sheet){sheet=createThemeStampSheet(def,nodeId,rallyState);acquired=!!sheet;}
-  else sheet=migrateThemeStampSheet(def,sheet);
-  if(!sheet||!sheet.targets.some(item=>item.id===nodeId)||sheet.stamps.includes(nodeId))return;
-  sheet.stamps.push(nodeId);let reward=0;
-  THEME_STAMP_MILESTONES.filter(item=>sheet.stamps.length>=item.count&&!sheet.rewards.includes(item.count)).forEach(item=>{sheet.rewards.push(item.count);reward+=item.reward;});
-  if(reward)demoGame.money+=reward;
-  latest={id:def.id,name:def.name,nodeName:node.name,count:sheet.stamps.length,total:sheet.targets.length,reward,acquired};
+  let sheet=rallyState.sheets.find(item=>item.id===def.id),acquired=false,reward=0;
+  if(!sheet){
+   sheet=createThemeStampSheet(def,nodeId,rallyState);
+   acquired=!!sheet;
+   if(!sheet)return;
+  }else{
+   sheet=migrateThemeStampSheet(def,sheet);
+   if(!sheet||!sheet.targets.some(item=>item.id===nodeId)||sheet.stamps.includes(nodeId))return;
+   sheet.stamps.push(nodeId);
+   THEME_STAMP_MILESTONES.filter(item=>sheet.stamps.length>=item.count&&!sheet.rewards.includes(item.count)).forEach(item=>{sheet.rewards.push(item.count);reward+=item.reward;});
+   if(reward)demoGame.money+=reward;
+  }
+  notices.push({id:def.id,name:def.name,nodeName:node.name,count:sheet.stamps.length,total:sheet.targets.length,reward,acquired});
  });
- if(latest){demoGame.themeStampNotice=latest;playMissionClearSound();}
- return latest;
+ if(notices.length){
+  if(!Array.isArray(demoGame.themeStampNotices))demoGame.themeStampNotices=[];
+  demoGame.themeStampNotices.push(...notices);
+  playMissionClearSound();
+ }
+ return notices[notices.length-1]||null;
 }
 function renderThemeStampNotice(){
- const notice=demoGame.themeStampNotice;if(!notice)return "";
- demoGame.themeStampNotice=null;
- return '<div class="stamp-notice-overlay" id="stamp-notice-overlay" role="dialog" aria-modal="true" aria-label="スタンプ獲得"><div class="game-panel theme-stamp-notice stamp-notice-card stamp-notice-modal"><div class="stamp-press-wrap" aria-hidden="true"><div class="stamp-ink">'+escapeGameText(STAMP_RALLY_DEFINITIONS.find(def=>def.id===notice.id)?.icon||'認定')+'</div></div><div class="stamp-notice-copy"><strong>'+(notice.acquired?'スタンプラリーシートを入手！':'スタンプを獲得！')+'</strong><p>'+escapeGameText(notice.name)+'：'+escapeGameText(notice.nodeName)+'</p><p>'+notice.count+' / '+notice.total+'か所'+(notice.reward?' · 報酬 ¥'+notice.reward.toLocaleString("ja-JP"):'')+'</p><button class="game-main-button stamp-notice-dismiss" id="stamp-notice-close" type="button">閉じる</button></div></div></div>';
+ if(!Array.isArray(demoGame.themeStampNotices))demoGame.themeStampNotices=[];
+ if(!demoGame.themeStampNotices.length&&demoGame.themeStampNotice){demoGame.themeStampNotices.push(demoGame.themeStampNotice);demoGame.themeStampNotice=null;}
+ const notice=demoGame.themeStampNotices.shift();if(!notice)return "";
+ return '<div class="stamp-notice-overlay" id="stamp-notice-overlay" role="dialog" aria-modal="true" aria-label="スタンプ獲得"><div class="game-panel theme-stamp-notice stamp-notice-card stamp-notice-modal"><div class="stamp-press-wrap" aria-hidden="true"><div class="stamp-ink">'+renderThemeStampGlyph(notice.id)+'</div></div><div class="stamp-notice-copy"><strong>'+(notice.acquired?'スタンプラリーシートを入手！':'スタンプを獲得！')+'</strong><p>'+escapeGameText(notice.name)+'：'+escapeGameText(notice.nodeName)+'</p><p>'+notice.count+' / '+notice.total+'か所'+(notice.reward?' · 報酬 ¥'+notice.reward.toLocaleString("ja-JP"):'')+'</p><button class="game-main-button stamp-notice-dismiss" id="stamp-notice-close" type="button">閉じる</button></div></div></div>';
 }
 function renderStampRally(){
  const rally=getStampRallyState();
