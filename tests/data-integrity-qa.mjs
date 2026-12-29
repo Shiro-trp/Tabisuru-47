@@ -755,6 +755,7 @@ if (!appScript.includes("Math.max(100,before)+20") || appScript.includes("Math.m
 
 // 長距離フェリーは航行距離が長いほど疲労倍率が低下し、他の交通機関には影響しない。
 if (!appScript.includes('const ferryDistanceRelief=serviceMode(service)==="ferry"?Math.max(.35,1/(1+Math.max(0,ferryDistanceKm-100)/450)):1;') || !appScript.includes('selectedSeat.fatigue*ferryDistanceRelief')) errors.push("長距離フェリーの疲労軽減処理がありません");
+if (!appScript.includes("if(travel.protectStaminaOnArrival)demoGame.stamina=Math.max(1,demoGame.stamina);") || !appScript.includes('protectStaminaOnArrival:serviceMode(service)==="flight"')) errors.push("飛行機移動の到着時体力保証がありません");
 
 if (errors.length) {
   console.error("検出した問題 (" + errors.length + "件):");
