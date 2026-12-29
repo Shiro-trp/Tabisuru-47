@@ -13020,6 +13020,7 @@
       "type": "rail",
       "stops": [
         "yonago-sta",
+        "yonago-airport",
         "sakaiminato-sta"
       ],
       "speedClass": "trunk",
@@ -15356,6 +15357,17 @@
       "operatorType": "private",
       "fareMultiplier": 0.9,
       "speedFactor": 0.9
+    },
+    {
+      "id": "yonago-airport-sakaiminato-bus",
+      "name": "米子駅〜米子鬼太郎空港〜境港駅（外浜線）",
+      "type": "bus",
+      "stops": [
+        "yonago-sta",
+        "yonago-airport",
+        "sakaiminato-sta"
+      ],
+      "speedClass": "regional"
     }
   ],
   "coordinateNote": "緯度・経度は地図表示用の概略座標。観光拠点は代表位置。 追加駅の座標はstation_databaseの駅データを参照。",
