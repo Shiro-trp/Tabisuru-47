@@ -4684,12 +4684,15 @@ function getAffectedServiceSegmentIndexes(service,affectedSegments){
  const stops=service?.stops||[],path=getRailPhysicalPathForService(service),indexes=[];
  if(stops.length<2||!affectedSegments?.length)return indexes;
  const affected=new Set(affectedSegments);
- let cursor=0,pathIndexes=[];
- for(const id of stops){const found=path.indexOf(id,cursor);if(found<0){pathIndexes=[];break;}pathIndexes.push(found);cursor=found+1;}
- if(pathIndexes.length!==stops.length)return indexes;
+ // 上下線で物理経路の向きが逆でも、同じ線路区間を正しく停車駅間へ投影する。
+ const pathIndexes=stops.map(id=>path.indexOf(id));
+ if(pathIndexes.some(index=>index<0))return indexes;
  for(let i=0;i<stops.length-1;i++){
-  for(let p=pathIndexes[i];p<pathIndexes[i+1];p++){
-   if(affected.has([path[p],path[p+1]].sort().join("|"))){indexes.push(i);break;}
+  const start=pathIndexes[i],end=pathIndexes[i+1],step=start<=end?1:-1;
+  for(let p=start;p!==end;p+=step){
+   const next=p+step;
+   if(next<0||next>=path.length)break;
+   if(affected.has([path[p],path[next]].sort().join("|"))){indexes.push(i);break;}
   }
  }
  return indexes;
