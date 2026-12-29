@@ -12307,6 +12307,29 @@
       "firstPassVisualDirection": "由良川沿いの盆地に広がる綾部の市街地。駅前の低層建築と遠景の里山を重ね、落ち着いた地方都市として描く。",
       "runtimeBackground": "procedural-scene-family",
       "assetStatus": "illustration-pending"
+    },
+    {
+      "nodeId": "kitakata-sta",
+      "name": "喜多方駅",
+      "prefecture": "福島県",
+      "region": "東北",
+      "hubType": "station",
+      "terrain": "plain",
+      "urbanScale": "small",
+      "climate": {
+        "snow": "heavy",
+        "vegetation": "cool-temperate"
+      },
+      "landmarkCandidates": [
+        "喜多方の蔵の町並み"
+      ],
+      "asset": null,
+      "status": "procedural-background-assigned",
+      "classificationConfidence": "rule-reviewed-v1",
+      "artFamily": "rural-station-landscape",
+      "firstPassVisualDirection": "蔵造りの建物が残る喜多方の町並み。駅のホームと線路を手前に、遠景には会津盆地の山並みを控えめに描く。",
+      "runtimeBackground": "procedural-scene-family",
+      "assetStatus": "illustration-pending"
     }
   ],
   "classificationRulesVersion": "rule-reviewed-v1"
