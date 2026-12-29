@@ -627,3 +627,13 @@ if (errors.length) {
 } else {
   console.log("全国のID・接続・方向・観光地配置チェックに合格しました。");
 }
+
+
+// v1.6.0: attraction descriptions must not retain nationwide fallback templates.
+const attractionFallbackDescriptions = new Set([
+  "地域の見どころ。現地の交通や案内に従って訪問しよう。",
+  "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+  "地域を代表する歴史・文化遺産。現地の公開状況や案内を確認して訪問しよう。",
+]);
+const remainingAttractionFallbacks = (placesData.places || []).flatMap(hub => hub.attractions || []).filter(item => attractionFallbackDescriptions.has(item.description));
+if (remainingAttractionFallbacks.length) throw new Error(`観光地の汎用説明文が残っています: ${remainingAttractionFallbacks.length}件`);
