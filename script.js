@@ -1381,8 +1381,8 @@ function startNodeTypeLabel(type) {
 
 async function startNewTrip() {
   const [loadedNodes]=await Promise.all([transportNodesReady,transportServicesReady]);
-  // Flag targets depend on the large places dataset; wait only in Flag mode.
-  if(state.mode==="flag")await placesDataReady;
+  // Flag and Score destinations are generated from registered attractions; wait until the places dataset is ready.
+  if(state.mode==="flag"||state.mode==="score")await placesDataReady;
   const eligibleTypes=["station","port","airport","destination"];
   let selectedStart=null;
 
