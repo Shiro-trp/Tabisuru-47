@@ -4372,26 +4372,7 @@ function getWeatherForRegion(region,dateKey=gameDateKey(),minute=demoGame.minute
  if(climate==="中央高地")offset-=1;
  if(climate==="南西諸島")offset=month===12||month<=2?14:month>=6&&month<=8?1:month>=3&&month<=5?6:4;
  if(area==="道東"||area==="道北")offset--;if(["佐渡","伊豆諸島","奄美","八重山","小笠原"].includes(area))offset++;
- let localOffset=0;
- if(false&&node&&Number.isFinite(Number(node.lat))){
-  const latitude=Number(node.lat),longitude=Number(node.lon);
-  if(prefecture==="北海道"){
-   // North is colder; southern Hokkaido is milder. Inland basins are colder in winter.
-   localOffset+=(43.06-latitude)*1.15;
-   const city=String(node.city||"")+String(node.name||"");
-   if(/旭川|富良野|帯広/.test(city))localOffset-=month>=11||month<=3?2:0.5;
-   if(/釧路|根室/.test(city))localOffset-=1.5;
-   if(/函館|室蘭/.test(city))localOffset+=1;
-   if(/稚内/.test(city))localOffset-=1;
-  }else if(prefecture==="沖縄県"){
-   if(longitude<125)localOffset+=1.5;
-   else if(longitude<126)localOffset+=0.8;
-   if(latitude<24.5)localOffset+=0.7;
-  }else{
-   // Small latitude and altitude-like regional differences keep nearby cities distinct.
-   localOffset+=(35.5-latitude)*0.35;
-  }
- }
+ const localOffset=0; // A weather area has one shared temperature; individual hub coordinates must not split the forecast.
  const hour=Math.floor((Number(minute)||0)/60)%24,diurnal=hour>=11&&hour<=15?2:hour>=6&&hour<=9?0:hour>=17&&hour<=20?-1:-3;
  const weatherOffset=condition==="rain"||condition==="heavyRain"?-2:condition==="snow"||condition==="heavySnow"?-4:condition==="cloudy"?-1:0;
  const warning=["heavyRain","heavySnow","strongWind"].includes(condition);
