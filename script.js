@@ -4028,16 +4028,26 @@ function getNextDeparture(service,fromIndex,nowMinutes,dayEnd=null) {
   const dateOffset=Math.floor(base/1440)-Math.floor(demoGame.minutes/1440);
   const dateKey=addDateDays(gameDateKey(),dateOffset),disruption=getServiceDisruption(service,dateKey);
   const runs=getTransportServiceRunsForDay(service,base);
-  if(disruption?.status==="suspended"&&!runs.some(run=>run.stops[fromIndex]&&getMaxServiceStopIndex(service,fromIndex,run.stops[fromIndex].departure)>fromIndex))continue;
   for(const run of runs){
    const stop=run.stops[fromIndex];if(!stop)continue;
-   const delayMinutes=getRunDelayMinutes(disruption,fromIndex,service,run.id,dateKey);
+   let runDisruption=disruption;
+   // 一時的な運転見合わせは、再開見込み時刻より前の便だけを運休扱いにする。
+   // 再開時刻以降の便は、再開直後の段階的な遅延を適用して検索対象に戻す。
+   if(disruption?.status==="suspended"&&disruption.temporary&&Number.isFinite(Number(disruption.recoveryAt))){
+    const scheduledMinute=stop.departure-base;
+    if(scheduledMinute<Number(disruption.recoveryAt))continue;
+    const afterResume=scheduledMinute-Number(disruption.recoveryAt);
+    runDisruption=afterResume>=180?null:{...disruption,status:"delayed",delayMinutes:Math.max(5,25-Math.floor(afterResume/15)*2),recovered:true};
+   }else if(disruption?.status==="suspended"&&!Array.isArray(disruption.affectedSegmentKeys)){
+    continue;
+   }
+   const delayMinutes=getRunDelayMinutes(runDisruption,fromIndex,service,run.id,dateKey);
    const departure=stop.departure+delayMinutes;
    if(departure<nowMinutes||(dayEnd!==null&&departure>=dayEnd))continue;
    if(!isRuralLocalRailService(service)&&isRouteDepartureSlotTakenByLongerService(service,fromIndex,stop.departure))continue;
    if(getMaxServiceStopIndex(service,fromIndex,stop.departure)<=fromIndex)continue;
    if(isRuralLocalRailService(service)&&!isLocalRouteDepartureAllowed(service,fromIndex,stop.departure,departure))continue;
-   return {departure,scheduledDeparture:stop.departure,delayMinutes,disruption,waitMinutes:departure-nowMinutes,interval:serviceIntervalMinutes(service,fromIndex),operatingDays:Array.isArray(service.operatingDays)?service.operatingDays:[0,1,2,3,4,5,6],runId:run.id};
+   return {departure,scheduledDeparture:stop.departure,delayMinutes,disruption:runDisruption,waitMinutes:departure-nowMinutes,interval:serviceIntervalMinutes(service,fromIndex),operatingDays:Array.isArray(service.operatingDays)?service.operatingDays:[0,1,2,3,4,5,6],runId:run.id};
   }
  }
  return null;
@@ -6533,7 +6543,7 @@ function renderLodgingScreen(place) {
   const summary=canCheckIn?"起床予定："+formatSleepTime(defaultWake%1440)+" ／ 睡眠 "+defaultSleepHours+"時間":"チェックインは16:00〜翌2:00です。現在は受付時間外です。";
   const wakeSelect='<label class="sleep-wake-label" for="sleep-wake-time">起床時刻を選択（最低4時間睡眠）</label><select id="sleep-wake-time" class="game-select">'+wakeOptions.map(minute=>'<option value="'+minute+'" '+(minute===defaultWake?'selected':'')+'>'+formatSleepTime(minute%1440)+'（'+Math.floor((minute-demoGame.minutes)/60)+'時間睡眠）</option>').join("")+'</select>';
   showSubScreen('<div class="game-topbar"><div class="game-topbar-title"><span class="game-eyebrow">'+(place.isOnsen?"温泉宿泊施設":"宿泊施設")+'</span><h1>'+escapeGameText(place.name)+'</h1></div><div class="game-topbar-actions"><button class="game-back-button" id="place-back" type="button">'+gameIcon("back",17)+' 街に戻る</button><div class="game-clock">'+gameIcon("clock",17)+' '+gameTime()+'</div></div></div><div class="game-panel sleep-panel"><p>'+escapeGameText(place.description)+'</p>'+
-    (place.isOnsen?'<div class="route-meta"><span>日帰り温泉 ¥'+bathCost.toLocaleString("ja-JP")+'</span><span>宿泊 ¥'+currentCost.toLocaleString("ja-JP")+'</span></div><p class="muted">営業時間：06:00〜18:00 ／ 60分・体力+32</p><button class="game-outline-button" id="onsen-bath" '+(demoGame.money>=bathCost&&bathOpen?'':'disabled')+'>'+( !bathOpen?'営業時間外（06:00〜18:00）':demoGame.money<bathCost?'所持金不足':'日帰り温泉を利用する（60分・体力+32）')+'</button>':'')+
+    (place.isOnsen?'<div class="route-meta"><span>日帰り温泉 ¥'+bathCost.toLocaleString("ja-JP")+'</span><span>宿泊 ¥'+currentCost.toLocaleString("ja-JP")+'</span></div><p class="muted">営業時間：06:00〜18:00 ／ 60分・体力+20</p><button class="game-outline-button" id="onsen-bath" '+(demoGame.money>=bathCost&&bathOpen?'':'disabled')+'>'+( !bathOpen?'営業時間外（06:00〜18:00）':demoGame.money<bathCost?'所持金不足':'日帰り温泉を利用する（60分・体力+20）')+'</button>':'')+
     '<p>平日料金：¥'+rates.weekdayCost.toLocaleString("ja-JP")+' ／ 休日料金：¥'+rates.weekendCost.toLocaleString("ja-JP")+'</p><p>今夜の宿泊料金：<strong>¥'+currentCost.toLocaleString("ja-JP")+'</strong>（'+(rates.isWeekend?"休日料金":"平日料金")+'）</p><p>チェックイン受付：16:00〜翌2:00 ／ チェックアウト：10:00まで</p><div class="lodging-recovery-preview" id="sleep-recovery-preview"><strong>'+escapeGameText(recovery.label)+'</strong><span>体力 +'+recovery.staminaPerHour+'/時間 ／ 満腹度 +'+recovery.fullness+'</span>'+(recovery.staminaMax>100?'<small>上限拡張：体力200・満腹度20</small>':'')+'</div>'+wakeSelect+'<div class="sleep-summary" id="sleep-summary">'+summary+'</div><p class="muted">起床時刻は1時間単位で選択できます。4時間以上眠り、10:00までにチェックアウトします。</p>'+(canStay?'<button class="game-main-button" id="confirm-sleep">宿泊して選択した時刻に起床</button>':!canCheckIn?'<p class="muted">チェックインは16:00から翌2:00までです。</p>':!canPay?'<p class="muted">所持金が足りません。</p>':'<p class="muted">選択できる起床時刻がありません。</p>')+'</div>');
   $("#place-back").addEventListener("click",renderTownScreen);
   const wakeSelectElement=$("#sleep-wake-time");
@@ -6553,7 +6563,7 @@ function renderLodgingScreen(place) {
     const currentMinute=demoGame.minutes%1440;
     if(demoGame.money<bathCost||currentMinute<6*60||currentMinute+60>18*60)return;
     demoGame.money-=bathCost;playGameEffect("settlement");advanceGame(60,{staminaRecoveryMinutes:60});if(demoGame.gameOver)return;
-    const before=demoGame.stamina;demoGame.stamina=Math.min(200,Math.max(100,before)+32);const recovered=demoGame.stamina-before;
+    const before=demoGame.stamina;demoGame.stamina=Math.min(200,Math.max(100,before)+20);const recovered=demoGame.stamina-before;
     demoGame.lastRest={place:place.name,name:"日帰り温泉",minutes:60,recovered,cost:bathCost};saveCurrentTrip();
     renderRestResult({name:"日帰り温泉",place:place.name,time:60,recovery:recovered,cost:bathCost},recovered,true);
   });

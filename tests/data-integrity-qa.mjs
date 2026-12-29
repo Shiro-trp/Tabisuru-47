@@ -748,6 +748,11 @@ for (const [scheduleKey, schedule] of Object.entries(servicesData.routeSchedules
   }
 }
 
+// 一時的な運転見合わせは再開見込み時刻以降の便を再び検索できること。
+if (!appScript.includes('const scheduledMinute=stop.departure-base;') || !appScript.includes('if(scheduledMinute<Number(disruption.recoveryAt))continue;') || !appScript.includes('afterResume>=180?null')) errors.push("運転再開時刻以降の列車を再検索する処理がありません");
+// 日帰り温泉の回復量は+20で統一する。
+if (!appScript.includes("Math.max(100,before)+20") || appScript.includes("Math.max(100,before)+32")) errors.push("日帰り温泉の体力回復量が+20ではありません");
+
 if (errors.length) {
   console.error("検出した問題 (" + errors.length + "件):");
   for (const error of errors) console.error("- " + error);
