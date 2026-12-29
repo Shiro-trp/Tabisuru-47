@@ -3627,3 +3627,21 @@ body{
 .national-disruption-main strong{flex:1 1 auto;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;line-height:1.35}
 .national-disruption-main b{flex:0 0 auto;max-width:58%;font-size:clamp(11px,3.2vw,14px);line-height:1.35;white-space:normal;text-align:right;overflow-wrap:anywhere}
 @media(max-width:520px){.national-disruption-main{gap:7px}.national-disruption-main strong{-webkit-line-clamp:2}.national-disruption-main b{max-width:52%;font-size:11px}}
+
+
+/* Compact hub menu: local disruption status lives on the nationwide-status action. */
+.game-action-card-alert{border:2px solid #b7443f!important;border-left:6px solid #b7443f!important;background:#fff0ed!important;color:#8f302b!important;box-shadow:0 2px 8px rgba(150,45,35,.12)}
+.game-action-card-alert strong{color:#9d302b!important}
+.game-action-card-alert span{color:#9d5b53!important;font-weight:700}
+.flag-hub-panel{padding:7px 9px!important;margin:0 0 7px!important}
+.flag-hub-heading h2{font-size:15px!important;margin:0!important}
+.flag-hub-heading .mission-tag{display:none}
+.flag-hub-panel .flag-progress-track{height:3px!important;margin:5px 0 6px!important}
+.flag-hub-panel .flag-target-list{gap:4px!important;margin:0!important}
+.flag-hub-panel .flag-target-item{grid-template-columns:17px minmax(0,1fr) auto!important;align-items:center;min-width:0;min-height:34px!important;padding:4px 6px!important;gap:5px!important;border-radius:7px!important}
+.flag-hub-panel .flag-target-item>span{width:16px!important;height:16px!important;font-size:9px!important}
+.flag-hub-panel .flag-target-item>div{min-width:0;overflow:hidden}
+.flag-hub-panel .flag-target-item strong{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px!important;line-height:1.2!important}
+.flag-hub-panel .flag-target-item small{display:block;max-width:100%;margin-top:1px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8px!important;line-height:1.15!important}
+.flag-hub-panel .flag-target-item em{grid-column:auto!important;white-space:nowrap;font-size:8px!important;line-height:1.1!important}
+.flag-hub-panel .flag-retire-button{min-height:30px;margin:5px 0 0!important;padding:4px 10px!important;font-size:11px!important}
