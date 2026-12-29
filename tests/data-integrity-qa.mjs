@@ -623,6 +623,10 @@ for (const id of ["hot-spring-tour","castle-tour","garden-tour","heritage-tour",
   if (!appScript.includes('"id":"'+id+'"')) errors.push("テーマ別スタンプラリーの定義がありません: " + id);
 }
 
+const disruptionCardCss = fs.readFileSync(new URL("../style.css", import.meta.url), "utf8");
+if (!disruptionCardCss.includes(".national-disruption-main strong{flex:1 1 auto;min-width:0;display:-webkit-box")) errors.push("運休・遅延カードの長い路線名が2行に制限されていません");
+if (!disruptionCardCss.includes("-webkit-line-clamp:2")) errors.push("運休・遅延カードの路線名行数制限がありません");
+
 if (errors.length) {
   console.error("検出した問題 (" + errors.length + "件):");
   for (const error of errors) console.error("- " + error);
@@ -656,7 +660,3 @@ if (errors.length) {
   for (const error of errors) console.error("- " + error);
   process.exitCode = 1;
 }
-
-const disruptionCardCss = fs.readFileSync(new URL("../style.css", import.meta.url), "utf8");
-if (!disruptionCardCss.includes(".national-disruption-main strong{flex:1 1 auto;min-width:0;display:-webkit-box")) errors.push("運休・遅延カードの長い路線名が2行に制限されていません");
-if (!disruptionCardCss.includes("-webkit-line-clamp:2")) errors.push("運休・遅延カードの路線名行数制限がありません");
