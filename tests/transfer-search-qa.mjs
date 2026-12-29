@@ -9,10 +9,13 @@ page.on("pageerror", error => pageErrors.push(error.message));
 try {
   await page.goto(BASE_URL, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.locator("#title-screen").waitFor({ state: "visible", timeout: 20000 });
+  await page.waitForFunction(() => typeof startNewTrip === "function", { timeout: 20000 });
   await page.locator('[data-mode="free"]').click();
+  await page.waitForTimeout(350);
   await page.locator("#start-season").selectOption("winter");
   await page.locator("#common-next").click();
-  await page.locator("#start-location-random").waitFor({ state: "visible", timeout: 15000 });
+  await page.waitForTimeout(350);
+  await page.locator("#start-location-random").waitFor({ state: "visible", timeout: 15000 }).catch(async error => { console.error("Setup screen:", await page.locator("#sub-content").innerText().catch(() => "no sub-content")); throw error; });
 
   const startNode = await page.evaluate(async () => {
     const [nodes] = await Promise.all([transportNodesReady, transportServicesReady]);
