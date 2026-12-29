@@ -1612,7 +1612,7 @@ let transportServicesData = {};
 let lastTransportEvents = []; // 直近の時間進行で発生した全国の発着イベント
 let passCatalog = {version:1,jrPasses:[],prefecturePasses:[]};
 const passCatalogReady = fetch("data/passes.json?v=20261229-1").then(r=>{if(!r.ok)throw new Error("フリーパスデータを読み込めませんでした");return r.json();}).then(data=>{passCatalog=data;return data;}).catch(error=>{console.warn("フリーパス:",error.message);return passCatalog;});
-const transportNodesReady = fetch("data/transport-nodes.json?v=20261228-kisei-connections1")
+const transportNodesReady = fetch("data/transport-nodes.json?v=20261229-pass-area1")
   .then(response => {
     if (!response.ok) throw new Error("交通データを読み込めませんでした");
     return response.json();
@@ -4120,36 +4120,18 @@ function getCurrentNode() {
 function gameDateKey(date=currentGameDate()){return date.toISOString().slice(0,10);}
 function addDateDays(key,days){const d=new Date(key+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10);}
 function isPassActive(p,key=gameDateKey()){return p.type==="jr"?key>=p.validFrom&&key<=p.validUntil:p.type==="prefecture"&&key===p.validDate;}
-function getNodeJrOperators(node){
- return String(node?.operator||"").split(/[・、,/／]/).map(value=>value.trim()).filter(value=>/^JR北海道$|^JR東日本$|^JR東海$|^JR西日本$|^JR四国$|^JR九州$/.test(value));
-}
-function hasKnownTransportOperator(node){
- const operator=String(node?.operator||"").trim();
- return !!operator&&!/^(各鉄道事業者|鉄道事業者|観光エリア|観光地|観光・|港湾施設|空港|港湾|施設)/.test(operator);
-}
 function isJrPassEligibleService(service){
  // JRパスは普通・快速系のみ。特急・寝台特急・新幹線は対象外。
  return ["local","rapid","new-rapid","rapid-airport"].includes(String(service?.kind||""));
 }
-function isJrPassCoveredLeg(service,a,b,company,contextNodes,fromIndex,toIndex){
- if(!isJrPassEligibleService(service)||!Array.isArray(contextNodes)||fromIndex<0||toIndex<0)return false;
- const aOperators=getNodeJrOperators(a),bOperators=getNodeJrOperators(b);
- const common=aOperators.filter(value=>bOperators.includes(value));
- if(common.length===1)return common[0]===company;
- // 乗換駅など複数社が併記された拠点は、路線上の直近の単独JR事業者拠点で所属会社を判定する。
- const low=Math.min(fromIndex,toIndex),high=Math.max(fromIndex,toIndex);
- const findAnchor=(start,step)=>{
-  for(let i=start;i>=0&&i<contextNodes.length;i+=step){
-   const operators=getNodeJrOperators(contextNodes[i]);
-   if(operators.length===1)return operators[0];
-  }
-  return null;
- };
- const left=findAnchor(low-1,-1),right=findAnchor(high+1,1);
- if(left&&right&&left!==right)return false;
- const inferred=left||right;
- if(!inferred)return false;
- return inferred===company&&aOperators.includes(company)&&bOperators.includes(company);
+function getJrPassCoverageRatio(service,company,contextNodes,fromIndex,toIndex){
+ if(!isJrPassEligibleService(service))return 0;
+ const route=getTransportRouteById(service.routeId);
+ if(route?.operatorType!=="jr")return 0;
+ const index=fromIndex>=0&&toIndex>=0?Math.min(fromIndex,toIndex):-1;
+ const coverage=index>=0?(route.jrCompanySegments?.[index]??route.jrCompany):route.jrCompany;
+ if(Array.isArray(coverage))return coverage.includes(company)?1/coverage.length:0;
+ return coverage===company?1:0;
 }
 function getPassFareAdjustment(service,fromIndex,toIndex,baseFare,surcharge=0){
  const type=serviceMode(service),serviceStops=service.stops||[];
@@ -4187,10 +4169,11 @@ function getPassFareAdjustment(service,fromIndex,toIndex,baseFare,surcharge=0){
    }
    if(["rail","shinkansen"].includes(type)&&route?.operatorType==="jr"){
     const coverageNodes=routeFrom>=0&&routeTo>=0?routeNodes:serviceStops.map(id=>transportNodes.find(node=>node.id===id)).filter(Boolean);
-    const coverageStart=routeFrom>=0&&routeTo>=0?Math.min(routeFrom,routeTo)+j-1:i;
-    const jrPass=passes.find(pass=>pass.type==="jr"&&isJrPassCoveredLeg(service,segmentA,segmentB,pass.company,coverageNodes,coverageStart,coverageStart+1));
+    const coverageStart=routeFrom>=0&&routeTo>=0?Math.min(routeFrom,routeTo)+j-1:-1;
+    const jrPass=passes.find(pass=>pass.type==="jr"&&getJrPassCoverageRatio(service,pass.company,coverageNodes,coverageStart,coverageStart>=0?coverageStart+1:-1)>0);
     if(jrPass){
-     covered+=weight;
+     const coverageRatio=getJrPassCoverageRatio(service,jrPass.company,coverageNodes,coverageStart,coverageStart>=0?coverageStart+1:-1);
+     covered+=weight*coverageRatio;
      label=jrPass.company+" JRパス";
     }
    }
