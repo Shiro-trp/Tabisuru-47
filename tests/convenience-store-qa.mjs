@@ -69,7 +69,7 @@ try {
   await purchase(2, 3, 10, 10);
 
   const premium = await page.evaluate(() => {
-    demoGame.startDate = new Date(Date.UTC(2026, 11, 29));
+    demoGame.startDate = "2026-12-29";
     demoGame.minutes = 12 * 60;
     const place = getTownPlaces().find(item => item.category === "飲食店" &&
       (item.menuItems || []).some(menu => Number(menu.price) >= 2600) &&
