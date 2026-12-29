@@ -66,13 +66,13 @@ jobs:
           cat /tmp/tabisuru-http.log
           exit 1
 
-      - name: Run transfer search browser test
-        run: node tests/transfer-search-qa.mjs
+      - name: Run convenience store and recovery cap test
+        run: node tests/convenience-store-qa.mjs
         env:
           BASE_URL: http://127.0.0.1:4173
 
-      - name: Run convenience store and recovery cap test
-        run: node tests/convenience-store-qa.mjs
+      - name: Run transfer search browser test
+        run: node tests/transfer-search-qa.mjs
         env:
           BASE_URL: http://127.0.0.1:4173
 
