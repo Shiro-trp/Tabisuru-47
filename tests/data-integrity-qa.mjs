@@ -60,10 +60,12 @@ const onsenGroups = placesData.places.filter(group => (group.attractions || []).
   !/スキー場/.test(String(place.name || "")) && /温泉/.test(String(place.name || "")) && !/温泉公園/.test(String(place.name || ""))
 ));
 for (const group of onsenGroups) {
-  const onsenAttraction = (group.attractions || []).some(place =>
-    !/スキー場/.test(String(place.name || "")) && /温泉/.test(String(place.name || "")) && !/温泉公園/.test(String(place.name || ""))
+  const hasStoredOnsenLodging = (group.lodging || []).some(place =>
+    /温泉/.test(String(place.name || "") + " " + String(place.lodgingType || ""))
   );
-  if (!onsenAttraction) errors.push("温泉地の宿泊候補がありません: " + group.nodeId);
+  const hasRuntimeOnsenLodging = appScript.includes("const onsenSource=sourceAttractions.find(isOnsen)") &&
+    appScript.includes("const onsenLodging=!lodging.some(p=>p.isOnsen)&&onsenSource?");
+  if (!hasStoredOnsenLodging && !hasRuntimeOnsenLodging) errors.push("温泉地の宿泊施設を生成できません: " + group.nodeId);
 }
 if (!appScript.includes('const isOnsen=place=>!isSkiArea(place)&&/温泉/.test(String(place.name||""))&&!/温泉公園/.test(String(place.name||""));')) errors.push("温泉街・温泉郷を温泉宿泊候補に含める判定がありません");
 if (!appScript.includes('isOnsen:isOnsenLodging')) errors.push("既存の温泉宿泊施設が温泉施設として判定されません");
