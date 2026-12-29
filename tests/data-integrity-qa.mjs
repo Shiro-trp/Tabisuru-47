@@ -753,6 +753,9 @@ if (!appScript.includes('const scheduledMinute=stop.departure-base;') || !appScr
 // 日帰り温泉の回復量は+20で統一する。
 if (!appScript.includes("Math.max(100,before)+20") || appScript.includes("Math.max(100,before)+32")) errors.push("日帰り温泉の体力回復量が+20ではありません");
 
+// 長距離フェリーは航行距離が長いほど疲労倍率が低下し、他の交通機関には影響しない。
+if (!appScript.includes('const ferryDistanceRelief=serviceMode(service)==="ferry"?Math.max(.35,1/(1+Math.max(0,ferryDistanceKm-100)/450)):1;') || !appScript.includes('selectedSeat.fatigue*ferryDistanceRelief')) errors.push("長距離フェリーの疲労軽減処理がありません");
+
 if (errors.length) {
   console.error("検出した問題 (" + errors.length + "件):");
   for (const error of errors) console.error("- " + error);
