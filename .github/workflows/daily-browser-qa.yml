@@ -71,6 +71,11 @@ jobs:
         env:
           BASE_URL: http://127.0.0.1:4173
 
+      - name: Run convenience store and recovery cap test
+        run: node tests/convenience-store-qa.mjs
+        env:
+          BASE_URL: http://127.0.0.1:4173
+
       - name: Run selectable pastime test
         run: node tests/pastime-qa.mjs
         env:
