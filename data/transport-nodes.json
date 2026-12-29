@@ -14214,6 +14214,8 @@
       "stops": [
         "shinjuku-sta",
         "hachioji-sta",
+        "takao-sta",
+        "rail-1131113",
         "otsuki-sta",
         "rail-1131129",
         "kofu-sta",
@@ -14229,6 +14231,8 @@
       "speedFactor": 1,
       "jrCompany": "JR東日本",
       "jrCompanySegments": [
+        "JR東日本",
+        "JR東日本",
         "JR東日本",
         "JR東日本",
         "JR東日本",
