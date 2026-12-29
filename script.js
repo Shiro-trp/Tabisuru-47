@@ -5318,7 +5318,7 @@ function renderDetailedTimetable(){
  const services=allServices.filter(s=>s.stops?.includes(current.id)),groups=new Map(),platformConflictGroups=new Map();
  // 在来線は路線系統ごとに上下ホームを分ける。特急は走行する在来線系統のホームを共用する。
  const platformLineAliases={
-  "chuo-shinonoi-direct":"chuo-kanto","limited-kaiji-route":"limited-azusa-route","limited-kaiji-kawaguchiko-route":"fuji-kyuko","kawagoe-saikyo-direct":"shonan-shinjuku-line","shinano-railway-line":"shinano-railway-hokushin",
+  "limited-kaiji-route":"limited-azusa-route","limited-kaiji-kawaguchiko-route":"fuji-kyuko","kawagoe-saikyo-direct":"shonan-shinjuku-line","shinano-railway-line":"shinano-railway-hokushin",
   "limited-azusa-route":"chuo-kanto","limited-hitachi-route":"tokyo-ueno-tokyo",
   "narita-express":"narita-access","narita-express-shinjuku":"narita-access","narita-express-yokohama":"narita-access",
   "sunrise-seto":"tokaido-sanyo-mainline","sunrise-izumo":"tokaido-sanyo-mainline",

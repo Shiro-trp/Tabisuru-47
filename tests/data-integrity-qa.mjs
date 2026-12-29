@@ -520,7 +520,7 @@ for (const [label, condition] of [
   ["ボタンのダブルタップ拡大抑制", /button,a,\[role="button"\]\s*\{[^}]*touch-action:manipulation/s.test(layoutCss)],
   ["入力欄の自動ズーム抑制", /input,select,textarea\s*\{[^}]*font-size:16px/s.test(layoutCss)],
   ["狭い画面向けレイアウト", /@media\(max-width:380px\)/.test(layoutCss)],
-  ["表示バージョン1.6.0", /id="app-version">v1.6.0/.test(appHtml)]
+  ["表示バージョン1.7.0", /id="app-version">v1.7.0/.test(appHtml)]
 ]) {
   if (!condition) errors.push("画面レイアウト回帰チェックに失敗: " + label);
 }
@@ -653,7 +653,7 @@ if (!appScript.includes("let weatherForecastOffset=0,weatherRenderToken=0;")) er
 if (!appScript.includes("if(renderToken!==weatherRenderToken)return;")) errors.push("古い天気画面の非同期描画を破棄する処理がありません");
 const serviceWorkerScript = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const indexHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
-if (!serviceWorkerScript.includes('tabisuru47-shell-v512')) errors.push("Service Workerのキャッシュ世代が更新されていません");
+if (!serviceWorkerScript.includes('tabisuru47-shell-v513')) errors.push("Service Workerのキャッシュ世代が更新されていません");
 if (!serviceWorkerScript.includes("Promise.allSettled(APP_SHELL.map(path => cache.add(path)))")) errors.push("一部アセットのキャッシュ失敗でService Worker全体がインストール失敗する可能性があります");
 if (!serviceWorkerScript.includes('caches.match(request, { ignoreSearch: true }).then(cached => cached || response)')) errors.push("HTTPエラー時にキャッシュ済みアプリ資産へフォールバックしません");
 if (!indexHtml.includes("script.js?v=20261229-weather-consistency1") || !indexHtml.includes("style.css?v=20261229-weather-consistency1")) errors.push("アプリ本体のキャッシュバスターが更新されていません");
@@ -686,6 +686,26 @@ for (const routeId of ["nara-sakurai-line","nara-wakayama-line","nara-yoshino-li
 const naraTransferNodes = ["rail-3100201","ikoma-sta","rail-3100217","rail-1160708","rail-1163705","rail-1163710"];
 for (const id of naraTransferNodes) {
   if (!activeNodeIds.has(id)) errors.push("奈良県の主要乗換拠点が欠落しています: " + id);
+}
+
+const routeIdsForScheduleAudit = new Set(nodesData.routes.map(route => route.id));
+const serviceByIdForScheduleAudit = new Map(servicesData.services.map(service => [service.id, service]));
+for (const route of nodesData.routes) {
+  if (!servicesData.services.some(service => service.routeId === route.id)) {
+    errors.push("運行サービスが登録されていない路線があります: " + route.id);
+  }
+}
+for (const [scheduleKey, schedule] of Object.entries(servicesData.routeSchedules)) {
+  const match = scheduleKey.match(/^(.*)_(out|back)$/);
+  if (!match || !routeIdsForScheduleAudit.has(match[1])) {
+    errors.push("時刻表キーが存在しない路線IDを参照しています: " + scheduleKey);
+    continue;
+  }
+  for (const serviceId of schedule.serviceIds || []) {
+    const service = serviceByIdForScheduleAudit.get(serviceId);
+    if (!service) errors.push("時刻表が存在しない運行サービスIDを参照しています: " + scheduleKey + " -> " + serviceId);
+    else if (service.routeId !== match[1]) errors.push("時刻表と運行サービスの路線IDが一致しません: " + scheduleKey + " -> " + serviceId);
+  }
 }
 
 if (errors.length) {
