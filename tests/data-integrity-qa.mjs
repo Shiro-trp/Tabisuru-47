@@ -213,7 +213,6 @@ const curatedKoshinetsuDescriptionIds = [
   "attr-vphx1p",
   "attr-1qjieel",
   "attr-1mwxzzd",
-  "attr-1km9n0g",
   "attr-3tovyc",
   "attr-1c4ghb0",
   "attr-zh9bbr",
