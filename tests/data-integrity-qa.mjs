@@ -677,3 +677,12 @@ if (errors.length) {
   for (const error of errors) console.error("- " + error);
   process.exitCode = 1;
 }
+
+const weatherFunctionStart = appScript.indexOf("function getWeatherForRegion(");
+const weatherFunctionEnd = appScript.indexOf("\\nfunction weatherConditionLabel", weatherFunctionStart);
+const weatherFunction = appScript.slice(weatherFunctionStart, weatherFunctionEnd);
+if (!weatherFunction.includes('+"|"+key+"|weather"')) errors.push("天気判定が地域キーと日付で一意に決まりません");
+if (weatherFunction.includes("node?.id") || weatherFunction.includes("if(node&&Number.isFinite(Number(node.lat)))")) errors.push("拠点IDや座標によって同一地域の天気が分岐しています");
+if (!appScript.includes('weather:getWeatherForRegion(area.key,forecastDateKey,demoGame.minutes,node)')) errors.push("地図上の天気カードが選択中の予報日を使用していません");
+if (!appScript.includes('weatherForecastOffset=nextOffset;renderNationalWeather(level,selectedRegion,selectedPrefecture)')) errors.push("今日・明日の切替時に天気画面全体を再描画できません");
+if (!appScript.includes('weatherForecastOffset=0;renderNationalWeather();')) errors.push("拠点カードから天気画面を開く際に今日へ戻りません");
