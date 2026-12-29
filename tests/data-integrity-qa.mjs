@@ -656,3 +656,7 @@ if (errors.length) {
   for (const error of errors) console.error("- " + error);
   process.exitCode = 1;
 }
+
+const disruptionCardCss = fs.readFileSync(new URL("../style.css", import.meta.url), "utf8");
+if (!disruptionCardCss.includes(".national-disruption-main strong{flex:1 1 auto;min-width:0;display:-webkit-box")) errors.push("運休・遅延カードの長い路線名が2行に制限されていません");
+if (!disruptionCardCss.includes("-webkit-line-clamp:2")) errors.push("運休・遅延カードの路線名行数制限がありません");
