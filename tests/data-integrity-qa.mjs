@@ -231,6 +231,9 @@ for (const name of intentionallyKeptStations) if (!nodesData.nodes.some(node => 
 const validNodeIds = new Set(nodesData.nodes.map(node => node.id));
 for (const route of nodesData.routes) for (const stopId of route.stops || []) if (!validNodeIds.has(stopId)) errors.push("路線に存在しない拠点ID: " + route.id + " / " + stopId);
 for (const service of servicesData.services) for (const stopId of service.stops || []) if (!validNodeIds.has(stopId)) errors.push("運行サービスに存在しない拠点ID: " + service.id + " / " + stopId);
+if (!appScript.includes("const operatingDate=afterMidnightOfOvernight?new Date(arrivalDate.getTime()-86400000):arrivalDate;")) errors.push("深夜営業店の定休日判定が営業日の曜日に連動していません");
+if (!appScript.includes('place.category==="飲食店"||place.category==="お土産ショップ")?getPlaceOpeningStatus(place):null')) errors.push("飲食店・土産店の営業時間判定が拠点画面に反映されていません");
+if (!appScript.includes("!getMealOpeningStatus(place,item.time).available")) errors.push("食事終了時刻が閉店時刻を超えない制御がありません");
 const validSeasons = new Set(["spring", "summer", "autumn", "winter"]);
 for (const group of placesData.places) for (const place of group.attractions || []) {
   if (place.availableSeasons !== undefined && (!Array.isArray(place.availableSeasons) || !place.availableSeasons.length || place.availableSeasons.some(season => !validSeasons.has(season)))) errors.push("季節営業データが不正: " + place.name);
