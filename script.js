@@ -3769,6 +3769,12 @@ function serviceDirection(service) {
   const last=service.stops?.[service.stops.length-1]||"";
   return first.localeCompare(last,"ja")<=0?"out":"back";
 }
+function getRouteDirectionLabel(routeId,direction){
+ const route=transportRoutes.find(item=>item.id===routeId);
+ const configured=route?.directionLabels?.[direction];
+ return configured||(direction==="back"?"上り":"下り");
+}
+function getServiceDirectionLabel(service){return getRouteDirectionLabel(service?.routeId,serviceDirection(service));}
 function getRouteScheduleGroup(service) {
   const key=String(service.routeId||service.id)+"_"+serviceDirection(service);
   return transportServicesData?.routeSchedules?.[key]||null;
@@ -5207,7 +5213,7 @@ function renderBoardingScreen(selectedMode=null,availableChoices=null){
   const trainType=selectedMode==="limited-express"?(service.displayName||service.name):"";
   const groupKey=String(service.routeId||service.id)+":"+serviceDirection(service)+":"+trainType;
   const disruption=getServiceDisruption(service),serviceDayEnd=getTransportServiceDisplayEnd(current,stationServices,service);
-  if(!groups.has(groupKey))groups.set(groupKey,{key:groupKey,name:route?.name||service.name,direction:serviceDirection(service),trainType,disruption,items:[]});
+  if(!groups.has(groupKey))groups.set(groupKey,{key:groupKey,name:route?.name||service.name,routeId:service.routeId,direction:serviceDirection(service),trainType,disruption,items:[]});
   let cursor=demoGame.minutes;
   const occupancyKey=String(service.routeId||service.id)+":"+serviceDirection(service);
   if(!boardingOccupancy.has(occupancyKey))boardingOccupancy.set(occupancyKey,[]);
@@ -5250,7 +5256,7 @@ function renderBoardingScreen(selectedMode=null,availableChoices=null){
  const groupCards=orderedGroups.map(group=>{
   const statusLabel=group.disruption?.status==="suspended"?(group.items.length?(state.language==="en"?"Short-turn service · ":"区間運転・")+getDisruptionStatusLabel(group.disruption,state.language==="en",group.items[0]?.service):getDisruptionStatusLabel(group.disruption,state.language==="en",group.items[0]?.service)):group.disruption?.status==="delayed"?getDisruptionStatusLabel(group.disruption,state.language==="en",group.items[0]?.service):"";
   if(group.disruption?.status==="suspended"&&!group.items.length){
-   const direction=(group.name||"")+" "+(/山手線/.test(group.name||"")?(group.direction==="back"?"内回り":"外回り"):(group.direction==="back"?"上り":"下り"));
+   const direction=(group.name||"")+" "+(/山手線/.test(group.name||"")?(group.direction==="back"?"内回り":"外回り"):getRouteDirectionLabel(group.routeId,group.direction));
    return '<section class="line-departure-group is-disrupted"><header><strong>'+direction+'</strong><span>'+escapeGameText(group.name)+'</span><b class="line-departure-delay">'+escapeGameText(getDisruptionStatusLabel(group.disruption,state.language==="en",group.items[0]?.service))+'</b></header></section>';
   }
   const first=group.items[0],journeyIndex=journeys.push(first)-1;
@@ -5268,7 +5274,7 @@ function renderBoardingScreen(selectedMode=null,availableChoices=null){
   const loopDirectionLabel=state.language==="en"?(loopDirection==="外回り"?"Outer loop":"Inner loop"):loopDirection;
   const loopTarget=transportNodes.find(node=>node.id===first.service.stops[from+1]);
   const isWalkingLink=serviceMode(first.service)==="walk"&&first.service.routeId==="sannomiya-terminal-walk";
-  const directionLabel=isWalkingLink?group.name:group.name+" "+(first.service.loopDirection|| (group.direction==="back"?"上り":"下り"));
+  const directionLabel=isWalkingLink?group.name:group.name+" "+(first.service.loopDirection||getServiceDirectionLabel(first.service));
   const trainName=first.service.displayName||serviceKindLabel(first.service.kind,first.service);
   const waitLabel=isWalkingLink
    ?(state.language==="en"?"Start walking link · "+first.waitMinutes+" min":"連絡開始まで待つ（約"+first.waitMinutes+"分）")
