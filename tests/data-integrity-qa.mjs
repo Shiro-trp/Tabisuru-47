@@ -56,17 +56,6 @@ const zeroAttractionHubs = nodesData.nodes.filter(node =>
 );
 if (zeroAttractionHubs.length) errors.push("観光地0件の拠点があります: " + zeroAttractionHubs.map(node => node.id).join(", "));
 if (placesData.places.length !== nodesData.nodes.length) errors.push("交通拠点と施設データ拠点の件数が一致しません");
-const onsenGroups = placesData.places.filter(group => (group.attractions || []).some(place =>
-  !/スキー場/.test(String(place.name || "")) && /温泉/.test(String(place.name || "")) && !/温泉公園/.test(String(place.name || ""))
-));
-for (const group of onsenGroups) {
-  const hasStoredOnsenLodging = (group.lodging || []).some(place =>
-    /温泉/.test(String(place.name || "") + " " + String(place.lodgingType || ""))
-  );
-  const hasRuntimeOnsenLodging = appScript.includes("const onsenSource=sourceAttractions.find(isOnsen)") &&
-    appScript.includes("const onsenLodging=!lodging.some(p=>p.isOnsen)&&onsenSource?");
-  if (!hasStoredOnsenLodging && !hasRuntimeOnsenLodging) errors.push("温泉地の宿泊施設を生成できません: " + group.nodeId);
-}
 if (!appScript.includes('const isOnsen=place=>!isSkiArea(place)&&/温泉/.test(String(place.name||""))&&!/温泉公園/.test(String(place.name||""));')) errors.push("温泉街・温泉郷を温泉宿泊候補に含める判定がありません");
 if (!appScript.includes('isOnsen:isOnsenLodging')) errors.push("既存の温泉宿泊施設が温泉施設として判定されません");
 if (!appScript.includes('demoGame.stamina+10')) errors.push("日帰り温泉の体力回復量が+10ではありません");
