@@ -111,8 +111,8 @@ if (!appScript.includes('isOnsen:isOnsenLodging')) errors.push("既存の温泉�
 if (!appScript.includes('currentMinute<6*60||currentMinute+60>18*60')) errors.push("日帰り温泉の営業時間が06:00〜18:00ではありません");
 if (!appScript.includes('Math.min(200,Math.max(100,before)+20)')) errors.push("日帰り温泉の体力回復量・上限が正しくありません");
 if (!appScript.includes('日帰り温泉を利用する（60分・体力+20）')) errors.push("日帰り温泉の利用項目がありません");
-if (!appScript.includes('function getStaminaMax(){return Math.max(100,Number(demoGame.staminaMax)||100);}')) errors.push("体力上限が拡張状態に連動していません");
-if (!appScript.includes('function getFullnessMax(){return Math.max(10,Number(demoGame.fullnessMax)||10);}')) errors.push("満腹度上限が拡張状態に連動していません");
+if (!appScript.includes('function getStaminaMax(){return Math.max(100,Number(demoGame.staminaMax)||100,Number(demoGame.stamina)||0);}')) errors.push("体力上限が拡張状態に連動していません");
+if (!appScript.includes('function getFullnessMax(){return Math.max(10,Number(demoGame.fullnessMax)||10,Number(demoGame.fullness)||0);}')) errors.push("満腹度上限が拡張状態に連動していません");
 if (!appScript.includes('const staminaCap=recovery.premium?200:Math.max(100,before)')) errors.push("一般宿泊と特別宿泊の体力回復上限が分離されていません");
 if (!appScript.includes('const fullnessCap=recovery.premium?20:Math.max(10,fullnessBefore)')) errors.push("一般宿泊と特別宿泊の満腹度回復上限が分離されていません");
 if (!appScript.includes('const mealCap=premiumMeal?20:Math.max(10,demoGame.fullness);') || !appScript.includes('if(premiumMeal)demoGame.fullnessMax=20;')) errors.push("高級料理で満腹度上限20が解放されません");
