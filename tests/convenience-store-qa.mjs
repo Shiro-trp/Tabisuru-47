@@ -29,8 +29,13 @@ try {
   await page.locator(".station-hero").waitFor({ state: "visible", timeout: 30000 });
   const stampClose = page.locator("#stamp-notice-close");
   if (await stampClose.isVisible().catch(() => false)) await stampClose.click();
+  await page.evaluate(async () => { await placesDataReady; });
   await page.locator("#go-town").click();
-  await page.locator('[data-category="コンビニ"]').waitFor({ state: "visible", timeout: 10000 });
+  await page.locator('[data-category="コンビニ"]').waitFor({ state: "visible", timeout: 10000 }).catch(async error => {
+    console.error("Town screen:", await page.locator("#sub-content").innerText().catch(() => "no sub-content"));
+    console.error("Page errors:", pageErrors);
+    throw error;
+  });
 
   const store = await page.evaluate(() => {
     demoGame.fullness = 4;
