@@ -3645,3 +3645,10 @@ body{
 .flag-hub-panel .flag-target-item small{display:block;max-width:100%;margin-top:1px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8px!important;line-height:1.15!important}
 .flag-hub-panel .flag-target-item em{grid-column:auto!important;white-space:nowrap;font-size:8px!important;line-height:1.1!important}
 .flag-hub-panel .flag-retire-button{min-height:30px;margin:5px 0 0!important;padding:4px 10px!important;font-size:11px!important}
+
+
+/* Hub navigation: boarding and timetable share one balanced row. */
+.sub-content:has(.station-hero) > .station-primary-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+.sub-content:has(.station-hero) > .station-primary-actions #open-boarding,
+.sub-content:has(.station-hero) > .station-primary-actions #open-timetable{grid-column:auto;min-width:0;width:100%;margin:0;padding-inline:8px}
+.sub-content:has(.station-hero) > .station-primary-actions #open-transfer-guide{grid-column:1/-1;min-height:38px;margin:0}
