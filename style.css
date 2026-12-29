@@ -3620,3 +3620,10 @@ body{
 @media(prefers-reduced-motion:reduce){
   .walk-animation-person,.walk-animation-person svg,.walk-animation-footsteps{animation-duration:.01ms;animation-iteration-count:1;animation-fill-mode:forwards}
 }
+
+
+/* Keep long route names from making nationwide disruption cards excessively tall. */
+.national-disruption-main{align-items:flex-start;min-width:0}
+.national-disruption-main strong{flex:1 1 auto;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;line-height:1.35}
+.national-disruption-main b{flex:0 0 auto;max-width:58%;font-size:clamp(11px,3.2vw,14px);line-height:1.35;white-space:normal;text-align:right;overflow-wrap:anywhere}
+@media(max-width:520px){.national-disruption-main{gap:7px}.national-disruption-main strong{-webkit-line-clamp:2}.national-disruption-main b{max-width:52%;font-size:11px}}
