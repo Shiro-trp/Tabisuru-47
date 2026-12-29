@@ -1,4 +1,4 @@
-const CACHE_NAME = "tabisuru47-shell-v511";
+const CACHE_NAME = "tabisuru47-shell-v512";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -40,8 +40,14 @@ const APP_SHELL = [
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(APP_SHELL))
-      .then(() => self.skipWaiting())
+      // Cache shell resources independently: one missing optional asset must not
+      // abort the whole service-worker install and leave an old app shell active.
+      .then(cache => Promise.allSettled(APP_SHELL.map(path => cache.add(path))))
+      .then(results => {
+        const failed = results.filter(result => result.status === "rejected").length;
+        if (failed) console.warn("Some optional app-shell resources were not cached:", failed);
+        return self.skipWaiting();
+      })
   );
 });
 
@@ -68,10 +74,11 @@ self.addEventListener("fetch", event => {
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request).then(response => {
+        if (!response.ok) throw new Error("Navigation request failed: " + response.status);
         const copy = response.clone();
         caches.open(CACHE_NAME).then(cache => cache.put("./index.html", copy));
         return response;
-      }).catch(() => caches.match("./index.html"))
+      }).catch(() => caches.match("./index.html").then(cached => cached || caches.match("./")))
     );
     return;
   }
@@ -79,10 +86,11 @@ self.addEventListener("fetch", event => {
   // App files and data use network-first, with the last successful copy as fallback.
   event.respondWith(
     fetch(request).then(response => {
-      if (response.ok) {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+      if (!response.ok) {
+        return caches.match(request, { ignoreSearch: true }).then(cached => cached || response);
       }
+      const copy = response.clone();
+      caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
       return response;
     }).catch(() => caches.match(request, { ignoreSearch: true }))
   );
