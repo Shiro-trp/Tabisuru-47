@@ -19416,6 +19416,220 @@
       "direction": "back",
       "intervalMinutes": 7,
       "startOffsetMinutes": 10
+    },
+    {
+      "id": "tokyo-metro-hibiya-out-local",
+      "routeId": "tokyo-metro-hibiya",
+      "name": "北千住駅発・上野駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "kitasenju-sta",
+        "ueno-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 10,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "tokyo-metro-hibiya-back-local",
+      "routeId": "tokyo-metro-hibiya",
+      "name": "上野駅発・北千住駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "ueno-sta",
+        "kitasenju-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 10,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "tobu-sano-line-out-local",
+      "routeId": "tobu-sano-line",
+      "name": "館林駅発・佐野駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "tatebayashi-sta",
+        "sano-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "tobu-sano-line-back-local",
+      "routeId": "tobu-sano-line",
+      "name": "佐野駅発・館林駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "sano-sta",
+        "tatebayashi-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "kintetsu-nagoya-line-out-local",
+      "routeId": "kintetsu-nagoya-line",
+      "name": "名古屋駅発・津駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "nagoya-sta",
+        "rail-1150808",
+        "tsu-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 20,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "kintetsu-nagoya-line-back-local",
+      "routeId": "kintetsu-nagoya-line",
+      "name": "津駅発・名古屋駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "tsu-sta",
+        "rail-1150808",
+        "nagoya-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 20,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "kintetsu-yamada-line-mie-out-local",
+      "routeId": "kintetsu-yamada-line-mie",
+      "name": "津駅発・伊勢市駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "tsu-sta",
+        "rail-1151008",
+        "ise-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 20,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "kintetsu-yamada-line-mie-back-local",
+      "routeId": "kintetsu-yamada-line-mie",
+      "name": "伊勢市駅発・津駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "ise-sta",
+        "rail-1151008",
+        "tsu-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 20,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "kintetsu-toba-line-out-local",
+      "routeId": "kintetsu-toba-line",
+      "name": "伊勢市駅発・鳥羽駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "ise-sta",
+        "rail-1151211"
+      ],
+      "direction": "out",
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "kintetsu-toba-line-back-local",
+      "routeId": "kintetsu-toba-line",
+      "name": "鳥羽駅発・伊勢市駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "rail-1151211",
+        "ise-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "yoro-railway-line-out-local",
+      "routeId": "yoro-railway-line",
+      "name": "大垣駅発・桑名駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "ogaki-sta",
+        "rail-1150808"
+      ],
+      "direction": "out",
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "yoro-railway-line-back-local",
+      "routeId": "yoro-railway-line",
+      "name": "桑名駅発・大垣駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "rail-1150808",
+        "ogaki-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "chizu-express-line-out-local",
+      "routeId": "chizu-express-line",
+      "name": "上郡駅発・智頭駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "rail-1160909",
+        "rail-1163312",
+        "chizu-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "chizu-express-line-back-local",
+      "routeId": "chizu-express-line",
+      "name": "智頭駅発・上郡駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "chizu-sta",
+        "rail-1163312",
+        "rail-1160909"
+      ],
+      "direction": "back",
+      "intervalMinutes": 60,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "chikuho-electric-line-out-local",
+      "routeId": "chikuho-electric-line",
+      "name": "黒崎駅発・直方駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "kurosaki-sta",
+        "nogata-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 20,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "chikuho-electric-line-back-local",
+      "routeId": "chikuho-electric-line",
+      "name": "直方駅発・黒崎駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "nogata-sta",
+        "kurosaki-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 20,
+      "startOffsetMinutes": 10
     }
   ],
   "routeSchedules": {
@@ -27581,6 +27795,198 @@
       "baseIntervalMinutes": 4,
       "serviceIds": [
         "tokyo-monorail-back"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "tokyo-metro-hibiya_out": {
+      "baseIntervalMinutes": 10,
+      "serviceIds": [
+        "tokyo-metro-hibiya-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "tokyo-metro-hibiya_back": {
+      "baseIntervalMinutes": 10,
+      "serviceIds": [
+        "tokyo-metro-hibiya-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "tobu-sano-line_out": {
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "tobu-sano-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "tobu-sano-line_back": {
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "tobu-sano-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "kintetsu-nagoya-line_out": {
+      "baseIntervalMinutes": 20,
+      "serviceIds": [
+        "kintetsu-nagoya-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "kintetsu-nagoya-line_back": {
+      "baseIntervalMinutes": 20,
+      "serviceIds": [
+        "kintetsu-nagoya-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "kintetsu-yamada-line-mie_out": {
+      "baseIntervalMinutes": 20,
+      "serviceIds": [
+        "kintetsu-yamada-line-mie-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "kintetsu-yamada-line-mie_back": {
+      "baseIntervalMinutes": 20,
+      "serviceIds": [
+        "kintetsu-yamada-line-mie-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "kintetsu-toba-line_out": {
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "kintetsu-toba-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "kintetsu-toba-line_back": {
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "kintetsu-toba-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "yoro-railway-line_out": {
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "yoro-railway-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "yoro-railway-line_back": {
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "yoro-railway-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "chizu-express-line_out": {
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "chizu-express-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "chizu-express-line_back": {
+      "baseIntervalMinutes": 60,
+      "serviceIds": [
+        "chizu-express-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "chikuho-electric-line_out": {
+      "baseIntervalMinutes": 20,
+      "serviceIds": [
+        "chikuho-electric-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "chikuho-electric-line_back": {
+      "baseIntervalMinutes": 20,
+      "serviceIds": [
+        "chikuho-electric-line-back-local"
       ],
       "serviceKinds": [
         "local"
