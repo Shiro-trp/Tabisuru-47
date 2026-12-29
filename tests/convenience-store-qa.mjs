@@ -49,7 +49,11 @@ try {
   await purchase(2, 3, 10, 10);
 
   const premium = await page.evaluate(() => {
-    const place = getTownPlaces().find(item => item.category === "飲食店" && (item.menuItems || []).some(menu => Number(menu.price) >= 2600));
+    demoGame.startDate = new Date(Date.UTC(2026, 11, 29));
+    demoGame.minutes = 12 * 60;
+    const place = getTownPlaces().find(item => item.category === "飲食店" &&
+      (item.menuItems || []).some(menu => Number(menu.price) >= 2600) &&
+      getMealOpeningStatus(item, 60).available);
     if (!place) throw new Error("高級メニューのある飲食店がありません");
     demoGame.money = 100000;
     demoGame.fullness = 9;
