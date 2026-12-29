@@ -258,6 +258,11 @@ for (const group of placesData.places) {
   if (outdoorPattern.test(String(place.name || "")) && !museumPattern.test(String(place.name || "") + " " + String(place.category || "")) && !place.eventSchedule && !(place.openingTime === "00:00" && place.closingTime === "24:00")) errors.push("屋外施設が24時間設定ではありません: " + place.name);
  }
  for (const place of group.restaurants || []) if (!place.openingTime || !place.closingTime || !place.openingHours || !Array.isArray(place.closedWeekdays)) errors.push("飲食店の営業時間・定休日が未設定: " + place.name);
+ const restaurantDays=(group.restaurants||[]).flatMap(place=>(place.closedWeekdays||[]).map(day=>({name:place.name,day})));
+ const restaurantDayCounts=new Map();
+ for(const entry of restaurantDays){restaurantDayCounts.set(entry.day,(restaurantDayCounts.get(entry.day)||0)+1);}
+ if((group.restaurants||[]).length>1&&[...restaurantDayCounts.values()].some(count=>count>1)&& (group.restaurants||[]).length<=7) errors.push("複数飲食店の定休日が重複しています: "+group.nodeId);
+ if((group.restaurants||[]).length>1&&Array.from({length:7},(_,day)=>day).some(day=>(group.restaurants||[]).every(place=>(place.closedWeekdays||[]).includes(day)))) errors.push("同一拠点で全飲食店が休業する曜日があります: "+group.nodeId);
 }
 
 const unique = (values, label) => {
@@ -863,6 +868,8 @@ for (const [scheduleKey, schedule] of Object.entries(servicesData.routeSchedules
 
 // 一時的な運転見合わせは再開見込み時刻以降の便を再び検索できること。
 if (!appScript.includes('const scheduledMinute=stop.departure-base;') || !appScript.includes('if(scheduledMinute<Number(disruption.recoveryAt))continue;') || !appScript.includes('afterResume>=180?null')) errors.push("運転再開時刻以降の列車を再検索する処理がありません");
+if (!appScript.includes('const recoveryRange=["車両故障","信号故障"].includes(cause)?60:120;') || !appScript.includes('const recoverySpan=["車両故障","信号故障"].includes(cause)?120:240;')) errors.push("鉄道トラブルの運転再開見込み時間が原因別に設定されていません");
+if (!appScript.includes('...(suspended?{temporary:true,recoveryAt:weatherRecoveryAt}:{})') || !appScript.includes('%241')) errors.push("大雨・大雪などの気象による運転見合わせに4〜8時間の再開見込みがありません");
 // 日帰り温泉の回復量は+20で統一する。
 if (!appScript.includes("Math.max(100,before)+20") || appScript.includes("Math.max(100,before)+32")) errors.push("日帰り温泉の体力回復量が+20ではありません");
 
