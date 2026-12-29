@@ -2470,9 +2470,10 @@
     {
       "id": "ginza-line-east-out-local",
       "routeId": "ginza-line-east",
-      "name": "上野駅発・浅草駅行（普通）",
+      "name": "渋谷駅発・浅草駅行（普通）",
       "kind": "local",
       "stops": [
+        "shibuya-sta",
         "ueno-sta",
         "asakusa-sta"
       ],
@@ -2482,11 +2483,12 @@
     {
       "id": "ginza-line-east-back-local",
       "routeId": "ginza-line-east",
-      "name": "浅草駅発・上野駅行（普通）",
+      "name": "浅草駅発・渋谷駅行（普通）",
       "kind": "local",
       "stops": [
         "asakusa-sta",
-        "ueno-sta"
+        "ueno-sta",
+        "shibuya-sta"
       ],
       "direction": "back",
       "intervalMinutes": 5
@@ -19096,6 +19098,350 @@
       "direction": "back",
       "intervalMinutes": 30,
       "startOffsetMinutes": 10
+    },
+    {
+      "id": "tokyu-toyoko-line-out-local",
+      "routeId": "tokyu-toyoko-line",
+      "name": "渋谷駅発・横浜駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "shibuya-sta",
+        "yokohama-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 10,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "tokyu-toyoko-line-back-local",
+      "routeId": "tokyu-toyoko-line",
+      "name": "横浜駅発・渋谷駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "yokohama-sta",
+        "shibuya-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 10,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "odakyu-odawara-line-out-local",
+      "routeId": "odakyu-odawara-line",
+      "name": "新宿駅発・小田原駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "shinjuku-sta",
+        "machida-sta",
+        "odawara-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 10,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "odakyu-odawara-line-back-local",
+      "routeId": "odakyu-odawara-line",
+      "name": "小田原駅発・新宿駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "odawara-sta",
+        "machida-sta",
+        "shinjuku-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 10,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "keio-sagamihara-line-out-local",
+      "routeId": "keio-sagamihara-line",
+      "name": "新宿駅発・橋本駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "shinjuku-sta",
+        "hashimoto-kanagawa-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 15,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "keio-sagamihara-line-back-local",
+      "routeId": "keio-sagamihara-line",
+      "name": "橋本駅発・新宿駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "hashimoto-kanagawa-sta",
+        "shinjuku-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 15,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "keikyu-main-line-out-local",
+      "routeId": "keikyu-main-line",
+      "name": "品川駅発・横浜駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "shinagawa-sta",
+        "kawasaki-sta",
+        "yokohama-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 10,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "keikyu-main-line-back-local",
+      "routeId": "keikyu-main-line",
+      "name": "横浜駅発・品川駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "yokohama-sta",
+        "kawasaki-sta",
+        "shinagawa-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 10,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "tobu-tojo-line-out-local",
+      "routeId": "tobu-tojo-line",
+      "name": "池袋駅発・川越駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "ikebukuro-sta",
+        "kawagoe-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 10,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "tobu-tojo-line-back-local",
+      "routeId": "tobu-tojo-line",
+      "name": "川越駅発・池袋駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "kawagoe-sta",
+        "ikebukuro-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 10,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "keisei-narita-line-out-local",
+      "routeId": "keisei-narita-line",
+      "name": "成田駅発・成田空港行（普通）",
+      "kind": "local",
+      "stops": [
+        "narita-sta",
+        "narita-airport"
+      ],
+      "direction": "out",
+      "intervalMinutes": 20,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "keisei-narita-line-back-local",
+      "routeId": "keisei-narita-line",
+      "name": "成田空港発・成田駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "narita-airport",
+        "narita-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 20,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "meitetsu-airport-line-out-local",
+      "routeId": "meitetsu-airport-line",
+      "name": "名古屋駅発・中部国際空港行（普通）",
+      "kind": "local",
+      "stops": [
+        "nagoya-sta",
+        "chubu-airport"
+      ],
+      "direction": "out",
+      "intervalMinutes": 15,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "meitetsu-airport-line-back-local",
+      "routeId": "meitetsu-airport-line",
+      "name": "中部国際空港発・名古屋駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "chubu-airport",
+        "nagoya-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 15,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "aichi-loop-line-out-local",
+      "routeId": "aichi-loop-line",
+      "name": "岡崎駅発・高蔵寺駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "rail-1150219",
+        "rail-1141110"
+      ],
+      "direction": "out",
+      "intervalMinutes": 20,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "aichi-loop-line-back-local",
+      "routeId": "aichi-loop-line",
+      "name": "高蔵寺駅発・岡崎駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "rail-1141110",
+        "rail-1150219"
+      ],
+      "direction": "back",
+      "intervalMinutes": 20,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "nankai-main-line-out-local",
+      "routeId": "nankai-main-line",
+      "name": "なんば駅発・関西国際空港行（普通）",
+      "kind": "local",
+      "stops": [
+        "namba-sta",
+        "kansai-airport"
+      ],
+      "direction": "out",
+      "intervalMinutes": 15,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "nankai-main-line-back-local",
+      "routeId": "nankai-main-line",
+      "name": "関西国際空港発・なんば駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "kansai-airport",
+        "namba-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 15,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "nankai-koya-osaka-line-out-local",
+      "routeId": "nankai-koya-osaka-line",
+      "name": "なんば駅発・極楽橋駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "namba-sta",
+        "rail-1163617",
+        "rail-3200742"
+      ],
+      "direction": "out",
+      "intervalMinutes": 20,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "nankai-koya-osaka-line-back-local",
+      "routeId": "nankai-koya-osaka-line",
+      "name": "極楽橋駅発・なんば駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "rail-3200742",
+        "rail-1163617",
+        "namba-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 20,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "hanshin-namba-kobe-line-out-local",
+      "routeId": "hanshin-namba-kobe-line",
+      "name": "なんば駅発・三宮駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "namba-sta",
+        "kobe-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 15,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "hanshin-namba-kobe-line-back-local",
+      "routeId": "hanshin-namba-kobe-line",
+      "name": "三宮駅発・なんば駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "kobe-sta",
+        "namba-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 15,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "hankyu-kobe-line-out-local",
+      "routeId": "hankyu-kobe-line",
+      "name": "大阪駅発・三宮駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "osaka-sta",
+        "kobe-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 10,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "hankyu-kobe-line-back-local",
+      "routeId": "hankyu-kobe-line",
+      "name": "三宮駅発・大阪駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "kobe-sta",
+        "osaka-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 10,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "fukuoka-subway-nanakuma-out-local",
+      "routeId": "fukuoka-subway-nanakuma",
+      "name": "西鉄福岡（天神）駅発・博多駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "tenjin-sta",
+        "hakata-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 7,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "fukuoka-subway-nanakuma-back-local",
+      "routeId": "fukuoka-subway-nanakuma",
+      "name": "博多駅発・西鉄福岡（天神）駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "hakata-sta",
+        "tenjin-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 7,
+      "startOffsetMinutes": 10
     }
   ],
   "routeSchedules": {
@@ -26949,6 +27295,342 @@
       "baseIntervalMinutes": 30,
       "serviceIds": [
         "nara-kintetsu-tawaramoto-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "tokyu-toyoko-line_out": {
+      "baseIntervalMinutes": 10,
+      "serviceIds": [
+        "tokyu-toyoko-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "tokyu-toyoko-line_back": {
+      "baseIntervalMinutes": 10,
+      "serviceIds": [
+        "tokyu-toyoko-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "odakyu-odawara-line_out": {
+      "baseIntervalMinutes": 10,
+      "serviceIds": [
+        "odakyu-odawara-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "odakyu-odawara-line_back": {
+      "baseIntervalMinutes": 10,
+      "serviceIds": [
+        "odakyu-odawara-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "keio-sagamihara-line_out": {
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "keio-sagamihara-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "keio-sagamihara-line_back": {
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "keio-sagamihara-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "keikyu-main-line_out": {
+      "baseIntervalMinutes": 10,
+      "serviceIds": [
+        "keikyu-main-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "keikyu-main-line_back": {
+      "baseIntervalMinutes": 10,
+      "serviceIds": [
+        "keikyu-main-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "tobu-tojo-line_out": {
+      "baseIntervalMinutes": 10,
+      "serviceIds": [
+        "tobu-tojo-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "tobu-tojo-line_back": {
+      "baseIntervalMinutes": 10,
+      "serviceIds": [
+        "tobu-tojo-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "keisei-narita-line_out": {
+      "baseIntervalMinutes": 20,
+      "serviceIds": [
+        "keisei-narita-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "keisei-narita-line_back": {
+      "baseIntervalMinutes": 20,
+      "serviceIds": [
+        "keisei-narita-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "meitetsu-airport-line_out": {
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "meitetsu-airport-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "meitetsu-airport-line_back": {
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "meitetsu-airport-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "aichi-loop-line_out": {
+      "baseIntervalMinutes": 20,
+      "serviceIds": [
+        "aichi-loop-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "aichi-loop-line_back": {
+      "baseIntervalMinutes": 20,
+      "serviceIds": [
+        "aichi-loop-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "nankai-main-line_out": {
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "nankai-main-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "nankai-main-line_back": {
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "nankai-main-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "nankai-koya-osaka-line_out": {
+      "baseIntervalMinutes": 20,
+      "serviceIds": [
+        "nankai-koya-osaka-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "nankai-koya-osaka-line_back": {
+      "baseIntervalMinutes": 20,
+      "serviceIds": [
+        "nankai-koya-osaka-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "hanshin-namba-kobe-line_out": {
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "hanshin-namba-kobe-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "hanshin-namba-kobe-line_back": {
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "hanshin-namba-kobe-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "hankyu-kobe-line_out": {
+      "baseIntervalMinutes": 10,
+      "serviceIds": [
+        "hankyu-kobe-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "hankyu-kobe-line_back": {
+      "baseIntervalMinutes": 10,
+      "serviceIds": [
+        "hankyu-kobe-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "fukuoka-subway-nanakuma_out": {
+      "baseIntervalMinutes": 7,
+      "serviceIds": [
+        "fukuoka-subway-nanakuma-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "fukuoka-subway-nanakuma_back": {
+      "baseIntervalMinutes": 7,
+      "serviceIds": [
+        "fukuoka-subway-nanakuma-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "tokyo-monorail_out": {
+      "baseIntervalMinutes": 4,
+      "serviceIds": [
+        "tokyo-monorail-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "tokyo-monorail_back": {
+      "baseIntervalMinutes": 4,
+      "serviceIds": [
+        "tokyo-monorail-back"
       ],
       "serviceKinds": [
         "local"
