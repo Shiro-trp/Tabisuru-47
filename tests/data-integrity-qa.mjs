@@ -103,8 +103,35 @@ if (!appScript.includes('function isJrPassEligibleService(service)') ||
 if (!appScript.includes('if(["rail","shinkansen"].includes(type)&&route?.operatorType==="jr")')) {
   errors.push("JRパスがJR運営路線以外にも適用される可能性があります");
 }
-if (!appScript.includes('return inferred===company&&aOperators.includes(company)&&bOperators.includes(company);')) {
-  errors.push("JR会社境界・共同駅を考慮した区間判定がありません");
+if (!appScript.includes("function getJrPassCoverageRatio(service,company,contextNodes,fromIndex,toIndex)") ||
+    !appScript.includes("route.jrCompanySegments?.[index]??route.jrCompany") ||
+    !appScript.includes("coverage.includes(company)?1/coverage.length:0")) {
+  errors.push("JR会社別の区間カバレッジ判定がありません");
+}
+const validJrCompanies = new Set(["JR北海道", "JR東日本", "JR東海", "JR西日本", "JR四国", "JR九州"]);
+for (const route of nodesData.routes) {
+  if (route.operatorType !== "jr") continue;
+  if (!validJrCompanies.has(route.jrCompany) ||
+      !Array.isArray(route.jrCompanySegments) ||
+      route.jrCompanySegments.length !== route.stops.length - 1) {
+    errors.push("JR路線の会社別対象区間データが不足しています: " + route.id);
+    continue;
+  }
+  for (const segment of route.jrCompanySegments) {
+    const companies = Array.isArray(segment) ? segment : [segment];
+    if (!companies.length || companies.some(company => !validJrCompanies.has(company))) {
+      errors.push("JR路線の区間事業者データが不正です: " + route.id);
+    }
+  }
+}
+for (const id of ["myoko-haneuma", "nihonkai-hisui", "sendai-airport-line", "ashio-railway", "enoden", "haneda-access", "chubu-airport-access", "ise-access", "wakayama-koyasan-cable"]) {
+  const route = nodesData.routes.find(item => item.id === id);
+  if (route?.operatorType === "jr") errors.push("JRパス対象外の私鉄・第三セクター路線がJR扱いです: " + id);
+}
+const setoOhashi = nodesData.routes.find(route => route.id === "seto-ohashi");
+if (!Array.isArray(setoOhashi?.jrCompanySegments?.[0]) ||
+    setoOhashi.jrCompanySegments[0].length !== 2) {
+  errors.push("瀬戸大橋線のJR西日本・JR四国の会社別区間配分がありません");
 }
 if (!appScript.includes('p.purchaseNodeIds.includes(n.id)') ||
     !appScript.includes('p.purchaseNodeId===n.id') ||
