@@ -81,8 +81,8 @@ if (hiddenOnsenDestinationCandidates.length && (!appScript.includes("const isOns
 if (!appScript.includes('const isOnsen=place=>!isSkiArea(place)&&/温泉/.test(String(place.name||""))&&!/温泉公園/.test(String(place.name||""));')) errors.push("温泉街・温泉郷を温泉宿泊候補に含める判定がありません");
 if (!appScript.includes('isOnsen:isOnsenLodging')) errors.push("既存の温泉宿泊施設が温泉施設として判定されません");
 if (!appScript.includes('currentMinute<6*60||currentMinute+60>18*60')) errors.push("日帰り温泉の営業時間が06:00〜18:00ではありません");
-if (!appScript.includes('Math.min(200,Math.max(100,before)+32)')) errors.push("日帰り温泉の体力回復量・上限が正しくありません");
-if (!appScript.includes('日帰り温泉を利用する（60分・体力+32）')) errors.push("日帰り温泉の利用項目がありません");
+if (!appScript.includes('Math.min(200,Math.max(100,before)+20)')) errors.push("日帰り温泉の体力回復量・上限が正しくありません");
+if (!appScript.includes('日帰り温泉を利用する（60分・体力+20）')) errors.push("日帰り温泉の利用項目がありません");
 if (!appScript.includes('function getStaminaMax(){return Math.max(100,Number(demoGame.stamina)||0);}')) errors.push("体力上限が現在値に連動せず固定拡張される可能性があります");
 if (!appScript.includes('function getFullnessMax(){return Math.max(10,Number(demoGame.fullness)||0);}')) errors.push("満腹度上限が現在値に連動せず固定拡張される可能性があります");
 if (!appScript.includes('const staminaCap=recovery.premium?200:Math.max(100,before)')) errors.push("一般宿泊と特別宿泊の体力回復上限が分離されていません");
@@ -666,7 +666,7 @@ for (const [label, condition] of [
   ["ボタンのダブルタップ拡大抑制", /button,a,\[role="button"\]\s*\{[^}]*touch-action:manipulation/s.test(layoutCss)],
   ["入力欄の自動ズーム抑制", /input,select,textarea\s*\{[^}]*font-size:16px/s.test(layoutCss)],
   ["狭い画面向けレイアウト", /@media\(max-width:380px\)/.test(layoutCss)],
-  ["表示バージョン1.8.1", /id="app-version">v1.8.1/.test(appHtml)]
+  ["表示バージョン1.8.6", /id="app-version">v1.8.6/.test(appHtml)]
 ]) {
   if (!condition) errors.push("画面レイアウト回帰チェックに失敗: " + label);
 }
@@ -806,10 +806,10 @@ if (!appScript.includes("let weatherForecastOffset=0,weatherRenderToken=0;")) er
 if (!appScript.includes("if(renderToken!==weatherRenderToken)return;")) errors.push("古い天気画面の非同期描画を破棄する処理がありません");
 const serviceWorkerScript = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const indexHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
-if (!serviceWorkerScript.includes('tabisuru47-shell-v516')) errors.push("Service Workerのキャッシュ世代が更新されていません");
+if (!serviceWorkerScript.includes('tabisuru47-shell-v529')) errors.push("Service Workerのキャッシュ世代が更新されていません");
 if (!serviceWorkerScript.includes("Promise.allSettled(APP_SHELL.map(path => cache.add(path)))")) errors.push("一部アセットのキャッシュ失敗でService Worker全体がインストール失敗する可能性があります");
 if (!serviceWorkerScript.includes('caches.match(request, { ignoreSearch: true }).then(cached => cached || response)')) errors.push("HTTPエラー時にキャッシュ済みアプリ資産へフォールバックしません");
-if (!indexHtml.includes("script.js?v=20261229-onsen1") || !indexHtml.includes("style.css?v=20261229-onsen1")) errors.push("アプリ本体のキャッシュバスターが更新されていません");
+if (!indexHtml.includes("script.js?v=20261229-hours-genre5") || !indexHtml.includes("style.css?v=20261229-flight1")) errors.push("アプリ本体のキャッシュバスターが更新されていません");
 
 const naraRouteExpectations = {
   "nara-kintetsu-nara-line": ["namba-sta","loop-tsuruhashi","ikoma-sta","rail-3100201","kintetsu-nara-sta"],
