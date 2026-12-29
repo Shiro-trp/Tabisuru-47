@@ -4974,7 +4974,8 @@ function getTransportDisruptionsForNode(node=getCurrentNode()){
    const index=routeStops.indexOf(node.id);
    const nearby=affected.some(segment=>{
     const parts=segment.split("|"),a=routeStops.indexOf(parts[0]),b=routeStops.indexOf(parts[1]);
-    return a>=0&&b>=0&&(Math.abs(index-a)<=1||Math.abs(index-b)<=1);
+    // 表示対象は影響区間の両端駅だけ。隣接区間の駅へ運休情報を広げない。
+    return a>=0&&b>=0&&(index===a||index===b);
    });
    if(!nearby)return;
   }
@@ -5007,7 +5008,8 @@ function getNationalTransportDisruptions(){
    const matching=stops.filter(node=>getWeatherAreaForNode(node).key===region);
    from=matching[0]||null;to=matching[matching.length-1]||null;
   }
-  if(!from||!to){from=stops[0];to=stops[stops.length-1];}
+  // 影響区間を路線上に特定できない場合、全線運休のように見せず一覧から除外する。
+  if(!from||!to)continue;
   unique.set(key,{...disruption,service,routeName:route?.name||service.name,mode:serviceMode(service),sectionFrom:from?.name||"",sectionTo:to?.name||""});
  });
  return [...unique.values()].sort((a,b)=>(a.status==="suspended"?0:1)-(b.status==="suspended"?0:1)||a.routeName.localeCompare(b.routeName,"ja"));
