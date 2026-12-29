@@ -147,6 +147,29 @@ const unique = (values, label) => {
 const nodeIds = new Set(nodesData.nodes.map(node => node.id));
 const routeMap = new Map(nodesData.routes.map(route => [route.id, route]));
 const nodeMap = new Map(nodesData.nodes.map(node => [node.id, node]));
+const routeServices = new Map();
+for (const service of servicesData.services) {
+  if (!routeServices.has(service.routeId)) routeServices.set(service.routeId, []);
+  routeServices.get(service.routeId).push(service);
+}
+for (const route of nodesData.routes) {
+  const related = routeServices.get(route.id) || [];
+  const directions = new Set(related.map(service => service.direction));
+  if (!related.length) errors.push("運行サービスのない路線があります: " + route.id);
+  if (!([...directions].some(direction => ["out", "down"].includes(direction)) &&
+        [...directions].some(direction => ["back", "up"].includes(direction)))) {
+    errors.push("上下方向の運行サービスがそろっていません: " + route.id);
+  }
+}
+const shinkansenServices = servicesData.services.filter(service => service.kind === "shinkansen");
+const validShinkansenTiers = new Set(["fast", "semi-fast", "all-stop", "short-turn"]);
+for (const service of shinkansenServices) {
+  if (!validShinkansenTiers.has(service.shinkansenType)) errors.push("新幹線の速達区分が未設定または不正: " + service.id);
+}
+for (const token of ['tier==="fast"?1.3', 'tier==="semi-fast"?1.1', 'tier==="all-stop"||tier==="short-turn"', 'service.kind==="new-rapid"', '["rapid","rapid-airport"].includes(service.kind)']) {
+  if (!appScript.includes(token)) errors.push("列車種別の料金・速度区分が実装されていません: " + token);
+}
+
 
 unique(nodesData.nodes.map(node => node.id), "交通拠点ID");
 unique(nodesData.routes.map(route => route.id), "路線ID");
