@@ -770,6 +770,33 @@ for (const [routeId, stops] of Object.entries(nationwideRegionalPrivateRailExpec
   }
 }
 
+const sakaiRoute = nodesData.routes.find(route => route.id === "sakai-line");
+if (!sakaiRoute || JSON.stringify(sakaiRoute.stops) !== JSON.stringify(["yonago-sta","yonago-airport","sakaiminato-sta"])) errors.push("境線の米子空港駅停車または停車順が不正です");
+const sakaiExpected = {
+  "sakai-weekday-out": { direction: "out", days: [1,2,3,4,5], times: ["05:17","05:53","06:49","07:48","09:33","11:34","12:37","13:38","14:40","15:32","16:25","17:15","18:03","19:29","20:25","21:41","22:40"] },
+  "sakai-weekday-back": { direction: "back", days: [1,2,3,4,5], times: ["05:35","06:15","07:13","08:05","09:18","10:27","12:33","13:35","14:37","15:53","16:42","17:31","18:22","19:13","20:22","21:28","22:36"] },
+  "sakai-weekend-out": { direction: "out", days: [0,6], times: ["06:18","07:30","09:33","10:10","10:29","11:34","12:37","13:37","14:38","15:40","16:41","17:44","18:51","19:51","20:54","21:58"] },
+  "sakai-weekend-back": { direction: "back", days: [0,6], times: ["06:06","07:18","08:28","10:27","11:30","12:32","13:34","13:53","14:36","15:38","16:40","17:42","18:45","19:48","20:50","21:52"] }
+};
+for (const [id, expected] of Object.entries(sakaiExpected)) {
+  const service = servicesData.services.find(item => item.id === id);
+  if (!service || service.routeId !== "sakai-line" || service.direction !== expected.direction) errors.push("境線の上下・曜日別サービスが不足しています: " + id);
+  else {
+    if (JSON.stringify(service.operatingDays) !== JSON.stringify(expected.days)) errors.push("境線の運行曜日が不正です: " + id);
+    if (JSON.stringify(service.departureTimes) !== JSON.stringify(expected.times)) errors.push("境線の発車時刻が不正です: " + id);
+    const expectedStops = expected.direction === "out" ? ["yonago-sta","yonago-airport","sakaiminato-sta"] : ["sakaiminato-sta","yonago-airport","yonago-sta"];
+    if (JSON.stringify(service.stops) !== JSON.stringify(expectedStops)) errors.push("境線の停車駅順が不正です: " + id);
+  }
+}
+const yonagoBus = nodesData.routes.find(route => route.id === "yonago-airport-sakaiminato-bus");
+if (!yonagoBus || yonagoBus.type !== "bus" || JSON.stringify(yonagoBus.stops) !== JSON.stringify(["yonago-sta","yonago-airport","sakaiminato-sta"])) errors.push("米子空港アクセスバスの経路が不正です");
+for (const direction of ["out","back"]) {
+  const schedule = servicesData.routeSchedules["yonago-airport-sakaiminato-bus_" + direction];
+  const service = servicesData.services.find(item => item.routeId === "yonago-airport-sakaiminato-bus" && item.direction === direction);
+  if (!schedule?.serviceIds?.length || !service) errors.push("米子空港アクセスバスの上下運行設定がありません: " + direction);
+  else if (JSON.stringify(service.stops) !== JSON.stringify(direction === "out" ? yonagoBus.stops : [...yonagoBus.stops].reverse())) errors.push("米子空港アクセスバスの停車順が不正です: " + direction);
+}
+
 if (errors.length) {
   console.error("検出した問題 (" + errors.length + "件):");
   for (const error of errors) console.error("- " + error);

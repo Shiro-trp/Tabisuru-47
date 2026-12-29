@@ -4201,30 +4201,6 @@
       "intervalMinutes": 30
     },
     {
-      "id": "sakai-line-out-local",
-      "routeId": "sakai-line",
-      "name": "米子駅発・境港駅行（普通）",
-      "kind": "local",
-      "stops": [
-        "yonago-sta",
-        "sakaiminato-sta"
-      ],
-      "direction": "out",
-      "intervalMinutes": 60
-    },
-    {
-      "id": "sakai-line-back-local",
-      "routeId": "sakai-line",
-      "name": "境港駅発・米子駅行（普通）",
-      "kind": "local",
-      "stops": [
-        "sakaiminato-sta",
-        "yonago-sta"
-      ],
-      "direction": "back",
-      "intervalMinutes": 60
-    },
-    {
       "id": "osaka-loop-south-out-local",
       "routeId": "osaka-loop-south",
       "name": "大阪駅発・大阪環状線（外回り・天王寺方面・普通）",
@@ -19630,6 +19606,180 @@
       "direction": "back",
       "intervalMinutes": 20,
       "startOffsetMinutes": 10
+    },
+    {
+      "id": "sakai-weekday-out",
+      "routeId": "sakai-line",
+      "name": "米子駅発・境港駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "yonago-sta",
+        "yonago-airport",
+        "sakaiminato-sta"
+      ],
+      "direction": "out",
+      "operatingDays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "departureTimes": [
+        "05:17",
+        "05:53",
+        "06:49",
+        "07:48",
+        "09:33",
+        "11:34",
+        "12:37",
+        "13:38",
+        "14:40",
+        "15:32",
+        "16:25",
+        "17:15",
+        "18:03",
+        "19:29",
+        "20:25",
+        "21:41",
+        "22:40"
+      ]
+    },
+    {
+      "id": "sakai-weekday-back",
+      "routeId": "sakai-line",
+      "name": "境港駅発・米子駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "sakaiminato-sta",
+        "yonago-airport",
+        "yonago-sta"
+      ],
+      "direction": "back",
+      "operatingDays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "departureTimes": [
+        "05:35",
+        "06:15",
+        "07:13",
+        "08:05",
+        "09:18",
+        "10:27",
+        "12:33",
+        "13:35",
+        "14:37",
+        "15:53",
+        "16:42",
+        "17:31",
+        "18:22",
+        "19:13",
+        "20:22",
+        "21:28",
+        "22:36"
+      ]
+    },
+    {
+      "id": "sakai-weekend-out",
+      "routeId": "sakai-line",
+      "name": "米子駅発・境港駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "yonago-sta",
+        "yonago-airport",
+        "sakaiminato-sta"
+      ],
+      "direction": "out",
+      "operatingDays": [
+        0,
+        6
+      ],
+      "departureTimes": [
+        "06:18",
+        "07:30",
+        "09:33",
+        "10:10",
+        "10:29",
+        "11:34",
+        "12:37",
+        "13:37",
+        "14:38",
+        "15:40",
+        "16:41",
+        "17:44",
+        "18:51",
+        "19:51",
+        "20:54",
+        "21:58"
+      ]
+    },
+    {
+      "id": "sakai-weekend-back",
+      "routeId": "sakai-line",
+      "name": "境港駅発・米子駅行（普通）",
+      "kind": "local",
+      "stops": [
+        "sakaiminato-sta",
+        "yonago-airport",
+        "yonago-sta"
+      ],
+      "direction": "back",
+      "operatingDays": [
+        0,
+        6
+      ],
+      "departureTimes": [
+        "06:06",
+        "07:18",
+        "08:28",
+        "10:27",
+        "11:30",
+        "12:32",
+        "13:34",
+        "13:53",
+        "14:36",
+        "15:38",
+        "16:40",
+        "17:42",
+        "18:45",
+        "19:48",
+        "20:50",
+        "21:52"
+      ]
+    },
+    {
+      "id": "yonago-airport-sakaiminato-bus-out-local",
+      "routeId": "yonago-airport-sakaiminato-bus",
+      "name": "米子駅発・境港駅行（路線バス）",
+      "kind": "local",
+      "stops": [
+        "yonago-sta",
+        "yonago-airport",
+        "sakaiminato-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 40,
+      "startMinute": 360,
+      "endMinute": 1260
+    },
+    {
+      "id": "yonago-airport-sakaiminato-bus-back-local",
+      "routeId": "yonago-airport-sakaiminato-bus",
+      "name": "境港駅発・米子駅行（路線バス）",
+      "kind": "local",
+      "stops": [
+        "sakaiminato-sta",
+        "yonago-airport",
+        "yonago-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 40,
+      "startMinute": 360,
+      "endMinute": 1260
     }
   ],
   "routeSchedules": {
@@ -22789,7 +22939,8 @@
     "sakai-line_out": {
       "baseIntervalMinutes": 60,
       "serviceIds": [
-        "sakai-line-out-local"
+        "sakai-weekday-out",
+        "sakai-weekend-out"
       ],
       "serviceKinds": [
         "local"
@@ -22801,7 +22952,8 @@
     "sakai-line_back": {
       "baseIntervalMinutes": 60,
       "serviceIds": [
-        "sakai-line-back-local"
+        "sakai-weekday-back",
+        "sakai-weekend-back"
       ],
       "serviceKinds": [
         "local"
@@ -27993,6 +28145,30 @@
       ],
       "serviceModes": [
         "rail"
+      ]
+    },
+    "yonago-airport-sakaiminato-bus_out": {
+      "baseIntervalMinutes": 40,
+      "serviceIds": [
+        "yonago-airport-sakaiminato-bus-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "bus"
+      ]
+    },
+    "yonago-airport-sakaiminato-bus_back": {
+      "baseIntervalMinutes": 40,
+      "serviceIds": [
+        "yonago-airport-sakaiminato-bus-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "bus"
       ]
     }
   }
