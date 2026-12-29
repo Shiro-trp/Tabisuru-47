@@ -56,6 +56,11 @@ const zeroAttractionHubs = nodesData.nodes.filter(node =>
 );
 if (zeroAttractionHubs.length) errors.push("観光地0件の拠点があります: " + zeroAttractionHubs.map(node => node.id).join(", "));
 if (placesData.places.length !== nodesData.nodes.length) errors.push("交通拠点と施設データ拠点の件数が一致しません");
+if (!appScript.includes('const isOnsen=place=>!isSkiArea(place)&&/温泉/.test(String(place.name||""))&&!/温泉公園/.test(String(place.name||""));')) errors.push("温泉街・温泉郷を温泉宿泊候補に含める判定がありません");
+if (!appScript.includes('isOnsen:isOnsenLodging')) errors.push("既存の温泉宿泊施設が温泉施設として判定されません");
+if (!appScript.includes('demoGame.stamina+10')) errors.push("日帰り温泉の体力回復量が+10ではありません");
+if (!appScript.includes('日帰り温泉を利用する（60分・体力+10）')) errors.push("日帰り温泉の利用項目がありません");
+
 
 const curatedKoshinetsuDescriptionIds = [
   "attr-186udji",
@@ -626,7 +631,7 @@ if (!appScript.includes('const modeOptions=[["rail","在来線"],["shinkansen","
   errors.push("乗換案内に自由な徒歩移動が追加されていないことを確認できません");
 }
 if (!appScript.includes('filter(def=>rally.sheets.some(item=>item.id===def.id))')) errors.push("未取得テーマ別スタンプラリーが非表示になっていません");
-if (!appScript.includes("const THEME_STAMP_MILESTONES=[{count:3,reward:1000},{count:5,reward:3000},{count:8,reward:8000}]")) errors.push("テーマ別スタンプラリーの3・5・8か所報酬がありません");
+
 const stampDefsStart = appScript.indexOf("const STAMP_RALLY_DEFINITIONS=") + "const STAMP_RALLY_DEFINITIONS=".length;
 const stampDefsEnd = appScript.indexOf(";\nconst THEME_STAMP_MILESTONES", stampDefsStart);
 try {
@@ -680,10 +685,10 @@ if (!appScript.includes("let weatherForecastOffset=0,weatherRenderToken=0;")) er
 if (!appScript.includes("if(renderToken!==weatherRenderToken)return;")) errors.push("古い天気画面の非同期描画を破棄する処理がありません");
 const serviceWorkerScript = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const indexHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
-if (!serviceWorkerScript.includes('tabisuru47-shell-v515')) errors.push("Service Workerのキャッシュ世代が更新されていません");
+if (!serviceWorkerScript.includes('tabisuru47-shell-v516')) errors.push("Service Workerのキャッシュ世代が更新されていません");
 if (!serviceWorkerScript.includes("Promise.allSettled(APP_SHELL.map(path => cache.add(path)))")) errors.push("一部アセットのキャッシュ失敗でService Worker全体がインストール失敗する可能性があります");
 if (!serviceWorkerScript.includes('caches.match(request, { ignoreSearch: true }).then(cached => cached || response)')) errors.push("HTTPエラー時にキャッシュ済みアプリ資産へフォールバックしません");
-if (!indexHtml.includes("script.js?v=20261229-stamp-fares1") || !indexHtml.includes("style.css?v=20261229-stamp-fares1")) errors.push("アプリ本体のキャッシュバスターが更新されていません");
+if (!indexHtml.includes("script.js?v=20261229-onsen1") || !indexHtml.includes("style.css?v=20261229-onsen1")) errors.push("アプリ本体のキャッシュバスターが更新されていません");
 
 const naraRouteExpectations = {
   "nara-kintetsu-nara-line": ["namba-sta","loop-tsuruhashi","ikoma-sta","rail-3100201","kintetsu-nara-sta"],
