@@ -6356,7 +6356,7 @@ function getPlaceOpeningStatus(place) {
  const dayStart=arrivalDay*1440,arrivalMinute=arrivalAbsolute-dayStart,openMinute=toMinutes(open),closeMinute=close==="24:00"?1440:toMinutes(close);
  const overnight=closeMinute<openMinute;
  let openAbsolute=dayStart+openMinute,closeAbsolute=dayStart+closeMinute;
- if(overnight){if(arrivalMinute<closeMinute)openAbsolute-=1440;else closeAbsolute+=1440;}
+ if(overnight){if(arrivalMinute<closeMinute)openAbsolute-=1440;else if(arrivalMinute>=openMinute)closeAbsolute+=1440;}
  if(arrivalAbsolute>closeAbsolute)return {available:false,label:"本日の受付終了（到着 "+formatGameClockMinute(arrivalAbsolute%1440)+"）",waitMinutes:0};
  const duration=Math.max(0,Number(place.duration)||45),weatherExtraMinutes=getPlaceWeatherImpact(place,arrivalDateKey,arrivalAbsolute).minutes;
  const lastAdmission=String(schedule?.lastAdmission||place.lastAdmissionTime||"");
@@ -6487,7 +6487,7 @@ function renderTownScreen() {
   const cards=places.map((place,index)=>{
     const isRacecourse=place.facilityType==="racecourse-visit";
     const isVisited=place.isAttraction&&visited.has(place.id);
-    const opening=place.isAttraction?getPlaceOpeningStatus(place):null;
+    const opening=(place.isAttraction||place.category==="飲食店"||place.category==="お土産ショップ")?getPlaceOpeningStatus(place):null;
     const lodging=place.category==="宿泊施設"?getLodgingRates(place):null;
     const scoreMissionTarget=place.isAttraction&&typeof isScoreMissionTargetPlace==="function"&&isScoreMissionTargetPlace(place.id);
     const hours=(place.isAttraction||place.category==="飲食店"||place.category==="お土産ショップ")?'<p class="muted place-hours">営業時間：'+escapeGameText(place.openingHours||"10:00〜20:00")+(opening.label==="訪問可能"?"":" · "+escapeGameText(opening.label))+(Array.isArray(place.closedWeekdays)&&place.closedWeekdays.length?" · 定休日："+place.closedWeekdays.map(day=>["日","月","火","水","木","金","土"][day]).join("・")+"曜":"")+'</p>':"";
