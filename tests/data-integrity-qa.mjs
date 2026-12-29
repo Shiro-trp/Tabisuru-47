@@ -749,6 +749,27 @@ const koyaLine = routeMap.get("wakayama-koya-line");
 if (!koyaLine || JSON.stringify(koyaLine.stops) !== JSON.stringify(["namba-sta","rail-1163617","rail-3200742"])) errors.push("南海高野線の大阪側接続が不足しています");
 if (nodesData.nodes.length > 600) errors.push("全国私鉄接続の追加で拠点数上限600を超えています");
 
+const nationwideRegionalPrivateRailExpectations = {
+  "tokyo-metro-hibiya": ["kitasenju-sta","ueno-sta"],
+  "tobu-sano-line": ["tatebayashi-sta","sano-sta"],
+  "kintetsu-nagoya-line": ["nagoya-sta","rail-1150808","tsu-sta"],
+  "kintetsu-yamada-line-mie": ["tsu-sta","rail-1151008","ise-sta"],
+  "kintetsu-toba-line": ["ise-sta","rail-1151211"],
+  "yoro-railway-line": ["ogaki-sta","rail-1150808"],
+  "chizu-express-line": ["rail-1160909","rail-1163312","chizu-sta"],
+  "chikuho-electric-line": ["kurosaki-sta","nogata-sta"],
+};
+for (const [routeId, stops] of Object.entries(nationwideRegionalPrivateRailExpectations)) {
+  const route = routeMap.get(routeId);
+  if (!route || JSON.stringify(route.stops) !== JSON.stringify(stops)) errors.push("地方都市圏の私鉄・第三セクター接続が不正です: " + routeId);
+  for (const direction of ["out","back"]) {
+    const schedule = servicesData.routeSchedules[routeId + "_" + direction];
+    const service = servicesData.services.find(item => item.routeId === routeId && item.direction === direction);
+    if (!schedule?.serviceIds?.length || !service) errors.push("地方都市圏の私鉄・第三セクター運行設定がありません: " + routeId + "_" + direction);
+    else if (JSON.stringify(service.stops) !== JSON.stringify(direction === "back" ? [...stops].reverse() : stops)) errors.push("地方都市圏の私鉄・第三セクター停車駅順が不正です: " + routeId + "_" + direction);
+  }
+}
+
 if (errors.length) {
   console.error("検出した問題 (" + errors.length + "件):");
   for (const error of errors) console.error("- " + error);
