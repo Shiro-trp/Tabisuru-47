@@ -3398,6 +3398,13 @@ function isYearRoundAttraction(place) {
   if(Array.isArray(place.availableSeasons)&&place.availableSeasons.length!==4)return false;
   return true;
 }
+function isTownVisibleAttraction(place){
+ if(!place||place.category!=="観光地")return false;
+ const name=String(place.name||"");
+ const isSkiArea=/スキー場/.test(name)||String(place.category||"")==="スキー場"||place.facilityType==="ski-resort";
+ const isOnsen=!isSkiArea&&/温泉/.test(name)&&!/温泉公園/.test(name);
+ return !isOnsen;
+}
 function getFlagRegion(prefecture,fallback="") {
   return regions.find(region=>region.prefectures.includes(prefecture))?.name||fallback||"その他";
 }
@@ -3424,7 +3431,7 @@ function generateFlagTargets(startNode,flagType,count) {
   Object.values(placeDataByNodeId||{}).forEach(record=>{
     const node=nodesById.get(record.nodeId);
     if(!node||node.id===startNode.id||!Number.isFinite(node.lat)||!Number.isFinite(node.lon))return;
-    (record.attractions||[]).filter(place=>place.category==="観光地"&&place.missionEligible&&isYearRoundAttraction(place)&&isMissionDestinationEligiblePlace(place)).forEach(place=>{
+    (record.attractions||[]).filter(place=>isTownVisibleAttraction(place)&&place.missionEligible&&isYearRoundAttraction(place)&&isMissionDestinationEligiblePlace(place)).forEach(place=>{
       candidates.push({id:"visit:"+record.nodeId+":"+place.id,name:place.name,prefecture:node.prefecture,nodeId:node.id,nodeName:node.name,region:getFlagRegion(node.prefecture,node.region),lat:node.lat,lon:node.lon});
     });
   });
