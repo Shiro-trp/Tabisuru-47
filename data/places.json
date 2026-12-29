@@ -45074,28 +45074,7 @@
       "nodeId": "shimizu-sta",
       "areaType": "rural",
       "targetCount": 5,
-      "attractions": [
-        {
-          "id": "attr-shimizu-sta-miho",
-          "name": "三保松原",
-          "category": "観光地",
-          "description": "富士山と松林、駿河湾を望む世界文化遺産の構成資産。",
-          "duration": 90,
-          "cost": 0,
-          "source": "curated",
-          "missionEligible": true,
-          "access": "清水駅から路線バス",
-          "accessMode": "路線バス",
-          "accessMinutes": 25,
-          "accessCost": 0,
-          "openingTime": "09:00",
-          "closingTime": "18:00",
-          "openingHours": "09:00〜18:00",
-          "closedWeekdays": [
-            1
-          ]
-        }
-      ],
+      "attractions": [],
       "restaurants": [
         {
           "id": "food-local-shimizu-sta-fallback",
