@@ -1959,6 +1959,8 @@ function advanceGame(minutes,travel={}) {
   // 船内休息など、移動完了時の回復をゲームオーバー判定より先に反映する。
   const directStaminaRecovery=Math.max(0,Number(travel.staminaRecovery)||0);
   if(directStaminaRecovery>0)demoGame.stamina=Math.min(getStaminaMax(),demoGame.stamina+directStaminaRecovery);
+  // 飛行機での移動中は機内で休息できる想定とし、到着時の体力を最低1保証する。
+  if(travel.protectStaminaOnArrival)demoGame.stamina=Math.max(1,demoGame.stamina);
   if(demoGame.stamina<=0){triggerStaminaGameOver();return;}
 }
 function triggerStaminaGameOver(){
@@ -5602,7 +5604,7 @@ function confirmJourney(journey) {
    // 長距離フェリーは船内で座って過ごせる時間が長い想定。距離に応じて疲労を軽減する。
    const ferryDistanceRelief=serviceMode(service)==="ferry"?Math.max(.35,1/(1+Math.max(0,ferryDistanceKm-100)/450)):1;
    const fatigueMultiplier=getTransportFatigueBase(service)*selectedSeat.fatigue*ferryDistanceRelief;
-   advanceGame(waitMinutes+minutes,{waitMinutes,travelMinutes:minutes,distanceKm:journey.km,mode:type,serviceKind:service.kind,seatClass:selectedSeat.id,fatigueMultiplier,sleepMinutes:service.kind==="sleeper-express"?minutes:0});
+   advanceGame(waitMinutes+minutes,{waitMinutes,travelMinutes:minutes,distanceKm:journey.km,mode:type,serviceKind:service.kind,seatClass:selectedSeat.id,fatigueMultiplier,sleepMinutes:service.kind==="sleeper-express"?minutes:0,protectStaminaOnArrival:serviceMode(service)==="flight"});
    if(service.kind==="sleeper-express")demoGame.stamina=Math.min(getStaminaMax(),demoGame.stamina+sleeperRecovery);
    demoGame.station={id:destination.id,name:destination.name,prefecture:destination.prefecture,city:destination.city,region:destination.region,type:destination.type==="station"?"駅":destination.type==="airport"?"空港":destination.type==="destination"?"観光拠点":"港",lines:destination.lines||[],walkAreas:destination.walkAreas||[],nearbyPlaces:destination.nearbyPlaces||[],spots:destination.spots||[]};
    recordTravelLog("transport",{fromNodeId,fromName,toNodeId:destination.id,toName:destination.name,mode:type,serviceName:service.displayName||service.name||serviceKindLabel(service.kind,service),fare:totalFare,baseFare:fare,seatClass:selectedSeat.id,seatLabel:selectedSeat.label,seatSurcharge:selectedSeat.surcharge,distanceKm:Number(journey.km)||0,waitMinutes,rideMinutes:minutes,elapsedMinutes:demoGame.minutes-departureGameMinute,scheduledDeparture:journey.scheduledDeparture??departure,actualDeparture:departure,arrivalMinute:demoGame.minutes});
