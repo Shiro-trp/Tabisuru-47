@@ -225,6 +225,34 @@ async function startMode(page, mode) {
   return { storage: baseline, setupReport, startNode, season: startProfile.season };
 }
 
+async function verifyTransferSearch(page, startNode) {
+  const target = await page.evaluate(async originId => {
+    await Promise.all([transportNodesReady, transportServicesReady]);
+    const services = getTimetableServices();
+    const service = services.find(item => {
+      const index = item.stops.indexOf(originId);
+      return index >= 0 && index < item.stops.length - 1 &&
+        ["rail", "shinkansen", "bus", "ferry", "flight"].includes(serviceMode(item));
+    });
+    if (!service) throw new Error("乗換検索QA: 出発地点から利用できる便がありません");
+    const index = service.stops.indexOf(originId);
+    const node = transportNodes.find(item => item.id === service.stops[index + 1]);
+    if (!node) throw new Error("乗換検索QA: 次の停車拠点が見つかりません");
+    return { id: node.id, name: node.name };
+  }, startNode.id);
+
+  await page.locator("#open-transfer-guide").click();
+  await page.locator("#transfer-destination-search").fill(target.name);
+  const suggestion = page.locator("#transfer-destination-search-suggestions [data-node-id='" + target.id + "']");
+  await suggestion.waitFor({ state: "visible", timeout: 10000 });
+  await suggestion.click();
+  await page.locator("#transfer-search").click();
+  await page.locator("#transfer-results .transfer-route-card").first().waitFor({ state: "visible", timeout: 15000 });
+  const count = await page.locator("#transfer-results .transfer-route-card").count();
+  if (!count) throw new Error("乗換検索QA: 検索結果が0件です");
+  return { destination: target.name, routes: count };
+}
+
 async function restoreBaseline(page, baseline) {
   await page.goto(BASE_URL, { waitUntil: "domcontentloaded", timeout: 20000 }).catch(() => {});
   await page.evaluate(values => {
@@ -673,6 +701,9 @@ async function exploreMode(browser, mode) {
     modeReport.setupControls = started.setupReport;
     modeReport.startNode = started.startNode;
     modeReport.startSeason = started.season;
+    if (mode === "free") {
+      modeReport.transferSearch = await verifyTransferSearch(page, started.startNode);
+    }
     await page.locator("#back-home").click();
     await page.locator("#game-menu-dialog").waitFor({ state: "visible", timeout: 5000 });
     if (mode === "free" && await page.locator("#free-trip-end").isVisible().catch(() => false)) {
