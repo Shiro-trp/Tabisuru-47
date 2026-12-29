@@ -948,6 +948,7 @@ body:has(.sub-content .prefecture-map-wrap){overflow:hidden}
 /* Physical stamp impression animation for newly collected stamps. */
 .stamp-notice-card{display:flex;align-items:center;gap:16px;padding:14px 16px;overflow:hidden}
 .stamp-press-wrap{display:grid;place-items:center;flex:none;width:76px;height:76px}
+.stamp-icon-svg{display:block;width:100%;height:100%;overflow:visible}.stamp-ink .stamp-icon-svg{width:44px;height:44px}.theme-stamp-icon{display:inline-grid;place-items:center;width:30px;height:30px;vertical-align:middle;color:#9b5147}.theme-stamp-icon .stamp-icon-svg{width:30px;height:30px}.stamp-ink{color:#b7443f}
 .stamp-ink{display:grid;place-items:center;width:66px;height:66px;border:3px double #b7443f;border-radius:50%;color:#b7443f;font-family:serif;font-size:23px;font-weight:900;letter-spacing:-2px;transform:rotate(-13deg);opacity:0;animation:stamp-press-in 680ms cubic-bezier(.18,.82,.25,1.18) 80ms forwards}
 .stamp-notice-card .stamp-ink{box-shadow:inset 0 0 0 3px rgba(183,68,63,.12),0 0 0 1px rgba(183,68,63,.18)}
 .stamp-notice-copy{min-width:0}
