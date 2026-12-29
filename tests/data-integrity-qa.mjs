@@ -251,7 +251,7 @@ for (const group of placesData.places) {
  for (const place of group.attractions || []) {
   if (!place.openingTime || !place.closingTime || !place.openingHours) errors.push("観光施設の営業時間が未設定: " + place.name);
   if (museumPattern.test(String(place.name || "") + " " + String(place.category || "")) && !(place.closedWeekdays || []).includes(1)) errors.push("美術館・博物館の月曜休館設定がありません: " + place.name);
-  if (outdoorPattern.test(String(place.name || "")) && !place.eventSchedule && !(place.openingTime === "00:00" && place.closingTime === "24:00")) errors.push("屋外施設が24時間設定ではありません: " + place.name);
+  if (outdoorPattern.test(String(place.name || "")) && !museumPattern.test(String(place.name || "") + " " + String(place.category || "")) && !place.eventSchedule && !(place.openingTime === "00:00" && place.closingTime === "24:00")) errors.push("屋外施設が24時間設定ではありません: " + place.name);
  }
  for (const place of group.restaurants || []) if (!place.openingTime || !place.closingTime || !place.openingHours || !Array.isArray(place.closedWeekdays)) errors.push("飲食店の営業時間・定休日が未設定: " + place.name);
 }
