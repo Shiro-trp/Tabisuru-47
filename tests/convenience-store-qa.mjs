@@ -66,9 +66,33 @@ try {
   await page.locator('[data-meal="' + premium.index + '"]').click();
   const capState = await page.evaluate(() => ({ fullness: demoGame.fullness, max: getFullnessMax() }));
   if (capState.fullness <= 10 || capState.max !== 20) throw new Error("高級料理の満腹度上限が20に拡張されません: " + JSON.stringify(capState));
+
+  const lodging = await page.evaluate(() => {
+    const node = transportNodes.find(item => item.id === "echigoyuzawa-sta");
+    if (!node) throw new Error("越後湯沢駅が見つかりません");
+    demoGame.station = node;
+    demoGame.minutes = 18 * 60;
+    demoGame.money = 100000;
+    demoGame.stamina = 100;
+    demoGame.staminaMax = 100;
+    demoGame.fullness = 10;
+    demoGame.fullnessMax = 10;
+    demoGame.fullnessElapsedMinutes = 0;
+    const place = getTownPlaces().find(item => item.category === "宿泊施設" && getLodgingRecovery(item).premium);
+    if (!place) throw new Error("温泉宿泊施設が見つかりません");
+    renderLodgingScreen(place);
+    return place.name;
+  });
+  await page.locator("#sleep-wake-time").selectOption("1320");
+  await page.locator("#confirm-sleep").click();
+  await page.locator(".sleep-result").waitFor({ state: "visible", timeout: 15000 });
+  const lodgingCaps = await page.evaluate(() => ({ stamina: demoGame.stamina, staminaMax: getStaminaMax(), fullness: demoGame.fullness, fullnessMax: getFullnessMax() }));
+  if (lodgingCaps.stamina <= 100 || lodgingCaps.staminaMax !== 200 || lodgingCaps.fullnessMax !== 20 || lodgingCaps.fullness <= 10) {
+    throw new Error("温泉宿泊後の回復上限が200/20に拡張されません: " + JSON.stringify(lodgingCaps));
+  }
   if (pageErrors.length) throw new Error("ブラウザ例外: " + pageErrors.join(" | "));
 
-  console.log("PASS convenience stores: " + start.name + " / " + store.name + "; snacks +2, rice ball +4, bento +7; premium meal cap " + capState.max);
+  console.log("PASS convenience stores: " + start.name + " / " + store.name + "; snacks +2, rice ball +4, bento +7; premium meal and onsen lodging caps " + JSON.stringify(lodgingCaps));
 } catch (error) {
   console.error("FAIL convenience store and recovery caps:", error);
   process.exitCode = 1;
