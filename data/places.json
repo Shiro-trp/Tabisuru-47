@@ -1,6 +1,6 @@
 {
-  "version": 67,
-  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。 空港・港の施設拡充：空港・港81拠点の飲食店を地域料理に合わせて整備し、全空港にゲーム内オリジナル展望デッキ、主要港に展望テラス・港のミュージアムを追加。 お土産コレクション追加：47都道府県の主要拠点にお土産ショップを設置。 北海道のお土産ショップを札幌駅に設置。 お土産ショップを各都道府県の第二拠点にも追加。 お土産ショップを地域ごとの主要拠点に分散配置。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 全交通拠点に飲食店・宿泊施設を最低1件ずつ配置するよう不足分を補完。 奄美大島観光拠点・名瀬港に観光施設、飲食店、宿泊施設を追加。 白石駅に白石城を観光地として追加。岩切駅・利府駅の拠点整理に伴い施設データを削除。 白石城の季節別開館時間・年末休館を公式情報に合わせて反映。 USJを桜島駅の街歩き観光地へ移管。桜島駅周辺に重複していた飲食店・宿泊施設は既存登録を維持し、USJ専用の重複施設レコードを削除。 スタンプラリー施設追加：主要駅前の宝くじ売り場からゲーム内通貨で抽選可能に変更。札幌・新潟・東京・中京（名古屋）・京都・小倉の6競馬場を街歩きモードから利用できるように追加・整備。 五泉駅にゲーム内オリジナルの飲食店・宿泊施設を追加。 観光分類を整理：観光施設・城郭・歴史・美術館・博物館系を観光地へ統合。商業施設をお土産ショップへ統合し、競馬場見学・宝くじ売り場・レジャー施設を娯楽に分類。 宝くじ売り場を全国60の主要都市・拠点駅に配置（既存売り場を含む）。スキー場は娯楽として扱い、温泉を含む名称でも宿泊施設に誤分類しない。 v0.8.0: add curated prefectural local-food specialties at capital-city hubs; limit displayed restaurant and lodging choices to three each. 観光地未設定の駅・港拠点に周辺散策スポットを追加（v0.8.2）。 v0.8.5: remove generic auto-generated restaurant entries and replace with regional specialties and B-grade local dishes, categorized for cuisine missions. 料理カタログを店舗データから分離し、料理ID・都道府県タグで一元管理。店舗はdishIdsを参照し、食文化体験はdishIdを参照。 料理カタログをdata/dishes.jsonへ分離。飲食店はdishIds、食文化体験はdishIdで参照。 地域名を含む一般的な料理名を整理し、地域情報は料理カタログのタグに集約。 削除済み拠点・未登録バス停に残っていた孤立施設データを削除。京都駅の重複した湯豆腐データを統合。 飲食店名から重複する地域名を整理し、料理名と提供地域を分離。 飲食店ごとに料理ID・価格・提供可能曜日・所要時間・満腹度を持つメニュー情報を追加。 料理ジャンルの表記ゆれ（蕎麦/そば、寿司/寿司・海鮮）を統一。 同一料理名をジャンル表記の違いに関係なく統合し、料理IDを一意化。料理ジャンルはcuisineTagsとして複数保持。 全国の観光スポット配置を点検し、別府温泉・鳴門の渦潮・酸ヶ湯温泉・東京タワー・東京スカイツリー・熊野速玉大社を最寄り拠点へ再配置。法隆寺地域の重複登録を整理。 街並み散策244件を観光地データから削除し、拠点メニューの暇つぶし機能へ移行。所要時間は5分単位で選択可能。 新潟県の観光地0件拠点を再調査し、新津・新発田・村上・小出・越後湯沢・直江津・妙高高原・津川に公式観光情報で確認できた観光地を追加（2026-12）。温泉宿泊施設とは別に温泉街を観光地として登録。 全国47都道府県の観光地カテゴリを整理し、観光地として扱うべき神社・寺院・公園・自然景観・史跡等55件のカテゴリを統一。さらに全国の観光地0件拠点を再調査し、交通拠点から訪問可能な候補を追加（2026-12）。 季節限定スポットを追加し、知名度・観光価値が弱い小出公園を観光地から除外。 七戸十和田駅に十和田湖・奥入瀬渓流への乗継バス観光アクセスを追加。 全国観光地補完の第1波として、厚岸・米沢・塩竈・下仁田・我孫子・紀伊勝浦の実在観光資源を最寄り拠点へ登録。荒船風穴は冬期休止を季節営業データに反映。 全国観光地補完の第2波として、新居浜駅に別子銅山・マイントピア別子、極楽橋駅に高野山・金剛峯寺への観光アクセスを追加。 国営ひたち海浜公園の営業時間・休園日・季節情報を公式案内に合わせて修正。 全国観光地補完の第3波として、飯能・あつみ温泉・燕三条・沼津の地域観光資源を最寄り拠点へ登録。 全交通拠点の観光地0件解消の第1次一括補完として、未登録104拠点と施設データ未作成14拠点に実在する近隣観光資源・自然景観・歴史文化施設を1件ずつ登録。アクセス所要時間・費用はゲーム内の目安。 空港展望デッキ・港湾展望テラス・スキー場・娯楽施設を観光地カテゴリへ統一し、全拠点で観光地0件を解消。 区間別ダイヤの方向判定を上下方向の両方に対応し、温泉施設のみと誤判定される複合観光地名を整理。 温泉施設だけでは観光地として数えない拠点に、長万部・登別・渋川・加賀温泉・武雄温泉・作並の近隣観光地を追加。 小幌駅の観光アクセス表記を駅構内で楽しむ内容に明確化。 観光地カテゴリの上限3件を再点検し、観光地枠に含めない施設レコードを整理。全拠点の観光地0件を維持。 燕三条地場産センターの重複登録を解消し、燕三条駅を正しい最寄り拠点として統一。 舞鶴線の新拠点・綾部駅にあやべグンゼスクエアを登録。 温泉地として登録された拠点のうち温泉旅館がなかった場所に旅館宿泊施設を追加。 全国の観光地説明文を総点検し、汎用テンプレート343件を各スポット名・施設種別に合わせた個別説明へ改善（v1.6.0）。 港・空港・島しょ部などの共通説明も拠点・スポット名に合わせて個別化。 喜多方駅に喜多方ラーメンと蔵の町並みの観光データを追加。 施設・飲食店の営業時間と定休日をジャンル別に設定。屋外施設は原則24時間、美術館・博物館は原則月曜休館、飲食店は居酒屋等の夜営業・カフェ等の朝営業を設定。 複合施設名に公園等を含む美術館・博物館は屋内展示施設を優先して月曜休館設定。 屋内観光施設・土産店にも施設ごとに週1日の定休日を設定（美術館・博物館は月曜を基本）。 営業時間はジャンルに加えて拠点の立地区分（都市・農村・観光地・地域拠点）にも応じて調整。 全国施設重複整理（v66）：同一観光施設を所在地・最寄り拠点へ統合。港ごとの散策スポットは港名を含む固有名に変更。飲食店・宿泊施設の自動生成テンプレートは拠点周辺名を付与して識別。 重複整理で観光地が0件になった拠点には、駅・港周辺の実在観光資源を追加して観光機能を維持。 都市部の主要駅に24時間営業のコンビニ施設を追加。",
+  "version": 68,
+  "note": "拠点別施設データ。source=registeredは交通ノードに登録済みのスポット、source=autoは不足分を補う自動生成候補。飲食店・宿泊施設はゲーム内の施設カテゴリであり実在店舗の特定ではない。 小豆島・淡路島の観光拠点と観光・飲食・宿泊データを追加。 小豆島のフェリー到着点を土庄港に分離し、島内アクセスを追加。淡路島の高速バス通過と島内アクセスを分離。 全国の観光名所・季節体験・温泉・博物館・飲食体験を追加。 入場料の基準を再調整（都会1,500円、地方・城郭・寺社など700円、遊園地3,000円、超有名テーマパーク5,000円）。アクセス交通費はアクセス手段と所要時間から概算。宿泊施設の曜日別料金・チェックイン16時・チェックアウト10時は変更なし。 小笠原（父島）、対馬、種子島を観光拠点として追加。 全国総点検（2026-12）：観光地の自動生成汎用候補を削除し、重複登録と交通拠点のない孤立データを整理。登録済み・個別追加済みの実在スポットを保持。 空港・港の施設拡充：空港・港81拠点の飲食店を地域料理に合わせて整備し、全空港にゲーム内オリジナル展望デッキ、主要港に展望テラス・港のミュージアムを追加。 お土産コレクション追加：47都道府県の主要拠点にお土産ショップを設置。 北海道のお土産ショップを札幌駅に設置。 お土産ショップを各都道府県の第二拠点にも追加。 お土産ショップを地域ごとの主要拠点に分散配置。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 県内共通商品を各県最大5種類に整理し、地域限定商品を地域ショップに分散。 全交通拠点に飲食店・宿泊施設を最低1件ずつ配置するよう不足分を補完。 奄美大島観光拠点・名瀬港に観光施設、飲食店、宿泊施設を追加。 白石駅に白石城を観光地として追加。岩切駅・利府駅の拠点整理に伴い施設データを削除。 白石城の季節別開館時間・年末休館を公式情報に合わせて反映。 USJを桜島駅の街歩き観光地へ移管。桜島駅周辺に重複していた飲食店・宿泊施設は既存登録を維持し、USJ専用の重複施設レコードを削除。 スタンプラリー施設追加：主要駅前の宝くじ売り場からゲーム内通貨で抽選可能に変更。札幌・新潟・東京・中京（名古屋）・京都・小倉の6競馬場を街歩きモードから利用できるように追加・整備。 五泉駅にゲーム内オリジナルの飲食店・宿泊施設を追加。 観光分類を整理：観光施設・城郭・歴史・美術館・博物館系を観光地へ統合。商業施設をお土産ショップへ統合し、競馬場見学・宝くじ売り場・レジャー施設を娯楽に分類。 宝くじ売り場を全国60の主要都市・拠点駅に配置（既存売り場を含む）。スキー場は娯楽として扱い、温泉を含む名称でも宿泊施設に誤分類しない。 v0.8.0: add curated prefectural local-food specialties at capital-city hubs; limit displayed restaurant and lodging choices to three each. 観光地未設定の駅・港拠点に周辺散策スポットを追加（v0.8.2）。 v0.8.5: remove generic auto-generated restaurant entries and replace with regional specialties and B-grade local dishes, categorized for cuisine missions. 料理カタログを店舗データから分離し、料理ID・都道府県タグで一元管理。店舗はdishIdsを参照し、食文化体験はdishIdを参照。 料理カタログをdata/dishes.jsonへ分離。飲食店はdishIds、食文化体験はdishIdで参照。 地域名を含む一般的な料理名を整理し、地域情報は料理カタログのタグに集約。 削除済み拠点・未登録バス停に残っていた孤立施設データを削除。京都駅の重複した湯豆腐データを統合。 飲食店名から重複する地域名を整理し、料理名と提供地域を分離。 飲食店ごとに料理ID・価格・提供可能曜日・所要時間・満腹度を持つメニュー情報を追加。 料理ジャンルの表記ゆれ（蕎麦/そば、寿司/寿司・海鮮）を統一。 同一料理名をジャンル表記の違いに関係なく統合し、料理IDを一意化。料理ジャンルはcuisineTagsとして複数保持。 全国の観光スポット配置を点検し、別府温泉・鳴門の渦潮・酸ヶ湯温泉・東京タワー・東京スカイツリー・熊野速玉大社を最寄り拠点へ再配置。法隆寺地域の重複登録を整理。 街並み散策244件を観光地データから削除し、拠点メニューの暇つぶし機能へ移行。所要時間は5分単位で選択可能。 新潟県の観光地0件拠点を再調査し、新津・新発田・村上・小出・越後湯沢・直江津・妙高高原・津川に公式観光情報で確認できた観光地を追加（2026-12）。温泉宿泊施設とは別に温泉街を観光地として登録。 全国47都道府県の観光地カテゴリを整理し、観光地として扱うべき神社・寺院・公園・自然景観・史跡等55件のカテゴリを統一。さらに全国の観光地0件拠点を再調査し、交通拠点から訪問可能な候補を追加（2026-12）。 季節限定スポットを追加し、知名度・観光価値が弱い小出公園を観光地から除外。 七戸十和田駅に十和田湖・奥入瀬渓流への乗継バス観光アクセスを追加。 全国観光地補完の第1波として、厚岸・米沢・塩竈・下仁田・我孫子・紀伊勝浦の実在観光資源を最寄り拠点へ登録。荒船風穴は冬期休止を季節営業データに反映。 全国観光地補完の第2波として、新居浜駅に別子銅山・マイントピア別子、極楽橋駅に高野山・金剛峯寺への観光アクセスを追加。 国営ひたち海浜公園の営業時間・休園日・季節情報を公式案内に合わせて修正。 全国観光地補完の第3波として、飯能・あつみ温泉・燕三条・沼津の地域観光資源を最寄り拠点へ登録。 全交通拠点の観光地0件解消の第1次一括補完として、未登録104拠点と施設データ未作成14拠点に実在する近隣観光資源・自然景観・歴史文化施設を1件ずつ登録。アクセス所要時間・費用はゲーム内の目安。 空港展望デッキ・港湾展望テラス・スキー場・娯楽施設を観光地カテゴリへ統一し、全拠点で観光地0件を解消。 区間別ダイヤの方向判定を上下方向の両方に対応し、温泉施設のみと誤判定される複合観光地名を整理。 温泉施設だけでは観光地として数えない拠点に、長万部・登別・渋川・加賀温泉・武雄温泉・作並の近隣観光地を追加。 小幌駅の観光アクセス表記を駅構内で楽しむ内容に明確化。 観光地カテゴリの上限3件を再点検し、観光地枠に含めない施設レコードを整理。全拠点の観光地0件を維持。 燕三条地場産センターの重複登録を解消し、燕三条駅を正しい最寄り拠点として統一。 舞鶴線の新拠点・綾部駅にあやべグンゼスクエアを登録。 温泉地として登録された拠点のうち温泉旅館がなかった場所に旅館宿泊施設を追加。 全国の観光地説明文を総点検し、汎用テンプレート343件を各スポット名・施設種別に合わせた個別説明へ改善（v1.6.0）。 港・空港・島しょ部などの共通説明も拠点・スポット名に合わせて個別化。 喜多方駅に喜多方ラーメンと蔵の町並みの観光データを追加。 施設・飲食店の営業時間と定休日をジャンル別に設定。屋外施設は原則24時間、美術館・博物館は原則月曜休館、飲食店は居酒屋等の夜営業・カフェ等の朝営業を設定。 複合施設名に公園等を含む美術館・博物館は屋内展示施設を優先して月曜休館設定。 屋内観光施設・土産店にも施設ごとに週1日の定休日を設定（美術館・博物館は月曜を基本）。 営業時間はジャンルに加えて拠点の立地区分（都市・農村・観光地・地域拠点）にも応じて調整。 全国施設重複整理（v66）：同一観光施設を所在地・最寄り拠点へ統合。港ごとの散策スポットは港名を含む固有名に変更。飲食店・宿泊施設の自動生成テンプレートは拠点周辺名を付与して識別。 重複整理で観光地が0件になった拠点には、駅・港周辺の実在観光資源を追加して観光機能を維持。 都市部の主要駅に24時間営業のコンビニ施設を追加。 全国の新幹線停車駅と、背景カバレッジで都市景観に分類される駅へ24時間コンビニを拡大。",
   "places": [
     {
       "nodeId": "niigata-sta",
@@ -701,6 +701,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-shibata-sta",
+          "name": "新発田駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -1021,6 +1033,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-higashisanjo-sta",
+          "name": "東三条駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -1677,6 +1701,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-kashiwazaki-sta",
+          "name": "柏崎駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -1796,6 +1832,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-koide-sta",
+          "name": "小出駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -3739,6 +3787,18 @@
             2
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-hakodate-sta",
+          "name": "函館駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -4359,6 +4419,18 @@
             3
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-otaru-sta",
+          "name": "小樽駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -4741,6 +4813,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-noboribetsu-sta",
+          "name": "登別駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -4859,6 +4943,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-muroran-sta",
+          "name": "室蘭駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -5128,6 +5224,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-chitose-sta",
+          "name": "千歳駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -5373,6 +5481,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-yubari-sta",
+          "name": "新夕張駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -5627,6 +5747,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-obihiro-sta",
+          "name": "帯広駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -5767,6 +5899,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-kushiro-sta",
+          "name": "釧路駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -6009,6 +6153,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-nemuro-sta",
+          "name": "根室駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -6279,6 +6435,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-nayoro-sta",
+          "name": "名寄駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -6398,6 +6566,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-wakkanai-sta",
+          "name": "稚内駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -6659,6 +6839,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-kitami-sta",
+          "name": "北見駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -6814,6 +7006,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-abashiri-sta",
+          "name": "網走駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -7058,6 +7262,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-furano-sta",
+          "name": "富良野駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -9407,6 +9623,18 @@
             1
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-hirosaki-sta",
+          "name": "弘前駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -10793,6 +11021,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-hanamaki-sta",
+          "name": "花巻駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -10930,6 +11170,18 @@
             4
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-miyako-sta",
+          "name": "宮古駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -11051,6 +11303,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-kamaishi-sta",
+          "name": "釜石駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -12310,6 +12574,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-yokote-sta",
+          "name": "横手駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -12994,6 +13270,18 @@
             1
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-sakata-sta",
+          "name": "酒田駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -13158,6 +13446,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-tsuruoka-sta",
+          "name": "鶴岡駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -13645,6 +13945,18 @@
             4
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-aizuwakamatsu-sta",
+          "name": "会津若松駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -13814,6 +14126,18 @@
           "closedWeekdays": [
             1
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-iwaki-sta",
+          "name": "いわき駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -14353,6 +14677,18 @@
             4
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-mito-sta",
+          "name": "水戸駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -14511,6 +14847,18 @@
           "closedWeekdays": [
             4
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-tsukuba-sta",
+          "name": "つくば駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -15001,6 +15349,18 @@
           "closedWeekdays": [
             1
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-maebashi-sta",
+          "name": "前橋駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -15525,6 +15885,18 @@
             2
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-kawagoe-sta",
+          "name": "川越駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -15844,6 +16216,18 @@
           "closedWeekdays": [
             2
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-narita-sta",
+          "name": "成田駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -16646,6 +17030,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-hachioji-sta",
+          "name": "八王子駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -17346,6 +17742,18 @@
             4
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-kofu-sta",
+          "name": "甲府駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -17504,6 +17912,18 @@
           "closedWeekdays": [
             4
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-matsumoto-sta",
+          "name": "松本駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -18046,6 +18466,18 @@
           "closedWeekdays": [
             2
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-gifu-sta",
+          "name": "岐阜駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -19380,6 +19812,18 @@
             1
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-tsu-sta",
+          "name": "津駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -19590,6 +20034,18 @@
             4
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-ise-sta",
+          "name": "伊勢市駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -19781,6 +20237,18 @@
           "closedWeekdays": [
             4
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-otsu-sta",
+          "name": "大津駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -20873,6 +21341,18 @@
             3
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-nara-sta",
+          "name": "奈良駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -21058,6 +21538,18 @@
           "closedWeekdays": [
             1
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-wakayama-sta",
+          "name": "和歌山駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -21688,6 +22180,18 @@
             4
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-toyooka-sta",
+          "name": "豊岡駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -21964,6 +22468,18 @@
             2
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-tottori-sta",
+          "name": "鳥取駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -22097,6 +22613,18 @@
           "closedWeekdays": [
             1
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-yonago-sta",
+          "name": "米子駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -22295,6 +22823,18 @@
           "closedWeekdays": [
             4
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-matsue-sta",
+          "name": "松江駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -22556,6 +23096,18 @@
           "closedWeekdays": [
             2
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-izumoshi-sta",
+          "name": "出雲市駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -22983,6 +23535,18 @@
           "closedWeekdays": [
             2
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-kurashiki-sta",
+          "name": "倉敷駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -23540,6 +24104,18 @@
           "closedWeekdays": [
             2
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-shimonoseki-sta",
+          "name": "下関駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -24227,6 +24803,18 @@
             4
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-marugame-sta",
+          "name": "丸亀駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -24421,6 +25009,18 @@
             1
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-matsuyama-sta",
+          "name": "松山駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -24557,6 +25157,18 @@
           "closedWeekdays": [
             2
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-uwajima-sta",
+          "name": "宇和島駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -24740,6 +25352,18 @@
           "closedWeekdays": [
             3
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-kochi-sta",
+          "name": "高知駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -25546,6 +26170,18 @@
             1
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-saga-sta",
+          "name": "佐賀駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -25907,6 +26543,18 @@
           "closedWeekdays": [
             4
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-sasebo-sta",
+          "name": "佐世保駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -26433,6 +27081,18 @@
             2
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-aso-sta",
+          "name": "阿蘇駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -26566,6 +27226,18 @@
           "closedWeekdays": [
             4
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-oita-sta",
+          "name": "大分駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -26760,6 +27432,18 @@
           "closedWeekdays": [
             2
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-beppu-sta",
+          "name": "別府駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -27079,6 +27763,18 @@
           "closedWeekdays": [
             2
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-miyazaki-sta",
+          "name": "宮崎駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -27601,6 +28297,18 @@
             4
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-ibusuki-sta",
+          "name": "指宿駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -27860,6 +28568,18 @@
           "closedWeekdays": [
             2
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-naha-kencho-sta",
+          "name": "県庁前駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -32944,6 +33664,18 @@
             2
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-komatsu-sta",
+          "name": "小松駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -34662,6 +35394,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-kasukabe-sta",
+          "name": "春日部駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -34921,6 +35665,18 @@
             3
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-chichibu-sta",
+          "name": "西武秩父駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -35044,6 +35800,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-hanno-sta",
+          "name": "飯能駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -35163,6 +35931,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-moriya-sta",
+          "name": "守谷駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -35318,6 +36098,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-tsuchiura-sta",
+          "name": "土浦駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -35451,6 +36243,18 @@
           "closedWeekdays": [
             2
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-hitachi-sta",
+          "name": "日立駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -35720,6 +36524,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-tochigi-sta",
+          "name": "栃木駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -35858,6 +36674,18 @@
             3
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-ashikaga-sta",
+          "name": "足利駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -35979,6 +36807,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-sano-sta",
+          "name": "佐野駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -36102,6 +36942,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-isesaki-sta",
+          "name": "伊勢崎駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -36223,6 +37075,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-kiryu-sta",
+          "name": "桐生駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -36488,6 +37352,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-katsuura-sta",
+          "name": "勝浦駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -36628,6 +37504,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-kisarazu-sta",
+          "name": "木更津駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -36885,6 +37773,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-awa-kamogawa-sta",
+          "name": "安房鴨川駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -37156,6 +38056,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-tomobe-sta",
+          "name": "友部駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -37502,6 +38414,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-yokosuka-sta",
+          "name": "横須賀駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -37805,6 +38729,18 @@
           "closedWeekdays": [
             2
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-kamakura-sta",
+          "name": "鎌倉駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -38123,6 +39059,18 @@
           "weekendCost": 17000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-shibukawa-sta",
+          "name": "渋川駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -39001,6 +39949,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-kuroiso-sta",
+          "name": "黒磯駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -39430,6 +40390,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-joshu-tomioka-sta",
+          "name": "上州富岡駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -39708,6 +40680,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-yokokawa-sta",
+          "name": "横川駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -39830,6 +40814,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-toride-sta",
+          "name": "取手駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -39954,6 +40950,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-nagareyama-otakanomori-sta",
+          "name": "流山おおたかの森駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -40073,6 +41081,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-kashiwa-sta",
+          "name": "柏駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -40198,6 +41218,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-abiko-sta",
+          "name": "我孫子駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -40319,6 +41351,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-kururi-sta",
+          "name": "久留里駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -40588,6 +41632,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-kuji-sta",
+          "name": "久慈駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -40710,6 +41766,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-shiroishi-sta",
+          "name": "白石駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -40981,6 +42049,18 @@
           "closedWeekdays": [
             1
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-odate-sta",
+          "name": "大館駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -41868,6 +42948,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-soma-sta",
+          "name": "相馬駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -42156,6 +43248,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-ominato-sta",
+          "name": "大湊駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -42278,6 +43382,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-goshogawara-sta",
+          "name": "五所川原駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -43249,6 +44365,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-nanao-sta",
+          "name": "七尾駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -44355,6 +45483,18 @@
             1
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-otsuki-sta",
+          "name": "大月駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -44972,6 +46112,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-shiojiri-sta",
+          "name": "塩尻駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -45252,6 +46404,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-ogaki-sta",
+          "name": "大垣駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -45729,6 +46893,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-nakatsugawa-sta",
+          "name": "中津川駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -46328,6 +47504,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-shimizu-sta",
+          "name": "清水駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -47491,6 +48679,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-fuji-sta",
+          "name": "富士駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -47652,6 +48852,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-fujinomiya-sta",
+          "name": "富士宮駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -47909,6 +49121,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1120914",
+          "name": "遠野駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -48031,6 +49255,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1120241",
+          "name": "東能代駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -48157,6 +49393,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1121450",
+          "name": "羽後本荘駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -49093,6 +50341,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-9942514",
+          "name": "滑川駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -49381,6 +50641,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-9942516",
+          "name": "魚津駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -49623,6 +50895,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1141511",
+          "name": "新疋田駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -49881,6 +51165,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1131139",
+          "name": "小淵沢駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -50318,6 +51614,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1141115",
+          "name": "瑞浪駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -50441,6 +51749,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1150208",
+          "name": "新所原駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -50559,6 +51879,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1150221",
+          "name": "安城駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -50683,6 +52015,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1141110",
+          "name": "高蔵寺駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -50802,6 +52146,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1150226",
+          "name": "大府駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -50926,6 +52282,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1141107",
+          "name": "勝川駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -51048,6 +52416,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1141510",
+          "name": "近江塩津駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -51332,6 +52712,18 @@
           "closedWeekdays": [
             3
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1151111",
+          "name": "草津（滋賀）駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -51734,6 +53126,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1160119",
+          "name": "山科駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -51857,6 +53261,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1162626",
+          "name": "日根野駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -51976,6 +53392,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1162802",
+          "name": "りんくうタウン駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -52243,6 +53671,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1160303",
+          "name": "尼崎（JR）駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -52663,6 +54103,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-100305",
+          "name": "相生（兵庫）駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -52914,6 +54366,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1170102",
+          "name": "安来駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -53176,6 +54640,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1170121",
+          "name": "大田市駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -53299,6 +54775,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1161011",
+          "name": "笠岡駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -53420,6 +54908,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1163425",
+          "name": "新見駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -53544,6 +55044,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1170307",
+          "name": "総社駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -53664,6 +55176,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1161119",
+          "name": "五日市駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -53783,6 +55307,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1161128",
+          "name": "岩国駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -54038,6 +55574,18 @@
           "closedWeekdays": [
             3
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1180116",
+          "name": "大歩危駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -54300,6 +55848,18 @@
             3
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1180111",
+          "name": "阿波池田駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -54552,6 +56112,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1180621",
+          "name": "観音寺（香川）駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -54680,6 +56252,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1180214",
+          "name": "讃岐津田駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -54802,6 +56386,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1180624",
+          "name": "川之江駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -54923,6 +56519,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1180633",
+          "name": "伊予西条駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -55168,6 +56776,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1190328",
+          "name": "大牟田駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -56041,6 +57661,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1190516",
+          "name": "肥前浜駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -56159,6 +57791,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-101204",
+          "name": "諫早駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -56281,6 +57925,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1191810",
+          "name": "三河内駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -56405,6 +58061,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1191811",
+          "name": "早岐駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -56539,6 +58207,18 @@
           "closedWeekdays": [
             3
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1190349",
+          "name": "八代駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -56810,6 +58490,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1190344",
+          "name": "松橋駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -56929,6 +58621,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1190706",
+          "name": "宗太郎駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -57174,6 +58878,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1192329",
+          "name": "三重町駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -57592,6 +59308,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1150812",
+          "name": "四日市駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -58275,6 +60003,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1151034",
+          "name": "熊野市駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -58398,6 +60138,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1150907",
+          "name": "伊賀上野駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -58527,6 +60279,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-9953104",
+          "name": "上野市駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -58955,6 +60719,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1163705",
+          "name": "天理駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -59083,6 +60859,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1163710",
+          "name": "桜井（奈良）駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -59546,6 +61334,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1163611",
+          "name": "吉野口駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -59668,6 +61468,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1163613",
+          "name": "五条（奈良）駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -59914,6 +61726,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1163938",
+          "name": "御坊駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -60035,6 +61859,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1163929",
+          "name": "紀伊田辺駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -60420,6 +62256,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1151041",
+          "name": "新宮駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -60679,6 +62527,18 @@
           "closedWeekdays": [
             4
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1142210",
+          "name": "小浜駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -61055,6 +62915,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1150104",
+          "name": "沼津駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -61214,6 +63086,18 @@
             2
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1160102",
+          "name": "彦根駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -61339,6 +63223,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1150219",
+          "name": "岡崎駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -61951,6 +63847,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-miyoshi-sta",
+          "name": "三次駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -62091,6 +63999,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-bingo-shobara-sta",
+          "name": "備後庄原駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -62236,6 +64156,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-shinji-sta",
+          "name": "宍道駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -62376,6 +64308,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-kisuki-sta",
+          "name": "木次駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -62531,6 +64475,18 @@
           "weekendCost": 17000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-gotsu-sta",
+          "name": "江津駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -62697,6 +64653,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-hamada-sta",
+          "name": "浜田駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -62840,6 +64808,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-masuda-sta",
+          "name": "益田駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -63339,6 +65319,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-nagatoshi-sta",
+          "name": "長門市駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -63493,6 +65485,18 @@
           "weekendCost": 17000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-kurayoshi-sta",
+          "name": "倉吉駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -63813,6 +65817,18 @@
           "weekendCost": 17000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-kamisuwa-sta",
+          "name": "上諏訪駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -64158,6 +66174,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-enoshima-sta",
+          "name": "江ノ島駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -64597,6 +66625,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1160107",
+          "name": "安土駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -64740,6 +66780,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1170124",
+          "name": "仁万駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -65028,6 +67080,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1161521",
+          "name": "八鹿駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -65436,6 +67500,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-kure-sta",
+          "name": "呉駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -65615,6 +67691,18 @@
           "closedWeekdays": [
             2
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-hagi-sta",
+          "name": "萩駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -65875,6 +67963,18 @@
           "closedWeekdays": [
             4
           ]
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-imabari-sta",
+          "name": "今治駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -66218,6 +68318,18 @@
             3
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-nakamura-sta",
+          "name": "中村駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -66382,6 +68494,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-hita-sta",
+          "name": "日田駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -66563,6 +68687,18 @@
             1
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-uji-sta",
+          "name": "宇治駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -66685,6 +68821,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-miyazu-sta",
+          "name": "宮津駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -66830,6 +68978,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-kameoka-sta",
+          "name": "亀岡駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -66973,6 +69133,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-tosu-sta",
+          "name": "鳥栖駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -67146,6 +69318,18 @@
           "weekendCost": 17000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-kirishima-jingu-sta",
+          "name": "霧島神宮駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -67841,6 +70025,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-hofu-sta",
+          "name": "防府駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -68082,6 +70278,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1122624",
+          "name": "五泉駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -68718,6 +70926,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1180631",
+          "name": "新居浜駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -68837,6 +71057,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1180609",
+          "name": "坂出駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -68961,6 +71193,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1180153",
+          "name": "須崎駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -69080,6 +71324,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1190660",
+          "name": "佐伯駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -69216,6 +71472,18 @@
             2
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1190711",
+          "name": "延岡駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -69335,6 +71603,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1190716",
+          "name": "日向市駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -69459,6 +71739,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1190739",
+          "name": "都城駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -69578,6 +71870,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1190333",
+          "name": "玉名駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -69848,6 +72152,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1151025",
+          "name": "尾鷲駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -69970,6 +72286,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-rail-1190629",
+          "name": "宇佐駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -70239,6 +72567,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-takefu-sta",
+          "name": "武生駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -70361,6 +72701,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-sabae-sta",
+          "name": "鯖江駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -70481,6 +72833,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-tenjin-sta",
+          "name": "西鉄福岡（天神）駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -70600,6 +72964,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-kurosaki-sta",
+          "name": "黒崎駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -71013,6 +73389,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-iizuka-sta",
+          "name": "飯塚駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -71136,6 +73524,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-yukuhashi-sta",
+          "name": "行橋駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -71256,6 +73656,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-chikuzenmaebaru-sta",
+          "name": "筑前前原駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -71375,6 +73787,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-nishitetsu-kurume-sta",
+          "name": "西鉄久留米駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -72106,6 +74530,18 @@
             3
           ]
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-aki-sta",
+          "name": "安芸駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -72349,6 +74785,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-meinohama-sta",
+          "name": "姪浜駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -72472,6 +74920,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-gomen-sta",
+          "name": "後免駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -73842,6 +76302,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-misawa-sta",
+          "name": "三沢駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -73961,6 +76433,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-tagajo-sta",
+          "name": "多賀城駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -74083,6 +76567,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-hon-shiogama-sta",
+          "name": "本塩釜駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -74323,6 +76819,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-yamoto-sta",
+          "name": "矢本駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -74445,6 +76953,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-ayashi-sta",
+          "name": "愛子駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -74597,6 +77117,18 @@
           "weekendCost": 17000,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-sakunami-sta",
+          "name": "作並駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -74842,6 +77374,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-shiogama-sta",
+          "name": "塩釜駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -75109,6 +77653,18 @@
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
         }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-echigo-kawaguchi-sta",
+          "name": "越後川口駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
       ]
     },
     {
@@ -75273,6 +77829,18 @@
           "weekendCost": 9500,
           "checkInTime": "16:00",
           "checkOutTime": "10:00"
+        }
+      ],
+      "convenienceStores": [
+        {
+          "id": "convenience-hotaka-sta",
+          "name": "穂高駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
         }
       ]
     },
@@ -84467,7 +87035,19 @@
           "checkOutTime": "10:00"
         }
       ],
-      "souvenirShops": []
+      "souvenirShops": [],
+      "convenienceStores": [
+        {
+          "id": "convenience-sakurajima-sta",
+          "name": "桜島駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
+      ]
     },
     {
       "nodeId": "anan-sta",
@@ -84588,7 +87168,19 @@
           "checkOutTime": "10:00"
         }
       ],
-      "souvenirShops": []
+      "souvenirShops": [],
+      "convenienceStores": [
+        {
+          "id": "convenience-anan-sta",
+          "name": "阿南駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
+      ]
     },
     {
       "nodeId": "zushi-sta",
@@ -84767,7 +87359,19 @@
       ],
       "restaurants": [],
       "lodging": [],
-      "souvenirShops": []
+      "souvenirShops": [],
+      "convenienceStores": [
+        {
+          "id": "convenience-shichinohe-towada-sta",
+          "name": "七戸十和田駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
+      ]
     },
     {
       "nodeId": "akabane-sta",
@@ -84860,7 +87464,19 @@
       ],
       "lodging": [],
       "restaurants": [],
-      "souvenirShops": []
+      "souvenirShops": [],
+      "convenienceStores": [
+        {
+          "id": "convenience-komoro-sta",
+          "name": "小諸駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
+      ]
     },
     {
       "nodeId": "koumi-sta",
@@ -84944,7 +87560,19 @@
       ],
       "lodging": [],
       "restaurants": [],
-      "souvenirShops": []
+      "souvenirShops": [],
+      "convenienceStores": [
+        {
+          "id": "convenience-gotemba-sta",
+          "name": "御殿場駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
+      ]
     },
     {
       "nodeId": "higashi-kanagawa-sta",
@@ -85250,7 +87878,19 @@
       ],
       "lodging": [],
       "restaurants": [],
-      "souvenirShops": []
+      "souvenirShops": [],
+      "convenienceStores": [
+        {
+          "id": "convenience-kubota-sta",
+          "name": "久保田駅周辺のコンビニ",
+          "description": "早朝・深夜も利用できる24時間営業のコンビニ。お菓子、おにぎり、お弁当を購入できます。",
+          "facilityType": "convenience-store",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "24時間営業",
+          "closedWeekdays": []
+        }
+      ]
     },
     {
       "nodeId": "ayabe-sta",
