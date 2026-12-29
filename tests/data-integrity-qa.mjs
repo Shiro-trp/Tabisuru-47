@@ -520,7 +520,7 @@ for (const [label, condition] of [
   ["ボタンのダブルタップ拡大抑制", /button,a,\[role="button"\]\s*\{[^}]*touch-action:manipulation/s.test(layoutCss)],
   ["入力欄の自動ズーム抑制", /input,select,textarea\s*\{[^}]*font-size:16px/s.test(layoutCss)],
   ["狭い画面向けレイアウト", /@media\(max-width:380px\)/.test(layoutCss)],
-  ["表示バージョン1.5.0", /id="app-version">v1.5.0/.test(appHtml)]
+  ["表示バージョン1.6.0", /id="app-version">v1.6.0/.test(appHtml)]
 ]) {
   if (!condition) errors.push("画面レイアウト回帰チェックに失敗: " + label);
 }
@@ -616,7 +616,7 @@ if (!appScript.includes("const targetCards=targets.map")) errors.push("テーマ
 if (!appScript.includes('function showDestinationArrivalNotice(')) errors.push("目的地到着演出がありません");
 if (!appScript.includes('return {mode:"flag"')) errors.push("フラッグモードの中間目的地達成通知がありません");
 if (!scoreAttackScript.includes('return {mode:"score"')) errors.push("スコアアタックの目的地到着通知がありません");
-for (const id of ["hot-spring-tour","castle-tour","garden-tour","heritage-tour"]) {
+for (const id of ["hot-spring-tour","castle-tour","garden-tour","heritage-tour","ramen-tour","dam-tour"]) {
   if (!appScript.includes('"id":"'+id+'"')) errors.push("テーマ別スタンプラリーの定義がありません: " + id);
 }
 
@@ -627,3 +627,13 @@ if (errors.length) {
 } else {
   console.log("全国のID・接続・方向・観光地配置チェックに合格しました。");
 }
+
+
+// v1.6.0: attraction descriptions must not retain nationwide fallback templates.
+const attractionFallbackDescriptions = new Set([
+  "地域の見どころ。現地の交通や案内に従って訪問しよう。",
+  "地域を代表する見どころ。現地の交通・施設案内を確認して訪問しよう。",
+  "地域を代表する歴史・文化遺産。現地の公開状況や案内を確認して訪問しよう。",
+]);
+const remainingAttractionFallbacks = (placesData.places || []).flatMap(hub => hub.attractions || []).filter(item => attractionFallbackDescriptions.has(item.description));
+if (remainingAttractionFallbacks.length) throw new Error(`観光地の汎用説明文が残っています: ${remainingAttractionFallbacks.length}件`);
