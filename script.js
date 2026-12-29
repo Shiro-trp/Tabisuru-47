@@ -5019,7 +5019,7 @@ function getNationalTransportDisruptions(){
    from=matching[0]||null;to=matching[matching.length-1]||null;
   }
   // 影響区間を路線上に特定できない場合、全線運休のように見せず一覧から除外する。
-  if(!from||!to)continue;
+  if(!from||!to)return;
   unique.set(key,{...disruption,service,routeName:route?.name||service.name,mode:serviceMode(service),sectionFrom:from?.name||"",sectionTo:to?.name||""});
  });
  return [...unique.values()].sort((a,b)=>(a.status==="suspended"?0:1)-(b.status==="suspended"?0:1)||a.routeName.localeCompare(b.routeName,"ja"));
