@@ -5598,7 +5598,10 @@ function confirmJourney(journey) {
   beginTravelAnimation({from:fromName,to:destination.name,mode:type,minutes,detail:waitMinutes>0?(isSannomiyaWalkingTransfer?"連絡開始待ち約"+waitMinutes+"分":"発車待ち約"+waitMinutes+"分を含む"):(isSannomiyaWalkingTransfer?"駅間の徒歩連絡":"乗車時間"),walkingTransfer:isSannomiyaWalkingTransfer},()=>{
    demoGame.money-=totalFare;
    if(state.mode==="flag")demoGame.flagTransportCost=(demoGame.flagTransportCost||0)+totalFare;
-   const fatigueMultiplier=getTransportFatigueBase(service)*selectedSeat.fatigue;
+   const ferryDistanceKm=Math.max(0,Number(journey.km)||0);
+   // 長距離フェリーは船内で座って過ごせる時間が長い想定。距離に応じて疲労を軽減する。
+   const ferryDistanceRelief=serviceMode(service)==="ferry"?Math.max(.35,1/(1+Math.max(0,ferryDistanceKm-100)/450)):1;
+   const fatigueMultiplier=getTransportFatigueBase(service)*selectedSeat.fatigue*ferryDistanceRelief;
    advanceGame(waitMinutes+minutes,{waitMinutes,travelMinutes:minutes,distanceKm:journey.km,mode:type,serviceKind:service.kind,seatClass:selectedSeat.id,fatigueMultiplier,sleepMinutes:service.kind==="sleeper-express"?minutes:0});
    if(service.kind==="sleeper-express")demoGame.stamina=Math.min(getStaminaMax(),demoGame.stamina+sleeperRecovery);
    demoGame.station={id:destination.id,name:destination.name,prefecture:destination.prefecture,city:destination.city,region:destination.region,type:destination.type==="station"?"駅":destination.type==="airport"?"空港":destination.type==="destination"?"観光拠点":"港",lines:destination.lines||[],walkAreas:destination.walkAreas||[],nearbyPlaces:destination.nearbyPlaces||[],spots:destination.spots||[]};
