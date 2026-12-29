@@ -147,6 +147,29 @@ const unique = (values, label) => {
 const nodeIds = new Set(nodesData.nodes.map(node => node.id));
 const routeMap = new Map(nodesData.routes.map(route => [route.id, route]));
 const nodeMap = new Map(nodesData.nodes.map(node => [node.id, node]));
+const routeServices = new Map();
+for (const service of servicesData.services) {
+  if (!routeServices.has(service.routeId)) routeServices.set(service.routeId, []);
+  routeServices.get(service.routeId).push(service);
+}
+for (const route of nodesData.routes) {
+  const related = routeServices.get(route.id) || [];
+  const directions = new Set(related.map(service => service.direction));
+  if (!related.length) errors.push("運行サービスのない路線があります: " + route.id);
+  if (!([...directions].some(direction => ["out", "down"].includes(direction)) &&
+        [...directions].some(direction => ["back", "up"].includes(direction)))) {
+    errors.push("上下方向の運行サービスがそろっていません: " + route.id);
+  }
+}
+const shinkansenServices = servicesData.services.filter(service => service.kind === "shinkansen");
+const validShinkansenTiers = new Set(["fast", "semi-fast", "all-stop", "short-turn"]);
+for (const service of shinkansenServices) {
+  if (!validShinkansenTiers.has(service.shinkansenType)) errors.push("新幹線の速達区分が未設定または不正: " + service.id);
+}
+for (const token of ['tier==="fast"?1.3', 'tier==="semi-fast"?1.1', 'tier==="all-stop"||tier==="short-turn"', 'service.kind==="new-rapid"', '["rapid","rapid-airport"].includes(service.kind)']) {
+  if (!appScript.includes(token)) errors.push("列車種別の料金・速度区分が実装されていません: " + token);
+}
+
 
 unique(nodesData.nodes.map(node => node.id), "交通拠点ID");
 unique(nodesData.routes.map(route => route.id), "路線ID");
@@ -520,7 +543,7 @@ for (const [label, condition] of [
   ["ボタンのダブルタップ拡大抑制", /button,a,\[role="button"\]\s*\{[^}]*touch-action:manipulation/s.test(layoutCss)],
   ["入力欄の自動ズーム抑制", /input,select,textarea\s*\{[^}]*font-size:16px/s.test(layoutCss)],
   ["狭い画面向けレイアウト", /@media\(max-width:380px\)/.test(layoutCss)],
-  ["表示バージョン1.7.0", /id="app-version">v1.7.0/.test(appHtml)]
+  ["表示バージョン1.8.0", /id="app-version">v1.8.0/.test(appHtml)]
 ]) {
   if (!condition) errors.push("画面レイアウト回帰チェックに失敗: " + label);
 }
@@ -653,10 +676,10 @@ if (!appScript.includes("let weatherForecastOffset=0,weatherRenderToken=0;")) er
 if (!appScript.includes("if(renderToken!==weatherRenderToken)return;")) errors.push("古い天気画面の非同期描画を破棄する処理がありません");
 const serviceWorkerScript = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const indexHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
-if (!serviceWorkerScript.includes('tabisuru47-shell-v513')) errors.push("Service Workerのキャッシュ世代が更新されていません");
+if (!serviceWorkerScript.includes('tabisuru47-shell-v514')) errors.push("Service Workerのキャッシュ世代が更新されていません");
 if (!serviceWorkerScript.includes("Promise.allSettled(APP_SHELL.map(path => cache.add(path)))")) errors.push("一部アセットのキャッシュ失敗でService Worker全体がインストール失敗する可能性があります");
 if (!serviceWorkerScript.includes('caches.match(request, { ignoreSearch: true }).then(cached => cached || response)')) errors.push("HTTPエラー時にキャッシュ済みアプリ資産へフォールバックしません");
-if (!indexHtml.includes("script.js?v=20261229-weather-consistency1") || !indexHtml.includes("style.css?v=20261229-weather-consistency1")) errors.push("アプリ本体のキャッシュバスターが更新されていません");
+if (!indexHtml.includes("script.js?v=20261229-fare-tiers1") || !indexHtml.includes("style.css?v=20261229-fare-tiers1")) errors.push("アプリ本体のキャッシュバスターが更新されていません");
 
 const naraRouteExpectations = {
   "nara-kintetsu-nara-line": ["namba-sta","loop-tsuruhashi","ikoma-sta","rail-3100201","kintetsu-nara-sta"],

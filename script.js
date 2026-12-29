@@ -3534,6 +3534,10 @@ function serviceSpeedMultiplier(service) {
   if(type==="flight")return 14;
   if(type==="taxi")return 0.75;
   if(type==="shinkansen"){
+    const tier=String(service.shinkansenType||"");
+    if(tier==="fast")return 4.25;
+    if(tier==="semi-fast")return 3.75;
+    if(tier==="all-stop"||tier==="short-turn")return 3.25;
     if(/のぞみ|みずほ|かがやき|はやぶさ/.test(name))return 4.25;
     if(/ひかり|さくら|やまびこ|とき|こまち|つばさ|はくたか/.test(name))return 3.75;
     if(/こだま|つばめ|なすの|たにがわ|あさま|つるぎ/.test(name))return 3.25;
@@ -3602,6 +3606,14 @@ function travelEstimate(service,fromIndex,toIndex) {
       surcharge=round100(1000+km*10);
       fare=baseFare+surcharge;
       fareItems=[{label:"乗車運賃",amount:baseFare},{label:"特急料金",amount:surcharge}];
+    }else if(service.kind==="new-rapid"){
+      surcharge=round100(baseFare*0.14);
+      fare=baseFare+surcharge;
+      fareItems=[{label:"乗車運賃",amount:baseFare},{label:"新快速料金",amount:surcharge}];
+    }else if(["rapid","rapid-airport"].includes(service.kind)){
+      surcharge=round100(baseFare*0.08);
+      fare=baseFare+surcharge;
+      fareItems=[{label:"乗車運賃",amount:baseFare},{label:"快速料金",amount:surcharge}];
     }else{
       fare=baseFare;
       fareItems=[{label:"乗車運賃",amount:baseFare}];
@@ -3609,7 +3621,9 @@ function travelEstimate(service,fromIndex,toIndex) {
   }else if(type==="shinkansen"){
     baseFare=Math.max(300,round10(km*22));
     const expressName=String(service.displayName||service.name||"");
-    const surchargeMultiplier=/のぞみ|みずほ|かがやき|はやぶさ/.test(expressName)?1.25:/ひかり|さくら|やまびこ|とき|こまち|つばさ|はくたか/.test(expressName)?1.08:0.9;
+    const tier=String(service.shinkansenType||"");
+    const surchargeMultiplier=tier==="fast"?1.3:tier==="semi-fast"?1.1:(tier==="all-stop"||tier==="short-turn")?0.9:
+      /のぞみ|みずほ|かがやき|はやぶさ/.test(expressName)?1.3:/ひかり|さくら|やまびこ|とき|こまち|つばさ|はくたか/.test(expressName)?1.1:0.9;
     surcharge=round100((1000+km*10)*surchargeMultiplier);
     fare=baseFare+surcharge;
     fareItems=[{label:"乗車運賃",amount:baseFare},{label:"新幹線特急料金",amount:surcharge}];
