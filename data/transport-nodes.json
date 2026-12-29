@@ -2084,7 +2084,8 @@
         "東海道新幹線",
         "東海道本線",
         "中央本線（中央西線）",
-        "名鉄空港線・常滑線"
+        "名鉄空港線・常滑線",
+        "近鉄名古屋線"
       ],
       "lat": 35.17,
       "lon": 136.882
@@ -2114,7 +2115,9 @@
       "operator": "各鉄道事業者",
       "lines": [
         "紀勢本線",
-        "近鉄線"
+        "近鉄線",
+        "近鉄名古屋線",
+        "近鉄山田線"
       ],
       "lat": 34.734,
       "lon": 136.51
@@ -2129,7 +2132,9 @@
       "operator": "各鉄道事業者",
       "lines": [
         "参宮線",
-        "近鉄線"
+        "近鉄線",
+        "近鉄山田線",
+        "近鉄鳥羽線"
       ],
       "lat": 34.489,
       "lon": 136.709,
@@ -3613,7 +3618,8 @@
         "京浜東北線",
         "常磐線",
         "東北本線",
-        "上野東京ライン"
+        "上野東京ライン",
+        "東京メトロ日比谷線"
       ],
       "lat": 35.7138,
       "lon": 139.7773
@@ -4983,7 +4989,8 @@
       "operator": "JR東海・養老鉄道",
       "lines": [
         "東海道本線",
-        "養老鉄道"
+        "養老鉄道",
+        "養老鉄道養老線"
       ],
       "lat": 35.366,
       "lon": 136.617,
@@ -5867,7 +5874,8 @@
       "region": "近畿",
       "operator": "JR西日本",
       "lines": [
-        "JR山陽本線(姫路～岡山)"
+        "JR山陽本線(姫路～岡山)",
+        "智頭急行智頭線"
       ],
       "lat": 34.865845,
       "lon": 134.354081,
@@ -7971,7 +7979,8 @@
       "lines": [
         "JR姫新線(姫路～佐用)",
         "JR姫新線(佐用～新見)",
-        "智頭急行"
+        "智頭急行",
+        "智頭急行智頭線"
       ],
       "lat": 35.003579,
       "lon": 134.356538,
@@ -8217,7 +8226,8 @@
       "operator": "JR九州・筑豊電気鉄道",
       "lines": [
         "鹿児島本線",
-        "筑豊電気鉄道"
+        "筑豊電気鉄道",
+        "筑豊電気鉄道線"
       ],
       "lat": 33.866,
       "lon": 130.766
@@ -8249,7 +8259,8 @@
       "lines": [
         "筑豊本線",
         "福北ゆたか線",
-        "平成筑豊鉄道伊田線"
+        "平成筑豊鉄道伊田線",
+        "筑豊電気鉄道線"
       ],
       "lat": 33.747,
       "lon": 130.729
@@ -15183,7 +15194,7 @@
         "rail-1141110"
       ],
       "speedClass": "urban",
-      "operatorType": "private",
+      "operatorType": "third-sector",
       "fareMultiplier": 0.9,
       "speedFactor": 0.9
     },
@@ -15235,6 +15246,113 @@
         "hakata-sta"
       ],
       "speedClass": "urban",
+      "operatorType": "private",
+      "fareMultiplier": 0.9,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "tokyo-metro-hibiya",
+      "name": "東京メトロ日比谷線（北千住～上野）",
+      "type": "rail",
+      "stops": [
+        "kitasenju-sta",
+        "ueno-sta"
+      ],
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.9,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "tobu-sano-line",
+      "name": "東武佐野線",
+      "type": "rail",
+      "stops": [
+        "tatebayashi-sta",
+        "sano-sta"
+      ],
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.9,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "kintetsu-nagoya-line",
+      "name": "近鉄名古屋線（名古屋～津）",
+      "type": "rail",
+      "stops": [
+        "nagoya-sta",
+        "rail-1150808",
+        "tsu-sta"
+      ],
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.9,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "kintetsu-yamada-line-mie",
+      "name": "近鉄山田線",
+      "type": "rail",
+      "stops": [
+        "tsu-sta",
+        "rail-1151008",
+        "ise-sta"
+      ],
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.9,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "kintetsu-toba-line",
+      "name": "近鉄鳥羽線・志摩線（伊勢市～鳥羽）",
+      "type": "rail",
+      "stops": [
+        "ise-sta",
+        "rail-1151211"
+      ],
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.9,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "yoro-railway-line",
+      "name": "養老鉄道養老線",
+      "type": "rail",
+      "stops": [
+        "ogaki-sta",
+        "rail-1150808"
+      ],
+      "speedClass": "trunk",
+      "operatorType": "third-sector",
+      "fareMultiplier": 0.9,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "chizu-express-line",
+      "name": "智頭急行智頭線",
+      "type": "rail",
+      "stops": [
+        "rail-1160909",
+        "rail-1163312",
+        "chizu-sta"
+      ],
+      "speedClass": "trunk",
+      "operatorType": "third-sector",
+      "fareMultiplier": 0.9,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "chikuho-electric-line",
+      "name": "筑豊電気鉄道線",
+      "type": "rail",
+      "stops": [
+        "kurosaki-sta",
+        "nogata-sta"
+      ],
+      "speedClass": "trunk",
       "operatorType": "private",
       "fareMultiplier": 0.9,
       "speedFactor": 0.9
