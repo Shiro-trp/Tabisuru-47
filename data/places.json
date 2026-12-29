@@ -16076,10 +16076,10 @@
       "lodging": [
         {
           "id": "stay-1d8ig9n",
-          "name": "港区のビジネスホテル",
+          "name": "品川駅周辺のビジネスホテル施設",
           "lodgingType": "ビジネスホテル",
           "cost": 7500,
-          "description": "駅や交通拠点から利用しやすい標準的な宿。",
+          "description": "品川駅周辺で利用できるゲーム内のビジネスホテル施設。",
           "weekdayCost": 7500,
           "weekendCost": 9500,
           "checkInTime": "16:00",
@@ -57959,10 +57959,10 @@
       "lodging": [
         {
           "id": "stay-aza4tk",
-          "name": "橿原市のビジネスホテル",
+          "name": "橿原神宮前駅周辺のビジネスホテル施設",
           "lodgingType": "ビジネスホテル",
           "cost": 7500,
-          "description": "駅や交通拠点から利用しやすい標準的な宿。",
+          "description": "橿原神宮前駅周辺で利用できるゲーム内のビジネスホテル施設。",
           "weekdayCost": 7500,
           "weekendCost": 9500,
           "checkInTime": "16:00",
@@ -81538,10 +81538,10 @@
       "lodging": [
         {
           "id": "stay-hamamatsucho-sta",
-          "name": "港区のビジネスホテル",
+          "name": "浜松町駅周辺のビジネスホテル施設",
           "lodgingType": "ビジネスホテル",
           "cost": 7500,
-          "description": "交通拠点から利用しやすい標準的な宿泊施設。",
+          "description": "浜松町駅周辺で利用できるゲーム内のビジネスホテル施設。",
           "weekdayCost": 7500,
           "weekendCost": 9500,
           "checkInTime": "16:00",
@@ -83628,9 +83628,9 @@
       "restaurants": [
         {
           "id": "food-nara-gakken-nara-tomigaoka-sta",
-          "name": "巾着うどんの専門店",
+          "name": "学研奈良登美ヶ丘駅周辺の巾着うどん店",
           "cuisine": "うどん",
-          "description": "奈良県の郷土料理「巾着うどん」を味わえるゲーム内の飲食店。",
+          "description": "学研奈良登美ヶ丘駅周辺で巾着うどんを味わえるゲーム内の飲食店。",
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
@@ -83709,9 +83709,9 @@
       "restaurants": [
         {
           "id": "food-nara-kintetsu-nara-sta",
-          "name": "黒米カレーの専門店",
+          "name": "近鉄奈良駅周辺の黒米カレー店",
           "cuisine": "カレー",
-          "description": "奈良県の郷土料理「黒米カレー」を味わえるゲーム内の飲食店。",
+          "description": "近鉄奈良駅周辺で黒米カレーを味わえるゲーム内の飲食店。",
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
@@ -83793,9 +83793,9 @@
       "restaurants": [
         {
           "id": "food-nara-yamatoyagi-sta",
-          "name": "大和肉鶏照焼丼の専門店",
+          "name": "大和八木駅周辺の大和肉鶏照焼丼店",
           "cuisine": "丼もの",
-          "description": "奈良県の郷土料理「大和肉鶏照焼丼」を味わえるゲーム内の飲食店。",
+          "description": "大和八木駅周辺で大和肉鶏照焼丼を味わえるゲーム内の飲食店。",
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
@@ -83835,10 +83835,10 @@
       "lodging": [
         {
           "id": "stay-nara-yamatoyagi-sta",
-          "name": "橿原市のビジネスホテル",
+          "name": "大和八木駅周辺のビジネスホテル施設",
           "lodgingType": "ビジネスホテル",
           "cost": 7500,
-          "description": "駅周辺での滞在に利用できるゲーム内の宿泊施設。",
+          "description": "大和八木駅周辺で利用できるゲーム内のビジネスホテル施設。",
           "weekdayCost": 7500,
           "weekendCost": 9500,
           "checkInTime": "16:00",
@@ -83855,9 +83855,9 @@
       "restaurants": [
         {
           "id": "food-nara-yamatotakada-sta",
-          "name": "天理スタミナラーメンの専門店",
+          "name": "大和高田駅周辺の天理スタミナラーメン店",
           "cuisine": "ラーメン",
-          "description": "奈良県の郷土料理「天理スタミナラーメン」を味わえるゲーム内の飲食店。",
+          "description": "大和高田駅周辺で天理スタミナラーメンを味わえるゲーム内の飲食店。",
           "source": "curated",
           "missionEligible": true,
           "dishIds": [
