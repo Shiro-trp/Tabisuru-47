@@ -6648,20 +6648,22 @@ function renderConvenienceStore(place) {
     {name:"お弁当",description:"主菜とご飯がそろったボリュームのあるお弁当。",price:2200,fullness:7}
   ];
   const cards=items.map((item,index)=>{
-    const canPay=demoGame.money>=item.price,canEat=demoGame.fullness<getFullnessMax();
-    const recovered=Math.min(item.fullness,Math.max(0,getFullnessMax()-demoGame.fullness));
+    const convenienceCap=Math.max(10,demoGame.fullness);
+    const canPay=demoGame.money>=item.price,canEat=demoGame.fullness<convenienceCap;
+    const recovered=Math.min(item.fullness,Math.max(0,convenienceCap-demoGame.fullness));
     return '<article class="route-card rest-option"><div class="route-card-head"><div><span class="route-type">24時間いつでも購入可能</span><h2>'+escapeGameText(item.name)+'</h2><p>'+escapeGameText(item.description)+'</p></div><div class="next-time"><strong>+'+recovered+'</strong><span>満腹度</span></div></div><div class="route-meta"><span>約5分</span><span>¥'+item.price.toLocaleString("ja-JP")+'</span></div><button class="game-main-button" data-convenience-item="'+index+'" '+(canPay&&canEat?'':'disabled')+'>'+(canEat?(canPay?"購入する":"所持金不足"):"満腹です")+'</button></article>';
   }).join("");
   renderGameFrame("コンビニ",'<div class="game-panel"><p>'+escapeGameText(place.name)+'</p><p>営業時間：24時間営業・定休日なし</p><p>現在の満腹度：<strong>'+demoGame.fullness+'/'+getFullnessMax()+'</strong></p><p class="muted">コンビニ商品は通常の飲食店より価格が高めです。短時間で購入でき、早朝・深夜でも利用できます。</p></div><div class="route-list rest-list">'+cards+'</div>',"街に戻る",renderTownScreen);
   document.querySelectorAll("[data-convenience-item]").forEach(button=>button.addEventListener("click",()=>{
     const item=items[Number(button.dataset.convenienceItem)];
-    if(!item||demoGame.money<item.price||demoGame.fullness>=getFullnessMax())return;
+    if(!item||demoGame.money<item.price||demoGame.fullness>=Math.max(10,demoGame.fullness))return;
     demoGame.money-=item.price;
     playGameEffect("settlement");
     advanceGame(5,{fullnessRecoveryMinutes:5});
     if(demoGame.gameOver)return;
     const before=demoGame.fullness;
-    demoGame.fullness=Math.min(getFullnessMax(),before+item.fullness);
+    const convenienceCap=Math.max(10,before);
+    demoGame.fullness=Math.min(convenienceCap,before+item.fullness);
     const recovered=demoGame.fullness-before;
     demoGame.lastMeal={restaurant:place.name,name:item.name,minutes:5,cost:item.price,recovered};
     recordTravelLog("meal",{restaurantId:place.id,restaurant:place.name,dish:item.name,cost:item.price,durationMinutes:5,fullnessRecovered:recovered});

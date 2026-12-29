@@ -554,6 +554,7 @@ const iidaSouthbound = servicesData.services.some(service =>
   service.stops.slice(service.stops.indexOf("iida-sta") + 1).includes("tenryukyo-sta")
 );
 if (!iidaNorthbound || !iidaSouthbound) errors.push("飯田駅の岡谷方面・豊橋方面の普通列車が両方向そろっていません");
+if (JSON.stringify(iidaRoute?.directionLabels) !== JSON.stringify({ out: "下り", back: "上り" })) errors.push("飯田線の方向表示がJRの実際の方向と一致していません");
 if (JSON.stringify(iidaRoute?.directionLabels) !== JSON.stringify({ out: "上り", back: "下り" })) errors.push("飯田線の上り・下り方向ラベルが実際の方向と一致していません");
 if (!appScript.includes("function getRouteDirectionLabel") || !appScript.includes("getServiceDirectionLabel(first.service)")) errors.push("路線別の上り・下り表示設定が乗車画面に反映されていません");
 
@@ -565,6 +566,8 @@ for (const id of ["nagasaki-line-out-local-pref-1", "nagasaki-line-back-local-pr
   const service = servicesData.services.find(item => item.id === id);
   if (!service?.stops?.includes("rail-1190512") || !service.stops.includes("rail-1190516")) errors.push("長崎本線の江北〜肥前浜間の停車駅が不足しています: " + id);
 }
+const convenienceSection = appScript.slice(appScript.indexOf("function renderConvenienceStore"), appScript.indexOf("function renderMealScreen"));
+if (!convenienceSection.includes("Math.max(10,demoGame.fullness)") || convenienceSection.includes("Math.min(getFullnessMax(),before+item.fullness)")) errors.push("コンビニの通常回復が拡張済み満腹度上限を使っています");
 for (const id of ["limited-thunderbird-down", "limited-thunderbird-up"]) {
   const service = servicesData.services.find(item => item.id === id);
   const route = service && routeMap.get(service.routeId);
