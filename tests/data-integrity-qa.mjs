@@ -632,7 +632,7 @@ if (!appScript.includes("hasLocalDisruptions?'game-action-card-alert':''")) erro
 if (appScript.includes("renderTransportDisruptionNotice(getCurrentNode(),true)")) errors.push("拠点画面に大きな運行情報カードが残っています");
 const hubMenuCss = fs.readFileSync(new URL("../style.css", import.meta.url), "utf8");
 if (!hubMenuCss.includes(".game-action-card-alert{border:2px solid #b7443f")) errors.push("現在地に影響する運行情報ボタンの赤色強調がありません");
-if (!hubMenuCss.includes("white-space:nowrap!important;font-size:8px!important")) errors.push("目的地カードの拠点名が1行に収まる設定がありません");
+if (!hubMenuCss.includes("white-space:nowrap;font-size:8px!important")) errors.push("目的地カードの拠点名が1行に収まる設定がありません");
 
 const hubMenuPriority = ["open-national-disruptions","go-town","open-map","open-stamp-rally","open-mission","open-rest","open-pastime","call-taxi","open-souvenir-collection","open-passes"];
 const hubMenuStart = appScript.indexOf('<div class="game-action-grid"><button class="game-action-card ');
