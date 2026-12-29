@@ -66,6 +66,35 @@ for (const group of placesData.places) {
     if (place.missionEligible && place.category === "観光地" && !String(place.name || "").trim()) errors.push("目的地候補の観光地名が未設定です: " + group.nodeId);
   }
 }
+const normalizeFacilityName = value => String(value || "").normalize("NFKC").toLowerCase()
+  .replace(/[・･\\s　「」『』（）()［］\\[\\]【】]/g, "")
+  .replace(/[‐‑‒–—―ー]/g, "");
+const canonicalFacilityName = value => {
+  const name = normalizeFacilityName(value);
+  const aliases = new Map([
+    ["河口湖畔", "河口湖"],
+    ["江ノ島", "江の島"],
+    ["ユニバーサルスタジオジャパン", "usj"],
+    ["鳥栖プレミアムアウトレット", "鳥栖プレミアムアウトレット"]
+  ]);
+  return aliases.get(name) || name;
+};
+for (const [category, label] of [["attractions", "観光地"], ["restaurants", "飲食店"], ["lodging", "宿泊施設"]]) {
+  const registered = new Map();
+  for (const group of placesData.places) {
+    for (const place of group[category] || []) {
+      const key = canonicalFacilityName(place.name);
+      if (!key) {
+        errors.push(label + "名が未設定です: " + group.nodeId);
+        continue;
+      }
+      const previous = registered.get(key);
+      if (previous) errors.push(label + "が同一拠点または全国の別拠点に重複登録されています: " +
+        place.name + " (" + previous + " / " + group.nodeId + ")");
+      else registered.set(key, group.nodeId);
+    }
+  }
+}
 if (!appScript.includes("return attractions.concat(souvenirShops,restaurants,localFood,fallbackRestaurant,lodging,onsenLodging,fallbackLodging);")) errors.push("拠点画面で登録済み観光地を全件表示する処理がありません");
 if (!appScript.includes('if(state.mode==="flag"||state.mode==="score")await placesDataReady;')) errors.push("スコアアタック開始前に観光地データの読み込み完了を待機していません");
 if (appScript.includes("return souvenirShops.concat(attractions,restaurants,localFood,fallbackRestaurant,lodging,onsenLodging,fallbackLodging).slice(0,24)")) errors.push("拠点画面の表示件数制限で目的地観光地が隠れる可能性があります");
