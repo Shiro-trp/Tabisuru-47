@@ -4333,7 +4333,7 @@ function getWeatherForRegion(region,dateKey=gameDateKey(),minute=demoGame.minute
  const date=new Date(dateKey+"T00:00:00Z"),month=date.getUTCMonth()+1,key=String(region||"全国");
  // Older saved trips receive a stable seed once; new trips get a fresh seed at creation.
  if(!Number.isFinite(Number(demoGame.weatherSeed))){demoGame.weatherSeed=Math.floor(Math.random()*0x100000000)>>>0;if(tripInProgress)saveCurrentTrip();}
- const roll=stableGameHash(String(demoGame.weatherSeed)+"|"+dateKey+"|"+key+"|"+(node?.id||"area")+"|weather")%10000;
+ const roll=stableGameHash(String(demoGame.weatherSeed)+"|"+dateKey+"|"+key+"|weather")%10000;
  const north=/北海道|青森県|岩手県|秋田県|山形県|新潟県|富山県|石川県|福井県|長野県|東北|北陸/.test(key);
  const farNorth=/北海道/.test(key),tohoku=/東北|青森県|岩手県|秋田県|山形県/.test(key);
  const hokuriku=/新潟県|富山県|石川県|福井県|北陸/.test(key);
@@ -4373,7 +4373,7 @@ function getWeatherForRegion(region,dateKey=gameDateKey(),minute=demoGame.minute
  if(climate==="南西諸島")offset=month===12||month<=2?14:month>=6&&month<=8?1:month>=3&&month<=5?6:4;
  if(area==="道東"||area==="道北")offset--;if(["佐渡","伊豆諸島","奄美","八重山","小笠原"].includes(area))offset++;
  let localOffset=0;
- if(node&&Number.isFinite(Number(node.lat))){
+ if(false&&node&&Number.isFinite(Number(node.lat))){
   const latitude=Number(node.lat),longitude=Number(node.lon);
   if(prefecture==="北海道"){
    // North is colder; southern Hokkaido is milder. Inland basins are colder in winter.
