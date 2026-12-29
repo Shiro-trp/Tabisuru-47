@@ -3201,6 +3201,8 @@
       "kind": "local",
       "stops": [
         "rail-3100201",
+        "hirahata-sta",
+        "yamatoyagi-sta",
         "rail-3100217"
       ],
       "direction": "out",
@@ -3213,6 +3215,8 @@
       "kind": "local",
       "stops": [
         "rail-3100217",
+        "yamatoyagi-sta",
+        "hirahata-sta",
         "rail-3100201"
       ],
       "direction": "back",
@@ -18834,6 +18838,258 @@
         "18:30",
         "20:30"
       ]
+    },
+    {
+      "id": "nara-kintetsu-nara-line-out-local",
+      "routeId": "nara-kintetsu-nara-line",
+      "name": "namba-sta発・kintetsu-nara-sta行（普通）",
+      "kind": "local",
+      "stops": [
+        "namba-sta",
+        "loop-tsuruhashi",
+        "ikoma-sta",
+        "rail-3100201",
+        "kintetsu-nara-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 20,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "nara-kintetsu-nara-line-back-local",
+      "routeId": "nara-kintetsu-nara-line",
+      "name": "kintetsu-nara-sta発・namba-sta行（普通）",
+      "kind": "local",
+      "stops": [
+        "kintetsu-nara-sta",
+        "rail-3100201",
+        "ikoma-sta",
+        "loop-tsuruhashi",
+        "namba-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 20,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "nara-kintetsu-kyoto-line-out-local",
+      "routeId": "nara-kintetsu-kyoto-line",
+      "name": "kyoto-sta発・rail-3100201行（普通）",
+      "kind": "local",
+      "stops": [
+        "kyoto-sta",
+        "rail-3100201"
+      ],
+      "direction": "out",
+      "intervalMinutes": 20,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "nara-kintetsu-kyoto-line-back-local",
+      "routeId": "nara-kintetsu-kyoto-line",
+      "name": "rail-3100201発・kyoto-sta行（普通）",
+      "kind": "local",
+      "stops": [
+        "rail-3100201",
+        "kyoto-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 20,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "nara-kintetsu-keihanna-line-out-local",
+      "routeId": "nara-kintetsu-keihanna-line",
+      "name": "ikoma-sta発・gakken-nara-tomigaoka-sta行（普通）",
+      "kind": "local",
+      "stops": [
+        "ikoma-sta",
+        "gakken-nara-tomigaoka-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 15,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "nara-kintetsu-keihanna-line-back-local",
+      "routeId": "nara-kintetsu-keihanna-line",
+      "name": "gakken-nara-tomigaoka-sta発・ikoma-sta行（普通）",
+      "kind": "local",
+      "stops": [
+        "gakken-nara-tomigaoka-sta",
+        "ikoma-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 15,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "nara-kintetsu-ikoma-line-out-local",
+      "routeId": "nara-kintetsu-ikoma-line",
+      "name": "ikoma-sta発・rail-1160708行（普通）",
+      "kind": "local",
+      "stops": [
+        "ikoma-sta",
+        "rail-1160708"
+      ],
+      "direction": "out",
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "nara-kintetsu-ikoma-line-back-local",
+      "routeId": "nara-kintetsu-ikoma-line",
+      "name": "rail-1160708発・ikoma-sta行（普通）",
+      "kind": "local",
+      "stops": [
+        "rail-1160708",
+        "ikoma-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "nara-kintetsu-osaka-line-out-local",
+      "routeId": "nara-kintetsu-osaka-line",
+      "name": "loop-tsuruhashi発・haibara-sta行（普通）",
+      "kind": "local",
+      "stops": [
+        "loop-tsuruhashi",
+        "goido-sta",
+        "yamatotakada-sta",
+        "yamatoyagi-sta",
+        "rail-1163710",
+        "haibara-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 20,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "nara-kintetsu-osaka-line-back-local",
+      "routeId": "nara-kintetsu-osaka-line",
+      "name": "haibara-sta発・loop-tsuruhashi行（普通）",
+      "kind": "local",
+      "stops": [
+        "haibara-sta",
+        "rail-1163710",
+        "yamatoyagi-sta",
+        "yamatotakada-sta",
+        "goido-sta",
+        "loop-tsuruhashi"
+      ],
+      "direction": "back",
+      "intervalMinutes": 20,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "nara-kintetsu-minamiosaka-line-out-local",
+      "routeId": "nara-kintetsu-minamiosaka-line",
+      "name": "tennoji-sta発・rail-3100217行（普通）",
+      "kind": "local",
+      "stops": [
+        "tennoji-sta",
+        "furuichi-sta",
+        "shakudo-sta",
+        "rail-3100217"
+      ],
+      "direction": "out",
+      "intervalMinutes": 20,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "nara-kintetsu-minamiosaka-line-back-local",
+      "routeId": "nara-kintetsu-minamiosaka-line",
+      "name": "rail-3100217発・tennoji-sta行（普通）",
+      "kind": "local",
+      "stops": [
+        "rail-3100217",
+        "shakudo-sta",
+        "furuichi-sta",
+        "tennoji-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 20,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "nara-kintetsu-tenri-line-out-local",
+      "routeId": "nara-kintetsu-tenri-line",
+      "name": "hirahata-sta発・rail-1163705行（普通）",
+      "kind": "local",
+      "stops": [
+        "hirahata-sta",
+        "rail-1163705"
+      ],
+      "direction": "out",
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "nara-kintetsu-tenri-line-back-local",
+      "routeId": "nara-kintetsu-tenri-line",
+      "name": "rail-1163705発・hirahata-sta行（普通）",
+      "kind": "local",
+      "stops": [
+        "rail-1163705",
+        "hirahata-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "nara-kintetsu-gose-line-out-local",
+      "routeId": "nara-kintetsu-gose-line",
+      "name": "shakudo-sta発・gose-sta行（普通）",
+      "kind": "local",
+      "stops": [
+        "shakudo-sta",
+        "gose-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "nara-kintetsu-gose-line-back-local",
+      "routeId": "nara-kintetsu-gose-line",
+      "name": "gose-sta発・shakudo-sta行（普通）",
+      "kind": "local",
+      "stops": [
+        "gose-sta",
+        "shakudo-sta"
+      ],
+      "direction": "back",
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 10
+    },
+    {
+      "id": "nara-kintetsu-tawaramoto-line-out-local",
+      "routeId": "nara-kintetsu-tawaramoto-line",
+      "name": "rail-1160708発・nishi-tawaramoto-sta行（普通）",
+      "kind": "local",
+      "stops": [
+        "rail-1160708",
+        "nishi-tawaramoto-sta"
+      ],
+      "direction": "out",
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 0
+    },
+    {
+      "id": "nara-kintetsu-tawaramoto-line-back-local",
+      "routeId": "nara-kintetsu-tawaramoto-line",
+      "name": "nishi-tawaramoto-sta発・rail-1160708行（普通）",
+      "kind": "local",
+      "stops": [
+        "nishi-tawaramoto-sta",
+        "rail-1160708"
+      ],
+      "direction": "back",
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 10
     }
   ],
   "routeSchedules": {
@@ -26471,6 +26727,222 @@
       "baseIntervalMinutes": 120,
       "serviceIds": [
         "banetsusai-kitakata-back"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "nara-kintetsu-nara-line_out": {
+      "baseIntervalMinutes": 20,
+      "serviceIds": [
+        "nara-kintetsu-nara-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "nara-kintetsu-nara-line_back": {
+      "baseIntervalMinutes": 20,
+      "serviceIds": [
+        "nara-kintetsu-nara-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "nara-kintetsu-kyoto-line_out": {
+      "baseIntervalMinutes": 20,
+      "serviceIds": [
+        "nara-kintetsu-kyoto-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "nara-kintetsu-kyoto-line_back": {
+      "baseIntervalMinutes": 20,
+      "serviceIds": [
+        "nara-kintetsu-kyoto-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "nara-kintetsu-keihanna-line_out": {
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "nara-kintetsu-keihanna-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "nara-kintetsu-keihanna-line_back": {
+      "baseIntervalMinutes": 15,
+      "serviceIds": [
+        "nara-kintetsu-keihanna-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "nara-kintetsu-ikoma-line_out": {
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "nara-kintetsu-ikoma-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "nara-kintetsu-ikoma-line_back": {
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "nara-kintetsu-ikoma-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "nara-kintetsu-osaka-line_out": {
+      "baseIntervalMinutes": 20,
+      "serviceIds": [
+        "nara-kintetsu-osaka-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "nara-kintetsu-osaka-line_back": {
+      "baseIntervalMinutes": 20,
+      "serviceIds": [
+        "nara-kintetsu-osaka-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "nara-kintetsu-minamiosaka-line_out": {
+      "baseIntervalMinutes": 20,
+      "serviceIds": [
+        "nara-kintetsu-minamiosaka-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "nara-kintetsu-minamiosaka-line_back": {
+      "baseIntervalMinutes": 20,
+      "serviceIds": [
+        "nara-kintetsu-minamiosaka-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "nara-kintetsu-tenri-line_out": {
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "nara-kintetsu-tenri-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "nara-kintetsu-tenri-line_back": {
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "nara-kintetsu-tenri-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "nara-kintetsu-gose-line_out": {
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "nara-kintetsu-gose-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "nara-kintetsu-gose-line_back": {
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "nara-kintetsu-gose-line-back-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "nara-kintetsu-tawaramoto-line_out": {
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "nara-kintetsu-tawaramoto-line-out-local"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "nara-kintetsu-tawaramoto-line_back": {
+      "baseIntervalMinutes": 30,
+      "serviceIds": [
+        "nara-kintetsu-tawaramoto-line-back-local"
       ],
       "serviceKinds": [
         "local"
