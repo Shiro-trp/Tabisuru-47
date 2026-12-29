@@ -67,6 +67,7 @@ for (const group of placesData.places) {
   }
 }
 if (!appScript.includes("return attractions.concat(souvenirShops,restaurants,localFood,fallbackRestaurant,lodging,onsenLodging,fallbackLodging);")) errors.push("拠点画面で登録済み観光地を全件表示する処理がありません");
+if (!appScript.includes('if(state.mode==="flag"||state.mode==="score")await placesDataReady;')) errors.push("スコアアタック開始前に観光地データの読み込み完了を待機していません");
 if (appScript.includes("return souvenirShops.concat(attractions,restaurants,localFood,fallbackRestaurant,lodging,onsenLodging,fallbackLodging).slice(0,24)")) errors.push("拠点画面の表示件数制限で目的地観光地が隠れる可能性があります");
 if (!scoreAttackScript.includes('place.category==="観光地"&&place.missionEligible')) errors.push("スコアアタックの目的地が観光地カテゴリに限定されていません");
 if (!appScript.includes('const isOnsen=place=>!isSkiArea(place)&&/温泉/.test(String(place.name||""))&&!/温泉公園/.test(String(place.name||""));')) errors.push("温泉街・温泉郷を温泉宿泊候補に含める判定がありません");
