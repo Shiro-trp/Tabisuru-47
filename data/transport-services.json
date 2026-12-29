@@ -3176,7 +3176,8 @@
       "stops": [
         "nara-sta",
         "rail-1163705",
-        "rail-1163710"
+        "rail-1163710",
+        "takada-sta"
       ],
       "direction": "out",
       "intervalMinutes": 30
@@ -3187,6 +3188,7 @@
       "name": "桜井（奈良）駅発・奈良駅行（普通）",
       "kind": "local",
       "stops": [
+        "takada-sta",
         "rail-1163710",
         "rail-1163705",
         "nara-sta"
@@ -3229,6 +3231,7 @@
       "kind": "local",
       "stops": [
         "rail-1160708",
+        "takada-sta",
         "rail-1163613",
         "rail-1163611",
         "rail-1163617",
@@ -3248,6 +3251,7 @@
         "rail-1163617",
         "rail-1163611",
         "rail-1163613",
+        "takada-sta",
         "rail-1160708"
       ],
       "direction": "back",
@@ -3274,7 +3278,8 @@
       "kind": "local",
       "stops": [
         "rail-3100217",
-        "rail-1163611"
+        "rail-1163611",
+        "yoshino-sta"
       ],
       "direction": "out",
       "intervalMinutes": 60
@@ -3285,6 +3290,7 @@
       "name": "吉野口駅発・橿原神宮前駅行（普通）",
       "kind": "local",
       "stops": [
+        "yoshino-sta",
         "rail-1163611",
         "rail-3100217"
       ],
