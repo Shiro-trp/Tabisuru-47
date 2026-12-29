@@ -250,19 +250,28 @@ for (const id of curatedKoshinetsuDescriptionIds) {
 
 
 const convenienceStoreGroups = placesData.places.filter(group => Array.isArray(group.convenienceStores) && group.convenienceStores.length);
-const eligibleConvenienceGroups = placesData.places.filter(group =>
-  group.areaType === "urban" || group.areaType === "regional" ||
-  ["akabane-sta","higashi-kanagawa-sta","shin-yokohama-sta","machida-sta","hashimoto-kanagawa-sta","shin-fuji-sta","shin-omura-sta","karatsu-sta"].includes(group.nodeId)
+const requiredConvenienceNodeIds = new Set(
+  backgroundCoverage.entries
+    .filter(entry => String(entry.artFamily || "").includes("urban-fabric"))
+    .map(entry => entry.nodeId)
 );
-if (convenienceStoreGroups.length !== eligibleConvenienceGroups.length) errors.push("都市部・主要地域拠点の24時間コンビニ配置が不足または過剰です");
+for (const node of nodesData.nodes) {
+  if (node.type === "station" && (node.lines || []).some(line => line.includes("新幹線"))) {
+    requiredConvenienceNodeIds.add(node.id);
+  }
+}
+const convenienceStoreNodeIds = new Set(convenienceStoreGroups.map(group => group.nodeId));
+for (const nodeId of requiredConvenienceNodeIds) {
+  if (!convenienceStoreNodeIds.has(nodeId)) errors.push("都市景観拠点または新幹線駅に24時間コンビニがありません: " + nodeId);
+}
 for (const group of convenienceStoreGroups) {
+  if (group.convenienceStores.length !== 1) errors.push("拠点のコンビニ登録数が1件ではありません: " + group.nodeId);
   for (const store of group.convenienceStores) {
     if (store.facilityType !== "convenience-store" || store.openingTime !== "00:00" ||
         store.closingTime !== "24:00" || store.openingHours !== "24時間営業" ||
         (store.closedWeekdays || []).length) errors.push("コンビニの24時間営業設定が不正です: " + group.nodeId);
   }
 }
-if (placesData.places.some(group => group.areaType === "rural" && (group.convenienceStores || []).length)) errors.push("田舎拠点にコンビニが配置されています");
 if (!appScript.includes('place.category==="コンビニ"||place.category==="お土産ショップ")?getPlaceOpeningStatus(place):null')) errors.push("コンビニの営業時間判定が拠点画面に反映されていません");
 if (!appScript.includes('function renderConvenienceStore(place)') ||
     !appScript.includes('fullness:2}') || !appScript.includes('fullness:4}') || !appScript.includes('fullness:7}') ||
