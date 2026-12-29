@@ -908,6 +908,9 @@ if (!appScript.includes("if(travel.protectStaminaOnArrival)demoGame.stamina=Math
 if (errors.length) {
   console.error("検出した問題 (" + errors.length + "件):");
   for (const error of errors) console.error("- " + error);
+  const reportDir = path.join(root, "test-results");
+  fs.mkdirSync(reportDir, { recursive: true });
+  fs.writeFileSync(path.join(reportDir, "data-integrity-errors.txt"), errors.join("\\n") + "\\n", "utf8");
   process.exitCode = 1;
 } else {
   console.log("全国のID・接続・方向・観光地配置チェックに合格しました。");
