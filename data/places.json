@@ -76464,6 +76464,1042 @@
       "restaurants": [],
       "lodging": [],
       "souvenirShops": []
+    },
+    {
+      "nodeId": "ikoma-sta",
+      "areaType": "urban",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "attr-nara-ikoma-sta",
+          "name": "生駒山・宝山寺",
+          "category": "観光地",
+          "access": "駅から徒歩・路線バス",
+          "description": "生駒山の中腹にある宝山寺は、商売繁盛や開運を願う参拝者を集める寺院。参道や境内からは奈良盆地と大阪平野を望める。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "accessMinutes": 25,
+          "accessCost": 0,
+          "accessMode": "徒歩・路線バス",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "屋外散策は随時（各施設は営業時間・休館日あり）",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-nara-ikoma-sta",
+          "name": "柿の葉寿司の専門店",
+          "cuisine": "寿司・海鮮",
+          "description": "奈良県の郷土料理「柿の葉寿司」を味わえるゲーム内の飲食店。",
+          "source": "curated",
+          "missionEligible": true,
+          "dishIds": [
+            "dish-1q22164"
+          ],
+          "menuItems": [
+            {
+              "id": "food-nara-ikoma-sta-regular",
+              "dishId": "dish-1q22164",
+              "tier": "ご当地名物",
+              "nameSuffix": "",
+              "description": "奈良の郷土料理を楽しむ。",
+              "price": 1500,
+              "durationMinutes": 40,
+              "fullness": 7,
+              "available": true,
+              "availableDays": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          ]
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-nara-ikoma-sta",
+          "name": "生駒市のビジネスホテル",
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
+          "description": "駅周辺での滞在に利用できるゲーム内の宿泊施設。",
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
+    },
+    {
+      "nodeId": "gakken-nara-tomigaoka-sta",
+      "areaType": "urban",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "attr-nara-gakken-nara-tomigaoka-sta",
+          "name": "けいはんな記念公園",
+          "category": "観光地",
+          "access": "駅から徒歩・路線バス",
+          "description": "自然との調和をテーマに整備された公園。水景園や里山の景観を巡り、四季の草木や水辺の風景を楽しめる。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "accessMinutes": 20,
+          "accessCost": 0,
+          "accessMode": "徒歩・路線バス",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "屋外散策は随時（各施設は営業時間・休館日あり）",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-nara-gakken-nara-tomigaoka-sta",
+          "name": "巾着うどんの専門店",
+          "cuisine": "うどん",
+          "description": "奈良県の郷土料理「巾着うどん」を味わえるゲーム内の飲食店。",
+          "source": "curated",
+          "missionEligible": true,
+          "dishIds": [
+            "dish-8m973n"
+          ],
+          "menuItems": [
+            {
+              "id": "food-nara-gakken-nara-tomigaoka-sta-regular",
+              "dishId": "dish-8m973n",
+              "tier": "ご当地名物",
+              "nameSuffix": "",
+              "description": "奈良の郷土料理を楽しむ。",
+              "price": 1500,
+              "durationMinutes": 40,
+              "fullness": 7,
+              "available": true,
+              "availableDays": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          ]
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-nara-gakken-nara-tomigaoka-sta",
+          "name": "奈良市のビジネスホテル",
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
+          "description": "駅周辺での滞在に利用できるゲーム内の宿泊施設。",
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
+    },
+    {
+      "nodeId": "kintetsu-nara-sta",
+      "areaType": "urban",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "attr-nara-kintetsu-nara-sta",
+          "name": "興福寺・奈良公園",
+          "category": "観光地",
+          "access": "駅から徒歩・路線バス",
+          "description": "近鉄奈良駅から歩いて訪れやすい奈良公園周辺。興福寺の伽藍や国宝館、鹿のいる園地など、古都の歴史と景観を楽しめる。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・路線バス",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "屋外散策は随時（各施設は営業時間・休館日あり）",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-nara-kintetsu-nara-sta",
+          "name": "黒米カレーの専門店",
+          "cuisine": "カレー",
+          "description": "奈良県の郷土料理「黒米カレー」を味わえるゲーム内の飲食店。",
+          "source": "curated",
+          "missionEligible": true,
+          "dishIds": [
+            "dish-jmg8qz"
+          ],
+          "menuItems": [
+            {
+              "id": "food-nara-kintetsu-nara-sta-regular",
+              "dishId": "dish-jmg8qz",
+              "tier": "ご当地名物",
+              "nameSuffix": "",
+              "description": "奈良の郷土料理を楽しむ。",
+              "price": 1500,
+              "durationMinutes": 40,
+              "fullness": 7,
+              "available": true,
+              "availableDays": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          ]
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-nara-kintetsu-nara-sta",
+          "name": "奈良市のビジネスホテル",
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
+          "description": "駅周辺での滞在に利用できるゲーム内の宿泊施設。",
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
+    },
+    {
+      "nodeId": "yamatoyagi-sta",
+      "areaType": "urban",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "attr-nara-yamatoyagi-sta",
+          "name": "今井町の町並み",
+          "category": "観光地",
+          "access": "駅から徒歩・路線バス",
+          "description": "江戸時代の町家や格子戸、環濠の面影が残る歴史地区。伝統的な町家建築を眺めながら、かつての寺内町の雰囲気を歩いて味わえる。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "accessMinutes": 20,
+          "accessCost": 0,
+          "accessMode": "徒歩・路線バス",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "屋外散策は随時（各施設は営業時間・休館日あり）",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-nara-yamatoyagi-sta",
+          "name": "大和肉鶏照焼丼の専門店",
+          "cuisine": "丼もの",
+          "description": "奈良県の郷土料理「大和肉鶏照焼丼」を味わえるゲーム内の飲食店。",
+          "source": "curated",
+          "missionEligible": true,
+          "dishIds": [
+            "dish-v9v1bf"
+          ],
+          "menuItems": [
+            {
+              "id": "food-nara-yamatoyagi-sta-regular",
+              "dishId": "dish-v9v1bf",
+              "tier": "ご当地名物",
+              "nameSuffix": "",
+              "description": "奈良の郷土料理を楽しむ。",
+              "price": 1500,
+              "durationMinutes": 40,
+              "fullness": 7,
+              "available": true,
+              "availableDays": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          ]
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-nara-yamatoyagi-sta",
+          "name": "橿原市のビジネスホテル",
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
+          "description": "駅周辺での滞在に利用できるゲーム内の宿泊施設。",
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
+    },
+    {
+      "nodeId": "yamatotakada-sta",
+      "areaType": "urban",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "attr-nara-yamatotakada-sta",
+          "name": "高田千本桜・大中公園",
+          "category": "観光地",
+          "access": "駅から徒歩・路線バス",
+          "description": "大中公園と高田川沿いに続く桜並木。春には川沿いの桜が見頃となり、季節の散策を楽しめる。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "accessMinutes": 15,
+          "accessCost": 0,
+          "accessMode": "徒歩・路線バス",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "屋外散策は随時（各施設は営業時間・休館日あり）",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-nara-yamatotakada-sta",
+          "name": "天理スタミナラーメンの専門店",
+          "cuisine": "ラーメン",
+          "description": "奈良県の郷土料理「天理スタミナラーメン」を味わえるゲーム内の飲食店。",
+          "source": "curated",
+          "missionEligible": true,
+          "dishIds": [
+            "dish-2my5ma"
+          ],
+          "menuItems": [
+            {
+              "id": "food-nara-yamatotakada-sta-regular",
+              "dishId": "dish-2my5ma",
+              "tier": "ご当地名物",
+              "nameSuffix": "",
+              "description": "奈良の郷土料理を楽しむ。",
+              "price": 1500,
+              "durationMinutes": 40,
+              "fullness": 7,
+              "available": true,
+              "availableDays": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          ]
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-nara-yamatotakada-sta",
+          "name": "大和高田市のビジネスホテル",
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
+          "description": "駅周辺での滞在に利用できるゲーム内の宿泊施設。",
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
+    },
+    {
+      "nodeId": "goido-sta",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "attr-nara-goido-sta",
+          "name": "馬見丘陵公園",
+          "category": "観光地",
+          "access": "駅から徒歩・路線バス",
+          "description": "広い園内に花壇や古墳、遊歩道が整備された県営公園。季節の花や緑を眺めながらゆったり散策できる。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "accessMinutes": 25,
+          "accessCost": 0,
+          "accessMode": "徒歩・路線バス",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "屋外散策は随時（各施設は営業時間・休館日あり）",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-nara-goido-sta",
+          "name": "柿の葉寿司の専門店",
+          "cuisine": "寿司・海鮮",
+          "description": "奈良県の郷土料理「柿の葉寿司」を味わえるゲーム内の飲食店。",
+          "source": "curated",
+          "missionEligible": true,
+          "dishIds": [
+            "dish-1q22164"
+          ],
+          "menuItems": [
+            {
+              "id": "food-nara-goido-sta-regular",
+              "dishId": "dish-1q22164",
+              "tier": "ご当地名物",
+              "nameSuffix": "",
+              "description": "奈良の郷土料理を楽しむ。",
+              "price": 1500,
+              "durationMinutes": 40,
+              "fullness": 7,
+              "available": true,
+              "availableDays": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          ]
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-nara-goido-sta",
+          "name": "香芝市のビジネスホテル",
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
+          "description": "駅周辺での滞在に利用できるゲーム内の宿泊施設。",
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
+    },
+    {
+      "nodeId": "haibara-sta",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "attr-nara-haibara-sta",
+          "name": "室生寺",
+          "category": "観光地",
+          "access": "駅から徒歩・路線バス",
+          "description": "山あいに伽藍が広がる古刹。五重塔や苔むした石段、周囲の森林が織りなす静かな景観で知られる。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "accessMinutes": 35,
+          "accessCost": 0,
+          "accessMode": "徒歩・路線バス",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "屋外散策は随時（各施設は営業時間・休館日あり）",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-nara-haibara-sta",
+          "name": "巾着うどんの専門店",
+          "cuisine": "うどん",
+          "description": "奈良県の郷土料理「巾着うどん」を味わえるゲーム内の飲食店。",
+          "source": "curated",
+          "missionEligible": true,
+          "dishIds": [
+            "dish-8m973n"
+          ],
+          "menuItems": [
+            {
+              "id": "food-nara-haibara-sta-regular",
+              "dishId": "dish-8m973n",
+              "tier": "ご当地名物",
+              "nameSuffix": "",
+              "description": "奈良の郷土料理を楽しむ。",
+              "price": 1500,
+              "durationMinutes": 40,
+              "fullness": 7,
+              "available": true,
+              "availableDays": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          ]
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-nara-haibara-sta",
+          "name": "宇陀市のビジネスホテル",
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
+          "description": "駅周辺での滞在に利用できるゲーム内の宿泊施設。",
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
+    },
+    {
+      "nodeId": "yoshino-sta",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "attr-nara-yoshino-sta",
+          "name": "吉野山",
+          "category": "観光地",
+          "access": "駅から徒歩・路線バス",
+          "description": "桜の名所として知られる山岳景勝地。寺社や歴史的な道が点在し、山上からの眺望と季節ごとの自然を楽しめる。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "accessMinutes": 10,
+          "accessCost": 0,
+          "accessMode": "徒歩・路線バス",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "屋外散策は随時（各施設は営業時間・休館日あり）",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-nara-yoshino-sta",
+          "name": "黒米カレーの専門店",
+          "cuisine": "カレー",
+          "description": "奈良県の郷土料理「黒米カレー」を味わえるゲーム内の飲食店。",
+          "source": "curated",
+          "missionEligible": true,
+          "dishIds": [
+            "dish-jmg8qz"
+          ],
+          "menuItems": [
+            {
+              "id": "food-nara-yoshino-sta-regular",
+              "dishId": "dish-jmg8qz",
+              "tier": "ご当地名物",
+              "nameSuffix": "",
+              "description": "奈良の郷土料理を楽しむ。",
+              "price": 1500,
+              "durationMinutes": 40,
+              "fullness": 7,
+              "available": true,
+              "availableDays": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          ]
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-nara-yoshino-sta",
+          "name": "吉野郡吉野町のビジネスホテル",
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
+          "description": "駅周辺での滞在に利用できるゲーム内の宿泊施設。",
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
+    },
+    {
+      "nodeId": "takada-sta",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "attr-nara-takada-sta",
+          "name": "高田千本桜・大中公園",
+          "category": "観光地",
+          "access": "駅から徒歩・路線バス",
+          "description": "高田川沿いの桜並木と大中公園。春の花見をはじめ、川沿いの散策や市街地の歴史に触れられる。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "accessMinutes": 15,
+          "accessCost": 0,
+          "accessMode": "徒歩・路線バス",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "屋外散策は随時（各施設は営業時間・休館日あり）",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-nara-takada-sta",
+          "name": "大和肉鶏照焼丼の専門店",
+          "cuisine": "丼もの",
+          "description": "奈良県の郷土料理「大和肉鶏照焼丼」を味わえるゲーム内の飲食店。",
+          "source": "curated",
+          "missionEligible": true,
+          "dishIds": [
+            "dish-v9v1bf"
+          ],
+          "menuItems": [
+            {
+              "id": "food-nara-takada-sta-regular",
+              "dishId": "dish-v9v1bf",
+              "tier": "ご当地名物",
+              "nameSuffix": "",
+              "description": "奈良の郷土料理を楽しむ。",
+              "price": 1500,
+              "durationMinutes": 40,
+              "fullness": 7,
+              "available": true,
+              "availableDays": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          ]
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-nara-takada-sta",
+          "name": "大和高田市のビジネスホテル",
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
+          "description": "駅周辺での滞在に利用できるゲーム内の宿泊施設。",
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
+    },
+    {
+      "nodeId": "shakudo-sta",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "attr-nara-shakudo-sta",
+          "name": "當麻寺",
+          "category": "観光地",
+          "access": "駅から徒歩・路線バス",
+          "description": "二上山のふもとに建つ古寺。東西の三重塔や曼荼羅堂など、古代から続く伽藍と仏教美術を鑑賞できる。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "accessMinutes": 25,
+          "accessCost": 0,
+          "accessMode": "徒歩・路線バス",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "屋外散策は随時（各施設は営業時間・休館日あり）",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-nara-shakudo-sta",
+          "name": "天理スタミナラーメンの専門店",
+          "cuisine": "ラーメン",
+          "description": "奈良県の郷土料理「天理スタミナラーメン」を味わえるゲーム内の飲食店。",
+          "source": "curated",
+          "missionEligible": true,
+          "dishIds": [
+            "dish-2my5ma"
+          ],
+          "menuItems": [
+            {
+              "id": "food-nara-shakudo-sta-regular",
+              "dishId": "dish-2my5ma",
+              "tier": "ご当地名物",
+              "nameSuffix": "",
+              "description": "奈良の郷土料理を楽しむ。",
+              "price": 1500,
+              "durationMinutes": 40,
+              "fullness": 7,
+              "available": true,
+              "availableDays": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          ]
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-nara-shakudo-sta",
+          "name": "葛城市のビジネスホテル",
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
+          "description": "駅周辺での滞在に利用できるゲーム内の宿泊施設。",
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
+    },
+    {
+      "nodeId": "furuichi-sta",
+      "areaType": "urban",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "attr-nara-furuichi-sta",
+          "name": "古市古墳群",
+          "category": "観光地",
+          "access": "駅から徒歩・路線バス",
+          "description": "羽曳野市・藤井寺市に広がる古墳群。世界遺産「百舌鳥・古市古墳群」を構成する古墳や周辺の歴史文化をたどれる。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "accessMinutes": 20,
+          "accessCost": 0,
+          "accessMode": "徒歩・路線バス",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "屋外散策は随時（各施設は営業時間・休館日あり）",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-nara-furuichi-sta",
+          "name": "柿の葉寿司の専門店",
+          "cuisine": "寿司・海鮮",
+          "description": "奈良県の郷土料理「柿の葉寿司」を味わえるゲーム内の飲食店。",
+          "source": "curated",
+          "missionEligible": true,
+          "dishIds": [
+            "dish-1q22164"
+          ],
+          "menuItems": [
+            {
+              "id": "food-nara-furuichi-sta-regular",
+              "dishId": "dish-1q22164",
+              "tier": "ご当地名物",
+              "nameSuffix": "",
+              "description": "奈良の郷土料理を楽しむ。",
+              "price": 1500,
+              "durationMinutes": 40,
+              "fullness": 7,
+              "available": true,
+              "availableDays": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          ]
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-nara-furuichi-sta",
+          "name": "羽曳野市のビジネスホテル",
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
+          "description": "駅周辺での滞在に利用できるゲーム内の宿泊施設。",
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
+    },
+    {
+      "nodeId": "hirahata-sta",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "attr-nara-hirahata-sta",
+          "name": "大和郡山城跡",
+          "category": "観光地",
+          "access": "駅から徒歩・路線バス",
+          "description": "城跡公園に石垣や堀、追手門などが残る大和郡山の歴史スポット。城下町の町並みと合わせて散策できる。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "accessMinutes": 25,
+          "accessCost": 0,
+          "accessMode": "徒歩・路線バス",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "屋外散策は随時（各施設は営業時間・休館日あり）",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-nara-hirahata-sta",
+          "name": "巾着うどんの専門店",
+          "cuisine": "うどん",
+          "description": "奈良県の郷土料理「巾着うどん」を味わえるゲーム内の飲食店。",
+          "source": "curated",
+          "missionEligible": true,
+          "dishIds": [
+            "dish-8m973n"
+          ],
+          "menuItems": [
+            {
+              "id": "food-nara-hirahata-sta-regular",
+              "dishId": "dish-8m973n",
+              "tier": "ご当地名物",
+              "nameSuffix": "",
+              "description": "奈良の郷土料理を楽しむ。",
+              "price": 1500,
+              "durationMinutes": 40,
+              "fullness": 7,
+              "available": true,
+              "availableDays": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          ]
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-nara-hirahata-sta",
+          "name": "大和郡山市のビジネスホテル",
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
+          "description": "駅周辺での滞在に利用できるゲーム内の宿泊施設。",
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
+    },
+    {
+      "nodeId": "nishi-tawaramoto-sta",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "attr-nara-nishi-tawaramoto-sta",
+          "name": "唐古・鍵遺跡史跡公園",
+          "category": "観光地",
+          "access": "駅から徒歩・路線バス",
+          "description": "弥生時代の大規模集落跡を整備した史跡公園。復元楼閣や遺構展示を通じて、奈良盆地の古代の暮らしを学べる。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "accessMinutes": 20,
+          "accessCost": 0,
+          "accessMode": "徒歩・路線バス",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "屋外散策は随時（各施設は営業時間・休館日あり）",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-nara-nishi-tawaramoto-sta",
+          "name": "黒米カレーの専門店",
+          "cuisine": "カレー",
+          "description": "奈良県の郷土料理「黒米カレー」を味わえるゲーム内の飲食店。",
+          "source": "curated",
+          "missionEligible": true,
+          "dishIds": [
+            "dish-jmg8qz"
+          ],
+          "menuItems": [
+            {
+              "id": "food-nara-nishi-tawaramoto-sta-regular",
+              "dishId": "dish-jmg8qz",
+              "tier": "ご当地名物",
+              "nameSuffix": "",
+              "description": "奈良の郷土料理を楽しむ。",
+              "price": 1500,
+              "durationMinutes": 40,
+              "fullness": 7,
+              "available": true,
+              "availableDays": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          ]
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-nara-nishi-tawaramoto-sta",
+          "name": "磯城郡田原本町のビジネスホテル",
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
+          "description": "駅周辺での滞在に利用できるゲーム内の宿泊施設。",
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
+    },
+    {
+      "nodeId": "gose-sta",
+      "areaType": "rural",
+      "targetCount": 3,
+      "attractions": [
+        {
+          "id": "attr-nara-gose-sta",
+          "name": "御所まち",
+          "category": "観光地",
+          "access": "駅から徒歩・路線バス",
+          "description": "葛城山・金剛山のふもとに広がる歴史的な町並み。商家や寺社が残る街道沿いを歩き、古くからの交通と商業の歴史に触れられる。",
+          "duration": 60,
+          "cost": 0,
+          "source": "curated",
+          "missionEligible": true,
+          "accessMinutes": 15,
+          "accessCost": 0,
+          "accessMode": "徒歩・路線バス",
+          "openingTime": "00:00",
+          "closingTime": "24:00",
+          "openingHours": "屋外散策は随時（各施設は営業時間・休館日あり）",
+          "priceClass": "free"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": "food-nara-gose-sta",
+          "name": "大和肉鶏照焼丼の専門店",
+          "cuisine": "丼もの",
+          "description": "奈良県の郷土料理「大和肉鶏照焼丼」を味わえるゲーム内の飲食店。",
+          "source": "curated",
+          "missionEligible": true,
+          "dishIds": [
+            "dish-v9v1bf"
+          ],
+          "menuItems": [
+            {
+              "id": "food-nara-gose-sta-regular",
+              "dishId": "dish-v9v1bf",
+              "tier": "ご当地名物",
+              "nameSuffix": "",
+              "description": "奈良の郷土料理を楽しむ。",
+              "price": 1500,
+              "durationMinutes": 40,
+              "fullness": 7,
+              "available": true,
+              "availableDays": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          ]
+        }
+      ],
+      "lodging": [
+        {
+          "id": "stay-nara-gose-sta",
+          "name": "御所市のビジネスホテル",
+          "lodgingType": "ビジネスホテル",
+          "cost": 7500,
+          "description": "駅周辺での滞在に利用できるゲーム内の宿泊施設。",
+          "weekdayCost": 7500,
+          "weekendCost": 9500,
+          "checkInTime": "16:00",
+          "checkOutTime": "10:00"
+        }
+      ],
+      "souvenirShops": []
     }
   ]
 }
