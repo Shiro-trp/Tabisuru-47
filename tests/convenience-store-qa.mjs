@@ -27,6 +27,8 @@ try {
   await page.locator("#mode-next").click();
   await page.locator("#begin-trip").click();
   await page.locator(".station-hero").waitFor({ state: "visible", timeout: 30000 });
+  const stampClose = page.locator("#stamp-notice-close");
+  if (await stampClose.isVisible().catch(() => false)) await stampClose.click();
   await page.locator("#go-town").click();
   await page.locator('[data-category="コンビニ"]').waitFor({ state: "visible", timeout: 10000 });
 
