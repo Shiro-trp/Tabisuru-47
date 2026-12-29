@@ -3901,6 +3901,7 @@ function getServiceSuspensionStopLimit(service,fromIndex,maxIndex,departure){
    return !targetRegion||matchesRegion?[[path[index],id].sort().join("|")]:[];
   });
   if(!candidates.length)candidates=path.slice(1).map((id,index)=>[path[index],id].sort().join("|"));
+  candidates.sort(); // Direction-independent ordering keeps the same physical section for both directions.
   if(candidates.length){
    const routeKey=String(disruption.routeId||service.routeId||service.id||"");
    const chosen=stableGameHash(dateKey+"|"+routeKey+"|fallback-suspension-section")%candidates.length;
