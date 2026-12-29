@@ -58,8 +58,16 @@ if (zeroAttractionHubs.length) errors.push("観光地0件の拠点がありま�
 if (placesData.places.length !== nodesData.nodes.length) errors.push("交通拠点と施設データ拠点の件数が一致しません");
 if (!appScript.includes('const isOnsen=place=>!isSkiArea(place)&&/温泉/.test(String(place.name||""))&&!/温泉公園/.test(String(place.name||""));')) errors.push("温泉街・温泉郷を温泉宿泊候補に含める判定がありません");
 if (!appScript.includes('isOnsen:isOnsenLodging')) errors.push("既存の温泉宿泊施設が温泉施設として判定されません");
-if (!appScript.includes('demoGame.stamina+10')) errors.push("日帰り温泉の体力回復量が+10ではありません");
-if (!appScript.includes('日帰り温泉を利用する（60分・体力+10）')) errors.push("日帰り温泉の利用項目がありません");
+if (!appScript.includes('currentMinute<6*60||currentMinute+60>18*60')) errors.push("日帰り温泉の営業時間が06:00〜18:00ではありません");
+if (!appScript.includes('Math.min(200,Math.max(100,before)+32)')) errors.push("日帰り温泉の体力回復量・上限が正しくありません");
+if (!appScript.includes('日帰り温泉を利用する（60分・体力+32）')) errors.push("日帰り温泉の利用項目がありません");
+if (!appScript.includes('function getStaminaMax(){return Math.max(100,Number(demoGame.stamina)||0);}')) errors.push("体力上限が現在値に連動せず固定拡張される可能性があります");
+if (!appScript.includes('function getFullnessMax(){return Math.max(10,Number(demoGame.fullness)||0);}')) errors.push("満腹度上限が現在値に連動せず固定拡張される可能性があります");
+if (!appScript.includes('const staminaCap=recovery.premium?200:Math.max(100,before)')) errors.push("一般宿泊と特別宿泊の体力回復上限が分離されていません");
+if (!appScript.includes('const fullnessCap=recovery.premium?20:Math.max(10,fullnessBefore)')) errors.push("一般宿泊と特別宿泊の満腹度回復上限が分離されていません");
+if (!appScript.includes('Number(item.cost)>=2600?20:Math.max(10,before)')) errors.push("高級料理の満腹度回復上限が正しくありません");
+if (appScript.includes('if(isTrainServiceClosedToday(current,getTimetableServices())){renderGameFrame("タクシー"')) errors.push("タクシーに鉄道の運行時間制限が残っています");
+if (!appScript.includes('demoGame.stamina=Math.min(Math.max(100,before),demoGame.stamina+option.recovery)')) errors.push("通常休憩の体力回復上限が100を超えないよう制御されていません");
 
 
 const curatedKoshinetsuDescriptionIds = [
