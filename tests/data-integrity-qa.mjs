@@ -688,6 +688,26 @@ for (const id of naraTransferNodes) {
   if (!activeNodeIds.has(id)) errors.push("奈良県の主要乗換拠点が欠落しています: " + id);
 }
 
+const routeIdsForScheduleAudit = new Set(nodesData.routes.map(route => route.id));
+const serviceByIdForScheduleAudit = new Map(servicesData.services.map(service => [service.id, service]));
+for (const route of nodesData.routes) {
+  if (!servicesData.services.some(service => service.routeId === route.id)) {
+    errors.push("運行サービスが登録されていない路線があります: " + route.id);
+  }
+}
+for (const [scheduleKey, schedule] of Object.entries(servicesData.routeSchedules)) {
+  const match = scheduleKey.match(/^(.*)_(out|back)$/);
+  if (!match || !routeIdsForScheduleAudit.has(match[1])) {
+    errors.push("時刻表キーが存在しない路線IDを参照しています: " + scheduleKey);
+    continue;
+  }
+  for (const serviceId of schedule.serviceIds || []) {
+    const service = serviceByIdForScheduleAudit.get(serviceId);
+    if (!service) errors.push("時刻表が存在しない運行サービスIDを参照しています: " + scheduleKey + " -> " + serviceId);
+    else if (service.routeId !== match[1]) errors.push("時刻表と運行サービスの路線IDが一致しません: " + scheduleKey + " -> " + serviceId);
+  }
+}
+
 if (errors.length) {
   console.error("検出した問題 (" + errors.length + "件):");
   for (const error of errors) console.error("- " + error);
