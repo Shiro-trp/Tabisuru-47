@@ -735,7 +735,7 @@ const nationalPrivateRouteMap = new Map(nodesData.routes.map(route => [route.id,
 for (const [routeId, stops] of Object.entries(nationwidePrivateRailExpectations)) {
   const route = nationalPrivateRouteMap.get(routeId);
   if (!route || JSON.stringify(route.stops) !== JSON.stringify(stops)) errors.push("全国主要私鉄の接続が不足または順序不正です: " + routeId);
-  if (route && route.operatorType !== "private") errors.push("私鉄・地下鉄の事業者種別が不正です: " + routeId);
+  if (route && route.operatorType !== (routeId === "aichi-loop-line" ? "third-sector" : "private")) errors.push("私鉄・第三セクター・地下鉄の事業者種別が不正です: " + routeId);
   for (const direction of ["out","back"]) {
     const schedule = servicesData.routeSchedules[routeId + "_" + direction];
     const service = servicesData.services.find(item => item.routeId === routeId && item.direction === direction);
