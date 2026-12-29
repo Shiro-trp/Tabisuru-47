@@ -6692,10 +6692,16 @@ function shuffleStampTargets(items){
  }
  return shuffled;
 }
+const STAMP_PREFECTURE_NORTH_TO_SOUTH=["北海道","青森県","秋田県","岩手県","山形県","宮城県","福島県","茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県","新潟県","富山県","石川県","福井県","山梨県","長野県","岐阜県","静岡県","愛知県","三重県","滋賀県","京都府","兵庫県","大阪府","奈良県","和歌山県","鳥取県","島根県","岡山県","広島県","山口県","香川県","徳島県","愛媛県","高知県","福岡県","佐賀県","長崎県","大分県","熊本県","宮崎県","鹿児島県","沖縄県"];
+function sortStampTargetsByRegion(targets){
+ const order=new Map(STAMP_PREFECTURE_NORTH_TO_SOUTH.map((prefecture,index)=>[prefecture,index]));
+ return [...targets].sort((a,b)=>(order.get(a.prefecture)??999)-(order.get(b.prefecture)??999)||String(a.name||"").localeCompare(String(b.name||""),"ja"));
+}
 function createThemeStampSheet(def,nodeId,rallyState){
  const startTarget=def.targets.find(item=>item.id===nodeId);
  if(!startTarget||def.targets.length<8)return null;
- const targets=[startTarget,...shuffleStampTargets(def.targets.filter(item=>item.id!==nodeId)).slice(0,7)];
+ const selected=[startTarget,...shuffleStampTargets(def.targets.filter(item=>item.id!==nodeId)).slice(0,7)];
+ const targets=sortStampTargetsByRegion(selected);
  const sheet={id:def.id,acquiredAt:gameDateKey(),acquiredAtNode:nodeId,targets,stamps:[nodeId],rewards:[]};
  rallyState.sheets.push(sheet);
  return sheet;
@@ -6765,8 +6771,8 @@ function renderStampRally(){
  const themeSheets=STAMP_RALLY_DEFINITIONS.filter(def=>rally.sheets.some(item=>item.id===def.id)).map(def=>{
   const sheet=rally.sheets.find(item=>item.id===def.id),targets=sheet?.targets?.length?sheet.targets:def.targets,count=sheet?.stamps?.length||0,stamped=new Set(sheet?.stamps||[]);
   const rewards=THEME_STAMP_MILESTONES.map(item=>'<div class="game-panel"><strong>'+item.count+'か所達成</strong><p>賞金：¥'+item.reward.toLocaleString("ja-JP")+'</p><small>'+(sheet?.rewards?.includes(item.count)?'獲得済み':count>=item.count?'達成':'あと'+Math.max(0,item.count-count)+'か所')+'</small></div>').join("");
-  const targetCards=targets.map(item=>'<div class="game-panel"><strong>'+(stamped.has(item.id)?'● ':'○ ')+escapeGameText(item.name)+'</strong><small>'+escapeGameText(item.prefecture)+(stamped.has(item.id)?' · 獲得済み':' · 未獲得')+'</small></div>').join("");
-  return '<section class="theme-stamp-sheet"><div class="game-panel"><span class="game-eyebrow">THEME STAMP RALLY</span><h3><span class="theme-stamp-icon" aria-hidden="true">'+escapeGameText(def.icon||'🔖')+'</span> '+escapeGameText(def.name)+'</h3><p>'+escapeGameText(def.description)+'</p><p><strong>シート入手済み</strong> · スタート地点：'+escapeGameText(sheet?.targets?.[0]?.name||def.targets.find(item=>item.id===sheet?.acquiredAtNode)?.name||"訪問地点")+'</p><div class="travel-status"><div><span>スタンプ</span><strong>'+count+' / '+targets.length+'</strong></div><div><span>達成率</span><strong>'+Math.floor(count/targets.length*100)+'%</strong></div></div><div class="souvenir-progress"><span style="width:'+Math.floor(count/targets.length*100)+'%"></span></div></div><h4>達成報酬</h4><div class="stamp-reward-list">'+rewards+'</div><h4>今回の対象8スポット</h4><div class="stamp-prefecture-grid">'+targetCards+'</div></section>';
+  const targetCards=sortStampTargetsByRegion(targets).map(item=>{const hub=transportNodes.find(node=>node.id===item.id);const hubName=hub?.name||hub?.city||item.prefecture;return '<div class="game-panel"><strong>'+(stamped.has(item.id)?'● ':'○ ')+escapeGameText(item.name)+'</strong><small>拠点：'+escapeGameText(hubName)+' · '+escapeGameText(item.prefecture)+(stamped.has(item.id)?' · 獲得済み':' · 未獲得')+'</small></div>';}).join("");
+  return '<section class="theme-stamp-sheet"><div class="game-panel"><span class="game-eyebrow">THEME STAMP RALLY</span><h3><span class="theme-stamp-icon" aria-hidden="true">'+renderThemeStampGlyph(def.id)+'</span> '+escapeGameText(def.name)+'</h3><p>'+escapeGameText(def.description)+'</p><p><strong>シート入手済み</strong> · スタート地点：'+escapeGameText(sheet?.targets?.[0]?.name||def.targets.find(item=>item.id===sheet?.acquiredAtNode)?.name||"訪問地点")+'</p><div class="travel-status"><div><span>スタンプ</span><strong>'+count+' / '+targets.length+'</strong></div><div><span>達成率</span><strong>'+Math.floor(count/targets.length*100)+'%</strong></div></div><div class="souvenir-progress"><span style="width:'+Math.floor(count/targets.length*100)+'%"></span></div></div><h4>達成報酬</h4><div class="stamp-reward-list">'+rewards+'</div><h4>今回の対象8スポット</h4><div class="stamp-prefecture-grid">'+targetCards+'</div></section>';
  }).join("");
  renderGameFrame("スタンプラリー",'<div class="game-panel"><span class="game-eyebrow">JAPAN 47 PREFECTURES</span><h2>全国都道府県スタンプ</h2><p>各都道府県で観光地を1か所訪問すると、その県のスタンプを1つ獲得できます。同じ県で何か所訪問してもスタンプは1つです。</p><div class="travel-status"><div><span>獲得スタンプ</span><strong>'+rally.prefectures.length+' / 47</strong></div><div><span>達成率</span><strong>'+Math.floor(rally.prefectures.length/47*100)+'%</strong></div></div><div class="souvenir-progress"><span style="width:'+Math.floor(rally.prefectures.length/47*100)+'%"></span></div></div><h3>全国制覇の報酬</h3><div class="stamp-reward-list">'+progress+'</div><h3>都道府県スタンプ</h3><div class="stamp-prefecture-grid">'+stamps+'</div>'+(themeSheets?'<h2>テーマ別スタンプラリー</h2>'+themeSheets:''),"拠点に戻る",renderStationScreen);
 }
