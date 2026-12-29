@@ -1830,7 +1830,9 @@
         "私鉄各線",
         "中央本線（中央東線）",
         "湘南新宿ライン",
-        "埼京線"
+        "埼京線",
+        "小田急小田原線",
+        "京王線"
       ],
       "lat": 35.69,
       "lon": 139.7
@@ -1847,7 +1849,9 @@
         "山手線",
         "埼京線",
         "東急線",
-        "湘南新宿ライン"
+        "湘南新宿ライン",
+        "東急東横線",
+        "東京メトロ銀座線"
       ],
       "lat": 35.659,
       "lon": 139.701
@@ -1864,7 +1868,8 @@
         "東海道新幹線",
         "東海道線",
         "横須賀線",
-        "上野東京ライン"
+        "上野東京ライン",
+        "京急本線"
       ],
       "lat": 35.628,
       "lon": 139.739
@@ -1905,7 +1910,9 @@
         "東海道線",
         "横須賀線",
         "上野東京ライン",
-        "湘南新宿ライン"
+        "湘南新宿ライン",
+        "東急東横線",
+        "京急本線"
       ],
       "lat": 35.466,
       "lon": 139.622
@@ -1923,7 +1930,8 @@
         "東海道線",
         "上野東京ライン",
         "湘南新宿ライン",
-        "御殿場線"
+        "御殿場線",
+        "小田急小田原線"
       ],
       "lat": 35.256,
       "lon": 139.155
@@ -2075,7 +2083,9 @@
       "lines": [
         "東海道新幹線",
         "東海道本線",
-        "中央本線（中央西線）"
+        "中央本線（中央西線）",
+        "名鉄空港線・常滑線",
+        "近鉄名古屋線"
       ],
       "lat": 35.17,
       "lon": 136.882
@@ -2105,7 +2115,9 @@
       "operator": "各鉄道事業者",
       "lines": [
         "紀勢本線",
-        "近鉄線"
+        "近鉄線",
+        "近鉄名古屋線",
+        "近鉄山田線"
       ],
       "lat": 34.734,
       "lon": 136.51
@@ -2120,7 +2132,9 @@
       "operator": "各鉄道事業者",
       "lines": [
         "参宮線",
-        "近鉄線"
+        "近鉄線",
+        "近鉄山田線",
+        "近鉄鳥羽線"
       ],
       "lat": 34.489,
       "lon": 136.709,
@@ -2172,7 +2186,8 @@
       "lines": [
         "JR京都線",
         "JR神戸線",
-        "大阪環状線"
+        "大阪環状線",
+        "阪急神戸線"
       ],
       "lat": 34.702,
       "lon": 135.496
@@ -2238,7 +2253,10 @@
       "operator": "各鉄道事業者",
       "lines": [
         "JR神戸線",
-        "神戸三宮バスターミナル連絡通路"
+        "神戸三宮バスターミナル連絡通路",
+        "阪急神戸線",
+        "阪神本線",
+        "阪神なんば線"
       ],
       "lat": 34.6945,
       "lon": 135.1955
@@ -2558,7 +2576,8 @@
         "山陽新幹線",
         "九州新幹線",
         "鹿児島本線",
-        "福岡市地下鉄空港線"
+        "福岡市地下鉄空港線",
+        "福岡市地下鉄七隈線"
       ],
       "lat": 33.59,
       "lon": 130.42
@@ -2769,7 +2788,8 @@
         "関東地方ハブ",
         "成田線",
         "成田エクスプレス",
-        "国内線・国際線乗継"
+        "国内線・国際線乗継",
+        "京成線"
       ],
       "lat": 35.772,
       "lon": 140.392
@@ -2951,7 +2971,8 @@
       "region": "近畿",
       "operator": "空港",
       "lines": [
-        "観光・交通アクセス"
+        "観光・交通アクセス",
+        "南海空港線"
       ],
       "lat": 34.434,
       "lon": 135.244
@@ -3597,7 +3618,8 @@
         "京浜東北線",
         "常磐線",
         "東北本線",
-        "上野東京ライン"
+        "上野東京ライン",
+        "東京メトロ日比谷線"
       ],
       "lat": 35.7138,
       "lon": 139.7773
@@ -3999,7 +4021,8 @@
         "東海道線",
         "京浜東北線",
         "南武線",
-        "上野東京ライン"
+        "上野東京ライン",
+        "京急本線"
       ],
       "lat": 35.5313,
       "lon": 139.6972
@@ -4966,7 +4989,8 @@
       "operator": "JR東海・養老鉄道",
       "lines": [
         "東海道本線",
-        "養老鉄道"
+        "養老鉄道",
+        "養老鉄道養老線"
       ],
       "lat": 35.366,
       "lon": 136.617,
@@ -5682,7 +5706,8 @@
       "region": "東海",
       "operator": "JR東海",
       "lines": [
-        "中央本線（中央西線）"
+        "中央本線（中央西線）",
+        "愛知環状鉄道線"
       ],
       "lat": 35.26434,
       "lon": 137.043766,
@@ -5849,7 +5874,8 @@
       "region": "近畿",
       "operator": "JR西日本",
       "lines": [
-        "JR山陽本線(姫路～岡山)"
+        "JR山陽本線(姫路～岡山)",
+        "智頭急行智頭線"
       ],
       "lat": 34.865845,
       "lon": 134.354081,
@@ -6778,7 +6804,8 @@
       "operator": "JR西日本",
       "lines": [
         "JR和歌山線",
-        "南海高野線(りんかんサンライン)"
+        "南海高野線(りんかんサンライン)",
+        "南海高野線"
       ],
       "lat": 34.318158,
       "lon": 135.614767,
@@ -6871,7 +6898,8 @@
       "operator": "鉄道事業者",
       "lines": [
         "南海高野線(りんかんサンライン)",
-        "南海高野山ケーブル"
+        "南海高野山ケーブル",
+        "南海高野線"
       ],
       "lat": 34.23435,
       "lon": 135.582078,
@@ -6984,7 +7012,8 @@
       "operator": "JR東海",
       "lines": [
         "JR東海道本線(浜松～岐阜)",
-        "愛知環状鉄道"
+        "愛知環状鉄道",
+        "愛知環状鉄道線"
       ],
       "lat": 34.925417,
       "lon": 137.157243,
@@ -7950,7 +7979,8 @@
       "lines": [
         "JR姫新線(姫路～佐用)",
         "JR姫新線(佐用～新見)",
-        "智頭急行"
+        "智頭急行",
+        "智頭急行智頭線"
       ],
       "lat": 35.003579,
       "lon": 134.356538,
@@ -8180,7 +8210,8 @@
       "operator": "西日本鉄道・福岡市地下鉄",
       "lines": [
         "西鉄天神大牟田線",
-        "福岡市地下鉄空港線・七隈線"
+        "福岡市地下鉄空港線・七隈線",
+        "福岡市地下鉄七隈線"
       ],
       "lat": 33.5902,
       "lon": 130.3995
@@ -8195,7 +8226,8 @@
       "operator": "JR九州・筑豊電気鉄道",
       "lines": [
         "鹿児島本線",
-        "筑豊電気鉄道"
+        "筑豊電気鉄道",
+        "筑豊電気鉄道線"
       ],
       "lat": 33.866,
       "lon": 130.766
@@ -8227,7 +8259,8 @@
       "lines": [
         "筑豊本線",
         "福北ゆたか線",
-        "平成筑豊鉄道伊田線"
+        "平成筑豊鉄道伊田線",
+        "筑豊電気鉄道線"
       ],
       "lat": 33.747,
       "lon": 130.729
@@ -8319,7 +8352,9 @@
         "南海本線",
         "南海高野線",
         "大阪メトロ御堂筋線・四つ橋線・千日前線",
-        "近鉄奈良線"
+        "近鉄奈良線",
+        "南海空港線",
+        "阪神なんば線"
       ],
       "lat": 34.666,
       "lon": 135.501
@@ -11783,7 +11818,7 @@
         "naha-kencho-sta"
       ],
       "speedClass": "trunk",
-      "operatorType": "jr",
+      "operatorType": "private",
       "fareMultiplier": 1,
       "speedFactor": 1
     },
@@ -11985,9 +12020,10 @@
     },
     {
       "id": "ginza-line-east",
-      "name": "東京メトロ銀座線（東部）",
+      "name": "東京メトロ銀座線（主要駅）",
       "type": "rail",
       "stops": [
+        "shibuya-sta",
         "ueno-sta",
         "asakusa-sta"
       ],
@@ -12537,6 +12573,7 @@
       "name": "南海高野線",
       "type": "rail",
       "stops": [
+        "namba-sta",
         "rail-1163617",
         "rail-3200742"
       ],
@@ -13015,7 +13052,7 @@
         "tennoji-sta"
       ],
       "speedClass": "trunk",
-      "operatorType": "jr",
+      "operatorType": "private",
       "fareMultiplier": 1,
       "speedFactor": 1
     },
@@ -15053,6 +15090,271 @@
       "speedClass": "local",
       "operatorType": "private",
       "fareMultiplier": 0.88,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "tokyu-toyoko-line",
+      "name": "東急東横線",
+      "type": "rail",
+      "stops": [
+        "shibuya-sta",
+        "yokohama-sta"
+      ],
+      "speedClass": "urban",
+      "operatorType": "private",
+      "fareMultiplier": 0.9,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "odakyu-odawara-line",
+      "name": "小田急小田原線",
+      "type": "rail",
+      "stops": [
+        "shinjuku-sta",
+        "machida-sta",
+        "odawara-sta"
+      ],
+      "speedClass": "urban",
+      "operatorType": "private",
+      "fareMultiplier": 0.9,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "keio-sagamihara-line",
+      "name": "京王相模原線",
+      "type": "rail",
+      "stops": [
+        "shinjuku-sta",
+        "hashimoto-kanagawa-sta"
+      ],
+      "speedClass": "urban",
+      "operatorType": "private",
+      "fareMultiplier": 0.9,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "keikyu-main-line",
+      "name": "京急本線（品川～横浜）",
+      "type": "rail",
+      "stops": [
+        "shinagawa-sta",
+        "kawasaki-sta",
+        "yokohama-sta"
+      ],
+      "speedClass": "urban",
+      "operatorType": "private",
+      "fareMultiplier": 0.9,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "tobu-tojo-line",
+      "name": "東武東上線",
+      "type": "rail",
+      "stops": [
+        "ikebukuro-sta",
+        "kawagoe-sta"
+      ],
+      "speedClass": "urban",
+      "operatorType": "private",
+      "fareMultiplier": 0.9,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "keisei-narita-line",
+      "name": "京成線（成田～成田空港）",
+      "type": "rail",
+      "stops": [
+        "narita-sta",
+        "narita-airport"
+      ],
+      "speedClass": "urban",
+      "operatorType": "private",
+      "fareMultiplier": 0.9,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "meitetsu-airport-line",
+      "name": "名鉄空港線・常滑線（名古屋～中部国際空港）",
+      "type": "rail",
+      "stops": [
+        "nagoya-sta",
+        "chubu-airport"
+      ],
+      "speedClass": "urban",
+      "operatorType": "private",
+      "fareMultiplier": 0.9,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "aichi-loop-line",
+      "name": "愛知環状鉄道線",
+      "type": "rail",
+      "stops": [
+        "rail-1150219",
+        "rail-1141110"
+      ],
+      "speedClass": "urban",
+      "operatorType": "third-sector",
+      "fareMultiplier": 0.9,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "nankai-main-line",
+      "name": "南海本線・空港線",
+      "type": "rail",
+      "stops": [
+        "namba-sta",
+        "kansai-airport"
+      ],
+      "speedClass": "urban",
+      "operatorType": "private",
+      "fareMultiplier": 0.9,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "hanshin-namba-kobe-line",
+      "name": "阪神なんば線・本線",
+      "type": "rail",
+      "stops": [
+        "namba-sta",
+        "kobe-sta"
+      ],
+      "speedClass": "urban",
+      "operatorType": "private",
+      "fareMultiplier": 0.9,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "hankyu-kobe-line",
+      "name": "阪急神戸線",
+      "type": "rail",
+      "stops": [
+        "osaka-sta",
+        "kobe-sta"
+      ],
+      "speedClass": "urban",
+      "operatorType": "private",
+      "fareMultiplier": 0.9,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "fukuoka-subway-nanakuma",
+      "name": "福岡市地下鉄七隈線",
+      "type": "rail",
+      "stops": [
+        "tenjin-sta",
+        "hakata-sta"
+      ],
+      "speedClass": "urban",
+      "operatorType": "private",
+      "fareMultiplier": 0.9,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "tokyo-metro-hibiya",
+      "name": "東京メトロ日比谷線（北千住～上野）",
+      "type": "rail",
+      "stops": [
+        "kitasenju-sta",
+        "ueno-sta"
+      ],
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.9,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "tobu-sano-line",
+      "name": "東武佐野線",
+      "type": "rail",
+      "stops": [
+        "tatebayashi-sta",
+        "sano-sta"
+      ],
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.9,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "kintetsu-nagoya-line",
+      "name": "近鉄名古屋線（名古屋～津）",
+      "type": "rail",
+      "stops": [
+        "nagoya-sta",
+        "rail-1150808",
+        "tsu-sta"
+      ],
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.9,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "kintetsu-yamada-line-mie",
+      "name": "近鉄山田線",
+      "type": "rail",
+      "stops": [
+        "tsu-sta",
+        "rail-1151008",
+        "ise-sta"
+      ],
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.9,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "kintetsu-toba-line",
+      "name": "近鉄鳥羽線・志摩線（伊勢市～鳥羽）",
+      "type": "rail",
+      "stops": [
+        "ise-sta",
+        "rail-1151211"
+      ],
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.9,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "yoro-railway-line",
+      "name": "養老鉄道養老線",
+      "type": "rail",
+      "stops": [
+        "ogaki-sta",
+        "rail-1150808"
+      ],
+      "speedClass": "trunk",
+      "operatorType": "third-sector",
+      "fareMultiplier": 0.9,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "chizu-express-line",
+      "name": "智頭急行智頭線",
+      "type": "rail",
+      "stops": [
+        "rail-1160909",
+        "rail-1163312",
+        "chizu-sta"
+      ],
+      "speedClass": "trunk",
+      "operatorType": "third-sector",
+      "fareMultiplier": 0.9,
+      "speedFactor": 0.9
+    },
+    {
+      "id": "chikuho-electric-line",
+      "name": "筑豊電気鉄道線",
+      "type": "rail",
+      "stops": [
+        "kurosaki-sta",
+        "nogata-sta"
+      ],
+      "speedClass": "trunk",
+      "operatorType": "private",
+      "fareMultiplier": 0.9,
       "speedFactor": 0.9
     }
   ],

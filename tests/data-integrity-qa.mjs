@@ -716,6 +716,60 @@ if (!appScript.includes("renderThemeStampGlyph(def.id)")) errors.push("テーマ
 if (!appScript.includes("renderThemeStampGlyph(notice.id)")) errors.push("スタンプ獲得演出がSVGアイコンを使用していません");
 if (!appScript.includes("if(demoGame.themeStampNotices?.length)renderStationScreen()")) errors.push("連続して獲得したスタンプ演出を順番に再生できません");
 
+
+const nationwidePrivateRailExpectations = {
+  "tokyu-toyoko-line": ["shibuya-sta","yokohama-sta"],
+  "odakyu-odawara-line": ["shinjuku-sta","machida-sta","odawara-sta"],
+  "keio-sagamihara-line": ["shinjuku-sta","hashimoto-kanagawa-sta"],
+  "keikyu-main-line": ["shinagawa-sta","kawasaki-sta","yokohama-sta"],
+  "tobu-tojo-line": ["ikebukuro-sta","kawagoe-sta"],
+  "keisei-narita-line": ["narita-sta","narita-airport"],
+  "meitetsu-airport-line": ["nagoya-sta","chubu-airport"],
+  "aichi-loop-line": ["rail-1150219","rail-1141110"],
+  "nankai-main-line": ["namba-sta","kansai-airport"],
+  "hanshin-namba-kobe-line": ["namba-sta","kobe-sta"],
+  "hankyu-kobe-line": ["osaka-sta","kobe-sta"],
+  "fukuoka-subway-nanakuma": ["tenjin-sta","hakata-sta"]
+};
+const nationalPrivateRouteMap = new Map(nodesData.routes.map(route => [route.id, route]));
+for (const [routeId, stops] of Object.entries(nationwidePrivateRailExpectations)) {
+  const route = nationalPrivateRouteMap.get(routeId);
+  if (!route || JSON.stringify(route.stops) !== JSON.stringify(stops)) errors.push("全国主要私鉄の接続が不足または順序不正です: " + routeId);
+  if (route && route.operatorType !== (routeId === "aichi-loop-line" ? "third-sector" : "private")) errors.push("私鉄・第三セクター・地下鉄の事業者種別が不正です: " + routeId);
+  for (const direction of ["out","back"]) {
+    const schedule = servicesData.routeSchedules[routeId + "_" + direction];
+    const service = servicesData.services.find(item => item.routeId === routeId && item.direction === direction);
+    if (!schedule?.serviceIds?.length || !service) errors.push("全国主要私鉄の上下運行設定がありません: " + routeId + "_" + direction);
+    else if (JSON.stringify(service.stops) !== JSON.stringify(direction === "back" ? [...stops].reverse() : stops)) errors.push("全国主要私鉄の運行停車駅が路線と一致しません: " + routeId + "_" + direction);
+  }
+}
+const ginzaLine = nationalPrivateRouteMap.get("ginza-line-east");
+if (!ginzaLine || JSON.stringify(ginzaLine.stops) !== JSON.stringify(["shibuya-sta","ueno-sta","asakusa-sta"])) errors.push("東京メトロ銀座線の主要駅接続が不正です");
+const koyaLine = nationalPrivateRouteMap.get("wakayama-koya-line");
+if (!koyaLine || JSON.stringify(koyaLine.stops) !== JSON.stringify(["namba-sta","rail-1163617","rail-3200742"])) errors.push("南海高野線の大阪側接続が不足しています");
+if (nodesData.nodes.length > 600) errors.push("全国私鉄接続の追加で拠点数上限600を超えています");
+
+const nationwideRegionalPrivateRailExpectations = {
+  "tokyo-metro-hibiya": ["kitasenju-sta","ueno-sta"],
+  "tobu-sano-line": ["tatebayashi-sta","sano-sta"],
+  "kintetsu-nagoya-line": ["nagoya-sta","rail-1150808","tsu-sta"],
+  "kintetsu-yamada-line-mie": ["tsu-sta","rail-1151008","ise-sta"],
+  "kintetsu-toba-line": ["ise-sta","rail-1151211"],
+  "yoro-railway-line": ["ogaki-sta","rail-1150808"],
+  "chizu-express-line": ["rail-1160909","rail-1163312","chizu-sta"],
+  "chikuho-electric-line": ["kurosaki-sta","nogata-sta"],
+};
+for (const [routeId, stops] of Object.entries(nationwideRegionalPrivateRailExpectations)) {
+  const route = nationalPrivateRouteMap.get(routeId);
+  if (!route || JSON.stringify(route.stops) !== JSON.stringify(stops)) errors.push("地方都市圏の私鉄・第三セクター接続が不正です: " + routeId);
+  for (const direction of ["out","back"]) {
+    const schedule = servicesData.routeSchedules[routeId + "_" + direction];
+    const service = servicesData.services.find(item => item.routeId === routeId && item.direction === direction);
+    if (!schedule?.serviceIds?.length || !service) errors.push("地方都市圏の私鉄・第三セクター運行設定がありません: " + routeId + "_" + direction);
+    else if (JSON.stringify(service.stops) !== JSON.stringify(direction === "back" ? [...stops].reverse() : stops)) errors.push("地方都市圏の私鉄・第三セクター停車駅順が不正です: " + routeId + "_" + direction);
+  }
+}
+
 if (errors.length) {
   console.error("検出した問題 (" + errors.length + "件):");
   for (const error of errors) console.error("- " + error);
