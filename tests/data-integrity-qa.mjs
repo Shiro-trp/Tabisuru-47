@@ -67,7 +67,7 @@ for (const group of placesData.places) {
   }
 }
 const normalizeFacilityName = value => String(value || "").normalize("NFKC").toLowerCase()
-  .replace(/[・･\\s　「」『』（）()［］\\[\\]【】]/g, "")
+  .replace(/[・･\s　「」『』（）()［］\[\]【】]/g, "")
   .replace(/[‐‑‒–—―ー]/g, "");
 const canonicalFacilityName = value => {
   const name = normalizeFacilityName(value);
