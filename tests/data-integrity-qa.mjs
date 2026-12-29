@@ -658,6 +658,36 @@ if (!serviceWorkerScript.includes("Promise.allSettled(APP_SHELL.map(path => cach
 if (!serviceWorkerScript.includes('caches.match(request, { ignoreSearch: true }).then(cached => cached || response)')) errors.push("HTTPエラー時にキャッシュ済みアプリ資産へフォールバックしません");
 if (!indexHtml.includes("script.js?v=20261229-weather-consistency1") || !indexHtml.includes("style.css?v=20261229-weather-consistency1")) errors.push("アプリ本体のキャッシュバスターが更新されていません");
 
+const naraRouteExpectations = {
+  "nara-kintetsu-nara-line": ["namba-sta","loop-tsuruhashi","ikoma-sta","rail-3100201","kintetsu-nara-sta"],
+  "nara-kintetsu-kyoto-line": ["kyoto-sta","rail-3100201"],
+  "nara-kintetsu-keihanna-line": ["ikoma-sta","gakken-nara-tomigaoka-sta"],
+  "nara-kintetsu-ikoma-line": ["ikoma-sta","rail-1160708"],
+  "nara-kintetsu-osaka-line": ["loop-tsuruhashi","goido-sta","yamatotakada-sta","yamatoyagi-sta","rail-1163710","haibara-sta"],
+  "nara-kintetsu-minamiosaka-line": ["tennoji-sta","furuichi-sta","shakudo-sta","rail-3100217"],
+  "nara-kintetsu-tenri-line": ["hirahata-sta","rail-1163705"],
+  "nara-kintetsu-gose-line": ["shakudo-sta","gose-sta"],
+  "nara-kintetsu-tawaramoto-line": ["rail-1160708","nishi-tawaramoto-sta"]
+};
+if (nodesData.nodes.length > 600) errors.push("奈良県の路線追加で拠点数上限600を超えています");
+const routeById = new Map(nodesData.routes.map(route => [route.id, route]));
+for (const [routeId, expectedStops] of Object.entries(naraRouteExpectations)) {
+  const route = routeById.get(routeId);
+  if (!route || JSON.stringify(route.stops) !== JSON.stringify(expectedStops)) errors.push("奈良県の近鉄路線接続が不足または順序不正です: " + routeId);
+  for (const direction of ["out","back"]) {
+    const schedule = servicesData.routeSchedules[routeId + "_" + direction];
+    if (!schedule || !schedule.serviceIds?.length) errors.push("奈良県の近鉄路線に運行設定がありません: " + routeId + "_" + direction);
+  }
+}
+for (const routeId of ["nara-sakurai-line","nara-wakayama-line","nara-yoshino-line","nara-kashihara-line"]) {
+  const route = routeById.get(routeId);
+  if (!route || route.stops.some(id => !activeNodeIds.has(id))) errors.push("奈良県の既存路線に未登録拠点があります: " + routeId);
+}
+const naraTransferNodes = ["rail-3100201","ikoma-sta","rail-3100217","rail-1160708","rail-1163705","rail-1163710"];
+for (const id of naraTransferNodes) {
+  if (!activeNodeIds.has(id)) errors.push("奈良県の主要乗換拠点が欠落しています: " + id);
+}
+
 if (errors.length) {
   console.error("検出した問題 (" + errors.length + "件):");
   for (const error of errors) console.error("- " + error);
