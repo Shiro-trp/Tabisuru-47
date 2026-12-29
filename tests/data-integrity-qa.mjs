@@ -56,6 +56,19 @@ const zeroAttractionHubs = nodesData.nodes.filter(node =>
 );
 if (zeroAttractionHubs.length) errors.push("観光地0件の拠点があります: " + zeroAttractionHubs.map(node => node.id).join(", "));
 if (placesData.places.length !== nodesData.nodes.length) errors.push("交通拠点と施設データ拠点の件数が一致しません");
+const placeGroupNodeIds = placesData.places.map(group => group.nodeId);
+if (new Set(placeGroupNodeIds).size !== placeGroupNodeIds.length) errors.push("施設データの拠点IDが重複しています");
+for (const group of placesData.places) {
+  if (!activeNodeIds.has(group.nodeId)) errors.push("施設データに存在しない拠点IDがあります: " + group.nodeId);
+  const ids = (group.attractions || []).map(place => place.id);
+  if (new Set(ids).size !== ids.length) errors.push("同一拠点内で観光地IDが重複しています: " + group.nodeId);
+  for (const place of group.attractions || []) {
+    if (place.missionEligible && place.category === "観光地" && !String(place.name || "").trim()) errors.push("目的地候補の観光地名が未設定です: " + group.nodeId);
+  }
+}
+if (!appScript.includes("return attractions.concat(souvenirShops,restaurants,localFood,fallbackRestaurant,lodging,onsenLodging,fallbackLodging);")) errors.push("拠点画面で登録済み観光地を全件表示する処理がありません");
+if (appScript.includes("return souvenirShops.concat(attractions,restaurants,localFood,fallbackRestaurant,lodging,onsenLodging,fallbackLodging).slice(0,24)")) errors.push("拠点画面の表示件数制限で目的地観光地が隠れる可能性があります");
+if (!scoreAttackScript.includes('place.category==="観光地"&&place.missionEligible')) errors.push("スコアアタックの目的地が観光地カテゴリに限定されていません");
 if (!appScript.includes('const isOnsen=place=>!isSkiArea(place)&&/温泉/.test(String(place.name||""))&&!/温泉公園/.test(String(place.name||""));')) errors.push("温泉街・温泉郷を温泉宿泊候補に含める判定がありません");
 if (!appScript.includes('isOnsen:isOnsenLodging')) errors.push("既存の温泉宿泊施設が温泉施設として判定されません");
 if (!appScript.includes('currentMinute<6*60||currentMinute+60>18*60')) errors.push("日帰り温泉の営業時間が06:00〜18:00ではありません");
