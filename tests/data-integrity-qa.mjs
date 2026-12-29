@@ -627,6 +627,13 @@ const disruptionCardCss = fs.readFileSync(new URL("../style.css", import.meta.ur
 if (!disruptionCardCss.includes(".national-disruption-main strong{flex:1 1 auto;min-width:0;display:-webkit-box")) errors.push("運休・遅延カードの長い路線名が2行に制限されていません");
 if (!disruptionCardCss.includes("-webkit-line-clamp:2")) errors.push("運休・遅延カードの路線名行数制限がありません");
 
+if (!appScript.includes("const hasLocalDisruptions=getTransportDisruptionsForNode(currentNode).length>0")) errors.push("現在地に影響する運行情報の判定がありません");
+if (!appScript.includes("hasLocalDisruptions?'game-action-card-alert':''")) errors.push("現在地に影響する場合の全国運行情報ボタン強調がありません");
+if (appScript.includes("renderTransportDisruptionNotice(getCurrentNode(),true)")) errors.push("拠点画面に大きな運行情報カードが残っています");
+const hubMenuCss = fs.readFileSync(new URL("../style.css", import.meta.url), "utf8");
+if (!hubMenuCss.includes(".game-action-card-alert{border:2px solid #b7443f")) errors.push("現在地に影響する運行情報ボタンの赤色強調がありません");
+if (!hubMenuCss.includes("white-space:nowrap!important;font-size:8px!important")) errors.push("目的地カードの拠点名が1行に収まる設定がありません");
+
 if (errors.length) {
   console.error("検出した問題 (" + errors.length + "件):");
   for (const error of errors) console.error("- " + error);
