@@ -7278,6 +7278,18 @@
       "asset": "assets/backgrounds/base-scenes/mountain.svg",
       "renderMode": "illustrated-base-scene-svg",
       "status": "registered-base-scene-svg"
+    },
+    {
+      "nodeId": "kitakata-sta",
+      "hubName": "喜多方駅",
+      "region": "東北",
+      "hubType": "station",
+      "artFamily": "rural-station-landscape",
+      "urbanScale": "medium",
+      "terrain": "mountain-valley-or-basin",
+      "asset": "assets/backgrounds/base-scenes/rural.svg",
+      "renderMode": "illustrated-base-scene-svg",
+      "status": "registered-base-scene-svg"
     }
   ],
   "generationPolicy": {
