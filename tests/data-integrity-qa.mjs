@@ -94,7 +94,7 @@ for (const [category, label] of [["attractions", "観光地"], ["restaurants", "
     }
   }
 }
-if (!appScript.includes("return attractions.concat(souvenirShops,restaurants,localFood,fallbackRestaurant,lodging,onsenLodging,fallbackLodging);")) errors.push("拠点画面で登録済み観光地を全件表示する処理がありません");
+if (!appScript.includes("return attractions.concat(souvenirShops,convenienceStores,restaurants,localFood,fallbackRestaurant,lodging,onsenLodging,fallbackLodging);")) errors.push("拠点画面で登録済み観光地を全件表示する処理がありません");
 if (!appScript.includes('if(state.mode==="flag"||state.mode==="score")await placesDataReady;')) errors.push("スコアアタック開始前に観光地データの読み込み完了を待機していません");
 if (appScript.includes("return souvenirShops.concat(attractions,restaurants,localFood,fallbackRestaurant,lodging,onsenLodging,fallbackLodging).slice(0,24)")) errors.push("拠点画面の表示件数制限で目的地観光地が隠れる可能性があります");
 if (!appScript.includes("function isTownVisibleAttraction(place)")) errors.push("目的地として選べる観光地と街歩き画面の表示判定が共通化されていません");
@@ -109,13 +109,13 @@ if (hiddenOnsenDestinationCandidates.length && (!appScript.includes("const isOns
 if (!appScript.includes('const isOnsen=place=>!isSkiArea(place)&&/温泉/.test(String(place.name||""))&&!/温泉公園/.test(String(place.name||""));')) errors.push("温泉街・温泉郷を温泉宿泊候補に含める判定がありません");
 if (!appScript.includes('isOnsen:isOnsenLodging')) errors.push("既存の温泉宿泊施設が温泉施設として判定されません");
 if (!appScript.includes('currentMinute<6*60||currentMinute+60>18*60')) errors.push("日帰り温泉の営業時間が06:00〜18:00ではありません");
-if (!appScript.includes('Math.min(200,Math.max(100,before)+20)')) errors.push("日帰り温泉の体力回復量・上限が正しくありません");
+if (!appScript.includes('Math.min(200,before+20)')) errors.push("日帰り温泉の体力回復量・上限が正しくありません");
 if (!appScript.includes('日帰り温泉を利用する（60分・体力+20）')) errors.push("日帰り温泉の利用項目がありません");
-if (!appScript.includes('function getStaminaMax(){return Math.max(100,Number(demoGame.stamina)||0);}')) errors.push("体力上限が現在値に連動せず固定拡張される可能性があります");
-if (!appScript.includes('function getFullnessMax(){return Math.max(10,Number(demoGame.fullness)||0);}')) errors.push("満腹度上限が現在値に連動せず固定拡張される可能性があります");
+if (!appScript.includes('function getStaminaMax(){return Math.max(100,Number(demoGame.staminaMax)||100,Number(demoGame.stamina)||0);}')) errors.push("体力上限が拡張状態に連動していません");
+if (!appScript.includes('function getFullnessMax(){return Math.max(10,Number(demoGame.fullnessMax)||10,Number(demoGame.fullness)||0);}')) errors.push("満腹度上限が拡張状態に連動していません");
 if (!appScript.includes('const staminaCap=recovery.premium?200:Math.max(100,before)')) errors.push("一般宿泊と特別宿泊の体力回復上限が分離されていません");
 if (!appScript.includes('const fullnessCap=recovery.premium?20:Math.max(10,fullnessBefore)')) errors.push("一般宿泊と特別宿泊の満腹度回復上限が分離されていません");
-if (!appScript.includes('Number(item.cost)>=2600?20:Math.max(10,before)')) errors.push("高級料理の満腹度回復上限が正しくありません");
+if (!appScript.includes('const mealCap=premiumMeal?20:Math.max(10,demoGame.fullness);') || !appScript.includes('if(premiumMeal)demoGame.fullnessMax=20;')) errors.push("高級料理で満腹度上限20が解放されません");
 if (appScript.includes('if(isTrainServiceClosedToday(current,getTimetableServices())){renderGameFrame("タクシー"')) errors.push("タクシーに鉄道の運行時間制限が残っています");
 if (!appScript.includes('demoGame.stamina=Math.min(Math.max(100,before),demoGame.stamina+option.recovery)')) errors.push("通常休憩の体力回復上限が100を超えないよう制御されていません");
 
@@ -248,6 +248,29 @@ for (const id of curatedKoshinetsuDescriptionIds) {
   }
 }
 
+
+const convenienceStoreGroups = placesData.places.filter(group => Array.isArray(group.convenienceStores) && group.convenienceStores.length);
+const eligibleConvenienceGroups = placesData.places.filter(group =>
+  group.areaType === "urban" || group.areaType === "regional" ||
+  ["akabane-sta","higashi-kanagawa-sta","shin-yokohama-sta","machida-sta","hashimoto-kanagawa-sta","shin-fuji-sta","shin-omura-sta","karatsu-sta"].includes(group.nodeId)
+);
+if (convenienceStoreGroups.length !== eligibleConvenienceGroups.length) errors.push("都市部・主要地域拠点の24時間コンビニ配置が不足または過剰です");
+for (const group of convenienceStoreGroups) {
+  for (const store of group.convenienceStores) {
+    if (store.facilityType !== "convenience-store" || store.openingTime !== "00:00" ||
+        store.closingTime !== "24:00" || store.openingHours !== "24時間営業" ||
+        (store.closedWeekdays || []).length) errors.push("コンビニの24時間営業設定が不正です: " + group.nodeId);
+  }
+}
+if (placesData.places.some(group => group.areaType === "rural" && (group.convenienceStores || []).length)) errors.push("田舎拠点にコンビニが配置されています");
+if (!appScript.includes('place.category==="コンビニ"||place.category==="お土産ショップ")?getPlaceOpeningStatus(place):null')) errors.push("コンビニの営業時間判定が拠点画面に反映されていません");
+if (!appScript.includes('function renderConvenienceStore(place)') ||
+    !appScript.includes('fullness:2}') || !appScript.includes('fullness:4}') || !appScript.includes('fullness:7}') ||
+    !appScript.includes('function isPremiumMeal(place,item)') ||
+    !appScript.includes('demoGame.staminaMax=200;demoGame.fullnessMax=20;')) {
+  errors.push("コンビニ購入またはプレミアム施設の回復上限処理が不足しています");
+}
+
 const weekdayFields = ["closedWeekdays", "weeklyClosedDays"];
 
 
@@ -259,7 +282,7 @@ const validNodeIds = new Set(nodesData.nodes.map(node => node.id));
 for (const route of nodesData.routes) for (const stopId of route.stops || []) if (!validNodeIds.has(stopId)) errors.push("路線に存在しない拠点ID: " + route.id + " / " + stopId);
 for (const service of servicesData.services) for (const stopId of service.stops || []) if (!validNodeIds.has(stopId)) errors.push("運行サービスに存在しない拠点ID: " + service.id + " / " + stopId);
 if (!appScript.includes("const operatingDate=afterMidnightOfOvernight?new Date(arrivalDate.getTime()-86400000):arrivalDate;")) errors.push("深夜営業店の定休日判定が営業日の曜日に連動していません");
-if (!appScript.includes('place.category==="飲食店"||place.category==="お土産ショップ")?getPlaceOpeningStatus(place):null')) errors.push("飲食店・土産店の営業時間判定が拠点画面に反映されていません");
+if (!appScript.includes('place.category==="飲食店"||place.category==="コンビニ"||place.category==="お土産ショップ")?getPlaceOpeningStatus(place):null')) errors.push("飲食店・土産店の営業時間判定が拠点画面に反映されていません");
 if (!appScript.includes("!getMealOpeningStatus(place,item.time).available")) errors.push("食事終了時刻が閉店時刻を超えない制御がありません");
 const validSeasons = new Set(["spring", "summer", "autumn", "winter"]);
 for (const group of placesData.places) for (const place of group.attractions || []) {
@@ -898,7 +921,7 @@ if (!appScript.includes('const scheduledMinute=stop.departure-base;') || !appScr
 if (!appScript.includes('const recoveryRange=["車両故障","信号故障"].includes(cause)?60:120;') || !appScript.includes('const recoverySpan=["車両故障","信号故障"].includes(cause)?120:240;')) errors.push("鉄道トラブルの運転再開見込み時間が原因別に設定されていません");
 if (!appScript.includes('...(suspended?{temporary:true,recoveryAt:weatherRecoveryAt}:{})') || !appScript.includes('%241')) errors.push("大雨・大雪などの気象による運転見合わせに4〜8時間の再開見込みがありません");
 // 日帰り温泉の回復量は+20で統一する。
-if (!appScript.includes("Math.max(100,before)+20") || appScript.includes("Math.max(100,before)+32")) errors.push("日帰り温泉の体力回復量が+20ではありません");
+if (!appScript.includes("before+20") || appScript.includes("Math.max(100,before)+32")) errors.push("日帰り温泉の体力回復量が+20ではありません");
 
 // 長距離フェリーは航行距離が長いほど疲労倍率が低下し、他の交通機関には影響しない。
 if (!appScript.includes('const ferryDistanceRelief=serviceMode(service)==="ferry"?Math.max(.35,1/(1+Math.max(0,ferryDistanceKm-100)/450)):1;') || !appScript.includes('selectedSeat.fatigue*ferryDistanceRelief')) errors.push("長距離フェリーの疲労軽減処理がありません");

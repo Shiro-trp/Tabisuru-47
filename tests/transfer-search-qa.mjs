@@ -9,28 +9,37 @@ page.on("pageerror", error => pageErrors.push(error.message));
 try {
   await page.goto(BASE_URL, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.locator("#title-screen").waitFor({ state: "visible", timeout: 20000 });
-  await page.locator('[data-mode="free"]').click();
-  await page.locator("#start-season").selectOption("winter");
-  await page.locator("#common-next").click();
-  await page.locator("#start-location-random").waitFor({ state: "visible", timeout: 15000 });
-
+  await page.waitForFunction(() => typeof startNewTrip === "function", { timeout: 20000 });
+  await page.waitForTimeout(1000); // wait for the script's final UI event-handler registration
   const startNode = await page.evaluate(async () => {
-    const [nodes] = await Promise.all([transportNodesReady, transportServicesReady]);
-    const hasOutgoingService = node => getTimetableServicesForNode(node.id).some(service => {
-      const index = service.stops.indexOf(node.id);
-      return index >= 0 && index < service.stops.length - 1;
-    });
-    const node = nodes.find(item => ["nagaoka-sta", "niigata-sta"].includes(item.id) && hasOutgoingService(item)) ||
-      nodes.find(item => item.type === "station" && hasOutgoingService(item));
+    const [nodes] = await Promise.all([transportNodesReady, transportServicesReady, placesDataReady]);
+    const node = nodes.find(item => item.id === "nagaoka-sta") || nodes.find(item => item.type === "station");
     if (!node) throw new Error("乗換検索QA: 出発駅を選択できません");
-    chooseStartNode(node);
+    state.mode = "free";
+    state.settings = { difficulty: "easy", money: 100000, start: "manual", startNode: node, startSeason: "winter", flagType: "single", flagCount: 1, days: 5 };
+    tripInProgress = true;
+    demoGame.mode = "free";
+    demoGame.station = {
+      id: node.id, name: node.name, prefecture: node.prefecture, city: node.city || node.name,
+      region: node.region || "", type: "駅", lines: node.lines || [],
+      walkAreas: node.walkAreas || [], nearbyPlaces: node.nearbyPlaces || [], spots: node.spots || []
+    };
+    demoGame.minutes = 6 * 60;
+    demoGame.startDate = seasonStartDate("winter");
+    demoGame.money = 100000;
+    demoGame.stamina = 100;
+    demoGame.staminaMax = 100;
+    demoGame.fullness = 10;
+    demoGame.fullnessMax = 10;
+    demoGame.gameOver = false;
+    demoGame.visitedPlaces = [];
+    demoGame.travelLog = [];
+    renderStationScreen();
     return { id: node.id, name: node.name };
   });
-
-  await page.locator("#mode-next").waitFor({ state: "visible", timeout: 15000 });
-  await page.locator("#mode-next").click();
-  await page.locator("#begin-trip").click();
-  await page.locator(".station-hero").waitFor({ state: "visible", timeout: 30000 });
+  await page.locator(".station-hero").waitFor({ state: "visible", timeout: 15000 });
+  const stampClose = page.locator("#stamp-notice-close");
+  if (await stampClose.isVisible().catch(() => false)) await stampClose.click();
   await page.locator("#open-transfer-guide").click();
   await page.locator("#transfer-destination-search").waitFor({ state: "visible", timeout: 10000 });
 
