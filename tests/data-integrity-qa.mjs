@@ -616,7 +616,7 @@ if (!appScript.includes("const targetCards=targets.map")) errors.push("テーマ
 if (!appScript.includes('function showDestinationArrivalNotice(')) errors.push("目的地到着演出がありません");
 if (!appScript.includes('return {mode:"flag"')) errors.push("フラッグモードの中間目的地達成通知がありません");
 if (!scoreAttackScript.includes('return {mode:"score"')) errors.push("スコアアタックの目的地到着通知がありません");
-for (const id of ["hot-spring-tour","castle-tour","garden-tour","heritage-tour"]) {
+for (const id of ["hot-spring-tour","castle-tour","garden-tour","heritage-tour","ramen-tour","dam-tour"]) {
   if (!appScript.includes('"id":"'+id+'"')) errors.push("テーマ別スタンプラリーの定義がありません: " + id);
 }
 
