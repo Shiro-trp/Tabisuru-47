@@ -6405,7 +6405,8 @@ function getTownPlaces() {
       const rates=getLodgingRates(p);
       return {...p,weekdayCost:rates.weekdayCost,weekendCost:rates.weekendCost,cost:rates.currentCost,checkInTime:"16:00",checkOutTime:"10:00"};
     });
-    return souvenirShops.concat(attractions,restaurants,localFood,fallbackRestaurant,lodging,onsenLodging,fallbackLodging).slice(0,24);
+    // 目的地候補に選ばれた観光地を一覧件数制限で隠さない。観光地を先頭に全件表示する。
+    return attractions.concat(souvenirShops,restaurants,localFood,fallbackRestaurant,lodging,onsenLodging,fallbackLodging);
   }
   const attractions=[];
   const add=(name,access="",description="")=>{const n=String(name||"").trim();if(!n||attractions.some(p=>p.name===n))return;attractions.push({id:"visit:"+String(station.id||station.name)+":"+n,name:n,category:"観光地",icon:"landmark",description:description||(access?"周辺の観光スポット。アクセス："+access:"このエリアを散策して地域の見どころを楽しもう。"),access,cost:0,duration:45,stamina:5,score:30,isAttraction:true});};
@@ -6424,7 +6425,8 @@ function getTownPlaces() {
     description:"地域の食材や郷土料理を味わえる食事処。",
     isAttraction:false
   };
-  return attractions.concat([fallbackRestaurant],getLodgingOptionsForNode(node||station).map(p=>{const rates=getLodgingRates(p);return {...p,weekdayCost:rates.weekdayCost,weekendCost:rates.weekendCost,cost:rates.currentCost,checkInTime:"16:00",checkOutTime:"10:00"};})).slice(0,20);
+  // 登録済みの周辺スポットも件数制限で欠落させない。
+  return attractions.concat([fallbackRestaurant],getLodgingOptionsForNode(node||station).map(p=>{const rates=getLodgingRates(p);return {...p,weekdayCost:rates.weekdayCost,weekendCost:rates.weekendCost,cost:rates.currentCost,checkInTime:"16:00",checkOutTime:"10:00"};}));
 }
 
 
