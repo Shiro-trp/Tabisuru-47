@@ -31,11 +31,20 @@ try {
   await page.locator('[data-category="コンビニ"]').waitFor({ state: "visible", timeout: 10000 });
 
   const store = await page.evaluate(() => {
-    const place = getTownPlaces().find(item => item.category === "コンビニ");
+    demoGame.fullness = 4;
+    const places = getTownPlaces();
+    const index = places.findIndex(item => item.category === "コンビニ");
+    const place = places[index];
     if (!place) throw new Error("新潟駅周辺のコンビニがありません");
-    return { id: place.id, name: place.name, opening: place.openingHours };
+    return { id: place.id, name: place.name, opening: place.openingHours, index };
   });
   if (store.opening !== "24時間営業") throw new Error("コンビニが24時間営業ではありません");
+  await page.locator('[data-category="コンビニ"]').click();
+  await page.locator('[data-visit="' + store.index + '"]').click();
+  await page.locator('[data-convenience-item="0"]').waitFor({ state: "visible", timeout: 10000 });
+  await page.locator('[data-convenience-item="0"]').click();
+  const snackFullness = await page.evaluate(() => demoGame.fullness);
+  if (snackFullness !== 6) throw new Error("お菓子の回復量が+2ではありません: " + snackFullness);
 
   const purchase = async (index, initial, expected, cap) => {
     await page.evaluate(({ index, initial, cap }) => {
