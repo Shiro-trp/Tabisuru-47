@@ -601,7 +601,7 @@ if (!appScript.includes('const modeOptions=[["rail","在来線"],["shinkansen","
 if (!appScript.includes('filter(def=>rally.sheets.some(item=>item.id===def.id))')) errors.push("未取得テーマ別スタンプラリーが非表示になっていません");
 if (!appScript.includes("const THEME_STAMP_MILESTONES=[{count:3,reward:1000},{count:5,reward:3000},{count:8,reward:8000}]")) errors.push("テーマ別スタンプラリーの3・5・8か所報酬がありません");
 const stampDefsStart = appScript.indexOf("const STAMP_RALLY_DEFINITIONS=") + "const STAMP_RALLY_DEFINITIONS=".length;
-const stampDefsEnd = appScript.indexOf(";\\nconst THEME_STAMP_MILESTONES", stampDefsStart);
+const stampDefsEnd = appScript.indexOf(";\nconst THEME_STAMP_MILESTONES", stampDefsStart);
 try {
   const stampDefs = JSON.parse(appScript.slice(stampDefsStart, stampDefsEnd));
   for (const def of stampDefs) if ((def.targets || []).length < 8) errors.push("テーマ別スタンプラリーの対象候補が8地点未満です: " + def.id);
