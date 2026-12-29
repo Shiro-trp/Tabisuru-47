@@ -634,6 +634,16 @@ const hubMenuCss = fs.readFileSync(new URL("../style.css", import.meta.url), "ut
 if (!hubMenuCss.includes(".game-action-card-alert{border:2px solid #b7443f")) errors.push("現在地に影響する運行情報ボタンの赤色強調がありません");
 if (!hubMenuCss.includes("white-space:nowrap!important;font-size:8px!important")) errors.push("目的地カードの拠点名が1行に収まる設定がありません");
 
+const hubMenuPriority = ["open-national-disruptions","go-town","open-map","open-stamp-rally","open-mission","open-rest","open-pastime","call-taxi","open-souvenir-collection","open-passes"];
+const hubMenuStart = appScript.indexOf('<div class="game-action-grid"><button class="game-action-card ');
+const hubMenuEnd = appScript.indexOf("</div>');", hubMenuStart);
+const hubMenuMarkup = appScript.slice(hubMenuStart, hubMenuEnd);
+const hubMenuPositions = hubMenuPriority.map(id => hubMenuMarkup.indexOf('id="' + id + '"'));
+if (hubMenuPositions.some((position, index) => position < 0 || (index > 0 && position < hubMenuPositions[index - 1]))) errors.push("拠点メニューが利用頻度順に並んでいません");
+const hubPrimaryCss = fs.readFileSync(new URL("../style.css", import.meta.url), "utf8");
+if (!hubPrimaryCss.includes(".sub-content:has(.station-hero) > .station-primary-actions{grid-template-columns:repeat(2,minmax(0,1fr))")) errors.push("乗車ボタンと時刻表ボタンが2列で配置されていません");
+if (!hubPrimaryCss.includes("#open-transfer-guide{grid-column:1/-1")) errors.push("乗換案内ボタンの配置が定義されていません");
+
 if (errors.length) {
   console.error("検出した問題 (" + errors.length + "件):");
   for (const error of errors) console.error("- " + error);
