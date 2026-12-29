@@ -10,6 +10,7 @@ try {
   await page.goto(BASE_URL, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.locator("#title-screen").waitFor({ state: "visible", timeout: 20000 });
   await page.waitForFunction(() => typeof startNewTrip === "function", { timeout: 20000 });
+  await page.waitForTimeout(1000); // wait for the script's final UI event-handler registration
   await page.locator('[data-mode="free"]').click();
   await page.waitForTimeout(350);
   await page.locator("#start-season").selectOption("winter");
