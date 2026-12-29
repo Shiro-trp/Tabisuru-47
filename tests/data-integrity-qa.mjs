@@ -644,6 +644,20 @@ const hubPrimaryCss = fs.readFileSync(new URL("../style.css", import.meta.url), 
 if (!hubPrimaryCss.includes(".sub-content:has(.station-hero) > .station-primary-actions{grid-template-columns:repeat(2,minmax(0,1fr))")) errors.push("乗車ボタンと時刻表ボタンが2列で配置されていません");
 if (!hubPrimaryCss.includes("#open-transfer-guide{grid-column:1/-1")) errors.push("乗換案内ボタンの配置が定義されていません");
 
+const weatherStart = appScript.indexOf("function getWeatherForRegion(");
+const weatherEnd = appScript.indexOf("\\nfunction ", weatherStart + 10);
+const weatherGenerator = appScript.slice(weatherStart, weatherEnd);
+if (!weatherGenerator.includes('String(demoGame.weatherSeed)+"|"+dateKey+"|"+key+"|weather"')) errors.push("天気予報の乱数キーに拠点ID以外の地域・日付が統一されていません");
+if (weatherGenerator.includes("node?.id") || weatherGenerator.includes("localOffset")) errors.push("同一地域内で拠点ごとに天気・気温が変わる処理が残っています");
+if (!appScript.includes("let weatherForecastOffset=0,weatherRenderToken=0;")) errors.push("天気画面の描画世代管理がありません");
+if (!appScript.includes("if(renderToken!==weatherRenderToken)return;")) errors.push("古い天気画面の非同期描画を破棄する処理がありません");
+const serviceWorkerScript = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+const indexHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
+if (!serviceWorkerScript.includes('tabisuru47-shell-v512')) errors.push("Service Workerのキャッシュ世代が更新されていません");
+if (!serviceWorkerScript.includes("Promise.allSettled(APP_SHELL.map(path => cache.add(path)))")) errors.push("一部アセットのキャッシュ失敗でService Worker全体がインストール失敗する可能性があります");
+if (!serviceWorkerScript.includes('caches.match(request, { ignoreSearch: true }).then(cached => cached || response)')) errors.push("HTTPエラー時にキャッシュ済みアプリ資産へフォールバックしません");
+if (!indexHtml.includes("script.js?v=20261229-weather-consistency1") || !indexHtml.includes("style.css?v=20261229-weather-consistency1")) errors.push("アプリ本体のキャッシュバスターが更新されていません");
+
 if (errors.length) {
   console.error("検出した問題 (" + errors.length + "件):");
   for (const error of errors) console.error("- " + error);
