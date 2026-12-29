@@ -3330,9 +3330,10 @@
     {
       "id": "wakayama-koya-line-out-local",
       "routeId": "wakayama-koya-line",
-      "name": "橋本（和歌山）駅発・極楽橋駅行（普通）",
+      "name": "なんば駅発・極楽橋駅行（普通）",
       "kind": "local",
       "stops": [
+        "namba-sta",
         "rail-1163617",
         "rail-3200742"
       ],
@@ -3342,11 +3343,12 @@
     {
       "id": "wakayama-koya-line-back-local",
       "routeId": "wakayama-koya-line",
-      "name": "極楽橋駅発・橋本（和歌山）駅行（普通）",
+      "name": "極楽橋駅発・なんば駅行（普通）",
       "kind": "local",
       "stops": [
         "rail-3200742",
-        "rail-1163617"
+        "rail-1163617",
+        "namba-sta"
       ],
       "direction": "back",
       "intervalMinutes": 60
@@ -19338,34 +19340,6 @@
       "startOffsetMinutes": 10
     },
     {
-      "id": "nankai-koya-osaka-line-out-local",
-      "routeId": "nankai-koya-osaka-line",
-      "name": "なんば駅発・極楽橋駅行（普通）",
-      "kind": "local",
-      "stops": [
-        "namba-sta",
-        "rail-1163617",
-        "rail-3200742"
-      ],
-      "direction": "out",
-      "intervalMinutes": 20,
-      "startOffsetMinutes": 0
-    },
-    {
-      "id": "nankai-koya-osaka-line-back-local",
-      "routeId": "nankai-koya-osaka-line",
-      "name": "極楽橋駅発・なんば駅行（普通）",
-      "kind": "local",
-      "stops": [
-        "rail-3200742",
-        "rail-1163617",
-        "namba-sta"
-      ],
-      "direction": "back",
-      "intervalMinutes": 20,
-      "startOffsetMinutes": 10
-    },
-    {
       "id": "hanshin-namba-kobe-line-out-local",
       "routeId": "hanshin-namba-kobe-line",
       "name": "なんば駅発・三宮駅行（普通）",
@@ -27511,30 +27485,6 @@
       "baseIntervalMinutes": 15,
       "serviceIds": [
         "nankai-main-line-back-local"
-      ],
-      "serviceKinds": [
-        "local"
-      ],
-      "serviceModes": [
-        "rail"
-      ]
-    },
-    "nankai-koya-osaka-line_out": {
-      "baseIntervalMinutes": 20,
-      "serviceIds": [
-        "nankai-koya-osaka-line-out-local"
-      ],
-      "serviceKinds": [
-        "local"
-      ],
-      "serviceModes": [
-        "rail"
-      ]
-    },
-    "nankai-koya-osaka-line_back": {
-      "baseIntervalMinutes": 20,
-      "serviceIds": [
-        "nankai-koya-osaka-line-back-local"
       ],
       "serviceKinds": [
         "local"
