@@ -245,6 +245,16 @@ for (const group of placesData.places) for (const place of group.attractions || 
 for (const group of placesData.places) for (const collection of [group.lodging || [], group.restaurants || [], group.souvenirShops || []]) for (const place of collection) for (const field of weekdayFields) {
   if (place[field] !== undefined && (!Array.isArray(place[field]) || place[field].some(day => !Number.isInteger(day) || day < 0 || day > 6))) errors.push("休業曜日データが不正: " + place.name + " / " + field);
 }
+const museumPattern = /(美術館|博物館|資料館|記念館|文学館|科学館|郷土館|歴史館|展示館)/;
+const outdoorPattern = /(公園|城跡|城址|遊歩道|海岸|砂浜|海水浴|展望台|山頂|滝|湖畔|高原|自然公園|岬|砂丘|湿原|渓谷|牧場|花畑|登山道|史跡|遺跡|古墳|灯台|橋|河川敷|散策路|庭園|桜|紅葉|景勝地|景観)/;
+for (const group of placesData.places) {
+ for (const place of group.attractions || []) {
+  if (!place.openingTime || !place.closingTime || !place.openingHours) errors.push("観光施設の営業時間が未設定: " + place.name);
+  if (museumPattern.test(String(place.name || "") + " " + String(place.category || "")) && !(place.closedWeekdays || []).includes(1)) errors.push("美術館・博物館の月曜休館設定がありません: " + place.name);
+  if (outdoorPattern.test(String(place.name || "")) && !place.eventSchedule && !(place.openingTime === "00:00" && place.closingTime === "24:00")) errors.push("屋外施設が24時間設定ではありません: " + place.name);
+ }
+ for (const place of group.restaurants || []) if (!place.openingTime || !place.closingTime || !place.openingHours || !Array.isArray(place.closedWeekdays)) errors.push("飲食店の営業時間・定休日が未設定: " + place.name);
+}
 
 const unique = (values, label) => {
   const seen = new Set();
