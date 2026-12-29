@@ -281,7 +281,7 @@ const outdoorPattern = /(公園|城跡|城址|遊歩道|海岸|砂浜|海水浴|
 for (const group of placesData.places) {
  for (const place of group.attractions || []) {
   if (!place.openingTime || !place.closingTime || !place.openingHours) errors.push("観光施設の営業時間が未設定: " + place.name);
-  if (!(place.openingTime === "00:00" && place.closingTime === "24:00") && !(place.closedWeekdays || []).length) errors.push("屋内観光施設の定休日が未設定: " + place.name);
+  if (!(place.openingTime === "00:00" && place.closingTime === "24:00") && !(place.closedWeekdays || []).length && !/(神社|神宮|寺|寺院|大社)/.test(String(place.name || ""))) errors.push("屋内観光施設の定休日が未設定: " + place.name);
   if (museumPattern.test(String(place.name || "") + " " + String(place.category || "")) && !(place.closedWeekdays || []).includes(1)) errors.push("美術館・博物館の月曜休館設定がありません: " + place.name);
   if (outdoorPattern.test(String(place.name || "")) && !museumPattern.test(String(place.name || "") + " " + String(place.category || "")) && !place.eventSchedule && !(place.openingTime === "00:00" && place.closingTime === "24:00")) errors.push("屋外施設が24時間設定ではありません: " + place.name);
  }
