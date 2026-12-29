@@ -4376,7 +4376,7 @@ function getWeatherForRegion(region,dateKey=gameDateKey(),minute=demoGame.minute
  const hour=Math.floor((Number(minute)||0)/60)%24,diurnal=hour>=11&&hour<=15?2:hour>=6&&hour<=9?0:hour>=17&&hour<=20?-1:-3;
  const weatherOffset=condition==="rain"||condition==="heavyRain"?-2:condition==="snow"||condition==="heavySnow"?-4:condition==="cloudy"?-1:0;
  const warning=["heavyRain","heavySnow","strongWind"].includes(condition);
- let temperature=Math.round(base+offset+localOffset+diurnal+weatherOffset);
+ let temperature=Math.round(base+offset+diurnal+weatherOffset);
  if(prefecture==="沖縄県")temperature=Math.max(roll<100?19:20,temperature);
  return {region:key,dateKey,condition,temperature,climate,climateLabel:WEATHER_CLIMATE_LABELS[climate]||climate,warning,warningLabel:condition==="strongWind"?"強風警報":condition==="heavyRain"?"大雨警報":condition==="heavySnow"?"大雪警報":""};
 }
