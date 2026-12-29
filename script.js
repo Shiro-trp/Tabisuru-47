@@ -1655,7 +1655,7 @@ Promise.all([transportNodesReady,transportServicesReady]).then(()=>{
 let placeDataByNodeId = {};
 let dishCatalogById = {};
 const dishesDataReady = fetch("data/dishes.json?v=20261222-005").then(response=>{if(!response.ok)throw new Error("料理データを読み込めませんでした");return response.json();}).then(data=>{dishCatalogById=Object.fromEntries((data.dishes||[]).map(dish=>[dish.id,dish]));return dishCatalogById;}).catch(error=>{console.warn("料理データ:",error.message);return {};});
-const placesDataReady = fetch("data/places.json?v=20261229-hours-genre5")
+const placesDataReady = fetch("data/places.json?v=20261229-facility-dedup1")
   .then(response => {
     if (!response.ok) throw new Error("施設データを読み込めませんでした");
     return response.json();
@@ -4782,14 +4782,17 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
   const affectedSegmentKeys=regionalEvent?regionalSegments:(ordered.length?[ordered[0]]:[]);
   if(affectedSegmentKeys.length){
    const suspended=stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|weather-status")%100<(regionalEvent?35:25);
-   result={status:suspended?"suspended":"delayed",delayMinutes:suspended?0:10+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|delay")%5)*10,region:targetRegion,weather:weather.condition,cause:weather.warningLabel,routeId:routeKey,affectedSegmentKeys,disruptionScope:regionalEvent?"regional":"local",affectedRegionKey:targetRegion};
+   const weatherRecoveryAt=360+240+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|weather-recovery")%241);
+   result={status:suspended?"suspended":"delayed",delayMinutes:suspended?0:10+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|delay")%5)*10,region:targetRegion,weather:weather.condition,cause:weather.warningLabel,routeId:routeKey,affectedSegmentKeys,disruptionScope:regionalEvent?"regional":"local",affectedRegionKey:targetRegion,...(suspended?{temporary:true,recoveryAt:weatherRecoveryAt}:{})};
   }
  }else if(mode==="rail"){
   // Conventional rail incidents: railway-only causes belong exclusively to rail services.
   const roll=stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|incident")%100;
   if(roll<2.2){
-   const cause=["車両故障","信号設備点検"][stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|cause")%2];
-   result={status:"suspended",delayMinutes:0,region,weather:weather.condition,cause,routeId:routeKey,temporary:true,recoveryAt:540+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|recovery")%600)};
+   const cause=["車両故障","信号故障","人身事故","脱線"][stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|cause")%4];
+   const recoveryRange=["車両故障","信号故障"].includes(cause)?60:120;
+   const recoverySpan=["車両故障","信号故障"].includes(cause)?120:240;
+   result={status:"suspended",delayMinutes:0,region,weather:weather.condition,cause,routeId:routeKey,temporary:true,recoveryAt:360+recoveryRange+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|recovery")%(recoverySpan+1))};
   }else if(roll<6.5){
    const cause=["車両点検","人身事故","信号確認"][stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|cause")%3];
    // 人身事故は長時間の運転見合わせ・確認を伴う場合があるため、まれに90分超の大幅遅延を発生させる。
