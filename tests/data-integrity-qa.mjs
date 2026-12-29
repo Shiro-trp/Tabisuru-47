@@ -56,6 +56,20 @@ const zeroAttractionHubs = nodesData.nodes.filter(node =>
 );
 if (zeroAttractionHubs.length) errors.push("観光地0件の拠点があります: " + zeroAttractionHubs.map(node => node.id).join(", "));
 if (placesData.places.length !== nodesData.nodes.length) errors.push("交通拠点と施設データ拠点の件数が一致しません");
+const onsenGroups = placesData.places.filter(group => (group.attractions || []).some(place =>
+  !/スキー場/.test(String(place.name || "")) && /温泉/.test(String(place.name || "")) && !/温泉公園/.test(String(place.name || ""))
+));
+for (const group of onsenGroups) {
+  const onsenAttraction = (group.attractions || []).some(place =>
+    !/スキー場/.test(String(place.name || "")) && /温泉/.test(String(place.name || "")) && !/温泉公園/.test(String(place.name || ""))
+  );
+  if (!onsenAttraction) errors.push("温泉地の宿泊候補がありません: " + group.nodeId);
+}
+if (!appScript.includes('const isOnsen=place=>!isSkiArea(place)&&/温泉/.test(String(place.name||""))&&!/温泉公園/.test(String(place.name||""));')) errors.push("温泉街・温泉郷を温泉宿泊候補に含める判定がありません");
+if (!appScript.includes('isOnsen:isOnsenLodging')) errors.push("既存の温泉宿泊施設が温泉施設として判定されません");
+if (!appScript.includes('demoGame.stamina+10')) errors.push("日帰り温泉の体力回復量が+10ではありません");
+if (!appScript.includes('日帰り温泉を利用する（60分・体力+10）')) errors.push("日帰り温泉の利用項目がありません");
+
 
 const curatedKoshinetsuDescriptionIds = [
   "attr-186udji",
