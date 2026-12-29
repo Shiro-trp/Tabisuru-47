@@ -263,6 +263,7 @@ for (const group of convenienceStoreGroups) {
   }
 }
 if (placesData.places.some(group => group.areaType === "rural" && (group.convenienceStores || []).length)) errors.push("田舎拠点にコンビニが配置されています");
+if (!appScript.includes('place.category==="コンビニ"||place.category==="お土産ショップ")?getPlaceOpeningStatus(place):null')) errors.push("コンビニの営業時間判定が拠点画面に反映されていません");
 if (!appScript.includes('function renderConvenienceStore(place)') ||
     !appScript.includes('fullness:2}') || !appScript.includes('fullness:4}') || !appScript.includes('fullness:7}') ||
     !appScript.includes('function isPremiumMeal(place,item)') ||
