@@ -18848,7 +18848,7 @@
     {
       "id": "nara-kintetsu-nara-line-out-local",
       "routeId": "nara-kintetsu-nara-line",
-      "name": "namba-sta発・kintetsu-nara-sta行（普通）",
+      "name": "なんば駅発・近鉄奈良駅行（普通）",
       "kind": "local",
       "stops": [
         "namba-sta",
@@ -18864,7 +18864,7 @@
     {
       "id": "nara-kintetsu-nara-line-back-local",
       "routeId": "nara-kintetsu-nara-line",
-      "name": "kintetsu-nara-sta発・namba-sta行（普通）",
+      "name": "近鉄奈良駅発・なんば駅行（普通）",
       "kind": "local",
       "stops": [
         "kintetsu-nara-sta",
@@ -18880,7 +18880,7 @@
     {
       "id": "nara-kintetsu-kyoto-line-out-local",
       "routeId": "nara-kintetsu-kyoto-line",
-      "name": "kyoto-sta発・rail-3100201行（普通）",
+      "name": "京都駅発・大和西大寺駅行（普通）",
       "kind": "local",
       "stops": [
         "kyoto-sta",
@@ -18893,7 +18893,7 @@
     {
       "id": "nara-kintetsu-kyoto-line-back-local",
       "routeId": "nara-kintetsu-kyoto-line",
-      "name": "rail-3100201発・kyoto-sta行（普通）",
+      "name": "大和西大寺駅発・京都駅行（普通）",
       "kind": "local",
       "stops": [
         "rail-3100201",
@@ -18906,7 +18906,7 @@
     {
       "id": "nara-kintetsu-keihanna-line-out-local",
       "routeId": "nara-kintetsu-keihanna-line",
-      "name": "ikoma-sta発・gakken-nara-tomigaoka-sta行（普通）",
+      "name": "生駒駅発・学研奈良登美ヶ丘駅行（普通）",
       "kind": "local",
       "stops": [
         "ikoma-sta",
@@ -18919,7 +18919,7 @@
     {
       "id": "nara-kintetsu-keihanna-line-back-local",
       "routeId": "nara-kintetsu-keihanna-line",
-      "name": "gakken-nara-tomigaoka-sta発・ikoma-sta行（普通）",
+      "name": "学研奈良登美ヶ丘駅発・生駒駅行（普通）",
       "kind": "local",
       "stops": [
         "gakken-nara-tomigaoka-sta",
@@ -18932,7 +18932,7 @@
     {
       "id": "nara-kintetsu-ikoma-line-out-local",
       "routeId": "nara-kintetsu-ikoma-line",
-      "name": "ikoma-sta発・rail-1160708行（普通）",
+      "name": "生駒駅発・王寺駅行（普通）",
       "kind": "local",
       "stops": [
         "ikoma-sta",
@@ -18945,7 +18945,7 @@
     {
       "id": "nara-kintetsu-ikoma-line-back-local",
       "routeId": "nara-kintetsu-ikoma-line",
-      "name": "rail-1160708発・ikoma-sta行（普通）",
+      "name": "王寺駅発・生駒駅行（普通）",
       "kind": "local",
       "stops": [
         "rail-1160708",
@@ -18958,7 +18958,7 @@
     {
       "id": "nara-kintetsu-osaka-line-out-local",
       "routeId": "nara-kintetsu-osaka-line",
-      "name": "loop-tsuruhashi発・haibara-sta行（普通）",
+      "name": "鶴橋駅発・榛原駅行（普通）",
       "kind": "local",
       "stops": [
         "loop-tsuruhashi",
@@ -18975,7 +18975,7 @@
     {
       "id": "nara-kintetsu-osaka-line-back-local",
       "routeId": "nara-kintetsu-osaka-line",
-      "name": "haibara-sta発・loop-tsuruhashi行（普通）",
+      "name": "榛原駅発・鶴橋駅行（普通）",
       "kind": "local",
       "stops": [
         "haibara-sta",
@@ -18992,7 +18992,7 @@
     {
       "id": "nara-kintetsu-minamiosaka-line-out-local",
       "routeId": "nara-kintetsu-minamiosaka-line",
-      "name": "tennoji-sta発・rail-3100217行（普通）",
+      "name": "天王寺駅発・橿原神宮前駅行（普通）",
       "kind": "local",
       "stops": [
         "tennoji-sta",
@@ -19007,7 +19007,7 @@
     {
       "id": "nara-kintetsu-minamiosaka-line-back-local",
       "routeId": "nara-kintetsu-minamiosaka-line",
-      "name": "rail-3100217発・tennoji-sta行（普通）",
+      "name": "橿原神宮前駅発・天王寺駅行（普通）",
       "kind": "local",
       "stops": [
         "rail-3100217",
@@ -19022,7 +19022,7 @@
     {
       "id": "nara-kintetsu-tenri-line-out-local",
       "routeId": "nara-kintetsu-tenri-line",
-      "name": "hirahata-sta発・rail-1163705行（普通）",
+      "name": "平端駅発・天理駅行（普通）",
       "kind": "local",
       "stops": [
         "hirahata-sta",
@@ -19035,7 +19035,7 @@
     {
       "id": "nara-kintetsu-tenri-line-back-local",
       "routeId": "nara-kintetsu-tenri-line",
-      "name": "rail-1163705発・hirahata-sta行（普通）",
+      "name": "天理駅発・平端駅行（普通）",
       "kind": "local",
       "stops": [
         "rail-1163705",
@@ -19048,7 +19048,7 @@
     {
       "id": "nara-kintetsu-gose-line-out-local",
       "routeId": "nara-kintetsu-gose-line",
-      "name": "shakudo-sta発・gose-sta行（普通）",
+      "name": "尺土駅発・近鉄御所駅行（普通）",
       "kind": "local",
       "stops": [
         "shakudo-sta",
@@ -19061,7 +19061,7 @@
     {
       "id": "nara-kintetsu-gose-line-back-local",
       "routeId": "nara-kintetsu-gose-line",
-      "name": "gose-sta発・shakudo-sta行（普通）",
+      "name": "近鉄御所駅発・尺土駅行（普通）",
       "kind": "local",
       "stops": [
         "gose-sta",
@@ -19074,7 +19074,7 @@
     {
       "id": "nara-kintetsu-tawaramoto-line-out-local",
       "routeId": "nara-kintetsu-tawaramoto-line",
-      "name": "rail-1160708発・nishi-tawaramoto-sta行（普通）",
+      "name": "王寺駅発・西田原本駅行（普通）",
       "kind": "local",
       "stops": [
         "rail-1160708",
@@ -19087,7 +19087,7 @@
     {
       "id": "nara-kintetsu-tawaramoto-line-back-local",
       "routeId": "nara-kintetsu-tawaramoto-line",
-      "name": "nishi-tawaramoto-sta発・rail-1160708行（普通）",
+      "name": "西田原本駅発・王寺駅行（普通）",
       "kind": "local",
       "stops": [
         "nishi-tawaramoto-sta",
