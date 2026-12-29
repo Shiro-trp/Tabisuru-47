@@ -4185,7 +4185,7 @@ function getPassFareAdjustment(service,fromIndex,toIndex,baseFare,surcharge=0){
     label=prefecturePassLabel(prefecturePass.prefecture);
     continue;
    }
-   if(["rail","shinkansen"].includes(type)){
+   if(["rail","shinkansen"].includes(type)&&route?.operatorType==="jr"){
     const coverageNodes=routeFrom>=0&&routeTo>=0?routeNodes:serviceStops.map(id=>transportNodes.find(node=>node.id===id)).filter(Boolean);
     const coverageStart=routeFrom>=0&&routeTo>=0?Math.min(routeFrom,routeTo)+j-1:i;
     const jrPass=passes.find(pass=>pass.type==="jr"&&isJrPassCoveredLeg(service,segmentA,segmentB,pass.company,coverageNodes,coverageStart,coverageStart+1));
