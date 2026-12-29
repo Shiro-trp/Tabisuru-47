@@ -6491,7 +6491,7 @@ function renderTownScreen() {
   const cards=places.map((place,index)=>{
     const isRacecourse=place.facilityType==="racecourse-visit";
     const isVisited=place.isAttraction&&visited.has(place.id);
-    const opening=(place.isAttraction||place.category==="飲食店"||place.category==="お土産ショップ")?getPlaceOpeningStatus(place):null;
+    const opening=(place.isAttraction||place.category==="飲食店"||place.category==="コンビニ"||place.category==="お土産ショップ")?getPlaceOpeningStatus(place):null;
     const lodging=place.category==="宿泊施設"?getLodgingRates(place):null;
     const scoreMissionTarget=place.isAttraction&&typeof isScoreMissionTargetPlace==="function"&&isScoreMissionTargetPlace(place.id);
     const hours=(place.isAttraction||place.category==="飲食店"||place.category==="コンビニ"||place.category==="お土産ショップ")?'<p class="muted place-hours">営業時間：'+escapeGameText(place.openingHours||"10:00〜20:00")+(opening.label==="訪問可能"?"":" · "+escapeGameText(opening.label))+(Array.isArray(place.closedWeekdays)&&place.closedWeekdays.length?" · 定休日："+place.closedWeekdays.map(day=>["日","月","火","水","木","金","土"][day]).join("・")+"曜":"")+'</p>':"";
