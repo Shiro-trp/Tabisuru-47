@@ -218,9 +218,9 @@
   },
   "coverageIndex": "data/backgrounds/coverage.json",
   "coverageSummary": {
-    "total": 582,
+    "total": 583,
     "byType": {
-      "station": 463,
+      "station": 464,
       "destination": 37,
       "airport": 16,
       "port": 66
@@ -228,7 +228,7 @@
     "byRegion": {
       "甲信越": 56,
       "北海道": 42,
-      "東北": 74,
+      "東北": 75,
       "関東": 82,
       "東海": 34,
       "近畿": 75,
@@ -239,7 +239,7 @@
       "北陸": 33
     },
     "byTerrain": {
-      "inland-plain-or-basin": 389,
+      "inland-plain-or-basin": 390,
       "mountain-valley-or-basin": 63,
       "island-landscape": 10,
       "airport-coastal-or-inland": 16,
@@ -256,7 +256,7 @@
       "major-city-urban-fabric": 44,
       "regional-town-or-landscape": 3,
       "regional-city-urban-fabric": 300,
-      "rural-station-landscape": 51,
+      "rural-station-landscape": 52,
       "mountain-valley-settlement": 59,
       "island-landscape": 10,
       "airport-terminal-and-runway": 16,
@@ -270,13 +270,13 @@
       "large": 44,
       "small-to-medium": 7,
       "medium": 338,
-      "small": 74,
+      "small": 75,
       "tourism-area": 37,
       "infrastructure-dominant": 16,
       "harbor-settlement": 50,
       "island-harbor": 16
     },
-    "runtimeProceduralAssignments": 582,
+    "runtimeProceduralAssignments": 583,
     "registeredIllustrationAssets": 8,
     "familyCounts": {
       "major-city-urban-fabric": 44,
