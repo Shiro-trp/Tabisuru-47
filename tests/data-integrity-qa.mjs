@@ -94,7 +94,7 @@ for (const [category, label] of [["attractions", "観光地"], ["restaurants", "
     }
   }
 }
-if (!appScript.includes("return attractions.concat(souvenirShops,restaurants,localFood,fallbackRestaurant,lodging,onsenLodging,fallbackLodging);")) errors.push("拠点画面で登録済み観光地を全件表示する処理がありません");
+if (!appScript.includes("return attractions.concat(souvenirShops,convenienceStores,restaurants,localFood,fallbackRestaurant,lodging,onsenLodging,fallbackLodging);")) errors.push("拠点画面で登録済み観光地を全件表示する処理がありません");
 if (!appScript.includes('if(state.mode==="flag"||state.mode==="score")await placesDataReady;')) errors.push("スコアアタック開始前に観光地データの読み込み完了を待機していません");
 if (appScript.includes("return souvenirShops.concat(attractions,restaurants,localFood,fallbackRestaurant,lodging,onsenLodging,fallbackLodging).slice(0,24)")) errors.push("拠点画面の表示件数制限で目的地観光地が隠れる可能性があります");
 if (!appScript.includes("function isTownVisibleAttraction(place)")) errors.push("目的地として選べる観光地と街歩き画面の表示判定が共通化されていません");
@@ -109,7 +109,7 @@ if (hiddenOnsenDestinationCandidates.length && (!appScript.includes("const isOns
 if (!appScript.includes('const isOnsen=place=>!isSkiArea(place)&&/温泉/.test(String(place.name||""))&&!/温泉公園/.test(String(place.name||""));')) errors.push("温泉街・温泉郷を温泉宿泊候補に含める判定がありません");
 if (!appScript.includes('isOnsen:isOnsenLodging')) errors.push("既存の温泉宿泊施設が温泉施設として判定されません");
 if (!appScript.includes('currentMinute<6*60||currentMinute+60>18*60')) errors.push("日帰り温泉の営業時間が06:00〜18:00ではありません");
-if (!appScript.includes('Math.min(200,Math.max(100,before)+20)')) errors.push("日帰り温泉の体力回復量・上限が正しくありません");
+if (!appScript.includes('Math.min(200,before+20)')) errors.push("日帰り温泉の体力回復量・上限が正しくありません");
 if (!appScript.includes('日帰り温泉を利用する（60分・体力+20）')) errors.push("日帰り温泉の利用項目がありません");
 if (!appScript.includes('function getStaminaMax(){return Math.max(100,Number(demoGame.staminaMax)||100,Number(demoGame.stamina)||0);}')) errors.push("体力上限が拡張状態に連動していません");
 if (!appScript.includes('function getFullnessMax(){return Math.max(10,Number(demoGame.fullnessMax)||10,Number(demoGame.fullness)||0);}')) errors.push("満腹度上限が拡張状態に連動していません");
@@ -920,7 +920,7 @@ if (!appScript.includes('const scheduledMinute=stop.departure-base;') || !appScr
 if (!appScript.includes('const recoveryRange=["車両故障","信号故障"].includes(cause)?60:120;') || !appScript.includes('const recoverySpan=["車両故障","信号故障"].includes(cause)?120:240;')) errors.push("鉄道トラブルの運転再開見込み時間が原因別に設定されていません");
 if (!appScript.includes('...(suspended?{temporary:true,recoveryAt:weatherRecoveryAt}:{})') || !appScript.includes('%241')) errors.push("大雨・大雪などの気象による運転見合わせに4〜8時間の再開見込みがありません");
 // 日帰り温泉の回復量は+20で統一する。
-if (!appScript.includes("Math.max(100,before)+20") || appScript.includes("Math.max(100,before)+32")) errors.push("日帰り温泉の体力回復量が+20ではありません");
+if (!appScript.includes("before+20") || appScript.includes("Math.max(100,before)+32")) errors.push("日帰り温泉の体力回復量が+20ではありません");
 
 // 長距離フェリーは航行距離が長いほど疲労倍率が低下し、他の交通機関には影響しない。
 if (!appScript.includes('const ferryDistanceRelief=serviceMode(service)==="ferry"?Math.max(.35,1/(1+Math.max(0,ferryDistanceKm-100)/450)):1;') || !appScript.includes('selectedSeat.fatigue*ferryDistanceRelief')) errors.push("長距離フェリーの疲労軽減処理がありません");
