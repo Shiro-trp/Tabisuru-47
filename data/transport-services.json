@@ -26454,6 +26454,30 @@
           "baseIntervalMinutes": 60
         }
       ]
+    },
+    "banetsusai-kitakata_out": {
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "banetsusai-kitakata-out"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
+    },
+    "banetsusai-kitakata_back": {
+      "baseIntervalMinutes": 120,
+      "serviceIds": [
+        "banetsusai-kitakata-back"
+      ],
+      "serviceKinds": [
+        "local"
+      ],
+      "serviceModes": [
+        "rail"
+      ]
     }
   }
 }
