@@ -731,9 +731,9 @@ const nationwidePrivateRailExpectations = {
   "hankyu-kobe-line": ["osaka-sta","kobe-sta"],
   "fukuoka-subway-nanakuma": ["tenjin-sta","hakata-sta"]
 };
-const routeMap = new Map(nodesData.routes.map(route => [route.id, route]));
+const nationalPrivateRouteMap = new Map(nodesData.routes.map(route => [route.id, route]));
 for (const [routeId, stops] of Object.entries(nationwidePrivateRailExpectations)) {
-  const route = routeMap.get(routeId);
+  const route = nationalPrivateRouteMap.get(routeId);
   if (!route || JSON.stringify(route.stops) !== JSON.stringify(stops)) errors.push("全国主要私鉄の接続が不足または順序不正です: " + routeId);
   if (route && route.operatorType !== "private") errors.push("私鉄・地下鉄の事業者種別が不正です: " + routeId);
   for (const direction of ["out","back"]) {
@@ -743,9 +743,9 @@ for (const [routeId, stops] of Object.entries(nationwidePrivateRailExpectations)
     else if (JSON.stringify(service.stops) !== JSON.stringify(direction === "back" ? [...stops].reverse() : stops)) errors.push("全国主要私鉄の運行停車駅が路線と一致しません: " + routeId + "_" + direction);
   }
 }
-const ginzaLine = routeMap.get("ginza-line-east");
+const ginzaLine = nationalPrivateRouteMap.get("ginza-line-east");
 if (!ginzaLine || JSON.stringify(ginzaLine.stops) !== JSON.stringify(["shibuya-sta","ueno-sta","asakusa-sta"])) errors.push("東京メトロ銀座線の主要駅接続が不正です");
-const koyaLine = routeMap.get("wakayama-koya-line");
+const koyaLine = nationalPrivateRouteMap.get("wakayama-koya-line");
 if (!koyaLine || JSON.stringify(koyaLine.stops) !== JSON.stringify(["namba-sta","rail-1163617","rail-3200742"])) errors.push("南海高野線の大阪側接続が不足しています");
 if (nodesData.nodes.length > 600) errors.push("全国私鉄接続の追加で拠点数上限600を超えています");
 
@@ -760,7 +760,7 @@ const nationwideRegionalPrivateRailExpectations = {
   "chikuho-electric-line": ["kurosaki-sta","nogata-sta"],
 };
 for (const [routeId, stops] of Object.entries(nationwideRegionalPrivateRailExpectations)) {
-  const route = routeMap.get(routeId);
+  const route = nationalPrivateRouteMap.get(routeId);
   if (!route || JSON.stringify(route.stops) !== JSON.stringify(stops)) errors.push("地方都市圏の私鉄・第三セクター接続が不正です: " + routeId);
   for (const direction of ["out","back"]) {
     const schedule = servicesData.routeSchedules[routeId + "_" + direction];
