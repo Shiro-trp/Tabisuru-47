@@ -4170,11 +4170,12 @@ function getPassFareAdjustment(service,fromIndex,toIndex,baseFare,surcharge=0){
    if(["rail","shinkansen"].includes(type)&&route?.operatorType==="jr"){
     const coverageNodes=routeFrom>=0&&routeTo>=0?routeNodes:serviceStops.map(id=>transportNodes.find(node=>node.id===id)).filter(Boolean);
     const coverageStart=routeFrom>=0&&routeTo>=0?Math.min(routeFrom,routeTo)+j-1:-1;
-    const jrPass=passes.find(pass=>pass.type==="jr"&&getJrPassCoverageRatio(service,pass.company,coverageNodes,coverageStart,coverageStart>=0?coverageStart+1:-1)>0);
-    if(jrPass){
-     const coverageRatio=getJrPassCoverageRatio(service,jrPass.company,coverageNodes,coverageStart,coverageStart>=0?coverageStart+1:-1);
+    const jrPasses=passes.filter(pass=>pass.type==="jr");
+    const jrCoverage=jrPasses.map(pass=>({company:pass.company,ratio:getJrPassCoverageRatio(service,pass.company,coverageNodes,coverageStart,coverageStart>=0?coverageStart+1:-1)})).filter(item=>item.ratio>0);
+    const coverageRatio=Math.min(1,jrCoverage.reduce((sum,item)=>sum+item.ratio,0));
+    if(coverageRatio>0){
      covered+=weight*coverageRatio;
-     label=jrPass.company+" JRパス";
+     label=jrCoverage.map(item=>item.company).join("・")+" JRパス";
     }
    }
   }
