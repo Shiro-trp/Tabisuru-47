@@ -543,6 +543,28 @@ const iidaRoute = routeMap.get("iida-line");
 if (!iidaRoute || iidaRoute.stops.at(-1) !== "okaya-sta") {
   errors.push("飯田線の路線終端に岡谷駅がありません");
 }
+const iidaNorthbound = servicesData.services.some(service =>
+  service.routeId === "iida-line" && service.direction === "out" &&
+  service.stops.includes("iida-sta") && service.stops.indexOf("iida-sta") < service.stops.length - 1 &&
+  service.stops.slice(service.stops.indexOf("iida-sta") + 1).includes("komagane-sta")
+);
+const iidaSouthbound = servicesData.services.some(service =>
+  service.routeId === "iida-line" && service.direction === "back" &&
+  service.stops.includes("iida-sta") && service.stops.indexOf("iida-sta") < service.stops.length - 1 &&
+  service.stops.slice(service.stops.indexOf("iida-sta") + 1).includes("tenryukyo-sta")
+);
+if (!iidaNorthbound || !iidaSouthbound) errors.push("飯田駅の岡谷方面・豊橋方面の普通列車が両方向そろっていません");
+if (JSON.stringify(iidaRoute?.directionLabels) !== JSON.stringify({ out: "上り", back: "下り" })) errors.push("飯田線の上り・下り方向ラベルが実際の方向と一致していません");
+if (!appScript.includes("function getRouteDirectionLabel") || !appScript.includes("getServiceDirectionLabel(first.service)")) errors.push("路線別の上り・下り表示設定が乗車画面に反映されていません");
+
+const hohiOut = servicesData.services.some(service => service.routeId === "hohi-line" && service.direction === "out" && service.stops.indexOf("aso-sta") >= 0 && service.stops.indexOf("rail-1192329") > service.stops.indexOf("aso-sta"));
+const hohiBack = servicesData.services.some(service => service.routeId === "hohi-line" && service.direction === "back" && service.stops.indexOf("rail-1192329") >= 0 && service.stops.indexOf("aso-sta") > service.stops.indexOf("rail-1192329"));
+if (!hohiOut || !hohiBack) errors.push("豊肥本線の阿蘇〜三重町間に上下列車がそろっていません");
+
+for (const id of ["nagasaki-line-out-local-pref-1", "nagasaki-line-back-local-pref-2", "nagasaki-line-out-local-pref-1-mirror", "nagasaki-line-back-local-pref-2-mirror"]) {
+  const service = servicesData.services.find(item => item.id === id);
+  if (!service?.stops?.includes("rail-1190512") || !service.stops.includes("rail-1190516")) errors.push("長崎本線の江北〜肥前浜間の停車駅が不足しています: " + id);
+}
 for (const id of ["limited-thunderbird-down", "limited-thunderbird-up"]) {
   const service = servicesData.services.find(item => item.id === id);
   const route = service && routeMap.get(service.routeId);
