@@ -1655,7 +1655,7 @@ Promise.all([transportNodesReady,transportServicesReady]).then(()=>{
 let placeDataByNodeId = {};
 let dishCatalogById = {};
 const dishesDataReady = fetch("data/dishes.json?v=20261222-005").then(response=>{if(!response.ok)throw new Error("料理データを読み込めませんでした");return response.json();}).then(data=>{dishCatalogById=Object.fromEntries((data.dishes||[]).map(dish=>[dish.id,dish]));return dishCatalogById;}).catch(error=>{console.warn("料理データ:",error.message);return {};});
-const placesDataReady = fetch("data/places.json?v=20261229-hours-genre1")
+const placesDataReady = fetch("data/places.json?v=20261229-hours-genre2")
   .then(response => {
     if (!response.ok) throw new Error("施設データを読み込めませんでした");
     return response.json();
@@ -6337,7 +6337,11 @@ function getPlaceOpeningStatus(place) {
   const label=place.eventSchedule?"開催日外："+(place.eventSchedule.label||"開催日のみ営業"):"季節営業期間外："+(place.seasonalOpeningLabel||"指定された季節のみ営業");
   return {available:false,label,waitMinutes:0};
  }
- const weekday=arrivalDate.getUTCDay(),holiday=getJapaneseHolidayName(arrivalDate),closedDays=place.closedWeekdays||place.weeklyClosedDays||[];
+ const defaultOpen=String(place.openingTime||"09:00"),defaultClose=String(place.closingTime||"17:00");
+ const minuteOf=value=>{const parts=String(value).split(":").map(Number);return parts[0]*60+(parts[1]||0);};
+ const afterMidnightOfOvernight=minuteOf(defaultClose)<minuteOf(defaultOpen)&&(arrivalAbsolute%1440)<minuteOf(defaultClose);
+ const operatingDate=afterMidnightOfOvernight?new Date(arrivalDate.getTime()-86400000):arrivalDate;
+ const weekday=operatingDate.getUTCDay(),holiday=getJapaneseHolidayName(operatingDate),closedDays=place.closedWeekdays||place.weeklyClosedDays||[];
  const hasHolidayHours=!!(holiday&&place.holidayHours&&typeof place.holidayHours==="object");
  if(Array.isArray(closedDays)&&closedDays.includes(weekday)&&!hasHolidayHours&&!(holiday&&place.openOnHolidays))return {available:false,label:"本日は定休日です"+(holiday?"（"+holiday+"）":""),waitMinutes:0};
  const weekly=place.weeklyOpeningHours||place.weekdayOpeningHours;
