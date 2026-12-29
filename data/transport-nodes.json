@@ -11807,7 +11807,7 @@
         "naha-kencho-sta"
       ],
       "speedClass": "trunk",
-      "operatorType": "jr",
+      "operatorType": "private",
       "fareMultiplier": 1,
       "speedFactor": 1
     },
@@ -12562,6 +12562,7 @@
       "name": "南海高野線",
       "type": "rail",
       "stops": [
+        "namba-sta",
         "rail-1163617",
         "rail-3200742"
       ],
@@ -13040,7 +13041,7 @@
         "tennoji-sta"
       ],
       "speedClass": "trunk",
-      "operatorType": "jr",
+      "operatorType": "private",
       "fareMultiplier": 1,
       "speedFactor": 1
     },
@@ -15193,20 +15194,6 @@
       "stops": [
         "namba-sta",
         "kansai-airport"
-      ],
-      "speedClass": "urban",
-      "operatorType": "private",
-      "fareMultiplier": 0.9,
-      "speedFactor": 0.9
-    },
-    {
-      "id": "nankai-koya-osaka-line",
-      "name": "南海高野線（難波～極楽橋）",
-      "type": "rail",
-      "stops": [
-        "namba-sta",
-        "rail-1163617",
-        "rail-3200742"
       ],
       "speedClass": "urban",
       "operatorType": "private",
