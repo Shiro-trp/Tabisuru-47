@@ -92,6 +92,53 @@ if (appScript.includes('if(isTrainServiceClosedToday(current,getTimetableService
 if (!appScript.includes('demoGame.stamina=Math.min(Math.max(100,before),demoGame.stamina+option.recovery)')) errors.push("通常休憩の体力回復上限が100を超えないよう制御されていません");
 
 
+
+const passesData = read("passes.json");
+const passNodeById = new Map(nodesData.nodes.map(node => [node.id, node]));
+const jrEligibleKinds = new Set(["local", "rapid", "new-rapid", "rapid-airport"]);
+if (!appScript.includes('function isJrPassEligibleService(service)') ||
+    !appScript.includes('["local","rapid","new-rapid","rapid-airport"].includes(String(service?.kind||""))')) {
+  errors.push("JRパスの対象列車種別が普通・快速系に限定されていません");
+}
+if (!appScript.includes('if(["rail","shinkansen"].includes(type)&&route?.operatorType==="jr")')) {
+  errors.push("JRパスがJR運営路線以外にも適用される可能性があります");
+}
+if (!appScript.includes('return inferred===company&&aOperators.includes(company)&&bOperators.includes(company);')) {
+  errors.push("JR会社境界・共同駅を考慮した区間判定がありません");
+}
+if (!appScript.includes('p.purchaseNodeIds.includes(n.id)') ||
+    !appScript.includes('p.purchaseNodeId===n.id') ||
+    appScript.includes("const largePrefectures=") ||
+    appScript.includes("const saleCompanies=")) {
+  errors.push("フリーパスの販売駅が指定駅のみに制限されていません");
+}
+if (appScript.includes("対象区間の特急・新幹線の乗車運賃も対象")) {
+  errors.push("JRパスの説明が対象列車ルールと一致していません");
+}
+if (!passesData.rules?.jr?.includes("普通・快速") ||
+    !passesData.rules?.jr?.includes("特急") ||
+    !passesData.rules?.jr?.includes("新幹線") ||
+    !passesData.rules?.prefecture?.includes("第三セクター")) {
+  errors.push("フリーパスの対象範囲説明が最新ルールと一致していません");
+}
+for (const pass of passesData.jrPasses || []) {
+  for (const id of pass.purchaseNodeIds || []) {
+    const node = passNodeById.get(id);
+    if (!node || node.type !== "station") errors.push("JRパスの販売駅が現行の駅拠点ではありません: " + pass.company + " / " + id);
+  }
+  for (const days of [1, 3, 5]) {
+    if (!(Number(pass.prices?.[days]) > 0)) errors.push("JRパスの料金設定が不足しています: " + pass.company + " / " + days + "日");
+  }
+}
+if ((passesData.prefecturePasses || []).length !== 47) errors.push("都道府県ワンデーパスが47都道府県分そろっていません");
+for (const pass of passesData.prefecturePasses || []) {
+  const node = passNodeById.get(pass.purchaseNodeId);
+  if (!node || node.type !== "station" || node.prefecture !== pass.prefecture) {
+    errors.push("都道府県パスの販売駅が該当都道府県の駅ではありません: " + pass.prefecture);
+  }
+  if (!(Number(pass.price) > 0)) errors.push("都道府県パスの価格が不正です: " + pass.prefecture);
+}
+
 const curatedKoshinetsuDescriptionIds = [
   "attr-186udji",
   "attr-19erjqu",
