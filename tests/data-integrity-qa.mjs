@@ -637,3 +637,19 @@ const attractionFallbackDescriptions = new Set([
 ]);
 const remainingAttractionFallbacks = (placesData.places || []).flatMap(hub => hub.attractions || []).filter(item => attractionFallbackDescriptions.has(item.description));
 if (remainingAttractionFallbacks.length) throw new Error(`観光地の汎用説明文が残っています: ${remainingAttractionFallbacks.length}件`);
+
+
+// Theme stamp rally arrival notifications must fire on the first sheet acquisition.
+if (!appScript.includes("const rallyState=getStampRallyState();const notices=[];")) errors.push("テーマ別スタンプラリーの複数通知キューがありません");
+if (!appScript.includes("if(!sheet){\n   sheet=createThemeStampSheet(def,nodeId,rallyState);\n   acquired=!!sheet;\n   if(!sheet)return;")) errors.push("テーマ別スタンプラリーの初回シート入手時に通知を作成できません");
+if (!appScript.includes("demoGame.themeStampNotices.push(...notices)")) errors.push("テーマ別スタンプラリーの通知キュー保存処理がありません");
+if (!appScript.includes("function renderThemeStampGlyph(id)")) errors.push("テーマ別スタンプラリーのSVGアイコン生成処理がありません");
+if (!appScript.includes("renderThemeStampGlyph(def.id)")) errors.push("テーマ別スタンプラリー一覧がSVGアイコンを使用していません");
+if (!appScript.includes("renderThemeStampGlyph(notice.id)")) errors.push("スタンプ獲得演出がSVGアイコンを使用していません");
+if (!appScript.includes("if(demoGame.themeStampNotices?.length)renderStationScreen()")) errors.push("連続して獲得したスタンプ演出を順番に再生できません");
+
+if (errors.length) {
+  console.error("検出した問題 (" + errors.length + "件):");
+  for (const error of errors) console.error("- " + error);
+  process.exitCode = 1;
+}
