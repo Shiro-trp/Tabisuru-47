@@ -3134,7 +3134,7 @@ function findTransferRoutes(originId,destinationId,allowedModes){
     if(!node||current.visited.includes(node.id))continue;
     const estimate=travelEstimate(service,fromIndex,toIndex);
     const arrival=departure.departure+estimate.minutes;
-    if(arrival>dayEnd)break;
+    if(arrival>serviceDayEnd)break;
     const transfers=current.transfers+(current.legs.length?1:0);
     const leg={serviceId:service.id,fromId:current.nodeId,toId:node.id,fromIndex,toIndex,departure:departure.departure,waitMinutes:departure.waitMinutes,minutes:estimate.minutes,fare:estimate.fare,type:estimate.type||serviceMode(service)};
     const next={nodeId:node.id,arrival,legs:[...current.legs,leg],fare:current.fare+estimate.fare,transfers,visited:[...current.visited,node.id]};
