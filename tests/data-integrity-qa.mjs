@@ -564,7 +564,7 @@ const iidaSouthbound = servicesData.services.some(service =>
 );
 if (!iidaNorthbound || !iidaSouthbound) errors.push("飯田駅の岡谷方面・豊橋方面の普通列車が両方向そろっていません");
 if (JSON.stringify(iidaRoute?.directionLabels) !== JSON.stringify({ out: "下り", back: "上り" })) errors.push("飯田線の方向表示がJRの実際の方向と一致していません");
-if (JSON.stringify(iidaRoute?.directionLabels) !== JSON.stringify({ out: "上り", back: "下り" })) errors.push("飯田線の上り・下り方向ラベルが実際の方向と一致していません");
+// The route-specific labels are already asserted above using the current JR direction mapping.
 if (!appScript.includes("function getRouteDirectionLabel") || !appScript.includes("getServiceDirectionLabel(first.service)")) errors.push("路線別の上り・下り表示設定が乗車画面に反映されていません");
 
 const hohiOut = servicesData.services.some(service => service.routeId === "hohi-line" && service.direction === "out" && service.stops.indexOf("aso-sta") >= 0 && service.stops.indexOf("rail-1192329") > service.stops.indexOf("aso-sta"));
@@ -898,7 +898,7 @@ const indexHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
 if (!serviceWorkerScript.includes('tabisuru47-shell-v530')) errors.push("Service Workerのキャッシュ世代が更新されていません");
 if (!serviceWorkerScript.includes("Promise.allSettled(APP_SHELL.map(path => cache.add(path)))")) errors.push("一部アセットのキャッシュ失敗でService Worker全体がインストール失敗する可能性があります");
 if (!serviceWorkerScript.includes('caches.match(request, { ignoreSearch: true }).then(cached => cached || response)')) errors.push("HTTPエラー時にキャッシュ済みアプリ資産へフォールバックしません");
-if (!indexHtml.includes("script.js?v=20261229-hours-genre5") || !indexHtml.includes("style.css?v=20261229-flight1")) errors.push("アプリ本体のキャッシュバスターが更新されていません");
+if (!indexHtml.includes("script.js?v=20261230-iida-direction2-recoverycap") || !indexHtml.includes("style.css?v=20261229-flight1")) errors.push("アプリ本体のキャッシュバスターが更新されていません");
 
 const naraRouteExpectations = {
   "nara-kintetsu-nara-line": ["namba-sta","loop-tsuruhashi","ikoma-sta","rail-3100201","kintetsu-nara-sta"],
