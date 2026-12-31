@@ -32,7 +32,19 @@ async function waitForApp(page) {
   await page.locator("#title-screen").waitFor({ state: "visible", timeout: 20000 });
 }
 
+async function dismissStampNoticeIfPresent(page) {
+  const overlay = page.locator("#stamp-notice-overlay");
+  if (await overlay.isVisible().catch(() => false)) {
+    const close = page.locator("#stamp-notice-close");
+    if (await close.isVisible().catch(() => false)) {
+      await close.click({ timeout: 3000 }).catch(() => {});
+    }
+    await overlay.waitFor({ state: "hidden", timeout: 5000 }).catch(() => {});
+  }
+}
+
 async function clickAndSettle(locator, page) {
+  await dismissStampNoticeIfPresent(page);
   await locator.click({ timeout: 6000 });
   await page.waitForTimeout(350);
 }
@@ -241,6 +253,7 @@ async function verifyTransferSearch(page, startNode) {
     return { id: node.id, name: node.name };
   }, startNode.id);
 
+  await dismissStampNoticeIfPresent(page);
   await page.locator("#open-transfer-guide").click();
   await page.locator("#transfer-destination-search").fill(target.name);
   const suggestion = page.locator("#transfer-destination-search-suggestions [data-node-id='" + target.id + "']");
