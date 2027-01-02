@@ -66662,27 +66662,6 @@
           "closedWeekdays": [
             1
           ]
-        },
-        {
-          "id": "attr-ynelnd",
-          "name": "仁摩サンドミュージアム",
-          "access": "徒歩・周辺交通",
-          "description": "仁摩サンドミュージアムでは、地域ゆかりの資料や作品、実物展示を通して、この土地の歴史・文化・自然への理解を深められる。展示内容を見比べながら巡るのがおすすめ。",
-          "duration": 45,
-          "cost": 0,
-          "source": "registered",
-          "missionEligible": true,
-          "accessMinutes": 15,
-          "accessCost": 0,
-          "accessMode": "徒歩",
-          "openingTime": "09:00",
-          "closingTime": "16:00",
-          "openingHours": "09:00〜16:00",
-          "priceClass": "free",
-          "category": "観光地",
-          "closedWeekdays": [
-            1
-          ]
         }
       ],
       "restaurants": [
