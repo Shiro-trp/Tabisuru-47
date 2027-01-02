@@ -3541,6 +3541,12 @@ function serviceSpeedMultiplier(service) {
   if(type==="walk")return 0.08;
   if(type==="flight")return 14;
   if(type==="taxi")return 0.75;
+  const route=transportRoutes.find(item=>item.id===service.routeId);
+  const routeFactor=Number(route?.speedFactor)||1;
+  // 道路・海上交通は停留所間の直線距離をそのまま速度換算せず、平均速度を控えめに見積もる。
+  // 路線ごとの speedFactor が設定されている場合は、その補正を維持する。
+  if(type==="bus")return 0.65*routeFactor;
+  if(type==="ferry")return 0.55*routeFactor;
   if(type==="shinkansen"){
     const tier=String(service.shinkansenType||"");
     if(tier==="fast")return 4.25;
@@ -3551,8 +3557,6 @@ function serviceSpeedMultiplier(service) {
     if(/こだま|つばめ|なすの|たにがわ|あさま|つるぎ/.test(name))return 3.25;
     return 3.6;
   }
-  const route=transportRoutes.find(item=>item.id===service.routeId);
-  const routeFactor=Number(route?.speedFactor)||1;
   if(service.kind==="sleeper-express")return 1.2*routeFactor;
   if(service.kind==="limited-express")return 1.6*routeFactor;
   if(service.kind==="new-rapid")return 1.4*routeFactor;
