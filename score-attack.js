@@ -53,7 +53,8 @@ function buildScoreMissionCandidates(difficulty,startNode){
     const cuisine=String(item.cuisine||"").trim();
     if(!cuisine)return;
     const ids=Array.isArray(item.dishIds)?item.dishIds.filter(Boolean):[];
-    cuisineCounts.set(cuisine,(cuisineCounts.get(cuisine)||0)+Math.max(1,ids.length));
+    if(!ids.length)return;
+    cuisineCounts.set(cuisine,(cuisineCounts.get(cuisine)||0)+ids.length);
   }));
   const cuisinePool=[...cuisineCounts.entries()];
   if(difficulty==="easy"){
