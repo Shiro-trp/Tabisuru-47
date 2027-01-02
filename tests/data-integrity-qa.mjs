@@ -1016,6 +1016,21 @@ for(const stationId of ["tokyo-sta","shin-osaka-sta","hakata-sta"]){
  }
 }
 
+
+const tohokuShinkansen=servicesData.services.filter(service=>service.routeId==="tohoku-shinkansen-full"&&service.kind==="shinkansen");
+const expectedTohoku=[
+ ["yamabiko-sendai-down","東京駅発・仙台駅行（やまびこ）",["tokyo-sta","ueno-sta","omiya-sta","utsunomiya-sta","nasushiobara-sta","shin-shirakawa-sta","koriyama-sta","fukushima-sta","sendai-sta"],"down"],
+ ["yamabiko-sendai-up","仙台駅発・東京駅行（やまびこ）",["sendai-sta","fukushima-sta","koriyama-sta","shin-shirakawa-sta","nasushiobara-sta","utsunomiya-sta","omiya-sta","ueno-sta","tokyo-sta"],"up"],
+ ["yamabiko-down","東京駅発・盛岡駅行（やまびこ）",["tokyo-sta","ueno-sta","omiya-sta","utsunomiya-sta","nasushiobara-sta","shin-shirakawa-sta","koriyama-sta","fukushima-sta","sendai-sta","furukawa-sta","ichinoseki-sta","kitakami-sta","iwate-morioka-sta"],"down"],
+ ["yamabiko-up","盛岡駅発・東京駅行（やまびこ）",["iwate-morioka-sta","kitakami-sta","ichinoseki-sta","furukawa-sta","sendai-sta","fukushima-sta","koriyama-sta","shin-shirakawa-sta","nasushiobara-sta","utsunomiya-sta","omiya-sta","ueno-sta","tokyo-sta"],"up"],
+ ["nasuno-down","東京駅発・那須塩原駅行（なすの）",["tokyo-sta","omiya-sta","utsunomiya-sta","nasushiobara-sta"],"down"],
+ ["nasuno-up","那須塩原駅発・東京駅行（なすの）",["nasushiobara-sta","utsunomiya-sta","omiya-sta","tokyo-sta"],"up"]
+];
+for(const [id,name,stops,direction] of expectedTohoku){const item=tohokuShinkansen.find(service=>service.id===id);if(!item||item.name!==name||item.direction!==direction||JSON.stringify(item.stops)!==JSON.stringify(stops))errors.push("東北新幹線の行先・停車駅が不正です: "+id);}
+for(const id of ["yamabiko-down","yamabiko-up","yamabiko-sendai-down","yamabiko-sendai-up"]){const item=tohokuShinkansen.find(service=>service.id===id);if(item&&item.intervalMinutes!==30)errors.push("やまびこの運転間隔が不正です: "+id);}
+for(const id of ["nasuno-down","nasuno-up"]){const item=tohokuShinkansen.find(service=>service.id===id);if(item&&(item.intervalMinutes!==15||item.stops.at(-1)!=="tokyo-sta"&&item.stops.at(-1)!=="nasushiobara-sta"))errors.push("なすのの運転間隔または終着駅が不正です: "+id);}
+if(!appScript.includes('causeRoll<2?"脱線":causeRoll<37?"車両故障":causeRoll<72?"信号故障":"人身事故"'))errors.push("脱線の発生率を抑える重み付けがありません");
+
 if (errors.length) {
   console.error("検出した問題 (" + errors.length + "件):");
   for (const error of errors) console.error("- " + error);
