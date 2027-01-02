@@ -53,7 +53,7 @@ if (!appScript.includes('if(type==="bus")return 0.65*routeFactor;') ||
     !appScript.includes('if(type==="ferry")return 0.55*routeFactor;')) {
   errors.push("バス・船の平均速度を交通機関別に補正する処理がありません");
 }
-if (!appScript.includes('fare=Math.max(200,round10(km*12))') ||
+if (!appScript.includes('fare=Number.isFinite(fixedBusFare)&&fixedBusFare>0?round10(fixedBusFare):Math.max(200,round10(km*12))') ||
     !appScript.includes('baseFare=Math.max(200,round10(km*(isLocalRail?24:21)*(Number(route?.fareMultiplier)||1))') ||
     !appScript.includes('fare=longDistance?round100(4000+km*22):round100(1500+km*22)') ||
     !appScript.includes('const standardFare=round100(6000+km*21)')) {
