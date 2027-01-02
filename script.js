@@ -1804,12 +1804,12 @@ async function resumeSavedTrip() {
   state.mode = saved.mode || "free";
   state.settings = saved.settings || state.settings;
   Object.assign(demoGame, saved.game);
-  if(state.mode==="score"&&typeof normalizeScoreAttackMissions==="function")normalizeScoreAttackMissions();
   if(!demoGame.startDate) demoGame.startDate=seasonStartDate(state.settings.startSeason||"spring");
   if(!demoGame.startNodeId)demoGame.startNodeId=state.settings.startNode?.id||demoGame.station.id;
   if(!state.settings.startSeason) state.settings.startSeason="spring";
   tripInProgress = true;
-  await Promise.all([transportNodesReady,transportServicesReady]);
+  await Promise.all([transportNodesReady,transportServicesReady,placesDataReady]);
+  if(state.mode==="score"&&typeof normalizeScoreAttackMissions==="function")normalizeScoreAttackMissions();
   renderStationScreen();
 }
 

@@ -38,44 +38,86 @@ function buildScoreMissionCandidates(difficulty,startNode){
   const reachableNodeIds=new Set(reachableNodes.map(node=>node.id));
   const reachableModes=new Set(transportServices.filter(service=>(service.stops||[]).some(id=>reachableNodeIds.has(id))).map(service=>{
     const mode=serviceMode(service);return mode==="shinkansen"?"rail":mode;
-  }).filter(Boolean));
-  const reachableLodgings=Object.values(placeDataByNodeId||{}).filter(record=>reachableNodeIds.has(record.nodeId)).flatMap(record=>record.lodging||[]);
+  }).filter(mode=>["rail","bus","ferry","flight"].includes(mode)));
+  const reachableRecords=Object.values(placeDataByNodeId||{}).filter(record=>reachableNodeIds.has(record.nodeId));
+  const reachableLodgings=reachableRecords.flatMap(record=>record.lodging||[]);
   const lodgingTypes=new Set(reachableLodgings.map(item=>item.lodgingType).filter(Boolean));
   const candidates=[];
+  const add=(type,key,target,targetCount,title,description,extra={})=>candidates.push({type,key,target,targetCount,title,description,...extra});
+  const regions=[...new Set(attractions.map(item=>item.region).filter(Boolean))];
+  const prefectures=[...new Set(attractions.map(item=>item.prefecture).filter(Boolean))];
+  const cities=[...new Set(attractions.map(item=>item.city).filter(Boolean))];
+  const iconic=attractions.filter(item=>item.source==="curated");
+  const cuisineDishIds=new Map();
+  reachableRecords.forEach(record=>(record.restaurants||[]).forEach(item=>{
+    const cuisine=String(item.cuisine||"").trim();
+    if(!cuisine)return;
+    const ids=Array.isArray(item.dishIds)?item.dishIds.filter(Boolean):[];
+    if(!ids.length)return;
+    if(!cuisineDishIds.has(cuisine))cuisineDishIds.set(cuisine,new Set());
+    ids.forEach(id=>cuisineDishIds.get(cuisine).add(id));
+  }));
+  const cuisinePool=[...cuisineDishIds.entries()].map(([cuisine,ids])=>[cuisine,ids.size]);
   if(difficulty==="easy"){
-    [...new Set(attractions.map(item=>item.region).filter(Boolean))].forEach(region=>{
-      if(attractions.filter(item=>item.region===region).length>=3)candidates.push({type:"region_attractions",key:"region:"+region,target:region,targetCount:3,title:region+"地方の観光地を3つ訪問",description:region+"地方にある対象観光地を3か所訪問しよう。"});
-    });
-    if(reachableModes.size)candidates.push({type:"transport_rides",key:"transport-rides-2",targetCount:2,title:"公共交通機関を2回利用する",description:"列車・バス・船・航空機などの公共交通機関を2回利用しよう。"});
-
+    regions.forEach(region=>{if(attractions.filter(item=>item.region===region).length>=3)add("region_attractions","region:"+region,region,3,region+"地方の観光地を3つ訪問",region+"地方にある対象観光地を3か所訪問しよう。");});
+    prefectures.forEach(prefecture=>{if(attractions.filter(item=>item.prefecture===prefecture).length>=2)add("prefecture_attractions","prefecture:"+prefecture,prefecture,2,prefecture+"の観光地を2つ訪問",prefecture+"にある対象観光地を2か所訪問しよう。");});
+    if(iconic.length)add("iconic_attractions","iconic:1","curated",1,"名所・名建築を1か所訪問","各地を代表する名所や名建築を訪れよう。");
+    if(reachableModes.size)add("transport_rides","transport-rides:2",null,2,"公共交通機関を2回利用","列車・バス・船・飛行機などを合計2回利用しよう。");
+    if(reachableModes.size>=2)add("transport_modes","transport-modes:2",null,2,"異なる2種類の交通機関を利用","異なる種類の公共交通機関を2種類利用しよう。");
   }
   if(difficulty==="normal"){
-
-    if(reachableModes.size>=2)candidates.push({type:"transport_modes",key:"transport-modes-2",targetCount:2,title:"異なる2種類の交通機関を利用する",description:"列車・バス・船・航空機など、異なる2種類の公共交通機関を利用しよう。"});
-
+    regions.forEach(region=>{if(attractions.filter(item=>item.region===region).length>=5)add("region_attractions","region:"+region,region,5,region+"地方の観光地を5つ訪問",region+"地方の対象観光地を5か所訪問しよう。");});
+    prefectures.forEach(prefecture=>{if(attractions.filter(item=>item.prefecture===prefecture).length>=3)add("prefecture_attractions","prefecture:"+prefecture,prefecture,3,prefecture+"の観光地を3つ訪問",prefecture+"の対象観光地を3か所訪問しよう。");});
+    regions.forEach(region=>{
+      const regionItems=attractions.filter(item=>item.region===region);
+      if(new Set(regionItems.map(item=>item.city)).size>=2)add("region_cities","cities:"+region,region,2,region+"地方の異なる2都市を訪問",region+"地方の異なる2つの都市で観光しよう。");
+      if(new Set(regionItems.map(item=>item.prefecture)).size>=2)add("different_prefectures","prefectures:"+region,region,2,region+"地方の異なる2県を訪問",region+"地方の異なる2つの都道府県で観光しよう。");
+    });
+    if(new Set(attractions.map(item=>item.region).filter(Boolean)).size>=2)add("different_regions","regions:2",null,2,"異なる2地方を巡る","2つの地方でそれぞれ観光地を訪問しよう。");
+    if(iconic.length>=2)add("iconic_attractions","iconic:2","curated",2,"名所・名建築を2か所訪問","各地を代表する名所や名建築を2か所訪れよう。");
+    cuisinePool.forEach(([cuisine,count])=>{if(count>=2)add("cuisine_visits","cuisine:"+cuisine,cuisine,2,cuisine+"を2種類楽しむ",cuisine+"を扱う飲食店で異なる料理を2種類楽しもう。");});
+    if(reachableModes.size)add("transport_rides","transport-rides:4",null,4,"公共交通機関を4回利用","列車・バス・船・飛行機などを合計4回利用しよう。");
+    if(reachableModes.size>=2)add("transport_modes","transport-modes:2",null,2,"異なる2種類の交通機関を利用","異なる種類の公共交通機関を2種類利用しよう。");
+    if(reachableLodgings.length)add("lodging_stays","lodging-stays:1",null,1,"宿泊施設に1回宿泊","旅の途中で宿泊施設を1回利用しよう。");
+    if(lodgingTypes.size>=2)add("lodging_types","lodging-types:2",null,2,"異なる2種類の宿に宿泊","異なる種類の宿泊施設を2種類利用しよう。");
   }
   if(difficulty==="hard"){
+    regions.forEach(region=>{if(attractions.filter(item=>item.region===region).length>=7)add("region_attractions","region:"+region,region,7,region+"地方の観光地を7つ訪問",region+"地方の対象観光地を7か所訪問しよう。");});
+    prefectures.forEach(prefecture=>{if(attractions.filter(item=>item.prefecture===prefecture).length>=5)add("prefecture_attractions","prefecture:"+prefecture,prefecture,5,prefecture+"の観光地を5つ訪問",prefecture+"の対象観光地を5か所訪問しよう。");});
+    regions.forEach(region=>{
+      const regionItems=attractions.filter(item=>item.region===region);
+      if(new Set(regionItems.map(item=>item.prefecture)).size>=3)add("different_prefectures","prefectures:"+region,region,3,region+"地方の異なる3県を訪問",region+"地方の異なる3つの都道府県で観光しよう。");
+    });
+    if(new Set(attractions.map(item=>item.region).filter(Boolean)).size>=3)add("different_regions","regions:3",null,3,"異なる3地方を巡る","3つの地方でそれぞれ観光地を訪問しよう。");
+    if(iconic.length>=4)add("iconic_attractions","iconic:4","curated",4,"名所・名建築を4か所訪問","各地を代表する名所や名建築を4か所訪れよう。");
+    cuisinePool.forEach(([cuisine,count])=>{if(count>=4)add("cuisine_visits","cuisine:"+cuisine,cuisine,4,cuisine+"を4種類楽しむ",cuisine+"を扱う飲食店で異なる料理を4種類楽しもう。");});
+    if(reachableModes.size)add("transport_rides","transport-rides:6",null,6,"公共交通機関を6回利用","列車・バス・船・飛行機などを合計6回利用しよう。");
+    if(reachableModes.size>=3)add("transport_modes","transport-modes:3",null,3,"異なる3種類の交通機関を利用","異なる種類の公共交通機関を3種類利用しよう。");
+    if(reachableLodgings.length>=3)add("lodging_stays","lodging-stays:3",null,3,"宿泊施設に3回宿泊","旅の途中で宿泊施設を3回利用しよう。");
+    if(lodgingTypes.size>=3)add("lodging_types","lodging-types:3",null,3,"異なる3種類の宿に宿泊","異なる種類の宿泊施設を3種類利用しよう。");
     transportRoutes.filter(route=>route.type==="rail"&&Array.isArray(route.stops)&&route.stops.length>=4&&route.stops.length<=12).forEach(route=>{
       const nodes=route.stops.map(id=>transportNodes.find(node=>node.id===id));
       if(nodes.some(node=>!node||node.type!=="station"))return;
       if(startNode&&nodes.every(node=>distanceKm(startNode,node)>300))return;
       const total=nodes.slice(1).reduce((sum,node,index)=>sum+distanceKm(nodes[index],node),0);
       if(total>500)return;
-      candidates.push({type:"line_stations",key:"line:"+route.id,target:route.id,targetName:route.name,stationIds:route.stops.slice(),targetCount:route.stops.length,title:route.name+"の全駅に立ち寄る",description:"対象路線の"+route.stops.length+"駅すべてに立ち寄ろう。"});
+      add("line_stations","line:"+route.id,route.id,route.stops.length,route.name+"の全駅に立ち寄る","対象路線の"+route.stops.length+"駅すべてに立ち寄ろう。",{targetName:route.name,stationIds:route.stops.slice()});
     });
-    if(reachableModes.size>=3)candidates.push({type:"transport_modes",key:"transport-modes-3",targetCount:3,title:"異なる3種類の交通機関を利用する",description:"列車・バス・船・航空機など、異なる3種類の公共交通機関を利用しよう。"});
-
   }
   return candidates;
 }
-function createScoreMission(difficulty,startNode){
+function getActiveScoreMissionKeys(excludeMissionId=""){
+  return new Set((demoGame.scoreMissions||[]).filter(item=>item&&!item.completed&&item.id!==excludeMissionId).map(item=>item.key).filter(Boolean));
+}
+function createScoreMission(difficulty,startNode,excludeMissionId=""){
+  const activeKeys=getActiveScoreMissionKeys(excludeMissionId);
   const recent=new Set(demoGame.scoreRecentMissionKeys||[]);
-  const pool=buildScoreMissionCandidates(difficulty,startNode);
-  let available=pool.filter(item=>!recent.has(item.key));
-  if(!available.length){demoGame.scoreRecentMissionKeys=[];available=pool;}
+  const pool=buildScoreMissionCandidates(difficulty,startNode).filter(item=>!activeKeys.has(item.key));
+  const fresh=pool.filter(item=>!recent.has(item.key));
+  const available=fresh.length?fresh:pool;
   if(!available.length)return null;
   const chosen=available[Math.floor(Math.random()*available.length)];
-  demoGame.scoreRecentMissionKeys=[...(demoGame.scoreRecentMissionKeys||[]),chosen.key].slice(-8);
+  demoGame.scoreRecentMissionKeys=[...(demoGame.scoreRecentMissionKeys||[]),chosen.key].slice(-16);
   return {...chosen,id:"score-mission-"+difficulty+"-"+Math.random().toString(36).slice(2,9),difficulty,progress:0,completed:false};
 }
 function initializeScoreAttack(startNode){
@@ -99,8 +141,7 @@ function initializeScoreAttack(startNode){
   demoGame.scoreMissions=[];
   demoGame.scoreMissionHistory=[];
   demoGame.scoreDestinations=pickScoreTargets(distant.length>=3?distant:candidates,3);
-  demoGame.scoreMissions.push(createScoreMission("easy",startNode),createScoreMission("easy",startNode),createScoreMission("normal",startNode),createScoreMission("normal",startNode),createScoreMission("hard",startNode));
-  demoGame.scoreMissions=demoGame.scoreMissions.filter(Boolean);
+  ensureScoreMissionSlots(startNode);
 }
 function getScoreMissionProgress(mission){
   const visited=new Set(demoGame.visitedPlaces||[]);
@@ -131,25 +172,44 @@ function getScoreMissionProgress(mission){
   if(mission.type==="line_stations")return mission.stationIds.filter(id=>(demoGame.scoreVisitedStations||[]).includes(id)).length;
   return 0;
 }
+function ensureScoreMissionSlots(startNode=null){
+  if(state.mode!=="score")return;
+  if(!Array.isArray(demoGame.scoreMissions))demoGame.scoreMissions=[];
+  const node=startNode||transportNodes.find(item=>item.id===demoGame.station?.id)||transportNodes.find(item=>item.id===demoGame.startNodeId);
+  const desired={easy:2,normal:2,hard:1};
+  const seen=new Set();
+  demoGame.scoreMissions=demoGame.scoreMissions.filter(mission=>{
+    if(!mission||mission.completed||mission.type==="seasonal_attractions")return false;
+    if(!desired[mission.difficulty]||seen.has(mission.key))return false;
+    seen.add(mission.key);
+    return true;
+  });
+  Object.entries(desired).forEach(([difficulty,count])=>{
+    let current=demoGame.scoreMissions.filter(item=>item.difficulty===difficulty).length;
+    while(current<count){
+      const mission=createScoreMission(difficulty,node);
+      if(!mission)break;
+      demoGame.scoreMissions.push(mission);
+      current++;
+    }
+  });
+}
 function updateScoreMissions(){
   if(state.mode!=="score"||!Array.isArray(demoGame.scoreMissions))return [];
   const newlyCompleted=[];
-  demoGame.scoreMissions.forEach(mission=>{
-    if(mission.completed)return;
+  for(const mission of [...demoGame.scoreMissions]){
+    if(mission.completed)continue;
     mission.progress=getScoreMissionProgress(mission);
-    if(mission.progress>=mission.targetCount){
-      mission.completed=true;
-      if(typeof recordTravelLog==="function")recordTravelLog("event",{title:"ミッション達成",detail:mission.title,eventType:"mission"});
-      const points=SCORE_POINTS[mission.difficulty]||0;
-      demoGame.score+=points;
-      demoGame.scoreMissionHistory=demoGame.scoreMissionHistory||[];
-      demoGame.scoreMissionHistory.push({title:mission.title,difficulty:mission.difficulty,points});
-      newlyCompleted.push({title:mission.title,difficulty:mission.difficulty,points});
-      const currentNode=transportNodes.find(node=>node.id===demoGame.station?.id)||transportNodes.find(node=>node.id===demoGame.startNodeId);
-      const replacement=createScoreMission(mission.difficulty,currentNode);
-      if(replacement)demoGame.scoreMissions[demoGame.scoreMissions.indexOf(mission)]=replacement;
-    }
-  });
+    if(mission.progress<mission.targetCount)continue;
+    mission.completed=true;
+    if(typeof recordTravelLog==="function")recordTravelLog("event",{title:"ミッション達成",detail:mission.title,eventType:"mission"});
+    const points=SCORE_POINTS[mission.difficulty]||0;
+    demoGame.score=(demoGame.score||0)+points;
+    demoGame.scoreMissionHistory=demoGame.scoreMissionHistory||[];
+    demoGame.scoreMissionHistory.push({title:mission.title,difficulty:mission.difficulty,points});
+    newlyCompleted.push({title:mission.title,difficulty:mission.difficulty,points});
+  }
+  ensureScoreMissionSlots();
   return newlyCompleted;
 }
 function showScoreMissionClear(missions,returnAction=renderStationScreen){
@@ -185,27 +245,21 @@ function completeScoreDestination(placeId){
   return {mode:"score",name:target.name,prefecture:target.prefecture,points:SCORE_POINTS.destination,nextName:next[0]?.name||"",nextNodeName:next[0]?.nodeName||""};
 }
 function getScoreMissionTargetPlaces(mission){
-  if(!mission||mission.type!=="region_attractions")return [];
-  return getScoreAttractionPool().filter(item=>item.region===mission.target);
+  if(!mission)return [];
+  const pool=getScoreAttractionPool();
+  if(mission.type==="region_attractions"||mission.type==="region_cities"||mission.type==="different_prefectures")return pool.filter(item=>item.region===mission.target);
+  if(mission.type==="prefecture_attractions")return pool.filter(item=>item.prefecture===mission.target);
+  if(mission.type==="iconic_attractions")return pool.filter(item=>item.source==="curated");
+  return [];
 }
 function isScoreMissionTargetPlace(placeId){
   if(state.mode!=="score"||!placeId)return false;
-  return (demoGame.scoreMissions||[]).some(mission=>!mission.completed&&mission.type==="region_attractions"&&getScoreMissionTargetPlaces(mission).some(item=>item.id===placeId));
+  return (demoGame.scoreMissions||[]).some(mission=>!mission.completed&&["region_attractions","prefecture_attractions","iconic_attractions","region_cities","different_prefectures"].includes(mission.type)&&getScoreMissionTargetPlaces(mission).some(item=>item.id===placeId));
 }
 function normalizeScoreAttackMissions(){
   if(state.mode!=="score")return;
-  demoGame.scoreMissions=(demoGame.scoreMissions||[]).filter(mission=>mission&&mission.type!=="seasonal_attractions");
-  const node=transportNodes.find(item=>item.id===demoGame.station?.id)||transportNodes.find(item=>item.id===demoGame.startNodeId);
-  const counts={easy:0,normal:0,hard:0};
-  demoGame.scoreMissions.forEach(mission=>{counts[mission.difficulty]=(counts[mission.difficulty]||0)+1;});
-  [["easy",2],["normal",2],["hard",1]].forEach(([difficulty,count])=>{
-    while(counts[difficulty]<count){
-      const mission=createScoreMission(difficulty,node);
-      if(!mission)break;
-      demoGame.scoreMissions.push(mission);
-      counts[difficulty]++;
-    }
-  });
+  if(!Array.isArray(demoGame.scoreMissions))demoGame.scoreMissions=[];
+  ensureScoreMissionSlots();
 }
 function renderScoreAttackPanel(){
   if(state.mode!=="score")return "";
