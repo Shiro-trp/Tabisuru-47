@@ -10,6 +10,54 @@ const nodesData = read("transport-nodes.json");
 const servicesData = read("transport-services.json");
 const placesData = read("places.json");
 const errors = [];
+
+// 全国交通データの共通整合性チェック。直通列車など複数路線をまたぐ便は
+// routeId と全停車駅の完全一致を要求せず、停車駅ID・区間所要時間を検証する。
+const knownServiceKinds = new Set(["local","rapid","new-rapid","shinkansen","limited-express","sleeper-express","bus","ferry","flight","lcc","rapid-airport","walk"]);
+for (const service of servicesData.services) {
+  if (!knownServiceKinds.has(service.kind)) errors.push("未対応の交通種別です: " + service.id + " / " + service.kind);
+  if (!Array.isArray(service.stops) || service.stops.length < 2) {
+    errors.push("停車地が2か所未満です: " + service.id);
+    continue;
+  }
+  for (const stopId of service.stops) {
+    if (!activeNodeIds.has(stopId)) errors.push("存在しない停車地IDです: " + service.id + " / " + stopId);
+  }
+  for (let i = 1; i < service.stops.length; i++) {
+    if (service.stops[i] === service.stops[i - 1]) errors.push("連続する同一停車地があります: " + service.id);
+  }
+  if (service.travelMinutes !== undefined &&
+      (!Number.isFinite(Number(service.travelMinutes)) || Number(service.travelMinutes) <= 0)) {
+    errors.push("固定所要時間が不正です: " + service.id);
+  }
+  if (service.travelMinutesByLeg !== undefined) {
+    if (!Array.isArray(service.travelMinutesByLeg) ||
+        service.travelMinutesByLeg.length !== service.stops.length - 1 ||
+        service.travelMinutesByLeg.some(value => !Number.isFinite(Number(value)) || Number(value) <= 0)) {
+      errors.push("区間別所要時間と停車地数が一致しません: " + service.id);
+    }
+  }
+  if (service.fareMultiplier !== undefined &&
+      (!Number.isFinite(Number(service.fareMultiplier)) || Number(service.fareMultiplier) <= 0)) {
+    errors.push("運賃倍率が不正です: " + service.id);
+  }
+}
+for (const route of nodesData.routes) {
+  if (route.speedFactor !== undefined &&
+      (!Number.isFinite(Number(route.speedFactor)) || Number(route.speedFactor) <= 0)) {
+    errors.push("路線の速度補正値が不正です: " + route.id);
+  }
+}
+if (!appScript.includes('if(type==="bus")return 0.65*routeFactor;') ||
+    !appScript.includes('if(type==="ferry")return 0.55*routeFactor;')) {
+  errors.push("バス・船の平均速度を交通機関別に補正する処理がありません");
+}
+if (!appScript.includes('fare=Math.max(200,round10(km*12))') ||
+    !appScript.includes('baseFare=Math.max(200,round10(km*(isLocalRail?24:21)')) ||
+    !appScript.includes('fare=longDistance?round100(4000+km*22):round100(1500+km*22)') ||
+    !appScript.includes('const standardFare=round100(6000+km*21)')) {
+  errors.push("交通機関別の距離運賃計算が欠落または変更されています");
+}
 if (appScript.includes('runs=runs.filter(run=>run.stops.some((stop,index)=>stop&&index<run.stops.length-1&&getMaxServiceStopIndex(service,index,stop.departure)>index))')) {
   errors.push("時刻表キャッシュが運休中に便を恒久除外する可能性があります");
 }
