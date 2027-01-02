@@ -976,6 +976,46 @@ if (!appScript.includes("before+20") || appScript.includes("Math.max(100,before)
 if (!appScript.includes('const ferryDistanceRelief=serviceMode(service)==="ferry"?Math.max(.35,1/(1+Math.max(0,ferryDistanceKm-100)/450)):1;') || !appScript.includes('selectedSeat.fatigue*ferryDistanceRelief')) errors.push("長距離フェリーの疲労軽減処理がありません");
 if (!appScript.includes("if(travel.protectStaminaOnArrival)demoGame.stamina=Math.max(1,demoGame.stamina);") || !appScript.includes('protectStaminaOnArrival:serviceMode(service)==="flight"')) errors.push("飛行機移動の到着時体力保証がありません");
 
+
+const txServices = servicesData.services.filter(service => service.routeId === "tsukuba-express");
+const txExpected = [
+  ["tsukuba-express-out-local-moriya","local","out",["akihabara-sta","kitasenju-sta","nagareyama-otakanomori-sta","moriya-sta"]],
+  ["tsukuba-express-out-local-tsukuba","local","out",["moriya-sta","tsukuba-sta"]],
+  ["tsukuba-express-back-local-moriya","local","back",["tsukuba-sta","moriya-sta"]],
+  ["tsukuba-express-back-local-akihabara","local","back",["moriya-sta","nagareyama-otakanomori-sta","kitasenju-sta","akihabara-sta"]],
+  ["tsukuba-express-out-rapid","rapid","out",["akihabara-sta","kitasenju-sta","nagareyama-otakanomori-sta","moriya-sta","tsukuba-sta"]],
+  ["tsukuba-express-back-rapid","rapid","back",["tsukuba-sta","moriya-sta","nagareyama-otakanomori-sta","kitasenju-sta","akihabara-sta"]]
+];
+for (const [id,kind,direction,stops] of txExpected) {
+  const service=txServices.find(item=>item.id===id);
+  if(!service||service.kind!==kind||service.direction!==direction||JSON.stringify(service.stops)!==JSON.stringify(stops)) errors.push("つくばエクスプレスの運行系統が不正です: "+id);
+}
+if(txServices.length!==6) errors.push("つくばエクスプレスの系統数が不正です");
+if(txServices.some(service=>service.name.includes("流山おおたかの森駅行"))) errors.push("つくばエクスプレスに流山おおたかの森行が残っています");
+if(txServices.filter(service=>service.kind==="rapid").some(service=>!((service.stops[0]==="akihabara-sta"&&service.stops.at(-1)==="tsukuba-sta")||(service.stops[0]==="tsukuba-sta"&&service.stops.at(-1)==="akihabara-sta")))) errors.push("つくばエクスプレス快速が秋葉原〜つくば直通以外に設定されています");
+
+const shinkansen=servicesData.services.filter(service=>service.routeId==="tokaido-sanyo-shinkansen-full"&&service.kind==="shinkansen");
+const expectedShinkansen={
+ "nozomi-down":{stops:["tokyo-sta","shinagawa-sta","shin-yokohama-sta","nagoya-sta","kyoto-sta","shin-osaka-sta"],interval:7,offset:0},
+ "nozomi-sanyo-down":{stops:["shin-osaka-sta","himeji-sta","okayama-sta","hiroshima-sta","kokura-sta","hakata-sta"],interval:14,offset:1},
+ "nozomi-up":{stops:["hakata-sta","kokura-sta","hiroshima-sta","okayama-sta","himeji-sta","shin-osaka-sta"],interval:14,offset:0},
+ "nozomi-tokaido-up":{stops:["shin-osaka-sta","kyoto-sta","nagoya-sta","shin-yokohama-sta","shinagawa-sta","tokyo-sta"],interval:7,offset:0}
+};
+for(const [id,expected] of Object.entries(expectedShinkansen)){
+ const service=shinkansen.find(item=>item.id===id);
+ if(!service||service.intervalMinutes!==expected.interval||service.startOffsetMinutes!==expected.offset||JSON.stringify(service.stops)!==JSON.stringify(expected.stops)) errors.push("のぞみの区間・運行間隔が不正です: "+id);
+}
+function gcd(a,b){while(b){const t=a%b;a=b;b=t;}return a;}
+for(const stationId of ["tokyo-sta","shin-osaka-sta","hakata-sta"]){
+ const departures=shinkansen.filter(service=>service.stops?.[0]===stationId);
+ for(let i=0;i<departures.length;i++)for(let j=i+1;j<departures.length;j++){
+  const a=departures[i],b=departures[j],ia=Number(a.intervalMinutes),ib=Number(b.intervalMinutes);
+  if(!ia||!ib)continue;
+  const divisor=gcd(ia,ib),oa=Number(a.startOffsetMinutes)||0,ob=Number(b.startOffsetMinutes)||0;
+  if(((oa-ob)%divisor+divisor)%divisor===0) errors.push("新幹線の同一駅発車時刻が重複する可能性があります: "+stationId+" / "+a.id+" / "+b.id);
+ }
+}
+
 if (errors.length) {
   console.error("検出した問題 (" + errors.length + "件):");
   for (const error of errors) console.error("- " + error);
