@@ -19902,7 +19902,8 @@
       ],
       "direction": "down",
       "intervalMinutes": 30,
-      "startOffsetMinutes": 15
+      "startOffsetMinutes": 15,
+      "shinkansenType": "short-turn"
     },
     {
       "id": "mizuho-short-up",
@@ -19918,7 +19919,8 @@
       ],
       "direction": "up",
       "intervalMinutes": 30,
-      "startOffsetMinutes": 15
+      "startOffsetMinutes": 15,
+      "shinkansenType": "short-turn"
     }
   ],
   "routeSchedules": {
