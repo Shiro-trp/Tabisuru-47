@@ -68,7 +68,7 @@ function buildScoreMissionCandidates(difficulty,startNode){
     prefectures.forEach(prefecture=>{if(attractions.filter(item=>item.prefecture===prefecture).length>=3)add("prefecture_attractions","prefecture:"+prefecture,prefecture,3,prefecture+"の観光地を3つ訪問",prefecture+"の対象観光地を3か所訪問しよう。");});
     regions.forEach(region=>{
       const regionItems=attractions.filter(item=>item.region===region);
-      if(new Set(regionItems.map(item=>item.city)).size>=2)add("region_cities","cities:"+region,region,2,region+"地方の異なる2都市を訪問",region地方の異なる2つの都市で観光しよう。");
+      if(new Set(regionItems.map(item=>item.city)).size>=2)add("region_cities","cities:"+region,region,2,region+"地方の異なる2都市を訪問",region+"地方の異なる2つの都市で観光しよう。");
       if(new Set(regionItems.map(item=>item.prefecture)).size>=2)add("different_prefectures","prefectures:"+region,region,2,region+"地方の異なる2県を訪問",region+"地方の異なる2つの都道府県で観光しよう。");
     });
     if(new Set(attractions.map(item=>item.region).filter(Boolean)).size>=2)add("different_regions","regions:2",null,2,"異なる2地方を巡る","2つの地方でそれぞれ観光地を訪問しよう。");
