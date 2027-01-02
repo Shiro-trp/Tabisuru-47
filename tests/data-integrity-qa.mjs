@@ -54,7 +54,7 @@ if (!appScript.includes('if(type==="bus")return 0.65*routeFactor;') ||
   errors.push("バス・船の平均速度を交通機関別に補正する処理がありません");
 }
 if (!appScript.includes('fare=Math.max(200,round10(km*12))') ||
-    !appScript.includes('baseFare=Math.max(200,round10(km*(isLocalRail?24:21)')) ||
+    !appScript.includes('baseFare=Math.max(200,round10(km*(isLocalRail?24:21)))') ||
     !appScript.includes('fare=longDistance?round100(4000+km*22):round100(1500+km*22)') ||
     !appScript.includes('const standardFare=round100(6000+km*21)')) {
   errors.push("交通機関別の距離運賃計算が欠落または変更されています");
