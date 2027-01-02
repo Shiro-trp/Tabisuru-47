@@ -1148,3 +1148,24 @@ if (errors.length) {
   for (const error of errors) console.error("- " + error);
   process.exitCode = 1;
 }
+
+
+// 観光地名に交通案内だけが登録される誤りを防ぐ。
+const attractionByNodeAndId = (nodeId, id) => {
+  const group = placesData.places.find(item => item.nodeId === nodeId);
+  return (group?.attractions || []).find(item => item.id === id);
+};
+const correctedAttractions = [
+  ["rail-1160909", "attr-a3ppb0", "白旗城跡"],
+  ["rail-1160909", "attr-1wudzz3", "宝林寺・円心館"],
+  ["rail-1170124", "attr-7dmbv0", "仁摩サンドミュージアム"],
+  ["rail-1161208", "attr-1jnlvql", "大畠瀬戸・大島大橋"]
+];
+for (const [nodeId, id, expectedName] of correctedAttractions) {
+  const place = attractionByNodeAndId(nodeId, id);
+  if (!place || place.name !== expectedName || !place.description ||
+      /への乗換|方面の交通拠点|アクセス$|方面フェリー/.test(place.name) ||
+      /周辺を訪れた際に立ち寄りたい地域の見どころ/.test(place.description)) {
+    errors.push("交通案内が観光地として残っているか、実在スポットへの置換が不完全です: " + nodeId + " / " + id);
+  }
+}
