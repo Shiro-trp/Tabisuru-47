@@ -4296,7 +4296,7 @@
         "shin-aomori-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 15,
+      "intervalMinutes": 20,
       "shinkansenType": "fast",
       "startOffsetMinutes": 0,
       "coupledGroup": "hayabusa-komachi",
@@ -4320,7 +4320,7 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 15,
+      "intervalMinutes": 20,
       "shinkansenType": "fast",
       "startOffsetMinutes": 0,
       "coupledGroup": "hayabusa-komachi",
@@ -4350,9 +4350,9 @@
         "iwate-morioka-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 30,
+      "intervalMinutes": 40,
       "shinkansenType": "semi-fast",
-      "startOffsetMinutes": 20,
+      "startOffsetMinutes": 10,
       "coupledGroup": "yamabiko-tsubasa",
       "coupledLabel": "やまびこ＋つばさ",
       "displayName": "やまびこ",
@@ -4380,9 +4380,9 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 30,
+      "intervalMinutes": 40,
       "shinkansenType": "semi-fast",
-      "startOffsetMinutes": 20,
+      "startOffsetMinutes": 10,
       "coupledGroup": "yamabiko-tsubasa",
       "coupledLabel": "やまびこ＋つばさ",
       "displayName": "やまびこ",
@@ -4401,9 +4401,9 @@
         "nasushiobara-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 15,
+      "intervalMinutes": 30,
       "shinkansenType": "all-stop",
-      "startOffsetMinutes": 10,
+      "startOffsetMinutes": 15,
       "displayName": "なすの"
     },
     {
@@ -4418,9 +4418,9 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 15,
+      "intervalMinutes": 30,
       "shinkansenType": "all-stop",
-      "startOffsetMinutes": 10,
+      "startOffsetMinutes": 15,
       "displayName": "なすの"
     },
     {
@@ -4595,9 +4595,10 @@
         "tsuruga-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 20,
+      "intervalMinutes": 30,
       "shinkansenType": "fast",
-      "displayName": "かがやき"
+      "displayName": "かがやき",
+      "startOffsetMinutes": 0
     },
     {
       "id": "kagayaki-up",
@@ -4615,9 +4616,10 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 20,
+      "intervalMinutes": 30,
       "shinkansenType": "fast",
-      "displayName": "かがやき"
+      "displayName": "かがやき",
+      "startOffsetMinutes": 0
     },
     {
       "id": "hakutaka-down",
@@ -4645,9 +4647,9 @@
         "tsuruga-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 20,
+      "intervalMinutes": 30,
       "shinkansenType": "semi-fast",
-      "startOffsetMinutes": 20,
+      "startOffsetMinutes": 15,
       "displayName": "はくたか"
     },
     {
@@ -4676,9 +4678,9 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 20,
+      "intervalMinutes": 30,
       "shinkansenType": "semi-fast",
-      "startOffsetMinutes": 20,
+      "startOffsetMinutes": 15,
       "displayName": "はくたか"
     },
     {
@@ -4697,9 +4699,9 @@
         "nagano-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 20,
+      "intervalMinutes": 30,
       "shinkansenType": "all-stop",
-      "startOffsetMinutes": 40,
+      "startOffsetMinutes": 10,
       "displayName": "あさま"
     },
     {
@@ -4718,9 +4720,9 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 20,
+      "intervalMinutes": 30,
       "shinkansenType": "all-stop",
-      "startOffsetMinutes": 40,
+      "startOffsetMinutes": 10,
       "displayName": "あさま"
     },
     {
@@ -4738,9 +4740,10 @@
         "tsuruga-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 20,
+      "intervalMinutes": 30,
       "shinkansenType": "all-stop",
-      "displayName": "つるぎ"
+      "displayName": "つるぎ",
+      "startOffsetMinutes": 0
     },
     {
       "id": "tsurugi-up",
@@ -4757,9 +4760,10 @@
         "toyama-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 20,
+      "intervalMinutes": 30,
       "shinkansenType": "all-stop",
-      "displayName": "つるぎ"
+      "displayName": "つるぎ",
+      "startOffsetMinutes": 0
     },
     {
       "id": "mizuho-down",
@@ -4816,7 +4820,7 @@
         "kagoshima-chuo-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 20,
+      "intervalMinutes": 30,
       "shinkansenType": "semi-fast",
       "startOffsetMinutes": 10,
       "displayName": "さくら"
@@ -4836,7 +4840,7 @@
         "hakata-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 20,
+      "intervalMinutes": 30,
       "shinkansenType": "semi-fast",
       "startOffsetMinutes": 10,
       "displayName": "さくら"
@@ -4853,7 +4857,7 @@
         "kumamoto-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 20,
+      "intervalMinutes": 30,
       "shinkansenType": "all-stop",
       "startOffsetMinutes": 20,
       "displayName": "つばめ"
@@ -4870,7 +4874,7 @@
         "hakata-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 20,
+      "intervalMinutes": 30,
       "shinkansenType": "all-stop",
       "startOffsetMinutes": 20,
       "displayName": "つばめ"
@@ -5668,9 +5672,10 @@
         "niigata-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 30,
+      "intervalMinutes": 20,
       "shinkansenType": "semi-fast",
-      "displayName": "とき"
+      "displayName": "とき",
+      "startOffsetMinutes": 0
     },
     {
       "id": "joetsu-toki-up",
@@ -5688,9 +5693,10 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 30,
+      "intervalMinutes": 20,
       "shinkansenType": "semi-fast",
-      "displayName": "とき"
+      "displayName": "とき",
+      "startOffsetMinutes": 0
     },
     {
       "id": "joetsu-tanigawa-down",
@@ -13051,8 +13057,8 @@
         "akita-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 15,
-      "startOffsetMinutes": 0,
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 10,
       "coupledGroup": "hayabusa-komachi",
       "coupledLabel": "はやぶさ＋こまち",
       "displayName": "こまち",
@@ -13077,8 +13083,8 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 15,
-      "startOffsetMinutes": 0,
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 10,
       "coupledGroup": "hayabusa-komachi",
       "coupledLabel": "はやぶさ＋こまち",
       "displayName": "こまち",
@@ -13101,8 +13107,8 @@
         "shinjo-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 15,
-      "startOffsetMinutes": 10,
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 20,
       "coupledGroup": "yamabiko-tsubasa",
       "coupledLabel": "やまびこ＋つばさ",
       "displayName": "つばさ",
@@ -13125,8 +13131,8 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 15,
-      "startOffsetMinutes": 10,
+      "intervalMinutes": 30,
+      "startOffsetMinutes": 20,
       "coupledGroup": "yamabiko-tsubasa",
       "coupledLabel": "やまびこ＋つばさ",
       "displayName": "つばさ",
@@ -13146,8 +13152,9 @@
         "nagasaki-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 60,
-      "displayName": "かもめ"
+      "intervalMinutes": 30,
+      "displayName": "かもめ",
+      "startOffsetMinutes": 0
     },
     {
       "id": "kamome-up",
@@ -13162,8 +13169,9 @@
         "takeo-onsen-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 60,
-      "displayName": "かもめ"
+      "intervalMinutes": 30,
+      "displayName": "かもめ",
+      "startOffsetMinutes": 0
     },
     {
       "id": "hayabusa-hokkaido-down",
@@ -14139,7 +14147,7 @@
         "kanazawa-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 20,
+      "intervalMinutes": 60,
       "shinkansenType": "short-turn",
       "startOffsetMinutes": 30,
       "displayName": "かがやき"
@@ -14158,7 +14166,7 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 20,
+      "intervalMinutes": 60,
       "shinkansenType": "short-turn",
       "startOffsetMinutes": 30,
       "displayName": "かがやき"
@@ -18252,8 +18260,8 @@
       ],
       "direction": "down",
       "shinkansenType": "semi-fast",
-      "intervalMinutes": 60,
-      "startOffsetMinutes": 40,
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 60,
       "displayName": "やまびこ"
     },
     {
@@ -18282,8 +18290,8 @@
       ],
       "direction": "up",
       "shinkansenType": "semi-fast",
-      "intervalMinutes": 60,
-      "startOffsetMinutes": 40,
+      "intervalMinutes": 120,
+      "startOffsetMinutes": 60,
       "displayName": "やまびこ"
     },
     {
@@ -19861,7 +19869,7 @@
         "sendai-sta"
       ],
       "direction": "down",
-      "intervalMinutes": 30,
+      "intervalMinutes": 20,
       "shinkansenType": "semi-fast",
       "startOffsetMinutes": 5,
       "displayName": "やまびこ"
@@ -19883,7 +19891,7 @@
         "tokyo-sta"
       ],
       "direction": "up",
-      "intervalMinutes": 30,
+      "intervalMinutes": 20,
       "shinkansenType": "semi-fast",
       "startOffsetMinutes": 5,
       "displayName": "やまびこ"
