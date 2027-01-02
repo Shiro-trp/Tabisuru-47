@@ -4839,7 +4839,9 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
   // Conventional rail incidents: railway-only causes belong exclusively to rail services.
   const roll=stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|incident")%100;
   if(roll<2.2){
-   const cause=["車両故障","信号故障","人身事故","脱線"][stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|cause")%4];
+   // 脱線は極めてまれな重大事象として扱う。
+   const causeRoll=stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|cause")%100;
+   const cause=causeRoll<2?"脱線":causeRoll<37?"車両故障":causeRoll<72?"信号故障":"人身事故";
    const recoveryRange=["車両故障","信号故障"].includes(cause)?60:120;
    const recoverySpan=["車両故障","信号故障"].includes(cause)?120:240;
    result={status:"suspended",delayMinutes:0,region,weather:weather.condition,cause,routeId:routeKey,temporary:true,recoveryAt:360+recoveryRange+(stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|recovery")%(recoverySpan+1))};
