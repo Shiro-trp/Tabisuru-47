@@ -10,6 +10,7 @@ const nodesData = read("transport-nodes.json");
 const servicesData = read("transport-services.json");
 const placesData = read("places.json");
 const errors = [];
+const activeNodeIds = new Set(nodesData.nodes.map(node => node.id));
 
 // 全国交通データの共通整合性チェック。直通列車など複数路線をまたぐ便は
 // routeId と全停車駅の完全一致を要求せず、停車駅ID・区間所要時間を検証する。
@@ -69,7 +70,6 @@ if (!appScript.includes('Keep the base timetable independent from transient disr
 }
 const backgroundManifest = JSON.parse(fs.readFileSync(path.join(root, "data", "backgrounds", "manifest.json"), "utf8"));
 const backgroundCoverage = JSON.parse(fs.readFileSync(path.join(root, "data", "backgrounds", "coverage.json"), "utf8"));
-const activeNodeIds = new Set(nodesData.nodes.map(node => node.id));
 const manifestNodeIds = backgroundManifest.hubBackgrounds.map(item => item.nodeId);
 const coverageNodeIds = backgroundCoverage.entries.map(item => item.nodeId);
 if (new Set(manifestNodeIds).size !== manifestNodeIds.length) errors.push("背景マニフェストの拠点IDが重複しています");
