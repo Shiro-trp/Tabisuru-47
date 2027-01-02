@@ -10,6 +10,12 @@ const nodesData = read("transport-nodes.json");
 const servicesData = read("transport-services.json");
 const placesData = read("places.json");
 const errors = [];
+if (appScript.includes('runs=runs.filter(run=>run.stops.some((stop,index)=>stop&&index<run.stops.length-1&&getMaxServiceStopIndex(service,index,stop.departure)>index))')) {
+  errors.push("時刻表キャッシュが運休中に便を恒久除外する可能性があります");
+}
+if (!appScript.includes('Keep the base timetable independent from transient disruptions.')) {
+  errors.push("運休・運転再開後も時刻表の基礎便データを保持する処理がありません");
+}
 const backgroundManifest = JSON.parse(fs.readFileSync(path.join(root, "data", "backgrounds", "manifest.json"), "utf8"));
 const backgroundCoverage = JSON.parse(fs.readFileSync(path.join(root, "data", "backgrounds", "coverage.json"), "utf8"));
 const activeNodeIds = new Set(nodesData.nodes.map(node => node.id));
