@@ -54,7 +54,7 @@ if (!appScript.includes('if(type==="bus")return 0.65*routeFactor;') ||
   errors.push("バス・船の平均速度を交通機関別に補正する処理がありません");
 }
 if (!appScript.includes('fare=Math.max(200,round10(km*12))') ||
-    !appScript.includes('baseFare=Math.max(200,round10(km*(isLocalRail?24:21)))') ||
+    !appScript.includes('baseFare=Math.max(200,round10(km*(isLocalRail?24:21)*(Number(route?.fareMultiplier)||1)))') ||
     !appScript.includes('fare=longDistance?round100(4000+km*22):round100(1500+km*22)') ||
     !appScript.includes('const standardFare=round100(6000+km*21)')) {
   errors.push("交通機関別の距離運賃計算が欠落または変更されています");
@@ -818,7 +818,7 @@ for (const [label, condition] of [
   ["ボタンのダブルタップ拡大抑制", /button,a,\[role="button"\]\s*\{[^}]*touch-action:manipulation/s.test(layoutCss)],
   ["入力欄の自動ズーム抑制", /input,select,textarea\s*\{[^}]*font-size:16px/s.test(layoutCss)],
   ["狭い画面向けレイアウト", /@media\(max-width:380px\)/.test(layoutCss)],
-  ["表示バージョン1.8.6", /id="app-version">v1.8.6/.test(appHtml)]
+  ["表示バージョン1.8.8", /id="app-version">v1.8.8/.test(appHtml)]
 ]) {
   if (!condition) errors.push("画面レイアウト回帰チェックに失敗: " + label);
 }
@@ -958,10 +958,10 @@ if (!appScript.includes("let weatherForecastOffset=0,weatherRenderToken=0;")) er
 if (!appScript.includes("if(renderToken!==weatherRenderToken)return;")) errors.push("古い天気画面の非同期描画を破棄する処理がありません");
 const serviceWorkerScript = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const indexHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
-if (!serviceWorkerScript.includes('tabisuru47-shell-v530')) errors.push("Service Workerのキャッシュ世代が更新されていません");
+if (!serviceWorkerScript.includes('tabisuru47-shell-v531')) errors.push("Service Workerのキャッシュ世代が更新されていません");
 if (!serviceWorkerScript.includes("Promise.allSettled(APP_SHELL.map(path => cache.add(path)))")) errors.push("一部アセットのキャッシュ失敗でService Worker全体がインストール失敗する可能性があります");
 if (!serviceWorkerScript.includes('caches.match(request, { ignoreSearch: true }).then(cached => cached || response)')) errors.push("HTTPエラー時にキャッシュ済みアプリ資産へフォールバックしません");
-if (!indexHtml.includes("script.js?v=20261230-iida-direction2-recoverycap") || !indexHtml.includes("style.css?v=20261229-flight1")) errors.push("アプリ本体のキャッシュバスターが更新されていません");
+if (!indexHtml.includes("script.js?v=20270102-score-missions1") || !indexHtml.includes("style.css?v=20261229-flight1")) errors.push("アプリ本体のキャッシュバスターが更新されていません");
 
 const naraRouteExpectations = {
   "nara-kintetsu-nara-line": ["namba-sta","loop-tsuruhashi","ikoma-sta","rail-3100201","kintetsu-nara-sta"],
