@@ -4002,7 +4002,10 @@ function getTransportServiceRunsForDay(service,dayStart) {
    return {nodeId,stopIndex,arrival,departure};
   })
  }));
- runs=runs.filter(run=>run.stops.some((stop,index)=>stop&&index<run.stops.length-1&&getMaxServiceStopIndex(service,index,stop.departure)>index));
+ // Keep the base timetable independent from transient disruptions. Filtering here
+ // permanently cached an empty run list when the first lookup happened during a
+ // suspension, so services never reappeared after recovery. Apply disruption and
+ // section limits dynamically in getNextDeparture/getMaxServiceStopIndex instead.
  transportTimetableDayCache.set(cacheKey,runs);
  return runs;
 }
