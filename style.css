@@ -1612,6 +1612,8 @@ body:has(#title-screen:not([hidden])) {
 .pass-buy-button{border-radius:8px;min-height:44px}
 .pass-buy-button:disabled{background:#aeb8b3;color:#fff;cursor:not-allowed}
 .sleep-transition-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:rgba(22,37,49,.88);color:#fff;animation:sleep-overlay-in .35s ease-out}
+/* Keep the sleep scene above every screen container, including clipped mobile layouts. */
+body>.sleep-transition-overlay{position:fixed;inset:0;z-index:99999;min-height:100dvh;min-height:100vh;pointer-events:all;}
 .sleep-transition-card{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .sleep-transition-moon{font-size:48px;line-height:1;color:#f0dba8;animation:sleep-moon-pulse 1.8s ease-in-out infinite}
 .sleep-transition-card strong{font-size:22px;letter-spacing:.12em}
