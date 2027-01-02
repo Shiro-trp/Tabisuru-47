@@ -818,7 +818,7 @@ for (const [label, condition] of [
   ["ボタンのダブルタップ拡大抑制", /button,a,\[role="button"\]\s*\{[^}]*touch-action:manipulation/s.test(layoutCss)],
   ["入力欄の自動ズーム抑制", /input,select,textarea\s*\{[^}]*font-size:16px/s.test(layoutCss)],
   ["狭い画面向けレイアウト", /@media\(max-width:380px\)/.test(layoutCss)],
-  ["表示バージョン1.8.8", /id="app-version">v1.8.8/.test(appHtml)]
+  ["表示バージョン1.8.8", /id="app-version">v1.8.9/.test(appHtml)]
 ]) {
   if (!condition) errors.push("画面レイアウト回帰チェックに失敗: " + label);
 }
@@ -952,16 +952,17 @@ if (!hubPrimaryCss.includes("#open-transfer-guide{grid-column:1/-1")) errors.pus
 const weatherStart = appScript.indexOf("function getWeatherForRegion(");
 const weatherEnd = appScript.indexOf("\\nfunction ", weatherStart + 10);
 const weatherGenerator = appScript.slice(weatherStart, weatherEnd);
-if (!weatherGenerator.includes('String(demoGame.weatherSeed)+"|"+dateKey+"|"+key+"|weather"')) errors.push("天気予報の乱数キーに拠点ID以外の地域・日付が統一されていません");
+if (!weatherGenerator.includes("getWeatherFieldValue(String(demoGame.weatherSeed),dateKey,coordinates.lat,coordinates.lon)")) errors.push("天気予報が地域・日付・座標を使った共通の気象フィールドから生成されていません");
+if (!appScript.includes('seed+"|"+dateKey+"|weather-front|"')) errors.push("天気予報の気象フィールドに日付・シードが反映されていません");
 if (weatherGenerator.includes("node?.id") || weatherGenerator.includes("localOffset")) errors.push("同一地域内で拠点ごとに天気・気温が変わる処理が残っています");
 if (!appScript.includes("let weatherForecastOffset=0,weatherRenderToken=0;")) errors.push("天気画面の描画世代管理がありません");
 if (!appScript.includes("if(renderToken!==weatherRenderToken)return;")) errors.push("古い天気画面の非同期描画を破棄する処理がありません");
 const serviceWorkerScript = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 const indexHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
-if (!serviceWorkerScript.includes('tabisuru47-shell-v531')) errors.push("Service Workerのキャッシュ世代が更新されていません");
+if (!serviceWorkerScript.includes('tabisuru47-shell-v532')) errors.push("Service Workerのキャッシュ世代が更新されていません");
 if (!serviceWorkerScript.includes("Promise.allSettled(APP_SHELL.map(path => cache.add(path)))")) errors.push("一部アセットのキャッシュ失敗でService Worker全体がインストール失敗する可能性があります");
 if (!serviceWorkerScript.includes('caches.match(request, { ignoreSearch: true }).then(cached => cached || response)')) errors.push("HTTPエラー時にキャッシュ済みアプリ資産へフォールバックしません");
-if (!indexHtml.includes("script.js?v=20270102-score-missions1") || !indexHtml.includes("style.css?v=20261229-flight1")) errors.push("アプリ本体のキャッシュバスターが更新されていません");
+if (!indexHtml.includes("script.js?v=20270102-national-qa-fix1") || !indexHtml.includes("style.css?v=20261229-flight1")) errors.push("アプリ本体のキャッシュバスターが更新されていません");
 
 const naraRouteExpectations = {
   "nara-kintetsu-nara-line": ["namba-sta","loop-tsuruhashi","ikoma-sta","rail-3100201","kintetsu-nara-sta"],
