@@ -1016,6 +1016,32 @@ for(const [id,expected] of Object.entries(expectedMizuho)){
  const service=mizuho.find(item=>item.id===id);
  if(!service||service.intervalMinutes!==expected.interval||service.startOffsetMinutes!==expected.offset||JSON.stringify(service.stops)!==JSON.stringify(expected.stops)) errors.push("みずほの直通・区間・運行間隔が不正です: "+id);
 }
+// 全国新幹線の上下線・運行頻度バランス確認
+const expectedNationalShinkansen={
+ "hayabusa-down":[20,0],"hayabusa-up":[20,0],
+ "yamabiko-down":[40,10],"yamabiko-up":[40,10],
+ "nasuno-down":[30,15],"nasuno-up":[30,15],
+ "yamabiko-sendai-down":[20,5],"yamabiko-sendai-up":[20,5],
+ "hayabusa-hakodate-down":[60,30],"hayabusa-hakodate-up":[60,30],
+ "hayate-down":[120,45],"hayate-up":[120,45],
+ "yamabiko-aomori-down":[120,60],"yamabiko-aomori-up":[120,60],
+ "kagayaki-down":[30,0],"kagayaki-up":[30,0],
+ "kagayaki-kanazawa-down":[60,30],"kagayaki-kanazawa-up":[60,30],
+ "hakutaka-down":[30,15],"hakutaka-up":[30,15],
+ "asama-down":[30,10],"asama-up":[30,10],
+ "tsurugi-down":[30,0],"tsurugi-up":[30,0],
+ "joetsu-toki-down":[20,0],"joetsu-toki-up":[20,0],
+ "joetsu-tanigawa-down":[30,15],"joetsu-tanigawa-up":[30,15],
+ "komachi-down":[30,10],"komachi-up":[30,10],
+ "tsubasa-down":[30,20],"tsubasa-up":[30,20],
+ "sakura-down":[30,10],"sakura-up":[30,10],
+ "tsubame-down":[30,20],"tsubame-up":[30,20],
+ "kamome-down":[30,0],"kamome-up":[30,0]
+};
+for(const [id,[interval,offset]] of Object.entries(expectedNationalShinkansen)){
+ const service=servicesData.services.find(item=>item.id===id);
+ if(!service||service.intervalMinutes!==interval||service.startOffsetMinutes!==offset) errors.push("全国新幹線の運行頻度または発車位相が不正です: "+id);
+}
 function gcd(a,b){while(b){const t=a%b;a=b;b=t;}return a;}
 for(const stationId of ["tokyo-sta","shin-osaka-sta","hakata-sta"]){
  const departures=shinkansen.filter(service=>service.stops?.[0]===stationId);
