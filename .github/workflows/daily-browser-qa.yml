@@ -48,6 +48,9 @@ jobs:
       - name: Run national data integrity checks
         run: node tests/data-integrity-qa.mjs
 
+      - name: Run score attack mission rotation regression test
+        run: node tests/score-attack-missions-qa.mjs
+
       - name: Install Playwright
         run: |
           npm install --no-save playwright
