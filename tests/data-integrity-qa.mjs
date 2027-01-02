@@ -996,14 +996,25 @@ if(txServices.filter(service=>service.kind==="rapid").some(service=>!((service.s
 
 const shinkansen=servicesData.services.filter(service=>service.routeId==="tokaido-sanyo-shinkansen-full"&&service.kind==="shinkansen");
 const expectedShinkansen={
- "nozomi-down":{stops:["tokyo-sta","shinagawa-sta","shin-yokohama-sta","nagoya-sta","kyoto-sta","shin-osaka-sta"],interval:7,offset:0},
- "nozomi-sanyo-down":{stops:["shin-osaka-sta","himeji-sta","okayama-sta","hiroshima-sta","kokura-sta","hakata-sta"],interval:14,offset:1},
- "nozomi-up":{stops:["hakata-sta","kokura-sta","hiroshima-sta","okayama-sta","himeji-sta","shin-osaka-sta"],interval:14,offset:0},
- "nozomi-tokaido-up":{stops:["shin-osaka-sta","kyoto-sta","nagoya-sta","shin-yokohama-sta","shinagawa-sta","tokyo-sta"],interval:7,offset:0}
+ "nozomi-down":{stops:["tokyo-sta","shinagawa-sta","shin-yokohama-sta","nagoya-sta","kyoto-sta","shin-osaka-sta","himeji-sta","okayama-sta","hiroshima-sta","kokura-sta","hakata-sta"],interval:14,offset:0},
+ "nozomi-sanyo-down":{stops:["tokyo-sta","shinagawa-sta","shin-yokohama-sta","nagoya-sta","kyoto-sta","shin-osaka-sta"],interval:14,offset:7},
+ "nozomi-up":{stops:["hakata-sta","kokura-sta","hiroshima-sta","okayama-sta","himeji-sta","shin-osaka-sta","kyoto-sta","nagoya-sta","shin-yokohama-sta","shinagawa-sta","tokyo-sta"],interval:14,offset:0},
+ "nozomi-tokaido-up":{stops:["shin-osaka-sta","kyoto-sta","nagoya-sta","shin-yokohama-sta","shinagawa-sta","tokyo-sta"],interval:14,offset:7}
 };
 for(const [id,expected] of Object.entries(expectedShinkansen)){
  const service=shinkansen.find(item=>item.id===id);
- if(!service||service.intervalMinutes!==expected.interval||service.startOffsetMinutes!==expected.offset||JSON.stringify(service.stops)!==JSON.stringify(expected.stops)) errors.push("のぞみの区間・運行間隔が不正です: "+id);
+ if(!service||service.intervalMinutes!==expected.interval||service.startOffsetMinutes!==expected.offset||JSON.stringify(service.stops)!==JSON.stringify(expected.stops)) errors.push("のぞみの直通・区間・運行間隔が不正です: "+id);
+}
+const mizuho=servicesData.services.filter(service=>service.routeId==="kyushu-shinkansen-full"&&service.kind==="shinkansen"&&service.id.startsWith("mizuho"));
+const expectedMizuho={
+ "mizuho-down":{stops:["shin-osaka-sta","okayama-sta","hiroshima-sta","kokura-sta","hakata-sta","kumamoto-sta","kagoshima-chuo-sta"],interval:60,offset:0},
+ "mizuho-up":{stops:["kagoshima-chuo-sta","kumamoto-sta","hakata-sta","kokura-sta","hiroshima-sta","okayama-sta","shin-osaka-sta"],interval:60,offset:0},
+ "mizuho-short-down":{stops:["shin-osaka-sta","okayama-sta","hiroshima-sta","kokura-sta","hakata-sta"],interval:30,offset:15},
+ "mizuho-short-up":{stops:["hakata-sta","kokura-sta","hiroshima-sta","okayama-sta","shin-osaka-sta"],interval:30,offset:15}
+};
+for(const [id,expected] of Object.entries(expectedMizuho)){
+ const service=mizuho.find(item=>item.id===id);
+ if(!service||service.intervalMinutes!==expected.interval||service.startOffsetMinutes!==expected.offset||JSON.stringify(service.stops)!==JSON.stringify(expected.stops)) errors.push("みずほの直通・区間・運行間隔が不正です: "+id);
 }
 function gcd(a,b){while(b){const t=a%b;a=b;b=t;}return a;}
 for(const stationId of ["tokyo-sta","shin-osaka-sta","hakata-sta"]){
