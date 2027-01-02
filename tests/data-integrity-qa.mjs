@@ -13,6 +13,9 @@ const errors = [];
 if (appScript.includes('runs=runs.filter(run=>run.stops.some((stop,index)=>stop&&index<run.stops.length-1&&getMaxServiceStopIndex(service,index,stop.departure)>index))')) {
   errors.push("時刻表キャッシュが運休中に便を恒久除外する可能性があります");
 }
+if (!appScript.includes("function getWeatherFieldValue(seed,dateKey,lat,lon)")) errors.push("天候が地域ごとの独立抽選のままです");
+if (!appScript.includes('scope:major?"regional":"local"')) errors.push("広域・局地の気象災害スコープが設定されていません");
+if (!appScript.includes('daily.scope==="regional"')) errors.push("広域気象イベントが鉄道の影響区間に反映されていません");
 if (!appScript.includes('Keep the base timetable independent from transient disruptions.')) {
   errors.push("運休・運転再開後も時刻表の基礎便データを保持する処理がありません");
 }
