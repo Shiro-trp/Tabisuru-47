@@ -118,6 +118,12 @@ if (!appScript.includes('const fullnessCap=recovery.premium?20:Math.max(10,fulln
 if (!appScript.includes('const mealCap=premiumMeal?20:Math.max(10,demoGame.fullness);') || !appScript.includes('if(premiumMeal)demoGame.fullnessMax=20;')) errors.push("高級料理で満腹度上限20が解放されません");
 if (appScript.includes('if(isTrainServiceClosedToday(current,getTimetableServices())){renderGameFrame("タクシー"')) errors.push("タクシーに鉄道の運行時間制限が残っています");
 if (!appScript.includes('demoGame.stamina=Math.min(Math.max(100,before),demoGame.stamina+option.recovery)')) errors.push("通常休憩の体力回復上限が100を超えないよう制御されていません");
+if (!appScript.includes('let affectedSegments=Array.isArray(disruption.affectedSegmentKeys)?disruption.affectedSegmentKeys:[];') ||
+    !appScript.includes('fallback-suspension-section') ||
+    !appScript.includes('return serviceMode(service)==="rail"?maxIndex:fromIndex;') ||
+    !appScript.includes('getAffectedServiceSegmentIndexes(service,affectedSegments)')) {
+  errors.push("鉄道の運転見合わせが当該物理区間のみに制限されていません");
+}
 
 
 

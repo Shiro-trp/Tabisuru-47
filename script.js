@@ -3888,8 +3888,29 @@ function getServiceSuspensionStopLimit(service,fromIndex,maxIndex,departure){
  const dateKey=addDateDays(gameDateKey(),dayOffset),disruption=getServiceDisruption(service,dateKey);
  if(disruption?.status!=="suspended")return maxIndex;
  const stops=service.stops||[];
- const affectedSegments=Array.isArray(disruption.affectedSegmentKeys)?disruption.affectedSegmentKeys:[];
- if(!affectedSegments.length)return fromIndex;
+ let affectedSegments=Array.isArray(disruption.affectedSegmentKeys)?disruption.affectedSegmentKeys:[];
+ // Rail suspensions must be section-scoped. Older or shared disruption records
+ // may lack segment keys; select one physical section instead of stopping the
+ // entire long-distance service.
+ if(!affectedSegments.length&&serviceMode(service)==="rail"){
+  const path=getRailPhysicalPathForService(service);
+  let candidates=path.slice(1).flatMap((id,index)=>{
+   const left=getTransportNodeById(path[index]),right=getTransportNodeById(id);
+   const targetRegion=disruption.affectedRegionKey||"";
+   const matchesRegion=targetRegion&&((left&&getWeatherAreaForNode(left).key===targetRegion)||(right&&getWeatherAreaForNode(right).key===targetRegion));
+   return !targetRegion||matchesRegion?[[path[index],id].sort().join("|")]:[];
+  });
+  if(!candidates.length)candidates=path.slice(1).map((id,index)=>[path[index],id].sort().join("|"));
+  candidates.sort(); // Direction-independent ordering keeps the same physical section for both directions.
+  if(candidates.length){
+   const routeKey=String(disruption.routeId||service.routeId||service.id||"");
+   const chosen=stableGameHash(dateKey+"|"+routeKey+"|fallback-suspension-section")%candidates.length;
+   affectedSegments=[candidates[chosen]];
+  }
+ }
+ // Non-rail cancellations remain service-wide; rail suspensions without a
+ // resolvable physical section must not halt unrelated sections.
+ if(!affectedSegments.length)return serviceMode(service)==="rail"?maxIndex:fromIndex;
  const affectedIndexes=new Set(getAffectedServiceSegmentIndexes(service,affectedSegments));
  for(let index=Math.max(0,fromIndex);index<stops.length-1&&index<maxIndex;index++){
   if(affectedIndexes.has(index))return Math.min(maxIndex,index);
