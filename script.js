@@ -4363,11 +4363,31 @@ function getWeatherLatitudeOffset(prefecture){
  const bands=[[["北海道"],-7],[["青森県","岩手県","秋田県"],-5],[["宮城県","山形県","福島県"],-4],[["新潟県","富山県","石川県","福井県","長野県"],-3],[["茨城県","栃木県","群馬県","埼玉県","東京都","千葉県","神奈川県","山梨県"],-1],[["岐阜県","静岡県","愛知県","三重県"],0],[["滋賀県","京都府","大阪府","兵庫県","奈良県","和歌山県"],1],[["鳥取県","島根県","岡山県","広島県","山口県"],2],[["徳島県","香川県","愛媛県","高知県"],3],[["福岡県","佐賀県","長崎県","熊本県","大分県"],4],[["宮崎県","鹿児島県"],5],[["沖縄県"],7]];
  return bands.find(([names])=>names.includes(prefecture))?.[1]??0;
 }
+function getWeatherCoordinates(region,node=null){
+ if(node&&Number.isFinite(Number(node.lat))&&Number.isFinite(Number(node.lon)))return {lat:Number(node.lat),lon:Number(node.lon)};
+ const key=String(region||"全国"),matches=transportNodes.filter(item=>getWeatherAreaForNode(item).key===key&&Number.isFinite(Number(item.lat))&&Number.isFinite(Number(item.lon)));
+ if(matches.length)return {lat:matches.reduce((sum,item)=>sum+Number(item.lat),0)/matches.length,lon:matches.reduce((sum,item)=>sum+Number(item.lon),0)/matches.length};
+ const prefecture=key.split("::")[0],fallback=transportNodes.filter(item=>item.prefecture===prefecture&&Number.isFinite(Number(item.lat))&&Number.isFinite(Number(item.lon)));
+ if(fallback.length)return {lat:fallback.reduce((sum,item)=>sum+Number(item.lat),0)/fallback.length,lon:fallback.reduce((sum,item)=>sum+Number(item.lon),0)/fallback.length};
+ return {lat:36,lon:138};
+}
+function getWeatherFieldValue(seed,dateKey,lat,lon){
+ // Smooth, deterministic weather fronts: neighboring locations interpolate the
+ // same coarse atmospheric field instead of rolling independently by prefecture.
+ const latStep=2.4,lonStep=3.6,y=lat/latStep,x=lon/lonStep,y0=Math.floor(y),x0=Math.floor(x);
+ const smooth=value=>{const t=Math.max(0,Math.min(1,value));return t*t*(3-2*t);};
+ const fy=smooth(y-y0),fx=smooth(x-x0);
+ const sample=(gx,gy)=>stableGameHash(seed+"|"+dateKey+"|weather-front|"+gx+"|"+gy)%10000;
+ const top=sample(x0,y0)*(1-fx)+sample(x0+1,y0)*fx;
+ const bottom=sample(x0,y0+1)*(1-fx)+sample(x0+1,y0+1)*fx;
+ return Math.round(top*(1-fy)+bottom*fy);
+}
 function getWeatherForRegion(region,dateKey=gameDateKey(),minute=demoGame.minutes,node=null){
  const date=new Date(dateKey+"T00:00:00Z"),month=date.getUTCMonth()+1,key=String(region||"全国");
  // Older saved trips receive a stable seed once; new trips get a fresh seed at creation.
  if(!Number.isFinite(Number(demoGame.weatherSeed))){demoGame.weatherSeed=Math.floor(Math.random()*0x100000000)>>>0;if(tripInProgress)saveCurrentTrip();}
- const roll=stableGameHash(String(demoGame.weatherSeed)+"|"+dateKey+"|"+key+"|weather")%10000;
+ const coordinates=getWeatherCoordinates(key,node);
+ const roll=getWeatherFieldValue(String(demoGame.weatherSeed),dateKey,coordinates.lat,coordinates.lon);
  const north=/北海道|青森県|岩手県|秋田県|山形県|新潟県|富山県|石川県|福井県|長野県|東北|北陸/.test(key);
  const farNorth=/北海道/.test(key),tohoku=/東北|青森県|岩手県|秋田県|山形県/.test(key);
  const hokuriku=/新潟県|富山県|石川県|福井県|北陸/.test(key);
@@ -4646,18 +4666,18 @@ function getDailyWeatherAffectedRoutes(dateKey){
  }).filter(item=>item.warned.length);
  const activeRegions=[...new Set(candidates.flatMap(item=>item.warned))].sort();
  if(!activeRegions.length){
-  const empty={selected:new Set(),major:false,count:0,region:null};
+  const empty={selected:new Set(),major:false,count:0,region:null,scope:"none"};
   dailyWeatherAffectedRoutesCache.set(dateKey,empty);
   return empty;
  }
- const major=stableGameHash(disruptionSeed+"|"+dateKey+"|major-weather-disaster")%100<3;
+ const major=stableGameHash(disruptionSeed+"|"+dateKey+"|major-weather-disaster")%100<12;
  const region=activeRegions[stableGameHash(disruptionSeed+"|"+dateKey+"|regional-weather-area")%activeRegions.length];
  const regionalCandidates=candidates.filter(item=>item.warned.includes(region)).sort((a,b)=>
   stableGameHash(disruptionSeed+"|"+dateKey+"|"+region+"|"+a.key+"|route-order")-
   stableGameHash(disruptionSeed+"|"+dateKey+"|"+region+"|"+b.key+"|route-order"));
- const count=Math.min(regionalCandidates.length,major?3+stableGameHash(disruptionSeed+"|"+dateKey+"|"+region+"|major-count")%3:1+stableGameHash(disruptionSeed+"|"+dateKey+"|"+region+"|weather-count")%2);
+ const count=Math.min(regionalCandidates.length,major?3+stableGameHash(disruptionSeed+"|"+dateKey+"|"+region+"|major-count")%4:1+stableGameHash(disruptionSeed+"|"+dateKey+"|"+region+"|weather-count")%2);
  const selected=new Set(regionalCandidates.slice(0,count).map(item=>item.key));
- const result={selected,major,count,region};
+ const result={selected,major,count,region,scope:major?"regional":"local"};
  dailyWeatherAffectedRoutesCache.set(dateKey,result);
  if(dailyWeatherAffectedRoutesCache.size>90)dailyWeatherAffectedRoutesCache.delete(dailyWeatherAffectedRoutesCache.keys().next().value);
  return result;
@@ -4796,7 +4816,7 @@ function getServiceDisruption(service,dateKey=gameDateKey(),visited=new Set()){
  }else if(weatherAffected){
   // Two explicit scopes: one local section, or a regional weather event.
   const roll=stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|impact-type")%100;
-  const regionalEvent=!isLocal&&roll>=70;
+  const regionalEvent=!isLocal&&(daily.scope==="regional"||roll>=70);
   const targetRegion=warnedRegions.slice().sort((a,b)=>String(a).localeCompare(String(b),"ja"))[stableGameHash(disruptionSeed+"|"+dateKey+"|"+routeKey+"|weather-region")%warnedRegions.length];
   const regionalSegments=sectionStops.slice(1).flatMap((id,index)=>{
    const left=getTransportNodeById(sectionStops[index]),right=getTransportNodeById(id);
